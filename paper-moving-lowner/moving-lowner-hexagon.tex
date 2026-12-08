@@ -1,0 +1,1661 @@
+\documentclass[11pt]{amsart}
+\IfFileExists{lmodern.sty}%
+  {\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}}%
+  {\usepackage[expansion=false]{microtype}}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\emergencystretch=2.5em
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={L\"owner determinants with moving poles},pdfauthor={Sean Litsey}}
+
+\newcommand{\FormalizationURL}{https://github.com/slitsey/catalan-irrationality-measure}
+\newcommand{\FormalizationLink}{\url{\FormalizationURL}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\rows}{\mathcal R}
+\newcommand{\cols}{\mathcal Q}
+\newcommand{\com}{\mathcal C}
+\newcommand{\Lw}{\mathsf L}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Lt}{L(2,\chi_{-3})}
+
+\begin{document}
+
+\title[L\"owner determinants with moving poles]{L\"owner determinants with moving poles\\and irrationality measures}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 8, 2026}
+
+\subjclass[2020]{Primary 11J82; Secondary 11J72, 15A15, 31A15, 68V20}
+
+\keywords{Irrationality exponent, linear independence, trigamma function, $L(2,\chi_{-3})$, L\"owner matrices, $p$-adic valuations,
+logarithmic energy, algebraic curves, formal verification, Lean}
+
+\begin{abstract}
+\relpenalty=50 \binoppenalty=100 \tolerance=2000
+Let $\mu$ denote the irrationality exponent and $\psi'$ the trigamma function. We prove that $1$, $\pi^2$ and $\psi'(a/5)$ are
+linearly independent over $\mathbb Q$ for $a=1,2,3,4$. In particular the four numbers $\psi'(a/5)$ are irrational. We
+also prove that $24G\pm13\pi^2/6$ is irrational, where $G$ is Catalan's constant. Calegari, Dimitrov and Tang proved that $L(2,\chi_{-3})$ is irrational. We obtain $\mu(L(2,\chi_{-3}))\le12.839$,
+$\mu(L(2,\chi_{-3})\pm\pi^2/9)\le8.649$ and
+$\mu(uL(2,\chi_{-3})+v\pi^2)\le16.720$ for all rationals $u,v$ not both zero. We prove $\mu(G\pm5\pi^2/48)\le18.856$,
+$\mu(\psi'(a/5)-\pi^2/6)\le15.607$ for $1\le a\le4$, and $\mu(\psi'(a/7)-\pi^2/6)\le43.937$ for $1\le a\le6$. For $\zeta(3)$ we prove $\mu(u\zeta(3)+v\pi^2)\le149.965$ for all such $u,v$.
+The approximations are determinants of L\"owner
+matrices of digamma functions whose poles move with the size of the matrix. We bound their denominators by a closed
+formula. We bound their size by a logarithmic energy problem, which we solve with an algebraic curve. The bounds are
+formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}
+The \emph{irrationality exponent} $\mu(\xi)$ of a real number $\xi$ is the infimum of the real numbers $\mu$ such that
+$|\xi-p/q|>q^{-\mu}$ for all integers $p$ and all sufficiently large integers $q$. It does not change when $\xi$ is
+multiplied by a nonzero rational number. If $\mu(\xi)$ is finite then $\xi$ is irrational. Indeed for rational $\xi$ there are infinitely many
+$q$ with $\xi=p/q$.
+
+Let $\psi'(s)=\sum_{n\ge0}(n+s)^{-2}$ be the trigamma function. Let $\chi_{-3}$ be the nontrivial Dirichlet character
+modulo $3$. Let $G=\sum_{n\ge0}(-1)^n(2n+1)^{-2}$ be Catalan's constant.
+
+Our first theorem concerns the trigamma values with denominator $5$.
+
+\begin{theorem}\label{thm:fifths}
+Let $a\in\{1,2,3,4\}$. The numbers $1$, $\pi^2$ and $\psi'(a/5)$ are linearly independent over $\Q$. For all rational numbers
+$u$ and $v$, not both zero,
+\[
+ \mu\bigl(u\,\psi'(\tfrac a5)+v\,\pi^2\bigr)\le669.271 .
+\]
+At the following points the exponent is smaller.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mu(\psi'(\frac a5)-\frac{\pi^2}6)\le15.607$ and $\mu(\psi'(\frac a5)-\frac{\pi^2}2)\le414.642$.
+\item $\mu(4\psi'(\frac a5)-\pi^2)\le87.443$ and $\mu(3\psi'(\frac a5)-\frac{7\pi^2}6)\le89.342$.
+\end{enumerate}
+\end{theorem}
+
+The second theorem concerns $\Lt$. It includes the trigamma values with denominators $3$ and $6$, because
+$\psi'(\frac13)=\frac{2\pi^2}3+\frac92\Lt$ and $\psi'(\frac16)=2\pi^2+\frac{45}2\Lt$. The values at $\frac23$ and
+$\frac56$ are obtained by changing the sign of $\Lt$.
+
+\begin{theorem}\label{thm:chi3}
+For all rational numbers $u$ and $v$, not both zero,
+\[
+ \mu\bigl(u\,\Lt+v\,\pi^2\bigr)\le16.720 .
+\]
+At the following points the exponent is smaller.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mu(\Lt)\le12.839$.
+\item $\mu(\Lt\pm\frac{\pi^2}9)\le8.649$.
+\item \raggedright $\mu(\Lt\pm\frac{2\pi^2}{27})\le12.047$, $\mu(\Lt\pm\frac{\pi^2}{27})\le12.831$ and $\mu(\Lt\pm\frac{\pi^2}{18})\le15.507$.
+\item $\mu(\psi'(\frac16))\le16.614$ and $\mu(\psi'(\frac56))\le16.614$.
+\end{enumerate}
+\end{theorem}
+
+The irrationality of all the numbers in Theorem~\ref{thm:chi3} is due to Calegari, Dimitrov and Tang \cite{CDT2024}. Our contribution is the bounds.
+
+\begin{theorem}\label{thm:others}
+The following bounds hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mu(24G\pm\frac{13\pi^2}6)\le247.841$ and $\mu(G\pm\frac{5\pi^2}{48})\le18.856$.
+\item $\mu(\psi'(\frac a7)-\frac{\pi^2}6)\le43.937$ for $1\le a\le6$.
+\item $\mu(\pi^2)\le5.895$ and $\mu(\zeta(3))\le5.654$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:zeta3}
+For all rational numbers $u$ and $v$, not both zero,
+\[
+ \mu\bigl(u\,\zeta(3)+v\,\pi^2\bigr)\le149.965\qquad\text{and}\qquad \mu\bigl(u\,\zeta(3)+v\,\pi^4\bigr)\le53.661 .
+\]
+\end{theorem}
+
+Some of these bounds are not records. In Theorem~\ref{thm:others}(iii) better bounds are known for both numbers. The first bound in Theorem~\ref{thm:zeta3} is the best known when $uv\ne0$. The second is
+better than the bound $66.3$ of Leibtag et al.\ \cite{LBKWSK26}, but for $v\ne0$ the paper \cite{Litsey2026d} proves $27.49$ with Lai's determinants. We include these results because the same theorems
+give them.
+
+\subsection{History}
+Ap\'ery \cite{Apery79} proved in 1978 that $\zeta(2)$ and $\zeta(3)$ are irrational and gave irrationality measures for them. Beukers \cite{Beukers79} gave a proof
+with integrals over the unit cube. Rhin and Viola \cite{RhinViola96,RhinViola01} let the exponents in these integrals be
+arbitrary multiples of one parameter. They removed common factors from the denominators with a group of
+transformations, and they obtained $\mu(\zeta(2))<5.441243$ and $\mu(\zeta(3))<5.513891$. Zudilin \cite{Zudilin14} improved the first to $5.095412$. In
+2026 Giraudin \cite{Giraudin26,Giraudin26z3} and Leibtag et al.\ \cite{LBKWSK26} improved both. The best bounds that we know are
+$\mu(\pi^2)<4.532870$ by Davidson \cite{DavidsonZ2} and $\mu(\zeta(3))<4.612067$ by Davidson and Raja \cite{DavidsonRaja26}. Both are in preprints.
+
+Beyond $\zeta(2)$ and $\zeta(3)$, very little was known about a single value of an $L$-function at $s=2$ until recently.
+Results of Ball--Rivoal type \cite{BallRivoal01,RivoalZudilin2003} show that many numbers in a family are irrational and do not single out
+one of them. The work of Kumar and Tosi \cite{KumarTosi26} on real characters is the latest of this kind. In 2024 Calegari, Dimitrov and
+Tang \cite{CDT2024} proved that $1$, $\pi^2$ and $\Lt$ are linearly independent over $\Q$. It follows that $\psi'(a/b)$ is irrational
+for $b=3$ and $b=6$. In \cite{CDT2025} they deduced the measure $24781$ for every nontrivial combination of $\Lt$ and
+$\pi^2$. In October 2026 OpenAI \cite{OpenAI2026} proved that $G$ is irrational. The paper \cite{Litsey2026} gives
+a measure for $G$. Q.~Tang \cite{Tang26} proved that $1$, $\pi^2$ and $\zeta(3)$ are linearly independent. Lai \cite{Lai2026}
+proved the same for $1$, $\zeta(3)$ and $\pi^4$, with determinants of the type introduced by Fauzan \cite{Fauzan2026}.
+
+The paper \cite{Litsey2026b} used determinants of L\"owner matrices of digamma functions at integer nodes. A L\"owner matrix
+\cite{Loewner34} is a matrix of divided differences of one function. That paper proved $\mu(\Lt)\le13.6839$ and $\mu(u\Lt+v\pi^2)\le20.6622$. It also proved that
+$\psi'(a/5)-\pi^2/6$, $\psi'(a/7)-\pi^2/6$ and $G\pm5\pi^2/48$ are irrational.
+
+Consider the numbers $u\psi'(a/5)+v\pi^2$ with $u\ne0$ in Theorem~\ref{thm:fifths}. Except for the multiples of $\psi'(a/5)-\pi^2/6$, we know of no earlier proof that they are irrational. The
+sum $\psi'(\frac a5)+\psi'(1-\frac a5)$ is an algebraic multiple of $\pi^2$, but this gives no information on either term.
+For $24G\pm13\pi^2/6$ we also know of no earlier proof. The irrationality of $G$ does not imply it. We searched arXiv, Hexagon, Zenodo, GitHub and the literature cited above, up to 8 December 2026.
+
+\subsection{Comparison}
+Table~\ref{tab:compare} compares our bounds with the best earlier bounds that we know. Most of these are in preprints. A dash means that we know of
+no earlier proof of irrationality.
+
+\begin{table}[ht]
+\caption{Upper bounds for the irrationality exponent.}\label{tab:compare}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+number & previous bound & new bound\\
+\midrule
+$\Lt$ & $13.6839$ \cite{Litsey2026b} & $12.839$\\
+$\Lt\pm\pi^2/9$ & $9.4913$ \cite{Litsey2026b} & $8.649$\\
+$\Lt\pm2\pi^2/27$ & $14$ \cite{Litsey2026b} & $12.047$\\
+$\Lt\pm\pi^2/27$ & $15.359$ \cite{Litsey2026b} & $12.831$\\
+$\Lt\pm\pi^2/18$ & $17.492$ \cite{Litsey2026b} & $15.507$\\
+$\psi'(\frac16)$, $\psi'(\frac56)$ & $20.6622$ \cite{Litsey2026b} & $16.614$\\
+$u\Lt+v\pi^2$ & $20.6622$ \cite{Litsey2026b} & $16.720$\\
+$\psi'(\frac a5)-\pi^2/6$ & $23.7756$ \cite{Litsey2026b} & $15.607$\\
+$\psi'(\frac a5)-\pi^2/2$ & -- & $414.642$\\
+$4\psi'(\frac a5)-\pi^2$ & -- & $87.443$\\
+$3\psi'(\frac a5)-7\pi^2/6$ & -- & $89.342$\\
+$u\psi'(\frac a5)+v\pi^2$, $u\ne0$, $v\ne-u/6$ & -- & $669.271$\\
+$\psi'(\frac a7)-\pi^2/6$ & $1806.1719$ \cite{Litsey2026b} & $43.937$\\
+$G\pm5\pi^2/48$ & $31.1973$ \cite{Litsey2026b} & $18.856$\\
+$24G\pm13\pi^2/6$ & -- & $247.841$\\
+$u\zeta(3)+v\pi^2$, $uv\ne0$ & $335.20$ \cite{Litsey2026b} & $149.965$\\
+$u\zeta(3)+v\pi^4$, $v\ne0$ & $27.49$ \cite{Litsey2026d} & $53.661$\\
+$\pi^2$ & $4.532870$ \cite{DavidsonZ2} & $5.895$\\
+$\zeta(3)$ & $4.612067$ \cite{DavidsonRaja26} & $5.654$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The new ideas}\label{ssec:ideas}
+Let $F$ be a rational combination of functions $\psi(z+a)$ with rational $a$. Evaluate $F$ at integer nodes. The divided differences at distinct nodes are
+rational. The derivatives at the nodes are rational translates of one number $\xi=F'(0)$. A L\"owner matrix with some
+repeated nodes therefore has a determinant that is a polynomial in $\xi$ with rational coefficients. To obtain a measure
+one needs three things. The common denominator of the coefficients must be bounded. The polynomial must be small on a
+neighbourhood of $\xi$. It must not vanish at the rational number that approximates $\xi$. We add the following to this method.
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{The poles move.} The poles of $\psi(z+a)$ lie on the progression $-a,-a-1,\dots$. We replace $a$ by $a+G_a$,
+where the integer $G_a$ is proportional to the size of the matrix. The ratio may be different for each progression. The number $\xi$ changes by a
+rational number only. The denominators and the size of the determinant change, and the ratios can be optimized. In this respect the ratios are similar to the parameters of Rhin and Viola. The independent lengths of the factorial windows in recent work of Davidson and Raja \cite{DavidsonRaja26} play a similar role.
+\item \emph{The denominators are bounded by a closed formula.} For a prime $p$ the matrix splits modulo $p$ into small blocks, one for each
+residue class. The blocks have rational entries which do not depend on $p$ except through its class. Their left and right
+kernels give a lower bound for the power of $p$ that divides the determinant. Summed over the primes, the bound
+becomes an integral of a piecewise linear function. It is a rational number.
+\item \emph{The size is bounded by an energy problem.} The determinant is at most the partition function of a system of
+charges in the plane with a logarithmic interaction. Some charges lie on a contour. The others are confined to lattice sites. The sites are the repeated nodes and the poles between the contour and the starting points of the progressions. The estimate holds up to a factor $e^{o(r^2)}$, where $r$ is the number of repeated nodes.
+\item \emph{An algebraic curve solves the energy problem.} The curve gives both the measure and the contour. The argument is topological. It follows the level
+lines of one harmonic function and does not subdivide the contour. The decay rate is a finite
+combination of integrals on the curve.
+\end{enumerate}
+
+The bounds in (2) and (3) are one-sided. We prove that the denominators are at most the stated size and that
+the decay rate is at least the stated rate. We do not prove that either is sharp. The rate and the curve are determined by
+algebraic equations and by integrals of algebraic functions. The integrals are evaluated numerically, with proved error bounds.
+
+\subsection{Organization}
+Section~\ref{sec:construction} defines the determinants. Section~\ref{sec:nv} proves that they do not vanish and deduces
+measures. Section~\ref{sec:content} bounds the denominators. Section~\ref{sec:energy} proves the energy bound in general.
+Section~\ref{sec:det} applies it to the determinants and Section~\ref{sec:curve} constructs the curve. Section~\ref{sec:data}
+contains the data and proves the four theorems. Section~\ref{sec:lean} describes the formal verification. The numbers
+$\Lt\pm\pi^2/9$ serve as an example throughout. Appendix~\ref{app:curves} contains the numerical data of the curves, and Appendix~\ref{app:content} those of the content constants.
+
+\subsection*{Notation}
+For a finite signed measure $\sigma$ of compact support, $U^\sigma(z)=\int\log\frac1{|z-t|}\,d\sigma(t)$ is its logarithmic potential and
+$\En(\sigma)=\int U^\sigma\,d\sigma$ is its energy. We write $x_+=\max(x,0)$, and $\C_+$ for the open upper half-plane.
+
+\section{The construction}\label{sec:construction}
+
+\subsection{Configurations}\label{ssec:config}
+A \emph{configuration} consists of the following data.
+\begin{itemize}[leftmargin=*]
+\item Finitely many triples $(a_j,h_j,c_j)$ with $a_j\in\Q\cap(0,1]$, an integer $h_j\ge1$ and $c_j\in\Q\setminus\{0\}$. The pairs $(a_j,h_j)$
+ are distinct, and
+ \begin{equation}\label{eq:balance}
+ \sum_{h_j=1}c_j=0 .
+ \end{equation}
+\item For each number $a$ among the $a_j$, a rational number $g_a\ge0$.
+\item A rational number $\alpha>0$.
+\end{itemize}
+We call $d_a=\max\{h_j:a_j=a\}$ the \emph{multiplicity} of $a$, and we put $d=\sum_ad_a$. Let $r$ be a positive integer such that $m=\alpha r$ and the numbers $G_a=g_ar$ are integers. Such $r$ are the multiples of a
+fixed integer, and we write $r\to\infty$ for a limit through them. Put
+\begin{gather*}
+ s_j=a_j+G_{a_j},\qquad
+ \varphi(z)=\sum_j\frac{c_j}{(z+s_j)^{h_j}},\\
+ F(z)=\sum_j\frac{(-1)^{h_j-1}c_j}{(h_j-1)!}\,\psi^{(h_j-1)}(z+s_j).
+\end{gather*}
+From $\psi(z+1)-\psi(z)=1/z$ we get $F(z+1)-F(z)=\varphi(z)$. The poles of $F$ are the numbers $-a_j-k$ with $k\ge G_{a_j}$. If all $g_a$ are zero they do not depend on $r$. This is the case
+of \cite{Litsey2026b}. In general the poles recede from the nodes linearly in $r$, with one speed $g_a$ for each residue class $a+\Z$. This is what we mean by \emph{moving
+poles}.
+
+The number attached to the configuration does not depend on the speeds. It is
+\begin{equation}\label{eq:xi}
+ \xi=\sum_jh_jc_j\,\zeta(h_j+1,a_j),\qquad \zeta(h,a)=\sum_{n\ge0}\frac1{(n+a)^h}.
+\end{equation}
+When all $h_j=1$ this is $\sum_jc_j\psi'(a_j)$. Since $F'(0)=\sum_jh_jc_j\zeta(h_j+1,s_j)$, the difference $\xi-F'(0)$ is rational.
+
+\subsection{The determinants}
+The \emph{common nodes} are $\com=\{0,1,\dots,r-1\}$. The row and column nodes are
+\[
+ \rows=\com\cup\{r,r+2,\dots,r+2m-2\},\qquad \cols=\com\cup\{r+1,r+3,\dots,r+2m-1\}.
+\]
+Both have $N=r+m$ elements, and $\rows\cup\cols=\{0,\dots,r+2m-1\}$. Define for integers $t\ge0$
+\begin{equation}\label{eq:fe}
+ f(t)=\sum_{k=0}^{t-1}\varphi(k),\qquad
+ e(t)=\sum_jh_jc_j\sum_{k=0}^{G_{a_j}+t-1}\frac1{(a_j+k)^{h_j+1}} .
+\end{equation}
+These are rational numbers, and $F(t)-F(0)=f(t)$, $F'(t)=\xi-e(t)$. Let $\Lw(X)$ be the matrix with rows in $\rows$, columns in $\cols$ and entries
+\[
+ \Lw(X)_{t,u}=\frac{f(u)-f(t)}{u-t}\quad(t\ne u),\qquad \Lw(X)_{t,t}=X-e(t)\quad(t\in\com).
+\]
+For $I\subset\com$ let $\Lw_I(X)$ be the matrix without the rows and the columns in $I$. Put
+\[
+ P_I(X)=P_{r,I}(X)=\det\Lw_I(X)\in\Q[X].
+\]
+The variable occurs only at the common nodes, so $\deg P_I\le r$. At $X=\xi$ the matrix is the L\"owner matrix of $F$, with the derivative of
+$F$ at the repeated nodes. We use only the polynomials with $|I|\le d/2$.
+
+\subsection{Example}\label{ssec:ex}
+The example has two simple poles, with $(a_j,h_j,c_j)=(\frac13,1,1)$ and $(1,1,-1)$. Then
+\[
+ \xi=\psi'(\tfrac13)-\psi'(1)=\tfrac92\bigl(\Lt+\tfrac{\pi^2}9\bigr).
+\]
+With $\frac23$ in place of $\frac13$ we get $-\frac92(\Lt-\frac{\pi^2}9)$. We take $g_{1/3}=0$, $g_1=\frac{59}{232}$ and $\alpha=\frac{26}{255}$. The admissible $r$ are the multiples of $59160$.
+Only the progression $-1,-2,\dots$ moves. For $r=59160$ the function is $F(z)=\psi(z+\frac13)-\psi(z+15046)$. The matrix has size $65192$, and $59160$ of its nodes are common.
+
+\section{Nonvanishing and the deduction of measures}\label{sec:nv}
+
+\subsection{Nonvanishing}
+The polynomials with few deleted nodes do not vanish simultaneously at any real number.
+
+\begin{theorem}\label{thm:nv}
+Let $r\ge d$. For every real $x$ there is a set $I\subset\com$ with $|I|\le d/2$ and $P_I(x)\ne0$.
+\end{theorem}
+
+\begin{proof}
+Write $f'(t)=x-e(t)$. By \eqref{eq:fe} we have $f(t+1)-f(t)=\varphi(t)$ and $f'(t+1)-f'(t)=\varphi'(t)$. Let $\varphi=R/T$ in
+lowest terms. The denominator $T$ has degree $d$, and $\deg R\le d-2$ by \eqref{eq:balance}. The function $\varphi$ has
+exactly one pole in each class $-a+\Z$, because all the orders at $a$ are moved by the same $G_a$.
+
+\emph{Step 1. The kernel.} Let $\mathcal S$ be the space of pairs $(B,C)$ of real polynomials of degree at most $N-1$ such that
+\begin{equation}\label{eq:hermite}
+ C(t)=f(t)B(t)\ (t\in\rows\cup\cols),\qquad C'(t)=f(t)B'(t)+f'(t)B(t)\ (t\in\com).
+\end{equation}
+Let $\omega_\cols(z)=\prod_{u\in\cols}(z-u)$, and let $v$ be a vector in the right kernel of $\Lw(x)$. Put
+$B=\sum_uv_u\omega_\cols/(z-u)$ and $C=\sum_uv_uf(u)\omega_\cols/(z-u)$. The first equation in \eqref{eq:hermite} holds at $t\in\cols$ by definition. The
+remaining equations say exactly that $\Lw(x)v=0$. Since $B(u)=v_u\omega_\cols'(u)$ for $u\in\cols$, this identifies the right kernel with $\mathcal S$. In the same
+way the left kernel is identified with $\mathcal S$, with $\rows$ in place of $\cols$. Let $\ell=\dim\mathcal S$ be the corank of $\Lw(x)$.
+
+If $\ell=0$ take $I=\varnothing$. Suppose $\ell\ge1$. Given two pairs in $\mathcal S$, the polynomial $BC_*-B_*C$ has degree
+at most $2N-2$. It vanishes on $\rows\cup\cols$, doubly on $\com$. This makes $(r+2m)+r=2N$ zeros, so it is zero. Hence all pairs in $\mathcal S$ are polynomial
+multiples of one coprime pair $(B_0,C_0)$. The set of multipliers $s$ with $s(B_0,C_0)\in\mathcal S$ is given by divisibility by one
+polynomial $s_0$ and by a bound for the degree. Consequently there is $(B_1,C_1)\in\mathcal S$ such that
+\begin{equation}\label{eq:S}
+ \mathcal S=\{(sB_1,sC_1):\deg s\le\ell-1\},\qquad \deg B_1,\ \deg C_1\le N-\ell .
+\end{equation}
+
+\emph{Step 2. $\ell\le d/2$.} Consider
+\[
+ \Omega(z)=T(z)\bigl(C_1(z+1)B_1(z)-C_1(z)B_1(z+1)\bigr)-R(z)B_1(z)B_1(z+1).
+\]
+By \eqref{eq:hermite} it vanishes at $0,1,\dots,r+2m-2$. At $t=0,\dots,r-2$ both $t$ and $t+1$ are common, and the second equation in \eqref{eq:hermite}
+shows that the zero is double. Thus $\Omega$ has at least $2N-2$ zeros. In the
+difference $C_1(z+1)B_1(z)-C_1(z)B_1(z+1)$ the two highest possible coefficients cancel. Hence $\deg\Omega\le2(N-\ell)-2+d$. If
+$2\ell>d$ then $\Omega=0$, and the rational function $g=C_1/B_1$ satisfies $g(z+1)-g(z)=\varphi(z)$. This is impossible. If $g$ has a pole in a class modulo $\Z$, then
+$g(z+1)-g(z)$ has at least two poles in this class, and $\varphi$ has only one in each class where it has any.
+
+\emph{Step 3. The deleted minors.} The minor of $\Lw(x)$ without the rows and columns in $I$, $|I|=\ell$, is a nonzero constant
+times $\det(v^{(b)}_i)\det(w^{(b)}_i)$, where $i\in I$ and $v^{(b)}$, $w^{(b)}$ run over bases of the right and the left kernel. With the bases
+given by $s=z^b$ in \eqref{eq:S}, each of the two determinants is $\prod_{i\in I}B_1(i)$ times a Vandermonde determinant and a nonzero factor. So it suffices that
+$B_1(i)\ne0$ for at least $\ell$ common nodes $i$. Suppose not. Then $B_1$ and $C_1$ vanish on a set $Y$ of at least
+$r-\ell+1$ common nodes. Divide both by $\prod_{i\in Y}(z-i)$. The quotients $B_2$, $C_2$ have degree at most $m-1$, and
+\eqref{eq:hermite} implies $C_2=fB_2$ on $\rows\cup\cols$. The polynomial $\Omega$ formed with $B_2,C_2$ has at least $r+2m-1$ zeros and degree at most $2m-4+d$. So it
+is zero, which is impossible as before.
+\end{proof}
+
+\subsection{Measures}
+A bound for the denominators and a bound for the size of the polynomials give a measure as follows.
+
+\begin{theorem}\label{thm:deduction}
+Let $\xi$ be the number \eqref{eq:xi} of a configuration. Suppose there are real numbers $\Lambda$, $D$ and $\rho>0$ with $D>\Lambda$ and the following two
+properties for each $\varepsilon>0$ and all large $r$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item There is an integer $c_r$ with $1\le c_r\le e^{(\Lambda+\varepsilon)r^2}$ such that $c_rP_I\in\Z[X]$ for all $I\subset\com$ with $|I|\le d/2$.
+\item We have $|P_I(x)|\le e^{-(D-\varepsilon)r^2}$ for these $I$ and for all real $x$ with $|x-\xi|\le e^{-\rho r}$.
+\end{enumerate}
+Then $\mu(\xi)\le\rho/(D-\Lambda)$.
+\end{theorem}
+
+\begin{proof}
+Let $\mu>\rho/(D-\Lambda)$, and choose $\varepsilon>0$ with $\mu>\rho/(D-\Lambda-3\varepsilon)$. Let $q$ be large, and let $r$ be the least admissible integer with
+$r>\log q/(D-\Lambda-3\varepsilon)$. Admissible integers have bounded gaps, so $\rho r\le\mu\log q$. Suppose
+$|\xi-p/q|\le q^{-\mu}\le e^{-\rho r}$. Take $I$ from Theorem~\ref{thm:nv} with $x=p/q$. The integer $q^rc_rP_I(p/q)$ is not zero. By (a) and (b)
+we get $1\le q^re^{-(D-\Lambda-2\varepsilon)r^2}$. Hence $\log q\ge(D-\Lambda-2\varepsilon)r$, which contradicts the choice of $r$.
+\end{proof}
+
+The content constant $\Lambda$ is found in Section~\ref{sec:content}. The numbers $D$ and $\rho$ are found in Sections~\ref{sec:energy}--\ref{sec:curve}. The radius $\rho$ may be chosen, and $D$ depends on it.
+In the example $\Lambda=3.08703\ldots$, $D=4.0135$ and $\rho=8.0129$.
+
+\section{The denominators}\label{sec:content}
+
+Fix a configuration. We bound from below the $p$-adic valuation of the coefficients of $P_I$, for each prime $p$ of size comparable to $r$. For a polynomial, $v_p$ denotes the minimum of the valuations of its
+coefficients. This is the Gauss valuation, and it extends to $\Q(X)$. Let
+\[
+ H=\max_jh_j,\qquad h=H+1 .
+\]
+
+\subsection{The leading terms at a prime}\label{ssec:digits}
+Let $x_*>0$ be fixed and let $p\ge x_*r$ be a prime. We take $r$ large. Then $p$ is odd and divides neither the numerator nor the denominator of any $a_j$ or
+$c_j$. Moreover $p^2$ exceeds all nodes and all numerators of the numbers $a_j+k$ that occur in \eqref{eq:fe}. In the rest of this section we also exclude finitely many primes that depend
+only on the configuration and $x_*$.
+
+For $a=A/q$ in lowest terms let $\vartheta_a\in(0,1]$ be the rational number $B/q$ with $pB\equiv A\pmod q$. It depends only on the class of $p$ modulo $q$.
+The numbers $a+k$, $k\ge0$, with numerator divisible by $p$ are the numbers $p\theta$ with
+$\theta\in\vartheta_a+\Z_{\ge0}$ and $p\theta\ge a$. For such $\theta$ within our range $\theta$ is a $p$-adic unit. For $1\le i\le H$ put
+\begin{align*}
+ V_i(t)&=\sum_{h_j=i}c_j\sum_\theta\theta^{-i}, && a_j+G_{a_j}\le p\theta<a_j+G_{a_j}+t,\\
+ E_i(t)&=\sum_{h_j=i}i\,c_j\sum_\theta\theta^{-i-1}, && 0<p\theta<a_j+G_{a_j}+t,
+\end{align*}
+where $\theta\in\vartheta_{a_j}+\Z_{\ge0}$. The definition \eqref{eq:fe} gives
+\begin{equation}\label{eq:digits}
+ f(t)\in\sum_{i=1}^Hp^{-i}V_i(t)+\Z_{(p)},\qquad e(t)\in\sum_{i=1}^Hp^{-i-1}E_i(t)+\Z_{(p)} .
+\end{equation}
+There are finitely many possible values of $\theta$, because $p\ge x_*r$. Thus the $V_i(t)$ and $E_i(t)$ lie in a finite set of rational numbers which depends only on the class of $p$ and on $x_*$. We exclude the primes that
+divide numerators or denominators of the nonzero numbers formed from them below.
+
+For a residue class $\omega$ modulo $p$ let $\rows_\omega$ and $\cols_\omega$ be the nodes in $\rows\setminus I$ and $\cols\setminus I$ in the class $\omega$. Let $B_\omega$ be the
+rational matrix with rows $\rows_\omega$, columns $\cols_\omega$ and entries
+\begin{equation}\label{eq:block}
+ (B_\omega)_{t,u}=\frac{V_H(u)-V_H(t)}{(u-t)/p}\quad(t\ne u),\qquad (B_\omega)_{t,t}=-E_H(t).
+\end{equation}
+The size of $B_\omega$ is bounded, because a class contains at most $(1+2\alpha)/x_*+1$ nodes. By \eqref{eq:digits}, the matrix $p^h\Lw_I(X)$ has entries in $\Z_{(p)}[X]$.
+Modulo $p$ it is the direct sum of the blocks $B_\omega$. Indeed if $t\not\equiv u$ then the entry $(f(u)-f(t))/(u-t)$ has valuation at least $-H$.
+
+\subsection{The bound from the kernels}
+Let $K_\omega$ and $K_\omega'$ be the right and the left kernel of $B_\omega$ over $\Q$. For $\lambda\in\Q$ let
+\begin{align*}
+ K_\omega(\lambda)&=\Bigl\{x\in K_\omega:\sum_u(V_H(u)-\lambda)x_u=0\Bigr\},\\
+ K_\omega(\infty)&=\Bigl\{x\in K_\omega:\sum_ux_u=0\Bigr\},
+\end{align*}
+and define $K'_\omega(\lambda)\subset K'_\omega$ by the same equations. Put $N'=N-|I|$. We say that a pole is \emph{reached} if it occurs in one of the sums $V_i(t)$, $E_i(t)$ for a node $t$. If the poles of order $H$ are not reached, we replace $H$ by the largest order of a pole that is reached, or by $1$ if no pole is reached, and put $h=H+1$. The statements above remain true.
+
+\begin{theorem}\label{thm:kernel}
+Let $\lambda\in\Q\cup\{\infty\}$. The following bounds hold for every prime $p$ outside a finite set, which may depend on $\lambda$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $v_p(P_I)\ge-hN'+\sum_\omega\dim K_\omega$.
+\item If all the poles that are reached are simple, then
+\[
+ v_p(P_I)\ge-2N'+\sum_\omega\bigl(\dim K_\omega(\lambda)+\dim K'_\omega(\lambda)\bigr).
+\]
+\item In general
+\[
+ v_p(P_I)\ge-hN'+\sum_\omega\max\bigl(\dim K_\omega(\lambda),\dim K'_\omega(\lambda)\bigr).
+\]
+Here the maximum may be replaced by the sum for a class which consists of one common node $t$, if $E_i(t)=0$ for all $i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $A=p^h\Lw_I(X)$. Since $p$ is not exceptional, each of the spaces above has a basis of vectors over $\Z_{(p)}$ that stays linearly independent modulo $p$ and extends to
+a basis of the lattice. A change of basis over $\Z_{(p)}$ changes $\det A$ by a unit. If basis vectors of the $K_\omega$ are among the new columns, these columns are divisible by $p$. This proves (i).
+
+For the other parts use a basis with the vectors of $K_\omega(\lambda)$ for the columns and a basis with those of $K_\omega'(\lambda)$ for the rows. Call these rows and columns special. All
+entries in special rows or columns are divisible by $p$. We claim that an entry in a special row $y\in K_\omega'(\lambda)$ and a special column $x\in K_{\omega'}(\lambda)$ is divisible by
+$p^2$, provided that $\omega\ne\omega'$ or that all the poles that are reached are simple. Given the claim, divide the special rows and the special columns by $p$. In the case (ii) the matrix stays integral, and (ii) follows. For (iii) we divide in each class only the larger of the two special families. Then the matrix also stays integral. If the class consists of one node $t$ with $E_i(t)=0$ for all $i$, the block is the single entry $p^h(X-e(t))$. It is divisible by $p^2$, and we may divide both its row and its column. These are special exactly when $V_H(t)=\lambda$. Otherwise both dimensions are zero.
+
+\emph{Different classes.} Let $\omega\ne\omega'$. Modulo $p^2$ the entry of $A$ at $t\in\rows_\omega$, $u\in\cols_{\omega'}$ is $p(V_H(u)-V_H(t))/(\omega'-\omega)$. Therefore the new entry is
+\[
+ \frac p{\omega'-\omega}\Bigl(\sum_ty_t\sum_uV_H(u)x_u-\sum_ty_tV_H(t)\sum_ux_u\Bigr)\pmod{p^2}.
+\]
+For $\lambda\in\Q$ we have $\sum_uV_H(u)x_u=\lambda\sum_ux_u$ and $\sum_tV_H(t)y_t=\lambda\sum_ty_t$. For $\lambda=\infty$ we have $\sum_ux_u=\sum_ty_t=0$. In both cases the new entry is zero.
+
+\emph{The same class.} Let all the poles that are reached be simple, so $H=1$. Let $A_\omega$ be the block of $A$ in the class $\omega$. We first show
+\begin{equation}\label{eq:secondorder}
+ A_\omega\equiv B_\omega\pmod{p^2},
+\end{equation}
+where $B_\omega$ is the rational matrix \eqref{eq:block}. On the diagonal $p^2(X-e(t))\equiv-E_1(t)$ by \eqref{eq:digits}, because the terms of $e(t)$ without $p$ in the denominator are multiplied by $p^2$. Off the diagonal let $t<u$ be two nodes of the class. Then $u-t$ is a multiple of $p$. The numbers $k$ with $t\le k<u$ form whole periods modulo $p$. So a pole of each progression is reached, and by assumption all the poles of the configuration are simple. The difference $f(u)-f(t)$ is the sum of $c_j/(a_j+G_{a_j}+k)$ over $j$ and $t\le k<u$. The terms with numerator divisible by $p$ contribute exactly $p^{-1}(V_1(u)-V_1(t))$. For fixed $j$, in each period, the other numbers
+$a_j+G_{a_j}+k$ take every nonzero residue modulo $p$ once. The inverses of all nonzero residues add up to zero, since $p>2$. So $f(u)-f(t)\equiv p^{-1}(V_1(u)-V_1(t))$ modulo
+$p$. We multiply by $p^2/(u-t)$, which has valuation $1$, and obtain \eqref{eq:secondorder}.
+
+Let $y\in K'_\omega$ and $x\in K_\omega$ have entries in $\Z_{(p)}$. Then $y^{\mathsf T}A_\omega x\equiv y^{\mathsf T}B_\omega x=0$ modulo $p^2$. This proves the claim.
+\end{proof}
+
+\begin{remark}\label{rem:modp}
+In the same class it suffices that $y$ and $x$ lie in the kernels modulo $p$. Indeed there is a rational matrix $B_\omega^-$ with $B_\omega B_\omega^-B_\omega=B_\omega$. It is $p$-integral after the exclusion of finitely many primes. Then
+\[
+ y^{\mathsf T}B_\omega x=(y^{\mathsf T}B_\omega)\,B_\omega^-\,(B_\omega x)\equiv0\pmod{p^2},
+\]
+because both factors in parentheses are divisible by $p$. The formal proof uses the theorem in this form.
+\end{remark}
+
+\subsection{Multiple poles}\label{ssec:multiple}
+For multiple poles the bounds of Theorem~\ref{thm:kernel} can be improved. We use this for the numbers with $\zeta(3)$. The first improvement uses the entries one by one.
+
+\begin{proposition}\label{prop:assign}
+For $t\ne u$ let $\tau(t,u)$ be the largest $i$ with $V_i(t)\ne V_i(u)$, or $0$ if there is none, increased by $1$ if $t\equiv u\pmod p$. Let $\tau(t,t)$ be the largest $i+1$ with $E_i(t)\ne0$, or $0$. If
+$\phi$ and $\phi'$ are nonnegative functions on $\rows\setminus I$ and $\cols\setminus I$ with $\phi(t)+\phi'(u)\ge \tau(t,u)$ for all $t,u$, then $v_p(P_I)\ge-\sum_t\phi(t)-\sum_u\phi'(u)$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:digits} the entry at $(t,u)$ has valuation at least $-\tau(t,u)$. Each term in the expansion of the determinant has valuation at least
+$-\sum\phi-\sum\phi'$.
+\end{proof}
+
+The second improvement first eliminates a large part of the matrix. Suppose that $H\ge2$, that $d_1=H$ and that $d_a<H$ for $a\ne1$. We use the coordinate $w=t+G_1$. In it the poles of order $H$ that involve $p$ occur at $w=p,2p,\dots$. So $V_H$ and
+$E_H$ depend only on the period $j=\lfloor w/p\rfloor$. They are $c\sum_{i\le j}i^{-H}$ and $Hc\sum_{i\le j}i^{-H-1}$, up to a constant in $V_H$. The functions $f$ and $e$ extend to $-G_1\le t<0$ by the recurrences $f(t+1)-f(t)=\varphi(t)$ and $e(t+1)-e(t)=-\varphi'(t)$. We allow such
+\emph{virtual} nodes. Let $\epsilon\in\{0,1\}$ and
+\[
+ M_{w,w'}=p\,\frac{s(w')-s(w)}{w'-w}\ (w\ne w'),\qquad M_{w,w}=-p^he(w-G_1)+p^\epsilon X,
+\]
+where $s(w)=p^Hf(w-G_1)$.
+If $v$ is the Gauss valuation of the minor of $M$ with rows $\rows\setminus I$ and columns $\cols\setminus I$, then
+\begin{equation}\label{eq:probe}
+ v_p(P_I)\ge v-hN',
+\end{equation}
+because this minor is $p^{hN'}P_I(p^{\epsilon-h}X)$ and $\epsilon\le h$.
+
+A \emph{pivot} is given by two sets $J,J'$ of periods with the same number of elements. Its rows $\Pi_{\rm r}$ and columns $\Pi_{\rm c}$ are the labels $w=jp+\omega$. For the residues $\omega$ of one
+parity the rows have $j\in J$ and the columns have $j\in J'$, and for the other parity the roles are exchanged. Let $\bar B$ be the block
+with rows $J$, columns $J'$, off-diagonal entries $(V_H(j')-V_H(j))/(j'-j)$ and diagonal entries $-E_H(j)+(1-\epsilon)X$. The pivot is \emph{admissible} if $\bar B$ is invertible over $\F_p(X)$.
+
+Enlarge the matrix of the minor by the rows and columns of the pivot. For each pivot column outside $\cols\setminus I$ add a row with a single entry $1$ in this column. For each pivot row outside $\rows\setminus I$ add a column with a
+single entry $1$ in this row. The determinant changes by a sign. Let $S$ be the Schur complement of the pivot in the enlarged matrix. Its rows are labelled by the remaining rows and the added rows, and similarly for its columns. Let $N_S$ be its size. Let $\gamma_w=(1,s(w))$ for an ordinary label and $\gamma=0$ for an added one. For a row label $a$ in the class $\omega$ put
+\[
+ g_a=\gamma_a-b_aB_\omega^{-1}\gamma_\omega\pmod{p^2}.
+\]
+Here $B_\omega$ is the part of the pivot in the class $\omega$, and $b_a$ is the part of the row $a$ in this class. The rows of the array $\gamma_\omega$ are the $\gamma_w$ of the pivot rows in this class. Define $g_b$ for column labels with the transposed
+matrices. For two vectors write $g\wedge g'=g_1g_2'-g_2g_1'$.
+
+\begin{theorem}\label{thm:pivot}
+Let the pivot be admissible. For a row label $a$ and a column label $b$ of $S$ let
+\[
+ \nu(a,b)=\begin{cases}
+ 1+\min(2,v_p(g_a\wedge g_b)),&\text{different classes modulo }p,\\
+ \min(2,v_p(g_a\wedge g_b)),&\text{the same class, different nodes},\\
+ 0,&\text{the same node.}\end{cases}
+\]
+In the last two cases $\nu(a,b)$ may be replaced by $\max(1,\nu(a,b))$ if the entry $S_{a,b}$ vanishes modulo $p$. If $\phi,\phi'\ge0$ are integer functions on the row and column labels of $S$ with $\phi(a)+\phi'(b)\ge h-\nu(a,b)$, then
+\[
+ v_p(P_I)\ge-h(N'-N_S)-\sum_a\phi(a)-\sum_b\phi'(b).
+\]
+\end{theorem}
+
+\begin{proof}
+The pivot is $p$-integral, and modulo $p$ it is the direct sum of blocks $\bar B$ and $\bar B^{\mathsf T}$. So its determinant is a unit. The minor equals $\pm$ this determinant times $\det S$. By
+\eqref{eq:probe} it suffices that $v(S_{a,b})\ge\nu(a,b)$. Indeed each term in the expansion of $\det S$ then has valuation at least $hN_S-\sum\phi-\sum\phi'$.
+
+Let $J_0=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$. The matrix $M$ satisfies $(w'-w)M_{w,w'}=p\,\gamma_wJ_0\gamma_{w'}^{\mathsf T}$, also for $w=w'$. The added rows and columns satisfy this identity with $\gamma=0$. Elimination preserves such an identity. Let $Y$ be the solution of $\Pi Y=\gamma_{\Pi_{\rm r}}$, where $\Pi$ is the pivot, and for a row
+label $a$ put $\hat g_a=\gamma_a-M_{a,\Pi_{\rm c}}Y$. Define $\hat g_b$ for columns by the transposed equations. Then
+\[
+ (w_b-w_a)S_{a,b}=p\,\hat g_aJ_0\hat g_b^{\mathsf T}.
+\]
+It remains to compare $\hat g_a$ with $g_a$ modulo $p^2$. We show that they differ by a unit factor $1+p\delta$, where $\delta$ depends only on the class of $a$. Write $Y_\omega$ for the part of $Y$ in the class $\omega$. Modulo $p^2$ the equation for $Y$ is
+\[
+ B_\omega Y_\omega+p\,\bar\gamma_\omega J_0\sum_{\omega'\ne\omega}\frac{\Omega_{\omega'}}{\omega'-\omega}=\gamma_\omega,\qquad
+ \Omega_{\omega'}=\bar\gamma_{\omega'}^{\mathsf T}\bar B_{\omega'}^{-1}\bar\gamma_{\omega'} .
+\]
+In $\Omega_{\omega'}$ the left array is indexed by the pivot columns and the right array by the pivot rows. Modulo $p$ the generators $\gamma$ depend only on the period. Hence $\Omega_{\omega'}$ is one of two $2\times2$ matrices, according to the parity of $\omega'$. They are transposes of each
+other, because the two orientations have transposed blocks. The symmetric part is the same for all $\omega'$, and it drops out since $\sum_{\omega'\ne\omega}(\omega'-\omega)^{-1}\equiv0$. The antisymmetric part is a multiple of $J_0$. As $J_0^2=-1$, the sum
+contributes $-p\delta_\omega\bar\gamma_\omega$ for a scalar $\delta_\omega$, and $Y_\omega=(1+p\delta_\omega)B_\omega^{-1}\gamma_\omega$. The same sum occurs in $M_{a,\Pi_{\rm c}}Y$, with $\gamma_a$ in place of
+$\gamma_\omega$. Therefore $\hat g_a=(1+p\delta_\omega)g_a$ modulo $p^2$.
+
+For different classes $w_b-w_a$ is a unit. For the same class and different nodes it has valuation $1$. This proves $v(S_{a,b})\ge\nu(a,b)$.
+\end{proof}
+
+If $J=J'$ and $\epsilon=0$ the determinant of $\bar B$ is a monic polynomial in $X$, so the pivot is admissible. For $H=2$ we also use pivots whose sets $J$ and $J'$ consist of common periods
+$0,\dots,k-1$ followed by $2l$ further periods, which belong alternately to $J$ and to $J'$.
+
+\begin{lemma}\label{lem:alt}
+Let $H=2$ and $\epsilon=0$. These pivots are admissible.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $X^k$ in $\det\bar B$ is the determinant of the block of the last $2l$ periods. Its entries are $(V(j')-V(j))/(j'-j)$ with $V(j)=c\sum_{i\le j}i^{-2}$. Suppose that this block has a kernel over $\Q$. As in Step 1 of the proof of Theorem~\ref{thm:nv} there are
+polynomials $B\ne0$ and $C$ of degree at most $l-1$ with $C=VB$ at the $2l$ consecutive integers $j$. The polynomial
+\[
+ (z+1)^2\bigl(C(z+1)B(z)-C(z)B(z+1)\bigr)-c\,B(z)B(z+1)
+\]
+has degree at most $2l-2$ and at least $2l-1$ zeros. So it is zero, and $g=C/B$ satisfies $g(z+1)-g(z)=c/(z+1)^2$. No rational function has this property. Therefore the determinant is a nonzero rational number. There are finitely many such numbers, and we exclude the primes that divide them.
+\end{proof}
+
+\subsection{The content constant}\label{ssec:Lambda}
+The bounds above are combined by the prime number theorem in arithmetic progressions \cite{Davenport}. Let $Q$ be the least common multiple of $2$ and the denominators of the $a_j$. Let $p\equiv\iota$ modulo $Q$ with $p/r\to x$. The nodes $t=yr$ are cut by the positions
+of the poles, and these are $x\theta-g_a$ in the variable $y$. Reduce $0$, $1$, $1+2\alpha$ and these positions modulo $x$. They cut the interval $(0,x)$ into smaller intervals. The \emph{type} of a residue class is the interval that contains its smallest node, together with a parity. The parity says whether the nodes after $r$ in a given period are rows or columns. All classes of one type have the same block $B_\omega$ up to $O(1)$ classes which meet $I$ or the end of an interval.
+A type of length $\ell$ contains $\frac12\ell r+O(1)$ classes of each parity. So each of the bounds above has the form
+\[
+ v_p(P_I)\ge r\,\kappa_\iota(p/r)-O(1)
+\]
+uniformly for $x_*\le p/r$ and $|I|\le d/2$. On finitely many intervals the function $\kappa_\iota$ is linear with rational coefficients. Let $\kappa_\iota$ be the maximum of these functions, or $0$ if the maximum is positive. It is zero for $x>x_{\max}=\max_a(1+2\alpha+g_a)/\vartheta_a$, when no pole is reached. Below $x_*$ we use
+the bound $v_p(P_I)\ge-hN'$ for $p^2>Cr$. For the primes with $p^2\le Cr$ we have $v_p(P_I)\ge-O(r\log r/\log p)$. These contribute $o(r^2)$.
+
+\begin{theorem}\label{thm:content}
+Put
+\begin{equation}\label{eq:Lambda}
+ \Lambda=h(1+\alpha)x_*-\frac1{\phi(Q)}\sum_{\iota\in(\Z/Q)^\times}\int_{x_*}^{x_{\max}}\kappa_\iota(x)\,dx .
+\end{equation}
+Then property \textup{(a)} of Theorem~\ref{thm:deduction} holds with this $\Lambda$. The integral is a rational number.
+\end{theorem}
+
+\begin{proof}
+The bounds are the same for all $I$ with $|I|\le d/2$, and none is positive. Let $c_r$ be the product of the powers of primes which they allow in the denominators. Then $c_rP_I$ has integer coefficients. By the prime number theorem in arithmetic
+progressions $\sum\log p$ over $p\equiv\iota$, $p/r\in[x,x']$ is $(x'-x)r/\phi(Q)+o(r)$. Summation over the intervals of linearity gives $\log c_r\le(\Lambda+o(1))r^2$.
+\end{proof}
+
+\begin{remark}\label{rem:content}
+Formula \eqref{eq:Lambda} is explicit. For given $\iota$ and $x$ the function $\kappa_\iota(x)$ is computed by linear algebra on finitely many small rational
+matrices. We prove that $e^{\Lambda r^2}$ suffices as a denominator. We do not prove that it is necessary.
+\end{remark}
+
+\subsection{Example}\label{ssec:excontent}
+In the example of \S\ref{ssec:ex} we have $H=1$, $h=2$ and $Q=6$. For $p\equiv1$ modulo $6$ we have $\vartheta_{1/3}=\frac13$ and $\vartheta_1=1$, and for $p\equiv5$ we have $\vartheta_{1/3}=\frac23$ and $\vartheta_1=1$. Take $x_*=g_1=\frac{59}{232}$. For
+$p>x_*r$ the poles of the first progression lie at the positions $y=x\vartheta_{1/3},\,x(\vartheta_{1/3}+1),\dots$, and those of the second at $y=x-g_1,\,2x-g_1,\dots$. Consider $p\equiv1$ with $x$ large. If $x\ge3(1+2\alpha)$, no pole is reached and all the numbers $V_1(t)$ and $E_1(t)$ are zero. Then each class has at most one node, its block is $(0)$ or empty, and the kernels contribute $2N$. If $\frac32(1+2\alpha)<x<3(1+2\alpha)$, only the first pole $y=x/3$ is reached. The nodes after it have $V_1=3$ and $E_1=9$, and each class still has one node when
+$x>1+2\alpha$. A common node after the pole has the block $(-9)$ and no kernel. A common node before the pole contributes $2$ with $\lambda=0$. A node $t\ge r$ gives a block with one row and no column, or the reverse. Its kernel is the line of a vector with one
+coordinate $1$, and it lies in $K(\lambda)$ for the value $\lambda$ of $V_1$ at this node. The integral over all $x$ and the mean over the two classes give
+\[
+ \Lambda=\frac{99832007843881}{32339127744000}=3.08703\ldots .
+\]
+
+\section{The energy bound}\label{sec:energy}
+
+This section does not involve the determinants. It bounds the partition function of a system of charges in the plane. The result is stated in more generality than we need in this paper, since the proof is the same.
+
+\subsection{The problem}\label{ssec:problem}
+There are finitely many \emph{species} $k$ of particles and finitely many \emph{planes} $b$. A particle of species $k$ at the point $x\in\C$ acts in the plane $b$ as a charge $c_{bk}\in\R$ at the point $\phi_{bk}(x)$. Here $\phi_{bk}$ is a
+rational function or the identity. Each plane carries a fixed signed measure $\nu_b$ with piecewise constant density on bounded real intervals. We are given masses $T_k\ge0$ and real fields $V_k$ on $\C$ of the form
+\[
+ V_k(x)=V^0_k(x)+2\sum_bc_{bk}U^{\nu_b}(\phi_{bk}(x)).
+\]
+For each $n$ there is a finite set $\Sigma_{n,k}\subset\R$ of sites with at most $C_0n$ elements. A site can hold one particle, or two if it is marked as double. There is a field $v_k$ on the sites.
+The fields $v_k$ may depend on a parameter $\rho$. Let $\Gamma_k$ be a contour, that is, a finite union of locally rectifiable paths.
+
+Let $n_k$ be nonnegative integers with $|n_k-nT_k|\le C_1$. The \emph{partition function} $Z_n$ is
+\begin{multline}\label{eq:Z}
+ e^{-n^2\sum_b\En(\nu_b)}\sum_{(S_k)}\int\prod_k\Bigl(\prod_{s\in S_k}e^{-nv_k(s)}\prod_{l}e^{-nV_k(x_{k,l})}|dx_{k,l}|\Bigr)\\
+ \times\prod_b\prod_{\{x,y\}}|\phi_b(x)-\phi_b(y)|^{2c_b(x)c_b(y)} .
+\end{multline}
+The sum is over all choices of $S_k\subset\Sigma_{n,k}$ with at most $n_k$ elements, where a double site may be chosen twice. The integral is over $n_k-|S_k|$ points $x_{k,l}\in\Gamma_k$. The last product is over all pairs of particles. We write $\phi_b(x)$ and $c_b(x)$ for the image and the charge of the particle $x$ in the plane $b$. For two particles at one double site the distance is replaced by $\epsilon_n=n^{-2/\beta}$, where $\beta>0$ is the exponent in (S4) below.
+
+\begin{definition}\label{def:solve}
+A \emph{solution} consists of finite positive measures $\sigma_k$ on $\C$ of compact support, real functions $u_k$ on $\C$, real numbers $\ell_k$ and $\delta_k$, and the contours $\Gamma_k$. Let $\tau_b=\sum_kc_{bk}(\phi_{bk})_*\sigma_k$ and
+\[
+ \Phi_k=V_k+2\sum_bc_{bk}U^{\tau_b}\circ\phi_{bk},\qquad \Phi^{\rm s}_k=v_k+2\sum_bc_{bk}U^{\tau_b}\circ\phi_{bk}.
+\]
+The following must hold.
+\begin{enumerate}[label=\textup{(S\arabic*)},leftmargin=*]
+\item $\sigma_k(\C)=T_k$.
+\item $\Delta(u_k-V_k)=-4\pi\sum_bc_{bk}\,\phi_{bk}^*\tau_b$ in the sense of distributions, and $\Phi_k-u_k\to\ell_k$ at infinity. Here $\phi^*\tau$ is the distribution $f\mapsto\int\bigl(\sum_{\phi(z)=a}f(z)-\sum_qf(q)\bigr)d\tau(a)$. The sums are over the solutions of $\phi(z)=a$ and the poles $q$ of $\phi$, with multiplicities.
+\item $u_k\ge0$ almost everywhere on $\Gamma_k$.
+\item $u_k-V_k$ is locally integrable, and continuous outside a finite set. There are $A,\beta>0$ such that every disc of radius $s$ has measure at most $As^\beta$ for each $(\phi_{bk})_*\sigma_k$. These measures have compact support.
+\item There is $\vartheta>0$ such that $e^{-\vartheta u_k}\prod_b(1+|\phi_{bk}|)^c$ is integrable on $\Gamma_k$ for every $c>0$.
+\item The images of the sites are bounded. For every $\varepsilon>0$ and all large $n$,
+ \begin{equation}\label{eq:deficit}
+ \sum_{s\in\Sigma_{n,k}}\bigl(\ell_k-\Phi^{\rm s}_k(s)\bigr)_+\le n(\delta_k+\varepsilon),
+ \end{equation}
+ where double sites are counted twice.
+\item If $c_{bk}c_{bl}<0$, then the images in the plane $b$ of $\Gamma_k\cup\Sigma_{n,k}$ and $\Gamma_l\cup\Sigma_{n,l}$ have a positive distance, bounded below independently of $n$.
+\end{enumerate}
+\end{definition}
+
+We call $\delta_k$ the \emph{deficit}. The \emph{rate} of the solution is
+\begin{equation}\label{eq:D}
+ D=\sum_kT_k\ell_k-\sum_k\delta_k-\sum_b\En(\tau_b)+\sum_b\En(\nu_b).
+\end{equation}
+
+\begin{theorem}\label{thm:energy}
+If the problem has a solution with rate $D$, then $Z_n\le e^{-(D-\varepsilon)n^2}$ for every $\varepsilon>0$ and all large $n$.
+\end{theorem}
+
+The theorem is applied in the following form, which is immediate.
+
+\begin{corollary}\label{cor:energy}
+Let $P_i$ be polynomials with a size $n(i)$, and let $\xi,\rho,c$ be real. Suppose that for every $\varepsilon>0$, all $i$ with $n=n(i)$ large, and all real $x$ with $|x-\xi|\le e^{-\rho n}$, we have
+$|P_i(x)|\le e^{(c+\varepsilon)n^2}Z_n$. Here $Z_n$ is the partition function of one of finitely many choices of the numbers $n_k$. If the problem has a
+solution of rate $D$, then $|P_i(x)|\le e^{-(D-c-\varepsilon)n^2}$ for every $\varepsilon>0$, all $i$ with $n=n(i)$ large and all real $x$ with $|x-\xi|\le e^{-\rho n}$.
+\end{corollary}
+
+\subsection{The field on the contour}
+The conditions (S2) and (S4) determine the total field $\Phi_k$.
+
+\begin{lemma}\label{lem:liouville}
+For each $k$ we have $\Phi_k=\ell_k+u_k$ outside a finite set.
+\end{lemma}
+
+\begin{proof}
+Put $g=\Phi_k-u_k=-(u_k-V_k)+2\sum_bc_{bk}U^{\tau_b}\circ\phi_{bk}$. By (S4) each potential is locally integrable, and continuous away from the poles of $\phi_{bk}$. Let $\phi$ be a nonconstant rational function and $a\in\C$. Up to a constant, $\log|\phi(z)-a|$ is the sum of $\log|z-y|$ over the zeros
+$y$ of $\phi-a$ minus the same sum over the poles. Since $\Delta\log|z|=2\pi\delta_0$, we get $\Delta(U^{\tau}\circ\phi)=-2\pi\phi^*\tau$. The multiple zeros of $\phi-a$ occur for finitely many $a$ only, and these have measure zero by (S4). So (S2) gives $\Delta g=0$. By Weyl's lemma $g$ is almost
+everywhere equal to a harmonic function on $\C$. This function tends to $\ell_k$ at infinity, so it is the constant $\ell_k$ by Liouville's theorem. The assertion follows by continuity.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:energy}}
+The constants in $O(\cdot)$ depend on the problem and the solution only. Consider one plane and drop the index $b$. Fix the positions of all particles in \eqref{eq:Z}. Let $x_i$ be their images in this plane and $q_i$ their charges. There are $O(n)$ of them.
+Let $\lambda_i$ be the uniform probability measure on the circle of radius $\epsilon=\epsilon_n$ about $x_i$, and $\lambda=\sum q_i\lambda_i$. For $i\ne j$
+\begin{equation}\label{eq:circles}
+ q_iq_j\log\frac1{|x_i-x_j|}\ge q_iq_j\int U^{\lambda_i}\,d\lambda_j .
+\end{equation}
+If $q_iq_j>0$, this holds because $U^{\lambda_i}(z)=\min(\log\frac1{|z-x_i|},\log\frac1\epsilon)$ is superharmonic and at most $\log\frac1{|z-x_i|}$. If $q_iq_j<0$, there is equality, since $|x_i-x_j|\ge2\epsilon$ for large $n$ by (S7). For two particles at one double site
+both sides are equal if we put $\epsilon$ for the distance. As $\En(\lambda_i)=\log\frac1\epsilon$, summation gives
+\begin{equation}\label{eq:pairs}
+ 2\sum_{i<j}q_iq_j\log\frac1{|x_i-x_j|}\ge\En(\lambda)-O(n)\log\tfrac1\epsilon=\En(\lambda)-O(n\log n).
+\end{equation}
+
+Let $\tau$ be the signed measure of the solution in this plane. The total mass $q$ of $\lambda-n\tau$ is bounded, by (S1) and because $|n_k-nT_k|\le C_1$. Let $\eta$ be the uniform probability measure on the unit circle. Then $U^\eta(z)=-\log_+|z|$ and $\En(\eta)=0$. The measure
+$\lambda-n\tau-q\eta$ has total mass zero, compact support and finite energy. So its energy is nonnegative \cite[Section~I.1]{SaffTotik}. Expanding, we find
+\[
+ \En(\lambda)\ge2n\int U^\tau\,d\lambda-n^2\En(\tau)+2q\int U^\eta\,d(\lambda-n\tau).
+\]
+The last term is at least $-O(1)\sum_i\log(2+|x_i|)-O(n)$. Let $\sigma$ be a measure that satisfies the condition on discs in (S4). The mean of $U^\sigma$ over the circle of radius $\epsilon$ about $x$ differs from $U^\sigma(x)$ by
+\[
+ \int_{|t-x|<\epsilon}\log\frac\epsilon{|t-x|}\,d\sigma(t)\le\frac{A\epsilon^\beta}\beta=O(n^{-2}).
+\]
+Hence $\int U^\tau\,d\lambda=\sum_iq_iU^\tau(x_i)+O(n^{-1})$. With \eqref{eq:pairs} we obtain
+\begin{equation}\label{eq:duality}
+ \prod_{i<j}|x_i-x_j|^{2q_iq_j}\le e^{n^2\En(\tau)+O(n\log n)}\prod_i(2+|x_i|)^{O(1)}e^{-2nq_iU^\tau(x_i)} .
+\end{equation}
+
+Multiply these inequalities over all planes and insert them in \eqref{eq:Z}. The particles decouple, and the fields become $\Phi_k$ and $\Phi^{\rm s}_k$. On the contour $\Phi_k=\ell_k+u_k$ almost everywhere by Lemma~\ref{lem:liouville}. For
+$n\ge\vartheta$, (S3) and (S5) give
+\[
+ \int_{\Gamma_k}e^{-n\Phi_k}B_k\,|dx|\le e^{-n\ell_k}\int_{\Gamma_k}e^{-\vartheta u_k}B_k\,|dx|\le C\,e^{-n\ell_k}
+\]
+with $B_k=\prod_b(2+|\phi_{bk}|)^{O(1)}$.
+A particle on a site $s$ contributes at most $C\,e^{-n\Phi^{\rm s}_k(s)}$. Therefore the species $k$ contributes at most
+\[
+ C^{n_k}e^{-nn_k\ell_k}\prod_{s}\bigl(1+Ce^{n(\ell_k-\Phi^{\rm s}_k(s))}\bigr)
+ \le\exp\Bigl(-nn_k\ell_k+n\sum_{s}(\ell_k-\Phi^{\rm s}_k(s))_++O(n)\Bigr).
+\]
+By \eqref{eq:deficit} and $|n_k-nT_k|\le C_1$ the right side is at most $\exp(-n^2(T_k\ell_k-\delta_k-\varepsilon)+O(n))$. Together with the factors $e^{n^2\En(\tau_b)}$ and $e^{-n^2\En(\nu_b)}$ this gives $Z_n\le e^{-n^2(D-O(\varepsilon))+O(n\log n)}$. \qed
+
+\section{The determinants and the energy problem}\label{sec:det}
+
+We return to the determinants of a configuration and bound them by a partition function with one species and one plane. The scale is $n=r$.
+
+\subsection{The energy problem of a configuration}\label{ssec:epconf}
+Put $b=1+2\alpha$ and $T=1+\alpha$. Let $\nu$ be the measure with density $1$ on $[0,1]$ and $\frac12$ on $[1,b]$. Its mass is $T$. It is the limiting distribution of the row nodes divided by $r$, and also of the column nodes. Fix $\rho\in\R$.
+\begin{itemize}[leftmargin=*]
+\item The charge is $1$, the map is the identity, the fixed measure is $-\nu$ and the mass is $T$.
+\item The field on the contour is $V(z)=2\pi|\Im z|-2U^\nu(z)$.
+\item The contour $\Gamma$ consists of a path $\gamma_0$ and its complex conjugate. The path starts at a point $x_0<0$ with a vertical segment, runs in $\C_+$ and ends with a vertical ray. It is locally Lipschitz.
+\item For each $a$ there are sites near the poles between the crossing $x_0$ and the starting point $-g_a$ of the progression. For every integer $k\ge0$ such that $-(a+k)/r$ lies between $-g_a$ and $x_0$, they are the $d_a$ real points $-(a+k+\eta_0q)/r$ with $q=0,\dots,d_a-1$. Here $\eta_0>0$ is a small constant such that all these points are different. The field on them is $v=-2U^\nu$.
+\item The common nodes $t/r$, $t\in\com$, are sites with the field $v=-2U^\nu+\rho$.
+\end{itemize}
+There are no double sites. The number of particles is $N=Tr$.
+
+We choose $x_0$ such that $|rx_0+a+k+\eta_0q|\ge r^{-2}$ for all $a$, all integers $k$, all $q=0,\dots,d_a-1$ and all large $r$. Almost every $x_0$ has this property, since for each $r$ the excluded subset of a bounded interval has measure $O(r^{-2})$.
+
+\begin{theorem}\label{thm:detZ}
+Let $Z_r(\rho)$ be the partition function of this problem for $N$ particles. For all $I\subset\com$ with $|I|\le d/2$ and all complex $x$ with $|x-\xi|\le e^{-\rho r}$,
+\[
+ |P_I(x)|\le e^{O(r\log r)}Z_r(\rho) .
+\]
+\end{theorem}
+
+This holds for every configuration, every contour as described and every real $\rho$.
+
+\begin{remark}\label{rem:weights}
+The energy problem does not involve the weights $c_j$. It depends only on $\alpha$, on the numbers $g_a$ and on the multiplicities $d_a$. The weights enter the error term only. The theorem remains true if some of them are zero. Hence one decay rate serves all choices of the weights, for given poles, multiplicities and speeds. This is why one estimate holds on a whole plane of numbers.
+\end{remark}
+
+\begin{proof}[Proof of Theorem \ref{thm:detZ}]
+\emph{Step 1. The entries.} For $\zeta\in\C$ let $C_{t,u}(\zeta)=\frac1{(t-\zeta)(u-\zeta)}$. Then
+\[ \frac{C^{(h-1)}_{t,u}(\zeta)}{(h-1)!}=\sum_{s+s'=h-1}\frac1{(t-\zeta)^{s+1}(u-\zeta)^{s'+1}} . \]
+For $t\ne u$ this is $((t-\zeta)^{-h}-(u-\zeta)^{-h})/(u-t)$. The series for $\psi$ and its derivatives therefore give
+\begin{equation}\label{eq:polesum}
+ \Lw(\xi)_{t,u}=\sum_j\frac{c_j}{(h_j-1)!}\sum_{k\ge G_{a_j}}C^{(h_j-1)}_{t,u}(-a_j-k) .
+\end{equation}
+Put
+\[
+ \Theta(\zeta)=\sum_j\frac{(-1)^{h_j-1}c_j}{(h_j-1)!}\,\frac{d^{\,h_j-1}}{d\zeta^{\,h_j-1}}\,\pi\cot\pi(\zeta+a_j) .
+\]
+The principal part of $\Theta$ at $-a-k$ is $\sum_{a_j=a}c_j(\zeta+a+k)^{-h_j}$. By \eqref{eq:balance} the limits of the cotangents at $\pm i\infty$ cancel, so $\Theta(\zeta)=O(e^{-2\pi|\Im\zeta|})$ for $|\Im\zeta|\ge1$. Consider the part of \eqref{eq:polesum} with $-a_j-k<rx_0$. It is the integral of $\frac1{2\pi i}C_{t,u}\Theta$ along $r\Gamma$, directed upwards. To see this, close the contour on the left, where $C_{t,u}=O(|\zeta|^{-2})$. The whole sum \eqref{eq:polesum} is this integral plus or minus the finitely many terms with $-a_j-k$
+between $-G_{a_j}$ and $rx_0$. Thus
+\begin{equation}\label{eq:entry}
+ \Lw(\xi)_{t,u}=\frac1{2\pi i}\int_{r\Gamma}C_{t,u}\Theta\,d\zeta+\sum_{\zeta}\ \sum_{0\le s,s'<d_a}\beta_{s,s'}(t-\zeta)^{-s-1}(u-\zeta)^{-s'-1}
+\end{equation}
+with bounded coefficients $\beta_{s,s'}$. The outer sum is over these poles $\zeta=-a-k$.
+
+\emph{Step 2. Expansion.} The matrix $\Lw_I(x)$ differs from $\Lw_I(\xi)$ by $x-\xi$ at the places $(t,t)$ with $t\in\com\setminus I$. We expand the determinant. For $A\subset\com$ with $I\subset A$, the minor without the rows and columns in $A$ occurs with the factor $(x-\xi)^{|A|-|I|}$. Its absolute value is at most $e^{\rho r|I|}e^{-\rho r|A|}$. Since $|I|$ is bounded, we obtain
+\begin{equation}\label{eq:probes}
+ |P_I(x)|\le e^{O(r)}\sum_{A\subset\com}e^{-\rho r|A|}\,\bigl|\det\Lw(\xi)_{\rows\setminus A,\cols\setminus A}\bigr| .
+\end{equation}
+Insert \eqref{eq:entry} in the minor and apply Andr\'eief's identity \cite{Forrester2018Andreief}. The minor becomes a sum over families of $N-|A|$ labels, divided by $(N-|A|)!$. A label is a point of $r\Gamma$ or a triple $(\zeta,s,s')$. Each family contributes the product of its
+weights and of two determinants. The first has the entries $(t-\zeta)^{-s-1}$, with $s=0$ at a point of $r\Gamma$. The second has the entries $(u-\zeta)^{-s'-1}$. In a nonzero term the pairs $(\zeta,s)$ are distinct and so are the pairs $(\zeta,s')$. Thus at most $d_a$ labels have the same pole $\zeta$.
+
+\emph{Step 3. Multiple poles.} By Cauchy's formula $(t-\zeta)^{-s-1}=\frac1{2\pi i}\oint(t-w)^{-1}(w-\zeta)^{-s-1}dw$ over a small circle about $\zeta$. We use circles with different radii for different $s$. The radii do not depend on $r$, and the circles about different poles are disjoint. The first determinant is then at most $e^{O(r)}$ times the maximum over points $w_l$ on these circles of the Cauchy determinant
+\begin{equation}\label{eq:cauchy}
+ \Bigl|\det\frac1{t-w_l}\Bigr|=\frac{\prod_{t<t'}|t-t'|\prod_{l<l'}|w_l-w_{l'}|}{\prod_t\prod_l|t-w_l|} .
+\end{equation}
+We replace each $w_l$ near a pole $\zeta$ by one of the points $\zeta-\eta_0q$. Distances between points at different poles, and distances to nodes, are bounded below. A change of one point by $O(1)$ multiplies such a distance $\delta$ by at most
+$1+O(1/\delta)$. The sum of $1/\delta$ over a progression in an interval of length $O(r)$ is $O(\log r)$. The distance of a point of $r\Gamma$ from a site is at least a constant times the distance of $rx_0$ from the site, because $\Gamma$ starts vertically and then
+stays away from the axis. By the choice of $x_0$ it is at least a constant times $r^{-2}$. So the total change is a factor $e^{O(r\log r)}$. The second determinant is treated in the same way. Both are now Cauchy determinants at the same points $w_l$.
+
+\emph{Step 4. Comparison with $Z_r(\rho)$.} The family contributes at most
+\begin{equation}\label{eq:term}
+ e^{O(r\log r)}\prod_l|\text{weight}|\cdot\frac{\prod_{\rows\setminus A}|t-t'|\prod_{\cols\setminus A}|u-u'|\prod_{l<l'}|w_l-w_{l'}|^2}{\prod_l\prod_{t\in\rows\setminus A}|t-w_l|\prod_{u\in\cols\setminus A}|u-w_l|} .
+\end{equation}
+We add the elements of $A$ to the points $w_l$ and obtain $N$ points. Then the fraction in \eqref{eq:term} is equal to the same expression with $\rows$ and $\cols$ in place of $\rows\setminus A$ and $\cols\setminus A$, if at the points $w_l\in A$ the factors with $t=w_l$ and $u=w_l$ are omitted. This is verified by
+counting the factors $|a-a'|$, $|a-t|$, $|a-u|$ and $|a-w_l|$ with $a,a'\in A$. Divide all points by $r$. This multiplies the expression by $r^{O(r)}$. The sums over nodes are compared with integrals. For the nodes themselves
+\[
+ \sum_{\rows}\log\Bigl|\frac{t-t'}r\Bigr|+\sum_{\cols}\log\Bigl|\frac{u-u'}r\Bigr|\le-r^2\En(\nu)+O(r\log r),
+\]
+where the sums are over unordered pairs. For a point $z$ of $\Gamma$, a site or a common node,
+\[
+ -\sum_{t\in\rows}\log\Bigl|z-\frac tr\Bigr|-\sum_{u\in\cols}\log\Bigl|z-\frac ur\Bigr|\le2rU^\nu(z)+O(\log r),
+\]
+where terms with $z=t/r$ or $z=u/r$ are omitted. The weights at the poles are bounded. On $\Gamma$ they are $|\Theta(rz)|\le r^{O(1)}e^{-2\pi r|\Im z|}$, by the choice of $x_0$. So a point of $\Gamma$ contributes at most $r^{O(1)}e^{-rV(z)}$, and a site at
+most $r^{O(1)}e^{-rv(z)}$. At the points of $A$ the field includes the factor $e^{-\rho r}$ of \eqref{eq:probes}. Summation over $A$ and over the families gives $e^{O(r\log r)}Z_r(\rho)$. The sum over the orderings of the labels is compensated by the factor $1/(N-|A|)!$.
+\end{proof}
+
+\section{The curve}\label{sec:curve}
+
+We now construct solutions of the energy problem of \S\ref{ssec:epconf}. Let $\sigma$ be the measure we look for, and let $\tau=\sigma-\nu$ be the total charge. Consider $\theta(z)=\pi i+\int\frac{d\tau(t)}{z-t}$ on $\C_+$. On the free part of the contour the field $\Phi$ is constant, so the two boundary values of $\theta$ are opposite. On the real axis outside the free part the density of $\tau$ is locally constant, and $\Im\theta$ is a
+multiple of $\frac\pi2$. Both facts suggest that $\cosh\theta$ is a polynomial divided by an explicit function.
+
+\subsection{The data}\label{ssec:curvedata}
+Put
+\[
+ P(z)=z\prod_a(z+g_a)^{d_a},\qquad \Pi(z)=P(z)\sqrt{z-1}\sqrt{z-b},\qquad \deg\Pi=d+2 .
+\]
+On $\C_+$ we use the branch of $\Pi$ with $\Pi\sim z^{d+2}$. We seek a real polynomial $M$ of degree $d+2$ with the following properties.
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=*]
+\item $M+\Pi=O(z^{d-2})$ at infinity. This fixes all but $d-1$ of the coefficients of $M$.
+\item $M^2-\Pi^2=A\,k(z)^2\,\bigl((z-\omega_1)^2+\omega_2^2\bigr)\,R(z)$ with $A>0$ and $\omega_2>0$. Here $k$ and $R$ are real polynomials with real zeros only. The polynomials $M$ and $\Pi^2$ have no common zero. The polynomial $R$ is monic, its zeros are simple, and they are the end points of disjoint intervals, the \emph{bands}. At most one band lies in $(-\infty,0)$, and the others lie in $(0,1)$. The bands contain no zeros of $\Pi$ and $k$. At the point $\omega=\omega_1+i\omega_2$ we have $M(\omega)=\Pi(\omega)$.
+\end{enumerate}
+By (K1) both sides of (K2) have degree at most $2d$.
+
+\emph{The double cover.} The map
+\[
+ z(w)=\omega_1+\frac{\omega_2}2\Bigl(w-\frac1w\Bigr)
+\]
+sends the upper half-plane $\mathbb H$ of the variable $w$ onto $\C_+$. It is two-to-one, with the single branch point $w=i$ over $\omega$. The involution that exchanges the two preimages is $w\mapsto-1/w$. The positive and the negative real axis of $w$ are each mapped increasingly onto $\R$. We call them the first and the second copy of $\R$.
+
+The function $y=\sqrt{M^2-\Pi^2}$ is holomorphic on $\mathbb H$. Indeed $(z-\omega_1)^2+\omega_2^2$ is the square of $\frac{\omega_2}2(w+\frac1w)$, and $\sqrt R$ is holomorphic on $\C_+$. It is odd under the involution. Its only zero in $\mathbb H$ is a simple zero at $w=i$. As $(M+y)(M-y)=\Pi^2$ has no
+zero, there is a unique holomorphic function $\theta$ on $\mathbb H$ with
+\begin{equation}\label{eq:theta}
+ e^\theta=\frac{M+y}\Pi,\qquad \theta(i)=0 .
+\end{equation}
+Then $\cosh\theta=M/\Pi$ and $\theta(-1/w)=-\theta(w)$. If $\theta(w)=0$ then $y(w)=0$. So $w=i$ is the only zero of $\theta$, and it is simple. By (K1) we have $\cosh\theta=-1+O(z^{-4})$ as $w\to\infty$. Hence $\theta$ tends to an odd multiple of $\pi i$, with an error $O(z^{-2})$. We choose the sign of $y$ such that the imaginary part of the limit is positive,
+and we require
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=*,resume]
+\item $\theta\to\pi i$ as $w\to\infty$.
+\end{enumerate}
+
+\emph{The primitive.} Let $W$ be the holomorphic function on $\mathbb H$ with
+\[
+ dW=\theta\,dz,\qquad W(i)=0 .
+\]
+It is odd under the involution. It vanishes to order $3$ at $w=i$, and $dW\ne0$ elsewhere in $\mathbb H$. At finite real points $\theta$ has at most logarithmic singularities. So $W$ extends continuously to both copies of $\R$. Let $U(x)$ be the value of $\Re W$ at the point $x$ of the first copy. On the second copy $\Re W=-U$.
+As $w\to\infty$ we have $W=\pi iz+C+O(1/z)$ for a constant $C$. Put $\lambda=\Re C$. Then
+\begin{equation}\label{eq:Uinf}
+ \Re W=\lambda-\pi\Im z+O(1/|z|)\quad(w\to\infty),\qquad \lim_{x\to\pm\infty}U(x)=\pm\lambda .
+\end{equation}
+The real line is divided by the zeros of $\Pi$, $k$ and $R$, and by the zeros of $M$ in $(1,b)$. Between consecutive ones, outside the bands, $\Re\theta\ne0$ and $U$ is strictly monotonic. In the interior of a band $|M|<|\Pi|$. So $\theta$ is imaginary there, $U$ is constant, and $\Im\theta$ is never a multiple of $\pi$.
+
+The remaining conditions concern the signs of finitely many real numbers.
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=*,resume]
+\item $\lambda>0$. If there is no band in $(-\infty,0)$, there is a number $J<0$, not a zero of $\Pi(M^2-\Pi^2)$, with $U<0$ on $(-\infty,J)$ and $U>0$ on $(J,\infty)$. If there is a band $[l,l']\subset(-\infty,0)$, then $U=0$ on it, $U<0$ on $(-\infty,l)$ and $U>0$ on $(l',\infty)$. In this case we put
+ $J=l'$ if $\Im\theta>0$ on the first copy of the band, and $J=l$ otherwise.
+\end{enumerate}
+Let $\theta_*(x)$ be the value of $\theta$ at the point $x$ of the first copy if $x>J$, and of the second copy if $x<J$. Let $\nu'$ be the density of $\nu$.
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=*,resume]
+\item The function $\sigma_\R(x)=1+\nu'(x)-\frac1\pi\Im\theta_*(x)$ is nonnegative.
+\end{enumerate}
+Outside the bands $\Im\theta_*$ is locally constant. It is an integral multiple of $\pi$, or a half-integral one on $(1,b)$.
+
+\subsection{The free arc}
+The next proposition is the main step.
+
+\begin{proposition}\label{prop:arc}
+Suppose \textup{(K1)--(K4)}. There are a simple arc $\gamma$ from $J$ to $\omega$, contained in $\C_+$ except for $J$, and a continuous real function $E$ on $\C$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $E(\bar z)=E(z)$, and $E$ is harmonic outside $\R\cup\gamma\cup\bar\gamma$.
+\item $E(x)=-2|U(x)|$ for real $x$, and $E=0$ on $\gamma$.
+\item On both sides of $\gamma\setminus\{J,\omega\}$, near $\gamma$, we have $E<0$. The set $\{E>0\}\cap\C_+$ is connected, has $\omega$ in its closure and contains all $z$ with large imaginary part.
+\item $E(z)=2\pi|\Im z|-2\lambda+O(1/|z|)$ at infinity.
+\item On $\C_+\setminus\gamma$ we have $E=-2\Re W$ on one sheet of the double cover. The boundary values of $\theta$ on $\R$ in this sheet are $\theta_*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal Z=\{w\in\mathbb H:\Re W(w)=0\}$. Since $W$ has a triple zero at $i$ and no other critical point, $\mathcal Z\setminus\{i\}$ is a one-dimensional manifold, and six branches of it start at $i$. On each branch $\Im W$ is strictly monotonic. Follow a branch away from $i$. It cannot return to $i$, and it cannot
+accumulate at a point of $\mathbb H$. Otherwise there would be a closed curve in $\mathbb H$ on which the harmonic function $\Re W$ vanishes, and $\Re W$ would be zero inside. So the branch tends to the boundary of $\mathbb H$ in the Riemann sphere. We determine all \emph{ends} of $\mathcal Z$, that is, all
+germs at the boundary of curves contained in $\mathcal Z$.
+
+\emph{At infinity and at $0$.} By \eqref{eq:Uinf} and $\lambda>0$ there are two ends at $w=\infty$. They are asymptotic to the line $\Im z=\lambda/\pi$, with $\Re z\to\infty$ and $\Re z\to-\infty$. By the involution there are two ends at $w=0$.
+
+\emph{At finite points, without a band in $(-\infty,0)$.} By continuity an end can only lie where $\Re W=0$. On the first copy this is the point $J$. There $\theta$ is holomorphic and $\Re\theta\ne0$, so there is one end at $J$. By the involution there is one end at the corresponding point of the second copy.
+
+\emph{At finite points, with a band $[l,l']\subset(-\infty,0)$.} Write $\theta=i\vartheta(x)$ on the first copy of the band, and suppose $\vartheta>0$. The other case is symmetric. At an interior point of the band the derivative of $\Re W$ in the direction of $\Im z$ is $-\vartheta\ne0$. So $\Re W<0$ near the band in $\mathbb H$, and there is no end. Near an end point $e$ of the band
+\[
+ W=W(e)+i\vartheta(e)(z-e)+c\,(z-e)^{3/2}+O(|z-e|^{2}),\qquad c\ne0 .
+\]
+On the real axis outside the band, the term with $c$ is real and has the sign of $U$. Suppose $\vartheta(e)\ne0$. The zero set near $e$ is the graph of $\Im z\approx\Re(c(z-e)^{3/2})/\vartheta(e)$. It meets the upper half-plane if and only if $U>0$ outside the band near $e$. This holds for $e=l'$ and not for $e=l$. Suppose $\vartheta(e)=0$. Then
+$\Re W\approx\Re(c(z-e)^{3/2})$ changes sign once as $\arg(z-e)$ varies from the outside to the band. The sign outside is opposite to the negative sign next to the band, so again $e=l'$ and there is one end. Therefore there is exactly one end on the first copy, at $J=l'$, and one on the second copy.
+
+In all cases there are exactly six ends. Each end continues to a unique curve in $\mathcal Z\setminus\{i\}$, so different branches have different ends. Hence the six branches correspond to the six ends. A component of $\mathcal Z$ that does not contain $i$ would have further ends. So $\mathcal Z$ is a star with centre $i$ and six rays.
+
+Let $w_J$ be the point of the first copy over $J$. One ray goes to $w_J$, and its image under the involution goes to $-1/w_J$. These two rays meet only at $i$. Hence the image $\gamma$ of the first ray in $\C_+$ is a simple arc from $J$ to $\omega$. The two rays divide $\mathbb H$ into two domains, which the involution exchanges. Let $\mathcal D$ be the one with
+$\infty$ in its boundary. The map $z(w)$ is a bijection from $\mathcal D$ to $\C_+\setminus\gamma$. The real boundary of $\mathcal D$ consists of the points $x>J$ of the first copy and the points $x<J$ of the second copy. Put $E(z(w))=-2\Re W(w)$ for $w\in\mathcal D$, and extend $E$ by reflection. It is zero on $\gamma$ from both sides, and it is $-2|U|$ on $\R$ by (K4). This proves
+(i), (ii) and (v), and (iv) follows from \eqref{eq:Uinf}.
+
+The two rays from $i$ to infinity divide $\mathcal D$ into three domains, on each of which $\Re W$ has a constant sign. The middle one contains all points with large $\Im z$, and $\Re W<0$ there. The other two have boundary points on $\R$ with $\Re W=|U|>0$. They are adjacent to the rays that end at $w_J$ and at $-1/w_J$. This proves (iii).
+\end{proof}
+
+\subsection{The solution}
+We now show that the curve solves the energy problem, and we compute the rate.
+
+\begin{theorem}\label{thm:curve}
+Suppose that a configuration and a polynomial $M$ satisfy \textup{(K1)--(K5)}. Let $\rho\ge2\max_{0\le x\le1}U(x)$. Then for each $\varepsilon>0$ the energy problem of \S\ref{ssec:epconf} has a solution with rate at least $D_0-\varepsilon$, where
+\begin{equation}\label{eq:D0}
+ D_0=2\int_\gamma\Im z\,|\theta|\,|dz|+\int_\R|U|\bigl(\sigma_\R+\nu'\bigr)\,dx-2\sum_ad_a\Bigl|\int_{-g_a}^J|U|\,dx\Bigr| .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The measure.} Let $\tau$ be the signed measure with $4\pi\tau=\Delta(2\pi|\Im z|)-\Delta E$. It is supported on $\R\cup\gamma\cup\bar\gamma$. Across the real axis the normal derivative of $E$ jumps by $4\Im\theta_*$, and that of $2\pi|\Im z|$ jumps by $4\pi$. So $\tau$ has the density $1-\frac1\pi\Im\theta_*$
+there. It is zero for large $|x|$ by (K3). On each side of $\gamma$ the normal derivative of $E$ has absolute value $2|\theta|$, and $E<0$ on both sides. So $\tau$ is positive on $\gamma$, with $\pi\,d\tau=|\theta|\,|dz|$. Single points carry no mass, because $E$ is continuous. The function $E-2\pi|\Im z|-2U^\tau$ is harmonic on $\C$. By
+Proposition~\ref{prop:arc}(iv) it is $O(\log|z|)$ at infinity, hence constant. Then $U^\tau$ is bounded at infinity, so $\tau(\C)=0$, and
+\begin{equation}\label{eq:field}
+ 2\pi|\Im z|+2U^\tau(z)=2\lambda+E(z).
+\end{equation}
+Let $\sigma=\tau+\nu$. By (K5) it is a positive measure. Its mass is $\nu(\R)=T$, and its density on $\R$ is $\sigma_\R$.
+
+\emph{The solution.} Let $\epsilon>0$ be small. Put $\ell=2\lambda-\epsilon$ and $u=E+\epsilon$. By \eqref{eq:field} the field is $\Phi=V+2U^\sigma=2\pi|\Im z|+2U^\tau=\ell+u$. This proves (S1) and (S2). Choose a disc about $J$ in which $E>-\epsilon$, and in it a point $x_0<0$ with the property in \S\ref{ssec:epconf}. Let the path $\gamma_0$ go vertically from $x_0$ and then, inside this
+disc, to a point of $\gamma$. Let it follow $\gamma$ to $\omega$, then go in $\{E>0\}$ to a point with large imaginary part, and then vertically to infinity. This is possible by Proposition~\ref{prop:arc}(iii). On the path $u\ge0$, which is (S3). On the ray $u\ge2\pi\Im z-O(1)$, which gives (S5). The densities of $\sigma$ are bounded, and the length of $\gamma$ in a disc of radius $s$ is $O(s)$, since $\gamma$ is an analytic arc with a
+tangent at each end. So (S4) holds with $\beta=1$. The condition (S7) is empty.
+
+\emph{The deficit.} At a site near a pole, $\Phi^{\rm s}=2U^\tau=\ell+u$ and $(\ell-\Phi^{\rm s})_+\le2|U|$. At a common node, $\Phi^{\rm s}=\ell+u+\rho\ge\ell-2U+\rho\ge\ell$. So the sum in \eqref{eq:deficit} is bounded by a Riemann sum, and (S6) holds with the deficit $\delta_\sigma=2\sum_ad_a\bigl|\int_{-g_a}^{x_0}|U|\,dx\bigr|$. As $x_0\to J$ it tends to the last term in \eqref{eq:D0}.
+
+\emph{The rate.} By \eqref{eq:D} the rate is $T\ell-\En(\sigma)-\delta_\sigma+\En(\nu)$. It is enough to compute it for $\epsilon=0$ and $x_0=J$. Integrate \eqref{eq:field} with respect to $\sigma$. Since $\En(\tau)=\En(\sigma)-2\int U^\nu d\sigma+\En(\nu)$, we get
+\[
+ 2\lambda T-\En(\sigma)+\En(\nu)=2\pi\int|\Im z|\,d\sigma-\int E\,d\sigma+\En(\tau).
+\]
+Integrate \eqref{eq:field} with respect to $\tau$. Since $\tau(\C)=0$ and $\tau=\sigma$ off the real axis, we get $\En(\tau)=\frac12\int E\,d\tau-\pi\int|\Im z|\,d\sigma$. Hence the rate is
+\[
+ \pi\int|\Im z|\,d\sigma-\tfrac12\int E\,d(\sigma+\nu)-\delta_\sigma .
+\]
+We have $E=0$ on $\gamma$ and $E=-2|U|$ on $\R$. The first integral is twice the integral over $\gamma$. This is \eqref{eq:D0}.
+\end{proof}
+
+Theorems~\ref{thm:detZ} and~\ref{thm:curve} and Corollary~\ref{cor:energy} with $c=0$ have the following consequence.
+
+\begin{corollary}\label{cor:decay}
+If a configuration and a polynomial $M$ satisfy \textup{(K1)--(K5)}, then property \textup{(b)} of Theorem~\ref{thm:deduction} holds for every $\rho\ge2\max_{[0,1]}U$ and every $D<D_0$.
+\end{corollary}
+
+\subsection{A criterion}\label{ssec:criterion}
+All configurations in this paper have $d=2$ or $d=3$. For them most of the conditions (K1)--(K5) are automatic.
+
+\begin{proposition}\label{prop:criterion}
+Let $d\in\{2,3\}$, and let $M$ be a real polynomial that satisfies \textup{(K1)}. Suppose the following.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item $M^2-\Pi^2=A\bigl((z-\omega_1)^2+\omega_2^2\bigr)R_0(z)(z-x_1)(z-x_2)$ with $A,\omega_2>0$ and $0<x_1\le x_2<1$. Here $R_0=1$ if $d=2$. If $d=3$, then $R_0=(z-l)(z-l')$ with $l<l'<0$, and $[l,l']$ contains none of the numbers $-g_a$.
+\item If $d=2$, then $M$ has no real zero. If $d=3$, all real zeros of $M$ lie in $(l,l')$.
+\item $\lambda>0$.
+\item If $d=2$, then $U(0)>0$, and the zero of $U$ in $(-\infty,0)$ is none of the numbers $-g_a$. If $d=3$, then $U=0$ on $[l,l']$.
+\end{enumerate}
+In \textup{(F3)} and \textup{(F4)} the sign of $y$ is such that $My>0$ on the first copy of $\R$ to the left of $x_1$, outside the band. Then \textup{(K1)--(K5)} hold. The maximum of $U$ on $[0,1]$ is $U(x_1)$, and
+\begin{multline}\label{eq:D0closed}
+ D_0=\tfrac12\bigl(\mathcal V(1)+\mathcal V(b)\bigr)-\mathcal V(0)-\sum_ad_a\mathcal V(-g_a)+(d-2)\mathcal V(J)\\
+ +\frac{U(x_1)}\pi\int_{x_1}^{x_2}(2\pi-\Im\theta)\,dx .
+\end{multline}
+Here $\mathcal V$ is a primitive of $U$ with $\mathcal V(J)=-\int_\gamma\Im z\,|\theta|\,|dz|$.
+\end{proposition}
+
+\begin{proof}
+At a zero of $\Pi$ the right side of (F1) is not zero, so $M$ and $\Pi$ have no common zero. If $x_1=x_2$ we put $k=z-x_1$ and $R=R_0$, and otherwise $k=1$ and $R=R_0(z-x_1)(z-x_2)$. Then (K2) holds, except that we only know $M(\omega)=\pm\Pi(\omega)$. If the sign is negative, we define $\theta$ by $\theta(i)=\pi i$ instead of $\theta(i)=0$. We shall see that this case does not occur.
+
+\emph{The sign of $\Re\theta$.} We work on the first copy of $\R$. Outside the bands $y$ is real. From $e^\theta=(M+y)/\Pi$ and $(M+y)(M-y)=\Pi^2$ we see that $\Re\theta>0$ if $My>0$ and $\Re\theta<0$ if $My<0$. Here we use that $|\Pi|^2=|M+y||M-y|$ also on $(1,b)$. The leading coefficient of $M$ is $-1$. By (F2), $M<0$ everywhere if $d=2$, and for $d=3$ we have $M>0$ to the left of the band $[l,l']$ and $M<0$ to the right of it. The function $y$ changes its sign across each band, and at $x_1$ if $x_1=x_2$. Therefore $My$ has one sign to the left of $x_1$ and the opposite sign to the right of $x_2$. The sign of $y$ was chosen such that $\Re\theta>0$ to the left of $x_1$. So $U$ increases on $(-\infty,x_1]$, except that it is constant on $[l,l']$. It is constant on $[x_1,x_2]$ and decreases on $[x_2,\infty)$.
+
+\emph{The values of $\Im\theta$.} Put $v=\frac1\pi\Im\theta$. Outside the bands and the zeros of $\Pi$ it is locally constant. Let $c<x_1$ be a zero of $\Pi$ of order $j$. Then $M+y\ne0$ at $c$, so $\theta+\log\Pi$ is holomorphic there. As $x$ passes $c$ from left to right, above $c$, the argument of $z-c$ decreases by $\pi$. So $v$ increases by $j$. At $c=1$ and $c=b$ we have $\Re\theta\to-\infty$, so $\theta-\log\Pi$ is holomorphic up to a constant, and $v$ decreases by $\frac12$. Let $[e,e']$ be a band. To the left of $e$ the number $v=n$ is an integer. Near $e$ we have $\tanh\theta=y/M$ and hence $\theta-n\pi i=C\sqrt{e-z}\,(1+O(|z-e|))$ with $C>0$. Passing above $e$ to the right we find $v<n$. In the interior of the band $\cosh\theta=\cos\pi v=M/\Pi\in(-1,1)$. Thus $n-1<v<n$ there. At $e'$ we have $\cos\pi v=M/\Pi=\pm1$. Since $\Pi$ has no zero in the band, $v=n$ at $e'$ if $M(e)M(e')>0$, and $v=n-1$ otherwise. By (F2) $v$ does not change across $[x_1,x_2]$, and it decreases by $1$ across $[l,l']$.
+
+The sum of the orders of the zeros of $\Pi$ on $(-\infty,0]$ is $d+1$. So the total change of $v$ from $-\infty$ to $\infty$ is $(d+1)-(d-2)-1=2$. Let $c$ be the limit of $v$ at $+\infty$. It is an odd integer, since $\cosh\theta\to-1$. If $\theta(i)=0$ then $\theta(-1/w)=-\theta(w)$, the limit at $-\infty$ is $-c$, and $2c=2$. This is (K3). If $\theta(i)=\pi i$ then $\theta(-1/w)=2\pi i-\theta(w)$, the limit at $-\infty$ is $2-c$, and $c=2$. This is impossible. So $M(\omega)=\Pi(\omega)$.
+
+\emph{Conditions \textup{(K4)} and \textup{(K5)}.} We have $U\to-\lambda<0$ at $-\infty$ and $U\to\lambda>0$ at $+\infty$. With the monotonicity of $U$ and (F4) this gives (K4), and it shows that $U(x_1)$ is the maximum of $U$. For (K5) let $d_0$ be the sum of the $d_a$ with $g_a=0$. From the right end we read off $v=1$ on $(b,\infty)$, $v=\frac32$ on $(1,b)$, $v=2$ on $(0,1)$ outside the band, $1<v<2$ in the band $(x_1,x_2)$, and $v=1-d_0$ immediately to the left of $0$. So $\sigma_\R\ge0$ on $(0,\infty)$. On $(-\infty,0)$ we need $v\le1$ to the right of $J$ and $v\ge-1$ to the left of $J$. Starting from $-1$ at $-\infty$, $v$ increases at each $-g_a$, and it decreases by $1$ across $[l,l']$. If $d=2$, then $-1\le v\le1-d_0$ everywhere. If $d=3$, then $v\ge-1$ to the left of $l$ and $v\le1-d_0$ to the right of $l'$. Let $n$ be the value of $v$ next to $l$ on the left. If $n\le0$, then $v<0$ in $(l,l')$, and $J=l$. If $n\ge1$, then $v>0$ in $(l,l')$, and $J=l'$. In both cases the inequalities hold.
+
+\emph{The rate.} On $(J,0)$, outside the band, $1-v$ is the sum of the $d_a$ with $-g_a$ to the right of $x$. On $(-\infty,J)$, outside the band, $1+v$ is the sum of the $d_a$ with $-g_a$ to the left of $x$. As $U=0$ on $[l,l']$, the part of the second integral in \eqref{eq:D0} over $(-\infty,0)$ is $\sum_ad_a(\mathcal V(-g_a)-\mathcal V(J))$. The third term in \eqref{eq:D0} is $-2$ times the same sum, and the first is $-2\mathcal V(J)$. Together they give $-\sum_ad_a\mathcal V(-g_a)+(d-2)\mathcal V(J)$. On $(0,\infty)$ the density $\sigma_\R+\nu'$ is $1$ on $(0,1)$ outside the band, $3-v$ in the band, $\frac12$ on $(1,b)$ and $0$ on $(b,\infty)$. This gives the other terms.
+\end{proof}
+
+\subsection{The parameters}\label{ssec:params}
+The polynomial $M$ has $d-1$ free coefficients. Since $M<0$ on $(0,1)$, the numbers $x_1$ and $x_2$ are the points at which
+\begin{equation}\label{eq:contact}
+ M(x)=-|\Pi(x)| ,\qquad |\Pi(x)|=P(x)\sqrt{(1-x)(b-x)} .
+\end{equation}
+If $x_1=x_2$, the derivatives also agree. These are linear equations for the coefficients of $M$. So the points determine $M$.
+
+For $d=2$ the only unknown coefficient is $M(0)$. If $x_1<x_2$, we choose a rational number $x_1$. Then \eqref{eq:contact} gives $M(0)$ and $x_2$. If $x_1=x_2$, this point is a solution of $(M+|\Pi|)'=0$, which does not involve $M(0)$.
+
+For $d=3$ the two points determine $M$. The equation $U=0$ on $[l,l']$ is one condition. If $x_1<x_2$, we choose a rational number $x_1$ and solve this equation for $x_2$. If $x_1=x_2$, we solve it for $x_1$.
+
+In our computations $\rho=2U(x_1)$ was smaller for a curve with $x_1<x_2$ than for the curve with $x_1=x_2$. We use this only to choose the data. We take $x_1$ such that $\rho/(D_0-\Lambda)$ is nearly minimal.
+
+\subsection{The integrals}\label{ssec:integrals}
+From $W(i)=\theta(i)=0$ we get, by integration by parts,
+\[
+ W(x)=\int_\omega^x(x-z)\,d\theta,\qquad \int_\omega^xW\,dz=\tfrac12\int_\omega^x(x-z)^2\,d\theta,
+\]
+where $d\theta=\bigl(M'-\frac{M(\Pi^2)'}{2\Pi^2}\bigr)\frac{dz}y$.
+After cancellation of $k$ the differential $d\theta$ is a rational function divided by the square root of $((z-\omega_1)^2+\omega_2^2)R(z)$. Thus $U$ and $\mathcal V(x)=\Re\int_\omega^xW\,dz$ are integrals of algebraic functions, and $\mathcal V'=U$ on the real line. The first term in \eqref{eq:D0} is
+$-2\mathcal V(J)$. To see this, follow $\gamma$ from $J$ to $\omega$ on the sheet that contains the first copy of $J$. There $\Re W=0$ on $\gamma$. By (K4) we have $\Re W>0$ on the right of $\gamma$ and $\Re W<0$ on the left. So $\Im W$ increases along $\gamma$ by the Cauchy--Riemann equations, and $|\theta|\,|dz|=d\Im W$. The real part of $\int_\gamma z\,dW$ is $-\int_\gamma\Im z\,d\Im W$. Integration by parts gives $\int_\gamma z\,dW=-JW(J)+\int_\omega^JW\,dz$, with real part $\mathcal V(J)$. So the function $\mathcal V$ is the one in Proposition~\ref{prop:criterion}. On a band $\int\Im\theta\,dx$ is a difference of values of $\Im W$. Thus all the numbers in the proposition are values of $W$ and $\mathcal V$ at real points, or at infinity.
+
+\subsection{Example}\label{ssec:excurve}
+For $\Lt\pm\frac{\pi^2}9$ we have $g=g_1=\frac{59}{232}$, $b=1+2\alpha=\frac{307}{255}$, $d=2$ and
+\[
+ \Pi(z)=z^2(z+g)\sqrt{z-1}\sqrt{z-b} .
+\]
+The polynomial $M$ has degree $4$. Its coefficients of $z^4,z^3,z^2,z$ are those of $-\Pi$ in the expansion at infinity. The unknown $M(0)$ is determined by the condition that $M^2-\Pi^2$ has a double zero $x_1$ in $(0,1)$. Numerically
+\[
+ M(0)=-0.40451\ldots,\quad x_1=0.79818\ldots,\quad \omega=-0.38479\ldots+0.40423\ldots i .
+\]
+The crossing is $J=-0.264510\ldots$, slightly to the left of $-g=-0.254310\ldots$. On the first copy of $\R$ the values of $\Im\theta/\pi$ on the intervals $(-\infty,-g)$, $(-g,0)$, $(0,1)$, $(1,b)$ and $(b,\infty)$ are $-1$, $0$, $2$, $\frac32$ and $1$. So $\sigma_\R$ is $2$ on $(J,-g)$, $1$ on $(-g,0)$ and $0$ elsewhere. Thus all the sites between the crossing and the starting points of the two progressions are occupied. By \eqref{eq:D0closed}
+\[
+ D_0=\tfrac12\bigl(\mathcal V(1)+\mathcal V(b)\bigr)-2\mathcal V(0)-\mathcal V(-g).
+\]
+This gives $D_0=4.013557\ldots$. The maximum of $U$ on $[0,1]$ is $U(x_1)$, and $\rho=2U(x_1)=8.012687\ldots$. With $\Lambda$ from \S\ref{ssec:excontent} we obtain $\rho/(D_0-\Lambda)=8.6481\ldots$.
+
+\section{The data and the proofs of the theorems}\label{sec:data}
+
+\subsection{The table}
+Table~\ref{tab:conf} lists the configurations, and Table~\ref{tab:data} lists the constants in Theorem~\ref{thm:deduction} and the bounds. The column ``poles'' gives the triples $(a_j,h_j,c_j)$. For a simple pole we write $a_j:c_j$. The speeds at the poles other than $\frac12$ and $1$ are zero. The values of $\Lambda$ are rounded up from the rational numbers in \S\ref{ssec:Lambdas}. In lines 8--10, 12 and 13 we have $a=1,2,3,4$, and in line 11 we have $1\le a\le6$.
+
+\begin{table}[ht]
+\caption{The configurations.}\label{tab:conf}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+line & poles & $\alpha$ & $g_{1/2}$ & $g_1$\\
+\midrule
+1 & $\frac23:-\frac29,\ \frac12:\frac13,\ 1:-\frac19$ & $\frac{27}{160}$ & $\frac{13}{180}$ & $\frac{12}{91}$\\
+2 & $\frac13:1,\ 1:-1$ & $\frac{26}{255}$ & -- & $\frac{59}{232}$\\
+3 & $\frac13:4,\ \frac12:-3,\ 1:-1$ & $\frac7{87}$ & $\frac{15}{236}$ & $\frac{15}{118}$\\
+4 & $\frac13:1,\ \frac12:-2,\ 1:1$ & $\frac7{87}$ & $\frac2{63}$ & $\frac{15}{118}$\\
+5 & $\frac13:2,\ \frac12:-1,\ 1:-1$ & $\frac7{87}$ & $\frac2{63}$ & $\frac{15}{118}$\\
+6 & $\frac13:1,\ \frac12:t,\ 1:-1-t$ & $\frac7{64}$ & $\frac{13}{238}$ & $\frac{13}{96}$\\
+7 & $\frac13:10,\ \frac12:-3,\ 1:-7$ & $\frac5{54}$ & $\frac6{119}$ & $\frac{36}{251}$\\
+8 & $\frac a5:1,\ 1:-1$ & $\frac{13}{164}$ & -- & $\frac9{43}$\\
+9 & $\frac a5:1,\ \frac12:-1$ & $\frac5{78}$ & $\frac{12}{253}$ & --\\
+10 & $\frac a5:1,\ \frac12:t,\ 1:-1-t$ & $\frac1{16}$ & $\frac5{98}$ & $\frac{16}{113}$\\
+11 & $\frac a7:1,\ 1:-1$ & $\frac1{14}$ & -- & $\frac{45}{211}$\\
+12 & $\frac a5:4,\ \frac12:-1,\ 1:-3$ & $\frac1{14}$ & $\frac1{25}$ & $\frac17$\\
+13 & $\frac a5:3,\ \frac12:-2,\ 1:-1$ & $\frac1{14}$ & $\frac5{116}$ & $\frac17$\\
+14 & $\frac14:3,\ \frac12:-1,\ 1:-2$ & $\frac{14}{213}$ & $\frac7{211}$ & $\frac4{27}$\\
+15 & $\frac14:1,\ 1:-1$ & $\frac{13}{147}$ & -- & $\frac15$\\
+16 & $\frac12:1,\ 1:-1$ & $\frac{159}{1345}$ & $0$ & $\frac{23653}{158710}$\\
+17 & $(1,2,-1)$ & $\frac{73}{503}$ & -- & $\frac{50}{503}$\\
+18 & $\frac12:-t,\ 1:t,\ (1,2,-1)$ & $\frac{247}{3209}$ & $0$ & $\frac{27200}{407543}$\\
+19 & $(1,2,-t),(1,3,2)$ & $\frac{13}{200}$ & -- & $\frac8{167}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The constants and the bounds for $\mu$.}\label{tab:data}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+line & $\Lambda$ & $D$ & $\rho$ & $\mu$\\
+\midrule
+1 & $3.7075955$ & $4.33677$ & $8.0778$ & $12.839$\\
+2 & $3.0870347$ & $4.0135$ & $8.0129$ & $8.649$\\
+3 & $3.2697093$ & $3.71321$ & $6.87735$ & $15.507$\\
+4 & $3.1351167$ & $3.6598$ & $6.73196$ & $12.831$\\
+5 & $3.1011998$ & $3.65695$ & $6.695$ & $12.047$\\
+6 & $3.4704580$ & $3.894529$ & $7.0904$ & $16.720$\\
+7 & $3.3582071$ & $3.77852$ & $6.983$ & $16.614$\\
+8 & $3.3694270$ & $3.82728$ & $7.1454$ & $15.607$\\
+9 & $3.588895733$ & $3.60668844$ & $7.3776036$ & $414.642$\\
+10 & $3.5904194507$ & $3.60144389$ & $7.378336$ & $669.271$\\
+11 & $3.6192394$ & $3.7957517$ & $7.755414$ & $43.937$\\
+12 & $3.5579556$ & $3.6416726$ & $7.32044$ & $87.443$\\
+13 & $3.5645694$ & $3.646599$ & $7.32863$ & $89.342$\\
+14 & $3.564632351$ & $3.5943943327$ & $7.3762276$ & $247.841$\\
+15 & $3.4895403$ & $3.90565$ & $7.84579$ & $18.856$\\
+16 & $2.8694607$ & $3.9528974$ & $6.3858148$ & $5.895$\\
+17 & $3.1523362$ & $4.3244433$ & $6.6269165$ & $5.654$\\
+18 & $3.6340036$ & $3.683006$ & $7.34852$ & $149.965$\\
+19 & $3.5211202$ & $3.658698$ & $7.38254$ & $53.661$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In lines 2--7 we also use the pole $\frac23$ in place of $\frac13$, and in lines 14 and 15 the pole $\frac34$ in place of $\frac14$, with the same data.
+
+\subsection{Changing the first pole}
+Let the first pole $a$ be replaced by another fraction $a'$ with the same denominator. There is a unit $c$ of $\Z/Q$ such that the number $\vartheta_{a'}$ for the class $c\iota$ is equal to $\vartheta_a$ for the class $\iota$. The numbers $\vartheta_{1/2}$ and $\vartheta_1$ do not depend on $\iota$. So the functions $\kappa_\iota$ are only permuted, and their mean in \eqref{eq:Lambda} does not change. The curve depends on $\alpha$, on the speeds and on the multiplicities, but not on $a$. Therefore $\Lambda$, $D$ and $\rho$ are the same for all $a$. In particular each bound for a number with $\psi'(\frac a5)$ holds for $a=1,2,3,4$.
+
+\subsection{Changing the weights}\label{ssec:planes}
+In lines 6, 10, 18 and 19 the weights depend on a rational parameter $t$. By Remark~\ref{rem:weights} the decay does not depend on $t$. The content bound can also be chosen independent of $t$.
+
+\begin{proposition}\label{prop:weights}
+Let the weights of a configuration with simple poles be polynomials in $t$. Let $\Lambda$ be the constant \eqref{eq:Lambda} obtained from Theorem~\ref{thm:kernel} over the field $\Q(t)$ in place of $\Q$. Then property \textup{(a)} of Theorem~\ref{thm:deduction} holds with $\Lambda$ for every rational $t$.
+\end{proposition}
+
+\begin{proof}
+The parameter $\lambda$ in Theorem~\ref{thm:kernel} is a point $(\lambda_0:\lambda_1)$ of the projective line. The equation for $K_\omega(\lambda)$ is $\sum_u(\lambda_0V_H(u)-\lambda_1)x_u=0$. Choose one point $(\lambda_0:\lambda_1)$ over $\Q(t)$ for each class $\iota$ modulo $Q$ and each interval of $x$. It is the same for all residue classes modulo $p$. A point of the projective line specializes to every value of $t$, and the dimension of the solution space of a system of linear equations does not decrease under specialization. So the bound over $\Q(t)$ holds for each rational $t$. The set of excluded primes may depend on $t$, but it is finite.
+\end{proof}
+
+For lines 18 and 19 we use the bounds (i), (k), (e), (p), (a), (q) and (f) of Appendix~\ref{app:content}. Here (i) and (k) come from Theorem~\ref{thm:kernel}, (e) and (a) from Proposition~\ref{prop:assign}, and (p), (q) and (f) from Theorem~\ref{thm:pivot}. The same argument applies to them. A number $V_i(t)-V_i(u)$ or $E_i(t)$ that is zero over $\Q(t)$ is zero for each value of the parameter. So the numbers $\tau$ in Proposition~\ref{prop:assign} do not increase. In Theorem~\ref{thm:pivot} the block $\bar B$ involves only the weight of the pole of highest order, which does not depend on $t$. The congruences in the definition of $\nu(a,b)$ that hold identically in $t$ hold for each $t$. The values in the table are valid for every $t\ne0,-1$ in lines 6 and 10, for every $t\ne0$ in line 18 and for every $t$ in line 19.
+
+\subsection{The content constants}\label{ssec:Lambdas}
+Table~\ref{tab:lambda} contains the exact values of $\Lambda$ for lines 1--16. Table~\ref{tab:lambda2} contains those for lines 17, 18 and 19.
+The functions $\kappa_\iota$ that give all these values are described in Appendix~\ref{app:content}.
+
+\begin{table}[ht]
+\caption{The exact values of $\Lambda$ for lines 1--16.}\label{tab:lambda}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+line & numerator & denominator\\
+\midrule
+1 & $874042258636152223$ & $235743699218227200$\\
+2 & $99832007843881$ & $32339127744000$\\
+3 & $206139532017591$ & $63045218642560$\\
+4 & $317531338191420461$ & $101282143749272640$\\
+5 & $2826865389239469439$ & $911539293743453760$\\
+6 & $50759742035930269$ & $14626237641523200$\\
+7 & $100333587264587293$ & $29877129988151040$\\
+8 & $207040586360248453$ & $61446824210661120$\\
+9 & $589551607359312408885311131$ & $164271032436699238344053760$\\
+10 & $26766480892075663890374393$ & $7454973230755896521195520$\\
+11 & $3909033380869262926849$ & $1080070417167162220800$\\
+12 & $120191704628462852369$ & $33781115018851200000$\\
+13 & $1117452395660269169$ & $313488747374939136$\\
+14 & $346959116550734401697$ & $97333773153617080080$\\
+15 & $126168178273507$ & $36156103708725$\\
+16 & $26046263697533957$ & $9077059067076000$\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.2\baselineskip}
+\normalsize
+\caption{Numerators and denominators of $\Lambda$ for lines 17--19.}\label{tab:lambda2}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lr@{}}
+\toprule
+17 & $145897908879154757255788893341444484464646345930135405534301$\\
+ & $46282472257906357620457029896797531608098871779871337776000$\\
+\addlinespace
+18 & $3340245095364035597864579681696062263742672652984611847983171189$\\
+ & $919163973045583482439029441996780321784749821696053457203056000$\\
+\addlinespace
+19 & $4034910125364848141203428894081446893664693123921067156944396209$\\
+ & $1145916626528697881655357420192719252107281908913847904640000000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The curves}\label{ssec:verify}
+For each line of the table there is a polynomial $M$ that satisfies the hypotheses of Proposition~\ref{prop:criterion} with $2U(x_1)\le\rho$ and $D_0>D$. Appendix~\ref{app:curves} contains the points $x_1,x_2$, the polynomials and all the numbers that occur in the proposition. For a given line the verification consists of the following steps.
+\begin{enumerate}[leftmargin=*]
+\item Equations \eqref{eq:contact} determine $M$. Division of the polynomial $M^2-\Pi^2$ by $(z-x_1)(z-x_2)$ leaves a polynomial of degree $2$ or $4$. Its zeros are $\omega_1\pm i\omega_2$ and, for $d=3$, $l$ and $l'$. This proves (F1).
+\item The real zeros of $M$ are computed. This proves (F2).
+\item The integral $\lambda$ is evaluated. This proves (F3).
+\item For $d=2$ the integral $U(0)$ is evaluated. For $d=3$ let $U_{\rm b}$ be the value of $U$ on the band, as a function of the free point. It is continuous, since the zeros of $M^2-\Pi^2$ remain separated. It has opposite signs at two points close to each other, so it vanishes between them. This proves (F4).
+\item The integrals $U(x_1)$ and $D_0$ are evaluated.
+\end{enumerate}
+Except for the algebra, all the numbers are integrals of the form $\int_0^1\frac{f(s)}{g(s)Y(s)}\,ds$. Here $f$, $g$ and $S$ are polynomials with complex coefficients, $Y$ is a continuous function with $Y^2=S$, and $gY$ has no zero on $[0,1]$. They are evaluated by the following lemma.
+
+\begin{lemma}\label{lem:quad}
+Let $[s_1,s_2]\subset[0,1]$, and let $v$ be a polynomial such that $|1-v^2g^2S|\le\delta<1$ on $[s_1,s_2]$. There is a sign $\varsigma=\pm1$, which can be read off at any one point of the interval, such that on the interval
+\[
+ \Bigl|\frac f{gY}-\varsigma fv\Bigr|\le\frac{\delta}{1-\delta}\,|fv| .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $X=vgY$. Then $|1-X^2|\le\delta$. Hence $\Re X^2>0$ and $\Re X$ does not vanish. As $X$ is continuous, $\Re X$ has a constant sign $\varsigma$. We have $|X-\varsigma|\,|X+\varsigma|\le\delta$ and $|X+\varsigma|\ge1$, so $|X-\varsigma|\le\delta$ and $|X|\ge1-\delta$. Finally $\frac f{gY}=\frac{fv}X$ and $|\frac1X-\varsigma|=\frac{|1-\varsigma X|}{|X|}\le\frac\delta{1-\delta}$.
+\end{proof}
+
+So the integral over $[s_1,s_2]$ is $\varsigma\int fv\,ds$ up to a small error, and $\int fv\,ds$ is elementary. The polynomial $v$ is an approximation to $1/(gY)$, and its origin is irrelevant for the proof. One inequality between polynomials proves the value of the integral.
+
+\subsection{Proof of the theorems}
+By Theorem~\ref{thm:content}, Corollary~\ref{cor:decay} and Theorem~\ref{thm:deduction} each line of Table~\ref{tab:data} gives $\mu(\xi)\le\rho/(D-\Lambda)$ for the number $\xi$ in \eqref{eq:xi}. This number is less than the entry in the last column. It remains to identify $\xi$. We use $\psi'(1)=\frac{\pi^2}6$, $\psi'(\frac12)=\frac{\pi^2}2$, $\psi'(\frac13)=\frac{2\pi^2}3+\frac92\Lt$, $\psi'(\frac23)=\frac{2\pi^2}3-\frac92\Lt$, $\psi'(\frac14)=\pi^2+8G$ and $\psi'(\frac34)=\pi^2-8G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chi3}]
+The numbers $\xi$ of lines 1--7 are, in this order,
+\begin{gather*}
+ \Lt,\qquad\tfrac92\Bigl(\Lt+\tfrac{\pi^2}9\Bigr),\qquad18\Bigl(\Lt+\tfrac{\pi^2}{18}\Bigr),\\
+ \tfrac92\Bigl(\Lt-\tfrac{\pi^2}{27}\Bigr),\qquad9\Bigl(\Lt+\tfrac{2\pi^2}{27}\Bigr),\\
+ \tfrac92\Bigl(\Lt+\bigl(\tfrac19+\tfrac{2t}{27}\bigr)\pi^2\Bigr)\qquad\text{and}\qquad45\Lt+4\pi^2=2\psi'(\tfrac16).
+\end{gather*}
+With $\frac23$ in place of $\frac13$ the sign of $\Lt$ changes. This gives (i)--(iv). For the first assertion let $u\ne0$, and put $s=v/u$. If $s\ne\frac19,\frac1{27}$, then $s=\frac19+\frac{2t}{27}$ with $t\ne0,-1$, and line 6 applies. For $s=\frac19$ we use (ii), and for $s=\frac1{27}$ we use (iii). If $u=0$, we use $\mu(\pi^2)\le5.895$ from line 16.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fifths}]
+The numbers $\xi$ of lines 8--10, 12 and 13 are $\psi'(\frac a5)-\frac{\pi^2}6$, $\psi'(\frac a5)-\frac{\pi^2}2$, $\psi'(\frac a5)+(\frac t3-\frac16)\pi^2$, $4\psi'(\frac a5)-\pi^2$ and $3\psi'(\frac a5)-\frac{7\pi^2}6$. This gives (i) and (ii). Let $u\ne0$ and $s=v/u$. If $s\ne-\frac16,-\frac12$, then $s=\frac t3-\frac16$ with $t\ne0,-1$, and line 10 applies. The two exceptional values are those in (i). For $u=0$ we use line 16 again. Suppose now $u\psi'(\frac a5)+v\pi^2+w=0$ with rational $u,v,w$. Since $u\psi'(\frac a5)+v\pi^2$ is irrational unless $u=v=0$, we get $u=v=w=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:others}]
+The numbers $\xi$ of lines 11, 14--17 are $\psi'(\frac a7)-\frac{\pi^2}6$, $24G+\frac{13\pi^2}6$, $8(G+\frac{5\pi^2}{48})$, $\frac{\pi^2}3$ and $-2\zeta(3)$. With $\frac34$ in place of $\frac14$ the sign of $G$ changes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeta3}]
+In lines 18 and 19 the numbers $\xi$ are $-2(\zeta(3)+\frac{t\pi^2}6)$ and $-2(t\zeta(3)-\frac{\pi^4}{30})$. Up to rational factors, the first with $t\ne0$ gives all numbers $u\zeta(3)+v\pi^2$ with $uv\ne0$, and the second gives all numbers $u\zeta(3)+v\pi^4$ with $v\ne0$. The remaining numbers are multiples of $\zeta(3)$ and $\pi^2$. They are covered by Theorem~\ref{thm:others}(iii).
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+The bounds in Theorems~\ref{thm:fifths}--\ref{thm:zeta3} are formalized in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}. The formal proof is a self-contained project for Lean \texttt{v4.37.0-rc1}. It is the folder \lean{moving-lowner} of the repository
+\begin{center}
+\FormalizationLink
+\end{center}
+The file \lean{ChallengeMovingLowner.lean} contains $20$ statements. They use only Mathlib. The proofs are in \lean{SolutionMovingLowner.lean}, in the namespace \lean{MovingLowner}. The command \texttt{\#print axioms} reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} for each of them.
+
+Each number is written as a series or in terms of \lean{Real.pi}. For example, the theorem \lean{chi3} states that
+\[
+ q^{-12.839}<\biggl|\sum_{k\ge0}\Bigl(\frac1{(3k+1)^2}-\frac1{(3k+2)^2}\Bigr)-\frac pq\biggr|
+\]
+for all sufficiently large natural numbers $q$ and all integers $p$. The sum is $\Lt$. Table~\ref{tab:lean} lists the statements.
+
+\begin{table}[ht]
+\caption{The formal statements.}\label{tab:lean}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\toprule
+result & names in the namespace \lean{MovingLowner}\\
+\midrule
+Theorem~\ref{thm:fifths} & \raggedright\lean{fifths_plane}, \lean{fifths_sub_zeta2}, \lean{fifths_sub_pi2_half}, \lean{four_fifths_sub_pi2}, \lean{three_fifths_sub_pi2}\tabularnewline
+Theorem~\ref{thm:chi3} & \raggedright\lean{chi3_plane}, \lean{chi3}, \lean{chi3_pi2_over_9}, \lean{chi3_two_pi2_over_27}, \lean{chi3_pi2_over_27}, \lean{chi3_pi2_over_18}, \lean{sixth_one}, \lean{sixth_five}\tabularnewline
+Theorem~\ref{thm:others} & \raggedright\lean{catalan_13_pi2}, \lean{catalan_5_pi2}, \lean{sevenths_sub_zeta2}, \lean{zeta_two}, \lean{zeta_three}\tabularnewline
+Theorem~\ref{thm:zeta3} & \raggedright\lean{zeta_three_pi2_plane}, \lean{zeta_three_pi4_plane}\tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+The statements \lean{fifths_plane} and \lean{chi3_plane} concern $\psi'(\frac a5)+v\pi^2$ and $\Lt+v\pi^2$ for all rational $v$. This covers all $u\ne0$, because multiplication by a nonzero rational number does not change the exponent. For $u=0$ the number is a multiple of $\pi^2$, and \lean{zeta_two} applies. It states the bound for $\frac{\pi^2}6$. The linear independence in Theorem~\ref{thm:fifths} follows as in the proof above.
+
+The main general theorems have the following names. They are in the folder \lean{CatalanCore/Uniform/Decay/Machine} of the project, unless stated otherwise.
+\begin{itemize}[leftmargin=*]\raggedright
+\item \lean{gas_decay} in \lean{Main.lean} is Theorem~\ref{thm:energy}. The structure \lean{DecayType} and the theorem \lean{root} are Corollary~\ref{cor:energy}.
+\item \lean{Lowner.determinant_le_gas} is Theorem~\ref{thm:detZ}. The independence of the weights is \lean{Lowner.Rows.decay_of_reweight}. The theorem is proved for a larger class of configurations, in which the nodes may form other periodic patterns and the speeds may have bounded errors.
+\item \lean{Lowner.Banded.solving_curve} and the files in \lean{Lowner/Sheet} contain Proposition~\ref{prop:arc} and Theorem~\ref{thm:curve}.
+\item \lean{Lowner/Direct} contains Lemma~\ref{lem:quad} and the verification in \S\ref{ssec:verify}, except for lines 2, 11 and 15. In these three lines the integrals are elementary. They are evaluated by logarithms in \lean{Lowner/Row2} and \lean{Lowner/Simple}.
+\item Theorem~\ref{thm:kernel} is \lean{armClass_native_counted_candidate}. The congruence \eqref{eq:secondorder} is \lean{armNative_value_second} and \lean{armNative_diagonal_second}, and Remark~\ref{rem:modp} is \lean{armFibreSecondPairVal}. The whole content bound is \lean{translatedArm_content_law} in \lean{CatalanCore/Uniform/Content/Generic/UR}, and the values of $\Lambda$ are computed in \lean{CatalanCore/Uniform/Root}. For the lines with a parameter we use \lean{affineGenericMeasure} (lines 6 and 10) and \lean{measure_of_equal_content} (lines 18 and 19).
+\item The bounds for the single lines are in \lean{Lowner/SimpleRoots.lean} for lines 2, 11 and 15, and in \lean{Lowner/Direct/Row/Assembly} for the others.
+\end{itemize}
+The prime number theorem is taken from the PNT+ project \cite{PNTPlus}, through OpenAI's repository \cite{OpenAI2026}.
+
+The paper differs from the formal proof in five points. Theorem~\ref{thm:nv} has a shorter proof here. The formal version of Theorem~\ref{thm:detZ} has the factor $e^{\varepsilon r^2}$ for every $\varepsilon>0$ in place of $e^{O(r\log r)}$. At multiple poles the formal proof bounds the determinants by interpolation, and we use Cauchy's formula. In (S5) the formal statement asks for one explicit power. Proposition~\ref{prop:criterion} is not part of the formal proof, which verifies the conditions (K3)--(K5) by computation. The constants in the theorems are those of the formal proof.
+
+\section*{Use of artificial intelligence}
+The author posed the problem, directed the work and is responsible for the paper. The proofs, the formalization and the text were produced with the AI systems Claude Opus~5.5, Claude Sonnet~5.5 and Claude Haiku~5.5 (Anthropic), running in Claude Code, and GPT-6.1 Sol (OpenAI), running in Codex. The Lean development builds on OpenAI's formal proof that Catalan's constant is irrational.
+
+\appendix
+\section{The curves}\label{app:curves}
+
+The tables in this appendix contain the data of \S\ref{ssec:verify}. All numbers are truncated, not rounded.
+
+Table~\ref{tab:a1} gives the points $x_1,x_2$ and the coefficients $M(0)$ and $M'(0)$ of $M$. The other coefficients of $M$ are those of $-\Pi$, by (K1). For $d=2$ this includes $M'(0)$. In the lines with $x_1<x_2$ the number $x_1$ is exactly the one in the table. The other numbers in the table are approximations to algebraic numbers or, for $d=3$, to the solution of $U=0$.
+
+Table~\ref{tab:a2} gives the zeros in (F1) and the real zero of $M$ for $d=3$. For $d=2$ the polynomial $M$ has no real zero. One sees that the real zero of $M$ lies in $(l,l')$, and that no $-g_a$ lies in $[l,l']$. This proves (F1) and (F2).
+
+Table~\ref{tab:a3} gives the integrals. The column ``(F4)'' contains $U(0)$ for $d=2$. The zero $J$ of $U$ is then
+in lines 2, 8, 9, 11, 15, 16 and 17, in this order,
+$-0.2645109$, $-0.2270207$, $-0.1513279$, $-0.2357770$, $-0.2296215$, $-0.1836192$ and $-0.1964214$. It is none of the numbers $-g_a$. For $d=3$ the column contains two numbers. Let $x$ be $x_2$ if $x_1<x_2$, with $x_1$ fixed, and let $x=x_1$ if $x_1=x_2$. The two numbers are $10^3$ times the value of $U$ on $[l,l']$ when $x$ is replaced by $x-10^{-5}$ and by $x+10^{-5}$. They have opposite signs. So $U=0$ for some value of $x$ in between. The table contains an approximation to this value.
+
+The column $\lambda$ of Table~\ref{tab:a3} proves (F3). Its last two columns are to be compared with $\rho$ and $D$ in Table~\ref{tab:data}. The numbers were computed by Gauss quadrature on the path $z=\omega+(x-\omega)s^2(3-2s)$, $0\le s\le1$, on which the integrands are analytic.
+
+\begin{table}[p]
+\caption{The points $x_1,x_2$ and the polynomial $M$.}\label{tab:a1}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+line & $x_1$ & $x_2$ & $M(0)$ & $M'(0)$\\
+\midrule
+1 & $0.843403334201$ & $=x_1$ & $-0.06337407722$ & $-0.40600252431$\\
+2 & $0.798183625564$ & $=x_1$ & $-0.40451221505$ & --\\
+3 & $0.637206537221$ & $0.922590383536$ & $-0.03489923877$ & $-0.24921495482$\\
+4 & $0.625987551180$ & $0.931412536851$ & $-0.03087873264$ & $-0.23406981462$\\
+5 & $0.620556330765$ & $0.934280197059$ & $-0.03040253683$ & $-0.23097787143$\\
+6 & $0.659812960161$ & $0.933337500110$ & $-0.04015430326$ & $-0.27886257421$\\
+7 & $0.650285983772$ & $0.925608179974$ & $-0.03832385283$ & $-0.26285192819$\\
+8 & $0.624121681745$ & $0.914440307396$ & $-0.29701160022$ & --\\
+9 & $0.761101806718$ & $0.816787219465$ & $-0.28354510515$ & --\\
+10 & $0.766364320171$ & $0.810192172802$ & $-0.04146026980$ & $-0.28199073493$\\
+11 & $0.783026027773$ & $=x_1$ & $-0.35098803330$ & --\\
+12 & $0.735835933600$ & $0.847980446043$ & $-0.04085665175$ & $-0.28104442098$\\
+13 & $0.736344928266$ & $0.847210175350$ & $-0.04118881383$ & $-0.28209621771$\\
+14 & $0.772870425910$ & $0.809834991327$ & $-0.04149006110$ & $-0.28146548100$\\
+15 & $0.793735636709$ & $=x_1$ & $-0.36696445725$ & --\\
+16 & $0.530874457134$ & $0.985066276397$ & $-0.22945563668$ & --\\
+17 & $0.529821917996$ & $0.991540396986$ & $-0.26495884401$ & --\\
+18 & $0.751693367023$ & $0.843830016742$ & $-0.03479822795$ & $-0.28098625159$\\
+19 & $0.791597995578$ & $=x_1$ & $-0.03467728437$ & $-0.27830030736$\\
+\bottomrule
+\end{tabular}
+
+\vspace{3\baselineskip}
+\normalsize
+\caption{The zeros of $M^2-\Pi^2$ and of $M$.}\label{tab:a2}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+line & $l$ & $l'$ & zero of $M$ & $\omega_1$ & $\omega_2$\\
+\midrule
+1 & $-0.155064701$ & $-0.154775366$ & $-0.1549185$ & $-0.31173776$ & $0.42065979$\\
+2 & -- & -- & -- & $-0.38479865$ & $0.40423116$\\
+3 & $-0.139749506$ & $-0.139570082$ & $-0.1396589$ & $-0.27368835$ & $0.36666077$\\
+4 & $-0.131655443$ & $-0.131576140$ & $-0.1316154$ & $-0.26093093$ & $0.36040750$\\
+5 & $-0.131357325$ & $-0.131282824$ & $-0.1313197$ & $-0.25991384$ & $0.35898068$\\
+6 & $-0.143482465$ & $-0.143353791$ & $-0.1434175$ & $-0.28013877$ & $0.37796963$\\
+7 & $-0.145406666$ & $-0.145370214$ & $-0.1453882$ & $-0.27680363$ & $0.37150184$\\
+8 & -- & -- & -- & $-0.34214941$ & $0.37331505$\\
+9 & -- & -- & -- & $-0.28514174$ & $0.38053914$\\
+10 & $-0.146861443$ & $-0.146770173$ & $-0.1468153$ & $-0.28425511$ & $0.38057519$\\
+11 & -- & -- & -- & $-0.35926884$ & $0.39282911$\\
+12 & $-0.145162176$ & $-0.145119020$ & $-0.1451403$ & $-0.28079109$ & $0.37993509$\\
+13 & $-0.145796082$ & $-0.145742050$ & $-0.1457687$ & $-0.28189230$ & $0.38031030$\\
+14 & $-0.147243556$ & $-0.147224347$ & $-0.1472340$ & $-0.28028633$ & $0.38017509$\\
+15 & -- & -- & -- & $-0.35756633$ & $0.39885643$\\
+16 & -- & -- & -- & $-0.29668421$ & $0.34966953$\\
+17 & -- & -- & -- & $-0.32107596$ & $0.36663001$\\
+18 & $-0.123667509$ & $-0.123254974$ & $-0.1234590$ & $-0.27098535$ & $0.38261962$\\
+19 & $-0.124423712$ & $-0.123959542$ & $-0.1241890$ & $-0.27362397$ & $0.38262348$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{The integrals.}\label{tab:a3}
+\scriptsize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+line & $\lambda$ & (F4) & $2U(x_1)$ & $D_0$\\
+\midrule
+1 & $2.35291$ & $+1.67$, $-1.67$ & $8.07773270$ & $4.336775765$\\
+2 & $2.30395$ & $U(0)=1.781$ & $8.01268710$ & $4.013557596$\\
+3 & $2.05705$ & $+1.14$, $-1.14$ & $6.87734359$ & $3.713219277$\\
+4 & $2.02352$ & $+1.28$, $-1.28$ & $6.73195544$ & $3.659806009$\\
+5 & $2.01615$ & $+1.31$, $-1.31$ & $6.69481227$ & $3.656952566$\\
+6 & $2.12142$ & $+1.23$, $-1.23$ & $7.09034677$ & $3.894529234$\\
+7 & $2.08608$ & $+1.35$, $-1.34$ & $6.98289240$ & $3.778526123$\\
+8 & $2.12669$ & $U(0)=1.595$ & $7.14533366$ & $3.827281072$\\
+9 & $2.12890$ & $U(0)=1.300$ & $7.37760359$ & $3.606688442$\\
+10 & $2.12749$ & $+0.90$, $-0.90$ & $7.37833519$ & $3.60144389303$\\
+11 & $2.22695$ & $U(0)=1.679$ & $7.75541341$ & $3.795751883$\\
+12 & $2.12545$ & $+1.04$, $-1.04$ & $7.32043469$ & $3.641672684$\\
+13 & $2.12749$ & $+1.02$, $-1.01$ & $7.32862145$ & $3.646599128$\\
+14 & $2.12631$ & $+1.03$, $-1.04$ & $7.37622754$ & $3.59439433272$\\
+15 & $2.25691$ & $U(0)=1.678$ & $7.84578740$ & $3.905651600$\\
+16 & $1.99504$ & $U(0)=1.396$ & $6.38581470$ & $3.952897529$\\
+17 & $2.08196$ & $U(0)=1.655$ & $6.62691637$ & $4.324443388$\\
+18 & $2.13184$ & $+0.79$, $-0.79$ & $7.34851339$ & $3.683006068$\\
+19 & $2.12814$ & $+1.41$, $-1.41$ & $7.38253026$ & $3.658698505$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The content constants}\label{app:content}
+
+The constants in \S\ref{ssec:Lambdas} come from the following functions $\kappa_\iota$ in \eqref{eq:Lambda}.
+
+\subsection{Simple poles}
+Lines 1--16 have simple poles. The lower end point is $x_*=\max(\alpha,\max_aq_ag_a)$, where $q_a$ is the denominator of $a$. For $x>x_*$ let $\kappa_\iota(x)$ be the largest of the bounds of Theorem~\ref{thm:kernel}(i) and (ii). In (ii) let $\lambda$ be $0$, $\infty$ or one of the numbers $\sum_uV_1(u)x_u/\sum_ux_u$, where $x$ runs over vectors of the spaces $K_\omega$ and $K'_\omega$. Other values of $\lambda$ give nothing more.
+
+For a fixed $\iota$ the function $\kappa_\iota$ is computed as follows. The order of the cuts in \S\ref{ssec:Lambda} changes only when two of the numbers $0$, $1$, $1+2\alpha$ and $x\vartheta_a-g_a$ are congruent modulo $x$. These $x$ are explicit rational numbers. Between consecutive ones the matrices $B_\omega$ do not change, and the bounds are linear functions of $x$. The integral of their maximum is an exact rational number.
+
+\subsection{Multiple poles}
+Lines 17--19 have $Q=2$, so there is only one class $\iota$, and we write $\kappa$. Put $g=g_1$ and let $\operatorname{dist}(\alpha,x\Z)$ be the distance from $\alpha$ to the nearest multiple of $x$. We use the following bounds.
+\begin{itemize}[leftmargin=2em]
+\item[(i)] $-\kappa(x)=h(1+\alpha)-\operatorname{dist}(\alpha,x\Z)$. This follows from Theorem~\ref{thm:kernel}(i). The kernel of $B_\omega$ has at least $|\cols_\omega|-|\rows_\omega|$ dimensions. The nodes after $r$ are $r+2c$ in $\rows$ and $r+2c+1$ in $\cols$ with $0\le c<m$. Any $p$ consecutive values of $c$ contribute one row and one column to each class. Let $c$ run through the remaining $s=m-p\lfloor m/p\rfloor$ values. Divided by $2$ modulo $p$, the rows form an interval of length $s$ on the cycle $\Z/p$, and the columns form the same interval shifted by $\frac{p+1}2$. So the positive parts of the differences add up to $\min(s,p-s)+O(1)$.
+\item[(k)] The bounds of Theorem~\ref{thm:kernel}(i) and (iii), for $x>\max(\alpha,g)$.
+\item[(e)] The bound of Proposition~\ref{prop:assign} with the best functions $\phi,\phi'$.
+\item[(p)] The bound of Theorem~\ref{thm:pivot} with $\epsilon=0$, where $J$ and $J'$ both consist of the periods $0,1,\dots,\lfloor(1+g)/x\rfloor$.
+\end{itemize}
+
+\begin{table}[!b]
+\caption{Line 17. The function $-\kappa(x)$ for $x\ge\alpha=73/503$.}\label{tab:p17}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{\quad}lll@{\quad}lll@{}}
+\toprule
+$x\le$ & $-\kappa(x)$ & by & $x\le$ & $-\kappa(x)$ & by & $x\le$ & $-\kappa(x)$ & by\\
+\midrule
+$233/1509$ & $1874/503-2x$ & k & $553/2515$ & $1778/503-x$ & k & $626/1509$ & $1655/503$ & i\\
+$313/2012$ & $1175/503+7x$ & k & $576/2515$ & $1225/503+4x$ & k & $676/1509$ & $2281/503-3x$ & k\\
+$79/503$ & $2427/503-9x$ & k & $233/1006$ & $2377/503-6x$ & k & $233/503$ & $2957/503-6x$ & p\\
+$649/4024$ & $1874/503-2x$ & k & $123/503$ & $1678/503$ & k & $1/2$ & $1559/503$ & p\\
+$576/3521$ & $1225/503+6x$ & k & $626/2515$ & $1801/503-x$ & i & $553/1006$ & $1056/503+2x$ & p\\
+$1/6$ & $2377/503-8x$ & k & $649/2515$ & $2427/503-6x$ & k & $288/503$ & $1+4x$ & p\\
+$699/4024$ & $1874/503-2x$ & k & $553/2012$ & $1778/503-x$ & k & $313/503$ & $1655/503$ & i\\
+$626/3521$ & $1175/503+6x$ & k & $144/503$ & $1225/503+3x$ & k & $338/503$ & $2281/503-2x$ & k\\
+$553/3018$ & $2427/503-8x$ & k & $146/503$ & $1801/503-x$ & i & $699/1006$ & $2957/503-4x$ & e\\
+$649/3521$ & $1874/503-2x$ & k & $313/1006$ & $1655/503$ & i & $1$ & $3656/503-6x$ & e\\
+$96/503$ & $1225/503+5x$ & k & $1/3$ & $2281/503-4x$ & k & $553/503$ & $3153/503-5x$ & e\\
+$699/3521$ & $2377/503-7x$ & k & $169/503$ & $1778/503-x$ & k & $649/503$ & $2047/503-3x$ & e\\
+$1/5$ & $1678/503$ & k & $699/2012$ & $2454/503-5x$ & p & $699/503$ & $1398/503-2x$ & e\\
+$313/1509$ & $1175/503+5x$ & k & $553/1509$ & $1056/503+3x$ & p &  &  & \\
+$649/3018$ & $2427/503-7x$ & k & $192/503$ & $1+6x$ & p &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+In (e) and (p) the functions $\phi$ and $\phi'$ depend only on the type of a node or label. The type consists of the type of its class in the sense of \S\ref{ssec:Lambda}, its period, and whether it was added. The best choice of $\phi,\phi'$ minimizes a linear function of finitely many integers in $\{0,\dots,h\}$ under the inequalities of Proposition~\ref{prop:assign} or Theorem~\ref{thm:pivot}. This is a minimum cut problem. For $x\le\alpha$ we use (i), and for $x\le\alpha/64$ we use $-\kappa=h(1+\alpha)$.
+For line 18 we also use the following bounds. Here $g_{1/2}=0$.
+\begin{itemize}[leftmargin=2em]
+\item[(a)] The bound of Proposition~\ref{prop:assign} with $\phi=\phi'$. We take $\phi(t)=3$ for $t\ge p-G_1$, $\phi(t)=1$ for $\frac{p+1}2\le t<p-G_1$ and $\phi(t)=0$ for the other $t$. The condition of the proposition holds. Indeed two distinct nodes before $p-G_1$ are not congruent modulo $p$, and before them there is at most a simple pole. Put $\ell(y)=(1-y_+)_++(1+2\alpha-y_+)_+$. Then
+\[
+ -\kappa(x)=3\,\ell(x-g)+\bigl(\ell(\tfrac x2)-\ell(x-g)\bigr)_+ .
+\]
+\item[(q)] The bound of Theorem~\ref{thm:pivot} with $\epsilon=1$ and $J=J'=\{0,1\}$. The determinant of $\bar B$ is $-1$.
+\item[(f)] The bound of Theorem~\ref{thm:pivot} with $\epsilon=0$ and the pivot of Lemma~\ref{lem:alt}. The common periods are $0,\dots,\lfloor(1+g)/x\rfloor$. The number of alternating periods is the largest even number not exceeding $2\alpha/x$.
+\end{itemize}
+
+The result is in Tables~\ref{tab:p17}--\ref{tab:p19}. For lines 17 and 19 they begin at $x=\alpha$, and for line 18 with the last part of the interval in which (i) is used. Each entry gives the right end point of an interval, the function $-\kappa(x)$ on it, and the bound that is used. The intervals are read down the columns. Beyond the last end point $\kappa=0$. Thus $\Lambda=\int_0^\infty(-\kappa)\,dx$.
+
+\begin{table}[p]
+\caption{Line 18. The function $-\kappa(x)$.}\label{tab:p18}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{\quad}lll@{}}
+\toprule
+$x\le$ & $-\kappa(x)$ & by & $x\le$ & $-\kappa(x)$ & by\\
+\midrule
+$466112/6113145$ & $10121/3209+x$ & i & $494/3209$ & $10615/3209-x$ & i\\
+$497481/6520688$ & $1751479/407543-14x$ & f & $466112/2852801$ & $10121/3209$ & i\\
+$1/13$ & $9874/3209+2x$ & f & $1/6$ & $1751479/407543-7x$ & k\\
+$1728/22463$ & $6665/3209+15x$ & f & $497481/2852801$ & $1343936/407543-x$ & k\\
+$247/3209$ & $10121/3209+x$ & i & $932224/5298059$ & $6665/3209+6x$ & k\\
+$165827/2037715$ & $10862/3209-2x$ & k & $7406/41717$ & $1312567/407543-x/2$ & p\\
+$233056/2852801$ & $881993/407543+13x$ & k & $434743/2445258$ & $842286/407543+6x$ & p\\
+$434743/5298059$ & $1814217/407543-15x$ & k & $576/3209$ & $1+12x$ & p\\
+$529/6418$ & $10862/3209-2x$ & k & $233056/1222629$ & $10121/3209$ & i\\
+$3456/41717$ & $7159/3209+12x$ & k & $1/5$ & $1751479/407543-6x$ & k\\
+$1/12$ & $14071/3209-14x$ & k & $165827/815086$ & $1343936/407543-x$ & k\\
+$497481/5705602$ & $10862/3209-2x$ & k & $932224/4482973$ & $6665/3209+5x$ & k\\
+$466112/5298059$ & $881993/407543+12x$ & k & $7406/35299$ & $1312567/407543-x/2$ & p\\
+$3703/41717$ & $1814217/407543-14x$ & k & $434743/2037715$ & $842286/407543+5x$ & p\\
+$434743/4890516$ & $1343936/407543-x$ & k & $3456/16045$ & $1+10x$ & p\\
+$288/3209$ & $7159/3209+11x$ & k & $466112/2037715$ & $10121/3209$ & i\\
+$1/11$ & $14071/3209-13x$ & k & $497481/2037715$ & $1751479/407543-5x$ & k\\
+$497481/5298059$ & $10862/3209-2x$ & k & $1/4$ & $9874/3209$ & k\\
+$116528/1222629$ & $881993/407543+11x$ & k & $932224/3667887$ & $6665/3209+4x$ & k\\
+$3703/38508$ & $1814217/407543-13x$ & k & $7406/28881$ & $1312567/407543-x/2$ & p\\
+$434743/4482973$ & $1343936/407543-x$ & k & $434743/1630172$ & $842286/407543+4x$ & p\\
+$3456/35299$ & $7159/3209+10x$ & k & $864/3209$ & $1+8x$ & p\\
+$1/10$ & $14071/3209-12x$ & k & $116528/407543$ & $10121/3209$ & i\\
+$165827/1630172$ & $10862/3209-2x$ & k & $497481/1630172$ & $1751479/407543-4x$ & k\\
+$466112/4482973$ & $881993/407543+10x$ & k & $932224/2852801$ & $9874/3209$ & k\\
+$3703/35299$ & $1814217/407543-12x$ & k & $1058/3209$ & $1720110/407543-7x/2$ & p\\
+$434743/4075430$ & $1343936/407543-x$ & k & $1/3$ & $1249829/407543$ & p\\
+$1728/16045$ & $7159/3209+9x$ & k & $434743/1222629$ & $842286/407543+3x$ & p\\
+$497481/4482973$ & $14071/3209-11x$ & k & $1152/3209$ & $1+6x$ & p\\
+$1/9$ & $1289536/407543$ & k & $466112/1222629$ & $10121/3209$ & i\\
+$233056/2037715$ & $881993/407543+9x$ & k & $165827/407543$ & $1751479/407543-3x$ & k\\
+$3703/32090$ & $1814217/407543-11x$ & k & $932224/2037715$ & $9874/3209$ & k\\
+$434743/3667887$ & $1343936/407543-x$ & k & $7406/16045$ & $1720110/407543-5x/2$ & p\\
+$384/3209$ & $7159/3209+8x$ & k & $1/2$ & $1249829/407543$ & p\\
+$497481/4075430$ & $14071/3209-10x$ & k & $434743/815086$ & $842286/407543+2x$ & p\\
+$1/8$ & $1289536/407543$ & k & $1728/3209$ & $1+4x$ & p\\
+$466112/3667887$ & $881993/407543+8x$ & k & $233056/407543$ & $10121/3209$ & i\\
+$3703/28881$ & $1814217/407543-10x$ & k & $246656/407543$ & $1751479/407543-2x$ & k\\
+$434743/3260344$ & $1343936/407543-x$ & k & $497481/815086$ & $2244791/407543-4x$ & p\\
+$432/3209$ & $7159/3209+7x$ & k & $2/3$ & $1747310/407543-2x$ & q\\
+$165827/1222629$ & $14071/3209-9x$ & k & $823424/1222629$ & $1339767/407543-x/2$ & q\\
+$1/7$ & $1289536/407543$ & k & $932224/1222629$ & $1751479/407543-2x$ & k\\
+$58264/407543$ & $881993/407543+7x$ & k & $7406/9627$ & $2217591/407543-7x/2$ & q\\
+$3703/25672$ & $1814217/407543-9x$ & k & $316300/407543$ & $1747310/407543-2x$ & q\\
+$434743/2852801$ & $1343936/407543-x$ & k & $347008/407543$ & $2221760/407543-7x/2$ & k\\
+$932224/6113145$ & $7159/3209+6x$ & k & $434743/407543$ & $2742272/407543-5x$ & a\\
+$497481/3260344$ & $1375305/407543-3x/2$ & f & $497481/407543$ & $1872786/407543-3x$ & a\\
+$2/13$ & $6912/3209+13x/2$ & f & $2$ & $6912/3209-x$ & a\\
+$3456/22463$ & $3703/3209+13x$ & f & $7406/3209$ & $3703/3209-x/2$ & a\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[p]
+\caption{Line 19. The function $-\kappa(x)$ for $x\ge\alpha=13/200$.}\label{tab:p19}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{\quad}lll@{}}
+\toprule
+$x\le$ & $-\kappa(x)$ & by & $x\le$ & $-\kappa(x)$ & by\\
+\midrule
+$6557/100200$ & $439/100-2x$ & k & $113/900$ & $90813/16700-10x$ & k\\
+$37171/567800$ & $26821/8350+16x$ & k & $13/100$ & $35971/8350-x$ & k\\
+$175/2672$ & $90813/16700-18x$ & k & $6557/50100$ & $36531/6680-10x$ & p\\
+$113/1700$ & $439/100-2x$ & k & $175/1336$ & $103971/33400+8x$ & p\\
+$213/3200$ & $163/50+15x$ & k & $213/1600$ & $413/200+16x$ & p\\
+$1/15$ & $539/100-17x$ & k & $37171/267200$ & $839/200$ & i\\
+$19671/283900$ & $439/100-2x$ & k & $1/7$ & $44321/8350-8x$ & k\\
+$37171/534400$ & $26821/8350+15x$ & k & $38771/267200$ & $35971/8350-x$ & k\\
+$35/501$ & $90813/16700-17x$ & k & $19671/133600$ & $36531/6680-9x$ & p\\
+$113/1600$ & $439/100-2x$ & k & $25/167$ & $103971/33400+7x$ & p\\
+$71/1000$ & $163/50+14x$ & k & $213/1400$ & $413/200+14x$ & p\\
+$1/14$ & $539/100-16x$ & k & $37171/233800$ & $839/200$ & i\\
+$19671/267200$ & $439/100-2x$ & k & $38771/233800$ & $44321/8350-7x$ & k\\
+$37171/501000$ & $26821/8350+14x$ & k & $1/6$ & $43211/6680-14x$ & p\\
+$25/334$ & $90813/16700-16x$ & k & $19671/116900$ & $36531/6680-8x$ & p\\
+$113/1500$ & $439/100-2x$ & k & $175/1002$ & $103971/33400+6x$ & p\\
+$213/2800$ & $163/50+13x$ & k & $71/400$ & $413/200+12x$ & p\\
+$1/13$ & $539/100-15x$ & k & $37171/200400$ & $839/200$ & i\\
+$6557/83500$ & $439/100-2x$ & k & $38771/200400$ & $44321/8350-6x$ & k\\
+$37171/467600$ & $26821/8350+13x$ & k & $6557/33400$ & $43211/6680-12x$ & p\\
+$175/2171$ & $90813/16700-15x$ & k & $1/5$ & $137371/33400$ & p\\
+$113/1400$ & $439/100-2x$ & k & $35/167$ & $103971/33400+5x$ & p\\
+$213/2600$ & $163/50+12x$ & k & $213/1000$ & $413/200+10x$ & p\\
+$1/12$ & $539/100-14x$ & k & $37171/167000$ & $839/200$ & i\\
+$19671/233800$ & $439/100-2x$ & k & $38771/167000$ & $44321/8350-5x$ & k\\
+$37171/434200$ & $26821/8350+12x$ & k & $19671/83500$ & $43211/6680-10x$ & p\\
+$113/1300$ & $90813/16700-14x$ & k & $1/4$ & $137371/33400$ & p\\
+$175/2004$ & $35971/8350-x$ & k & $175/668$ & $103971/33400+4x$ & p\\
+$71/800$ & $163/50+11x$ & k & $213/800$ & $413/200+8x$ & p\\
+$19671/217100$ & $539/100-13x$ & k & $37171/133600$ & $839/200$ & i\\
+$1/11$ & $35171/8350$ & k & $38771/133600$ & $44321/8350-4x$ & k\\
+$37171/400800$ & $26821/8350+11x$ & k & $19671/66800$ & $43211/6680-8x$ & p\\
+$113/1200$ & $90813/16700-13x$ & k & $1/3$ & $137371/33400$ & p\\
+$175/1837$ & $35971/8350-x$ & k & $175/501$ & $103971/33400+3x$ & p\\
+$213/2200$ & $163/50+10x$ & k & $71/200$ & $413/200+6x$ & p\\
+$6557/66800$ & $539/100-12x$ & k & $37171/100200$ & $839/200$ & i\\
+$1/10$ & $35171/8350$ & k & $38771/100200$ & $44321/8350-3x$ & k\\
+$37171/367400$ & $26821/8350+10x$ & k & $6557/16700$ & $43211/6680-6x$ & p\\
+$113/1100$ & $90813/16700-12x$ & k & $1/2$ & $137371/33400$ & p\\
+$35/334$ & $35971/8350-x$ & k & $175/334$ & $103971/33400+2x$ & p\\
+$213/2000$ & $163/50+9x$ & k & $213/400$ & $413/200+4x$ & p\\
+$19671/183700$ & $539/100-11x$ & k & $37171/66800$ & $839/200$ & i\\
+$1/9$ & $35171/8350$ & k & $38771/66800$ & $44321/8350-2x$ & k\\
+$37171/334000$ & $26821/8350+9x$ & k & $19671/33400$ & $127413/16700-6x$ & e\\
+$113/1000$ & $90813/16700-11x$ & k & $1$ & $36771/4175-8x$ & e\\
+$175/1503$ & $35971/8350-x$ & k & $175/167$ & $32596/4175-7x$ & e\\
+$71/600$ & $163/50+8x$ & k & $113/100$ & $19471/4175-4x$ & e\\
+$37171/300600$ & $173/40-x$ & i & $19671/16700$ & $59013/16700-3x$ & e\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Apery79}
+Roger Ap\'ery, \emph{Irrationalit\'e de {$\zeta(2)$} et {$\zeta(3)$}},
+  Ast\'erisque \textbf{61} (1979), 11--13.
+
+\bibitem{BallRivoal01}
+Keith Ball and Tanguy Rivoal, \emph{Irrationalit\'e d'une infinit\'e de valeurs
+  de la fonction z\^eta aux entiers impairs}, Invent. Math. \textbf{146}
+  (2001), no.~1, 193--207.
+
+\bibitem{Beukers79}
+Frits Beukers, \emph{A note on the irrationality of {$\zeta(2)$} and
+  {$\zeta(3)$}}, Bull. London Math. Soc. \textbf{11} (1979), no.~3, 268--272.
+
+\bibitem{CDT2024}
+Frank Calegari, Vesselin Dimitrov, and Yunqing Tang, \emph{The linear
+  independence of {$1$}, {$\zeta(2)$}, and {$L(2,\chi_{-3})$}}, 2024,
+  \href{https://arxiv.org/abs/2408.15403}{arXiv:2408.15403}.
+
+\bibitem{CDT2025}
+\bysame, \emph{Arithmetic holonomy bounds and effective {D}iophantine
+  approximation}, 2025, Theorem 5.1 gives $\mu(L(2,\chi_{-3}))\le 24781$, and
+  the remark following it covers every $\mathbb{Q}$-linear combination of
+  $L(2,\chi_{-3})$ and $\pi^2$,
+  \href{https://arxiv.org/abs/2510.04156}{arXiv:2510.04156}.
+
+\bibitem{Davenport}
+Harold Davenport, \emph{Multiplicative number theory}, third ed., Graduate
+  Texts in Mathematics, vol.~74, Springer, New York, 2000, Revised and with a
+  preface by H.~L.~Montgomery.
+
+\bibitem{DavidsonZ2}
+Morley Davidson, \emph{An irrationality measure for {$\zeta(2)$} from {E}uler
+  determinants}, 2026, Theorem 1.1 gives $\mu(\zeta(2))<4.532869957396294$,
+  preprint, 27 November 2026, revised 2 December 2026,
+  \url{https://github.com/morley988/improved-irrationality-measure-of-zeta2}.
+
+\bibitem{DavidsonRaja26}
+Morley Davidson and Aravind Raja, \emph{Four-window {P}earson determinants and
+  the irrationality measure of {$\zeta(3)$}}, 2026, Theorem 1.1 gives
+  $\mu(\zeta(3))<4.612066287644$, preprint, 2 December 2026,
+  \href{https://arxiv.org/abs/2612.04171}{arXiv:2612.04171}.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Fauzan2026}
+Aabir Fauzan, \emph{{$\zeta(5)$} is irrational}, Preprint v1, September 17,
+  2026, Zenodo,
+  \href{https://doi.org/10.5281/zenodo.22826419}{doi:10.5281/zenodo.22826419},
+  2026.
+
+\bibitem{Forrester2018Andreief}
+Peter~J. Forrester, \emph{Meet {A}ndr\'eief, {B}ordeaux 1886, and {A}ndreev,
+  {K}harkov 1882--83}, 2018,
+  \href{https://arxiv.org/abs/1806.10411}{arXiv:1806.10411}.
+
+\bibitem{Giraudin26}
+David~Niedbala Giraudin, \emph{A new upper bound for the irrationality exponent
+  of {$\zeta(2)$}}, 2026, Preprint, 2 October 2026,
+  \href{https://arxiv.org/abs/2610.02912}{arXiv:2610.02912}.
+
+\bibitem{Giraudin26z3}
+\bysame, \emph{A new upper bound for the irrationality exponent of
+  {$\zeta(3)$}}, 2026, Preprint, 22 September 2026,
+  \href{https://arxiv.org/abs/2609.26980}{arXiv:2609.26980}.
+
+\bibitem{KumarTosi26}
+Veekesh Kumar and Riccardo Tosi, \emph{Irrationality of values of
+  {$L$}-functions for real {D}irichlet characters}, 2026, Preprint, 30 October
+  2026, \href{https://arxiv.org/abs/2610.41458}{arXiv:2610.41458}.
+
+\bibitem{Lai2026}
+Li~Lai, \emph{The linear independence of {$1$}, {$\zeta(3)$}, and
+  {$\zeta(4)$}}, 2026, Preprint, 5 October 2026 (v2: 15 October 2026),
+  \href{https://arxiv.org/abs/2610.06838}{arXiv:2610.06838}.
+
+\bibitem{LBKWSK26}
+Elyasheev Leibtag, Hila Barkan, Rotem Kalisch, Shachar Weinbaum, Michael
+  Shalyt, and Ido Kaminer, \emph{New directions in irrationality}, 2026,
+  Preprint, 20 October 2026,
+  \href{https://arxiv.org/abs/2610.27799}{arXiv:2610.27799}; supplement and
+  code at
+  \url{https://github.com/RamanujanMachine/new-directions-in-irrationality};
+  the supplement on {$L(2,\chi_{-3})$} and {$\zeta(2)$} is the folder
+  \texttt{additional/l2chi3\_zeta2}.
+
+\bibitem{Litsey2026}
+Sean Litsey, \emph{An irrationality measure for {C}atalan's constant}, Hexagon
+  preprint hexagon:2610.00187, \url{https://hexagonmath.org/2610.00187}, 2026.
+
+\bibitem{Litsey2026d}
+\bysame, \emph{Irrationality measures for {$a\zeta(3)+b\pi^4$} and
+  {$\zeta(3)/\pi^4$}}, Hexagon preprint hexagon:2611.00847,
+  \url{https://hexagonmath.org/2611.00847}, 2026.
+
+\bibitem{Litsey2026b}
+\bysame, \emph{Irrationality measures from {L}\"owner determinants}, Hexagon
+  preprint hexagon:2610.00401v3, \url{https://hexagonmath.org/2610.00401},
+  2026.
+
+\bibitem{Loewner34}
+Karl L\"owner, \emph{\"{U}ber monotone {M}atrixfunktionen}, Math. Z.
+  \textbf{38} (1934), 177--216.
+
+\bibitem{OpenAI2026}
+{OpenAI}, \emph{Catalan's constant is irrational}, Preprint dated September 24,
+  2026, released October 6, 2026, with a Lean formalization, available at
+  \href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{the
+  original paper PDF} and
+  \href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Catalan}{the
+  Lean formalization} (repository commit \texttt{fd4aeeb}, October 7, 2026),
+  2026.
+
+\bibitem{RhinViola96}
+Georges Rhin and Carlo Viola, \emph{On a permutation group related to
+  {$\zeta(2)$}}, Acta Arith. \textbf{77} (1996), no.~1, 23--56.
+
+\bibitem{RhinViola01}
+\bysame, \emph{The group structure for {$\zeta(3)$}}, Acta Arith. \textbf{97}
+  (2001), no.~3, 269--293.
+
+\bibitem{RivoalZudilin2003}
+Tanguy Rivoal and Wadim Zudilin, \emph{Diophantine properties of numbers
+  related to {C}atalan's constant}, Math. Ann. \textbf{326} (2003), no.~4,
+  705--721.
+
+\bibitem{SaffTotik}
+Edward~B. Saff and Vilmos Totik, \emph{Logarithmic potentials with external
+  fields}, Grundlehren der mathematischen Wissenschaften, vol. 316, Springer,
+  Berlin, 1997.
+
+\bibitem{Tang26}
+Q.~Tang, \emph{zeta2-zeta3-linear-independence: a {L}ean 4 formalization of the
+  linear independence of {$1$}, {$\zeta(2)$} and {$\zeta(3)$} over
+  {$\mathbb{Q}$}}, GitHub repository dtq1997/zeta2-zeta3-linear-independence,
+  version of 30 September 2026,
+  \href{https://github.com/dtq1997/zeta2-zeta3-linear-independence}{github.com/dtq1997/zeta2-zeta3-linear-independence},
+  2026.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), 2020, pp.~367--381.
+
+\bibitem{PNTPlus}
+{The PrimeNumberTheoremAnd contributors}, \emph{The {PNT+} project: a {L}ean
+  formalization of the prime number theorem and related results},
+  \url{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}.
+
+\bibitem{Zudilin14}
+Wadim Zudilin, \emph{Two hypergeometric tales and a new irrationality measure
+  of {$\zeta(2)$}}, Ann. Math. Qu\'ebec \textbf{38} (2014), no.~1, 101--117,
+  \href{https://arxiv.org/abs/1310.1526}{arXiv:1310.1526}.
+
+\end{thebibliography}
+
+\end{document}

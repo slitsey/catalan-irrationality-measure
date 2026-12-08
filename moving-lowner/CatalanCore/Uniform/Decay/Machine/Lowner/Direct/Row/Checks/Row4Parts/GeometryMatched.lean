@@ -1,0 +1,17 @@
+module
+public import CatalanCore.Uniform.Decay.Machine.Lowner.Direct.Row.Checks.Row4Parts.GeometryChecked
+@[expose] public section
+namespace CatalanCore.Uniform.Decay.Machine.Direct.RowChecks.Row4
+open Lowner Lowner.Numbers.Box SolveAux
+open CatalanCore.Uniform.Decay.Class CatalanCore.Uniform.Decay.CurveSign
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+set_option profiler true
+set_option exponentiation.threshold 100000000
+variable (s : ℚ) (hs : s=1/3 ∨ s=2/3)
+#time theorem geometry_matched : (data s hs).format.geometry=Lowner.Banded.Root.Row4.geometry :=
+  geometryEqualCheck_sound _ _ (geometry_checked s hs)
+#time theorem family_matched : (data s hs).format.family=Lowner.Banded.Root.Row4.family :=
+  eq_of_heq (geometryFamily_heq (geometry_matched s hs))
+#print axioms family_matched
+end CatalanCore.Uniform.Decay.Machine.Direct.RowChecks.Row4

@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+import CatalanCore.Carried.WeakLaplacian.Topology.Compactness.Compact
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+
+/-!
+# Uniform local properties and norm bounds over compact parameter sets
+
+This file records a uniform local boundedness consequence of continuity over a compact family.
+Such bounds provide constant dominating functions for compact-parameter integration.
+It also gives a norm-ball version of the tube lemma for properties near a compact fiber.
+
+## Main declarations
+
+* `IsCompact.exists_pos_forall_norm_lt`: a property holding near each point of `{0} × K`
+  holds on a uniform norm-ball times `K`.
+* `IsCompact.exists_eventually_norm_le`: a function continuous at every point of a compact fiber
+  is uniformly bounded on nearby fibers, which remain in any open set containing the original
+  fiber.
+* `IsCompact.exists_pos_forall_norm_sub_le`: a function continuous at the points of the graph of a
+  map over a compact set is uniformly continuous there, in the fibre direction.
+* `TauCeti.exists_nonneg_forall_notMem_norm_lt`: in a compact space covered by open sets `U` and
+  `V`, the coordinates of the points of `U` outside `V` are bounded.
+* `TauCeti.not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop`: a family whose values at
+  one point of `S` have norms tending to infinity has images of `S` in no fixed compact set.
+-/
+
+public section
+
+open Filter Set
+open scoped Topology
+
+variable {X P H : Type*} [TopologicalSpace X] [TopologicalSpace P] [SeminormedAddGroup H]
+
+/-- A function continuous at every point of `{x₀} × K`, with `K` compact, is uniformly bounded
+on `{x} × K` for `x` near `x₀`. These nearby fibers also lie in any open set `W` containing
+the original fiber. -/
+theorem IsCompact.exists_eventually_norm_le {K : Set P} (hK : IsCompact K)
+    {W : Set (X × P)} {F : X × P → H} {x₀ : X} (hW : IsOpen W)
+    (hF : ∀ y ∈ K, ContinuousAt F (x₀, y)) (hx₀ : ∀ y ∈ K, (x₀, y) ∈ W) :
+    ∃ C, ∀ᶠ x in 𝓝 x₀, ∀ y ∈ K, (x, y) ∈ W ∧ ‖F (x, y)‖ ≤ C := by
+  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn fun y hy ↦
+    ((hF y hy).comp (Continuous.prodMk_right x₀).continuousAt).continuousWithinAt
+  refine ⟨C + 1, hK.eventually_forall_of_forall_eventually fun y hy ↦ ?_⟩
+  filter_upwards [hW.eventually_mem (hx₀ y hy),
+    (hF y hy).norm.eventually_lt_const ((hC y hy).trans_lt (lt_add_one C))] with z hzW hz
+  exact ⟨hzW, hz.le⟩
+
+namespace TauCeti
+
+end TauCeti

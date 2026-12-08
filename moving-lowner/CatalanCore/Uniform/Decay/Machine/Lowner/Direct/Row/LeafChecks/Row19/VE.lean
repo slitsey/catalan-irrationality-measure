@@ -1,0 +1,15 @@
+module
+public import CatalanCore.Uniform.Decay.Machine.Lowner.Direct.Row.LeafChecks.Literals
+public import CatalanCore.Uniform.Decay.Machine.Lowner.Direct.Row.Cases.Row19
+@[expose] public section
+namespace CatalanCore.Uniform.Decay.Machine.Direct.LeafChecks.Row19.VE
+open Lowner.Numbers.Box SolveAux
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option profiler true
+set_option exponentiation.threshold 100000000
+#time theorem checked : certificateLeafCheck 100 RowCases.Row19.kernelCache
+    Lowner.Banded.Root.Row19.geometry (.V (.const (113/100))) Lowner.Banded.Root.Row19.boxLo Lowner.Banded.Root.Row19.boxHi
+    RowCases.Row19.VE false=true := by decide +kernel
+#print axioms checked
+end CatalanCore.Uniform.Decay.Machine.Direct.LeafChecks.Row19.VE

@@ -1,11 +1,11 @@
 # Irrationality measures for Catalan's constant, ζ(5), dilogarithms and related constants
 
-A Lean 4 formalization of the irrationality measures proved in five papers. The irrationality exponent `μ(ξ)` of
+A Lean 4 formalization of the irrationality measures proved in six papers. The irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
 `L₋₃ = L(2, χ₋₃) = ∑_{k ≥ 0} (1/(3k+1)^2 − 1/(3k+2)^2)` the Calegari–Dimitrov–Tang constant.
 
-## The five papers
+## The six papers
 
 Each table lists the theorems of one paper. The column *New* says what the theorem adds: an **improved measure**
 for a number already known to be irrational and to have a measure, a **first measure** for a number known to be
@@ -42,7 +42,8 @@ not both zero, and `k` is prime to the denominator.
 | `ψ′(k/5) − π²/6` | 23.7756 | first proof of irrationality | none |
 | `ψ′(k/7) − π²/6` | 1806.1719 | first proof of irrationality | none |
 
-Here `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` is the trigamma function. For completeness the paper also proves
+Here `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` is the trigamma function. Paper 6 improves every bound in this table.
+For completeness the paper also proves
 μ(ζ(3)) ≤ 6.0382, μ(π²) ≤ 6.5214 and μ(a ζ(3) + b π⁴) ≤ 72.726. These are weaker than known bounds: for `ζ(3)`
 and `π²` those of Leibtag et al., and on the plane of `ζ(3)` and `π⁴` the bound of paper 4.
 
@@ -97,6 +98,37 @@ The paper gives the witness entries for these bounds and the full comparison for
 Hata and Rhin–Viola. The earlier ranges are in [Liu's formalization](https://github.com/siqiliu-tsinghua/Li2Rational)
 and [Tan–Zhang, Table 1](https://arxiv.org/html/2611.01066v1).
 
+### 6. Löwner determinants with moving poles
+
+S. Litsey, *Löwner determinants with moving poles and irrationality measures* (2026): LaTeX source and PDF in
+[`paper-moving-lowner/`](paper-moving-lowner/) (`moving-lowner-hexagon.tex` is the single-file version). The Lean
+proof is the self-contained project [`moving-lowner/`](moving-lowner/). The poles of the digamma functions of
+paper 2 move in proportion to the size of the matrix. Here `u` and `v` are rationals, not both zero. The paper also
+proves that `1`, `π²` and `ψ′(a/5)` are linearly independent over the rationals for `1 ≤ a ≤ 4`.
+
+| Number | μ ≤ | New | Other bound |
+|---|---|---|---|
+| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | first proof of irrationality | none |
+| `4ψ′(a/5) − π²` | 87.443 | first proof of irrationality | none |
+| `3ψ′(a/5) − 7π²/6` | 89.342 | first proof of irrationality | none |
+| `ψ′(a/5) − π²/2` | 414.642 | first proof of irrationality | none |
+| `ψ′(a/5) − π²/6` | 15.607 | improved measure | 23.7756 (paper 2) |
+| `ψ′(a/7) − π²/6` | 43.937 | improved measure | 1806.1719 (paper 2) |
+| `24G ± 13π²/6` | 247.841 | first proof of irrationality | none |
+| `G ± 5π²/48` | 18.856 | improved measure | 31.1973 (paper 2) |
+| `u L₋₃ + v π²` | 16.720 | improved measure | 20.6622 (paper 2), 24781 (Calegari–Dimitrov–Tang) |
+| `L₋₃` | 12.839 | improved measure | 13.6839 (paper 2), 24781 |
+| `L₋₃ ± π²/9` | 8.649 | improved measure | 9.4913 (paper 2), 24781 |
+| `L₋₃ ± 2π²/27` | 12.047 | improved measure | 14 (paper 2), 24781 |
+| `L₋₃ ± π²/27` | 12.831 | improved measure | 15.359 (paper 2), 24781 |
+| `L₋₃ ± π²/18` | 15.507 | improved measure | 17.492 (paper 2), 24781 |
+| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | improved measure | 20.6622 (paper 2), 24781 |
+| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | improved measure | 335.20 (paper 2) |
+
+The multiples of `ψ′(a/5) − π²/6` in the first row were known to be irrational by paper 2. The same method gives
+μ(π²) ≤ 5.895, μ(ζ(3)) ≤ 5.654 and μ(u ζ(3) + v π⁴) ≤ 53.661. These are weaker than known bounds:
+4.532870 for `π²` (Davidson), 4.612067 for `ζ(3)` (Davidson and Raja), and, for `v ≠ 0`, 27.49 in paper 4.
+
 ## The statements
 
 Each Lean statement has the form `|x − p/q| > q^(−μ)` for every integer `p` and every sufficiently large
@@ -142,6 +174,7 @@ its Lean formalization.
 | [`CatalanCore/Uniform/`](CatalanCore/Uniform/) | the proofs of the plane theorems and the other measures |
 | [`CatalanCore/Zeta5/`](CatalanCore/Zeta5/) | the proof of μ(ζ(5)) ≤ 87 |
 | [`CatalanCore/Lai/`](CatalanCore/Lai/) | the proofs of the two Lai measures |
+| [`moving-lowner/`](moving-lowner/) | paper 6: a separate Lake project on Lean `v4.37.0-rc1`, with its own challenge, solution, comparator and metadata files. The root `lake build` does not build it |
 | [`formalization.yaml`](formalization.yaml), [`formalization-hybrid.yaml`](formalization-hybrid.yaml), [`formalization-zeta5.yaml`](formalization-zeta5.yaml), [`formalization-lai.yaml`](formalization-lai.yaml) | provenance, authorship, automation and scope |
 
 ## Catalan's constant: μ(G) ≤ 270

@@ -1,0 +1,51 @@
+module
+public import CatalanCore.Uniform.Root.ClassD.Descriptors
+public import CatalanCore.Uniform.Content.Generic.UR.TranslatedTypeFinal
+public import CatalanCore.Uniform.Content.Generic.UR.TranslatedTypeM01
+
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+namespace CatalanCore.Uniform.ClassD
+open Content.Generic.HOL Content.Generic.UR
+
+def classDRow12Design (a : ℕ) : TranslatedArmDesign := c5TranslatedArm a
+
+theorem classDRow12_covers (a : ℕ) (ha : 1≤a) (hb : a≤4) : (classDRow12Design a).Covers := by
+  interval_cases a <;> decide +kernel
+
+theorem classDRow12_contentC (a : ℕ) (ha : 1≤a) (hb : a≤4) (e : ClosedExpr)
+    (he : classIntegrateC (translatedType.conductor (classDRow12Design a))
+      (translatedType.template (classDRow12Design a).compile)
+      (translatedType.window (classDRow12Design a))=some e) :
+    ((translatedType.rootValue (classDRow12Design a) e).eval : EReal) ≤
+      Filter.liminf (fun k : ℕ => masterIntContent (translatedValuation (classDRow12Design a)
+        (armScale (classDRow12Design a) k))
+        (primeWindow (translatedType.window (classDRow12Design a))⁻¹ (armScale (classDRow12Design a) k))
+        0 (armScale (classDRow12Design a) k)) Filter.atTop := by
+  rw [ConstructionType.rootValue_eval]
+  simpa only [translatedLaw] using translatedType.root_contentC (classDRow12Design a) (classDRow12_covers a ha hb) he
+
+theorem classDRow12_kernel_to_m01 (a : ℕ) (ha : 1≤a) (hb : a≤4) (N0 : ℕ) (center : ℝ) (e : ClosedExpr)
+    (he : classIntegrateC (translatedType.conductor (classDRow12Design a))
+      (translatedType.template (classDRow12Design a).compile)
+      (translatedType.window (classDRow12Design a))=some e)
+    {Decay rho mu lo hi : ℝ}
+    (hDecay : HasScaledDecayD
+      (contentTailFamily (armScale (classDRow12Design a)) N0 center
+        (translatedDesignM01Polynomial (classDRow12Design a) (classDRow12_covers a ha hb) N0))
+      (armScale (classDRow12Design a)) 2 Decay rho)
+    (hNV : NVWindow
+      (contentTailFamily (armScale (classDRow12Design a)) N0 center
+        (translatedDesignM01Polynomial (classDRow12Design a) (classDRow12_covers a ha hb) N0))
+      (armScale (classDRow12Design a)) mu lo hi) :
+    TranslatedM01Conclusion (classDRow12Design a) (translatedType.window (classDRow12Design a)) N0 center
+      (translatedDesignM01Polynomial (classDRow12Design a) (classDRow12_covers a ha hb) N0)
+      (translatedType.rootValue (classDRow12Design a) e).eval Decay rho mu lo hi := by
+  exact translated_design_kernel_to_m01 translatedType (classDRow12Design a) (classDRow12_covers a ha hb)
+    N0 center e he hDecay hNV
+
+#print axioms classDRow12_covers
+#print axioms classDRow12_contentC
+#print axioms classDRow12_kernel_to_m01
+end CatalanCore.Uniform.ClassD
