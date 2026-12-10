@@ -1,51 +1,92 @@
 # Irrationality measures for Catalan's constant, ζ(5), dilogarithms and related constants
 
-A Lean 4 formalization of the irrationality measures proved in six papers. The irrationality exponent `μ(ξ)` of
+A Lean 4 formalization of the irrationality measures proved in seven papers. The irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
 `L₋₃ = L(2, χ₋₃) = ∑_{k ≥ 0} (1/(3k+1)^2 − 1/(3k+2)^2)` the Calegari–Dimitrov–Tang constant.
 
-## The six papers
+## Current results
+
+The best bound that these papers prove for each constant. Papers 6 and 7 supersede every bound of papers 1 and 2.
+The column *Lean* names the Lake project: the root project on Lean `v4.35.0-rc2`, or [`lean-4.37/`](lean-4.37/)
+on Lean `v4.37.0-rc1`. In the plane rows `u` and `v` are rationals, and `1 ≤ a ≤ 4`. The last column gives the best
+bound from other work that we know.
+
+| Number | μ ≤ | Paper | Lean | Other bound |
+|---|---|---|---|---|
+| `G` | 238.9791 | 7 | `lean-4.37/` | 267.58 (Petersen, Lean-verified), 280.59 (Carreira) |
+| `G ± 5π²/48` | 18.856 | 6 | `lean-4.37/` | none |
+| `24G ± 13π²/6` | 247.841 | 6 | `lean-4.37/` | none |
+| `L₋₃` | 12.839 | 6 | `lean-4.37/` | 24781 (Calegari–Dimitrov–Tang) |
+| `u L₋₃ + v π²`, `u ≠ 0` | 16.720 | 6 | `lean-4.37/` | 24781 |
+| `L₋₃ ± π²/9` | 8.649 | 6 | `lean-4.37/` | 24781 |
+| `L₋₃ ± 2π²/27`, `L₋₃ ± π²/27`, `L₋₃ ± π²/18` | 12.047, 12.831, 15.507 | 6 | `lean-4.37/` | 24781 |
+| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | 6 | `lean-4.37/` | 24781 |
+| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | 6 | `lean-4.37/` | none |
+| `ψ′(a/5) − π²/6` | 15.607 | 6 | `lean-4.37/` | none |
+| `4ψ′(a/5) − π²`, `3ψ′(a/5) − 7π²/6`, `ψ′(a/5) − π²/2` | 87.443, 89.342, 414.642 | 6 | `lean-4.37/` | none |
+| `ψ′(a/7) − π²/6`, `1 ≤ a ≤ 6` | 43.937 | 6 | `lean-4.37/` | none |
+| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | 6 | `lean-4.37/` | none (irrational by Q. Tang) |
+| `ζ(5)` | 87 | 3 | root | 171 (Giraudin) |
+| `a ζ(3) + b π⁴`, nonzero rationals `a, b` | 27.49 | 4 | root | 66.3 (Leibtag et al.) |
+| `(a ζ(3) + b π⁴)/(c ζ(3) + d π⁴)`, `ad − bc ≠ 0` | 35.35 | 4 | root | none (irrational by Lai) |
+| `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
+
+## The papers
 
 Each table lists the theorems of one paper. The column *New* says what the theorem adds: an **improved measure**
 for a number already known to be irrational and to have a measure, a **first measure** for a number known to be
 irrational, or a **first proof of irrationality**. The last column gives the best bound from other work that we
-know.
+know. Papers 1 and 2 are listed at the end, under [Earlier papers](#earlier-papers).
 
-### 1. Catalan's constant
+### 7. Catalan's constant below 239
 
-S. Litsey, *An irrationality measure for Catalan's constant* (2026): LaTeX source and PDF in [`paper/`](paper/)
-(`catalan-measure-hexagon.tex` is the single-file version), Hexagon preprint
-[`hexagon:2610.00187`](https://hexagonmath.org/2610.00187). The proof refines OpenAI's proof that `G` is irrational.
-
-| Number | μ ≤ | New | Other bound |
-|---|---|---|---|
-| `G` | 270 | improved measure | 280.59 (Carreira, not formalized) |
-
-### 2. Löwner determinants
-
-S. Litsey, *Irrationality measures from Löwner determinants* (2026): LaTeX source and PDF in
-[`paper-trigamma/`](paper-trigamma/) (`trigamma-irrationality-hexagon.tex` is the single-file version), Hexagon
-preprint [`hexagon:2610.00401`](https://hexagonmath.org/2610.00401). In the plane rows `a` and `b` are rationals,
-not both zero, and `k` is prime to the denominator.
+S. Litsey, *An irrationality measure for Catalan's constant below 239* (2026): LaTeX source and PDF in
+[`paper-g239/`](paper-g239/) (`catalan-measure-239-hexagon.tex` is the single-file version). The Lean proof is in
+the self-contained Lean 4.37 project [`lean-4.37/`](lean-4.37/). The paper keeps OpenAI's determinants and the
+construction of paper 1, with the design `(58, 35/4, 3, 21/4, 15/4)`, and proves the three conditions of a measure
+in new ways: the denominators by one closed-form integral for every design, nonvanishing at every rational near
+`G` by a reduction modulo 1429 and the Chebotarev density theorem, and the decay by a Riemann–Hilbert problem
+solved by a four-sheeted algebraic curve.
 
 | Number | μ ≤ | New | Other bound |
 |---|---|---|---|
-| `a L₋₃ + b π²` | 20.6622 | improved measure | 24781 (Calegari–Dimitrov–Tang) |
-| `L₋₃` | 13.6839 | improved measure | 24781 |
-| `L₋₃ ± π²/9` | 9.4913 | improved measure | 24781 |
-| `L₋₃ ± 2π²/27` | 14 | improved measure | 24781 |
-| `L₋₃ ± π²/27` | 15.359 | improved measure | 24781 |
-| `L₋₃ ± π²/18` | 17.492 | improved measure | 24781 |
-| `a ζ(3) + b π²` | 335.20 | first measure | none (irrational by Q. Tang) |
-| `G ± 5π²/48` | 31.1973 | first proof of irrationality | none |
-| `ψ′(k/5) − π²/6` | 23.7756 | first proof of irrationality | none |
-| `ψ′(k/7) − π²/6` | 1806.1719 | first proof of irrationality | none |
+| `G` | 238.9791 | improved measure | 267.58 (Petersen, Lean-verified), 280.59 (Carreira, not formalized) |
 
-Here `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` is the trigamma function. Paper 6 improves every bound in this table.
-For completeness the paper also proves
-μ(ζ(3)) ≤ 6.0382, μ(π²) ≤ 6.5214 and μ(a ζ(3) + b π⁴) ≤ 72.726. These are weaker than known bounds: for `ζ(3)`
-and `π²` those of Leibtag et al., and on the plane of `ζ(3)` and `π⁴` the bound of paper 4.
+The same method gives μ(G) ≤ 238.5225 for a design of stride 32. That bound rests on a paper proof with numerical
+evidence and is not formalized.
+
+### 6. Löwner determinants with moving poles
+
+S. Litsey, *Löwner determinants with moving poles and irrationality measures* (2026): LaTeX source and PDF in
+[`paper-moving-lowner/`](paper-moving-lowner/) (`moving-lowner-hexagon.tex` is the single-file version), Hexagon preprint
+[`hexagon:2612.00901`](https://hexagonmath.org/2612.00901). The Lean
+proof is in the self-contained Lean 4.37 project [`lean-4.37/`](lean-4.37/). The poles of the digamma functions of
+paper 2 move in proportion to the size of the matrix. Here `u` and `v` are rationals, not both zero. The paper also
+proves that `1`, `π²` and `ψ′(a/5)` are linearly independent over the rationals for `1 ≤ a ≤ 4`.
+
+| Number | μ ≤ | New | Other bound |
+|---|---|---|---|
+| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | first proof of irrationality | none |
+| `4ψ′(a/5) − π²` | 87.443 | first proof of irrationality | none |
+| `3ψ′(a/5) − 7π²/6` | 89.342 | first proof of irrationality | none |
+| `ψ′(a/5) − π²/2` | 414.642 | first proof of irrationality | none |
+| `ψ′(a/5) − π²/6` | 15.607 | improved measure | 23.7756 (paper 2) |
+| `ψ′(a/7) − π²/6` | 43.937 | improved measure | 1806.1719 (paper 2) |
+| `24G ± 13π²/6` | 247.841 | first proof of irrationality | none |
+| `G ± 5π²/48` | 18.856 | improved measure | 31.1973 (paper 2) |
+| `u L₋₃ + v π²` | 16.720 | improved measure | 20.6622 (paper 2), 24781 (Calegari–Dimitrov–Tang) |
+| `L₋₃` | 12.839 | improved measure | 13.6839 (paper 2), 24781 |
+| `L₋₃ ± π²/9` | 8.649 | improved measure | 9.4913 (paper 2), 24781 |
+| `L₋₃ ± 2π²/27` | 12.047 | improved measure | 14 (paper 2), 24781 |
+| `L₋₃ ± π²/27` | 12.831 | improved measure | 15.359 (paper 2), 24781 |
+| `L₋₃ ± π²/18` | 15.507 | improved measure | 17.492 (paper 2), 24781 |
+| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | improved measure | 20.6622 (paper 2), 24781 |
+| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | improved measure | 335.20 (paper 2) |
+
+The multiples of `ψ′(a/5) − π²/6` in the first row were known to be irrational by paper 2. The same method gives
+μ(π²) ≤ 5.895, μ(ζ(3)) ≤ 5.654 and μ(u ζ(3) + v π⁴) ≤ 53.661. These are weaker than known bounds:
+4.532870 for `π²` (Davidson), 4.612067 for `ζ(3)` (Davidson and Raja), and, for `v ≠ 0`, 27.49 in paper 4.
 
 ### 3. ζ(5)
 
@@ -98,37 +139,6 @@ The paper gives the witness entries for these bounds and the full comparison for
 Hata and Rhin–Viola. The earlier ranges are in [Liu's formalization](https://github.com/siqiliu-tsinghua/Li2Rational)
 and [Tan–Zhang, Table 1](https://arxiv.org/html/2611.01066v1).
 
-### 6. Löwner determinants with moving poles
-
-S. Litsey, *Löwner determinants with moving poles and irrationality measures* (2026): LaTeX source and PDF in
-[`paper-moving-lowner/`](paper-moving-lowner/) (`moving-lowner-hexagon.tex` is the single-file version). The Lean
-proof is the self-contained project [`moving-lowner/`](moving-lowner/). The poles of the digamma functions of
-paper 2 move in proportion to the size of the matrix. Here `u` and `v` are rationals, not both zero. The paper also
-proves that `1`, `π²` and `ψ′(a/5)` are linearly independent over the rationals for `1 ≤ a ≤ 4`.
-
-| Number | μ ≤ | New | Other bound |
-|---|---|---|---|
-| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | first proof of irrationality | none |
-| `4ψ′(a/5) − π²` | 87.443 | first proof of irrationality | none |
-| `3ψ′(a/5) − 7π²/6` | 89.342 | first proof of irrationality | none |
-| `ψ′(a/5) − π²/2` | 414.642 | first proof of irrationality | none |
-| `ψ′(a/5) − π²/6` | 15.607 | improved measure | 23.7756 (paper 2) |
-| `ψ′(a/7) − π²/6` | 43.937 | improved measure | 1806.1719 (paper 2) |
-| `24G ± 13π²/6` | 247.841 | first proof of irrationality | none |
-| `G ± 5π²/48` | 18.856 | improved measure | 31.1973 (paper 2) |
-| `u L₋₃ + v π²` | 16.720 | improved measure | 20.6622 (paper 2), 24781 (Calegari–Dimitrov–Tang) |
-| `L₋₃` | 12.839 | improved measure | 13.6839 (paper 2), 24781 |
-| `L₋₃ ± π²/9` | 8.649 | improved measure | 9.4913 (paper 2), 24781 |
-| `L₋₃ ± 2π²/27` | 12.047 | improved measure | 14 (paper 2), 24781 |
-| `L₋₃ ± π²/27` | 12.831 | improved measure | 15.359 (paper 2), 24781 |
-| `L₋₃ ± π²/18` | 15.507 | improved measure | 17.492 (paper 2), 24781 |
-| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | improved measure | 20.6622 (paper 2), 24781 |
-| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | improved measure | 335.20 (paper 2) |
-
-The multiples of `ψ′(a/5) − π²/6` in the first row were known to be irrational by paper 2. The same method gives
-μ(π²) ≤ 5.895, μ(ζ(3)) ≤ 5.654 and μ(u ζ(3) + v π⁴) ≤ 53.661. These are weaker than known bounds:
-4.532870 for `π²` (Davidson), 4.612067 for `ζ(3)` (Davidson and Raja), and, for `v ≠ 0`, 27.49 in paper 4.
-
 ## The statements
 
 Each Lean statement has the form `|x − p/q| > q^(−μ)` for every integer `p` and every sufficiently large
@@ -139,11 +149,13 @@ The solution files supply the proofs independently; their axiom checks do not pe
 
 ## Other results in the literature
 
-The first two papers build on OpenAI's proof that `G` is irrational ([openai/math](https://github.com/openai/math);
-preprint dated September 24, 2026, released October 6, 2026), and the proof of μ(G) ≤ 270 also builds on
+Papers 1, 2, 6 and 7 build on OpenAI's proof that `G` is irrational ([openai/math](https://github.com/openai/math);
+preprint dated September 24, 2026, released October 6, 2026), and the proofs of papers 1 and 7 also build on
 its Lean formalization.
 
-- For `G`, M. C. S. Carreira obtained μ(G) ≤ 280.59 with a computer-assisted certificate that is not formalized
+- For `G`, M. Petersen obtained μ(G) ≤ 267.58 with a Lean-verified proof that refines paper 1
+  ([Big O Speedrun board](https://bigospeedrun.com/other/catalan), read 10 December 2026), and M. C. S. Carreira
+  obtained μ(G) ≤ 280.59 with a computer-assisted certificate that is not formalized
   ([doi:10.5281/zenodo.24042950](https://doi.org/10.5281/zenodo.24042950), Section 7).
 - The proof of μ(G) ≤ 270 uses two Lean files of C. Davis
   ([1337isnot1337/catalan-constant](https://github.com/1337isnot1337/catalan-constant), commit `3c45153`,
@@ -174,258 +186,31 @@ its Lean formalization.
 | [`CatalanCore/Uniform/`](CatalanCore/Uniform/) | the proofs of the plane theorems and the other measures |
 | [`CatalanCore/Zeta5/`](CatalanCore/Zeta5/) | the proof of μ(ζ(5)) ≤ 87 |
 | [`CatalanCore/Lai/`](CatalanCore/Lai/) | the proofs of the two Lai measures |
-| [`moving-lowner/`](moving-lowner/) | paper 6: a separate Lake project on Lean `v4.37.0-rc1`, with its own challenge, solution, comparator and metadata files. The root `lake build` does not build it |
+| [`lean-4.37/`](lean-4.37/) | papers 6 and 7: a separate Lake project on Lean `v4.37.0-rc1`, the toolchain of the Tau Ceti library, with its own challenge, solution, comparator and metadata files for each paper. The root `lake build` does not build it |
 | [`formalization.yaml`](formalization.yaml), [`formalization-hybrid.yaml`](formalization-hybrid.yaml), [`formalization-zeta5.yaml`](formalization-zeta5.yaml), [`formalization-lai.yaml`](formalization-lai.yaml) | provenance, authorship, automation and scope |
 
-## Catalan's constant: μ(G) ≤ 270
+## Catalan's constant: μ(G) ≤ 238.9791
 
-OpenAI's proof compares, for a determinant whose entries are linear forms in `1` and `G`, a lower bound
-coming from its denominators with an upper bound coming from an integral representation. The construction
-depends on five integer parameters `(n₀, b₀, q₀, g₀, h₀)`, a *design*, and the arguments are carried out
-for an arbitrary design, except for the numerical data. The design used is `(58, 9, 3, 5, 3)`: the
-determinant has size `58N`, and as a polynomial in the constant it has degree at most `53N`.
+The design `(58, 35/4, 3, 21/4, 15/4)` is taken at sizes `N` divisible by 4: the determinant has size `58N` and,
+as a polynomial in the constant, degree at most `211N/4`. The proof combines three parts, each proved for every
+design and then evaluated at this one.
 
-- **Corank modulo p.** At a prime `p` each unit of corank of the matrix of rational parts lowers the
-  denominator by a factor `p`. Closed formulas, proved for every design with antisymmetric row
-  combinations, a reflection formula for Chebyshev polynomials modulo `p` and the relation
-  `(1 − X)^p = 1 − X^p`, bound the corank on a range of large primes. All these kernels come from one
-  counting inequality: a space of row combinations, with a few linear conditions that make every entry
-  of the combined row vanish modulo `p`. On the remaining intervals of primes the inequality is applied to
-  every constant subspace at once. Only upper bounds for ranks are then needed, and these come from forced
-  intersections of row spaces. Together they give a piecewise linear profile whose area, at least
-  `22.0607` in units of `N²`, is the gain in the denominators.
-- **A bound for the row determinant.** OpenAI's integrand contains a determinant `det L` of size `n` that
-  the energy method bounds by `e^(O(n log n))`. A phase inequality for Pick matrices shows that `det L` loses only a
-  factor `499ⁿ` when the weight `−5` of the positive nodes is replaced by `0`, as soon as one phase
-  statistic of the nodes is large enough. The proof interpolates the data of a singular Pick matrix by a
-  finite Blaschke product and follows its argument along an arc of the unit circle. The statistic is large
-  on every configuration close to the maximum of OpenAI's energy, and OpenAI's bound suffices on the
-  others. With weight `0` the determinant factors through two Gram determinants. Fischer's inequality and
-  a finite Andréief identity bound it by two logarithmic gases, one in the plane and one in the Joukowski
-  coordinate, and tangent inequalities against fixed reference measures bound the gases. This adds `24.64`
-  in units of `N²` to the decay rate.
-- **The neighbourhood of G.** A quadrature formula with `53N` nodes extends the bound to
-  `|x − G| ≤ e^(−ρN)` with `ρ = 278.376313578`. The nodes are Chebyshev nodes of 106 short intervals with
-  dyadic end points, and their Lagrange polynomials are bounded by the Green functions of the intervals.
-  The cost is paid column by column. The weight of each replaced column and its generalized Vandermonde
-  factor are bounded together. A weighted Hadamard inequality with the parameter `ζ = 3/4` makes the
-  dependence on the column cancel, and one contour of radius `3/4` serves all columns, by concavity along
-  the circle. The part of the weight that depends on the node is bounded by a chord table and carried into
-  the energy bound as an external field.
-- **Criterion.** For large `N` the integer polynomials obtained by clearing denominators are at most
-  `e^(−ηN²)` on that neighbourhood, with `η = 54.68745`. A criterion with a free lower end of the window
-  of primes, which uses the largest prime of the window whose square does not divide `b`, gives
-  `|G − a/b| > b^(−270)`. Its last condition reads `270 > dρ/(η − 4dδ) = 269.78696…` with `d = 53` and
-  `δ = 2.9·10⁻⁷`. The prime number theorem enters through the denominators and the choice of the prime.
+- **Denominators.** A lower bound for the corank modulo each prime, valid for every design, is summed over the
+  primes by the prime number theorem. The sum is an integral that is evaluated in closed form. For this design
+  the denominator exponent is less than `6461.151039` in units of `N²`.
+- **Nonvanishing.** Three polynomials of degree 211 attached to the design have squarefree reductions without
+  roots modulo 1429. The Chebotarev density theorem then gives, in every window of sizes, a prime `p` such that
+  the determinant of size `N = 4p` does not vanish at a given rational near `G`, with no condition relating `p`
+  to the denominator.
+- **Decay.** The determinant is the solution of a 4×4 Riemann–Hilbert problem. Local solutions at the ends and
+  at the hard edge, a compactness argument and a vanishing lemma for the limit problem bound it through a
+  four-sheeted algebraic curve, whose rate and heights are certified by kernel-checked rational arithmetic. The
+  decay rate is `6519.75127` on the neighbourhood `|x − G| ≤ e^(−265.483 N)`.
 
-The energy estimates use trial sequences whose generating functions are logarithmic potentials of point
-charges near the edges of the support of the extremal measure. When some columns are prescribed, the trial
-sequences move linearly with the fraction of prescribed columns, so their fields are bounded by chords
-between two end points. The fields are bounded by isolating the critical points and by covers by cells, as
-kernel-checked rational inequalities. The reference measures of
-the row determinant are piecewise uniform on finitely many cells, completed by auxiliary measures on 16
-circles. Their fields are bounded by polynomial majorants, and each majorant by an exact sum of squares
-identity between Chebyshev series.
-
-In Lean, `CatalanMeasure/GenD/` is the design-generic layer: the denominators, the closed formulas
-(`t_rank`, `u_rank`, `u6_rank_closed`, `s_rank`), the nonvanishing, the real place (`Analytic/`, `Cert/`)
-and the criterion. `GenD/Uniform/W/` contains the counting inequality (`w_core`).
-`GenD/Signed/Count/` applies it to every constant subspace and assembles the profile (`Count.LedgerContent.content`).
-`GenD/DesignInstance/` holds the first-field and positivity certificates of the design. `GenD/Signed/`
-holds the column costs (`BinomVandermonde`, `Keyhole`), the determinant comparison (`PickDet`, `PhysicalPick`)
-and Davis's two lemmas on the weights of nodal polynomials (`Davis/`). `GenD/Signed/RouteI/` holds the
-quadrature nodes and the rest of the row determinant bound: the interval nodes and the chord table
-(`IntervalNodes`, `IntervalNodesData`, `ChordTable`, `ChordTableData`), the contour bound for the weights
-(`HCirc`), the phase theorem (`PhaseHoleProof`), the Gram and log-gas bounds (`CompletedGasTangent`), the
-reference measures and their fields (`CapSourceData`, `CapFields`), the certificates of the bounds
-(`RowCert/`, `ColCert/`, `Ang*`, `GasEnergy*`, `OrdHf`), the moving trial sequences (`ShiftG*`) and the
-assembly (`T4Instance`, `T4Leaf*`, `TerminalC`). The generic valuation theorems of the construction are in
-`CatalanMeasure/Parametric/`. The theorem is
-`CatalanMeasure.GenD.Signed.RouteI.Measure270.catalan_irrationalityMeasure_270` in
-[`Measure270.lean`](CatalanMeasure/GenD/Signed/RouteI/Measure270.lean), and the public theorem is
-`CatalanIrrationalityMeasure.catalan_irrationalityMeasure_270`.
-
-## The Löwner-determinant measures
-
-The second paper proves measures on three planes of constants and at special points of them. The first plane is
-the rational span of `L₋₃` and `π²`, the second that of `ζ(3)` and `π²`, and the third that of `ζ(3)` and `π⁴`.
-The irrationality of the numbers on them was proved by other methods: by Calegari, Dimitrov and Tang for the
-first plane, by Q. Tang for the second and by Lai for the third. On the third plane the paper proves 72.726 for
-all rationals `a, b`, not both zero. This is weaker than the bound 66.3 of Leibtag et al. and than the fourth
-paper's 27.49 off the axes. The third plane is included because its function has a pole of order three. Every
-bound of the paper is in the table below.
-
-Let `ψ` be the digamma function and `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` the trigamma function, so that
-`ψ′(1) = ζ(2) = π²/6`. The approximations are determinants of rectangular Löwner matrices, the matrices of divided differences, of
-a rational combination of digamma functions `ψ(z + s)` and their derivatives at integer nodes: a common
-block of `r` nodes, which carries the variable, and an interleaved border of about `cr/2` row nodes and
-`cr/2` column nodes, where `c` is the only parameter of the geometry.
-
-When the combination is a difference of two digamma functions, the constant is a difference of trigamma
-values. For `0 < s < t ≤ 1` put `Ψ(s, t) = ψ′(s) − ψ′(t)`. Many of the numbers in the table below are, up to
-rational factors, values of `Ψ`:
-
-```text
-Ψ(1/4, 1) = 8 (G + 5π²/48),          Ψ(3/4, 1) = −8 (G − 5π²/48),
-Ψ(1/3, 1) = (9/2) (L₋₃ + π²/9),      Ψ(2/3, 1) = −(9/2) (L₋₃ − π²/9),
-Ψ(1/3, 2/3) = 9 L₋₃,                 Ψ(a/q, 1) = ψ′(a/q) − ζ(2),
-Ψ(1/6, 1/3) = 18 (L₋₃ + 2π²/27),     Ψ(2/3, 5/6) = 18 (L₋₃ − 2π²/27),
-Ψ(1/3, 1/2) = (9/2) (L₋₃ + π²/27),   Ψ(1/2, 2/3) = (9/2) (L₋₃ − π²/27).
-```
-
-With `s, t` in `{1/6, 1/3, 1/2, 2/3, 5/6, 1}`, every `Ψ(s, t)` lies in the first plane, the rational span of
-`L₋₃` and `π²` modulo the rationals. The second plane is the rational span of `ζ(3)` and `π²`; it
-contains `ψ″(1) = −2ζ(3)`. A general point of the first plane needs three digamma terms, and `ζ(3)` comes from
-`ψ′(z + 1)` itself, so not every number here is a single value of `Ψ`.
-
-Three estimates are proved once, for every frame.
-
-
-- **Content.** As in the arithmetic method of Rhin and Viola, the `p`-adic valuation of the common
-  denominator is bounded prime by prime, by a finite list of local bounds: assignment problems with
-  explicit potentials, the rank of the reduction modulo `p` of a rescaled matrix, and windows of the
-  border free of poles, where the reduction is translation invariant (for the small primes, which meet
-  the border several times, the windows are read modulo `p`). Each is an explicit integer expression in
-  the scale, the border, the prime and the first poles of the frame modulo `p`. One theorem turns a
-  finite table of affine pieces, checked by comparisons of rational numbers, into the bound
-  `(Λ + o(1)) r²` for the logarithm of the denominator, using the prime number theorem in arithmetic
-  progressions; the same table serves every shift with the same denominator `q`.
-- **Nonvanishing.** By Hermite interpolation in characteristic zero, after deleting a bounded number of
-  common nodes (at most 64), some member of the family is nonzero at any given rational point. No prime
-  is involved.
-- **Decay.** Andréief's identity for the row and column nodes, with Cauchy determinants, reduces the size
-  of the determinant to a discrete logarithmic energy. A lower bound for this energy comes from a
-  comparison measure on finitely many segments, through the conditional positive definiteness of the
-  logarithmic kernel, and is verified on a finite cover by cells in exact rational arithmetic. The result
-  is `|P(x)| ≤ e^(−(D − o(1)) r²)` for `|x − ξ| ≤ e^(−γr)`.
-
-Together they give `μ ≤ γ/(D − Λ)`:
-
-| number | (s, t) | c | Λ | D | γ | γ/(D − Λ) | μ ≤ |
-|---|---|---|---|---|---|---|---|
-| a L₋₃ + b π² | first plane | 1/6 | 3.2227428 | 3.5503512 | 6.7690926 | 20.66214 | 20.6622 |
-| L₋₃ ± 2π²/27 | (1/6, 1/3), (2/3, 5/6) | 1/6 | 3.0668400 | 3.5503512 | 6.7690926 | 13.99987 | 14 |
-| L₋₃ ± π²/27 | (1/3, 1/2), (1/2, 2/3) | 1/6 | 3.1096062 | 3.5503512 | 6.7690926 | 15.35830 | 15.359 |
-| L₋₃ ± π²/18 | first plane | 1/4 | 3.4140176 | 3.8109776 | 6.9434368 | 17.49153 | 17.492 |
-| a ζ(3) + b π² | second plane | 6/41 | 3.4768376 | 3.4982052 | 7.1600631 | 335.0886 | 335.20 |
-| ζ(3) | ψ′(z + 1) | 3/10 | 2.9128390 | 3.9790633 | 6.4345402 | 6.034884 | 6.0382 |
-| a ζ(3) + b π⁴ | third plane | 13/100 | 3.3496421 | 3.4456170 | 6.9798542 | 72.7259 | 72.726 |
-| G ± 5π²/48 | (1/4, 1), (3/4, 1) | 1/5 | 3.5149036 | 3.7453322 | 7.1887383 | 31.19724 | 31.1973 |
-| L₋₃ | (1/3, 2/3) | 1/2 | 4.0959278 | 4.6442402 | 7.5030223 | 13.68385 | 13.6839 |
-| L₋₃ ± π²/9 | (1/3, 1), (2/3, 1) | 3/10 | 3.3104458 | 4.0295805 | 6.8255087 | 9.491278 | 9.4913 |
-| ψ′(a/5) − π²/6 | (a/5, 1) | 2/9 | 3.5128488 | 3.8141613 | 7.1638755 | 23.77556 | 23.7756 |
-| ψ′(a/7) − π²/6 | (a/7, 1) | 1/6 | 3.6391158643 | 3.6432250312 | 7.4218615374 | 1806.172 | 1806.1719 |
-| π² | (1/2, 1) | 3/10 | 2.9923824 | 3.9790633 | 6.4345402 | 6.521399 | 6.5214 |
-
-Here `Λ` is the content constant, `D` the decay constant and `γ` the window constant. They are the
-rational numbers of the formal proof, rounded outward (`Λ` and `γ` up, `D` down); the column
-`γ/(D − Λ)` is the exact quotient, rounded up. The last column is the bound stated in Lean. The row for π² uses `Ψ(1/2, 1) = π²/3`. The bounds for `ζ(3)`,
-`π²` and the third plane are weaker than the known bounds and are included for completeness.
-
-The shared results are in `CatalanCore/Uniform/` (namespace `CatalanCore.Uniform`): the content theorem
-`Content.BankShared.Check.hasScaledContent_of_check`, and its form for frames with several first poles,
-`Content.BankShared.KTerm.hasScaledContent_of_kcheck`; the rank bound
-`Content.BankShared.TwoTerm.LP2HypW.gle` and the window bound
-`Content.BankShared.TwoTerm.Pre.prefix_gle`; the third-order bound at the primes where the border of the
-matrix wraps around, `Content.UFSimple.WrapPrefixCheck.catValid_prefix_full`; the selection theorem `BlockGeom.hasNV0`; the decay theorem
-`Decay.AltDecay.altGeom_hasScaledDecay`; and the deduction `measure_of_family_nv0_even`. They also use
-modules from the rest of `CatalanCore/` and from `CatalanFrames/` and `CatalanLambda/` (among them the
-frames, Cauchy determinants and Andréief's identity). The data of each family are in
-`CatalanCore/Uniform/Bank/`.
-
-### The first plane
-
-The plane theorem is proved once for all rationals `a, b`, not both zero. Each point `a L₋₃ + b π²` with
-`a ≠ 0` is the constant of a frame `(a', b', c')` of three digamma terms with `a' + b' + c' = 0`, on one of two
-supports; the point `a = 0` uses a frame of weight zero. All frames share one decay cover. Their content is
-one instance of the periodic content theorem `Content.BankShared.KTerm.Periodic.hasScaledContent_of_periodic`:
-a base cell certified once covers every translate. The data are in `Bank/Plane1/`; the theorem is
-`CatalanCore.Uniform.Bank.Plane1.plane_point_ab`, and the public theorem `TrigammaDifferences.plane1_measure`.
-
-### Special points of the first plane
-
-At `L₋₃ ± 2π²/27`, `± π²/27` and `± π²/18` the frames `(2, −1, −1)`, `(1, −2, 1)` and `(4, −3, −1)` admit
-further local bounds, from the rank of the reduction modulo `p` in an assignment form. At a boundary between
-two types of these bounds, the bound used near the boundary is the largest over the few configurations
-that occur there; that these configurations are all that occur is proved for every prime by linear integer
-arithmetic. The decay cover is the plane's. The data are in `Bank/Plane1/Dips/`; the theorem is
-`CatalanCore.Uniform.Bank.Plane1.Dips.dip_point`, and the public theorems are
-`TrigammaDifferences.dip_2_27_plus_measure`, `dip_2_27_minus_measure`, `dip_1_27_plus_measure`,
-`dip_1_27_minus_measure`, `dip_1_18_plus_measure` and `dip_1_18_minus_measure`.
-
-### The second plane
-
-The plane theorem is proved once for all rationals `a, b`, not both zero, from Löwner families over one geometry
-with `c = 6/41` and one decay cover. Its content is again an instance of the periodic content theorem; the
-two ends `a = 0` and `b = 0` are one-term data on the same cover. The data are in `Bank/Plane2/`; the theorem is
-`CatalanCore.Uniform.Bank.Plane2.plane2_point_ab_of_content`, and the public theorem
-`TrigammaDifferences.plane2_measure`.
-
-### The third plane
-
-The whole rational plane `a ζ(3) + b π⁴` uses `c = 13/100` and a coefficient-independent periodic
-content table: 26 base cells on one period of 1/θ, three translated strips of them and 29 head pieces. The full-period bound applies without requiring a coefficient numerator to
-be a unit. Together with the checked decay cover it gives the exact quotient `72.7258056646… < 72.726`.
-The line `b = 0` uses the stronger ζ(3) bound. The content, decay and point proofs are in `Bank/Plane3/`;
-the public theorem is `TrigammaDifferences.plane3_measure`. The plane theorem includes π⁴.
-
-### ζ(3)
-
-The function is `ψ′(z + 1)`, on the geometry of `π²` with `c = 3/10`, with its own local bounds. The theorem is
-`CatalanCore.Uniform.Bank.Plane2.zeta3_measure_le`, and the public theorem `TrigammaDifferences.zeta3_measure`.
-The bound `6.0382` is weaker than the known bounds for `μ(ζ(3))`.
-
-### G ± 5π²/48
-
-The shifts `1/4` and `3/4`, with `ψ′(1/4) = π² + 8G` and `ψ′(3/4) = π² − 8G`. The two shifts exchange the
-two classes of primes modulo 4, so they have the same content constant, and one decay certificate serves
-both. The frame, the decay cover and the nonvanishing are in `Bank/Fourths/`, the content table in
-`Bank/FourthsContent/`. The theorem is `CatalanCore.Uniform.Bank.FourthsContent.Level3Bound.lambda_measure`,
-whose Boolean argument selects the sign; the public theorems are `TrigammaDifferences.lambda_minus_measure`
-and `TrigammaDifferences.lambda_plus_measure` (the names refer to `λ± = G/2 ± 5π²/96`, so that
-`G ± 5π²/48 = 2λ±`).
-
-### L₋₃
-
-The frame is `−⅓ ψ(z + ⅓) + ½ ψ(z + ½) − ⅙ ψ(z + 1)`, with `c = 1/2`. It has three digamma terms, so the
-local bounds at a prime `p` involve two first poles; on each class of primes modulo 6 both are affine in
-one index, and the content theorem applies with `q` replaced by 6. The content constant is
-`Λ = 4.09592776731…`, and `γ/(D − Λ) = 13.683844… < 13.6839`. The content is in `Bank/Chi3/KContent/`
-(`chi3_k_content`), the decay in `Bank/Chi3New/` (`chi3_decay`) with its cover in `Bank/Chi3/Cover/`, and
-the theorem is `CatalanCore.Uniform.Bank.Chi3.KContent.chi3_measure_L2_k`; the public theorem is
-`TrigammaDifferences.chi3_measure`.
-
-### L₋₃ ± π²/9
-
-The shifts `1/3` and `2/3`, with `ψ′(1/3) = 2π²/3 + 9L₋₃/2` and `ψ′(2/3) = 2π²/3 − 9L₋₃/2`.
-The content table uses the primes in the classes modulo 6. The data are in `Bank/Thirds/` and
-`Bank/ThirdsContent/`; the theorems are `CatalanCore.Uniform.Bank.ThirdsContent.Level3Bound.thirds_plus_measure`
-and `thirds_minus_measure`, and the public theorems `TrigammaDifferences.chi3_plus_pi2_measure` and
-`TrigammaDifferences.chi3_minus_pi2_measure`.
-
-### ψ′(a/5) − π²/6
-
-For `1 ≤ a ≤ 4`, `ψ′(a/5) − ζ(2)` is a rational linear combination of the values `L(2, χ)` for the
-Dirichlet characters `χ` modulo 5. The four shifts share one content table, indexed by the four root
-classes of the primes, and one decay certificate. The data are in `Bank/Fifths/` and
-`Bank/FifthsContent/`; the theorems are `CatalanCore.Uniform.Bank.FifthsContent.Level3Bound.fifths1_measure`,
-…, `fifths4_measure`, and the public theorems `TrigammaDifferences.fifths1_measure`, …,
-`TrigammaDifferences.fifths4_measure`.
-
-### ψ′(a/7) − π²/6
-
-For `1 ≤ a ≤ 6`, likewise a combination of the values `L(2, χ)`, `χ` modulo 7, and of `π²`, with six root
-classes. Here `D − Λ` is about `4.1·10⁻³`, and the exponent is correspondingly large. The data are in
-`Bank/Sevenths/` and `Bank/SeventhsContent/`; the theorem is
-`CatalanCore.Uniform.Bank.SeventhsContent.Level3Bound.sevenths_measure`, whose argument is `a − 1` in `Fin 6`,
-and the public theorems are `TrigammaDifferences.sevenths1_measure`, …,
-`TrigammaDifferences.sevenths6_measure`.
-
-### π²
-
-The shift `1/2`, with `Ψ(1/2, 1) = π²/3`. The data are in `Bank/Halves/` and `Bank/HalvesContent/`; the
-theorem is `CatalanCore.Uniform.Bank.HalvesContent.Bound.pi2_measure`, and the public theorem is
-`TrigammaDifferences.pi2_measure`. The bound `6.5214` is weaker than the known bounds for `μ(π²)`.
+The criterion then gives `μ(G) ≤ 265.483 · (211/4) / 58.600231 < 238.9791`. In Lean the theorem is
+`CatalanCore.Uniform.Root.G239.catalan_measure` in
+[`lean-4.37/CatalanCore/Uniform/Root/G239/Decay.lean`](lean-4.37/CatalanCore/Uniform/Root/G239/Decay.lean), and the
+public theorem is `CatalanBelow239.catalan_irrationalityMeasure`. See [`lean-4.37/README.md`](lean-4.37/README.md).
 
 ## ζ(5): μ(ζ(5)) ≤ 87
 
@@ -524,19 +309,309 @@ The proof is in [`CatalanCore/Li2/`](CatalanCore/Li2/), with the ported files of
 `PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-li2.json` to compare the statement and replay the proof
 with Lean and NanoDa.
 
+## Earlier papers
+
+Papers 6 and 7 supersede every bound of papers 1 and 2. Their Lean proofs remain in the root project.
+
+### 1. Catalan's constant (superseded by paper 7)
+
+S. Litsey, *An irrationality measure for Catalan's constant* (2026): LaTeX source and PDF in [`paper/`](paper/)
+(`catalan-measure-hexagon.tex` is the single-file version), Hexagon preprint
+[`hexagon:2610.00187`](https://hexagonmath.org/2610.00187). The proof refines OpenAI's proof that `G` is irrational.
+
+| Number | μ ≤ | New | Other bound |
+|---|---|---|---|
+| `G` | 270 | improved measure | 280.59 (Carreira, not formalized) |
+
+### 2. Löwner determinants (superseded by paper 6)
+
+S. Litsey, *Irrationality measures from Löwner determinants* (2026): LaTeX source and PDF in
+[`paper-trigamma/`](paper-trigamma/) (`trigamma-irrationality-hexagon.tex` is the single-file version), Hexagon
+preprint [`hexagon:2610.00401`](https://hexagonmath.org/2610.00401). In the plane rows `a` and `b` are rationals,
+not both zero, and `k` is prime to the denominator.
+
+| Number | μ ≤ | New | Other bound |
+|---|---|---|---|
+| `a L₋₃ + b π²` | 20.6622 | improved measure | 24781 (Calegari–Dimitrov–Tang) |
+| `L₋₃` | 13.6839 | improved measure | 24781 |
+| `L₋₃ ± π²/9` | 9.4913 | improved measure | 24781 |
+| `L₋₃ ± 2π²/27` | 14 | improved measure | 24781 |
+| `L₋₃ ± π²/27` | 15.359 | improved measure | 24781 |
+| `L₋₃ ± π²/18` | 17.492 | improved measure | 24781 |
+| `a ζ(3) + b π²` | 335.20 | first measure | none (irrational by Q. Tang) |
+| `G ± 5π²/48` | 31.1973 | first proof of irrationality | none |
+| `ψ′(k/5) − π²/6` | 23.7756 | first proof of irrationality | none |
+| `ψ′(k/7) − π²/6` | 1806.1719 | first proof of irrationality | none |
+
+Here `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` is the trigamma function. Paper 6 improves every bound in this table.
+For completeness the paper also proves
+μ(ζ(3)) ≤ 6.0382, μ(π²) ≤ 6.5214 and μ(a ζ(3) + b π⁴) ≤ 72.726. These are weaker than known bounds: for `ζ(3)`
+and `π²` those of Leibtag et al., and on the plane of `ζ(3)` and `π⁴` the bound of paper 4.
+
+### Catalan's constant: μ(G) ≤ 270
+
+OpenAI's proof compares, for a determinant whose entries are linear forms in `1` and `G`, a lower bound
+coming from its denominators with an upper bound coming from an integral representation. The construction
+depends on five integer parameters `(n₀, b₀, q₀, g₀, h₀)`, a *design*, and the arguments are carried out
+for an arbitrary design, except for the numerical data. The design used is `(58, 9, 3, 5, 3)`: the
+determinant has size `58N`, and as a polynomial in the constant it has degree at most `53N`.
+
+- **Corank modulo p.** At a prime `p` each unit of corank of the matrix of rational parts lowers the
+  denominator by a factor `p`. Closed formulas, proved for every design with antisymmetric row
+  combinations, a reflection formula for Chebyshev polynomials modulo `p` and the relation
+  `(1 − X)^p = 1 − X^p`, bound the corank on a range of large primes. All these kernels come from one
+  counting inequality: a space of row combinations, with a few linear conditions that make every entry
+  of the combined row vanish modulo `p`. On the remaining intervals of primes the inequality is applied to
+  every constant subspace at once. Only upper bounds for ranks are then needed, and these come from forced
+  intersections of row spaces. Together they give a piecewise linear profile whose area, at least
+  `22.0607` in units of `N²`, is the gain in the denominators.
+- **A bound for the row determinant.** OpenAI's integrand contains a determinant `det L` of size `n` that
+  the energy method bounds by `e^(O(n log n))`. A phase inequality for Pick matrices shows that `det L` loses only a
+  factor `499ⁿ` when the weight `−5` of the positive nodes is replaced by `0`, as soon as one phase
+  statistic of the nodes is large enough. The proof interpolates the data of a singular Pick matrix by a
+  finite Blaschke product and follows its argument along an arc of the unit circle. The statistic is large
+  on every configuration close to the maximum of OpenAI's energy, and OpenAI's bound suffices on the
+  others. With weight `0` the determinant factors through two Gram determinants. Fischer's inequality and
+  a finite Andréief identity bound it by two logarithmic gases, one in the plane and one in the Joukowski
+  coordinate, and tangent inequalities against fixed reference measures bound the gases. This adds `24.64`
+  in units of `N²` to the decay rate.
+- **The neighbourhood of G.** A quadrature formula with `53N` nodes extends the bound to
+  `|x − G| ≤ e^(−ρN)` with `ρ = 278.376313578`. The nodes are Chebyshev nodes of 106 short intervals with
+  dyadic end points, and their Lagrange polynomials are bounded by the Green functions of the intervals.
+  The cost is paid column by column. The weight of each replaced column and its generalized Vandermonde
+  factor are bounded together. A weighted Hadamard inequality with the parameter `ζ = 3/4` makes the
+  dependence on the column cancel, and one contour of radius `3/4` serves all columns, by concavity along
+  the circle. The part of the weight that depends on the node is bounded by a chord table and carried into
+  the energy bound as an external field.
+- **Criterion.** For large `N` the integer polynomials obtained by clearing denominators are at most
+  `e^(−ηN²)` on that neighbourhood, with `η = 54.68745`. A criterion with a free lower end of the window
+  of primes, which uses the largest prime of the window whose square does not divide `b`, gives
+  `|G − a/b| > b^(−270)`. Its last condition reads `270 > dρ/(η − 4dδ) = 269.78696…` with `d = 53` and
+  `δ = 2.9·10⁻⁷`. The prime number theorem enters through the denominators and the choice of the prime.
+
+The energy estimates use trial sequences whose generating functions are logarithmic potentials of point
+charges near the edges of the support of the extremal measure. When some columns are prescribed, the trial
+sequences move linearly with the fraction of prescribed columns, so their fields are bounded by chords
+between two end points. The fields are bounded by isolating the critical points and by covers by cells, as
+kernel-checked rational inequalities. The reference measures of
+the row determinant are piecewise uniform on finitely many cells, completed by auxiliary measures on 16
+circles. Their fields are bounded by polynomial majorants, and each majorant by an exact sum of squares
+identity between Chebyshev series.
+
+In Lean, `CatalanMeasure/GenD/` is the design-generic layer: the denominators, the closed formulas
+(`t_rank`, `u_rank`, `u6_rank_closed`, `s_rank`), the nonvanishing, the real place (`Analytic/`, `Cert/`)
+and the criterion. `GenD/Uniform/W/` contains the counting inequality (`w_core`).
+`GenD/Signed/Count/` applies it to every constant subspace and assembles the profile (`Count.LedgerContent.content`).
+`GenD/DesignInstance/` holds the first-field and positivity certificates of the design. `GenD/Signed/`
+holds the column costs (`BinomVandermonde`, `Keyhole`), the determinant comparison (`PickDet`, `PhysicalPick`)
+and Davis's two lemmas on the weights of nodal polynomials (`Davis/`). `GenD/Signed/RouteI/` holds the
+quadrature nodes and the rest of the row determinant bound: the interval nodes and the chord table
+(`IntervalNodes`, `IntervalNodesData`, `ChordTable`, `ChordTableData`), the contour bound for the weights
+(`HCirc`), the phase theorem (`PhaseHoleProof`), the Gram and log-gas bounds (`CompletedGasTangent`), the
+reference measures and their fields (`CapSourceData`, `CapFields`), the certificates of the bounds
+(`RowCert/`, `ColCert/`, `Ang*`, `GasEnergy*`, `OrdHf`), the moving trial sequences (`ShiftG*`) and the
+assembly (`T4Instance`, `T4Leaf*`, `TerminalC`). The generic valuation theorems of the construction are in
+`CatalanMeasure/Parametric/`. The theorem is
+`CatalanMeasure.GenD.Signed.RouteI.Measure270.catalan_irrationalityMeasure_270` in
+[`Measure270.lean`](CatalanMeasure/GenD/Signed/RouteI/Measure270.lean), and the public theorem is
+`CatalanIrrationalityMeasure.catalan_irrationalityMeasure_270`.
+
+### The Löwner-determinant measures
+
+The second paper proves measures on three planes of constants and at special points of them. The first plane is
+the rational span of `L₋₃` and `π²`, the second that of `ζ(3)` and `π²`, and the third that of `ζ(3)` and `π⁴`.
+The irrationality of the numbers on them was proved by other methods: by Calegari, Dimitrov and Tang for the
+first plane, by Q. Tang for the second and by Lai for the third. On the third plane the paper proves 72.726 for
+all rationals `a, b`, not both zero. This is weaker than the bound 66.3 of Leibtag et al. and than the fourth
+paper's 27.49 off the axes. The third plane is included because its function has a pole of order three. Every
+bound of the paper is in the table below.
+
+Let `ψ` be the digamma function and `ψ′(x) = ∑_{n ≥ 0} 1/(n+x)^2` the trigamma function, so that
+`ψ′(1) = ζ(2) = π²/6`. The approximations are determinants of rectangular Löwner matrices, the matrices of divided differences, of
+a rational combination of digamma functions `ψ(z + s)` and their derivatives at integer nodes: a common
+block of `r` nodes, which carries the variable, and an interleaved border of about `cr/2` row nodes and
+`cr/2` column nodes, where `c` is the only parameter of the geometry.
+
+When the combination is a difference of two digamma functions, the constant is a difference of trigamma
+values. For `0 < s < t ≤ 1` put `Ψ(s, t) = ψ′(s) − ψ′(t)`. Many of the numbers in the table below are, up to
+rational factors, values of `Ψ`:
+
+```text
+Ψ(1/4, 1) = 8 (G + 5π²/48),          Ψ(3/4, 1) = −8 (G − 5π²/48),
+Ψ(1/3, 1) = (9/2) (L₋₃ + π²/9),      Ψ(2/3, 1) = −(9/2) (L₋₃ − π²/9),
+Ψ(1/3, 2/3) = 9 L₋₃,                 Ψ(a/q, 1) = ψ′(a/q) − ζ(2),
+Ψ(1/6, 1/3) = 18 (L₋₃ + 2π²/27),     Ψ(2/3, 5/6) = 18 (L₋₃ − 2π²/27),
+Ψ(1/3, 1/2) = (9/2) (L₋₃ + π²/27),   Ψ(1/2, 2/3) = (9/2) (L₋₃ − π²/27).
+```
+
+With `s, t` in `{1/6, 1/3, 1/2, 2/3, 5/6, 1}`, every `Ψ(s, t)` lies in the first plane, the rational span of
+`L₋₃` and `π²` modulo the rationals. The second plane is the rational span of `ζ(3)` and `π²`; it
+contains `ψ″(1) = −2ζ(3)`. A general point of the first plane needs three digamma terms, and `ζ(3)` comes from
+`ψ′(z + 1)` itself, so not every number here is a single value of `Ψ`.
+
+Three estimates are proved once, for every frame.
+
+
+- **Content.** As in the arithmetic method of Rhin and Viola, the `p`-adic valuation of the common
+  denominator is bounded prime by prime, by a finite list of local bounds: assignment problems with
+  explicit potentials, the rank of the reduction modulo `p` of a rescaled matrix, and windows of the
+  border free of poles, where the reduction is translation invariant (for the small primes, which meet
+  the border several times, the windows are read modulo `p`). Each is an explicit integer expression in
+  the scale, the border, the prime and the first poles of the frame modulo `p`. One theorem turns a
+  finite table of affine pieces, checked by comparisons of rational numbers, into the bound
+  `(Λ + o(1)) r²` for the logarithm of the denominator, using the prime number theorem in arithmetic
+  progressions; the same table serves every shift with the same denominator `q`.
+- **Nonvanishing.** By Hermite interpolation in characteristic zero, after deleting a bounded number of
+  common nodes (at most 64), some member of the family is nonzero at any given rational point. No prime
+  is involved.
+- **Decay.** Andréief's identity for the row and column nodes, with Cauchy determinants, reduces the size
+  of the determinant to a discrete logarithmic energy. A lower bound for this energy comes from a
+  comparison measure on finitely many segments, through the conditional positive definiteness of the
+  logarithmic kernel, and is verified on a finite cover by cells in exact rational arithmetic. The result
+  is `|P(x)| ≤ e^(−(D − o(1)) r²)` for `|x − ξ| ≤ e^(−γr)`.
+
+Together they give `μ ≤ γ/(D − Λ)`:
+
+| number | (s, t) | c | Λ | D | γ | γ/(D − Λ) | μ ≤ |
+|---|---|---|---|---|---|---|---|
+| a L₋₃ + b π² | first plane | 1/6 | 3.2227428 | 3.5503512 | 6.7690926 | 20.66214 | 20.6622 |
+| L₋₃ ± 2π²/27 | (1/6, 1/3), (2/3, 5/6) | 1/6 | 3.0668400 | 3.5503512 | 6.7690926 | 13.99987 | 14 |
+| L₋₃ ± π²/27 | (1/3, 1/2), (1/2, 2/3) | 1/6 | 3.1096062 | 3.5503512 | 6.7690926 | 15.35830 | 15.359 |
+| L₋₃ ± π²/18 | first plane | 1/4 | 3.4140176 | 3.8109776 | 6.9434368 | 17.49153 | 17.492 |
+| a ζ(3) + b π² | second plane | 6/41 | 3.4768376 | 3.4982052 | 7.1600631 | 335.0886 | 335.20 |
+| ζ(3) | ψ′(z + 1) | 3/10 | 2.9128390 | 3.9790633 | 6.4345402 | 6.034884 | 6.0382 |
+| a ζ(3) + b π⁴ | third plane | 13/100 | 3.3496421 | 3.4456170 | 6.9798542 | 72.7259 | 72.726 |
+| G ± 5π²/48 | (1/4, 1), (3/4, 1) | 1/5 | 3.5149036 | 3.7453322 | 7.1887383 | 31.19724 | 31.1973 |
+| L₋₃ | (1/3, 2/3) | 1/2 | 4.0959278 | 4.6442402 | 7.5030223 | 13.68385 | 13.6839 |
+| L₋₃ ± π²/9 | (1/3, 1), (2/3, 1) | 3/10 | 3.3104458 | 4.0295805 | 6.8255087 | 9.491278 | 9.4913 |
+| ψ′(a/5) − π²/6 | (a/5, 1) | 2/9 | 3.5128488 | 3.8141613 | 7.1638755 | 23.77556 | 23.7756 |
+| ψ′(a/7) − π²/6 | (a/7, 1) | 1/6 | 3.6391158643 | 3.6432250312 | 7.4218615374 | 1806.172 | 1806.1719 |
+| π² | (1/2, 1) | 3/10 | 2.9923824 | 3.9790633 | 6.4345402 | 6.521399 | 6.5214 |
+
+Here `Λ` is the content constant, `D` the decay constant and `γ` the window constant. They are the
+rational numbers of the formal proof, rounded outward (`Λ` and `γ` up, `D` down); the column
+`γ/(D − Λ)` is the exact quotient, rounded up. The last column is the bound stated in Lean. The row for π² uses `Ψ(1/2, 1) = π²/3`. The bounds for `ζ(3)`,
+`π²` and the third plane are weaker than the known bounds and are included for completeness.
+
+The shared results are in `CatalanCore/Uniform/` (namespace `CatalanCore.Uniform`): the content theorem
+`Content.BankShared.Check.hasScaledContent_of_check`, and its form for frames with several first poles,
+`Content.BankShared.KTerm.hasScaledContent_of_kcheck`; the rank bound
+`Content.BankShared.TwoTerm.LP2HypW.gle` and the window bound
+`Content.BankShared.TwoTerm.Pre.prefix_gle`; the third-order bound at the primes where the border of the
+matrix wraps around, `Content.UFSimple.WrapPrefixCheck.catValid_prefix_full`; the selection theorem `BlockGeom.hasNV0`; the decay theorem
+`Decay.AltDecay.altGeom_hasScaledDecay`; and the deduction `measure_of_family_nv0_even`. They also use
+modules from the rest of `CatalanCore/` and from `CatalanFrames/` and `CatalanLambda/` (among them the
+frames, Cauchy determinants and Andréief's identity). The data of each family are in
+`CatalanCore/Uniform/Bank/`.
+
+#### The first plane
+
+The plane theorem is proved once for all rationals `a, b`, not both zero. Each point `a L₋₃ + b π²` with
+`a ≠ 0` is the constant of a frame `(a', b', c')` of three digamma terms with `a' + b' + c' = 0`, on one of two
+supports; the point `a = 0` uses a frame of weight zero. All frames share one decay cover. Their content is
+one instance of the periodic content theorem `Content.BankShared.KTerm.Periodic.hasScaledContent_of_periodic`:
+a base cell certified once covers every translate. The data are in `Bank/Plane1/`; the theorem is
+`CatalanCore.Uniform.Bank.Plane1.plane_point_ab`, and the public theorem `TrigammaDifferences.plane1_measure`.
+
+#### Special points of the first plane
+
+At `L₋₃ ± 2π²/27`, `± π²/27` and `± π²/18` the frames `(2, −1, −1)`, `(1, −2, 1)` and `(4, −3, −1)` admit
+further local bounds, from the rank of the reduction modulo `p` in an assignment form. At a boundary between
+two types of these bounds, the bound used near the boundary is the largest over the few configurations
+that occur there; that these configurations are all that occur is proved for every prime by linear integer
+arithmetic. The decay cover is the plane's. The data are in `Bank/Plane1/Dips/`; the theorem is
+`CatalanCore.Uniform.Bank.Plane1.Dips.dip_point`, and the public theorems are
+`TrigammaDifferences.dip_2_27_plus_measure`, `dip_2_27_minus_measure`, `dip_1_27_plus_measure`,
+`dip_1_27_minus_measure`, `dip_1_18_plus_measure` and `dip_1_18_minus_measure`.
+
+#### The second plane
+
+The plane theorem is proved once for all rationals `a, b`, not both zero, from Löwner families over one geometry
+with `c = 6/41` and one decay cover. Its content is again an instance of the periodic content theorem; the
+two ends `a = 0` and `b = 0` are one-term data on the same cover. The data are in `Bank/Plane2/`; the theorem is
+`CatalanCore.Uniform.Bank.Plane2.plane2_point_ab_of_content`, and the public theorem
+`TrigammaDifferences.plane2_measure`.
+
+#### The third plane
+
+The whole rational plane `a ζ(3) + b π⁴` uses `c = 13/100` and a coefficient-independent periodic
+content table: 26 base cells on one period of 1/θ, three translated strips of them and 29 head pieces. The full-period bound applies without requiring a coefficient numerator to
+be a unit. Together with the checked decay cover it gives the exact quotient `72.7258056646… < 72.726`.
+The line `b = 0` uses the stronger ζ(3) bound. The content, decay and point proofs are in `Bank/Plane3/`;
+the public theorem is `TrigammaDifferences.plane3_measure`. The plane theorem includes π⁴.
+
+#### ζ(3)
+
+The function is `ψ′(z + 1)`, on the geometry of `π²` with `c = 3/10`, with its own local bounds. The theorem is
+`CatalanCore.Uniform.Bank.Plane2.zeta3_measure_le`, and the public theorem `TrigammaDifferences.zeta3_measure`.
+The bound `6.0382` is weaker than the known bounds for `μ(ζ(3))`.
+
+#### G ± 5π²/48
+
+The shifts `1/4` and `3/4`, with `ψ′(1/4) = π² + 8G` and `ψ′(3/4) = π² − 8G`. The two shifts exchange the
+two classes of primes modulo 4, so they have the same content constant, and one decay certificate serves
+both. The frame, the decay cover and the nonvanishing are in `Bank/Fourths/`, the content table in
+`Bank/FourthsContent/`. The theorem is `CatalanCore.Uniform.Bank.FourthsContent.Level3Bound.lambda_measure`,
+whose Boolean argument selects the sign; the public theorems are `TrigammaDifferences.lambda_minus_measure`
+and `TrigammaDifferences.lambda_plus_measure` (the names refer to `λ± = G/2 ± 5π²/96`, so that
+`G ± 5π²/48 = 2λ±`).
+
+#### L₋₃
+
+The frame is `−⅓ ψ(z + ⅓) + ½ ψ(z + ½) − ⅙ ψ(z + 1)`, with `c = 1/2`. It has three digamma terms, so the
+local bounds at a prime `p` involve two first poles; on each class of primes modulo 6 both are affine in
+one index, and the content theorem applies with `q` replaced by 6. The content constant is
+`Λ = 4.09592776731…`, and `γ/(D − Λ) = 13.683844… < 13.6839`. The content is in `Bank/Chi3/KContent/`
+(`chi3_k_content`), the decay in `Bank/Chi3New/` (`chi3_decay`) with its cover in `Bank/Chi3/Cover/`, and
+the theorem is `CatalanCore.Uniform.Bank.Chi3.KContent.chi3_measure_L2_k`; the public theorem is
+`TrigammaDifferences.chi3_measure`.
+
+#### L₋₃ ± π²/9
+
+The shifts `1/3` and `2/3`, with `ψ′(1/3) = 2π²/3 + 9L₋₃/2` and `ψ′(2/3) = 2π²/3 − 9L₋₃/2`.
+The content table uses the primes in the classes modulo 6. The data are in `Bank/Thirds/` and
+`Bank/ThirdsContent/`; the theorems are `CatalanCore.Uniform.Bank.ThirdsContent.Level3Bound.thirds_plus_measure`
+and `thirds_minus_measure`, and the public theorems `TrigammaDifferences.chi3_plus_pi2_measure` and
+`TrigammaDifferences.chi3_minus_pi2_measure`.
+
+#### ψ′(a/5) − π²/6
+
+For `1 ≤ a ≤ 4`, `ψ′(a/5) − ζ(2)` is a rational linear combination of the values `L(2, χ)` for the
+Dirichlet characters `χ` modulo 5. The four shifts share one content table, indexed by the four root
+classes of the primes, and one decay certificate. The data are in `Bank/Fifths/` and
+`Bank/FifthsContent/`; the theorems are `CatalanCore.Uniform.Bank.FifthsContent.Level3Bound.fifths1_measure`,
+…, `fifths4_measure`, and the public theorems `TrigammaDifferences.fifths1_measure`, …,
+`TrigammaDifferences.fifths4_measure`.
+
+#### ψ′(a/7) − π²/6
+
+For `1 ≤ a ≤ 6`, likewise a combination of the values `L(2, χ)`, `χ` modulo 7, and of `π²`, with six root
+classes. Here `D − Λ` is about `4.1·10⁻³`, and the exponent is correspondingly large. The data are in
+`Bank/Sevenths/` and `Bank/SeventhsContent/`; the theorem is
+`CatalanCore.Uniform.Bank.SeventhsContent.Level3Bound.sevenths_measure`, whose argument is `a − 1` in `Fin 6`,
+and the public theorems are `TrigammaDifferences.sevenths1_measure`, …,
+`TrigammaDifferences.sevenths6_measure`.
+
+#### π²
+
+The shift `1/2`, with `Ψ(1/2, 1) = π²/3`. The data are in `Bank/Halves/` and `Bank/HalvesContent/`; the
+theorem is `CatalanCore.Uniform.Bank.HalvesContent.Bound.pi2_measure`, and the public theorem is
+`TrigammaDifferences.pi2_measure`. The bound `6.5214` is weaker than the known bounds for `μ(π²)`.
+
 ## Kernel-checked certificates
 
 All numerical bounds are ordinary kernel-checked rational and integer computations (`decide +kernel`;
-no `native_decide`): for `G`, the inverses of the base matrices modulo 1009, the trial sequences, the
+no `native_decide`): for paper 1, the inverses of the base matrices modulo 1009, the trial sequences, the
 reference measures and their bounds, and the rank data; for the trigamma differences, the content tables and the cell
-covers of the decay certificates; for `ζ(5)`, the 110 decay cells and the energy constant; for Lai's plane, the
+covers of the decay certificates; for paper 7, the rate and heights of the algebraic curve, the
+root checks along its paths and the nonvanishing reductions modulo 1429; for `ζ(5)`, the 110 decay cells and the energy constant; for Lai's plane, the
 40 decay cells, the energy and the content tables. The certificate data were computed with floating-point optimisation and
 interval arithmetic (Arb), which are not trusted: Lean rechecks every inequality.
 Large certificates are split into many small declarations with explicit intermediate values, chained by
 general lemmas, and integer recurrences whose values are divisible by large powers of 2, such as the
 Chebyshev and Clenshaw recurrences, are checked on the quotients by those powers. The scripts that
-generated the data are in [`scripts/`](scripts/); the authoritative proof data are the Lean source
-literals.
+generated the data of papers 1 to 5 are in [`scripts/`](scripts/); the authoritative proof data are the Lean
+source literals.
 
 ## Vendored code
 
@@ -571,13 +646,23 @@ ruby scripts/validate-formalization.rb formalization-li2.yaml
 ./scripts/verify-comparator.sh
 ```
 
-`lake build` builds the five solution files. The numerical checks can use several GiB per Lean process; use
-a small worker count (for example `LEAN_NUM_THREADS=2`) on memory-constrained machines. The comparator
-script checks `comparator.json`; it needs Linux and `bwrap` (bubblewrap).
+`lake build` builds the five solution files of the root project. The numerical checks can use several GiB per
+Lean process; use a small worker count (for example `LEAN_NUM_THREADS=2`) on memory-constrained machines. The
+comparator script checks `comparator.json`; it needs Linux and `bwrap` (bubblewrap).
+
+Papers 6 and 7 are built separately, in their own project:
+
+```text
+cd lean-4.37
+lake exe cache get
+lake build
+ruby ../scripts/validate-formalization.rb formalization-catalan.yaml
+ruby ../scripts/validate-formalization.rb formalization-moving-lowner.yaml
+```
 
 ## Authorship and use of AI
 
-The mathematics, the Lean formalization, the certificate generators and the text were produced by AI systems at the request of the author, who posed the problems, directed the work and is responsible for it: Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 (Anthropic), running in Claude Code, and GPT-6.1 Sol (OpenAI), running in Codex. The underlying irrationality proof for G and its Lean formalization are OpenAI's, as is the vendored code described above. The construction and irrationality proof for ζ(5) are Fauzan's, and the ported formalization of his construction is Firsching's. The determinants and the independence proof for `a ζ(3) + b π⁴` are Lai's. The determinant family for `Li₂` and its formalization are Tang's.
+The mathematics, the Lean formalization, the certificate generators and the text were produced by AI systems at the request of the author, who posed the problems, directed the work and is responsible for it: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 and Claude Fable 5.2 (Anthropic), running in Claude Code, and GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra (OpenAI), running in Codex. The underlying irrationality proof for G and its Lean formalization are OpenAI's, as is the vendored code described above. The construction and irrationality proof for ζ(5) are Fauzan's, and the ported formalization of his construction is Firsching's. The determinants and the independence proof for `a ζ(3) + b π⁴` are Lai's. The determinant family for `Li₂` and its formalization are Tang's.
 
 ## Submission
 

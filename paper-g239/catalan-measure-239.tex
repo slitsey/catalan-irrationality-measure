@@ -1,0 +1,1246 @@
+\documentclass[11pt]{amsart}
+\IfFileExists{lmodern.sty}%
+  {\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}}%
+  {\usepackage[expansion=false]{microtype}}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\emergencystretch=2.5em
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An irrationality measure for Catalan's constant below 239},pdfauthor={Sean Litsey}}
+
+\newcommand{\FormalizationURL}{https://github.com/slitsey/catalan-irrationality-measure}
+\newcommand{\FormalizationLink}{\url{\FormalizationURL}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Det}{\mathsf D}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\sq}{\sqrt{\tau^2-1}}
+
+\begin{document}
+
+\title[An irrationality measure for Catalan's constant]{An irrationality measure for Catalan's constant below $239$}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 10, 2026}
+
+\subjclass[2020]{Primary 11J82; Secondary 11J72, 11R45, 15A15, 30E25, 31A15, 68V20}
+
+\keywords{Catalan's constant, irrationality measure, determinants, corank modulo $p$, Chebotarev density
+theorem, Riemann--Hilbert problems, algebraic curves, Airy functions, Montel's theorem, Lean}
+
+\begin{abstract}
+Let $G=\sum_{j\ge0}(-1)^j(2j+1)^{-2}$ be Catalan's constant. We prove that $|G-a/b|>b^{-238.9791}$ for all
+integers $a$ and all sufficiently large integers $b$. Hence the irrationality exponent of $G$ is at most $238.9791$. The proof refines
+OpenAI's determinant proof that $G$ is irrational. That proof compares two bounds for a large determinant
+whose entries are linear forms in $1$ and $G$. We use a new design of the construction and improve all three
+ingredients of a measure. The denominators are bounded by one closed formula, valid for every design, which
+we integrate in closed form. Nonvanishing at a rational number is proved for a size with no relation to
+its denominator, by reduction modulo primes chosen with the Chebotarev density theorem. The determinant is bounded on a neighbourhood of $G$
+through a $4\times4$ Riemann--Hilbert problem and a four-sheeted algebraic curve. No global parametrix is
+constructed. Uniqueness and bounds follow by compactness from local Airy and Bessel solutions and from a
+vanishing lemma for the limit problem. The proof is formalized in the Lean proof assistant and
+kernel-checked.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+Catalan's constant
+\[
+ G=\sum_{j=0}^\infty\frac{(-1)^j}{(2j+1)^2}=L(2,\chi_{-4})=0.91596\,55941\,77219\ldots
+\]
+is the value at $s=2$ of the Dirichlet $L$-function of the nontrivial character modulo $4$. The
+\emph{irrationality exponent} $\mu(\xi)$ of a real number $\xi$ is the infimum of the real numbers $\mu$
+such that $|\xi-a/b|>b^{-\mu}$ for all integers $a$ and all sufficiently large integers $b$. Every
+irrational number has $\mu(\xi)\ge2$, and almost every real number has $\mu(\xi)=2$. An
+\emph{irrationality measure} is an explicit upper bound for $\mu(\xi)$.
+
+\begin{theorem}\label{thm:main}
+For all integers $a$ and all sufficiently large integers $b$,
+\[
+ \left|G-\frac ab\right|>b^{-238.9791}.
+\]
+In particular $\mu(G)\le238.9791$.
+\end{theorem}
+
+The theorem and every result it depends on are formalized in the Lean~4 proof assistant, and the proof is
+kernel-checked. The formal proof has no unproved steps and uses only the standard axioms
+(Section~\ref{sec:formal}). The use of AI in this work is disclosed at the end of the paper.
+
+\subsection{Background}
+Irrationality proofs for values of $L$-functions at integers usually follow Ap\'ery's proof for $\zeta(3)$
+\cite{Apery79}. One constructs linear forms $q_n\xi-p_n$ with integer coefficients that tend to zero faster
+than the coefficients grow. Beukers \cite{Beukers79} obtained Ap\'ery's forms as integrals of Legendre-type
+polynomials. Hata \cite{Hata93} showed how much is gained by dividing the forms by the primes that divide all
+their coefficients. Rhin and Viola \cite{RhinViola96,RhinViola01} found groups of transformations acting on
+families of such integrals, and the resulting \emph{arithmetic method} gave the best measures for
+$\zeta(2)$ and $\zeta(3)$ for many years. Marcovecchio \cite{Marcovecchio09} applied it to $\log2$, and
+Zeilberger and Zudilin \cite{ZeilbergerZudilin20} to $\pi$, using integrals of Salikhov \cite{Salikhov08}.
+
+For Catalan's constant the analogous linear forms exist but do not decay fast enough. Rivoal and Zudilin
+\cite{RivoalZudilin2003} proved that one of the numbers $\beta(2),\beta(4),\ldots,\beta(2m)$ is irrational
+for suitable $m$, where $\beta$ is the Dirichlet beta function. Fischler \cite{Fischler20} and Kumar and
+Tosi \cite{KumarTosi26} obtained lower bounds for the number of irrational values in such families. These
+results do not single out $G=\beta(2)$. Zudilin \cite{Zudilin2003} found an Ap\'ery-like recurrence for $G$
+whose solutions tend to zero too slowly. Related constructions are described in
+\cite{Zudilin02Cheb,Rivoal06,KrattRivoal08,KrattZudilin19,Zudilin19Survey}, and Nesterenko
+\cite{Nesterenko16} compared their quality. Eskandari, Murty and Nemoto \cite{EMN2025} obtained linear forms
+in $1$ and $G$ from a mixed motive, and Eskandari \cite{Eskandari2026} improved their exponent of
+approximation. Calegari, Dimitrov and Tang proved the irrationality of $L(2,\chi_{-3})$ \cite{CDT2024} and
+later gave the measure $24781$ for it \cite{CDT2025}.
+
+\emph{Recent results.} Since September 2026 a series of new results in this area has appeared, several of
+them obtained with AI systems. In October 2026 OpenAI proved that $G$ is irrational \cite{OpenAI2026}, and
+that $\mu(\pi)=2$ \cite{OpenAIPi2026}, both with Lean formalizations. Liu, Jiang and Zhang proved
+$\mu(\log r)=2$ for every rational $r>0$ with $r\ne1$ \cite{LiuJiangZhang26}. Fauzan proved that $\zeta(5)$
+is irrational \cite{Fauzan2026}, and Giraudin deduced $\mu(\zeta(5))\le171$ \cite{Giraudin26z5}. Giraudin
+also lowered the bounds for $\mu(\zeta(2))$ and $\mu(\zeta(3))$ \cite{Giraudin26,Giraudin26z3}. Lai proved
+that $1$, $\zeta(3)$ and $\zeta(4)$ are linearly independent over $\Q$ \cite{Lai2026}.
+
+\emph{Measures for $G$.} OpenAI's argument uses one large determinant whose entries are rational linear
+combinations of $1$ and $G$. Jha \cite{Jha2026} turned it into the first measure, $\mu(G)\le10^8$. Carreira
+\cite{Carreira2026} treated the five integer parameters of the construction as free and proved
+$\mu(G)<2294$. In the third version of that paper he obtained $\mu(G)\le280.59$, with a computer-assisted
+certificate. Bojnal \cite{Bojnal2026}, Xu \cite{Xu2026}, Davis \cite{Davis2026} and the MultiAgency agent
+swarm \cite{MultiAgency2026} obtained intermediate bounds. The companion paper \cite{Litsey2026} lowered the
+denominators through the corank of a matrix modulo $p$. It also raised OpenAI's energy bound for the decay,
+and its proof is formalized in Lean. Building on that formalization, Petersen obtained the formally verified
+bound $\mu(G)\le267.58$ \cite{Petersen26}. Kadlec \cite{Kadlec26} made the measure of \cite{Litsey2026}
+effective, with an explicit range for $b$. A preprint of Sun \cite{Sun2026} claimed the irrationality of
+$G$, but Wachs \cite{Wachs2026} showed that its main estimate is not justified.
+
+\emph{Companion papers.} The paper \cite{Litsey2026b} proves measures for differences of trigamma values with
+L\"owner determinants, and \cite{Litsey2026e} extends it to L\"owner determinants whose poles move with the
+size of the matrix. The latter bounds its determinants through an equilibrium problem solved by a
+two-sheeted algebraic curve. The present paper does the same for OpenAI's determinants. Here the analysis is
+that of a Riemann--Hilbert problem, and the curve has four sheets.
+
+\emph{Riemann--Hilbert problems.} Fokas, Its and Kitaev \cite{FIK92} characterized orthogonal polynomials by
+a matrix Riemann--Hilbert problem. Deift and Zhou \cite{DeiftZhou93} introduced the nonlinear steepest
+descent method for such problems. Deift, Kriecherbauer, McLaughlin, Venakides and Zhou \cite{DKMVZ99} used it
+to obtain uniform asymptotics of orthogonal polynomials. Airy functions appear at the soft edges. The
+book \cite{Deift00} is an introduction. Kuijlaars, McLaughlin, Van Assche and Vanlessen \cite{KMVV04} treated
+weights on $[-1,1]$, with Bessel functions at the hard edges. We use the same local solutions.
+
+\subsection{What a measure requires}\label{sec:intro-need}
+Write $\Delta_N(X)=\det(\cA^0_N+X\cL_N)$, so that OpenAI's determinant is $\Delta_N(G)$, and let $Q_N$ be
+the integer polynomial obtained by clearing denominators, as in \cite{Litsey2026}. Suppose $|G-a/b|$ is
+small. Three properties of $Q_N$ turn OpenAI's comparison into a contradiction.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Denominators.} The coefficients of $\Delta_N$ have a common denominator of size
+ $e^{(\Lambda+o(1))N^2}$, and $\deg Q_N\le dN$.
+\item \emph{Smallness on a neighbourhood.} $|\Delta_N(x)|\le e^{-(D+o(1))N^2}$ for every real $x$ with
+ $|x-G|\le e^{-\rho N}$, not only at $x=G$.
+\item \emph{Nonvanishing at the point.} $Q_N(a/b)\ne0$ for some $N$ of size about $\log b$.
+\end{enumerate}
+In the earlier determinant proofs for $G$ the size has to be a prime chosen according to $b$ (see idea~2
+below). Here $N$ needs no relation to $b$. Each of the three properties is proved here by a different
+argument from those of \cite{Litsey2026}.
+
+\subsection{Outline of the proof}\label{sec:outline}
+Suppose that $|G-a/b|<b^{-\mu}$ with $b$ large. Choose $N$ with $N\approx\mu\log b/\rho$ and
+$Q_N(a/b)\ne0$, which (iii) allows. Then $|a/b-G|\le e^{-\rho N}$, so by (ii)
+$|\Delta_N(a/b)|\le e^{-(D+o(1))N^2}$. By (i) the number $b^{dN}Q_N(a/b)$ is a nonzero integer. Hence
+\[
+ 1\le\bigl|b^{dN}Q_N(a/b)\bigr|\le\exp\bigl(dN\log b-(\eta+o(1))N^2\bigr),\qquad \eta=D-\Lambda .
+\]
+The right side is less than $1$ as soon as $\mu>d\rho/\eta$. So $\mu(G)\le d\rho/\eta$
+(Proposition~\ref{prop:criterion} gives the precise form). Since (iii) puts no condition on $N$ relative to
+$b$, the argument needs no further conditions.
+
+\subsection{New ideas}\label{sec:intro-ideas}
+We use the design $(58,\frac{35}4,3,\frac{21}4,\frac{15}4)$ at sizes divisible by $4$. The three
+ingredients are proved by three independent arguments.
+\begin{enumerate}[label=\arabic*.,wide]
+\item \emph{Denominators by one closed formula.} The corank modulo $p$ of the matrix of rational parts is
+bounded below, at every prime of a range, by the maximum of an explicit finite family of lower bounds. The
+family depends only on the relative order of the fractional parts of $b_0N/p$, $A_0N/p$, $L_0N/p$, $H_0N/p$,
+$q_0N/p$ and $h_0N/p$. The bound holds for every design. Its density is a piecewise affine function of $N/p$,
+periodic with period $4$ for our design. So the denominator exponent $\Lambda$ is an integral that we evaluate
+in closed form. For our design it is a combination of rational numbers, logarithms and values of the digamma
+function. The earlier bounds for $G$ either count corank savings on intervals of primes for one design
+\cite{Litsey2026,Kadlec26,Petersen26}, or use a weighted sum over primes without corank savings
+\cite{Carreira2026,Jha2026}. In \cite{Litsey2026}, for example, the corank was bounded on $113$ intervals of
+primes. Here $\Lambda$ is the integral of one lower bound for the valuation, valid for every design, and the
+integral is evaluated in closed form.
+\item \emph{Nonvanishing without a condition on the denominator.} At the sizes $N=4p$ with $p$ prime, the
+reduction modulo $p$ of the whole pencil $p^2\cA^0_N+Y\cL_N$ is a block matrix. Its determinant is a product
+of powers of three fixed polynomials $F_0,F_1,F_{-1}$ in $Y$, of degree $211$, built from the matrices of
+the integer design $(232,35,12,21,15)$ at size $1$. If no $F_\sigma$ has a root in $\F_p$ and their leading
+coefficients are prime to $p$, then $\Delta_N(x)\ne0$ for every rational $x$. At the prime $1429$ the product
+of the $F_\sigma$ is squarefree and has no root, which B\'ezout identities certify. By the Chebotarev density
+theorem the primes with the same Frobenius class have positive density. So every interval
+$(u_1\log b,u_2\log b]$ contains a size $N=4p$ with $\Delta_N(a/b)\ne0$. The earlier proofs certify three
+fixed rational matrices modulo one prime, and then choose a prime size that does not divide $b$, or whose
+square does not divide $b$. Here the polynomials $F_\sigma$ of degree $211$ are reduced modulo $1429$, and the
+Chebotarev density theorem gives a prime size in each window, with no relation to $b$. As far as we know,
+the Chebotarev density theorem has not been used before in this setting.
+\item \emph{Smallness through a Riemann--Hilbert problem.} The determinant is the solvability condition of a
+$4\times4$ Riemann--Hilbert problem. We bound it by four steps.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Auxiliary weights.} We multiply the weights of the positive half-line by a number $\alpha$ on
+the unit circle, and the inner one of them by a further factor $\beta$. At $\alpha=1$, $\beta=-5$ the
+determinant is OpenAI's. In each of $\alpha$, $\beta$ and the distance from $G$ it is a polynomial of degree
+at most $n$. So it suffices to bound it for $\alpha$ on a fixed arc and $|\beta|\le e^{-\varsigma N}$, and
+to extend the bound back. The cost is $e^{(n_0\varsigma+o(1))N^2}$, and $\varsigma>0$ is arbitrary. Small
+$\beta$ removes a crossing point of the curve, and the free arc removes bad sizes. A polynomial without
+zeros on a disc is at most $2^n$ times its centre value there, so the neighbourhood of $G$ costs nothing.
+\item \emph{No global parametrix.} If the determinant is zero, the Riemann--Hilbert problem has a nonzero row
+solution that vanishes at infinity. We take local solutions on finitely many open sets whose union is the
+Riemann sphere: Airy functions at the simple branch points, elementary Bessel functions at the hard edge
+$-1$, and the model jumps elsewhere. Montel's theorem gives uniqueness and bounds, provided the limit
+problem has only the zero solution.
+\item \emph{A vanishing lemma.} The limit problem has only the zero solution for all but finitely many
+$\alpha$. The product of the four entries of a solution has jumps of modulus one, and the orders allowed
+at the branch points and at infinity add up to zero. A subharmonic-maximum argument then forces $\alpha=1$.
+\item \emph{An explicit curve.} The curve is the zero set of a quartic polynomial in $y$ with coefficients
+rational in $\tau$. Two nodes and one period condition fix it. Its rate is given by nine regularized
+integrals, and its height by the maximum of a harmonic function on one cubic path. Each needs one
+polynomial approximation and one bound, on the whole path at once.
+\end{enumerate}
+The decay theorem holds for every design with a curve of the shape of Definition~\ref{def:curve}.
+\end{enumerate}
+
+\subsection{The constants}
+Table~\ref{tab:constants} lists the constants of our design, per unit of $N$ or $N^2$.
+\begin{table}[ht]\centering
+\begin{tabular}{@{}llr@{}}\toprule
+degree & $d$ & $211/4$\\
+neighbourhood exponent & $\rho$ & $265.483$\\
+decay rate & $D$ & $6519.75127$\\
+denominator exponent & $\Lambda$ & $<6461.151039$\\
+difference & $\eta=D-\Lambda$ & $>58.600231$\\
+\midrule
+bound & $d\rho/\eta$ & $<238.9791$\\\bottomrule
+\end{tabular}
+\caption{The constants of the proof, as the formal proof uses them.}
+\label{tab:constants}\end{table}
+For comparison, \cite{Litsey2026} has $d=53$, $\rho=278.37$, $D=6447.47$, $\Lambda=6392.78$ and
+$\eta=54.68$ for the design $(58,9,3,5,3)$. Both matrices have $58N$ rows.
+
+\emph{Bounds, not values.} Both $D$ and $\Lambda$ are proved bounds: $D$ is a lower bound for the rate of
+decay of $\Delta_N$, and $\Lambda$ an upper bound for the denominator exponent. Neither is proved to be
+sharp. Numerically the rate of the curve is $6519.7512803\ldots$, and the formula of Section~\ref{sec:den}
+gives $\Lambda=6461.1510383\ldots$ Sharpness is not used.
+
+\begin{remark}\label{rem:stride32}
+The method allows designs whose sizes are multiples of larger integers. For the design
+$(58,\frac{35}4,\frac{101}{32},\frac{169}{32},\frac{123}{32})$ at sizes divisible by $32$, a paper proof
+gives $\mu(G)\le238.5225$. Its curve has the shape of Definition~\ref{def:curve}, and its rate and height
+are bounded by directed interval computations. Its decay bound uses an earlier form of the analysis, not
+Theorem~\ref{thm:solves}. The proof was checked independently. It is not part of the formal proof, and we do
+not state it as a theorem. The obstacle to formalizing it is the size of the nonvanishing computation. At the
+prime $2543$ it needs three polynomials of degree $1687$ over $\F_{2543}$, obtained from characteristic
+polynomials of matrices of order $1687$. Projected from a measured small case, each takes $62$ to $69$
+thousand seconds of kernel time, against about $1.9$ thousand seconds for all three polynomials of degree
+$211$ used here.
+\end{remark}
+
+\subsection{Organization}
+Section~\ref{sec:construction} recalls the construction and proves the criterion that turns (i)--(iii) into
+a measure. Section~\ref{sec:den} bounds the denominators. Section~\ref{sec:nv} proves nonvanishing.
+Sections~\ref{sec:rh}--\ref{sec:g239} prove smallness on a neighbourhood:
+Section~\ref{sec:rh} writes the determinant as a Riemann--Hilbert problem, Section~\ref{sec:hard} reduces
+the bound to easy weights, Section~\ref{sec:solve} solves the problem with a curve, and
+Section~\ref{sec:g239} constructs the curve of our design. Section~\ref{sec:formal} describes the
+formalization.
+
+\subsection{Notation}
+We use the notation of \cite{Litsey2026} and of OpenAI's paper \cite{OpenAI2026} for the construction. We
+write $\log$ for the natural logarithm and $v_p$ for the $p$-adic valuation. For $\tau\in\C\setminus\R$ we
+write $\sq=(\tau-1)^{1/2}(\tau+1)^{1/2}$ with principal branches, $z_1(\tau)=\tau-\sq$ and
+$z_2(\tau)=\tau+\sq$. These are the two preimages of $\tau$ under the Joukowski map
+$z\mapsto\frac12(z+z^{-1})$. Matrix entries and sheets are numbered from $1$ to $4$, and $E_{ij}$ is the
+matrix unit.
+
+\section{The construction and the criterion}\label{sec:construction}
+
+\subsection{Designs}
+Following Carreira \cite{Carreira2026} and \cite{Litsey2026} we call a quintuple
+$(n_0,b_0,q_0,g_0,h_0)$ of rational numbers with $n_0,b_0,q_0,h_0>0$, $g_0\ge0$ and $2g_0<n_0$ a
+\emph{design}. For each size $N\ge1$ at which $n_0N,\dots,h_0N$ are integers we write
+\begin{gather*}
+ n=n_0N,\quad b=b_0N,\quad q=q_0N,\quad g=g_0N,\quad h=h_0N,\\
+ L=n+b+q,\quad C=L+g,\quad H=C+h,\quad A=b+q+2g ,
+\end{gather*}
+and $L_0=L/N$, $C_0=C/N$, $H_0=H/N$, $A_0=A/N$. In \cite{Litsey2026} the five numbers are integers and
+every $N$ is allowed. We work throughout with the design $(58,\frac{35}4,3,\frac{21}4,\frac{15}4)$ at the
+sizes $N$ divisible by $4$, for which
+\[
+ n=58N,\quad L=\tfrac{279}4N,\quad C=75N,\quad H=\tfrac{315}4N,\quad A=\tfrac{89}4N .
+\]
+Its matrix at size $N=4m$ is the matrix at size $m$ of the integer design
+$(232,35,12,21,15)$.
+Sections~\ref{sec:nv}--\ref{sec:g239} use this integer design where integer exponents are needed.
+
+OpenAI's determinant $\Delta_N(G)$ is that of the $n\times n$ matrix $\cA_N=\cA^0_N+G\cL_N$ of
+\cite[\S2]{Litsey2026}, whose entries are double integrals against the Cauchy kernel. Put
+$\Delta_N(X)=\det(\cA^0_N+X\cL_N)\in\Q[X]$. Its degree is at most $n-g=\frac{211}4N$
+\cite[Lemma~2.1]{Litsey2026}. So $d=\frac{211}4$.
+
+\subsection{The criterion}\label{ssec:criterion}
+The following criterion turns the three properties of \S\ref{sec:intro-need} into a measure.
+
+\begin{proposition}\label{prop:criterion}
+Let $Q_N=\cD'_N\Delta_N\in\Z[X]$ with $\deg Q_N\le dN$ and $\log\cD'_N\le(\Lambda+o(1))N^2$. Suppose that
+$|\Delta_N(x)|\le e^{-(D-\varepsilon)N^2}$ for every real $x$ with $|x-G|\le e^{-(\rho+\varepsilon)N}$, for
+every $\varepsilon>0$ and all large $N$. Suppose also that $\eta=D-\Lambda>0$ and that (iii) holds in the
+form of Theorem~\ref{thm:nv}. Then $|G-a/b|>b^{-\mu}$ for every $\mu>d\rho/\eta$ and all large $b$.
+\end{proposition}
+
+\begin{proof}
+Choose $u_1<u_2$ with $d/\eta<u_1$ and $\rho u_2<\mu$. This is possible because $\rho d/\eta<\mu$. Fix
+$\varepsilon>0$ so small that $d/u_1<\eta-3\varepsilon$ and $(\rho+\varepsilon)u_2<\mu$. Suppose
+$|G-a/b|\le b^{-\mu}$ with $b$ large. By Theorem~\ref{thm:nv} there is an $N\in[u_1\log b,u_2\log b]$ with
+$\Delta_N(a/b)\ne0$. Then $|a/b-G|\le b^{-\mu}\le e^{-(\rho+\varepsilon)N}$, so
+$|\Delta_N(a/b)|\le e^{-(D-\varepsilon)N^2}$. The number $b^{dN}Q_N(a/b)$ is a nonzero integer. Hence
+\[
+ 0\le dN\log b+(\Lambda+\varepsilon)N^2-(D-\varepsilon)N^2\le N^2\Bigl(\frac d{u_1}-\eta+2\varepsilon\Bigr)<0,
+\]
+a contradiction.
+\end{proof}
+
+The formal proof of Proposition~\ref{prop:criterion}, \lean{beta_design_measure}, holds for every design of
+the construction and includes the bound for the denominators. Theorem~\ref{thm:main} follows from it, from
+Theorems~\ref{thm:den}, \ref{thm:nv} and \ref{thm:decay}, and from
+\[
+ \frac{d\rho}{\eta}<\frac{211}4\cdot\frac{265.483}{58.600231}<238.9791 .
+\]
+
+\section{Denominators}\label{sec:den}
+
+This section bounds the common denominator of the coefficients of $\Delta_N$. The method is that of
+\cite[\S\S3--4]{Litsey2026}: a lower bound for the corank modulo $p$ of the matrix of rational parts gives a
+lower bound for the $p$-adic valuation, prime by prime, and the weighted prime number theorem sums the
+logarithms. What is new is the form of the corank bound. It is one formula for all designs, and its integral
+is evaluated in closed form.
+
+\subsection{Corank and valuation}
+For an odd prime $p$ with $H<p^2$ let $\nu_N(p)$ be the corank modulo $p$ of $p^2\cA^0_N$, as in
+\cite[\S3]{Litsey2026}. Then
+\[
+ v_p\bigl(\Delta_N(z)\bigr)\ge\nu_N(p)-2n
+\]
+for every rational $z$ with denominator prime to $p$ \cite[Prop.~3.3]{Litsey2026}. For the odd primes
+$\sqrt H<p\le H$ OpenAI's count of poles gives $v_p(\Delta_N(z))\ge-\ell_N(p)$ \cite[\S3]{OpenAI2026}, with
+the explicit pole count $\ell_N(p)$ of \cite[\S3]{Litsey2026}. That formula holds for all designs. For our
+design $\ell_N(p)=Nf(p/N)$ up to integer rounding, with a piecewise linear function $f$ of $\theta=p/N$, and
+$f(\theta)=2n_0=116$ for $\theta\le\frac{119}4$. The prime $2$ contributes $\Lambda_2\log2$ per unit of
+$N^2$, with
+\[
+ \Lambda_2=\frac{(n_0+H_0-b_0)^2}8-\frac{n_0^2}2=366
+\]
+by the identity of \cite[(3.3)]{Litsey2026}. The primes $p\le\sqrt H$ contribute $o(N^2)$ in total.
+
+\subsection{The corank bound}\label{ssec:gain}
+Put $\theta_G=\min\bigl(n_0,\frac12(n_0+q_0-g_0+h_0)\bigr)$. For our design $\theta_G=\frac{119}4$. In the
+range $p\le\theta_GN$ the pole count is $2n$, so every unit of corank lowers the exponent.
+
+At a prime $p$ in this range put $y=N/p$, and consider the fractional parts
+\begin{gather*}
+ \mathsf t_0=\{b_0y\},\quad \mathsf t_1=\{A_0y\},\quad \mathsf t_2=\{L_0y\},\quad \mathsf t_3=\{H_0y\},\\
+ \mathsf t_4=\{q_0y\},\quad \mathsf t_5=\{h_0y\},\quad \mathsf t_6=\{h_0y+\tfrac12\}.
+\end{gather*}
+The \emph{type} of $p$ is the relative order of $\mathsf t_0,\dots,\mathsf t_3$, together with the relative
+order of $\mathsf t_4$, $1-\mathsf t_6$ and $1-\mathsf t_5$. It records how the blocks of rows and columns of
+$\cA^0_N$ fall into the residue classes modulo $p$.
+
+\begin{theorem}\label{thm:gain}
+Let $N\ge1$ be a size of the design, and let $p\ge5$ be a prime with $H\le p^2-p$. There is an integer
+$\nu^*_N(p)\le\nu_N(p)$, the largest of an explicit finite family of lower bounds for the corank determined by
+the type of $p$, such that the minimum of $v_p$ over the coefficients of $\Delta_N$ is at least
+\[
+ \begin{cases}
+ 0,&p>H,\\
+ \max\bigl(-\ell_N(p),\,-2n+\nu^*_N(p)\bigr),&p\le\theta_GN,\\
+ -\ell_N(p),&\text{otherwise}.
+ \end{cases}
+\]
+This holds for every design.
+\end{theorem}
+
+Each member of the family is an integer combination of the sizes of the residue blocks of rows and columns.
+It is proved to be a lower bound for the corank by the counting inequality of \cite[Thm.~4.1]{Litsey2026},
+applied to constant subspaces as in \cite[Thm.~A.1]{Litsey2026}. The members come from the full set of rows,
+from unions of residue blocks of rows, and from comb-shaped selections of rows. The family is indexed by fixed
+finite sets and by comparisons between its coefficients. There is no search. The only hypotheses are
+primality, the range of $p$ and the guard $2g_0<n_0$. In the formal proof the law is \lean{betaLaw}, and each
+member is proved to be a lower bound for the corank (\lean{betaLawGain_le_corank}).
+
+Let $\mathsf g_0,\dots,\mathsf g_4$ be the gaps between consecutive terms of
+$0\le\mathsf t_{\pi_0}\le\dots\le\mathsf t_{\pi_3}\le1$, where $\pi$ is the order of the type. At the level of
+densities each member becomes an affine function
+\[
+ c+\sum_{i=0}^4w_i\mathsf g_i+v_0\mathsf t_4+v_1(1-\mathsf t_6)+v_2(1-\mathsf t_5)+\tfrac12v_3
+\]
+with integer coefficients depending only on the type. Let $\mathsf V(y)$ be the largest of them and $0$. The
+corank profile is then
+\[
+ \kappa(\theta)=\theta\,\mathsf V(1/\theta)\qquad(0<\theta\le\theta_G),
+\]
+and $\kappa=0$ for $\theta>\theta_G$. Since $4b_0,\dots,4h_0$ are integers, $\mathsf V$ is periodic with
+period $4$ and piecewise affine.
+
+\subsection{The closed form}
+By the weighted prime number theorem \cite[\S3]{Litsey2026}, the bounds above give integers $\cD_N$ with
+$\cD_N\Delta_N(i)\in\Z$ for every integer $i$ and $\log\cD_N\le(\Lambda+o(1))N^2$, where
+\begin{equation}\label{eq:Lambda}
+ \Lambda=\Lambda_2\log2+\int_0^{H_0}f(\theta)\,d\theta-\int_0^{\theta_G}\kappa(\theta)\,d\theta .
+\end{equation}
+As in \cite[(3.5)]{Litsey2026}, $Q_N=(dN)!\,\cD_N\Delta_N$ then has integer coefficients and degree at most
+$dN$.
+
+The last integral is computed as follows. With $y=1/\theta$ it equals
+$\int_{1/\theta_G}^\infty\mathsf V(y)y^{-3}\,dy$. Let $P=4$ be the period. On a piece $[u,v]$ of one period
+on which $\mathsf V(y)=\mathsf V(u)+\lambda(y-u)$, summing the translates by $Pk$, $k=0,1,2,\dots$, gives
+\begin{multline*}
+ \sum_{k\ge0}\int_{u+Pk}^{v+Pk}\mathsf V(y)\,y^{-3}\,dy\\
+ =\frac{\mathsf V(u)\psi'(u/P)-\mathsf V(v)\psi'(v/P)}{2P^2}+\frac{\lambda}{2P}\bigl(\psi(v/P)-\psi(u/P)\bigr),
+\end{multline*}
+where $\psi$ is the digamma function and $\mathsf V(v)$ means the limit from the left. Indeed each translate is
+computed by integration by parts, and $\sum_k(u+Pk)^{-2}=P^{-2}\psi'(u/P)$ and
+$\sum_k\bigl(1/(u+Pk)-1/(v+Pk)\bigr)=P^{-1}\bigl(\psi(v/P)-\psi(u/P)\bigr)$. For our design the trigamma
+terms cancel: the closed form computed in the formal proof contains no trigamma values. So for our design
+$\Lambda$ is a finite combination of rational numbers, logarithms and values of the digamma function at
+rational points. For other designs trigamma values can occur.
+
+\begin{theorem}\label{thm:den}
+For the design $(58,\frac{35}4,3,\frac{21}4,\frac{15}4)$, $\Lambda<6461.151039$.
+\end{theorem}
+
+The formal proof evaluates the content of the construction in closed form, as an expression with $1187$
+values of the digamma function, and bounds it from below by interval arithmetic (\lean{g239_value},
+\lean{g239_hv}). It does not use the decomposition \eqref{eq:Lambda} in this form. Numerically
+\begin{gather*}
+ \int_0^{H_0}f=\frac{199367}{32},\qquad\int_0^{119/4}\kappa=22.7595797\ldots,\\
+ \Lambda=366\log2+\frac{199367}{32}-22.7595797\ldots=6461.1510383\ldots
+\end{gather*}
+These decimal values are not part of the formal proof.
+
+\section{Nonvanishing}\label{sec:nv}
+
+This section proves property (iii) with a size that has no relation to the denominator of the rational
+number. The proof extends OpenAI's reduction modulo $p$ at prime sizes from the point $X=G$ to the whole
+pencil, and chooses the prime with the Chebotarev density theorem.
+
+In this section $(n_0,b_0,q_0,g_0,h_0)=(232,35,12,21,15)$ is the integer design, and $H_0=315$. Its matrix
+at size $p$ is our matrix at size $N=4p$, with $n=232p$ rows.
+
+\subsection{The pencil modulo $p$}
+Let $B$ be the rational $(n_0+1)\times n_0$ matrix of the entries of $\cA^0_4$, the rational part of the
+integer design at size $1$, for the rows $0,\dots,n_0$, and let $B'$ be the matrix of the entries of $\cL_4$
+for the same rows. As in \cite[\S3]{Litsey2026} let $B_\sigma$ have rows $B_r+\sigma B_{r+1}$, $0\le r<n_0$,
+and let $B'_\sigma$ have rows $B'_r+\sigma B'_{r+1}$. Put
+\[
+ F_\sigma(Y)=\det\bigl(B_\sigma+YB'_\sigma\bigr)\in\Q[Y],\qquad\sigma\in\{0,1,-1\}.
+\]
+For our design each $F_\sigma$ has degree $n_0-g_0=211$.
+
+\begin{proposition}\label{prop:pencil}
+Let $p>H_0$ be an odd prime, and let $\bar F_\sigma(Y)=\det(\bar B_\sigma+Y\bar B'_\sigma)\in\F_p[Y]$, where
+the bar denotes reduction modulo $p$ of $p$-integral entries. Ordering rows and columns by residue blocks, the
+reduction modulo $p$ of $p^2\cA^0_{4p}+Y\cL_{4p}$ has determinant
+\[
+ c_p\;\bar F_0(\epsilon Y)\,\bar F_1(\epsilon Y)^{(p-1)/2}\,\bar F_{-1}(\epsilon Y)^{(p-1)/2},
+ \qquad\epsilon=(-1)^{(p-1)/2},
+\]
+with a nonzero constant $c_p\in\F_p$.
+\end{proposition}
+
+\begin{proof}
+Write the row index as $r=pr_0+i$ with $0\le r_0<n_0$ and $0\le i<p$. As in the proof of
+\cite[\S3]{Litsey2026}, the relation $(1-t)^p\equiv1-t^p$ expresses the reduced rows through those at size
+$1$ and the successor row $r_0+1$. The same holds for the coefficient of $G$, whose entries are built from the
+central binomial coefficients $c_l$ of \cite[(2.3)]{Litsey2026}. So the reduction is
+$a^{\mathsf T}\otimes X_0+(aT)^{\mathsf T}\otimes X_1$, where $X_0$ and $X_1$ are the pencils of the rows $r_0$
+and $r_0+1$ at size $1$. Here $a$ is a fixed invertible $p\times p$ matrix and $T$ is the reversal of the
+residues. The sign $\epsilon$ is absorbed in the variable. The reversal has the eigenvalue $0$ once and $\pm1$
+each $(p-1)/2$ times. Diagonalizing it gives $\det X_0\det(X_0+X_1)^{(p-1)/2}\det(X_0-X_1)^{(p-1)/2}$, up to
+$(\det a)^{n_0}$.
+\end{proof}
+
+At $Y=0$ this is the identity of \cite[\S3]{Litsey2026}. Proposition~\ref{prop:pencil} is
+\lean{det_pencilRes}, with the block structure \lean{pencilRes_eq_blockPencil} and the determinant of a block
+pencil \lean{det_blockPencil}.
+
+\subsection{Two charts}
+Let $x$ be rational. Then $\Delta_{4p}(x)=p^{-2n}\det(p^2\cA^0_{4p}+Y\cL_{4p})$ at $Y=p^2x$. Let $P(Y)$ be
+this determinant, a polynomial with $p$-adic integer coefficients. Its degree is at most $(n_0-g_0)p$, and the
+coefficient of that degree reduces to $c_p$ times the product of the leading coefficients of the
+$\bar F_\sigma$, up to $\epsilon$.
+
+\begin{lemma}\label{lem:charts}
+Let $p$ be large, and suppose that no $\bar F_\sigma$ has a root in $\F_p$ and that the leading coefficients
+of the $\bar F_\sigma$ are nonzero. Then $\Delta_{4p}(x)\ne0$ for every rational $x$.
+\end{lemma}
+
+\begin{proof}
+If $Y=p^2x$ is a $p$-adic integer, reduce $P(Y)$ modulo $p$. By Proposition~\ref{prop:pencil} the residue is
+$c_p$ times a product of values of the $\bar F_\sigma$, which are nonzero. So $P(Y)\ne0$. If $Y$ is not a
+$p$-adic integer, the leading coefficient of $P$ is a $p$-adic unit, and the leading term dominates every
+other term in $p$-adic absolute value. So again $P(Y)\ne0$.
+\end{proof}
+
+This is the dichotomy of \lean{charts_of_integral_pencil}. The first case is the integral chart, and the
+second the reciprocal chart.
+
+\subsection{Primes without roots}
+Let $g_\sigma$ be a monic integer polynomial whose roots are those of $F_\sigma$ multiplied by a fixed
+nonzero integer, and let $K$ be the splitting field of $g_0g_1g_{-1}$. For a prime $p$ at which the reduction
+of $g_0g_1g_{-1}$ is squarefree, the roots of the reduction in $\F_p$ correspond to the roots fixed by a
+Frobenius element at $p$ (\lean{rootFree_iff_frobenius_fixedPointFree}). So the reduction has no root in
+$\F_p$ exactly when Frobenius acts on the roots without fixed points.
+
+\begin{lemma}\label{lem:chebotarev}
+Let $\mathsf C$ be a conjugacy class of $\mathrm{Gal}(K/\Q)$. Every interval $(u_1X,u_2X]$ with
+$0<u_1<u_2$ contains, for all large $X$, a prime unramified in $K$ whose Frobenius class is $\mathsf C$.
+\end{lemma}
+
+This follows from the Chebotarev density theorem, since such primes have density $|\mathsf C|/[K:\Q]>0$. It
+is \lean{frobenius_primes_in_relative_window}, which uses the Chebotarev density theorem of the Tau Ceti
+library \cite{TauCeti}.
+
+\subsection{The witness at $1429$}
+For our design the leading coefficients of the $F_\sigma$ are prime to $1429$, and the reduction of
+$g_0g_1g_{-1}$ modulo $1429$ is a product of three polynomials of degree $211$ in $\F_{1429}[Y]$. Two
+B\'ezout identities certify its properties:
+\[
+ U_1\Pi+V_1\Pi'=1,\qquad U_2\Pi+V_2\,(Y^{1429}-Y)=1\qquad\text{in }\F_{1429}[Y],
+\]
+for explicit polynomials $U_1,V_1,U_2,V_2$, where $\Pi$ is the reduced product. The first says that $\Pi$ is
+squarefree, so $1429$ is unramified in $K$. The second says that $\Pi$ has no root in $\F_{1429}$, so the
+Frobenius class $\mathsf C$ at $1429$ fixes no root.
+
+\begin{theorem}\label{thm:nv}
+Let $0<u_1<u_2$ and $\mu>0$. For all large $b$ and every integer $a$ with $|G-a/b|\le b^{-\mu}$ there is an
+$N$ divisible by $4$ with $u_1\log b\le N\le u_2\log b$ and $\Delta_N(a/b)\ne0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:chebotarev} the interval $[\frac{u_1}4\log b,\frac{u_2}4\log b]$ contains, for $b$ large, a
+prime $p$ with Frobenius class $\mathsf C$, outside any fixed finite set. We exclude the primes at which the
+reduction of $g_0g_1g_{-1}$ is not squarefree, those dividing the scaling integer, a leading coefficient or a
+denominator of an entry of $B$ or $B'$, and $p\le H_0$. At the remaining primes $\bar F_\sigma$ is the
+reduction of $F_\sigma$. Frobenius at $p$ fixes no root, so no $\bar F_\sigma$ has a root in $\F_p$.
+Lemma~\ref{lem:charts} gives $\Delta_{4p}(a/b)\ne0$. Take $N=4p$.
+\end{proof}
+
+The proof gives $N=4p$ with $p$ prime and does not use the closeness of $a/b$ to $G$. The formal statement,
+\lean{g239_nvWindow_final}, has the form above, which is what Proposition~\ref{prop:criterion} needs.
+
+\section{The determinant as a Riemann--Hilbert problem}\label{sec:rh}
+
+The remaining sections prove property (ii). In Sections~\ref{sec:rh}--\ref{sec:solve} the design is an
+integer design and $N$ is any size. Section~\ref{sec:g239} returns to our design. This section writes the determinant, with two auxiliary weights,
+as the solvability condition of a Riemann--Hilbert problem, in the manner of Fokas, Its and Kitaev
+\cite{FIK92}.
+
+\subsection{Auxiliary weights}
+For real $x\ne0$ put $t=2x/(1+x^2)\in[-1,1]$. Then $1/t$ is the image of $x$ under the Joukowski map, and $x$
+and $1/x$ give the same $t$. For complex $\alpha,\beta$ define the weight
+\[
+ w_{\alpha,\beta}(x)=\begin{cases}\frac12,&x<0,\\-\frac{\alpha\beta}4,&0<x<1,\\-\frac\alpha4,&x>1.\end{cases}
+\]
+We use six exponents $\mathbf e=(n,b,q,g,h,C)$ with $C$ independent, because the steps of
+Section~\ref{sec:hard} change them one at a time. We call $\mathbf e$ \emph{admissible} if $n\ge1$, $0\le g$,
+$2g<n$, $b,q,h\ge1$ and $n+g+1\le C$. For $0\le r,k<n$ let
+\begin{equation}\label{eq:entry}
+ \begin{split}
+ a_{rk}(\alpha,\beta)=\int_\R w_{\alpha,\beta}(x)\,x^{r-g}&(1-t)^ht^{C-1}\frac{4|x|}{(1+x^2)^2}\\
+ &\times\int_0^1\frac{s^{b+k}(1-s)^q}{1-ts}\,ds\,dx ,
+ \end{split}
+\end{equation}
+with $t=t(x)$, and $\Det(\mathbf e;\alpha,\beta)=\det(a_{rk}(\alpha,\beta))$. The weights $-\alpha\beta/4$
+and $-\alpha/4$ belong to the inner and outer preimages of one point.
+
+\begin{proposition}\label{prop:catalan-E}
+Let $\mathbf e_N$ be the exponents of the design at size $N$, let $a_{rk}$ be the entries \eqref{eq:entry} at
+$\mathbf e_N$, and let
+\[
+ E_N(\alpha,\beta,\varpi)=\det\bigl(a_{rk}(\alpha,\beta)+\varpi\,\cL_N(r,k)\bigr).
+\]
+Then $\Delta_N(G+\varpi)=E_N(1,-5,\varpi)$ for every complex $\varpi$. Moreover $E_N$ is a polynomial in
+$(\alpha,\beta,\varpi)$ of degree at most $n$ in each variable.
+\end{proposition}
+
+The first statement splits the Chebyshev polynomials of \cite{OpenAI2026} into powers of $x$ and changes
+variables by $x\mapsto1/x$ in one term. At $\alpha=1$, $\beta=-5$ the weights on the two halves of the
+positive axis are $\frac54$ and $-\frac14$. The second statement holds because each entry is affine in
+$\alpha$, in $\beta$ and in $\varpi$. Proposition~\ref{prop:catalan-E} is \lean{Beta.eval_deltaPoly_eq} and
+\lean{Beta.E_poly}.
+
+\subsection{The problem}
+Put $\Omega(\tau)=2\pi i\,(1-1/\tau)^h\tau^{-C}/\sq$. For real $x\notin\{-1,0,1\}$ define the jump matrix
+$J(x;\tau)$, for $\tau$ near $x$, by
+\begin{align*}
+ J&=I+\Omega\bigl(w_2z_2^{-g}E_{13}+w_1z_1^{-g}E_{23}\bigr) &&x<-1\text{ with }w_1=w_2=-\tfrac12,\\
+ &&&x>1\text{ with }w_1=-\tfrac{\alpha\beta}4,\ w_2=-\tfrac\alpha4,\\
+ J&=\Pi_{12} &&-1<x<0,\\
+ J&=\Pi_{12}+\tau^b(1-\tau)^qE_{34} &&0<x<1,
+\end{align*}
+where $\Pi_{12}$ is the permutation matrix that exchanges the first two coordinates.
+
+\begin{definition}\label{def:rh}
+Let $v_\infty\in\C^4$. A \emph{row solution with value $v_\infty$ at infinity} is a holomorphic row vector
+$v$ on $\C\setminus\R$ with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item Near each real $x\notin\{-1,0,1\}$, $v$ from above and $vJ(x;\cdot)$ from below are restrictions of
+one analytic function. That is, $v_+=v_-J$.
+\item $v$ is bounded near $0$ and near $1$. Near $-1$ its first, second and fourth entries are bounded, and
+its third entry is $O(|\tau+1|^{-1/2})$.
+\item $v(\tau)\operatorname{diag}(\tau^{-n},\tau^{-1},1,\tau^n)\to v_\infty$ as $\tau\to\infty$.
+\end{enumerate}
+A \emph{matrix solution} is a $4\times4$ matrix $Y$ whose $r$-th row is a row solution with value $e_r$.
+\end{definition}
+
+The first two entries of a solution are values of one Laurent polynomial at $z_2(\tau)$ and $z_1(\tau)$, the
+third is its Cauchy transform against the row weights, and the fourth its Cauchy transform against the
+column weights.
+
+\begin{proposition}\label{prop:rh}
+Let $\mathbf e$ be admissible. If $\Det(\mathbf e;\alpha,\beta)=0$, there is a nonzero row solution with value
+$0$ at infinity. If $\Det(\mathbf e;\alpha,\beta)\ne0$, there is a matrix solution.
+\end{proposition}
+
+A vector in the kernel of the matrix gives a Laurent polynomial whose moments against all columns vanish,
+and its Cauchy transforms then decay one order faster. The second part is linear algebra. These are
+\lean{Beta.exists_row} and \lean{Beta.exists_sol}.
+
+\subsection{Single steps}\label{ssec:steps}
+Six single changes of the exponents occur:
+\begin{gather*}
+ n^+:\ n\mapsto n+1,\qquad (ng)^+:\ (n,g)\mapsto(n+1,g+1),\qquad b^-:\ b\mapsto b-1,\\
+ q^+:\ q\mapsto q+1,\qquad (bC)^+:\ (b,C)\mapsto(b+1,C+1),\\
+ h^+:\ (q,C,h)\mapsto(q-1,C-1,h+1).
+\end{gather*}
+
+\begin{proposition}\label{prop:steps}
+Let $\mathbf e$ and its image $\mathbf e'$ under a step $m$ be admissible, $\Det(\mathbf e;\alpha,\beta)\ne0$
+and $Y$ a matrix solution for $\mathbf e$. Then
+$|\Det(\mathbf e';\alpha,\beta)|=c_m|v_m||\Det(\mathbf e;\alpha,\beta)|$, where, with limits at $0$ and $1$
+taken off the real line,
+\[
+\begin{array}{@{}lll@{}}\toprule
+\text{step }m&c_m&v_m\\\midrule
+n^+&2\pi\,2^n&\lim_{\tau\to\infty}\tau^{n+1}Y_{14}(\tau)\\
+(ng)^+&4\pi&\lim_{\tau\to\infty}\tau^{n+1}Y_{24}(\tau)\\
+b^-&1&\lim_{\tau\to0}Y_{44}(\tau)\\
+q^+&1&\lim_{\tau\to1}(Y^{-1})_{44}(\tau)\\
+(bC)^+&1&\lim_{\tau\to0}Y_{33}(\tau)\\
+h^+&1&\lim_{\tau\to1}(Y^{-1})_{33}(\tau)\\\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+The first two steps add a row and a column, and the others change the column density or the Cauchy kernel by
+a rank-one term. None uses the values of the weights. This is \lean{Beta.step_eq}.
+
+\subsection{The disc}\label{ssec:disc-lemma}
+Let $\mathsf s(\xi)=(1-\xi)^{h+q}\xi^{-(C-b+h)}(1-\xi^2)^{-1/2}$ and, when $\Det(\mathbf e;\alpha,\beta)\ne0$,
+\[
+ \cK(\xi,\xi')=\sum_{0\le k,r<n}\xi^k\bigl(A^{-1}\bigr)_{kr}T_{r-g}(\xi'),
+\]
+where $A=(a_{rk}(\alpha,\beta))$ and $T_{-m}=T_m$. The matrix solution gives
+\begin{equation}\label{eq:kernel}
+ (\xi'-\xi)\cK(\xi,\xi')=\frac1{4\pi i}\sum_{i=1}^4\bigl(Y(\xi)^{-1}\bigr)_{4i}
+ \Bigl(z_2(\xi')^{-g}Y_{i1}(\xi')+z_1(\xi')^{-g}Y_{i2}(\xi')\Bigr)
+\end{equation}
+for $\xi,\xi'\notin\R$ (\lean{Beta.kernel_eq}). The coefficient of $G$ has a representation by residues on a
+loop around $0$. So $E_N(\alpha,\beta,\varpi)$ is $\Det(\mathbf e_N;\alpha,\beta)$ times the determinant of
+the identity plus $\varpi$ times an integral operator on the loop with kernel $\cK\mathsf s$. A contraction
+in the supremum norm excludes zeros. We do not reproduce the proof.
+
+\begin{lemma}\label{lem:disc}
+Let $\Det(\mathbf e_N;\alpha,\beta)\ne0$. Let $\mathbf c\colon[0,1]\to\C$ be Lipschitz with constant
+$\mathrm{Lip}(\mathbf c)$, with $\mathbf c(0)\in(0,1)$, $\mathbf c(1)\in(-1,0)$ and $\Im\mathbf c(s)>0$ for $0<s<1$.
+Let $\mathcal C$ be the loop formed by $\mathbf c$ and its reflection. Suppose that
+$|\cK(\xi,\xi')|\le\Xi_1(\xi)\Xi_2(\xi')$ on $\mathcal C\times\mathcal C$, with $\Xi_2>0$ continuous, and
+that $2\,\mathrm{Lip}(\mathbf c)|\varpi|\,\Xi_1(\xi)\Xi_2(\xi)|\mathsf s(\xi)|\le r_0$ on $\mathcal C$ for some
+$r_0<1$. Then $E_N(\alpha,\beta,\varpi)\ne0$.
+\end{lemma}
+
+This is \lean{Beta.disc}.
+
+\section{Bounds at small weights give smallness}\label{sec:hard}
+
+This section proves the bound on the neighbourhood from bounds for single steps, at weights where the problem
+is easy. The statement is abstract and uses only that the determinants are polynomials of bounded degree.
+
+\begin{theorem}\label{thm:hard}
+Let $W,n_0\ge1$, let $\Gamma_0,\dots,\Gamma_{W-1}$ and $\rho$ be real, and for $j\ge1$ let
+$\Det_{j,i}(\alpha,\beta)$, $0\le i\le W$, and $E_j(\alpha,\beta,\varpi)$ be complex-valued functions.
+Suppose that
+\begin{enumerate}[label=(\alph*)]
+\item $\Det_{j,W}=\Det_{j+1,0}$ and $E_j(\alpha,\beta,0)=\Det_{j,0}(\alpha,\beta)$,
+\item $E_j$ is a polynomial of degree at most $n_0j$ in each of $\alpha$, $\beta$ and $\varpi$,
+\item for every $\varsigma>0$ there is a closed arc $\mathcal A$ of positive length on the unit circle such
+that, for every $\varepsilon>0$, all large $j$, all $\alpha\in\mathcal A$ and all $|\beta|\le e^{-\varsigma
+j}$: $\Det_{j,i}\ne0$ and $|\Det_{j,i+1}|\le e^{(\Gamma_i+\varepsilon)j}|\Det_{j,i}|$ for $i<W$, and
+$E_j(\alpha,\beta,\varpi)\ne0$ for $|\varpi|\le e^{-\rho j}$.
+\end{enumerate}
+Then for all $\alpha_0,\beta_0\in\C$ and $\varepsilon>0$, and all large $j$,
+\[
+ |E_j(\alpha_0,\beta_0,\varpi)|\le\exp\Bigl(\Bigl(\frac12\sum_{i<W}\Gamma_i+\varepsilon\Bigr)j^2\Bigr)
+ \qquad(|\varpi|\le e^{-\rho j}).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\Sigma=\sum_i\Gamma_i$. Fix $\varsigma$, the arc $\mathcal A$ and $\varepsilon$, and let $j_1$ be such
+that (c) holds for $j\ge j_1$. Let $J>j_1$, $\alpha\in\mathcal A$ and $|\beta|\le e^{-\varsigma J}$. Then
+$|\beta|\le e^{-\varsigma j}$ for $j_1\le j\le J$, so (c) applies at all these levels with the same $\beta$.
+Multiplying the steps and using (a),
+\[
+ \log|\Det_{J,0}|\le\log|\Det_{j_1,0}|+\sum_{j_1\le j<J}(\Sigma+W\varepsilon)j
+ \le\Bigl(\frac\Sigma2+\frac{W\varepsilon}2\Bigr)J^2+O(J),
+\]
+since $\Det_{j_1,0}=E_{j_1}(\cdot,\cdot,0)$ is a polynomial, bounded for $|\alpha|=1$, $|\beta|\le1$.
+
+\emph{The neighbourhood.} By (c) the polynomial $\varpi\mapsto E_J(\alpha,\beta,\varpi)$ has no zero in
+$|\varpi|\le R=e^{-\rho J}$. Writing it as $c\prod_i(\varpi-r_i)$ with $|r_i|>R$ and at most $n_0J$ factors
+gives $|E_J(\alpha,\beta,\varpi)|\le2^{n_0J}|\Det_{J,0}(\alpha,\beta)|$ for $|\varpi|\le R$.
+
+\emph{The weight $\beta$.} Let $P(\beta)=E_J(\alpha,\beta,\varpi)$, of degree at most $m=n_0J$, and
+$r=e^{-\varsigma J}$. The polynomial $w^mP(r/w)$ is holomorphic in $|w|<1$ and bounded by
+$\max_{|\beta|=r}|P|$ on $|w|=1$. So $|P(\beta_0)|\le\max(1,|\beta_0|/r)^m\max_{|\beta|=r}|P|$, a factor at
+most $\max(1,|\beta_0|)^{n_0J}e^{n_0\varsigma J^2}$.
+
+\emph{The weight $\alpha$.} Shrinking $\mathcal A$, we may assume that its length $|\mathcal A|$ is at
+most $\pi$. Let $\alpha_0',\dots,\alpha_m'$ be equally spaced on it. Since
+$|\alpha_i'-\alpha_j'|\ge\frac2\pi|\mathcal A|\,|i-j|/m$, Lagrange interpolation and $m!\ge(m/e)^m$ give
+$|P(\alpha_0)|\le(C_{\mathcal A}(1+|\alpha_0|))^m\max_{\mathcal A}|P|$ for a polynomial $P$ of degree at most
+$m$, with $C_{\mathcal A}$ depending only on $|\mathcal A|$.
+
+Combining the three bounds, $\log|E_J(\alpha_0,\beta_0,\varpi)|\le(\frac\Sigma2+\frac{W\varepsilon}2
++n_0\varsigma)J^2+O(J)$ for $|\varpi|\le e^{-\rho J}$. Since $\varsigma$ and $\varepsilon$ are arbitrary,
+the theorem follows.
+\end{proof}
+
+Theorem~\ref{thm:hard} is \lean{rh_decay}. The weight $\beta$ costs $n_0\varsigma J^2$, the weight $\alpha$
+costs $O(J)$, and the neighbourhood costs $n_0J\log2$.
+
+For a design, the steps from size $N$ to size $N+1$ form a fixed word,
+\begin{equation}\label{eq:word}
+ \begin{gathered}
+ (n_0-g_0)\times n^+,\quad g_0\times(ng)^+,\quad H_0\times(bC)^+,\\
+ (H_0-b_0)\times b^-,\quad(q_0+h_0)\times q^+,\quad h_0\times h^+,
+ \end{gathered}
+\end{equation}
+in this order (\lean{Beta.tuple_next}). For our design the multiplicities are $211$, $21$, $315$, $280$, $27$
+and $15$, so $W=869$. Theorem~\ref{thm:hard} applies with $j=N$, $\Det_{j,i}$ the determinant after $i$
+steps and $E_j=E_N$. Hypothesis (c) is supplied by the curve of the design.
+
+\section{The curve and the solution of the problem}\label{sec:solve}
+
+The exponents $\Gamma_i$ are computed from an algebraic curve with four sheets, one for each column of the
+Riemann--Hilbert problem. This section defines the curve, states that it supplies hypothesis (c), and outlines
+the proof. We follow the nonlinear steepest descent method of Deift and Zhou \cite{DeiftZhou93,DKMVZ99}, with
+one change: uniqueness and bounds come from compactness, not from a global parametrix.
+
+\subsection{The curve}
+Put $\gamma_0=g_0/n_0$ and $\hat a_3=H_0/n_0$. Fix real numbers $u_L<-1<c_b<0<s_1<s_2<1<m_1<m_2$. These
+eight points split the real line into the nine open intervals
+\[
+ I_0=(-\infty,u_L),\ I_1=(u_L,-1),\ I_2=(-1,c_b),\ I_3=(c_b,s_1),\ I_4=(s_1,s_2),
+\]
+\[
+ I_5=(s_2,1),\ I_6=(1,m_1),\ I_7=(m_1,m_2),\ I_8=(m_2,\infty).
+\]
+Let $\pi_{I_1}=\pi_{I_7}=(1\,3)$, $\pi_{I_3}=\pi_{I_5}=(1\,2)$, $\pi_{I_4}=(1\,2)(3\,4)$, and let $\pi_I$ be
+the identity on $I_0,I_2,I_6,I_8$. The interval $I_1$ is the \emph{left row band}, $I_7$ the \emph{right row
+band} and $I_4$ the \emph{column band}.
+
+\begin{definition}\label{def:curve}
+A \emph{curve} for a design consists of the points above, functions $y_1,\dots,y_4$ on the closed upper
+half-plane, functions $g_1,\dots,g_4$ and real constants $l_1,\dots,l_4$, such that:
+\begin{enumerate}[label=(C\arabic*),leftmargin=*]
+\item Each $y_k$ is holomorphic on $\Im\tau>0$ and extends analytically across every real point other
+than $0$ and the eight points $u_L,\dots,m_2$. On each interval $I$, $\overline{y_k(x)}=y_{\pi_I(k)}(x)$.
+\item $\Im y_3>0$ on $I_1\cup I_7$ and $\Im y_4>0$ on $I_4$. Moreover $\Re y_2<\Re y_1$ on $I_2$,
+$\Re y_3<\Re y_1$ on $I_0\cup I_6$, $\Re y_1<\Re y_3$ on $I_8$, $\Re y_4<\Re y_3$ on $(0,s_1)$ and
+$\Re y_3<\Re y_4$ on $I_5$.
+\item At $u_L$, $m_1$ and $m_2$ the sheets $y_1,y_3$ meet as $a(\tau)\pm b(\tau)(\tau-e)^{1/2}$ with $a,b$
+analytic and $b(e)\ne0$, and $y_2,y_4$ are analytic. The same holds for $y_1,y_2$ at $c_b$ and for $y_3,y_4$
+at $s_1$ and $s_2$. At $-1$ the sheets $y_1,y_3$ meet with $(\tau+1)^{-1/2}$ in place of $(\tau+1)^{1/2}$,
+and $y_2,y_4$ are analytic.
+\item At $0$ the sheets have simple poles with residues $-\hat a_3$, $-\hat a_3$, $0$ and $-b_0/n_0$. At $1$
+the sheet $y_3$ is analytic, $y_4$ has residue $-q_0/n_0$, and $y_1,y_2$ have residue $h_0/n_0$ and meet with
+$(\tau-1)^{-1/2}$.
+\item Each $g_k$ is continuous on the closed upper half-plane and $g_k'=y_k+r_k$ on $\Im\tau>0$, with
+\[
+ r_{1,2}=\pm\frac{\gamma_0}{\sq}-\frac{h_0/n_0}{\tau-1}+\frac{\hat a_3}{\tau},\quad r_3=0,\quad
+ r_4=\frac{b_0/n_0}{\tau}+\frac{q_0/n_0}{\tau-1}.
+\]
+As $\tau\to\infty$, $g_1-\log\tau\to l_1$, $g_2\to l_2$, $g_3\to l_3$ and
+$g_4+\log\tau\to l_4$. Moreover $\sum_kg_k=0$.
+\item With the phases
+\begin{align*}
+ \Phi_{\rm row}(x)&=\Re(g_1-g_3)(x)-\gamma_0\log|z_2(x)|\\
+ &\qquad+\tfrac{h_0}{n_0}\log|1-1/x|-\tfrac{n_0+b_0+q_0+g_0}{n_0}\log|x|,\\
+ \Phi_{\rm col}(x)&=\Re(g_3-g_4)(x)+\tfrac{b_0}{n_0}\log x+\tfrac{q_0}{n_0}\log(1-x),\\
+ \Phi_{\rm lens}(\tau)&=\Re(g_2-g_1)(\tau)+2\gamma_0\log|z_2(\tau)|,
+\end{align*}
+we have $\Phi_{\rm row}(u_L)=\Phi_{\rm row}(m_2)=0$, $\Phi_{\rm col}(s_1)=0$ and $\Re(g_1-g_2)(c_b)=0$.
+\end{enumerate}
+\end{definition}
+
+The equation $\Phi_{\rm row}(u_L)=\Phi_{\rm row}(m_2)$ is the \emph{period equation}: the two row bands carry
+the same constant.
+
+\begin{definition}\label{def:rate}
+The \emph{exponents} of the six steps are
+\[
+\begin{array}{@{}ll@{\qquad}ll@{}}
+ \gamma(n^+)=l_4-l_1+\log2,&&\gamma((ng)^+)=l_4-l_2,\\
+ \gamma(b^-)=\Re g_4(0)-l_4,&&\gamma(q^+)=l_4-\Re g_4(1),\\
+ \gamma((bC)^+)=\Re g_3(0)-l_3,&&\gamma(h^+)=l_3-\Re g_3(1).
+\end{array}
+\]
+The \emph{rate} of the curve is $\Upsilon=-\frac{n_0}2\sum_m\gamma(m)$, the sum over the letters of the word
+\eqref{eq:word} with multiplicity. The \emph{height} is
+\begin{multline*}
+ \cH(\tau)=n_0\Bigl(-\Re g_4+\max\bigl(\Re g_1-\gamma_0\log|z_2|,\ \Re g_2+\gamma_0\log|z_2|\bigr)\Bigr)\\
+ +(h_0+q_0)\log|1-\tau|-(n_0+q_0+g_0+h_0)\log|\tau| .
+\end{multline*}
+The curve \emph{reaches} $\rho$ if there is a continuous path $\mathbf c\colon[0,1]\to\C$ from a point of
+$(0,1)$ to a point of $(-1,0)$, in the upper half-plane for $0<s<1$, with $\cH(\mathbf c(s))<\rho$ for all $s$.
+\end{definition}
+
+The rate is the sum of the exponents of one level. The height measures the kernel \eqref{eq:kernel} against
+$\mathsf s$ on a loop. The two terms of the maximum come from the first two columns of $Y$, with and without
+the first lens.
+
+\begin{proposition}\label{prop:signs}
+For a curve of a design:
+\begin{enumerate}[label=(\alph*)]
+\item $\Phi_{\rm row}=0$ on $I_1\cup I_7$ and $\Phi_{\rm row}<0$ on $I_0\cup I_6\cup I_8$.
+\item $\Phi_{\rm col}=0$ on $I_4$ and $\Phi_{\rm col}<0$ on $(0,s_1)\cup I_5$.
+\item $\Phi_{\rm lens}=0$ on $[c_b,1]$ and $\Phi_{\rm lens}>0$ on $[-1,c_b)$.
+\item There are $x_L<u_L$ and a path in the upper half-plane from $c_b$, leaving it in the direction
+$e^{i\pi/3}$, to $x_L$, on which $\Phi_{\rm lens}<0$. Moreover $\Phi_{\rm lens}<-1$ on $(-\infty,x_L]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The logarithmic terms of the phases cancel the terms $r_k$ of (C5), so on the real line
+$\Phi_{\rm row}'=\Re(y_1-y_3)$, $\Phi_{\rm col}'=\Re(y_3-y_4)$ and $\Phi_{\rm lens}'=\Re(y_2-y_1)$. On a band
+the two sheets in question are complex conjugate by (C1), so the phase is constant, and (C6) makes it zero.
+On a gap the two sheets are real and ordered by (C2), and integrating from the end of the adjacent band gives
+the strict signs in (a) and (b). For (c), $y_1,y_2$ are conjugate on $[c_b,1]$, and
+$\Phi_{\rm lens}'=\Re(y_2-y_1)<0$ on $[-1,c_b)$.
+
+For (d), $\Phi_{\rm lens}$ extends by reflection to a continuous function on $\C\setminus[-1,1]$, harmonic off
+the row bands. On a row band $y_2$ is real and $y_1=\overline{y_3}$, so the upper normal derivative is
+$-\Im(y_2-y_1)=-\Im y_3<0$, and the Laplacian there is a negative measure. So $\Phi_{\rm lens}$ is
+superharmonic. It tends to $-\infty$ at infinity like $-(1-2\gamma_0)\log|\tau|$, and it is nonnegative on
+the slit $[-1,1]$. By the minimum principle every component of $\{\Phi_{\rm lens}<0\}$ is unbounded, and the
+set is connected, since it contains a neighbourhood of infinity. At $c_b$ the function has order
+$\frac32$, positive to the left and zero to the right, so a sector around $e^{i\pi/3}$ lies in the negative
+set. A path in this set joins it to a point $x_L$ far to the left.
+\end{proof}
+
+Proposition~\ref{prop:signs} is \lean{Curve.signs} and \lean{Curve.lens}.
+
+\begin{theorem}\label{thm:solves}
+Let a design have a curve that reaches $\rho$. Then for every $\varsigma>0$ there is a closed arc
+$\mathcal A$ of positive length on the unit circle such that, for every $\varepsilon>0$, all large $N$, all
+$\alpha\in\mathcal A$ and all $|\beta|\le e^{-\varsigma N}$:
+\begin{enumerate}[label=(\alph*)]
+\item the determinants along the word \eqref{eq:word} at size $N$ are not zero, and the step with letter $m$
+multiplies them by at most $e^{(n_0\gamma(m)+\varepsilon)N}$.
+\item $E_N(\alpha,\beta,\varpi)\ne0$ for $|\varpi|\le e^{-\rho N}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:solves} is \lean{curve_solves}. With Theorem~\ref{thm:hard} it gives the following.
+
+\begin{corollary}\label{cor:root}
+Let a design have a curve with rate $\Upsilon\ge D$ that reaches $\rho$. Then for every $\varepsilon>0$ and
+all large $N$, $|E_N(1,-5,\varpi)|\le e^{-(D-\varepsilon)N^2}$ for $|\varpi|\le e^{-\rho N}$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:hard} applies with $\Gamma_i=n_0\gamma(m_i)$, so that $\frac12\sum\Gamma_i=-\Upsilon\le-D$.
+Take $\alpha_0=1$ and $\beta_0=-5$.
+\end{proof}
+
+The proof of Corollary~\ref{cor:root} is the first half of \lean{RH.root}, which states the conclusion in the
+form of Theorem~\ref{thm:decay}. The rest of this section outlines the proof of Theorem~\ref{thm:solves}. The
+formal proof follows the same plan.
+
+\subsection{Uniqueness by compactness}
+Let $U_1,\dots,U_m$ be open sets whose union is the Riemann sphere, with $U_m$ a neighbourhood of infinity.
+On each $U_i$ let $P_i$ be an invertible matrix function with the jumps of the problem. A row solution is then
+$v=h_iP_i$ on $U_i$, with $h_i$ holomorphic and $h_i=h_jQ_{ij}$ on $U_i\cap U_j$, where $Q_{ij}=P_jP_i^{-1}$.
+So the problem becomes one for holomorphic rows with transition matrices $Q_{ij}$ and no jumps.
+
+\begin{theorem}\label{thm:limit}
+Let $\mathcal T$ be a compact space and $Q^\upsilon=(Q^\upsilon_{ij})$, $\upsilon\in\mathcal T$, transition matrices on the
+sets $U_i\cap U_j$, bounded uniformly and continuous in $\upsilon$. Suppose that for each $\upsilon$ every row
+solution of $Q^\upsilon$ that vanishes at infinity is zero. Let $V_i\subset U_i$ be closed sets whose interiors
+still have union the sphere, bounded except $V_m$, which is a neighbourhood of infinity. Then there are
+$\epsilon_0>0$ and $C_0$ such that every system $Q'$ with $\|Q'_{ij}-Q^\upsilon_{ij}\|\le\epsilon_0$ for some
+$\upsilon$ has the same property, and its matrix solutions with value $I$ at infinity satisfy
+$\|H_i\|\le C_0$ and $\|H_i^{-1}\|\le C_0$ on $V_i$.
+\end{theorem}
+
+\begin{proof}
+Suppose uniqueness or the bound fails for a sequence $Q^\nu$ close to $Q^{\upsilon_\nu}$. By compactness we
+may assume that $\upsilon_\nu\to\upsilon$, so $Q^\nu\to Q^\upsilon$. Scale the offending rows so that their
+maximum over the sets $V_i$ is $1$. Since every point lies in the interior of some $V_i$, the transition
+relations bound them on compact subsets of every $U_i$. By Montel's theorem a subsequence converges locally
+uniformly. The limit is a row solution for $Q^\upsilon$ that vanishes at infinity. It is not zero: near
+infinity the rows are $O(1/|\tau|)$, so the maxima are attained at points that stay bounded. This
+contradicts the hypothesis. For the inverse, suppose that $c_\nu H_\nu(\tau_\nu)\to0$ with $|c_\nu|=1$. In
+the limit $cH(\tau_0)=0$, and $cH(\tau)/(\tau-\tau_0)$ is a row solution that vanishes at infinity.
+\end{proof}
+
+Theorem~\ref{thm:limit} is \lean{limit}. It replaces the construction of a global parametrix and the error
+analysis by a small-norm problem.
+
+\subsection{The local solutions}
+We normalize the problem with the curve. Put $\mathcal G=\operatorname{diag}(g_1,\dots,g_4)$ and
+$\mathcal L_\infty=\operatorname{diag}(l_1,\dots,l_4)$, extended to the lower half-plane by
+reflection, and consider $S=e^{n\mathcal L_\infty}Y\mathcal P e^{-n\mathcal G}$, where $\mathcal P$ is a product of
+lens factors. Proposition~\ref{prop:signs} makes the jumps of $S$ exponentially close to constant matrices away
+from the branch points and $0,\pm1$. The first lens lies inside the path of Proposition~\ref{prop:signs}(d)
+and its reflection, with factor $I+z_2^{2g}E_{21}$. To its right we use $I+\beta z_2^{2g}E_{21}$ and no second
+lens. Its error is $O(|\beta|e^{c'N})$ for any fixed $c'>0$, which is small for $|\beta|\le e^{-\varsigma N}$.
+This is where small $\beta$ removes the crossing point. Thin lenses open the three bands, on which the phases
+of Proposition~\ref{prop:signs}(a),(b) have positive normal derivative. Around each simple branch point we take
+the Airy solution, and around $-1$ an elementary Bessel solution.
+
+\begin{lemma}\label{lem:airy}
+There are entire matrix functions $\Psi,\Psi'$ with $\Psi=\Psi'\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$,
+$\Psi(\zeta)$ invertible, and invertible constant matrices $M,M'$, such that for every $0<\vartheta_0<\pi/2$
+\[
+ \zeta^{\sigma_3/4}\,\Psi(\zeta)\,e^{\frac23\zeta^{3/2}\sigma_3}\to M,\qquad
+ \zeta^{\sigma_3/4}\,\Psi(\zeta)\begin{psmallmatrix}1&0\\-1&1\end{psmallmatrix}e^{\frac23\zeta^{3/2}\sigma_3}\to M
+\]
+as $\zeta\to\infty$ with $0\le\arg\zeta\le\pi-\vartheta_0$, respectively
+$\frac\pi3+\vartheta_0\le\arg\zeta\le\pi$, and similarly for $\Psi'$ in the lower half-plane. Here
+$\sigma_3=\operatorname{diag}(1,-1)$.
+\end{lemma}
+
+$\Psi$ is built from the Airy function and its rotations, as in \cite{DKMVZ99}. This is \lean{airy}.
+
+\begin{lemma}\label{lem:bessel}
+Let $\Psi_0(s)=\begin{psmallmatrix}\cosh2s&e^{-2s}/s\\ s\sinh2s&-e^{-2s}\end{psmallmatrix}$. For $s\ne0$,
+$\Psi_0(s)=\Psi_0(-s)\begin{psmallmatrix}1&2/s\\0&1\end{psmallmatrix}$, $\det\Psi_0(s)=-1$, and
+\[
+ \begin{pmatrix}1&0\\0&s^{-1}\end{pmatrix}\Psi_0(s)\begin{pmatrix}1&0\\-s/2&1\end{pmatrix}
+ \begin{pmatrix}e^{-2s}&0\\0&se^{2s}\end{pmatrix}=\begin{pmatrix}1/2&1\\1/2&-1\end{pmatrix}.
+\]
+\end{lemma}
+
+These are the Bessel functions of order $\pm\frac12$, which are elementary. They describe the hard edge at
+$-1$, where the row weight has the singularity $(\tau+1)^{-1/2}$ \cite{KMVV04}. Here $s$ is the square root of
+a local coordinate. The lemma is checked by computation (\lean{hardEdge}).
+
+The transition matrices between these local solutions depend on $N$ only through phases of modulus one, such as
+$e^{in\Im g_k}$ on the bands. Along any sequence of sizes they have convergent subsequences, whose limits are
+the transitions of a \emph{limit problem}.
+
+\subsection{The limit problem}
+A \emph{solution of the limit problem} is a row $(f_1,\dots,f_4)$ of functions holomorphic off $\R$, such
+that across each interval $I$, $f_k$ from above continues $w_{I,k}f_{\pi_I(k)}$ from below, with weights
+$w_{I,k}$ analytic and zero-free on $I$. The product of the four weights on each interval is a constant of
+modulus one. Near the special points $|f_k(\tau)|\le C_0|\tau-e|^{o_k}$, with orders
+\[
+ (o_1,\dots,o_4)=\begin{cases}
+ (-\frac14,0,-\frac14,0)&\text{at }u_L,m_1,m_2,\\
+ (-\frac14,-\frac14,0,0)&\text{at }c_b,\\
+ (0,0,-\frac14,-\frac14)&\text{at }s_1,s_2,\\
+ (0,\frac12,-\frac12,0)&\text{at }-1,\\
+ (0,0,0,0)&\text{at }1,
+ \end{cases}
+\]
+and at infinity $|f_k(\tau)|\le C_0|\tau|^{o_k}$ with orders $(\iota-1,0,-1,-\iota-1)$ for an integer $\iota$.
+
+\begin{theorem}\label{thm:vanishing}
+Let $f$ and $f'$ be nonzero solutions of the limit problem with the same $\iota$, with weights $w$ and
+$w'=uw$, where the $u_{I,k}$
+are constants of modulus one. Suppose that $u_{I_1,1}=u_{I_1,3}=1$ on the left row band, and
+$u_{I_7,1}=\alpha^{-1}$, $u_{I_7,3}=\alpha$ on the right row band. Then $\alpha=1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the product.} Let $\mathcal F=f_1f_2f_3f_4$. Across each interval $\mathcal F$ is multiplied by
+a constant of modulus one. So $\log|\mathcal F|$ is continuous across the intervals and subharmonic off the
+branch points and $\pm1$. The orders allowed add up to $-\frac12$ at each of the six simple branch points, to
+$0$ at $\pm1$, and to $-3$ at infinity. No entry of $f$ vanishes identically. If $f_k\equiv0$ in one
+half-plane, the jump relations give $f_{\pi_I(k)}\equiv0$ in the other for every interval $I$. Since the
+identity, $(1\,2)$, $(1\,3)$ and $(1\,2)(3\,4)$ occur among the $\pi_I$, and these generate a transitive
+group on the four sheets, all entries would vanish. So
+$\mathcal F\not\equiv0$. Let $\phi=\log|\mathcal F|+\frac12\sum_e\log|\tau-e|$, the sum over the six simple
+branch points. Then $\phi$ is bounded above near each finite point, so it extends to a subharmonic function on
+$\C$. At infinity $\phi\le-3\log|\tau|+3\log|\tau|+O(1)$. A subharmonic function on $\C$ that is bounded above
+is constant. Hence $\mathcal F$ has no zeros, and each $f_k$ has exactly the order allowed at every point.
+
+\emph{Step 2: the ratios.} Put $r_k=f_k/f'_k$. By Step 1 each $r_k$ is holomorphic, zero-free and bounded off
+$\R$. Across an interval the $r_k$ are permuted by $\pi_I$ and multiplied by constants of modulus one. So
+$\max_k|r_k|$ is continuous on $\C$, subharmonic and bounded, hence constant, equal to some $c>0$. The four
+closed sets $\{|r_k|=c\}$ have the upper half-plane as their union, so by Baire's theorem one of them has interior. That
+$r_k$ is constant by the maximum principle. Its continuation across an interval is another $r_{k'}$, which
+then has modulus $c$ on an open set and is constant too. The permutations $(1\,2)$, $(1\,3)$ and $(1\,2)(3\,4)$
+generate a transitive group on the four sheets. So every $r_k$ is constant in each half-plane.
+
+\emph{Step 3: the bands.} On the left row band $r_1$ from above equals $r_3$ from below. On the right row band
+$r_1$ from above equals $\alpha\,r_3$ from below. Since the $r_k$ are nonzero constants, $\alpha=1$.
+\end{proof}
+
+Theorem~\ref{thm:vanishing} is \lean{limit_zero}. In the formal proof, the constants on the row bands depend
+only on the position in the word and on the parity of $N$. So only finitely many limit problems differ on the
+bands, and for each at most one $\alpha$ on the unit circle admits a nonzero solution. We take for
+$\mathcal A$ a closed arc that avoids these values. Theorem~\ref{thm:limit}, with $\mathcal T$ the compact set of
+phases, then gives matrix solutions for all large $N$, bounded with their inverses on compact sets away from
+the special points, uniformly in $\alpha\in\mathcal A$ and $|\beta|\le e^{-\varsigma N}$.
+
+\subsection{From the solution to the bounds}
+Undoing the normalization, the entries of Proposition~\ref{prop:steps} are $e^{nl_k}$ times bounded
+quantities, with the $g$-functions and constants of Definition~\ref{def:rate}. This gives part (a) of
+Theorem~\ref{thm:solves}. For part (b) we take the path of Definition~\ref{def:rate} and its reflection as the
+loop of Lemma~\ref{lem:disc}. Since $\cH<\rho$ on the compact path, we may first replace it by a nearby
+polygonal path with the same end points on which still $\cH<\rho$. This path is Lipschitz. By
+\eqref{eq:kernel}, $|\cK(\xi,\xi')|\le\Xi_1(\xi)\Xi_2(\xi')$ with $\log(\Xi_1\Xi_2|\mathsf s|)=N(\cH+o(1))$ on
+the loop. So the hypothesis of Lemma~\ref{lem:disc} holds for $|\varpi|\le e^{-\rho N}$ and $N$ large. These
+two steps are \lean{Solves.curve_solves_from_estimates}.
+
+\section{The curve of the design}\label{sec:g239}
+
+We apply Sections~\ref{sec:rh}--\ref{sec:solve} to the integer design $(232,35,12,21,15)$. This section
+constructs its curve and proves its two numbers.
+
+\begin{theorem}\label{thm:g239-curve}
+The integer design $(232,35,12,21,15)$ has a curve with rate $\Upsilon\ge16\cdot6519.75127$ that reaches
+$4\cdot265.483$.
+\end{theorem}
+
+This is \lean{g239_curve}. A size $m$ of the integer design is the size $N=4m$ of our design. So the rate and
+the exponent become $\Upsilon/16$ and $265.483$ per unit of $N$. With Corollary~\ref{cor:root} and
+Proposition~\ref{prop:catalan-E}, Theorem~\ref{thm:g239-curve} proves the following.
+
+\begin{theorem}\label{thm:decay}
+For every $\varepsilon>0$ and all large $N$ divisible by $4$,
+\[
+ |\Delta_N(x)|\le e^{-(D-\varepsilon)N^2}\qquad\text{whenever $x$ is real and }|x-G|\le e^{-(\rho+\varepsilon)N},
+\]
+with $D=6519.75127$ and $\rho=265.483$. The same bound holds for complex $x$.
+\end{theorem}
+
+Theorem~\ref{thm:decay} is \lean{g239_decay}.
+
+\subsection{The quartic}
+Put
+\begin{gather*}
+ \hat a_1=\frac{b_0+q_0+2g_0}{n_0},\quad \hat a_2=\frac{2h_0}{n_0},\quad \hat a_3=\frac{H_0}{n_0},\\
+ \hat b_1=\frac{b_0}{n_0},\quad \hat b_2=\frac{q_0}{n_0},\quad\bar b=1+\hat b_1+\hat b_2 .
+\end{gather*}
+The sheets are the four roots $y$ of
+\[
+ \mathsf Q(y,\tau)=y^4-\mathsf e_1y^3+\mathsf e_2y^2-\mathsf e_3y+\mathsf e_4=0,
+\]
+with
+\begin{gather*}
+ \mathsf e_1=\frac{\hat a_2-\hat b_2}{\tau-1}-\frac{2\hat a_3+\hat b_1}{\tau},\qquad
+ \mathsf e_2=\frac{\mathsf N_2}{\tau^2(\tau-1)^2(\tau+1)},\\
+ \mathsf e_3=\frac{\mathsf N_3}{\tau^3(\tau-1)^3(\tau+1)},\qquad
+ \mathsf e_4=\frac{\mathsf N_4}{\tau^3(\tau-1)^3(\tau+1)},
+\end{gather*}
+and polynomials $\mathsf N_2,\mathsf N_3,\mathsf N_4$ of degrees $3$, $4$ and $2$. The residues in (C4) and the
+behaviour at infinity fix six of their coefficients:
+\begin{gather*}
+ \mathsf N_2(0)=\hat a_3^2+2\hat a_3\hat b_1,\quad[\tau^3]\mathsf N_2=2\hat a_1\bar b+\bar b^2,\quad
+ \mathsf N_2(1)=\tfrac12\hat a_2^2-2\hat a_2\hat b_2,\\
+ \mathsf N_3(0)=\hat a_3^2\hat b_1,\quad[\tau^4]\mathsf N_3=-\hat a_1\bar b^2,\quad
+ \mathsf N_3(1)=-\tfrac12\hat a_2^2\hat b_2 .
+\end{gather*}
+Two further linear equations fix $\mathsf N_4(0)$ and $[\tau^2]\mathsf N_4$. Four coefficients remain free. Put
+$\widetilde{\mathsf Q}=\tau^3(\tau-1)^3(\tau+1)\mathsf Q$, a polynomial. The curve has a real node
+$c_a\in(s_1,s_2)$ and a nonreal node $\tau_*$ with $\Im\tau_*>0$, where
+$\widetilde{\mathsf Q}=\partial_y\widetilde{\mathsf Q}=\partial_\tau\widetilde{\mathsf Q}=0$. These are nine
+real equations for the four coefficients and the coordinates of the two nodes, ten real unknowns. The tenth is
+the period equation, $\Re\int(y_3-y_1)\,d\tau=0$ from a point of $I_1$ to a point of $I_7$ through the upper
+half-plane. The nodes are ordinary double points, not branch points. At $c_a$ the two tangents are complex conjugate. With the six simple branch points and the
+ramification at $\pm1$ the curve has genus one. The genus is not used in the proof.
+
+\subsection{Existence}
+We take one free coefficient as a parameter on a short interval. On it the nine algebraic equations have a
+continuous family of solutions, by the Krawczyk form of Newton's method: an approximate inverse of the
+$9\times9$ Jacobian, a uniform contraction on one box, and strict inclusion, all checked in exact integer
+arithmetic. The period is continuous along the family and has opposite signs at two interior points, so it
+vanishes at some parameter.
+
+After the known pole factors are removed, the discriminant of $\mathsf Q$ in $y$ has degree at most $12$. Six
+simple real zeros, found in disjoint rational brackets, and the three nodes, each counted twice, exhaust this
+degree. So there are no other branch points. Sturm sequences of the quartic in $y$ count its real roots at
+fixed $\tau$, and the count is constant on each interval of the real line without zeros of the discriminant.
+This gives the reality and order of the sheets required by (C1) and (C2). Three algebraic sign conditions at
+double roots fix which pairs of sheets meet at $u_L$, $c_b$ and $m_2$. The sheets on the upper half-plane are
+defined by analytic continuation, and the $g$-functions by integration of the differentials in (C5).
+
+\subsection{The rate}
+The rate is a linear combination of the constants $l_k$ and of $\Re g_3(0)$, $\Re g_3(1)$,
+$\Re g_4(0)$ and $\Re g_4(1)$. Each is a regularized integral of one sheet along a path from infinity, and
+\[
+ \Upsilon=6322\log2+\frac{55007}2\log5+116\sum_{i=1}^9\mathsf c_i\mathcal J_i,
+\]
+with integers $\mathsf c_i$, the multiplicities of the word with signs. The $\mathcal J_i$ are integrals along
+the paths $\tau(s)=\tau_0+\frac{5i}4\bigl(\frac{1-s}s\bigr)^{\mathsf p}$, $0<s\le1$. These run from infinity to
+$\tau_0\in\{-2,\frac12,0,1\}$, with $\mathsf p\in\{1,2,4\}$ depending on the end point. Each integral is
+certified by one polynomial approximation of the sheet along the whole path, and the following lemma.
+
+\begin{lemma}\label{lem:quartic}
+Let $\mathsf Q_x(Y)$ be a quartic with coefficients continuous on a compact interval $\mathcal I$, and $v$
+continuous on $\mathcal I$. Let $A_0=\mathsf Q_x(v)$, $A_1=\mathsf Q_x'(v)$, $A_2=\mathsf Q_x''(v)/2$,
+$A_3=\mathsf Q_x'''(v)/6$ and $A_4$ the leading coefficient. Suppose that $A_1\ne0$ and, uniformly on
+$\mathcal I$,
+\[
+ \frac{2|A_2|r+3|A_3|r^2+4|A_4|r^3}{|A_1|}\le\Theta<1,\qquad\frac{|A_0|}{|A_1|}\le(1-\Theta)r .
+\]
+Then $\mathsf Q_x$ has a unique root $y(x)$ with $|y(x)-v(x)|\le r$. It is continuous, and
+$|y(x)-v(x)|\le|A_0|/(|A_1|(1-\Theta))$.
+\end{lemma}
+
+\begin{proof}
+The roots in the disc are the fixed points of $u\mapsto-(A_0+A_2u^2+A_3u^3+A_4u^4)/A_1$, by the Taylor
+identity. Since $|u^j-z^j|\le jr^{j-1}|u-z|$ on the disc, this map is a $\Theta$-contraction of the disc into
+itself. The contraction mapping theorem gives the root and the bound, and comparing the fixed points at two
+parameters gives continuity.
+\end{proof}
+
+The formal proof applies the lemma to $\mathsf Q_x$ multiplied by an approximate inverse of $\mathsf Q_x'(v)$.
+A root given by Lemma~\ref{lem:quartic} agrees with a sheet on the whole interval as soon as it agrees with the
+sheet at one point, because both are continuous and the root in the disc is unique. The integral of the sheet
+then differs from that of $v$ by at most the length times the bound of the lemma. The quantities
+$|A_0|,\dots,|A_4|$ are bounded by sums of absolute values of Chebyshev coefficients. Thus each integral needs
+one polynomial identity and one bound on the whole path. The result is $\Upsilon\ge16\cdot6519.75127$.
+Numerically $\Upsilon/16=6519.7512803\ldots$, a margin of about $1.0\cdot10^{-5}$.
+
+\subsection{The path}
+The height is the maximum of two harmonic functions $\cH_1$ and $\cH_2$, the two terms of the maximum in
+Definition~\ref{def:rate}. At the nonreal node the sheets $y_1$ and $y_4$ cross, and the formal proof
+identifies this pair. The logarithmic terms of $\cH_1$ cancel the terms $r_1$ and $r_4$ of (C5). So $\cH_1$
+is the real part of a primitive of $n_0(y_1-y_4)$, and $\tau_*$ is a saddle point of $\cH_1$. We use the cubic
+path
+\[
+ \tau(s)=\tfrac12+\bigl(4\tau_*-\tfrac14+\tfrac{11}5i\bigr)s+\bigl(-4\tau_*-\tfrac95-\tfrac{33}5i\bigr)s^2
+ +\bigl(\tfrac35+\tfrac{22}5i\bigr)s^3,\qquad0\le s\le1 .
+\]
+It runs from $\frac12$ through $\tau_*=\tau(\frac12)$ to $-\frac{19}{20}$, and
+$\Im\tau(s)=s(1-s)\bigl(4\Im\tau_*+\frac{11}5-\frac{22}5s\bigr)$ is positive for $0<s<1$ because
+$\Im\tau_*>\frac{11}{20}$. Let $y_*$ be the common value of $y_1$ and $y_4$ at $\tau_*$, and substitute
+$y=y_*+(s-\frac12)u$ in $\widetilde{\mathsf Q}(y,\tau(s))$. The node equations make the result divisible by
+$(s-\frac12)^2$. The quotient is a quartic in $u$ whose two roots for the crossing sheets are distinct at
+$s=\frac12$, given by the tangents of the node. Lemma~\ref{lem:quartic} applies to it on the whole path. So
+$\cH_1(\tau(s))-\cH_1(\tau_*)$ is approximated by a polynomial with a double zero at $s=\frac12$. One positivity
+check of a polynomial in Bernstein form, of degree $256$, after division by $(s-\frac12)^2$, shows
+$\cH_1(\tau(s))\le\cH_1(\tau_*)$ on the whole path. A second check shows $\cH_2(\tau(s))<\cH_1(\tau_*)$. At the
+node
+\[
+ \cH_1(\tau_*)<4\cdot265.483,\qquad \cH_2(\tau_*)-\cH_1(\tau_*)\le-65.6 .
+\]
+So the curve reaches $4\cdot265.483$. Numerically $\cH_1(\tau_*)/4=265.4829952\ldots$, a margin of about
+$4.8\cdot10^{-6}$. No subdivision of the path is used.
+
+\section{Formal verification}\label{sec:formal}
+
+Theorem~\ref{thm:main} is formalized in Lean~4 \cite{Lean4} (toolchain \texttt{v4.37.0-rc1}) with Mathlib
+\cite{Mathlib}, on top of OpenAI's formalization of the irrationality of $G$ \cite{OpenAI2026}, in the
+repository
+\begin{center}
+\FormalizationLink
+\end{center}
+in the folder \texttt{lean-4.37}, a Lake project that builds on its own. The public statement is
+\lean{CatalanBelow239.catalan_irrationalityMeasure}, with $G$ written as its series. It is stated in the
+file \texttt{ChallengeCatalan.lean} and proved in the file \texttt{SolutionCatalan.lean}. The theorem \lean{CatalanCore.Uniform.Root.G239.catalan_measure} in
+\lean{CatalanCore/Uniform/Root/G239/Decay.lean} states that for all sufficiently large natural numbers $q$ and
+all integers $p$,
+\[
+ q^{-238.9791}<|G-p/q|,
+\]
+where $G$ is OpenAI's definition of Catalan's constant. The command \texttt{\#print axioms} reports only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Everything in this statement is formally
+proved. The formal proof does not use the decimal expansions of $\Lambda$, of the rate and of the maximum on
+the path given in this paper. It uses the rational bounds of Table~\ref{tab:constants}.
+
+The formal statements use the same normalization, with $58$ rows per unit of $N$ and $N$ divisible by $4$.
+They number sheets and matrix entries from $0$. The main components have the following names.
+\begin{itemize}[leftmargin=*]\raggedright
+\item Theorem~\ref{thm:den}: the content theorem of the construction in
+\lean{CatalanCore/Uniform/Content/Generic/UR}, with the law \lean{betaLaw}, the corank bounds
+\lean{betaLawGain_le_corank}, the value \lean{g239_value} and the bound \lean{g239_hv}.
+\item Section~\ref{sec:nv}: \lean{det_pencilRes}, \lean{charts_of_integral_pencil},
+\lean{rootFree_iff_frobenius_fixedPointFree}, \lean{frobenius_primes_in_relative_window}, and
+Theorem~\ref{thm:nv}, \lean{g239_nvWindow_final}.
+\item Proposition~\ref{prop:criterion}: \lean{beta_design_measure}.
+\item Proposition~\ref{prop:catalan-E}: \lean{Beta.eval_deltaPoly_eq}, \lean{Beta.E_poly}. The word:
+\lean{Beta.tuple_next}. Propositions~\ref{prop:rh} and \ref{prop:steps}, \eqref{eq:kernel} and
+Lemma~\ref{lem:disc}: \lean{Beta.exists_row}, \lean{Beta.exists_sol}, \lean{Beta.step_eq},
+\lean{Beta.kernel_eq}, \lean{Beta.disc}.
+\item Theorem~\ref{thm:hard}: \lean{rh_decay}. Corollary~\ref{cor:root}: \lean{RH.root}.
+Theorem~\ref{thm:solves}: \lean{curve_solves}. Definitions~\ref{def:curve} and \ref{def:rate}: \lean{Curve},
+\lean{Curve.rate}, \lean{Curve.Reaches}. Proposition~\ref{prop:signs}: \lean{Curve.signs}, \lean{Curve.lens}.
+Theorem~\ref{thm:limit}: \lean{limit}. Lemmas~\ref{lem:airy} and \ref{lem:bessel}: \lean{airy},
+\lean{hardEdge}. Theorem~\ref{thm:vanishing}: \lean{limit_zero}.
+\item Theorem~\ref{thm:g239-curve}: \lean{g239_curve}, from \lean{selectedCurve_rate} and
+\lean{selectedCurve_reaches}. Theorem~\ref{thm:decay}: \lean{g239_decay}.
+\end{itemize}
+The prime number theorem is taken from the PNT+ project \cite{PNTPlus}, through OpenAI's repository
+\cite{OpenAI2026}.
+
+The formalization uses the Tau Ceti library \cite{TauCeti} at a pinned revision in two ways. It carries
+verbatim copies of selected Tau Ceti declarations, with their statements, proofs and copyright notices unchanged. Among them are the Chebotarev
+density theorem with its number-field prerequisites, used in Section~\ref{sec:nv}, Sturm's theorem and results
+on planar separation used for the curve, mean-value properties of harmonic functions, Stirling's formula for
+the Gamma function, and the definition of the Airy function and its differential equation. Finally, some proofs are adapted from Tau Ceti, among them Montel's theorem in the form
+used for Theorem~\ref{thm:limit} and the maximum principle for subharmonic functions used for
+Theorem~\ref{thm:vanishing}. The asymptotic estimates for the Airy function in Lemma~\ref{lem:airy} are our
+own. The file \texttt{TAU-CETI.md} in that folder lists every carried and adapted file.
+
+The paper differs from the formal proof in the following points. Section~\ref{sec:den} clears denominators
+of values at integers and then uses $(dN)!$, as in \cite{Litsey2026}. The formal proof bounds the valuations
+of the coefficients directly. Section~\ref{sec:den} also describes the corank bound and its integral at the level of densities, and the
+formal proof works with the integer bound at each prime. Section~\ref{sec:solve} outlines the proof of
+Theorem~\ref{thm:solves} and does not reproduce the lenses and local solutions in full. The formal proof
+carries them out.
+
+\section*{Use of artificial intelligence}
+The author posed the problem, directed the work and is responsible for the paper. The proofs, the
+formalization and the text were produced with the AI systems Claude Opus~5.5, Claude Sonnet~5.5, Claude
+Haiku~5.5 and Claude Fable~5.2 (Anthropic), running in Claude Code, and GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2
+Astra (OpenAI), running in Codex. The Lean
+development builds on OpenAI's formal proof that Catalan's constant is irrational.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

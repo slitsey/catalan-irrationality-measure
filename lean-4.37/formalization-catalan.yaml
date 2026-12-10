@@ -1,0 +1,125 @@
+# Formalization metadata for ChallengeCatalan.lean and SolutionCatalan.lean (Lean v4.37.0-rc1 project).
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An irrationality measure for Catalan's constant below 239"
+  description: >-
+    Let G = sum_{j>=0} (-1)^j/(2j+1)^2 be Catalan's constant. We prove that
+    |G - a/b| > b^(-238.9791) for every integer a and every sufficiently large
+    integer b, so the irrationality exponent of G is at most 238.9791. The
+    approximations are OpenAI's determinants of linear forms in 1 and G, for the
+    design (58, 35/4, 3, 21/4, 15/4). The denominators are bounded by a lower
+    bound for the corank modulo each prime whose sum over the primes is an
+    integral evaluated in closed form, giving the exponent 6461.151039.
+    Nonvanishing at every rational near G is proved by reducing three
+    polynomials of degree 211 modulo the prime 1429 and applying the Chebotarev
+    density theorem. The size of the determinants is bounded by a
+    Riemann-Hilbert problem on a four-sheeted algebraic curve, giving the decay
+    rate 6519.75127 on the neighbourhood |x - G| <= e^(-265.483 N).
+  authors:
+    - "Sean Litsey"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sean Litsey"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82", "11J72"]
+
+sources:
+  - title: "An irrationality measure for Catalan's constant below 239"
+    type: original-proof
+    relationship: other
+    note: >-
+      The companion paper by S. Litsey (2026), in ../paper-g239/.
+  - title: "An irrationality measure for Catalan's constant"
+    authors:
+      - "Sean Litsey"
+    id: "hexagon:2610.00187"
+    type: preprint
+    location: "https://hexagonmath.org/2610.00187"
+    relationship: builds-on
+    note: >-
+      The construction, the corank counting inequality and the earlier measure
+      270 for the design (58, 9, 3, 5, 3).
+  - title: "Catalan's constant is irrational"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Catalans-constant-is-irrational-September-24-2026"
+    type: "preprint with Lean formalization"
+    location: "https://github.com/openai/math"
+    relationship: builds-on
+    note: >-
+      The determinants and the proof of irrationality. Preprint dated
+      September 24, 2026, released October 6, 2026.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/c30e47e9292789d0adcc1e8e491a42a13bafa15a"
+    relationship: builds-on
+    note: >-
+      The Chebotarev density theorem, planar topology, harmonic functions,
+      Sturm sequences, Stirling's formula and the Airy functions, carried in
+      CatalanCore/Carried/ and RH/Airy/Port/TauCeti/, and adapted proofs of
+      Montel's theorem and the subharmonic maximum principle (see NOTICE and
+      TAU-CETI.md).
+  - id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI"
+    relationship: builds-on
+    note: >-
+      The definition of G, the determinants and the weighted prime sums,
+      vendored in OAI/, with the prime number theorem from the PNT+ project,
+      vendored in PrimeNumberTheoremAnd/ (see NOTICE).
+
+status:
+  scope: >-
+    ChallengeCatalan.lean imports only Mathlib and contains an intentional
+    proof placeholder. SolutionCatalan.lean supplies the proof independently.
+    The solution has no sorry and no native_decide; #print axioms reports only
+    propext, Classical.choice and Quot.sound. The companion paper describes
+    where its arguments differ from the formal ones.
+    comparator-catalan.json configures lake comparator for this statement; it
+    has not been run.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the mathematics, Lean proofs, certificate generators and text, using Python, Lean 4, Lake and Mathlib.
+    - method: agent
+      models: ["GPT-6.1 Sol (OpenAI)", "GPT-6.2 Sol (OpenAI)", "GPT-6.2 Astra (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        AI agents wrote the mathematics, Lean proofs, certificate generators and text, using Python, Lean 4, Lake and Mathlib.
+  spend_usd: "subscription-based"
+  notes: >-
+    Both systems worked at the request of the human author, who posed the
+    problem, directed the work and is responsible for the submission.
+    Certificates use decide +kernel, without native_decide or additional axioms.
+
+fidelity:
+  divergences: >-
+    G is written as the series sum_j (-1)^j/(2j+1)^2. The bound is stated for
+    all integer numerators and all sufficiently large denominators, with the
+    exponent 238.9791 represented exactly in R.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The statement in ChallengeCatalan.lean was checked against Theorem 1.1 of
+    the companion paper. No independent human review has been performed.
+
+alignment:
+  namespace: "CatalanBelow239"
+  statements:
+    - source: "Litsey, An irrationality measure for Catalan's constant below 239 (2026), Theorem 1.1"
+      lean: "CatalanBelow239.catalan_irrationalityMeasure"
+      module: "ChallengeCatalan"
+      status: proved
+      note: "G, exponent 238.9791."

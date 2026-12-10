@@ -1,0 +1,232 @@
+# Formalization metadata for ChallengeMovingLowner.lean and SolutionMovingLowner.lean (Lean v4.37.0-rc1 project).
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Löwner determinants with moving poles"
+  description: >-
+    Let psi'(x) = sum_{n>=0} 1/(n+x)^2 be the trigamma function, G Catalan's
+    constant and L = L(2, chi_{-3}). We prove irrationality measures for
+    psi'(a/5) + v pi^2 (v rational, 1 <= a <= 4), at most 669.271, with
+    15.607 for psi'(a/5) - pi^2/6, 414.642 for psi'(a/5) - pi^2/2, 87.443 for
+    4 psi'(a/5) - pi^2 and 89.342 for 3 psi'(a/5) - 7 pi^2/6; for L + v pi^2,
+    at most 16.720, with 12.839 for L, 8.649 for L +- pi^2/9, 12.047 for
+    L +- 2 pi^2/27, 12.831 for L +- pi^2/27, 15.507 for L +- pi^2/18 and 16.614
+    for psi'(1/6) and psi'(5/6); 247.841 for 24 G +- 13 pi^2/6; 18.856 for
+    G +- 5 pi^2/48; 43.937 for psi'(a/7) - pi^2/6; 5.895 for pi^2/6; 5.654 for
+    zeta(3); and, for rationals u, v not both zero, 149.965 for
+    u zeta(3) + v pi^2 and 53.661 for u zeta(3) + v pi^4.
+    Each statement says that |x - p/q| > q^(-mu) for every integer p and every
+    sufficiently large integer q. The approximations are determinants of
+    Loewner matrices of digamma functions whose poles move in proportion to the
+    size of the matrix. The denominators are bounded prime by prime by the
+    kernels of finite rational blocks, and summed over the primes to an exact
+    rational constant with the prime number theorem. The size is bounded by a
+    logarithmic energy problem, which is solved by an algebraic curve; the rate
+    is a finite combination of integrals on the curve, enclosed by kernel-checked
+    rational arithmetic. Nonvanishing follows from an interpolation argument.
+  authors:
+    - "Sean Litsey"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sean Litsey"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82", "11J72"]
+
+sources:
+  - title: "Löwner determinants with moving poles and irrationality measures"
+    type: original-proof
+    relationship: other
+    note: >-
+      The companion paper by S. Litsey (2026), in ../paper-moving-lowner/
+      (moving-lowner-hexagon.tex is the single-file version).
+  - title: "Irrationality measures from Löwner determinants"
+    authors:
+      - "Sean Litsey"
+    id: "hexagon:2610.00401"
+    type: preprint
+    location: "https://hexagonmath.org/2610.00401"
+    relationship: builds-on
+    note: >-
+      The determinants with poles that do not move.
+  - title: "Arithmetic holonomy bounds and effective Diophantine approximation"
+    authors:
+      - "Frank Calegari"
+      - "Vesselin Dimitrov"
+      - "Yunqing Tang"
+    id: "arXiv:2510.04156"
+    type: preprint
+    location: "https://arxiv.org/abs/2510.04156"
+    relationship: background
+    note: >-
+      Gives the measure 24781 for the rational combinations of L(2, chi_{-3})
+      and pi^2. Not used in this proof.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/c30e47e9292789d0adcc1e8e491a42a13bafa15a"
+    relationship: builds-on
+    note: >-
+      Planar topology, the planar Laplacian and Sturm sequences, in
+      CatalanCore/Carried/ (see NOTICE).
+  - id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI"
+    relationship: builds-on
+    note: >-
+      Weighted prime sums, vendored in OAI/, with the prime number theorem from
+      the PNT+ project, vendored in PrimeNumberTheoremAnd/ (see NOTICE).
+
+status:
+  scope: >-
+    ChallengeMovingLowner.lean imports only Mathlib and contains intentional
+    proof placeholders. SolutionMovingLowner.lean supplies the twenty proofs
+    independently. The solution has no sorry and no native_decide; #print axioms
+    reports only propext, Classical.choice and Quot.sound. The companion paper
+    describes where its arguments differ from the formal ones.
+    comparator-moving-lowner.json configures lake comparator for these statements; it has not
+    been run.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the mathematics, Lean proofs, certificate generators and text, using Python, Lean 4, Lake and Mathlib.
+    - method: agent
+      models: ["GPT-6.1 Sol (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        AI agents wrote the mathematics, Lean proofs, certificate generators and text, using Python, Lean 4, Lake and Mathlib.
+  spend_usd: "subscription-based"
+  notes: >-
+    Both systems worked at the request of the human author, who posed the
+    problems, directed the work and is responsible for the submission.
+    Certificates use decide +kernel, without native_decide or additional axioms.
+
+fidelity:
+  divergences: >-
+    The paper states the first two planes for u x + v pi^2 with rationals u, v
+    not both zero; the Lean statements take u = 1, which gives the same
+    irrationality exponents, and the case u = 0 is the bound for pi^2/6. The
+    constants are written as series: G as sum_j (-1)^j/(2j+1)^2, L(2, chi_{-3})
+    as sum_k (1/(3k+1)^2 - 1/(3k+2)^2), zeta(3) as sum_{n>=0} 1/(n+1)^3 and
+    psi'(x) as sum_{n>=0} 1/(n+x)^2. A sign +- is an integer argument equal to 1
+    or -1. Each bound is stated for all integer numerators and all sufficiently
+    large denominators, with the exponent represented exactly in R.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The statements in ChallengeMovingLowner.lean were checked against
+    Theorems 1.1-1.4 of the companion paper. No independent human review has
+    been performed.
+
+alignment:
+  namespace: "MovingLowner"
+  statements:
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.1"
+      lean: "MovingLowner.fifths_plane"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(a/5) + v pi^2, exponent 669.271 (the coefficient of psi'(a/5) normalized to 1)."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.1(i)"
+      lean: "MovingLowner.fifths_sub_zeta2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(a/5) - pi^2/6, exponent 15.607."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.1(i)"
+      lean: "MovingLowner.fifths_sub_pi2_half"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(a/5) - pi^2/2, exponent 414.642."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.1(ii)"
+      lean: "MovingLowner.four_fifths_sub_pi2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "4 psi'(a/5) - pi^2, exponent 87.443."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.1(ii)"
+      lean: "MovingLowner.three_fifths_sub_pi2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "3 psi'(a/5) - 7 pi^2/6, exponent 89.342."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2"
+      lean: "MovingLowner.chi3_plane"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}) + v pi^2, exponent 16.720 (the coefficient of L(2, chi_{-3}) normalized to 1)."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(i)"
+      lean: "MovingLowner.chi3"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}), exponent 12.839."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(ii)"
+      lean: "MovingLowner.chi3_pi2_over_9"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}) +- pi^2/9, exponent 8.649."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(iii)"
+      lean: "MovingLowner.chi3_two_pi2_over_27"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}) +- 2 pi^2/27, exponent 12.047."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(iii)"
+      lean: "MovingLowner.chi3_pi2_over_27"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}) +- pi^2/27, exponent 12.831."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(iii)"
+      lean: "MovingLowner.chi3_pi2_over_18"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "L(2, chi_{-3}) +- pi^2/18, exponent 15.507."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(iv)"
+      lean: "MovingLowner.sixth_one"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(1/6), exponent 16.614."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.2(iv)"
+      lean: "MovingLowner.sixth_five"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(5/6), exponent 16.614."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.3(i)"
+      lean: "MovingLowner.catalan_13_pi2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "24 G +- 13 pi^2/6, exponent 247.841."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.3(i)"
+      lean: "MovingLowner.catalan_5_pi2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "G +- 5 pi^2/48, exponent 18.856."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.3(ii)"
+      lean: "MovingLowner.sevenths_sub_zeta2"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "psi'(a/7) - pi^2/6, exponent 43.937."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.3(iii)"
+      lean: "MovingLowner.zeta_two"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "pi^2/6, exponent 5.895."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.3(iii)"
+      lean: "MovingLowner.zeta_three"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "zeta(3), exponent 5.654."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.4"
+      lean: "MovingLowner.zeta_three_pi2_plane"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "u zeta(3) + v pi^2, exponent 149.965."
+    - source: "Litsey, Löwner determinants with moving poles and irrationality measures (2026), Theorem 1.4"
+      lean: "MovingLowner.zeta_three_pi4_plane"
+      module: "ChallengeMovingLowner"
+      status: proved
+      note: "u zeta(3) + v pi^4, exponent 53.661."
