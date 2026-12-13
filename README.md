@@ -51,13 +51,14 @@ irrational, and `μ(ξ) = 2` when `∑ m_i x_i` is an integer. These bounds are 
 
 | Number | μ ≤ | New | Other bound |
 |---|---|---|---|
-| `Γ(x)`, `x` rational with reduced denominator `q`, when irrational | `2q` | first measure for most `x` | see the rows below |
+| `Γ(x)`, `x` rational with reduced denominator `q`, when irrational | `2q` | first measure except at `1/3`, `2/3`, `1/4`, `3/4` | see the rows below |
 | `Γ(1/4)`, `Γ(3/4)` | 8 | improved measure | 6.762·10²⁰ (Du), 7.02·10²⁰ (Basu, Lean), 10¹⁴³ (Bruiltet) |
-| `Γ(1/3)`, `Γ(2/3)` | 6 | improved measure | 3.20·10²⁰ (Basu, Lean), 10¹⁵¹ (Bruiltet) |
+| `Γ(1/3)`, `Γ(2/3)` | 6 | improved measure | 3.19·10²⁰ (Basu, Lean), 10¹⁵¹ (Bruiltet) |
 | `Γ(1/6)`, `Γ(5/6)` | 12 | first measure | none |
-| `√π` | 4 | first measure | none |
-| `B(x, y)`, `x, y ∈ ℚ ∖ ℤ`, `x + y ∉ ℤ≤0`; `Γ(1/3)³/π`, `Γ(1/4)⁴/π` | exponent 2 | exact exponent | exponent 2 for symmetric `B(a/b, a/b)` (Kadlec) and for real periods of CM elliptic curves (Chudnovsky) |
-| the lemniscate constant `ϖ` | exponent 2 | known, recovered here | exponent 2 (Chudnovsky; Anand, Lean) |
+| `√π` | 4 | immediate from `μ(π) = 2` | none |
+| `B(x, y)`, `x, y ∈ ℚ ∖ ℤ`, `x + y ∉ ℤ≤0` | exponent 2 | exact exponent, apart from the cases on the right | denominators 2, 3, 4, 6: multiples of `π` or of real periods of CM elliptic curves (Chudnovsky); symmetric `B(a/b, a/b)` (Kadlec) |
+| `α ϖ^n`, `n ≥ 2`, `α` real algebraic; e.g. `Γ(1/4)⁴/π = 8ϖ²` | exponent 2 | exact exponent | `C n log 2n` (Chudnovsky) |
+| the lemniscate constant `ϖ`, `Γ(1/3)³/π` | exponent 2 | known, recovered here | exponent 2 (Chudnovsky; Anand, Lean) |
 
 ### 7. Catalan's constant below 239
 

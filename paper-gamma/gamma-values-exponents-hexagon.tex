@@ -50,8 +50,9 @@ previous bounds for $\Gamma(1/4)$ and $\Gamma(1/3)$ were of order $10^{20}$. Mor
 of the form $\alpha$ times a product of the numbers $\Gamma(x_i)$ with integer exponents $m_i$, where
 $\alpha$ is algebraic and the $x_i$ are rational. Let $n$ be the denominator of $\sum_i m_ix_i$. If $\xi$ is irrational, then $\mu(\xi)\le2n$, and
 $\mu(\xi)=2$ when $n=1$. This gives exponent $2$ for every beta value $B(x,y)$ with $x,y$ rational and not
-integers, for the lemniscate constant, and for eleven Chowla--Selberg quotients studied by Cohen and Zudilin.
-The proof combines OpenAI's Lean-verified theorem that every irrational real curve period has irrationality
+integers, for every nonzero integer power of the lemniscate constant, and for eleven Chowla--Selberg quotients
+studied by Cohen and Zudilin. Part of this was known. The exponent of the lemniscate constant itself is due to
+Chudnovsky, and Kadlec treated the symmetric beta values. The proof combines OpenAI's Lean-verified theorem that every irrational real curve period has irrationality
 exponent $2$ with a period of the Fermat curve and an elementary computation with Gamma monomials.
 \end{abstract}
 
@@ -111,15 +112,32 @@ The following numbers have irrationality exponent $2$.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item The beta values $B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$ for all $x,y\in\Q\setminus\Z$ with
 $x+y\notin\Z_{\le0}$.
-\item The numbers $\Gamma(1/3)^3/\pi$ and $\Gamma(1/4)^4/\pi$, and the lemniscate constant
+\item The numbers $\Gamma(1/3)^3/\pi$ and $\Gamma(1/4)^4/\pi$, and the numbers $\alpha\varpi^n$ for every
+nonzero real algebraic $\alpha$ and every integer $n\ne0$, where
 \[
- \varpi=2\int_0^1\frac{dt}{\sqrt{1-t^4}}=\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}.
+ \varpi=2\int_0^1\frac{dt}{\sqrt{1-t^4}}=\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}
 \]
+is the lemniscate constant.
 \item The eleven numbers $\alpha\CS(D)$ of Cohen and Zudilin \cite[Theorem~6.2]{CohenZudilin} with
 $D\in\{-3,-4,-7,-8,-19,-43,-67,-163\}$. Here $\CS(D)$ is the Chowla--Selberg quotient
 \eqref{eq:CS} and $\alpha$ is a real algebraic number.
 \end{enumerate}
 \end{corollary}
+
+\emph{What is new.} Part of Corollary~\ref{cor:two} was known. The exponent of $\varpi$ is due to
+G.~V.~Chudnovsky \cite{Chudnovsky26} and also follows from Anand's theorem on elliptic logarithms of CM curves
+\cite{Anand2026}. D.~V. and G.~V.~Chudnovsky proved exponent $2$ for every nonzero real period of a CM elliptic
+curve over $\Q$ taken with a rational invariant differential \cite[Theorem~A]{ChudCM26}. This includes
+$\Gamma(1/3)^3/\pi$, which is twice the real period of $y^2=x^3-16$ with the differential $dx/y$. For
+$q\in\{2,3,4,6\}$ every beta value $B(a/q,b/q)$ is an algebraic multiple of $\pi$, of $P$ or of $\pi/P$, with
+$P=\varpi$ for $q=4$ and $P=\Gamma(1/3)^3/\pi$ for $q=3,6$. Kadlec proved exponent $2$ for $B(a/b,a/b)$ and
+$\pi/B(a/b,a/b)$ \cite{Kadlec2026beta}. None of these statements allows an irrational algebraic factor in front
+of the period, which Theorem~\ref{thm:main} does. For powers of the lemniscate constant, \cite[Theorem~B]{ChudCM26}
+gives only $\mu(\varpi^n)\le Cn\log(2n)$ with an absolute constant $C$ of order $10^{10}$ or more.
+We obtain exponent $2$ for $\Gamma(1/4)^4/\pi=8\varpi^2$ and for all $\varpi^n$ with $n\ge2$. We know of no
+earlier statement of exponent $2$ for these numbers, for an irrational algebraic multiple of a period, or for
+beta values with $q\ge5$ outside Kadlec's cases. The bounds $\mu(\Gamma(x))\le2q$ for $q\ge3$ are new. For
+$\sqrt\pi$ the bound $4$ follows at once from $\mu(\pi)=2$ \cite{OpenAIPi2026} and Lemma~\ref{lem:power}.
 
 OpenAI's theorem is formalized in Lean. The deductions in this paper are short, and we have not formalized
 them. The use of AI in this work is disclosed at the end of the paper.
@@ -138,7 +156,7 @@ algebraically independent \cite{Nesterenko1996}, \cite[Theorem~17]{Waldschmidt20
 $\Gamma(1/3)$, from a measure of simultaneous approximation for periods and quasi-periods of elliptic
 curves. His exponents are $10^{143}$ and $10^{151}$ \cite{Bruiltet2002}. Basu proved the exponents
 $9.10\cdot10^{20}$ for $\Gamma(1/4)$ and $4.87\cdot10^{20}$ for $\Gamma(1/3)$ in a complete Lean
-formalization, and $7.02\cdot10^{20}$ and $3.20\cdot10^{20}$ with an additional interval-arithmetic
+formalization, and $7.02\cdot10^{20}$ and $3.19\cdot10^{20}$ with an additional interval-arithmetic
 certificate \cite{Basu2026}. Du lowered the exponent for $\Gamma(1/4)$ to $6.77\cdot10^{20}$, in Lean, on
 top of Basu's formalization \cite{Du2026}. All these measures are effective. Cohen and Zudilin found
 continued fractions for Chowla--Selberg gamma quotients and proved irrationality measures for twenty of
@@ -147,10 +165,12 @@ them \cite{CohenZudilin}. One consequence is $\mu(\Gamma(1/3)/\Gamma(2/3))<16.64
 
 \emph{Recent results.} Since September 2026 a series of new results in this area has appeared, several of
 them obtained with AI systems. In October 2026 OpenAI proved that $\mu(\pi)=2$ \cite{OpenAIPi2026}. The
-Chudnovskys proved that the lemniscate constant $\varpi$ has exponent $2$ \cite{Chudnovsky26}, and that the
-same holds for every nonzero real period of an elliptic curve over $\Q$ with complex multiplication
-\cite{ChudCM26}. Kadlec proved, by a different method, that $\mu(B(a/b,a/b))=\mu(\pi/B(a/b,a/b))=2$ for
-reduced fractions $a/b\in(0,1/2)$ with $b=4$ or $4\nmid b$, with applications to further beta values
+G.~V.~Chudnovsky proved that the lemniscate constant $\varpi$ has exponent $2$ \cite{Chudnovsky26}. Together with
+D.~V.~Chudnovsky he proved that the same holds for every nonzero real period of an elliptic curve over $\Q$ with
+complex multiplication and a rational invariant differential \cite{ChudCM26}. Anand formalized in Lean that
+real elliptic logarithms of such points on CM curves have exponent $2$ \cite{Anand2026}. Kadlec proved, by a
+different method, that $\mu(B(a/b,a/b))=\mu(\pi/B(a/b,a/b))=2$ for reduced fractions $a/b\in(0,1/2)$ with
+$b=4$ or $4\nmid b$, with applications to asymmetric beta values on Fermat quotient curves
 \cite{Kadlec2026beta}. In December 2026 OpenAI proved the theorem on curve periods used here
 \cite{OpenAICurve}. It contains the result for $\pi$, which lies in $F$, and the results of the Chudnovskys
 (Remark~\ref{rem:elliptic}).
@@ -430,7 +450,11 @@ with $s=1-1=0$. The substitution $t^4=u$ and the reflection formula give
 \[
  \varpi=\frac12B\Bigl(\frac14,\frac12\Bigr)=\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}=2^{-3/2}\,\Gamma(1/4)^2\,\Gamma(1/2)^{-1},
 \]
-again with $s=0$. These three numbers are transcendental by Chudnovsky's theorem, since $\varpi^2=\Gamma(1/4)^4/(8\pi)$.
+so that $\varpi^n=2^{-3n/2}\,\Gamma(1/4)^{2n}\,\Gamma(1/2)^{-n}$ is a Gamma monomial with $s=0$ for every integer
+$n$. If $\alpha\varpi^n$ with $n\ne0$ were algebraic, then $\Gamma(1/4)^{4n}=(8\pi)^n\varpi^{2n}$ would give a
+nontrivial algebraic relation between $\pi$ and $\Gamma(1/4)$. The same argument applies to $\Gamma(1/4)^4/\pi$
+and, with $\Gamma(1/3)$ in place of $\Gamma(1/4)$, to $\Gamma(1/3)^3/\pi$. Chudnovsky's theorem excludes these
+relations. So all the numbers in (b) are transcendental, and Theorem~\ref{thm:main} gives exponent $2$.
 
 (c) Let $D<0$ be a fundamental discriminant, $\chi_D$ the Kronecker symbol, $w(D)$ the number of roots of
 unity and $h(D)$ the class number of $\Q(\sqrt D)$. Cohen and Zudilin define
@@ -445,7 +469,7 @@ gives
  \sum_{j=1}^{|D|}\chi_D(j)\,j=-\frac{2|D|}{w(D)}
 \]
 for these $D$, which is the class number formula for $h(D)=1$. Hence $s=-1$ for $\CS(D)$. The number
-$\CS(D)$ is transcendental by Nesterenko's theorem \cite{Nesterenko1996}, as recalled in
+$\CS(D)$ is transcendental by the theorems of Chudnovsky and Nesterenko \cite{Chudnovsky1976,Nesterenko1996}, as recalled in
 \cite[Section~1]{CohenZudilin}. Theorem~\ref{thm:main} gives $\mu(\alpha\CS(D))=2$.
 \end{proof}
 
@@ -464,8 +488,8 @@ Lemma~\ref{lem:power} gives $\mu(\alpha\CS(D))\le4$. This improves the bounds of
 $D=-15,-40,-51,-52$ and $-123$. For the other four discriminants their bounds are below $4$.
 
 \begin{remark}\label{rem:elliptic}
-Theorem~\ref{thm:openai} contains the theorems of the Chudnovskys quoted in the introduction. The lemniscate
-constant is a beta value by Corollary~\ref{cor:two}(b). Let $E$ be an elliptic curve over $\Qbar$, $O$ its
+Theorem~\ref{thm:openai} contains the theorems of the Chudnovskys on $\varpi$ and on real CM periods
+\cite{Chudnovsky26,ChudCM26}. The lemniscate constant is a beta value by Corollary~\ref{cor:two}(b). Let $E$ be an elliptic curve over $\Qbar$, $O$ its
 origin and $\omega$ a nonzero invariant differential defined over $\Qbar$. The affine curve $E\setminus\{O\}$
 is smooth, and $\omega$ is regular on it. Every regular one-form on a smooth affine curve is a finite sum
 $\sum_jf_j\,dg_j$ with $f_j,g_j$ in its coordinate ring, because the module of K\"ahler differentials is
@@ -473,7 +497,8 @@ generated by the differentials $dg$. A period of $\omega$ is an integral over a 
 $E(\C)\setminus\{O\}$. We may take this path continuously differentiable in pieces and based at an algebraic
 point. So every period of $\omega$ lies in $F$. Nonzero periods are transcendental by Schneider's theorem
 \cite{Schneider1937}. So every nonzero real period has irrationality exponent $2$, with or without complex
-multiplication.
+multiplication. This is Theorem~A of \cite{ChudCM26}, extended from $\Q$ to $\Qbar$ and from CM curves to all
+curves.
 \end{remark}
 
 \emph{A singular value of the elliptic integral.} The beta value $B(1/8,3/8)=\Gamma(1/8)\Gamma(3/8)/\sqrt\pi$
@@ -577,7 +602,7 @@ is at most $156$.
 
 \section*{Use of AI}
 The author posed the problem, directed the work and is responsible for the paper. The proofs and the text
-were produced with Claude Opus~5.5 (Anthropic), running in Claude Code. The paper rests on OpenAI's formal
+were produced with Claude Opus~5.5 and Claude Sonnet~5.5 (Anthropic), running in Claude Code. The paper rests on OpenAI's formal
 proof that irrational real curve periods have irrationality exponent $2$.
 
 \providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
@@ -588,6 +613,11 @@ proof that irrational real curve periods have irrationality exponent $2$.
 }
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{10}
+
+\bibitem{Anand2026}
+Prince Anand, \emph{Irrationality exponents of real elliptic logarithms}, Lean
+  4 formalization, December 2026,
+  \url{https://github.com/princeanand099/elliptic-log-lean}, 2026.
 
 \bibitem{Basu2026}
 Prajay Basu, \emph{Effective irrationality measures for {$\Gamma(1/4)$} and
