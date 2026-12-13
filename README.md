@@ -56,7 +56,8 @@ irrational, and `μ(ξ) = 2` when `∑ m_i x_i` is an integer. These bounds are 
 | `Γ(1/3)`, `Γ(2/3)` | 6 | improved measure | 3.20·10²⁰ (Basu, Lean), 10¹⁵¹ (Bruiltet) |
 | `Γ(1/6)`, `Γ(5/6)` | 12 | first measure | none |
 | `√π` | 4 | first measure | none |
-| `B(x, y)`, `x, y ∈ ℚ ∖ ℤ`, `x + y ∉ ℤ≤0`; `Γ(1/3)³/π`, `Γ(1/4)⁴/π`, the lemniscate constant | exponent 2 | exact exponent | exponent 2 for symmetric `B(a/b, a/b)` (Kadlec) |
+| `B(x, y)`, `x, y ∈ ℚ ∖ ℤ`, `x + y ∉ ℤ≤0`; `Γ(1/3)³/π`, `Γ(1/4)⁴/π` | exponent 2 | exact exponent | exponent 2 for symmetric `B(a/b, a/b)` (Kadlec) and for real periods of CM elliptic curves (Chudnovsky) |
+| the lemniscate constant `ϖ` | exponent 2 | known, recovered here | exponent 2 (Chudnovsky; Anand, Lean) |
 
 ### 7. Catalan's constant below 239
 
