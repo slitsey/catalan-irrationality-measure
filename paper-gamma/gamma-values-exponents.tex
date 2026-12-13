@@ -1,0 +1,586 @@
+\documentclass[11pt]{amsart}
+\IfFileExists{lmodern.sty}%
+  {\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}}%
+  {\usepackage[expansion=false]{microtype}}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\emergencystretch=2.5em
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Irrationality exponents of Gamma values at rational points},pdfauthor={Sean Litsey}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+
+\begin{document}
+
+\title[Irrationality exponents of Gamma values]{Irrationality exponents of Gamma values at rational points}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 13, 2026}
+
+\subjclass[2020]{Primary 11J82; Secondary 11J81, 11J91, 33B15}
+
+\keywords{Gamma function, beta function, irrationality exponent, periods, Fermat curves, Chowla--Selberg
+quotients}
+
+\begin{abstract}
+Let $x$ be a rational number that is not an integer, with reduced denominator $q$. We prove that the
+irrationality exponent of $\Gamma(x)$ is at most $2q$ whenever $\Gamma(x)$ is irrational. In particular
+$\mu(\sqrt\pi)\le4$, $\mu(\Gamma(1/3))\le6$, $\mu(\Gamma(1/4))\le8$ and $\mu(\Gamma(1/6))\le12$. The best
+previous bounds for $\Gamma(1/4)$ and $\Gamma(1/3)$ were of order $10^{20}$. More generally, let $\xi$ be a real number
+of the form $\alpha$ times a product of the numbers $\Gamma(x_i)$ with integer exponents $m_i$, where
+$\alpha$ is algebraic and the $x_i$ are rational. Let $n$ be the denominator of $\sum_i m_ix_i$. If $\xi$ is irrational, then $\mu(\xi)\le2n$, and
+$\mu(\xi)=2$ when $n=1$. This gives exponent $2$ for every beta value $B(x,y)$ with $x,y$ rational and not
+integers, for the lemniscate constant, and for eleven Chowla--Selberg quotients studied by Cohen and Zudilin.
+The proof combines OpenAI's Lean-verified theorem that every irrational real curve period has irrationality
+exponent $2$ with a period of the Fermat curve and an elementary computation with Gamma monomials.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+The \emph{irrationality exponent} $\mu(\xi)$ of a real number $\xi$ is the supremum of the real numbers $w$
+for which the inequality
+\[
+ 0<\left|\xi-\frac pq\right|<q^{-w}
+\]
+has infinitely many solutions in integers $p$ and $q\ge1$. Every irrational number has $\mu(\xi)\ge2$, by
+Dirichlet's approximation theorem. Roth proved that $\mu(\xi)=2$ for every irrational algebraic number
+\cite{Roth55}. An \emph{irrationality measure} for $\xi$ is an upper bound for $\mu(\xi)$.
+
+Values of the Gamma function at rational points are not expected to be periods, but suitable powers of
+them are. Euler's integral gives $\Gamma(1/2)^2=\pi$, and more generally $\Gamma(a/q)^q$ is a period for all positive
+integers $a$ and $q$ \cite[Section~3]{Waldschmidt2006}. In December 2026 OpenAI
+proved, with a Lean formalization, that every irrational real number in a certain field $F$ of periods has
+irrationality exponent $2$ \cite{OpenAICurve}. The field $F$ is generated over the algebraic numbers by
+iterated integrals of algebraic one-forms along paths with algebraic endpoints on smooth affine curves over
+$\Qbar$ (Section~\ref{sec:field}). We determine how much of the Gamma function this theorem reaches.
+
+\begin{theorem}\label{thm:main}
+Let $x_1,\ldots,x_r$ be rational numbers, none of them an integer $\le0$, let $m_1,\ldots,m_r$ be integers,
+and let $\alpha$ be a nonzero real algebraic number. Put
+\[
+ \xi=\alpha\prod_{i=1}^r\Gamma(x_i)^{m_i},\qquad s=\sum_{i=1}^r m_ix_i,
+\]
+and let $n$ be the least positive integer with $ns\in\Z$. Then $\xi^n\in F$. If $\xi$ is irrational, then
+\[
+ \mu(\xi)\le2n.
+\]
+If $\xi$ is irrational and $s\in\Z$, then $\mu(\xi)=2$.
+\end{theorem}
+
+The number $n$ is the order of $s$ in $\Q/\Z$. It does not change when an $x_i$ is replaced by $x_i+1$, in
+accordance with $\Gamma(x+1)=x\Gamma(x)$. We call the products $\prod_i\Gamma(x_i)^{m_i}$ \emph{Gamma
+monomials}. For a single value the theorem reads as follows.
+
+\begin{corollary}\label{cor:single}
+Let $x\in\Q\setminus\Z$ have reduced denominator $q$. If $\Gamma(x)$ is irrational, then
+$\mu(\Gamma(x))\le2q$. If $q\in\{2,3,4,6\}$, then $\Gamma(x)$ is transcendental. In particular
+\[
+ \mu(\sqrt\pi)\le4,\qquad \mu(\Gamma(1/3))\le6,\qquad \mu(\Gamma(1/4))\le8,\qquad \mu(\Gamma(1/6))\le12,
+\]
+and the same bounds hold for $\Gamma(2/3)$, $\Gamma(3/4)$ and $\Gamma(5/6)$ and for all integer translates
+of these arguments.
+\end{corollary}
+
+When $s$ is an integer the theorem gives the exponent exactly.
+
+\begin{corollary}\label{cor:two}
+The following numbers have irrationality exponent $2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The beta values $B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$ for all $x,y\in\Q\setminus\Z$ with
+$x+y\notin\Z_{\le0}$.
+\item The numbers $\Gamma(1/3)^3/\pi$ and $\Gamma(1/4)^4/\pi$, and the lemniscate constant
+\[
+ \varpi=2\int_0^1\frac{dt}{\sqrt{1-t^4}}=\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}.
+\]
+\item The eleven numbers $\alpha\CS(D)$ of Cohen and Zudilin \cite[Theorem~6.2]{CohenZudilin} with
+$D\in\{-3,-4,-7,-8,-19,-43,-67,-163\}$. Here $\CS(D)$ is the Chowla--Selberg quotient
+\eqref{eq:CS} and $\alpha$ is a real algebraic number.
+\end{enumerate}
+\end{corollary}
+
+OpenAI's theorem is formalized in Lean. The deductions in this paper are short, and we have not formalized
+them. The use of AI in this work is disclosed at the end of the paper.
+
+\subsection{Background}
+Lindemann proved that $\pi$ is transcendental \cite{Lindemann1882}, so $\Gamma(1/2)=\sqrt\pi$ is
+transcendental. Schneider proved that $B(a,b)$ is transcendental for rational $a$ and $b$ such that $a$, $b$
+and $a+b$ are not integers \cite{Schneider1941}, \cite[Theorem~12]{Waldschmidt2006}. Chudnovsky proved that
+$\pi$ and $\Gamma(1/4)$ are algebraically independent, and that $\pi$ and $\Gamma(1/3)$ are algebraically
+independent \cite{Chudnovsky1976}, \cite[Theorem~14]{Waldschmidt2006}. It follows that $\Gamma(1/6)$ is also
+transcendental. Waldschmidt's survey \cite{Waldschmidt2006} records that no other value of $\Gamma$ at a
+rational point was known to be transcendental. Nesterenko proved that $\pi$, $e^\pi$ and $\Gamma(1/4)$ are
+algebraically independent \cite{Nesterenko1996}, \cite[Theorem~17]{Waldschmidt2006}.
+
+\emph{Irrationality measures.} Bruiltet obtained the first irrationality measures for $\Gamma(1/4)$ and
+$\Gamma(1/3)$, from a measure of simultaneous approximation for periods and quasi-periods of elliptic
+curves. His exponents are $10^{143}$ and $10^{151}$ \cite{Bruiltet2002}. Basu proved the exponents
+$9.10\cdot10^{20}$ for $\Gamma(1/4)$ and $4.87\cdot10^{20}$ for $\Gamma(1/3)$ in a complete Lean
+formalization, and $7.02\cdot10^{20}$ and $3.20\cdot10^{20}$ with an additional interval-arithmetic
+certificate \cite{Basu2026}. Du lowered the exponent for $\Gamma(1/4)$ to $6.77\cdot10^{20}$, in Lean, on
+top of Basu's formalization \cite{Du2026}. All these measures are effective. Cohen and Zudilin found
+continued fractions for Chowla--Selberg gamma quotients and proved irrationality measures for twenty of
+them \cite{CohenZudilin}. One consequence is $\mu(\Gamma(1/3)/\Gamma(2/3))<16.644$
+\cite[Remark~6.3]{CohenZudilin}. We know of no earlier measure for $\Gamma(1/6)$.
+
+\emph{Recent results.} Since September 2026 a series of new results in this area has appeared, several of
+them obtained with AI systems. In October 2026 OpenAI proved that $\mu(\pi)=2$ \cite{OpenAIPi2026}. The
+Chudnovskys proved that the lemniscate constant $\varpi$ has exponent $2$ \cite{Chudnovsky26}, and that the
+same holds for every nonzero real period of an elliptic curve over $\Q$ with complex multiplication
+\cite{ChudCM26}. Kadlec proved, by a different method, that $\mu(B(a/b,a/b))=\mu(\pi/B(a/b,a/b))=2$ for
+reduced fractions $a/b\in(0,1/2)$ with $b=4$ or $4\nmid b$, with applications to further beta values
+\cite{Kadlec2026beta}. In December 2026 OpenAI proved the theorem on curve periods used here
+\cite{OpenAICurve}. It contains the result for $\pi$, which lies in $F$, and the results of the Chudnovskys
+(Remark~\ref{rem:elliptic}).
+
+\emph{Companion work.} Four papers of 12 and 13 December 2026 study Gamma values through OpenAI's period orbit
+theorem \cite[Theorem~7.3]{OpenAIMono}, which is not among the statements of the Lean formalization
+\cite{OpenAICurve}. Assuming that theorem, Stander proves that a Gamma monomial
+$\prod_i\Gamma(x_i)^{m_i}$ has degree exactly $n$ over the fraction field of the ring of
+Kontsevich--Zagier periods \cite{KontsevichZagier}, with $n$ as in Theorem~\ref{thm:main} \cite[Theorem~1]{Stander2026}. Zhang and
+Yang prove this for arguments in $(0,1)$ \cite[Corollary~6.1]{ZhangYang2026}. Under the same assumption Goel proves the Rohrlich--Lang conjecture on the
+transcendence degree of $\Q(\pi,\Gamma(1/N),\ldots,\Gamma((N-1)/N))$ \cite{Goel2026RL}, and shows that
+$\sqrt\pi$ is not a quotient of periods \cite{Goel2026NP}. These results concern algebraic relations, not
+approximation. Remark~\ref{rem:conditional} records what they add to Theorem~\ref{thm:main}.
+
+\subsection{The method}
+OpenAI's theorem applies only to elements of $F$. A Gamma value $\Gamma(a/q)$ with $q\ge2$ is not expected
+to lie in $F$. Under the assumption above, the companion papers show that it is not even a quotient of
+Kontsevich--Zagier periods. The task is therefore to find which
+powers of Gamma monomials lie in $F$, and to pass an exponent bound from $\xi^n$ back to $\xi$. The proof
+has three steps.
+\begin{enumerate}
+\item \emph{Beta values are curve periods.} For positive integers $a$, $b$ and $q$, the number
+$B(a/q,b/q)/q$ is the integral of the polynomial one-form $x^{a-1}y^b\,dx-x^ay^{b-1}\,dy$ along a real arc
+of the affine Fermat curve $x^q+y^q=1$. That beta values are periods of Fermat curves is classical. We check
+the statement against the exact definition of $F$. The arc is continuously differentiable in two pieces,
+and the integrand is continuous, so no improper integral occurs (Lemma~\ref{lem:beta}).
+\item \emph{Gamma monomials modulo $F$.} Up to rational factors, the products of beta values are exactly the
+Gamma monomials with $\sum_im_ix_i\in\Z$. In particular $\Gamma(1/q)^q\in F$, and every Gamma monomial with
+arguments in $q^{-1}\Z$ is a power of $\Gamma(1/q)$ times an element of $F$
+(Lemma~\ref{lem:gammaq} and Proposition~\ref{prop:lattice}).
+\item \emph{Powers.} If $\xi$ is real and irrational and $\xi^n\in F$, then $\mu(\xi)\le2n$. A good
+approximation $p/q$ to $\xi$ gives the approximation $p^n/q^n$ to $\xi^n$ (Lemma~\ref{lem:power}).
+\end{enumerate}
+OpenAI's Lean formalization also contains a subspace theorem with coefficients in $F$ \cite{OpenAICurve}.
+In Section~\ref{sec:algebraic} we use it to show that $\mu(\xi)\le d(d+1)$ for every real irrational $\xi$
+of degree $d$ over $F$. This applies to all real numbers in the field generated over $F$ by the values
+$\Gamma(a/q)$ with $q$ fixed.
+
+Our bounds are not effective. Neither OpenAI's theorem as stated nor Roth's theorem bounds the
+denominators of the exceptional approximations. The measures of Bruiltet, Basu and Du are effective.
+
+\subsection{Organization and notation}
+Section~\ref{sec:field} states OpenAI's definition of $F$ and theorem, and shows that beta values lie in $F$.
+Section~\ref{sec:monomials} reduces Gamma monomials to beta values. Section~\ref{sec:proofs} proves the
+theorem and its corollaries. Section~\ref{sec:examples} discusses further examples and the conditional
+results of the companion papers. Section~\ref{sec:algebraic} treats algebraic elements over $F$.
+
+Throughout, $\Qbar$ is the algebraic closure of $\Q$ in $\C$. For a positive integer $q$ we write
+$\Lambda_q=q^{-1}\Z\setminus\Z_{\le0}$, the set of rational numbers with denominator dividing $q$ at which
+$\Gamma$ is finite. The beta function is $B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$, defined when $x$, $y$ and
+$x+y$ are not integers $\le0$. For $x,y>0$ it equals $\int_0^1t^{x-1}(1-t)^{y-1}\,dt$.
+
+\section{The field of curve periods}\label{sec:field}
+
+We state OpenAI's definition as it appears in the Lean source \cite{OpenAICurve}, in the definition
+\lean{curvePeriodField}. Let $A$ be a commutative $\Qbar$-algebra that is smooth over $\Qbar$ and whose
+module of K\"ahler differentials $\Omega_{A/\Qbar}$ has rank one at every prime of $A$. A \emph{path} on $A$
+is a family $(c_s)_{s\in\R}$ of homomorphisms of $\Qbar$-algebras $c_s\colon A\to\C$ with three properties.
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item For every $f\in A$ the function $s\mapsto c_s(f)$ is continuous on $[0,1]$.
+\item There is a partition $0=t_0<t_1<\cdots<t_k=1$ such that for every $f\in A$ the function
+$s\mapsto c_s(f)$ is continuously differentiable on each interval $[t_{i-1},t_i]$.
+\item $c_0(f)$ and $c_1(f)$ lie in $\Qbar$ for every $f\in A$.
+\end{enumerate}
+A \emph{one-form} is a finite list $\omega=((f_1,g_1),\ldots,(f_m,g_m))$ of pairs of elements of $A$,
+written $\omega=\sum_jf_j\,dg_j$. Its pullback along the path is the function
+\[
+ \omega_c(s)=\sum_{j=1}^mc_s(f_j)\,\frac{d}{ds}c_s(g_j).
+\]
+For one-forms $\omega_1,\ldots,\omega_k$ the iterated integrals are defined recursively by $I(\,;t)=1$ and
+\[
+ I(\omega_1,\omega_2,\ldots,\omega_k;t)=\int_0^t\omega_{1,c}(s)\,I(\omega_2,\ldots,\omega_k;s)\,ds .
+\]
+The \emph{field of curve periods} $F$ is the subfield of $\C$ generated over $\Qbar$ by all numbers
+$I(\omega_1,\ldots,\omega_k;1)$, for all such $A$, paths $c$ and one-forms $\omega_1,\ldots,\omega_k$. For
+$k=1$ the number $I(\omega;1)$ is the line integral of $\omega$ along the path.
+
+\begin{theorem}[OpenAI {\cite{OpenAICurve}}]\label{thm:openai}
+Every irrational real number in $F$ has irrationality exponent $2$.
+\end{theorem}
+
+This is the Lean theorem \lean{irrationality_exponent} in the namespace
+\lean{OAI.NumberTheory.Transcendence.CurvePeriods}. Its
+statement defines the exponent as the supremum of the real numbers $w$ such that, for infinitely many $q$,
+some integer $p$ satisfies $\xi\ne p/q$ and $|\xi-p/q|<q^{-w}$. For each $q$ only finitely many $p$ satisfy
+$|\xi-p/q|<1$, so this supremum is the exponent defined in Section~\ref{sec:intro}. Since $\Qbar\subset F$,
+Theorem~\ref{thm:openai} contains Roth's theorem.
+
+The beta values at rational points with positive numerators lie in $F$. That they are periods of Fermat
+curves is classical. We give the proof in the form required by the definition.
+
+\begin{lemma}\label{lem:beta}
+For all positive integers $a$, $b$ and $q$, the number $B(a/q,b/q)$ lies in $F$.
+\end{lemma}
+
+\begin{proof}
+Let $f=x^q+y^q-1\in\Qbar[x,y]$ and $A=\Qbar[x,y]/(f)$.
+
+\emph{The algebra.} In $\Qbar[x,y]$ we have
+\[
+ x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}-qf=q.
+\]
+So $f$ and its two partial derivatives generate the unit ideal. By the Jacobian criterion $A$ is smooth over
+$\Qbar$. The module $\Omega_{A/\Qbar}$ is the quotient of $A\,dx\oplus A\,dy$ by the submodule generated by
+$x^{q-1}\,dx+y^{q-1}\,dy$. The $A$-linear map $u\,dx+v\,dy\mapsto xu+yv$ sends this generator to
+$x^q+y^q=1$. Hence the submodule is a free direct summand of rank one, and $\Omega_{A/\Qbar}$ is projective of
+rank one at every prime of $A$.
+
+\emph{The path.} Let $\theta=2^{-1/q}$. Define $P\colon\R\to\R^2$ by
+\[
+ P(s)=\begin{cases}
+ \bigl(2\theta s,\,(1-(2\theta s)^q)^{1/q}\bigr), & 0\le s\le1/2,\\[2pt]
+ \bigl((1-(2\theta(1-s))^q)^{1/q},\,2\theta(1-s)\bigr), & 1/2\le s\le1,
+ \end{cases}
+\]
+with $P(s)=P(0)$ for $s<0$ and $P(s)=P(1)$ for $s>1$. Both formulas give $(\theta,\theta)$ at $s=1/2$.
+On each of the two closed intervals the quantity under the $q$th root lies in $[1/2,1]$, so both
+coordinates of $P$ are continuously differentiable there. Every point $P(s)$ lies on the curve $x^q+y^q=1$.
+Let $c_s\colon A\to\C$ be evaluation at $P(s)$. Each $g\in A$ is a polynomial in the coordinates, so
+$s\mapsto c_s(g)$ is continuous on $[0,1]$ and continuously differentiable on $[0,1/2]$ and
+$[1/2,1]$. The endpoints $P(0)=(0,1)$ and $P(1)=(1,0)$ are algebraic, so $c_0$ and $c_1$ take values in
+$\Qbar$. Thus $c$ is a path in the sense of (P1)--(P3).
+
+\emph{The integral.} Since $a,b\ge1$, the one-form
+\[
+ \omega=x^{a-1}y^b\,dx-x^ay^{b-1}\,dy
+\]
+has polynomial coefficients. On $[0,1/2]$ we use $u=2\theta s\in[0,\theta]$ as the variable. There
+$y=(1-u^q)^{1/q}$ and $dy/du=-u^{q-1}y^{1-q}$, so the pullback of $\omega$ is
+\[
+ \bigl(u^{a-1}y^b+u^{a+q-1}y^{b-q}\bigr)\,du=u^{a-1}y^{b-q}(y^q+u^q)\,du=u^{a-1}(1-u^q)^{b/q-1}\,du .
+\]
+As $u$ runs from $0$ to $\theta$, this piece contributes the first integral below. On $[1/2,1]$ we use
+$v=2\theta(1-s)$, which decreases from $\theta$ to $0$. There $x=(1-v^q)^{1/q}$, and the same computation
+shows that the pullback of $\omega$ is $-v^{b-1}(1-v^q)^{a/q-1}\,dv$. As $v$ runs from $\theta$ to $0$, this
+piece contributes the second integral below. The substitutions $t=u^q$ and $t=1-v^q$ give
+\begin{gather*}
+ \int_0^\theta u^{a-1}(1-u^q)^{b/q-1}\,du=\frac1q\int_0^{1/2}t^{a/q-1}(1-t)^{b/q-1}\,dt,\\
+ \int_0^\theta v^{b-1}(1-v^q)^{a/q-1}\,dv=\frac1q\int_{1/2}^1t^{a/q-1}(1-t)^{b/q-1}\,dt .
+\end{gather*}
+The integrand $\omega_c(s)$ is bounded and continuous except at $s=1/2$, and its value at that point does
+not affect the integral. Adding the two pieces gives
+\[
+ I(\omega;1)=\frac1q\int_0^1t^{a/q-1}(1-t)^{b/q-1}\,dt=\frac1qB\Bigl(\frac aq,\frac bq\Bigr).
+\]
+Hence $B(a/q,b/q)=q\,I(\omega;1)\in F$.
+\end{proof}
+
+For example $\pi=B(1/2,1/2)$ lies in $F$. Theorem~\ref{thm:openai} therefore contains OpenAI's earlier result
+$\mu(\pi)=2$ \cite{OpenAIPi2026}.
+
+\section{Gamma monomials}\label{sec:monomials}
+
+We now express every Gamma monomial with arguments in $\Lambda_q$ through the single value $\Gamma(1/q)$ and
+the beta values $\beta_j=B(1/q,j/q)$, $1\le j\le q-1$. These beta values are positive real numbers and lie in
+$F$ by Lemma~\ref{lem:beta}. We write $F^\times=F\setminus\{0\}$.
+
+\begin{lemma}\label{lem:gammaq}
+Let $q\ge1$ and $T=\Gamma(1/q)$. Then
+\begin{equation}\label{eq:Tq}
+ T^q=\prod_{j=1}^{q-1}\beta_j\in F^\times .
+\end{equation}
+For every $x\in\Lambda_q$ the number $\Gamma(x)\,T^{-qx}$ is a nonzero rational multiple of a product of
+integer powers of $\beta_1,\ldots,\beta_{q-1}$. In particular $\Gamma(x)\,T^{-qx}\in F^\times$.
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le q-1$ we have $\beta_j=T\,\Gamma(j/q)/\Gamma((j+1)/q)$. The product of these identities for
+$j=1,\ldots,c-1$ telescopes to
+\begin{equation}\label{eq:telescope}
+ \Gamma(c/q)=T^c\prod_{j=1}^{c-1}\beta_j^{-1}\qquad(1\le c\le q).
+\end{equation}
+For $c=q$ the left side is $\Gamma(1)=1$, and this is \eqref{eq:Tq}. Let $R$ be the set of $x\in\Lambda_q$
+for which the second assertion holds. By \eqref{eq:telescope}, $R$ contains $c/q$ for $1\le c\le q$. Let
+$x\in\Lambda_q$ with $x+1\in\Lambda_q$. From $\Gamma(x+1)=x\Gamma(x)$ we get
+\[
+ \Gamma(x+1)\,T^{-q(x+1)}=x\,\Gamma(x)\,T^{-qx}\cdot T^{-q}.
+\]
+Here $x$ is a nonzero rational number and $T^{-q}=\prod_j\beta_j^{-1}$. So $x\in R$ if and only if $x+1\in
+R$. Every element of $\Lambda_q$ is joined to some $c/q$ with $1\le c\le q$ by such steps inside
+$\Lambda_q$, so $R=\Lambda_q$.
+\end{proof}
+
+A beta value is itself a Gamma monomial. The next proposition shows that, as expressions, the Gamma
+monomials obtained from beta values are exactly those with $\sum_im_ix_i\in\Z$.
+
+\begin{proposition}\label{prop:lattice}
+Let $x_1,\ldots,x_r\in\Q\setminus\Z_{\le0}$ have common denominator $q$, let $m_1,\ldots,m_r\in\Z$, and put
+$s=\sum_im_ix_i$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\prod_i\Gamma(x_i)^{m_i}=\Gamma(1/q)^{qs}\cdot\phi$ with $\phi\in F^\times$.
+\item If $s\in\Z$, then $\prod_i\Gamma(x_i)^{m_i}$ is a nonzero rational multiple of a product of integer
+powers of the beta values $B(1/q,j/q)$, $1\le j\le q-1$.
+\item Conversely, every beta value $B(x,y)$ is the Gamma monomial $\Gamma(x)\Gamma(y)\Gamma(x+y)^{-1}$, for
+which $s=x+y-(x+y)=0$.
+\end{enumerate}
+So, up to rational factors, the products of beta values are exactly the Gamma monomials with $s\in\Z$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:gammaq}, $\Gamma(x_i)=T^{qx_i}\phi_i$ with $\phi_i\in F^\times$, where $T=\Gamma(1/q)$.
+Multiplying gives (i) with $\phi=\prod_i\phi_i^{m_i}$. If $s\in\Z$, then $T^{qs}=(T^q)^s$ is a product of
+integer powers of the $\beta_j$ by \eqref{eq:Tq}. Together with the explicit form of $\phi_i$ in
+Lemma~\ref{lem:gammaq} this gives (ii). Part (iii) is the definition of $B$.
+\end{proof}
+
+In terms of exponent vectors the proposition reads as follows. Reduce every argument to $(0,1]$ by the
+functional equation, drop $\Gamma(1)=1$, and write a Gamma monomial as $\prod_{c=1}^{q-1}\Gamma(c/q)^{m_c}$
+with $m\in\Z^{q-1}$. Let $\varphi(m)=\sum_cc\,m_c\bmod q$, so that $s\equiv\varphi(m)/q\pmod1$. The beta
+value $B(a/q,b/q)$ has the exponent vector $e_a+e_b-e_{a+b}$, with indices modulo $q$ and $e_0=0$. These
+vectors lie in $\ker\varphi$, and they generate it. Indeed, \eqref{eq:telescope} shows that $e_c-ce_1$ lies
+in their span, and \eqref{eq:Tq} shows that $qe_1$ does. Every $m\in\ker\varphi$ equals
+$\sum_cm_c(e_c-ce_1)+\bigl(\sum_cc\,m_c\bigr)e_1$, and $\sum_cc\,m_c$ is divisible by $q$.
+
+\section{Proof of the theorem}\label{sec:proofs}
+
+The last step passes an exponent bound from a power of $\xi$ to $\xi$.
+
+\begin{lemma}\label{lem:power}
+Let $\xi$ be a real irrational number and $n$ a positive integer with $\xi^n\in F$. Then $\mu(\xi)\le2n$.
+\end{lemma}
+
+\begin{proof}
+Put $\eta=\xi^n$. If $\eta$ is rational, then $\xi$ is a real algebraic irrational number. It lies in
+$\Qbar\subset F$, and Theorem~\ref{thm:openai} gives $\mu(\xi)=2\le2n$. Assume that $\eta$ is irrational. Then
+$\mu(\eta)=2$ by Theorem~\ref{thm:openai}.
+
+Let $w<\mu(\xi)$ with $w>0$. There are infinitely many integers $q\ge1$ for which some integer $p$ satisfies
+$|\xi-p/q|<q^{-w}$. For large $q$ such a $p$ has $|p/q|\le|\xi|+1$, and the mean value theorem gives
+\[
+ \left|\eta-\frac{p^n}{q^n}\right|\le n(|\xi|+1)^{n-1}\left|\xi-\frac pq\right|<C\,(q^n)^{-w/n},
+\]
+with $C=n(|\xi|+1)^{n-1}$. The left side is nonzero because $\eta$ is irrational. Let $w'<w/n$. For all
+large $q$ we have $C(q^n)^{-w/n}<(q^n)^{-w'}$. So $0<|\eta-p^n/q^n|<(q^n)^{-w'}$ for infinitely many
+denominators $q^n$, and $\mu(\eta)\ge w'$. Since $w'<w/n$ was arbitrary, $w/n\le\mu(\eta)=2$. Since $w<\mu(\xi)$ was
+arbitrary, $\mu(\xi)\le2n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $q$ be a common denominator of $x_1,\ldots,x_r$ and $T=\Gamma(1/q)$. By
+Proposition~\ref{prop:lattice}(i), $\xi=\alpha\,T^{qs}\phi$ with $\phi\in F^\times$. Since $ns$ is an
+integer,
+\[
+ \xi^n=\alpha^n\,(T^q)^{ns}\,\phi^n .
+\]
+Here $\alpha^n\in\Qbar\subset F$ and $T^q\in F^\times$ by \eqref{eq:Tq}. Hence $\xi^n\in F$. The number $\xi$
+is real, because $\alpha$ is real and $\Gamma$ is real on $\Q\setminus\Z_{\le0}$. If $\xi$ is irrational,
+Lemma~\ref{lem:power} gives $\mu(\xi)\le2n$. If moreover $s\in\Z$, then $n=1$, so $\xi$ is an irrational real
+element of $F$ and $\mu(\xi)=2$ by Theorem~\ref{thm:openai}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:single}]
+Take $r=1$, $x_1=x$, $m_1=1$ and $\alpha=1$. Then $s=x$ and $n=q$, so $\mu(\Gamma(x))\le2q$ when $\Gamma(x)$
+is irrational. Now let $q\in\{2,3,4,6\}$. For these $q$ the only residues prime to $q$ are $1$ and $q-1$.
+So $x$ differs from $1/q$ or from $(q-1)/q$ by an integer, and $\Gamma(x)$ is a nonzero rational multiple of
+$\Gamma(1/q)$ or of $\Gamma((q-1)/q)$. The number
+$\Gamma(1/2)=\sqrt\pi$ is transcendental by Lindemann's theorem. The reflection and duplication formulas give
+\begin{gather*}
+ \Gamma(2/3)=\frac{2\pi}{\sqrt3\,\Gamma(1/3)},\qquad \Gamma(3/4)=\frac{\sqrt2\,\pi}{\Gamma(1/4)},\\
+ \Gamma(1/6)=\frac{\sqrt3\,\Gamma(1/3)^2}{2^{1/3}\sqrt\pi},\qquad \Gamma(5/6)=\frac{2\pi}{\Gamma(1/6)} .
+\end{gather*}
+If one of $\Gamma(1/3)$, $\Gamma(2/3)$, $\Gamma(1/6)$, $\Gamma(5/6)$ were algebraic, these identities would give
+a nontrivial polynomial relation with algebraic coefficients between $\pi$ and $\Gamma(1/3)$. The same holds
+for $\Gamma(1/4)$, $\Gamma(3/4)$ and the pair $\pi$, $\Gamma(1/4)$. Chudnovsky's theorem excludes both
+relations. So $\Gamma(x)$ is transcendental, and the bound $2q$ holds unconditionally.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+(a) Let $x,y\in\Q\setminus\Z$ with $x+y\notin\Z_{\le0}$. The monomial $\Gamma(x)\Gamma(y)\Gamma(x+y)^{-1}$ has
+$s=0$. If $x+y\notin\Z$, then $B(x,y)$ is transcendental by Schneider's theorem. If $x+y=k$ is a positive
+integer, then $B(x,y)=\Gamma(x)\Gamma(k-x)/(k-1)!$ is a nonzero rational multiple of
+$\Gamma(x)\Gamma(1-x)=\pi/\sin(\pi x)$. This number is transcendental by Lindemann's theorem, because
+$\sin(\pi x)$ is a nonzero algebraic number. Theorem~\ref{thm:main} gives $\mu(B(x,y))=2$.
+
+(b) With $\sqrt\pi=\Gamma(1/2)$, the numbers $\Gamma(1/3)^3/\pi$ and $\Gamma(1/4)^4/\pi$ are Gamma monomials
+with $s=1-1=0$. The substitution $t^4=u$ and the reflection formula give
+\[
+ \varpi=\frac12B\Bigl(\frac14,\frac12\Bigr)=\frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}=2^{-3/2}\,\Gamma(1/4)^2\,\Gamma(1/2)^{-1},
+\]
+again with $s=0$. These three numbers are transcendental by Chudnovsky's theorem, since $\varpi^2=\Gamma(1/4)^4/(8\pi)$.
+
+(c) Let $D<0$ be a fundamental discriminant, $\chi_D$ the Kronecker symbol, $w(D)$ the number of roots of
+unity and $h(D)$ the class number of $\Q(\sqrt D)$. Cohen and Zudilin define
+\begin{equation}\label{eq:CS}
+ \CS(D)=\prod_{j=1}^{|D|}\Gamma\Bigl(\frac j{|D|}\Bigr)^{\chi_D(j)w(D)/(2h(D))}
+\end{equation}
+\cite[Definition~1.1]{CohenZudilin}. Each of the twenty numbers in \cite[Theorem~6.2]{CohenZudilin} has the
+form $\alpha\CS(D)$, where $\alpha$ is a product of rational powers of positive integers. For the eight
+discriminants in (c) we have $h(D)=1$, so the exponents $\chi_D(j)w(D)/2$ are integers. A direct computation
+gives
+\[
+ \sum_{j=1}^{|D|}\chi_D(j)\,j=-\frac{2|D|}{w(D)}
+\]
+for these $D$, which is the class number formula for $h(D)=1$. Hence $s=-1$ for $\CS(D)$. The number
+$\CS(D)$ is transcendental by Nesterenko's theorem \cite{Nesterenko1996}, as recalled in
+\cite[Section~1]{CohenZudilin}. Theorem~\ref{thm:main} gives $\mu(\alpha\CS(D))=2$.
+\end{proof}
+
+\section{Further examples and remarks}\label{sec:examples}
+
+\emph{Quotients.} The quotient $\Gamma(1/3)/\Gamma(2/3)$ has $s=-1/3$, and its cube $\CS(-3)$ is
+transcendental. So $\mu(\Gamma(1/3)/\Gamma(2/3))\le6$, which improves the bound $16.644$ of
+\cite[Remark~6.3]{CohenZudilin}. In the same way $\Gamma(1/4)/\Gamma(3/4)$ has $s=-1/2$ and
+$\mu(\Gamma(1/4)/\Gamma(3/4))\le4$.
+
+\emph{Chowla--Selberg quotients of class number two.} The other nine numbers in
+\cite[Theorem~6.2]{CohenZudilin} have $h(D)=2$, with $D=-15$, $-40$, $-51$, $-52$, $-88$, $-123$, $-148$, $-232$ or $-267$. The
+exponents in \eqref{eq:CS} are then $\chi_D(j)/2$, and Theorem~\ref{thm:main} does not apply to $\CS(D)$
+directly. It applies to $\CS(D)^2$, which has integer exponents and $s=-2$. So $(\alpha\CS(D))^2\in F$, and
+Lemma~\ref{lem:power} gives $\mu(\alpha\CS(D))\le4$. This improves the bounds of \cite{CohenZudilin} for
+$D=-15,-40,-51,-52$ and $-123$. For the other four discriminants their bounds are below $4$.
+
+\begin{remark}\label{rem:elliptic}
+Theorem~\ref{thm:openai} contains the theorems of the Chudnovskys quoted in the introduction. The lemniscate
+constant is a beta value by Corollary~\ref{cor:two}(b). Let $E$ be an elliptic curve over $\Qbar$, $O$ its
+origin and $\omega$ a nonzero invariant differential defined over $\Qbar$. The affine curve $E\setminus\{O\}$
+is smooth, and $\omega$ is regular on it. Every regular one-form on a smooth affine curve is a finite sum
+$\sum_jf_j\,dg_j$ with $f_j,g_j$ in its coordinate ring, because the module of K\"ahler differentials is
+generated by the differentials $dg$. A period of $\omega$ is an integral over a closed path in
+$E(\C)\setminus\{O\}$. We may take this path continuously differentiable in pieces and based at an algebraic
+point. So every period of $\omega$ lies in $F$. Nonzero periods are transcendental by Schneider's theorem
+\cite{Schneider1937}. So every nonzero real period has irrationality exponent $2$, with or without complex
+multiplication.
+\end{remark}
+
+\emph{A singular value of the elliptic integral.} The beta value $B(1/8,3/8)=\Gamma(1/8)\Gamma(3/8)/\sqrt\pi$
+has exponent $2$ by Corollary~\ref{cor:two}(a). By a classical evaluation recalled by Cohen and Zudilin
+\cite[after Corollary~4.9]{CohenZudilin},
+\[
+ K\bigl(\sqrt{2\sqrt2-2}\bigr)=2^{-11/4}(1+\sqrt2)^{1/2}\,\frac{\Gamma(1/8)\Gamma(3/8)}{\sqrt\pi},
+\]
+where $K(k)=\int_0^1\bigl((1-t^2)(1-k^2t^2)\bigr)^{-1/2}dt$. So this complete elliptic integral is an
+algebraic multiple of a beta value.
+
+\begin{remark}\label{rem:conditional}
+Assume OpenAI's period orbit theorem \cite[Theorem~7.3]{OpenAIMono}. Let $\cP$ be the ring of
+Kontsevich--Zagier periods \cite{KontsevichZagier}, which contains $\Qbar$. Stander
+\cite[Theorem~1]{Stander2026} proves that a Gamma monomial $M=\prod_i\Gamma(x_i)^{m_i}$ with
+$x_i\in\Q\setminus\Z_{\le0}$ and $m_i\in\Z$ has degree $n$ over $\Frac(\cP)$, with $n$ the denominator of
+$\sum_im_ix_i$. Zhang and Yang \cite[Corollary~6.1]{ZhangYang2026} prove this when all $x_i$ lie in
+$(0,1)$. Two consequences follow for $\xi=\alpha M$ as in Theorem~\ref{thm:main}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $n\ge2$, then $\xi\notin\Frac(\cP)$. So $\xi$ is transcendental, and the hypothesis that $\xi$ is
+irrational holds automatically. In particular, under this assumption $\mu(\Gamma(x))\le2q$ for every
+$x\in\Q\setminus\Z$ with reduced denominator $q$.
+\item For $1\le k<n$ the power $\xi^k$ does not lie in $\Frac(\cP)$. So $n$ is the least power of $\xi$ that is
+a quotient of periods.
+\end{enumerate}
+For (ii), $\xi$ has degree $n$ over $\Frac(\cP)$ and $\xi^n\in\Frac(\cP)$. If $\xi^k\in\Frac(\cP)$ with
+$1\le k<n$, then the minimal polynomial of $\xi$ would divide both $X^n-\xi^n$ and $X^k-\xi^k$. Their common
+roots are the numbers $\xi\zeta$ with $\zeta^{\gcd(k,n)}=1$, so the degree would be at most $\gcd(k,n)<n$.
+\end{remark}
+
+Remark~\ref{rem:conditional}(ii) compares $n$ with the fraction field of $\cP$, not with $F$. We do not use
+any inclusion between $F$ and $\Frac(\cP)$.
+
+\section{Algebraic elements over the field of curve periods}\label{sec:algebraic}
+
+OpenAI's formalization also proves a subspace theorem whose linear forms have coefficients in $F$
+\cite{OpenAICurve}. For algebraic coefficients this is Schmidt's subspace theorem \cite{Schmidt72}. We use the
+case of integer points and archimedean forms only. For $x\in\Z^N$ let $\|x\|=\max_i|x_i|$.
+
+\begin{theorem}[OpenAI {\cite{OpenAICurve}}]\label{thm:subspace}
+Let $N\ge2$ and let $L_1,\ldots,L_N$ be linear forms in $N$ variables with coefficients in $F$ that are
+linearly independent over $\C$. For every $\varepsilon>0$ there is a finite set of proper $\Q$-linear
+subspaces of $\Q^N$ such that every nonzero $x\in\Z^N$ with
+\[
+ \prod_{i=1}^N|L_i(x)|\le\|x\|^{-\varepsilon}
+\]
+lies in one of them.
+\end{theorem}
+
+This is the Lean theorem \lean{integer_subspace} of the same namespace, with the empty set of primes. Its general form adds finitely many $p$-adic places with algebraic coefficients.
+
+\begin{proposition}\label{prop:degree}
+Let $\xi$ be a real irrational number that is algebraic of degree $d$ over $F$. Then $\mu(\xi)\le d(d+1)$.
+\end{proposition}
+
+\begin{proof}
+Let $P(X)=\sum_{j=0}^dc_jX^j$ be the minimal polynomial of $\xi$ over $F$, with $c_d=1$. For integers $p$ and
+$q\ge1$ let $v(p,q)\in\Z^{d+1}$ have coordinates $v_j=p^jq^{d-j}$, $0\le j\le d$. Consider the $d+1$ linear
+forms $L_j(v)=v_j$ for $0\le j\le d-1$ and $L_d(v)=\sum_{j=0}^dc_jv_j$. Their coefficients lie in $F$, and
+their determinant is $c_d=1$. So they are linearly independent over $\C$.
+
+Suppose that $\mu(\xi)>d(d+1)$. Choose $w$ with $d(d+1)<w<\mu(\xi)$ and put
+$\varepsilon=(w-d(d+1))/(2d)$. By the definition of $\mu(\xi)$ there are infinitely many $q\ge1$ with an
+integer $p$ such that $|\xi-p/q|<q^{-w}$. Write $p/q$ in lowest terms as $p'/q'$. Then $q'\le q$ and
+$|\xi-p'/q'|<q'^{-w}$. A fixed rational number $r$ arises in this way from only finitely many $q$, because
+$q^{-w}>|\xi-r|>0$ bounds $q$. So infinitely many distinct reduced fractions $p/q$ satisfy
+$|\xi-p/q|<q^{-w}$. Only finitely many of them have a bounded denominator. For those with $q$ large we have
+$|p|\le(|\xi|+1)q$, and
+\begin{gather*}
+ \prod_{j=0}^{d-1}|L_j(v)|=\prod_{j=0}^{d-1}|p|^jq^{d-j}\le(|\xi|+1)^{d^2}q^{d^2},\\
+ |L_d(v)|=q^d|P(p/q)|=q^d|P(p/q)-P(\xi)|\le C_1q^{d-w},
+\end{gather*}
+where $C_1$ bounds $|P'|$ on $[\xi-1,\xi+1]$. Moreover $v\ne0$ and $q^d\le\|v\|\le(|\xi|+1)^dq^d$. Hence
+\[
+ \prod_{j=0}^d|L_j(v)|\le C_2\,q^{d^2+d-w}=C_2\,q^{-2d\varepsilon}\le\|v\|^{-\varepsilon}
+\]
+for all large $q$, with $C_2$ independent of $q$. By Theorem~\ref{thm:subspace} the vectors $v(p,q)$ lie in
+finitely many proper subspaces. Each proper subspace lies in a hyperplane $\sum_ja_jv_j=0$ with
+$a\in\Q^{d+1}\setminus\{0\}$. Dividing by $q^d$ shows that $p/q$ is a root of the nonzero polynomial
+$\sum_ja_jX^j$ of degree at most $d$. So only finitely many values $p/q$ occur. This contradicts the
+infinitude of the fractions found above.
+\end{proof}
+
+For $d=1$ the proposition is Theorem~\ref{thm:openai}. For a radical it is weaker than Lemma~\ref{lem:power}:
+if $\xi^n\in F$ and $\xi$ has degree $n$ over $F$, it gives $n(n+1)$ instead of $2n$. Its use is for
+numbers that are not monomials.
+
+\begin{corollary}\label{cor:field}
+Let $q\ge1$ and let $K_q$ be the field generated over $F$ by the numbers $\Gamma(x)$, $x\in\Lambda_q$. Then
+$[K_q:F]\le q$. Every real irrational $\xi\in K_q$ satisfies $\mu(\xi)\le d(d+1)\le q(q+1)$, where $d$ is the
+degree of $\xi$ over $F$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:gammaq}, $K_q=F(\Gamma(1/q))$ and $\Gamma(1/q)^q\in F$. So $[K_q:F]\le q$, and the degree
+$d$ of each $\xi\in K_q$ divides $[K_q:F]$. Proposition~\ref{prop:degree} gives the bound.
+\end{proof}
+
+For example $\Gamma(1/3)+\Gamma(1/4)$ lies in $K_{12}$. If it is irrational, then its irrationality exponent
+is at most $156$.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the paper. The proofs and the text
+were produced with Claude Opus~5.5 (Anthropic), running in Claude Code. The paper rests on OpenAI's formal
+proof that irrational real curve periods have irrationality exponent $2$.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
