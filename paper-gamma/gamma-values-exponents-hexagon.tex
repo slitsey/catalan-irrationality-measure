@@ -80,7 +80,7 @@ more generally $\Gamma(a/q)^q$ is a period for all positive integers $a$ and $q$
 irrational real number in a certain field $F$ of periods has irrationality exponent $2$ \cite{OpenAICurve}.
 The field $F$ is generated over the algebraic numbers by iterated integrals of algebraic one-forms along paths
 with algebraic endpoints on smooth affine curves over $\Qbar$ (Section~\ref{sec:field}). The same
-formalization shows that $\Gamma(x)$ itself is not a quotient of periods when $x\in\Q\setminus\Z$. It
+release shows that $\Gamma(x)$ itself is not a quotient of periods when $x\in\Q\setminus\Z$. It
 determines the degree of $\Gamma(x)$ over the field $\Frac(\cP)$ of quotients of Kontsevich--Zagier periods
 \cite{KontsevichZagier,OpenAIKZ} (Section~\ref{sec:kz}). We determine how much of the Gamma function these
 theorems reach.
@@ -103,9 +103,11 @@ $k$ with $\xi^k\in F$.
 The number $n$ is the order of $s$ in $\Q/\Z$. It does not change when an $x_i$ is replaced by $x_i+1$, in
 accordance with $\Gamma(x+1)=x\Gamma(x)$. We call the products $\prod_i\Gamma(x_i)^{m_i}$ \emph{Gamma
 monomials}. By part~(a), no power $\xi^k$ with $k<n$ lies in $F$. So $2n$ is the best bound that
-Lemma~\ref{lem:power} can give by applying OpenAI's theorem to a power of $\xi$. The transcendence in~(b) and
-the degree in~(a) rest on OpenAI's Lean theorems on Gamma values modulo periods \cite{OpenAIKZ}. For a single
-value the theorem reads as follows.
+Lemma~\ref{lem:power} can give by applying OpenAI's theorem to a power of $\xi$. The degree in~(a) and the
+transcendence in~(b) rest on OpenAI's Lean theorems on Gamma values modulo periods \cite{OpenAIKZ}
+(Theorem~\ref{thm:kz} and Lemma~\ref{lem:kzmono}). They do not use the inclusion $F\subseteq\Frac(\cP)$ of
+Proposition~\ref{prop:FinK}. That inclusion is needed only for the last assertion of~(a), that no power $\xi^k$
+with $k<n$ lies in $F$. For a single value the theorem reads as follows.
 
 \begin{corollary}\label{cor:single}
 Let $x\in\Q\setminus\Z$ have reduced denominator $q$. Then $\Gamma(x)$ is transcendental and
@@ -222,8 +224,9 @@ arguments in $q^{-1}\Z$ is a power of $\Gamma(1/q)$ times an element of $F$
 approximation $p/q$ to $\xi$ gives the approximation $p^n/q^n$ to $\xi^n$ (Lemma~\ref{lem:power}).
 \item \emph{Gamma values modulo periods.} OpenAI's Lean theorems show that $\xi$ is an element of
 $\Frac(\cP)$ times $\Gamma(\bar s)$, where $\bar s\in(0,1]$ and $\bar s\equiv s\pmod1$, and that
-$\Gamma(\bar s)$ has degree $n$ over $\Frac(\cP)$. We prove that $F\subseteq\Frac(\cP)$. Together these give
-the transcendence of $\xi$ when $n\ge2$ and the minimality of $n$ (Section~\ref{sec:kz}).
+$\Gamma(\bar s)$ has degree $n$ over $\Frac(\cP)$. This gives the transcendence of $\xi$ when $n\ge2$. We
+also prove that $F\subseteq\Frac(\cP)$, which shows that $n$ is the least power of $\xi$ in $F$
+(Section~\ref{sec:kz}).
 \end{enumerate}
 OpenAI's Lean formalization also contains a subspace theorem with coefficients in $F$ \cite{OpenAICurve}.
 In Section~\ref{sec:algebraic} we use it to show that $\mu(\xi)\le d(d+1)$ for every real irrational $\xi$
@@ -455,7 +458,7 @@ $F\subseteq\Frac(\cP)$.
 
 \begin{proof}
 Let $A$, $c$ and $\omega_1,\ldots,\omega_k$ be as in Section~\ref{sec:field}. Choose generators
-$x_1,\ldots,x_N$ of the $\Qbar$-algebra $A$. Evaluation at them identifies the set $X$ of homomorphisms of
+$x_1,\ldots,x_N$ of the $\Qbar$-algebra $A$, which is finitely generated because it is smooth. Evaluation at them identifies the set $X$ of homomorphisms of
 $\Qbar$-algebras $A\to\C$ with an algebraic subset of $\C^N$ defined by polynomials with algebraic
 coefficients. Since $A$ is smooth and $\Omega_{A/\Qbar}$ has rank one, $X$ is a Riemann surface, and each
 $\omega_j$ is a holomorphic one-form on it. The path $c$ is a continuous path $\gamma\colon[0,1]\to X$,
@@ -479,9 +482,8 @@ $U_1,\ldots,U_m\subseteq X$ and elements $g_1,\ldots,g_m\in A$ such that $\gamma
 and $g_i$ maps $U_i$ biholomorphically onto an open disc $D_i$. For $0<i<m$ choose a small disc $V_i\subseteq
 U_i\cap U_{i+1}$ around $\gamma(s_i)$, and a point $Q_i\in V_i$ with $g_i(Q_i)\in\Q(\sqrt{-1})$. Put $Q_0=P_0$
 and $Q_m=P_1$. Each $Q_i$ has algebraic coordinates. Indeed, $Q_i$ is an isolated point of the algebraic set
-$\{g_i=g_i(Q_i)\}$, which is defined over $\Qbar$, and the isolated points of such a set are algebraic. Let $\lambda_i$ be the path in $U_i$ from $Q_{i-1}$ to
-$Q_i$ that $g_i$ maps to the segment from $a_i=g_i(Q_{i-1})$ to $b_i=g_i(Q_i)$. Since the sets $U_i$ and
-$V_i$ are simply connected, the composed path $\lambda=\lambda_1\cdots\lambda_m$ is homotopic to $\gamma$
+$\{g_i=g_i(Q_i)\}$, because $g_i$ is injective on $U_i$. This set is defined over $\Qbar$, and an isolated point of a set defined over the algebraically closed field $\Qbar$ is a $\Qbar$-point. Let $\lambda_i$ be the path in $U_i$ from $Q_{i-1}$ to
+$Q_i$ that $g_i$ maps to the segment from $a_i=g_i(Q_{i-1})$ to $b_i=g_i(Q_i)$. Let $\eta_i$ be a path in $V_i$ from $\gamma(s_i)$ to $Q_i$, with $\eta_0$ and $\eta_m$ constant. Each $U_i$ is simply connected, so the path $\eta_{i-1}^{-1}\gamma|_{[s_{i-1},s_i]}\eta_i$ in $U_i$ is homotopic to $\lambda_i$ with fixed endpoints. Hence the composed path $\lambda=\lambda_1\cdots\lambda_m$ is homotopic to $\gamma$
 with fixed endpoints. So the iterated integral along $\gamma$ equals the one along $\lambda$.
 
 \emph{A semialgebraic integral.} Identify $\C^N$ with $\R^{2N}$. Let $S_i$ be the set of points $P\in X$ with
@@ -582,19 +584,9 @@ $\mu(\xi)=2$. This proves~(c).
 
 \begin{proof}[Proof of Corollary~\ref{cor:single}]
 Take $r=1$, $x_1=x$, $m_1=1$ and $\alpha=1$. Then $s=x\notin\Z$ and $n=q\ge2$, and
-Theorem~\ref{thm:main}(b) gives both assertions. For $q\in\{2,3,4,6\}$ the transcendence of $\Gamma(x)$ is
-classical, and we recall the argument. For these $q$ the only residues prime to $q$ are $1$ and $q-1$.
-So $x$ differs from $1/q$ or from $(q-1)/q$ by an integer, and $\Gamma(x)$ is a nonzero rational multiple of
-$\Gamma(1/q)$ or of $\Gamma((q-1)/q)$. The number
-$\Gamma(1/2)=\sqrt\pi$ is transcendental by Lindemann's theorem. The reflection and duplication formulas give
-\begin{gather*}
- \Gamma(2/3)=\frac{2\pi}{\sqrt3\,\Gamma(1/3)},\qquad \Gamma(3/4)=\frac{\sqrt2\,\pi}{\Gamma(1/4)},\\
- \Gamma(1/6)=\frac{\sqrt3\,\Gamma(1/3)^2}{2^{1/3}\sqrt\pi},\qquad \Gamma(5/6)=\frac{2\pi}{\Gamma(1/6)} .
-\end{gather*}
-If one of $\Gamma(1/3)$, $\Gamma(2/3)$, $\Gamma(1/6)$, $\Gamma(5/6)$ were algebraic, these identities would give
-a nontrivial polynomial relation with algebraic coefficients between $\pi$ and $\Gamma(1/3)$. The same holds
-for $\Gamma(1/4)$, $\Gamma(3/4)$ and the pair $\pi$, $\Gamma(1/4)$. Chudnovsky's theorem excludes both
-relations.
+Theorem~\ref{thm:main}(b) gives both assertions. For $q\in\{2,3,4,6\}$ the transcendence of $\Gamma(x)$ was
+known before, by the theorems of Lindemann and Chudnovsky recalled in Section~\ref{sec:intro} and the
+reflection formula.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:two}]
