@@ -43,17 +43,21 @@
 quotients}
 
 \begin{abstract}
-Let $x$ be a rational number that is not an integer, with reduced denominator $q$. We prove that the
-irrationality exponent of $\Gamma(x)$ is at most $2q$ whenever $\Gamma(x)$ is irrational. In particular
+Let $x$ be a rational number that is not an integer, with reduced denominator $q$. We prove that
+$\Gamma(x)$ is transcendental and that its irrationality exponent is at most $2q$. In particular
 $\mu(\sqrt\pi)\le4$, $\mu(\Gamma(1/3))\le6$, $\mu(\Gamma(1/4))\le8$ and $\mu(\Gamma(1/6))\le12$. The best
-previous bounds for $\Gamma(1/4)$ and $\Gamma(1/3)$ were of order $10^{20}$. More generally, let $\xi$ be a real number
-of the form $\alpha$ times a product of the numbers $\Gamma(x_i)$ with integer exponents $m_i$, where
-$\alpha$ is algebraic and the $x_i$ are rational. Let $n$ be the denominator of $\sum_i m_ix_i$. If $\xi$ is irrational, then $\mu(\xi)\le2n$, and
-$\mu(\xi)=2$ when $n=1$. This gives exponent $2$ for every beta value $B(x,y)$ with $x,y$ rational and not
-integers, for every nonzero integer power of the lemniscate constant, and for eleven Chowla--Selberg quotients
-studied by Cohen and Zudilin. Part of this was known. The exponent of the lemniscate constant itself is due to
-Chudnovsky, and Kadlec treated the symmetric beta values. The proof combines OpenAI's Lean-verified theorem that every irrational real curve period has irrationality
-exponent $2$ with a period of the Fermat curve and an elementary computation with Gamma monomials.
+previous bounds for $\Gamma(1/4)$ and $\Gamma(1/3)$ were of order $10^{20}$. More generally, let $\xi$ be a
+real number of the form $\alpha$ times a product of the numbers $\Gamma(x_i)$ with integer exponents $m_i$,
+where $\alpha$ is a nonzero algebraic number and the $x_i$ are rational. Let $n$ be the denominator of
+$\sum_i m_ix_i$. If $n\ge2$, then $\xi$ is transcendental and $\mu(\xi)\le2n$. If $n=1$ and $\xi$ is
+irrational, then $\mu(\xi)=2$. The number $n$ is the least positive integer $k$ for which $\xi^k$ is a
+quotient of Kontsevich--Zagier periods. This gives exponent $2$ for every beta value $B(x,y)$ with $x,y$
+rational and not integers, for every nonzero integer power of the lemniscate constant, and for eleven
+Chowla--Selberg quotients studied by Cohen and Zudilin. Part of this was known. The exponent of the
+lemniscate constant itself is due to Chudnovsky, and Kadlec treated the symmetric beta values. The proof
+combines OpenAI's Lean-verified theorem that every irrational real curve period has irrationality exponent
+$2$ with a period of the Fermat curve, an elementary computation with Gamma monomials, and OpenAI's
+Lean-verified theorems on Gamma values modulo periods.
 \end{abstract}
 
 \maketitle
@@ -70,13 +74,16 @@ has infinitely many solutions in integers $p$ and $q\ge1$. Every irrational numb
 Dirichlet's approximation theorem. Roth proved that $\mu(\xi)=2$ for every irrational algebraic number
 \cite{Roth55}. An \emph{irrationality measure} for $\xi$ is an upper bound for $\mu(\xi)$.
 
-Values of the Gamma function at rational points are not expected to be periods, but suitable powers of
-them are. Euler's integral gives $\Gamma(1/2)^2=\pi$, and more generally $\Gamma(a/q)^q$ is a period for all positive
-integers $a$ and $q$ \cite[Section~3]{Waldschmidt2006}. In December 2026 OpenAI
-proved, with a Lean formalization, that every irrational real number in a certain field $F$ of periods has
-irrationality exponent $2$ \cite{OpenAICurve}. The field $F$ is generated over the algebraic numbers by
-iterated integrals of algebraic one-forms along paths with algebraic endpoints on smooth affine curves over
-$\Qbar$ (Section~\ref{sec:field}). We determine how much of the Gamma function this theorem reaches.
+Powers of Gamma values at rational points are periods. Euler's integral gives $\Gamma(1/2)^2=\pi$, and
+more generally $\Gamma(a/q)^q$ is a period for all positive integers $a$ and $q$
+\cite[Section~3]{Waldschmidt2006}. In December 2026 OpenAI proved, with a Lean formalization, that every
+irrational real number in a certain field $F$ of periods has irrationality exponent $2$ \cite{OpenAICurve}.
+The field $F$ is generated over the algebraic numbers by iterated integrals of algebraic one-forms along paths
+with algebraic endpoints on smooth affine curves over $\Qbar$ (Section~\ref{sec:field}). The same
+formalization shows that $\Gamma(x)$ itself is not a quotient of periods when $x\in\Q\setminus\Z$. It
+determines the degree of $\Gamma(x)$ over the field $\Frac(\cP)$ of quotients of Kontsevich--Zagier periods
+\cite{KontsevichZagier,OpenAIKZ} (Section~\ref{sec:kz}). We determine how much of the Gamma function these
+theorems reach.
 
 \begin{theorem}\label{thm:main}
 Let $x_1,\ldots,x_r$ be rational numbers, none of them an integer $\le0$, let $m_1,\ldots,m_r$ be integers,
@@ -84,20 +91,25 @@ and let $\alpha$ be a nonzero real algebraic number. Put
 \[
  \xi=\alpha\prod_{i=1}^r\Gamma(x_i)^{m_i},\qquad s=\sum_{i=1}^r m_ix_i,
 \]
-and let $n$ be the least positive integer with $ns\in\Z$. Then $\xi^n\in F$. If $\xi$ is irrational, then
-\[
- \mu(\xi)\le2n.
-\]
-If $\xi$ is irrational and $s\in\Z$, then $\mu(\xi)=2$.
+and let $n$ be the least positive integer with $ns\in\Z$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\xi^n\in F$. The number $\xi$ has degree $n$ over $\Frac(\cP)$, and $n$ is the least positive integer
+$k$ with $\xi^k\in F$.
+\item If $s\notin\Z$, then $\xi$ is transcendental and $\mu(\xi)\le2n$.
+\item If $s\in\Z$ and $\xi$ is irrational, then $\mu(\xi)=2$.
+\end{enumerate}
 \end{theorem}
 
 The number $n$ is the order of $s$ in $\Q/\Z$. It does not change when an $x_i$ is replaced by $x_i+1$, in
 accordance with $\Gamma(x+1)=x\Gamma(x)$. We call the products $\prod_i\Gamma(x_i)^{m_i}$ \emph{Gamma
-monomials}. For a single value the theorem reads as follows.
+monomials}. By part~(a), no power $\xi^k$ with $k<n$ lies in $F$. So $2n$ is the best bound that
+Lemma~\ref{lem:power} can give by applying OpenAI's theorem to a power of $\xi$. The transcendence in~(b) and
+the degree in~(a) rest on OpenAI's Lean theorems on Gamma values modulo periods \cite{OpenAIKZ}. For a single
+value the theorem reads as follows.
 
 \begin{corollary}\label{cor:single}
-Let $x\in\Q\setminus\Z$ have reduced denominator $q$. If $\Gamma(x)$ is irrational, then
-$\mu(\Gamma(x))\le2q$. If $q\in\{2,3,4,6\}$, then $\Gamma(x)$ is transcendental. In particular
+Let $x\in\Q\setminus\Z$ have reduced denominator $q$. Then $\Gamma(x)$ is transcendental and
+$\mu(\Gamma(x))\le2q$. In particular
 \[
  \mu(\sqrt\pi)\le4,\qquad \mu(\Gamma(1/3))\le6,\qquad \mu(\Gamma(1/4))\le8,\qquad \mu(\Gamma(1/6))\le12,
 \]
@@ -137,9 +149,11 @@ gives only $\mu(\varpi^n)\le Cn\log(2n)$ with an absolute constant $C$ of order 
 We obtain exponent $2$ for $\Gamma(1/4)^4/\pi=8\varpi^2$ and for all $\varpi^n$ with $n\ge2$. We know of no
 earlier statement of exponent $2$ for these numbers, for an irrational algebraic multiple of a period, or for
 beta values with $q\ge5$ outside Kadlec's cases. The bounds $\mu(\Gamma(x))\le2q$ for $q\ge3$ are new. For
+$q\notin\{2,3,4,6\}$ even the transcendence of $\Gamma(x)$ is recent. It follows from OpenAI's Lean theorem on
+the degree of $\Gamma(x)$ over $\Frac(\cP)$ \cite{OpenAIKZ}. For
 $\sqrt\pi$ the bound $4$ follows at once from $\mu(\pi)=2$ \cite{OpenAIPi2026} and Lemma~\ref{lem:power}.
 
-OpenAI's theorem is formalized in Lean. The deductions in this paper are short, and we have not formalized
+OpenAI's theorems used here are formalized in Lean. The deductions in this paper are short, and we have not formalized
 them. The use of AI in this work is disclosed at the end of the paper.
 
 \subsection{Background}
@@ -164,7 +178,7 @@ them \cite{CohenZudilin}. One consequence is $\mu(\Gamma(1/3)/\Gamma(2/3))<16.64
 \cite[Remark~6.3]{CohenZudilin}. We know of no earlier measure for $\Gamma(1/6)$.
 
 \emph{Recent results.} Since September 2026 a series of new results in this area has appeared, several of
-them obtained with AI systems. In October 2026 OpenAI proved that $\mu(\pi)=2$ \cite{OpenAIPi2026}. The
+them obtained with AI systems. In October 2026 OpenAI proved that $\mu(\pi)=2$ \cite{OpenAIPi2026}.
 G.~V.~Chudnovsky proved that the lemniscate constant $\varpi$ has exponent $2$ \cite{Chudnovsky26}. Together with
 D.~V.~Chudnovsky he proved that the same holds for every nonzero real period of an elliptic curve over $\Q$ with
 complex multiplication and a rational invariant differential \cite{ChudCM26}. Anand formalized in Lean that
@@ -173,24 +187,27 @@ different method, that $\mu(B(a/b,a/b))=\mu(\pi/B(a/b,a/b))=2$ for reduced fract
 $b=4$ or $4\nmid b$, with applications to asymmetric beta values on Fermat quotient curves
 \cite{Kadlec2026beta}. In December 2026 OpenAI proved the theorem on curve periods used here
 \cite{OpenAICurve}. It contains the result for $\pi$, which lies in $F$, and the results of the Chudnovskys
-(Remark~\ref{rem:elliptic}).
+(Remark~\ref{rem:elliptic}). The same release proves in Lean that $\Gamma(x)$ has degree equal to the
+denominator of $x$ over $\Frac(\cP)$ \cite{OpenAIKZ}. So $\Gamma(x)$ is transcendental for every
+$x\in\Q\setminus\Z$.
 
-\emph{Companion work.} Four papers of 12 and 13 December 2026 study Gamma values through OpenAI's period orbit
-theorem \cite[Theorem~7.3]{OpenAIMono}, which is not among the statements of the Lean formalization
-\cite{OpenAICurve}. Assuming that theorem, Stander proves that a Gamma monomial
-$\prod_i\Gamma(x_i)^{m_i}$ has degree exactly $n$ over the fraction field of the ring of
-Kontsevich--Zagier periods \cite{KontsevichZagier}, with $n$ as in Theorem~\ref{thm:main} \cite[Theorem~1]{Stander2026}. Zhang and
-Yang prove this for arguments in $(0,1)$ \cite[Corollary~6.1]{ZhangYang2026}. Under the same assumption Goel proves the Rohrlich--Lang conjecture on the
+\emph{Gamma values modulo periods.} OpenAI's Lean formalization of 12 December 2026 contains a
+multiplication table for Gamma values modulo Kontsevich--Zagier periods. It proves that
+$[\Frac(\cP)(\Gamma(x)):\Frac(\cP)]$ is the denominator of $x$ for every $x\in\Q$ \cite{OpenAIKZ}. We state
+these results in Section~\ref{sec:kz}. On 13 December 2026 Stander \cite[Theorem~1]{Stander2026} and Zhang
+and Yang \cite[Corollary~6.1]{ZhangYang2026} gave paper proofs that a Gamma monomial
+$\prod_i\Gamma(x_i)^{m_i}$ has degree $n$ over $\Frac(\cP)$, with $n$ as in Theorem~\ref{thm:main}. Zhang and
+Yang treat arguments in $(0,1)$. Both proofs start from OpenAI's period orbit theorem
+\cite[Theorem~7.3]{OpenAIMono}. From the same theorem Goel proves the Rohrlich--Lang conjecture on the
 transcendence degree of $\Q(\pi,\Gamma(1/N),\ldots,\Gamma((N-1)/N))$ \cite{Goel2026RL}, and shows that
 $\sqrt\pi$ is not a quotient of periods \cite{Goel2026NP}. These results concern algebraic relations, not
-approximation. Remark~\ref{rem:conditional} records what they add to Theorem~\ref{thm:main}.
+approximation.
 
 \subsection{The method}
-OpenAI's theorem applies only to elements of $F$. A Gamma value $\Gamma(a/q)$ with $q\ge2$ is not expected
-to lie in $F$. Under the assumption above, the companion papers show that it is not even a quotient of
-Kontsevich--Zagier periods. The task is therefore to find which
-powers of Gamma monomials lie in $F$, and to pass an exponent bound from $\xi^n$ back to $\xi$. The proof
-has three steps.
+OpenAI's theorem applies only to elements of $F$. A Gamma value $\Gamma(x)$ with $x\in\Q\setminus\Z$ does not
+lie in $F$, since it is not even a quotient of periods. The task is therefore to find which powers of Gamma
+monomials lie in $F$, to pass an exponent bound from $\xi^n$ back to $\xi$, and to show that $\xi$ is
+irrational. The proof has four steps.
 \begin{enumerate}
 \item \emph{Beta values are curve periods.} For positive integers $a$, $b$ and $q$, the number
 $B(a/q,b/q)/q$ is the integral of the polynomial one-form $x^{a-1}y^b\,dx-x^ay^{b-1}\,dy$ along a real arc
@@ -203,6 +220,10 @@ arguments in $q^{-1}\Z$ is a power of $\Gamma(1/q)$ times an element of $F$
 (Lemma~\ref{lem:gammaq} and Proposition~\ref{prop:lattice}).
 \item \emph{Powers.} If $\xi$ is real and irrational and $\xi^n\in F$, then $\mu(\xi)\le2n$. A good
 approximation $p/q$ to $\xi$ gives the approximation $p^n/q^n$ to $\xi^n$ (Lemma~\ref{lem:power}).
+\item \emph{Gamma values modulo periods.} OpenAI's Lean theorems show that $\xi$ is an element of
+$\Frac(\cP)$ times $\Gamma(\bar s)$, where $\bar s\in(0,1]$ and $\bar s\equiv s\pmod1$, and that
+$\Gamma(\bar s)$ has degree $n$ over $\Frac(\cP)$. We prove that $F\subseteq\Frac(\cP)$. Together these give
+the transcendence of $\xi$ when $n\ge2$ and the minimality of $n$ (Section~\ref{sec:kz}).
 \end{enumerate}
 OpenAI's Lean formalization also contains a subspace theorem with coefficients in $F$ \cite{OpenAICurve}.
 In Section~\ref{sec:algebraic} we use it to show that $\mu(\xi)\le d(d+1)$ for every real irrational $\xi$
@@ -214,9 +235,11 @@ denominators of the exceptional approximations. The measures of Bruiltet, Basu a
 
 \subsection{Organization and notation}
 Section~\ref{sec:field} states OpenAI's definition of $F$ and theorem, and shows that beta values lie in $F$.
-Section~\ref{sec:monomials} reduces Gamma monomials to beta values. Section~\ref{sec:proofs} proves the
-theorem and its corollaries. Section~\ref{sec:examples} discusses further examples and the conditional
-results of the companion papers. Section~\ref{sec:algebraic} treats algebraic elements over $F$.
+Section~\ref{sec:monomials} reduces Gamma monomials to beta values. Section~\ref{sec:kz} states OpenAI's
+theorems on Gamma values modulo periods, proves $F\subseteq\Frac(\cP)$, and computes the degree of a Gamma
+monomial over $\Frac(\cP)$. Section~\ref{sec:proofs} proves the theorem and its corollaries.
+Section~\ref{sec:examples} discusses further examples and the companion papers. Section~\ref{sec:algebraic}
+treats algebraic elements over $F$.
 
 Throughout, $\Qbar$ is the algebraic closure of $\Q$ in $\C$. For a positive integer $q$ we write
 $\Lambda_q=q^{-1}\Z\setminus\Z_{\le0}$, the set of rational numbers with denominator dividing $q$ at which
@@ -385,6 +408,135 @@ vectors lie in $\ker\varphi$, and they generate it. Indeed, \eqref{eq:telescope}
 in their span, and \eqref{eq:Tq} shows that $qe_1$ does. Every $m\in\ker\varphi$ equals
 $\sum_cm_c(e_c-ce_1)+\bigl(\sum_cc\,m_c\bigr)e_1$, and $\sum_cc\,m_c$ is divisible by $q$.
 
+\section{Gamma values modulo periods}\label{sec:kz}
+
+We use the Kontsevich--Zagier periods \cite{KontsevichZagier} in the form formalized by OpenAI
+\cite{OpenAIKZ}. A \emph{real period} is a real number equal to an absolutely convergent integral of a
+rational function over a domain in some $\R^m$ defined by finitely many polynomial inequalities, where all
+polynomials have real algebraic coefficients. Let $\cP$ be the $\Qbar$-subalgebra of $\C$ generated by the real
+periods, and let $\Frac(\cP)\subseteq\C$ be its field of fractions. These are \lean{periodRing} and
+\lean{periodField} in the file \lean{MumfordTate/KZ/Defs.lean}, lines 66--80, of the formalization. The Lean
+source calls $\Frac(\cP)$ simply $K$. The number $\pi$, the area of the unit disc, lies in $\cP$. For
+$d\in\Q/\Z$ let $\langle d\rangle\in(0,1]$ be its representative.
+
+\begin{theorem}[OpenAI {\cite{OpenAIKZ}}]\label{thm:kz}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $a_1,\ldots,a_k$ be rational numbers, none of them an integer $\le0$, with $a_1+\cdots+a_k\in\Z$.
+Then $\Gamma(a_1)\cdots\Gamma(a_k)\in\cP$.
+\item If $d\in\Q/\Z$ and $d\ne0$, then $\Gamma(\langle d\rangle)\notin\Frac(\cP)$.
+\item For every $a\in\Q\setminus\Z_{\le0}$ the degree $[\Frac(\cP)(\Gamma(a)):\Frac(\cP)]$ is the
+denominator of $a$.
+\item The numbers $\Gamma(\langle d\rangle)$, $d\in\Q/\Z$, are linearly independent over $\Frac(\cP)$.
+\end{enumerate}
+\end{theorem}
+
+These are Lean statements in the namespace \lean{OAI.NumberTheory.Transcendence.KZ.Gamma}, in the folder
+\lean{MumfordTate/KZ}. There $\Gamma$ at a rational point $a$ is \texttt{gamma a}, defined as
+\texttt{Complex.Gamma a} (\lean{GammaDefs.lean}, line~21), and $\Gamma(\langle d\rangle)$ is \texttt{g d}
+(\lean{Gamma.lean}, lines 129 and~139). Part~(i) is the theorem \lean{product} (\lean{Gamma.lean},
+lines 190--191), stated for any finite list of rationals with integer sum. Part~(ii) is the class
+\lean{Lower} (\lean{Gamma.lean}, lines 230--231). Part~(iii) is the lemma \lean{degree}
+(\lean{Extension.lean}, line~248), stated for every $a\in\Q$, and part~(iv) is the lemma
+\lean{linearIndependent_g} (\lean{Extension.lean}, line~204). Part~(i) is proved under the instance
+\lean{SA.QE}, quantifier elimination for the real field. Parts (iii) and (iv) are proved under \lean{SA.QE}
+and \lean{Lower}. The class
+\lean{Lower} is proved from \lean{SA.QE} and from a function on $\cP\setminus\{0\}$ that adds on products and
+takes the value $1$ at $\pi$. The theorems \lean{Gamma.Lower.assembled} and \lean{Gamma.Result.assembled} in
+\lean{Proofs/PeriodComparison.lean}, lines 314 and~320, supply these inputs.
+
+To use Theorem~\ref{thm:kz} together with Theorem~\ref{thm:openai} we need $F\subseteq\Frac(\cP)$. That
+iterated integrals on algebraic curves are periods is standard. We give a proof adapted to the definitions
+of Section~\ref{sec:field} and of $\cP$.
+
+\begin{proposition}\label{prop:FinK}
+Every number $I(\omega_1,\ldots,\omega_k;1)$ in the definition of $F$ lies in $\cP$. Hence
+$F\subseteq\Frac(\cP)$.
+\end{proposition}
+
+\begin{proof}
+Let $A$, $c$ and $\omega_1,\ldots,\omega_k$ be as in Section~\ref{sec:field}. Choose generators
+$x_1,\ldots,x_N$ of the $\Qbar$-algebra $A$. Evaluation at them identifies the set $X$ of homomorphisms of
+$\Qbar$-algebras $A\to\C$ with an algebraic subset of $\C^N$ defined by polynomials with algebraic
+coefficients. Since $A$ is smooth and $\Omega_{A/\Qbar}$ has rank one, $X$ is a Riemann surface, and each
+$\omega_j$ is a holomorphic one-form on it. The path $c$ is a continuous path $\gamma\colon[0,1]\to X$,
+continuously differentiable on the pieces of a partition, from $P_0=\gamma(0)$ to $P_1=\gamma(1)$. Both
+endpoints have algebraic coordinates.
+
+\emph{Homotopy invariance.} Put $J_{k+1}=1$ and $J_j(t)=I(\omega_j,\ldots,\omega_k;t)$ for $j\le k$. The
+definition gives $J_j(0)=0$ and $J_j'(t)=\omega_{j,c}(t)J_{j+1}(t)$ on each piece. On a simply connected open
+subset of $X$ the system $dG_j=G_{j+1}\,\omega_j$ $(1\le j\le k)$, $G_{k+1}=1$, has a unique holomorphic
+solution with given values at one point. It is found by integration from $j=k$ down to $j=1$, since
+holomorphic one-forms on a simply connected Riemann surface have primitives. Along each piece of $\gamma$ the
+functions $G_j(\gamma(t))$ satisfy the same linear differential equations as the $J_j(t)$. So the $J_j$ are
+the analytic continuation along $\gamma$ of the solution with $G_j(P_0)=0$ for $j\le k$. By the monodromy
+theorem, $I(\omega_1,\ldots,\omega_k;1)=J_1(1)$ depends only on the homotopy class of $\gamma$ with fixed
+endpoints.
+
+\emph{An algebraic path.} At each point of $X$ some $g\in A$ has a nonzero differential, because
+$\Omega_{A/\Qbar}$ is generated by the differentials $dg$ and has rank one. Such a $g$ maps a neighborhood of
+the point biholomorphically onto an open disc. By compactness there are $0=s_0<s_1<\cdots<s_m=1$, open sets
+$U_1,\ldots,U_m\subseteq X$ and elements $g_1,\ldots,g_m\in A$ such that $\gamma([s_{i-1},s_i])\subseteq U_i$
+and $g_i$ maps $U_i$ biholomorphically onto an open disc $D_i$. For $0<i<m$ choose a small disc $V_i\subseteq
+U_i\cap U_{i+1}$ around $\gamma(s_i)$, and a point $Q_i\in V_i$ with $g_i(Q_i)\in\Q(\sqrt{-1})$. Put $Q_0=P_0$
+and $Q_m=P_1$. Each $Q_i$ has algebraic coordinates. Indeed, $Q_i$ is an isolated point of the algebraic set
+$\{g_i=g_i(Q_i)\}$, which is defined over $\Qbar$, and the isolated points of such a set are algebraic. Let $\lambda_i$ be the path in $U_i$ from $Q_{i-1}$ to
+$Q_i$ that $g_i$ maps to the segment from $a_i=g_i(Q_{i-1})$ to $b_i=g_i(Q_i)$. Since the sets $U_i$ and
+$V_i$ are simply connected, the composed path $\lambda=\lambda_1\cdots\lambda_m$ is homotopic to $\gamma$
+with fixed endpoints. So the iterated integral along $\gamma$ equals the one along $\lambda$.
+
+\emph{A semialgebraic integral.} Identify $\C^N$ with $\R^{2N}$. Let $S_i$ be the set of points $P\in X$ with
+$g_i(P)$ on the segment $[a_i,b_i]$. It is defined by polynomial equations and inequalities with real
+algebraic coefficients. Its intersection with $U_i$ is the image $C_i$ of $\lambda_i$, which is compact.
+Cover $C_i$ by finitely many open boxes with rational corners whose intersections with $X$ lie in $U_i$, and
+let $W_i$ be their union. Then $C_i=S_i\cap W_i$. So $\lambda_i(t)$ is the unique point $P\in S_i\cap W_i$
+with $g_i(P)=(1-t)a_i+tb_i$, and $\lambda_i$ and its derivative are definable in the ordered field $\R$ over
+the real algebraic numbers. Parametrize $\lambda$ on $[0,1]$ by these pieces. Unwinding the recursive
+definition gives
+\[
+ I(\omega_1,\ldots,\omega_k;1)=\int_{1\ge t_1\ge\cdots\ge t_k\ge0}\ \prod_{j=1}^k\omega_{j,\lambda}(t_j)\,
+ dt_1\cdots dt_k .
+\]
+The real and imaginary parts of the integrand, extended by zero outside the simplex and at the finitely many
+points where $\lambda$ is not differentiable, are bounded definable functions with compact support. OpenAI's lemma \lean{isRealPeriodIn_integral} (\lean{Ring.lean}, lines
+66--67) states that the integral of an integrable function on $\R^m$ that is definable over the real
+algebraic numbers is a real period. So the real and imaginary parts of $I(\omega_1,\ldots,\omega_k;1)$ are
+real periods, and the number lies in $\cP$ by the lemma \lean{mem_periodRing} (\lean{Ring.lean},
+line~165). Since $F$ is generated over $\Qbar$ by these numbers, $F\subseteq\Frac(\cP)$.
+\end{proof}
+
+Theorem~\ref{thm:kz} determines every Gamma monomial modulo $\Frac(\cP)$.
+
+\begin{lemma}\label{lem:kzmono}
+Let $x_1,\ldots,x_r\in\Q\setminus\Z_{\le0}$ and $m_1,\ldots,m_r\in\Z$. Put $M=\prod_i\Gamma(x_i)^{m_i}$ and
+$s=\sum_im_ix_i$, let $n$ be the denominator of $s$, and let $\bar s\in(0,1]$ with $\bar s\equiv s\pmod1$.
+Then $M/\Gamma(\bar s)\in\Frac(\cP)^\times$, and $M$ has degree $n$ over $\Frac(\cP)$. In particular
+$M^k\notin\Frac(\cP)$ for $1\le k<n$.
+\end{lemma}
+
+\begin{proof}
+Factors with $x_i$ a positive integer are positive rational numbers. We move them into a constant factor,
+which changes $s$ by an integer. For the remaining $x_i$ with $m_i<0$ we use the reflection formula
+$\Gamma(x)^{-1}=\pi^{-1}\sin(\pi x)\,\Gamma(1-x)$, where $\sin(\pi x)$ is a nonzero algebraic number. This gives
+\[
+ M=\beta\,\pi^{-N}\prod_{j=1}^L\Gamma(y_j),
+\]
+where $\beta$ is a nonzero algebraic number and $N$ is the sum of $|m_i|$ over these $i$. The list $y_1,\ldots,y_L$ contains
+$x_i$ repeated $m_i$ times when $m_i>0$, and $1-x_i$ repeated $|m_i|$ times when $m_i<0$. Hence
+$y_1+\cdots+y_L\equiv s\pmod1$, and no $y_j$ is an integer $\le0$. If $s\in\Z$, then $\bar s=1$, and
+Theorem~\ref{thm:kz}(i) gives $\prod_j\Gamma(y_j)\in\cP$. Since $\pi\in\cP$, we get $M\in\Frac(\cP)$. If
+$s\notin\Z$, we add $y_0=1-\bar s\in(0,1)$ to the list. Now the sum is an integer, and
+Theorem~\ref{thm:kz}(i) gives $\Gamma(1-\bar s)\prod_j\Gamma(y_j)\in\cP$. With
+$\Gamma(\bar s)\Gamma(1-\bar s)=\pi/\sin(\pi\bar s)$ this gives
+\[
+ \frac M{\Gamma(\bar s)}=\beta\,\pi^{-N-1}\sin(\pi\bar s)\,\Gamma(1-\bar s)\prod_{j=1}^L\Gamma(y_j)
+ \in\Frac(\cP).
+\]
+In both cases $M/\Gamma(\bar s)$ is nonzero. So $\Frac(\cP)(M)=\Frac(\cP)(\Gamma(\bar s))$, and
+Theorem~\ref{thm:kz}(iii) gives the degree $n$, the denominator of $\bar s$. For $1\le k<n$ the monomial
+$M^k$ has the sum $ks$, whose denominator is at least $2$. So $M^k$ has degree at least $2$ over
+$\Frac(\cP)$.
+\end{proof}
+
 \section{Proof of the theorem}\label{sec:proofs}
 
 The last step passes an exponent bound from a power of $\xi$ to $\xi$.
@@ -417,14 +569,21 @@ integer,
  \xi^n=\alpha^n\,(T^q)^{ns}\,\phi^n .
 \]
 Here $\alpha^n\in\Qbar\subset F$ and $T^q\in F^\times$ by \eqref{eq:Tq}. Hence $\xi^n\in F$. The number $\xi$
-is real, because $\alpha$ is real and $\Gamma$ is real on $\Q\setminus\Z_{\le0}$. If $\xi$ is irrational,
-Lemma~\ref{lem:power} gives $\mu(\xi)\le2n$. If moreover $s\in\Z$, then $n=1$, so $\xi$ is an irrational real
-element of $F$ and $\mu(\xi)=2$ by Theorem~\ref{thm:openai}.
+is real, because $\alpha$ is real and $\Gamma$ is real on $\Q\setminus\Z_{\le0}$. Since
+$\alpha\in\Qbar^\times\subseteq\Frac(\cP)$, Lemma~\ref{lem:kzmono} shows that $\xi$ has degree $n$ over
+$\Frac(\cP)$ and that $\xi^k\notin\Frac(\cP)$ for $1\le k<n$. By Proposition~\ref{prop:FinK}, $\xi^k\notin F$
+for these $k$. This proves~(a).
+
+If $s\notin\Z$, then $n\ge2$ and $\xi\notin\Frac(\cP)$. Since $\Qbar\subseteq\Frac(\cP)$, the number $\xi$ is
+transcendental. In particular it is irrational, and Lemma~\ref{lem:power} gives $\mu(\xi)\le2n$. This
+proves~(b). If $s\in\Z$, then $n=1$ and $\xi\in F$. If $\xi$ is irrational, Theorem~\ref{thm:openai} gives
+$\mu(\xi)=2$. This proves~(c).
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:single}]
-Take $r=1$, $x_1=x$, $m_1=1$ and $\alpha=1$. Then $s=x$ and $n=q$, so $\mu(\Gamma(x))\le2q$ when $\Gamma(x)$
-is irrational. Now let $q\in\{2,3,4,6\}$. For these $q$ the only residues prime to $q$ are $1$ and $q-1$.
+Take $r=1$, $x_1=x$, $m_1=1$ and $\alpha=1$. Then $s=x\notin\Z$ and $n=q\ge2$, and
+Theorem~\ref{thm:main}(b) gives both assertions. For $q\in\{2,3,4,6\}$ the transcendence of $\Gamma(x)$ is
+classical, and we recall the argument. For these $q$ the only residues prime to $q$ are $1$ and $q-1$.
 So $x$ differs from $1/q$ or from $(q-1)/q$ by an integer, and $\Gamma(x)$ is a nonzero rational multiple of
 $\Gamma(1/q)$ or of $\Gamma((q-1)/q)$. The number
 $\Gamma(1/2)=\sqrt\pi$ is transcendental by Lindemann's theorem. The reflection and duplication formulas give
@@ -435,7 +594,7 @@ $\Gamma(1/2)=\sqrt\pi$ is transcendental by Lindemann's theorem. The reflection 
 If one of $\Gamma(1/3)$, $\Gamma(2/3)$, $\Gamma(1/6)$, $\Gamma(5/6)$ were algebraic, these identities would give
 a nontrivial polynomial relation with algebraic coefficients between $\pi$ and $\Gamma(1/3)$. The same holds
 for $\Gamma(1/4)$, $\Gamma(3/4)$ and the pair $\pi$, $\Gamma(1/4)$. Chudnovsky's theorem excludes both
-relations. So $\Gamma(x)$ is transcendental, and the bound $2q$ holds unconditionally.
+relations.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:two}]
@@ -475,8 +634,8 @@ $\CS(D)$ is transcendental by the theorems of Chudnovsky and Nesterenko \cite{Ch
 
 \section{Further examples and remarks}\label{sec:examples}
 
-\emph{Quotients.} The quotient $\Gamma(1/3)/\Gamma(2/3)$ has $s=-1/3$, and its cube $\CS(-3)$ is
-transcendental. So $\mu(\Gamma(1/3)/\Gamma(2/3))\le6$, which improves the bound $16.644$ of
+\emph{Quotients.} The quotient $\Gamma(1/3)/\Gamma(2/3)$ has $s=-1/3$. By Theorem~\ref{thm:main}(b) it is
+transcendental and $\mu(\Gamma(1/3)/\Gamma(2/3))\le6$, which improves the bound $16.644$ of
 \cite[Remark~6.3]{CohenZudilin}. In the same way $\Gamma(1/4)/\Gamma(3/4)$ has $s=-1/2$ and
 $\mu(\Gamma(1/4)/\Gamma(3/4))\le4$.
 
@@ -511,26 +670,13 @@ where $K(k)=\int_0^1\bigl((1-t^2)(1-k^2t^2)\bigr)^{-1/2}dt$. So this complete el
 algebraic multiple of a beta value.
 
 \begin{remark}\label{rem:conditional}
-Assume OpenAI's period orbit theorem \cite[Theorem~7.3]{OpenAIMono}. Let $\cP$ be the ring of
-Kontsevich--Zagier periods \cite{KontsevichZagier}, which contains $\Qbar$. Stander
-\cite[Theorem~1]{Stander2026} proves that a Gamma monomial $M=\prod_i\Gamma(x_i)^{m_i}$ with
-$x_i\in\Q\setminus\Z_{\le0}$ and $m_i\in\Z$ has degree $n$ over $\Frac(\cP)$, with $n$ the denominator of
-$\sum_im_ix_i$. Zhang and Yang \cite[Corollary~6.1]{ZhangYang2026} prove this when all $x_i$ lie in
-$(0,1)$. Two consequences follow for $\xi=\alpha M$ as in Theorem~\ref{thm:main}.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $n\ge2$, then $\xi\notin\Frac(\cP)$. So $\xi$ is transcendental, and the hypothesis that $\xi$ is
-irrational holds automatically. In particular, under this assumption $\mu(\Gamma(x))\le2q$ for every
-$x\in\Q\setminus\Z$ with reduced denominator $q$.
-\item For $1\le k<n$ the power $\xi^k$ does not lie in $\Frac(\cP)$. So $n$ is the least power of $\xi$ that is
-a quotient of periods.
-\end{enumerate}
-For (ii), $\xi$ has degree $n$ over $\Frac(\cP)$ and $\xi^n\in\Frac(\cP)$. If $\xi^k\in\Frac(\cP)$ with
-$1\le k<n$, then the minimal polynomial of $\xi$ would divide both $X^n-\xi^n$ and $X^k-\xi^k$. Their common
-roots are the numbers $\xi\zeta$ with $\zeta^{\gcd(k,n)}=1$, so the degree would be at most $\gcd(k,n)<n$.
+Theorem~\ref{thm:kz} was released with OpenAI's Lean formalization on 12 December 2026 \cite{OpenAIKZ}. On
+13 December 2026 Stander \cite[Theorem~1]{Stander2026} gave a paper proof that a Gamma monomial
+$\prod_i\Gamma(x_i)^{m_i}$ with $x_i\in\Q\setminus\Z_{\le0}$ and $m_i\in\Z$ has degree $n$ over
+$\Frac(\cP)$. Zhang and Yang \cite[Corollary~6.1]{ZhangYang2026} proved this for $x_i\in(0,1)$. Both
+arguments start from OpenAI's period orbit theorem \cite[Theorem~7.3]{OpenAIMono}. This is the degree
+statement of Lemma~\ref{lem:kzmono}, which we deduce from the Lean theorems.
 \end{remark}
-
-Remark~\ref{rem:conditional}(ii) compares $n$ with the fraction field of $\cP$, not with $F$. We do not use
-any inclusion between $F$ and $\Frac(\cP)$.
 
 \section{Algebraic elements over the field of curve periods}\label{sec:algebraic}
 
@@ -597,13 +743,16 @@ By Lemma~\ref{lem:gammaq}, $K_q=F(\Gamma(1/q))$ and $\Gamma(1/q)^q\in F$. So $[K
 $d$ of each $\xi\in K_q$ divides $[K_q:F]$. Proposition~\ref{prop:degree} gives the bound.
 \end{proof}
 
-For example $\Gamma(1/3)+\Gamma(1/4)$ lies in $K_{12}$. If it is irrational, then its irrationality exponent
-is at most $156$.
+For example $\Gamma(1/3)+\Gamma(1/4)$ lies in $K_{12}$. By Theorem~\ref{thm:kz}(iv) the numbers
+$\Gamma(1)=1$, $\Gamma(1/3)$ and $\Gamma(1/4)$ are linearly independent over $\Frac(\cP)$. So
+$\Gamma(1/3)+\Gamma(1/4)\notin\Frac(\cP)$, and this number is transcendental. Its irrationality exponent is
+at most $156$.
 
 \section*{Use of AI}
 The author posed the problem, directed the work and is responsible for the paper. The proofs and the text
 were produced with Claude Opus~5.5 and Claude Sonnet~5.5 (Anthropic), running in Claude Code. The paper rests on OpenAI's formal
-proof that irrational real curve periods have irrationality exponent $2$.
+proofs that irrational real curve periods have irrationality exponent $2$ and of the theorems on Gamma
+values modulo periods.
 
 \providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
 \providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
@@ -692,6 +841,15 @@ Yu.~V. Nesterenko, \emph{Modular functions and transcendence questions}, Sb.
   \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}
   and scope document
   \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md},
+  2026.
+
+\bibitem{OpenAIKZ}
+\bysame, \emph{Arithmetic tensor geometry, periods and transcendence: {L}ean
+  formalization of {K}ontsevich--{Z}agier periods and {G}amma values}, OpenAI
+  Math Release, released December 12, 2026, folder
+  \url{https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MumfordTate/KZ}
+  and file
+  \url{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean},
   2026.
 
 \bibitem{OpenAIPi2026}
