@@ -14,7 +14,7 @@ irrationality exponent exactly 2 (`OAI.NumberTheory.Transcendence.CurvePeriods.i
 [openai/math](https://github.com/openai/math)). Every number in papers 1 to 7 lies in this field: `G`, `L₋₃`,
 `ψ′(a/q)`, `π²`, `ζ(3)`, `ζ(5)` and `Li₂(a/b)` are iterated integrals on the projective line minus finitely many
 points. So every measure in papers 1 to 7 is superseded by μ = 2, and the tables below record what these papers
-proved before that theorem. Where papers 5 and 6 give the first proof that a number is irrational, that proof
+proved before that theorem. Where papers 2, 5 and 6 give the first proof that a number is irrational, that proof
 remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
