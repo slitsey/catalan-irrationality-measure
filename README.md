@@ -52,7 +52,7 @@ bound from other work that we know.
 
 ### 9. Reciprocal sums along integer quadratic orbits
 
-S. Litsey, *Irrationality exponents of reciprocal sums along integer quadratic orbits* (2026): LaTeX source and PDF
+S. Litsey, *Irrationality exponents of reciprocal sums along integer quadratic orbits* (2026, Hexagon 2612.04480): LaTeX source and PDF
 in [`paper-orbit-sums/`](paper-orbit-sums/) (`quadratic-orbit-sums-hexagon.tex` is the single-file version). This
 paper has no Lean proof. The Python scripts in [`paper-orbit-sums/anc/`](paper-orbit-sums/anc/) reproduce the
 finite exact computations that its proofs use as base cases, and their outputs are stored next to them.
