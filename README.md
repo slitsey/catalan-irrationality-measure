@@ -1,13 +1,29 @@
 # Irrationality measures for Catalan's constant, ζ(5), dilogarithms and related constants
 
-A Lean 4 formalization of the irrationality measures proved in seven papers. The irrationality exponent `μ(ξ)` of
+Nine papers on irrationality exponents, with a Lean 4 formalization of the measures of papers 1 to 7. The
+irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
 `L₋₃ = L(2, χ₋₃) = ∑_{k ≥ 0} (1/(3k+1)^2 − 1/(3k+2)^2)` the Calegari–Dimitrov–Tang constant.
 
-## Current results
+## OpenAI's theorem on curve periods
 
-The best bound that these papers prove for each constant. Papers 6 and 7 supersede every bound of papers 1 and 2.
+On 12 December 2026 OpenAI proved in Lean that every irrational real number in the field generated over the
+algebraic numbers by iterated integrals along paths with algebraic endpoints on smooth affine curves has
+irrationality exponent exactly 2 (`OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent` in
+[openai/math](https://github.com/openai/math)). Every number in papers 1 to 7 lies in this field: `G`, `L₋₃`,
+`ψ′(a/q)`, `π²`, `ζ(3)`, `ζ(5)` and `Li₂(a/b)` are iterated integrals on the projective line minus finitely many
+points. So every measure in papers 1 to 7 is superseded by μ = 2, and the tables below record what these papers
+proved before that theorem. Where papers 5 and 6 give the first proof that a number is irrational, that proof
+remains, and together with OpenAI's theorem it gives exponent 2 for that number.
+
+Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
+concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
+independent of it.
+
+## Results
+
+The best bound that papers 1 to 7 prove for each constant, all superseded by OpenAI's theorem above. Papers 6 and 7 supersede every bound of papers 1 and 2.
 The column *Lean* names the Lake project: the root project on Lean `v4.35.0-rc2`, or [`lean-4.37/`](lean-4.37/)
 on Lean `v4.37.0-rc1`. In the plane rows `u` and `v` are rationals, and `1 ≤ a ≤ 4`. The last column gives the best
 bound from other work that we know.
@@ -33,6 +49,43 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 9. Reciprocal sums along integer quadratic orbits
+
+S. Litsey, *Irrationality exponents of reciprocal sums along integer quadratic orbits* (2026): LaTeX source and PDF
+in [`paper-orbit-sums/`](paper-orbit-sums/) (`quadratic-orbit-sums-hexagon.tex` is the single-file version). This
+paper has no Lean proof. The Python scripts in [`paper-orbit-sums/anc/`](paper-orbit-sums/anc/) reproduce the
+finite exact computations that its proofs use as base cases, and their outputs are stored next to them.
+
+Let `T(x) = x² + bx + c` with integers `b, c`, and let `a` be an integer whose orbit under `T` avoids `0` and tends
+to infinity. The paper studies `S_T(a) = ∑_{n ≥ 0} 1/T^n(a)`, where `T^n` is the `n`-th iterate. Its rational
+approximations come from the continued fraction of the Laurent series `G_T(x) = ∑ 1/T^n(x)`, and the exponent is
+governed by the zeros of the Hankel determinants of `G_T`. The results:
+
+- `S_T(a)` is rational only for `T = x² − x + 1`, where it equals `1/(a − 1)`.
+- For every other `T`, `μ(S_T(a)) = 1 + ρ(T)`, where `ρ(T)` is the largest limiting ratio of consecutive orders
+  of nonzero Hankel determinants of `G_T`. It depends only on `T` and is rational.
+- The orbit of `0` is finite exactly when `c ∈ {0, −b − 1, −b, −1}` or `T = x² − 2`.
+
+| Number | μ | New | Other bound |
+|---|---|---|---|
+| `S_T(a)`, `T = x² − x` or `x² + x − 1` | `= 3` | known, recovered here | `= 3` (Duverney–Shiokawa) |
+| `S_T(a)`, `T = (x − 1)²` or `x² − x − 1` | `= 12/5` | exact exponent | none |
+| `S_T(a)`, `T = (x − 1)(x − 3)` | `= 48/23` | exact exponent | none |
+| `S_T(a)`, `T = (x − 1)(x + 2)` | `= 68/33` | exact exponent | none |
+| `S_T(a)`, every other `T` | `≤ 72/25` | uniform measure | finite measures for such series (Duverney 2001) |
+| `S_T(a)`, orbit of `0` infinite | `≤ 10752/4609 < 7/3` | uniform measure | finite measures for such series (Duverney 2001) |
+| `S_T(a)`, `T = x² + bx`, `b ≠ −1` | `= 2` | exact exponent | none |
+| `S_T(a)`, `T = (x − 1)(x + b + 1)`, `b ≥ 2` | `= 2` | exact exponent | none |
+| `S_T(a)`, an odd prime divides `b` and `c + 2` (e.g. `x² + 1`, `x² − 2`) | `= 2` | exact exponent | none |
+| `S_T(a)`, `T = x² + c`, every `c` | `= 2` | exact exponent, completing Krisman's cases | `= 2` for most `c` (Krisman) |
+| `S_T(a)`, a prime divides `b` and `c` | `= 2` | known | `= 2` (Krisman) |
+
+The paper conjectures `μ = 2` for every other `T`. The open cases are `(x − 1)(x + b + 1)` for `b = −3` and
+`b ≤ −5`, `x² + bx − 1` for `|b| ≥ 2`, where the conjecture is equivalent to the nonvanishing of every Hankel
+determinant, and the maps with infinite orbit of `0`.
+
+### Papers 3 to 8
 
 Each table lists the theorems of one paper. The column *New* says what the theorem adds: an **improved measure**
 for a number already known to be irrational and to have a measure, a **first measure** for a number known to be
@@ -199,6 +252,9 @@ its Lean formalization.
   (arXiv:2610.06838), so `ζ(3)/π⁴` is irrational. E. Leibtag, H. Barkan, R. Kalisch, S. Weinbaum, M. Shalyt and
   I. Kaminer gave another proof and proved μ(a ζ(3) + b π⁴) < 66.3 for all rationals a, b, not both zero
   (arXiv:2610.27799).
+- For reciprocal sums along quadratic orbits (paper 9), D. Duverney and I. Shiokawa proved exponent 3 for the sums
+  related to Cahen's constant (Monatsh. Math. 2020, doi:10.1007/s00605-019-01335-0), and S. Krisman proved exponent
+  2 when a prime divides `b` and `c`, among other cases (Hexagon preprint 2612.01211).
 
 ## What to read
 
@@ -687,7 +743,7 @@ ruby ../scripts/validate-formalization.rb formalization-moving-lowner.yaml
 
 ## Authorship and use of AI
 
-The mathematics, the Lean formalization, the certificate generators and the text were produced by AI systems at the request of the author, who posed the problems, directed the work and is responsible for it: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 and Claude Fable 5.2 (Anthropic), running in Claude Code, and GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra (OpenAI), running in Codex. The underlying irrationality proof for G and its Lean formalization are OpenAI's, as is the vendored code described above. The construction and irrationality proof for ζ(5) are Fauzan's, and the ported formalization of his construction is Firsching's. The determinants and the independence proof for `a ζ(3) + b π⁴` are Lai's. The determinant family for `Li₂` and its formalization are Tang's.
+The mathematics, the Lean formalization, the certificate generators and the text were produced by AI systems at the request of the author, who posed the problems, directed the work and is responsible for it: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 and Claude Fable 5.2 (Anthropic), running in Claude Code, and GPT-6.1 Sol, GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra (OpenAI), running in Codex. The underlying irrationality proof for G and its Lean formalization are OpenAI's, as is the vendored code described above. The construction and irrationality proof for ζ(5) are Fauzan's, and the ported formalization of his construction is Firsching's. The determinants and the independence proof for `a ζ(3) + b π⁴` are Lai's. The determinant family for `Li₂` and its formalization are Tang's.
 
 ## Submission
 

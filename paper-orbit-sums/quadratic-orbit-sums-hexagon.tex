@@ -1,0 +1,2858 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.2cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\usepackage{url}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Irrationality exponents of reciprocal sums along integer quadratic orbits},
+  pdfauthor={Sean Litsey},
+  pdfsubject={Diophantine approximation},
+  pdfkeywords={irrationality exponent, Hankel determinants, Pade approximation, continued fractions of Laurent series, quadratic orbits}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lift}[1]{#1^{\uparrow}}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\kk}{\Bbbk}
+
+\title[Reciprocal sums along integer quadratic orbits]{Irrationality exponents of reciprocal sums\\ along integer quadratic orbits}
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 11J82; Secondary 11J70, 41A21, 42C05, 37P05}
+\keywords{irrationality exponent, Hankel determinants, Pad\'e approximation, continued fractions of Laurent series, quadratic orbits}
+
+\begin{document}
+\begin{abstract}
+Let $T(x)=x^2+bx+c$ with $b,c\in\Z$, and let $a$ be an integer whose orbit
+under $T$ avoids $0$ and tends to infinity. We study the irrationality
+exponent of $S_T(a)=\sum_{n\ge0}1/T^{\circ n}(a)$. The sum is rational only
+for $T=x^2-x+1$. For every other $T$ we prove $\mu(S_T(a))=1+\rho(T)$. Here
+$\rho(T)$ is the largest limiting ratio of consecutive orders of non-zero
+Hankel determinants of the Laurent series $\sum_n1/T^{\circ n}(x)$. It
+depends only on $T$ and is rational. The exponent equals $3$ for $x^2-x$
+and $x^2+x-1$, $12/5$ for $(x-1)^2$ and $x^2-x-1$, $48/23$ for
+$(x-1)(x-3)$ and $68/33$ for $(x-1)(x+2)$. For every other $T$ it is at
+most $72/25$, and at most $10752/4609$ when the orbit of $0$ is infinite.
+The orbit of $0$ is finite exactly when $c\in\{0,-b-1,-b,-1\}$ or $T=x^2-2$,
+and the seven exceptional maps lie there. We prove $\mu=2$ for $x^2+bx$
+with $b\ne-1$, for $(x-1)(x+b+1)$ with $b\ge2$, for $x^2\pm1$, and whenever
+an odd prime divides $b$ and $c+2$. The rational approximations come from
+the continued fraction of the Laurent series. Its functional equation
+$F=1/x+F(T)$ turns one good approximation into a better one of about twice
+the degree. A symmetry of $T$ shows that every partial quotient of large
+degree arises in this way from an approximation of smaller degree.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Sums of reciprocals of rapidly growing integer sequences are a classical
+source of explicit irrational numbers. A natural family of such sequences
+consists of the orbits of a quadratic polynomial, $t_{n+1}=T(t_n)$. For Sylvester's
+sequence $2,3,7,43,\dots$, given by $T(x)=x^2-x+1$, the sum of the
+reciprocals telescopes to $1$. For $T(x)=x^2$ one obtains the numbers
+$\sum_ns^{-2^n}$. Kmo\v{s}ek~\cite{Kmosek} and Shallit~\cite{Shallit} showed
+that their continued fractions have bounded partial quotients. For
+$T(x)=x^2-2$ and the starting value $3$ one obtains the sum of the
+reciprocals of the Lucas numbers $L_{2^n}$, studied by
+Krisman~\cite{KrismanLucas}.
+
+How well such a number $\xi$ can be approximated by rationals is measured
+by its irrationality exponent $\mu(\xi)$. This is the supremum of the real
+numbers $\mu$ for which $|\xi-p/q|<q^{-\mu}$ has infinitely many solutions
+$p/q\in\Q$ with $q\ge1$. Every irrational number has $\mu(\xi)\ge2$. Exact
+values of $\mu$ for these sums are known in few cases. Duverney and
+Shiokawa~\cite{DuverneyShiokawa} proved $\mu=3$ for the reciprocal sum along
+$x^2+x-1$, a recurrence related to Cahen's constant. Krisman proved $\mu=2$
+for $T=x^2+bx+c$ whenever some prime divides both $b$ and
+$c$~\cite{KrismanOrbits}. In this
+paper we express the exponent for every quadratic map with integer
+coefficients through an invariant of the map alone. We compute it for six
+maps, where it exceeds $2$, and we bound it for all others.
+
+Let $b,c\in\Z$ and $T(x)=x^2+bx+c$. We write $T^{\circ n}$ for the $n$-th
+iterate, with $T^{\circ0}(x)=x$. An integer $a$ is \emph{admissible} for
+$T$ if $T^{\circ n}(a)\ne0$ for all $n\ge0$ and $|T^{\circ n}(a)|\to\infty$.
+For admissible $a$ the terms of
+\[
+S_T(a)=\sum_{n\ge0}\frac1{T^{\circ n}(a)}
+\]
+grow doubly exponentially, and the series converges very fast.
+
+Rational approximations to $S_T(a)$ are easy to write down. One sums the
+first $k$ terms exactly and replaces the tail by a rational function
+evaluated at the integer $T^{\circ k}(a)$. The tail is the value at
+$T^{\circ k}(a)$ of the Laurent series
+\[
+G_T(x)=\sum_{n\ge0}\frac1{T^{\circ n}(x)}=\sum_{k\ge1}g_kx^{-k}\in\Z[[x^{-1}]].
+\]
+So the natural rational functions to use are the Pad\'e approximants of
+$G_T$ at infinity, which are the convergents of its continued fraction. A
+convergent of denominator degree $e$ agrees with $G_T$ up to order $e+e'$,
+where $e'$ is the degree of the next convergent. When $e'$ is much larger
+than $e$, the convergent of degree $e$ is unusually good, and so are the
+rational approximations to $S_T(a)$ built from it. The degrees of the
+convergents are read off from the \emph{Hankel determinants} of $G_T$,
+\[
+H_e(T)=\det\bigl(g_{i+j+1}\bigr)_{0\le i,j<e},\qquad H_0(T)=1.
+\]
+An integer $e$ is the degree of a convergent exactly when $H_e(T)\ne0$
+(Lemma~\ref{lem:cf}). A run of vanishing Hankel determinants therefore
+means missing convergents, and a partial quotient of large degree. When
+$G_T$ is not a rational function, infinitely many $H_e(T)$ are non-zero,
+and we define
+\[
+\rho(T)=\limsup\frac{e'}{e},
+\]
+the $\limsup$ being taken over pairs $e<e'$ of consecutive integers with
+$H_e(T)\ne0$ and $H_{e'}(T)\ne0$. Thus $\rho(T)\ge1$, and $\rho(T)=1$ when
+the zero runs of $H_e(T)$ are short compared with $e$. Our first theorem
+says that this number determines the exponent.
+
+\begin{theorem}\label{thm:main}
+Let $T=x^2+bx+c$ with $b,c\in\Z$, and let $a$ be admissible for $T$.
+\begin{enumerate}
+\item The sum $S_T(a)$ is rational only for $T=x^2-x+1$. In that case
+$S_T(a)=1/(a-1)$.
+\item For every other $T$ the number $\rho(T)$ is rational, and
+\[
+\mu\bigl(S_T(a)\bigr)=1+\rho(T).
+\]
+The exponent $\mu(S_T(a))$ does not depend on $a$.
+\item The exponent takes the following values for six maps:
+\[
+\begin{array}{c|cccccc}
+T&x^2-x&x^2+x-1&(x-1)^2&x^2-x-1&(x-1)(x-3)&(x-1)(x+2)\\\hline
+\mu&3&3&12/5&12/5&48/23&68/33
+\end{array}
+\]
+For every other $T$ we have $\mu(S_T(a))\le72/25$.
+\end{enumerate}
+\end{theorem}
+
+For example $\mu(\tfrac13+\tfrac14+\tfrac19+\tfrac1{64}+\tfrac1{3969}+\cdots)=12/5$
+for the map $(x-1)^2$ and $a=3$. The exponent $3$ for $x^2-x$ and
+$x^2+x-1$ is due to Duverney and Shiokawa~\cite{DuverneyShiokawa}, and
+Theorem~\ref{thm:main} recovers it. The formula $\mu=1+\rho(T)$ is
+Theorem~\ref{thm:transfer}, and the six values are computed in
+Section~\ref{sec:six}.
+
+The seven special maps share one feature. The forward orbit of the
+critical point $0$ is finite. Our second theorem describes the maps with
+this property. It also shows that the exponent is uniformly close to $2$
+when the orbit of $0$ is infinite.
+
+\begin{theorem}\label{thm:orbit}
+Let $T=x^2+bx+c$ with $b,c\in\Z$.
+\begin{enumerate}
+\item The orbit $\{T^{\circ n}(0):n\ge0\}$ is finite exactly when $c=0$,
+$c=-b-1$, $c=-b$, $c=-1$ or $T=x^2-2$.
+\item If this orbit is infinite, then $\mu(S_T(a))\le10752/4609$ for every
+admissible $a$. Here $10752/4609<7/3$.
+\end{enumerate}
+\end{theorem}
+
+Indeed $x^2-x$ has $c=0$, the maps $x^2+x-1$ and $x^2-x-1$ have $c=-1$,
+the maps $(x-1)^2$, $(x-1)(x-3)$ and $(x-1)(x+2)$ have $c=-b-1$, and
+$x^2-x+1$ has $c=-b$. We believe that the exponent is $2$ in all other
+cases. The following theorem collects the cases we can prove.
+
+\begin{theorem}\label{thm:two}
+We have $\rho(T)=1$, and hence $\mu(S_T(a))=2$ for every admissible $a$, in
+each of the following cases.
+\begin{enumerate}
+\item $T=x^2+bx$ with $b\ne-1$. Here $H_e(T)\ne0$ for every $e$.
+\item $T=(x-1)(x+b+1)$ with $b\ge2$ or $b=0$. Here $H_e(T)\ne0$ for every
+$e$.
+\item Some prime divides $b$ and $c$. This is Krisman's
+theorem~\cite[Theorem~1.2]{KrismanOrbits}. It covers every map with $c=-b$
+other than $x^2+x-1$ and $x^2-x+1$.
+\item Some odd prime divides $b$ and $c+2$. This includes $x^2+1$ and
+$x^2-2$.
+\end{enumerate}
+\end{theorem}
+
+The case $b=0$ of the second item is the map $x^2-1$. Together with
+Krisman's results, Theorem~\ref{thm:two} completes the maps without linear
+term.
+
+\begin{corollary}\label{cor:allc}
+Let $c\in\Z$ and let $a$ be admissible for $T=x^2+c$. Then $S_T(a)$ is
+irrational and $\mu(S_T(a))=2$.
+\end{corollary}
+
+The cases $c=\pm1$ of Corollary~\ref{cor:allc} were left open by
+Krisman~\cite{KrismanOrbits}, who proved the cases $|c|\ge2$ and $c=0$.
+Our proof of them rests on two statements about Hankel determinants which
+may be of independent interest.
+
+\begin{theorem}\label{thm:minus}
+For every $e\ge0$ the number $(-1)^{e(e-1)/2}H_e(x^2-1)$ is the square of
+a non-zero integer.
+\end{theorem}
+
+\begin{theorem}\label{thm:plus}
+For every $e\ge0$ the integers $H_e(x^2-2)$ and $H_{e+1}(x^2-2)$ are
+coprime. So for every prime $p$ no two consecutive Hankel
+determinants of the reduction of $G_{x^2-2}$ modulo $p$ vanish.
+\end{theorem}
+
+Krisman proved that all $H_e(x^2-2)$ are odd~\cite[Lemma~1.5]{KrismanLucas}.
+He observed that $|H_e(x^2-2)|$ is a perfect square for $e\le120$ and left
+this unproved~\cite[Remark~3.2]{KrismanLucas}. It follows for every $e$
+from Corollary~\ref{cor:H2m} below. Conjecture~8.2
+of~\cite{KrismanOrbits} states that the reduction of $G_{x^2-2}$ modulo
+$3$, which is also the reduction of $G_{x^2+1}$, is badly approximable over
+$\F_3$. Theorem~\ref{thm:plus} proves this, and the same statement at every
+prime. His Conjecture~8.3 asserts that $G_{x^2\pm1}$ are badly
+approximable over $\Q$, together with Corollary~\ref{cor:allc} for
+$c=\pm1$. Both parts follow from Theorems~\ref{thm:minus}
+and~\ref{thm:plus}.
+
+\begin{conjecture}\label{conj:two}
+For every $T$ other than the seven maps of Theorem~\ref{thm:main} we have
+$\rho(T)=1$, and hence $\mu(S_T(a))=2$.
+\end{conjecture}
+
+The open cases are of three kinds. The first two are the families
+$(x-1)(x+b+1)$ with $b=-3$ or $b\le-5$, and $x^2+bx-1$ with $|b|\ge2$. We
+show in Theorem~\ref{thm:equiv} that in both families $\rho(T)=1$ holds if
+and only if every Hankel determinant is non-zero. The remaining maps of
+the finite-orbit classes are covered by Theorem~\ref{thm:two}. The third
+kind consists of all $T$ with infinite orbit of $0$. There Hankel
+determinants do vanish. For example $H_e(x^2+x+1)=0$ for every
+$e=3\cdot2^j$ (Proposition~\ref{prop:c1}), and in the computed range these
+are its only zeros. So the conjecture concerns the lengths of zero runs,
+not their absence. The numerical evidence is substantial.
+Consider the two families of Theorem~\ref{thm:equiv}, without the seven
+special maps. Every member with $|b|\le100$ has no Hankel zero up to order
+$65536$. Every member with $|b|\le1000$ has none up to order $8192$. For
+the $841$ maps with infinite orbit of $0$ and $|b|,|c|\le15$, the largest
+relative gap $(e'-e)/e$ between consecutive non-zero orders with
+$300\le e<e'\le500$ is $0.0052$. Section~\ref{sec:open} gives the details.
+
+\subsection*{Background}
+Van der Poorten and Shallit~\cite{vdPS} explained the continued fractions
+of the numbers $\sum_ns^{-2^n}$ by the folding lemma. Their bounded partial
+quotients give irrationality exponent $2$. Krisman attributes the
+transcendence of the reciprocal sums along quadratic orbits to a theorem of
+Becker~\cite{Becker} and its generalization by Duverney, Kurosawa and
+Shiokawa~\cite[Section~1.2]{KrismanOrbits}. The latter
+authors~\cite{DKS2019} single out the Sylvester map $x^2-x+1$, whose
+reciprocal sums are rational, in accordance with
+Theorem~\ref{thm:main}. Koizumi~\cite{Koizumi} studied the irrationality
+of reciprocal sums of sequences asymptotic to $\alpha^{2^n}$.
+
+Finite irrationality measures for fast converging series of this kind go
+back to Duverney~\cite[Theorem~3.2]{Duverney2001}. Duverney and
+Shiokawa~\cite{DuverneyShiokawa} studied a family of recurrences related to
+Cahen's constant, which contains the map $x^2+x-1$. They obtained $\mu=3$
+both for the reciprocal sum along $x^2+x-1$ and for the reciprocal sum of
+the same orbit shifted by $1$, which is the sum along $x^2-x$. Duverney,
+Kurosawa and Shiokawa~\cite{DKS} computed the irrationality exponent of
+fast converging series of rationals under a condition on the denominators.
+Krisman observes that this condition fails for $x^2+c$ with
+$c\ne0$~\cite[Section~1.2]{KrismanOrbits}.
+
+The approach through Hankel determinants goes back to Coons~\cite{Coons}.
+He proved that the sum of the reciprocals of the Fermat numbers has
+irrationality exponent $2$, using the link between Hankel determinants and
+Pad\'e approximation. Bugeaud, Han, Wen and Yao~\cite{BHWY} turned this
+into a general method for Mahler functions at inverse integers. Han's
+Hankel continued fractions~\cite{HanHCF} supply the Hankel determinants for
+many automatic series. Allouche, Peyri\`ere, Wen and Wen~\cite{APWW}
+studied the Hankel determinants of the Thue--Morse sequence.
+Badziahin~\cite{Badziahin} showed for a class of Mahler products that the
+irrationality exponent at integers equals $2$ exactly when the Laurent
+series is badly approximable. Han~\cite{HanStern} proved that the Hankel
+determinants of Stern's diatomic sequence do not vanish. He had to work
+modulo $4$, because reduction modulo $2$ does not suffice.
+
+Krisman first treated $T=x^2-2$, with an input modulo
+$2$~\cite{KrismanLucas}. In~\cite{KrismanOrbits} he proved a criterion, his
+Theorem~3.1. If $G_T$ is badly approximable over $\Q$, then $\mu=2$ at
+every integer of large modulus. It suffices that the reduction modulo one
+prime is badly approximable. If a prime divides $b$ and $c$, then
+$T\equiv x^2$ modulo that prime, and this gives his Theorem~1.2. The
+nearest precedent for exponents strictly between $2$ and $3$ is Krisman's
+study of products~\cite{KrismanProduct}. He proved that $\prod_n(1-1/x_n)$
+has exponent $12/5$ along the Sylvester map $x^2-x+1$, and that the
+analogous product has exponent $36/17$ along $x^2+x-1$. We have not found
+in the literature the exponents $12/5$, $48/23$ and $68/33$ for reciprocal
+sums, the formula $\mu=1+\rho(T)$, or the classification of
+Theorems~\ref{thm:main} and~\ref{thm:orbit}.
+
+Orthogonal polynomials for measures invariant under a polynomial map were
+studied by Barnsley, Geronimo and Harrington~\cite{BGH} and by Bessis and
+Moussa~\cite{BessisMoussa}. For such a measure and a quadratic map the
+orthogonal polynomials satisfy $P_{2n}=P_n(T)$. We use orthogonal
+polynomials of a moment functional that is not positive, and the
+Christoffel transformation. We refer to~\cite{Chihara,Zhedanov} for both.
+
+\subsection*{What is needed beyond the existing method}
+The method of~\cite{BHWY,KrismanOrbits} gives $\mu=2$ when the Laurent
+series is badly approximable, that is, when the partial quotients of its
+continued fraction have bounded degree. It gives no exact value when these
+degrees are unbounded. This is what happens for the six maps of
+Theorem~\ref{thm:main}. An exact exponent then needs two things. First,
+one must know all partial quotients of large degree, or equivalently all
+long runs of vanishing Hankel determinants. Second, one must bound the
+reduced denominators of the resulting rational approximations to $S_T(a)$
+from below as well as from above. The upper bounds of
+Theorems~\ref{thm:main} and~\ref{thm:orbit} need more. They require that
+long runs be excluded for all other $T$ at once.
+
+For the cases with $\mu=2$ a second difficulty appears. The arithmetic
+input of~\cite{KrismanOrbits} needs a prime modulo which $T$ becomes $x^2$.
+The variant used in Theorem~\ref{thm:two} needs a prime modulo which $T$
+becomes $x^2-2$. For $x^2-1$ no such prime exists, and for most maps
+neither exists. There one needs a direct handle on the Hankel determinants
+over $\Q$.
+
+\subsection*{New ideas}
+For a convergent of degree $d$ whose successor has degree $d'$ we call
+$\ell=d'-d$ its \emph{gap}. It is the degree of the next partial quotient.
+In this language $\rho(T)=\limsup(1+\ell/d)$, and the problem is to find
+the long gaps. The proofs rest on the following ideas.
+\begin{enumerate}
+\item \emph{Lifting approximations through the functional equation.} The
+series satisfies $G_T=1/x+G_T(T)$. So if a rational function $R$ is close
+to $G_T$, then $\lift R=1/x+R(T)$ is close to $1/x+G_T(T)=G_T$. Since $T$
+has degree $2$, the order of contact doubles. If $R$ agrees with $G_T$ up
+to order $L$, then $\lift R$ agrees up to order $2L$. The denominator
+degree roughly doubles as well. It becomes $2d+1-\delta$, where $d$ is the
+degree of $R$ and the defect $\delta\in\{0,1,2\}$ is read from the
+behavior of $R$ at $c=T(0)$ (Proposition~\ref{prop:lift}). A gap of length
+$1$ or $2$ can only lengthen under lifting when $\delta$ is positive, that
+is, when $R$ has a pole at $c$. Under repeated lifting the poles of $R$
+travel backwards along the orbit of $0$.
+\item \emph{Descent by reflection.} The reflection $x\mapsto-b-x$ exchanges
+the two roots of $T(y)=t$. So it fixes $T$, and every function of $T$ is
+invariant under it. The series $G_T-1/x=G_T(T)$ is such a function. A
+convergent whose gap has length at least $2$ approximates $G_T$ so well
+that it inherits this symmetry up to the term $1/x$. It is then the lift of
+an approximation of about half its degree
+(Proposition~\ref{prop:descent}). Repeating this, every long gap descends
+to one of finitely many convergents of small degree. This makes $\rho(T)$
+an explicit maximum over finitely many lift sequences, and it shows that
+$\rho(T)$ is rational.
+\item \emph{Two-sided transference.} Specializing the lifted approximations
+at the integers of the orbit of $a$ gives the lower bound
+$\mu\ge1+\rho(T)$. The upper bound needs a lower bound for reduced
+denominators, since the fractions may reduce. We obtain it by comparison
+with the approximation built from the next convergent at the same depth
+(Theorem~\ref{thm:transfer}).
+\item \emph{Pole accounting on the orbit of $0$.} When the orbit of $0$ is
+infinite, a rational function of degree $m$ has a pole at no more than $m$
+of its points. So at most $m$ defects of a lift sequence are positive.
+When the orbit is finite, the defects are eventually periodic, and three
+consecutive maximal defects are impossible outside the seven maps.
+Together with closed forms for a few determinants of low order, this gives
+the uniform bounds of Theorems~\ref{thm:main} and~\ref{thm:orbit}.
+\item \emph{Splitting the moment functional.} Every polynomial can be
+written uniquely as $U(T)+xV(T)$. In these coordinates the functional
+equation turns the bilinear form with Gram matrix $(g_{i+j+1})$ into a
+rank-one perturbation of a tensor product of the same form at half the
+size. This gives closed recursions for the Hankel determinants and for the
+reproducing kernels at the points of a finite orbit of $0$. We use them
+for $x^2+bx$, for $(x-1)(x+b+1)$ with $b\ge2$, and for $x^2-1$.
+\item \emph{Bordered Hankel determinants.} For $x^2-2$ the argument has to
+work modulo every prime, where orthogonal polynomials may fail to exist.
+We therefore border the Hankel matrix by evaluations at the points of the
+orbit of $0$. A doubling identity, valid over every field, turns these
+determinants into four integer sequences with a stable system of
+coprimality relations.
+\end{enumerate}
+
+The mechanism behind the classification can be summarized as follows.
+Substituting an approximation into $F=1/x+F(T)$ doubles its error order. It
+roughly doubles its degree, and it loses one or two degrees when the
+approximation has a pole at $T(0)$. A gap of positive relative length
+needs such losses again and again. Each loss uses a pole that has
+travelled backwards along the orbit of $0$ to the point $c$. When the orbit
+of $0$ is infinite, the poles are used up. When it is finite, they can
+return, and the seven special maps are exactly those where they return
+often enough.
+
+\subsection*{Organization and notation}
+Section~\ref{sec:hankel} recalls the link between Hankel determinants and
+continued fractions. Section~\ref{sec:lift} proves the lifting and descent
+statements, and Section~\ref{sec:transfer} the transference theorem.
+Section~\ref{sec:orbit} treats rationality, the orbit of $0$ and the
+rationality of $\rho(T)$. Section~\ref{sec:bounds} proves the uniform upper
+bounds, and Section~\ref{sec:six} the six exact exponents.
+Sections~\ref{sec:split}, \ref{sec:minus} and~\ref{sec:plus} prove that
+$\rho(T)=1$ in the cases of Theorem~\ref{thm:two}.
+Section~\ref{sec:proofs} assembles the proofs of the theorems above, and
+Section~\ref{sec:open} discusses the open cases.
+
+Several proofs use finite exact computations as base cases. They are
+reproduced by short Python scripts, available in the folder
+\texttt{paper-orbit-sums/anc} of the repository
+\url{https://github.com/slitsey/catalan-irrationality-measure}. The script
+\texttt{base\_tables.py} reproduces the tables of Section~\ref{sec:six}.
+The scripts in the subfolder \texttt{infinite\_orbit} reproduce the
+polynomial identities and eliminations of Section~\ref{sec:bounds}. The
+scripts \texttt{check\_minus1.py}, \texttt{hankel\_doubling.py} and
+\texttt{check\_chebyshev.py} compare the identities of
+Sections~\ref{sec:minus} and~\ref{sec:plus} with direct determinants. All
+scripts use exact integer or rational arithmetic, and their outputs are
+stored next to them.
+
+Throughout, $T=x^2+bx+c$ with $b,c$ in a field $\kk$, usually $\Q$, and
+$G=G_T$ with coefficients $g_k$. For a polynomial $P$ in one variable,
+$P(T)$ means $P(T(x))$. The order $\ord f$ of a Laurent series
+$f\in\kk((x^{-1}))$ is the least $j$ such that $x^{-j}$ occurs in $f$,
+with $\ord0=+\infty$. A rational function is strictly proper if it
+vanishes at infinity.
+
+\section{Hankel determinants and continued fractions}\label{sec:hankel}
+
+This section collects the facts about Laurent series that the rest of the
+paper uses. They are standard, and we include short proofs. We first record
+that $G_T$ has integer coefficients and satisfies the functional equation
+on which everything else rests. We then recall how the convergents of a
+Laurent series are tied to its Hankel determinants. Finally we rewrite the
+functional equation as an identity for the linear form attached to $G_T$.
+This last form is the one used in the determinant computations of
+Sections~\ref{sec:bounds} to~\ref{sec:plus}.
+
+\begin{lemma}\label{lem:coef}
+The coefficients $g_k$ of $G_T$ are polynomials in $b$ and $c$ with integer
+coefficients, and $G_T(x)=1/x+G_T(T(x))$. The first five coefficients are
+\[
+g_1=1,\quad g_2=1,\quad g_3=-b,\quad g_4=b^2-c+1,\quad g_5=-b^3+2bc-2b .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $u=1/x$. By induction on $n$ we have $T^{\circ n}(x)=x^{2^n}\Phi_n(u)$
+with $\Phi_n\in\Z[b,c][u]$ and $\Phi_n(0)=1$. Indeed
+$\Phi_{n+1}=\Phi_n^2+bu^{2^n}\Phi_n+cu^{2^{n+1}}$. Hence $1/T^{\circ n}(x)$ is
+$u^{2^n}$ times a power series in $u$ with coefficients in $\Z[b,c]$. The
+sum over $n$ converges $u$-adically. The functional equation holds because
+$G_T(T(x))=\sum_{n\ge1}1/T^{\circ n}(x)$. The listed coefficients follow by
+expanding the terms $n=0,1,2$.
+\end{proof}
+
+Let $\kk$ be a field and $f=\sum_{k\ge1}f_kx^{-k}\in x^{-1}\kk[[x^{-1}]]$,
+with Hankel determinants $H_e(f)=\det(f_{i+j+1})_{0\le i,j<e}$ and
+$H_0(f)=1$. The continued fraction of $f$ is obtained by repeatedly taking
+the polynomial part and inverting the remainder. Its partial quotients are
+polynomials of degree at least $1$. Let $P_i/Q_i$ be the convergents,
+starting with $P_0/Q_0=0/1$, and let $e_i=\deg Q_i$. Then $e_0=0$ and
+$e_{i+1}-e_i$ is the degree of the next partial quotient. If $f$ is
+rational the expansion stops, and we then put $e_{i+1}=\infty$ after the
+last convergent. The following lemma says that the convergents are the
+best approximations of their degree, and that they are detected by the
+non-vanishing of Hankel determinants.
+
+\begin{lemma}\label{lem:cf}
+Let $f$ be as above, with convergents $P_i/Q_i$ of degrees $e_i$.
+\begin{enumerate}
+\item For every $i$ we have $\ord(Q_if-P_i)=e_{i+1}$, so that
+$\ord(f-P_i/Q_i)=e_i+e_{i+1}$.
+\item A reduced fraction $P/Q$ with $\deg Q=d$ and $\ord(f-P/Q)>2d$ is a
+convergent.
+\item For $e\ge0$ we have $H_e(f)\ne0$ if and only if $e$ is one of the
+degrees $e_i$.
+\item The series $f$ is rational if and only if $H_e(f)=0$ for all large
+$e$. If every $\ell$ consecutive integers contain some $e$ with
+$H_e(f)\ne0$, then $f$ is not rational and all its partial quotients have
+degree at most $\ell$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The matrices $\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ of
+the partial quotients give $Q_iP_{i-1}-P_iQ_{i-1}=\pm1$. Let $z$ be the
+complete quotient of index $i+1$, a Laurent series of degree
+$e_{i+1}-e_i$. Then $f=(zP_i+P_{i-1})/(zQ_i+Q_{i-1})$ and
+$Q_if-P_i=\pm1/(zQ_i+Q_{i-1})$. The denominator has degree $e_{i+1}$.
+
+(2) Let $i$ be the largest index with $e_i\le d$, so that $e_{i+1}>d$. If
+$P/Q\ne P_i/Q_i$, the difference $(PQ_i-P_iQ)/(QQ_i)$ has order at most
+$d+e_i$. Both $f-P/Q$ and $f-P_i/Q_i$ have order larger than $d+e_i$, a
+contradiction.
+
+(3) The coefficient of $x^{-j-1}$ in $qf$ is $\sum_kq_kf_{k+j+1}$ for
+$q=\sum_kq_kx^k$. So $H_e(f)=0$ exactly when some non-zero $q$ of degree
+less than $e$ satisfies $\ord(qf-p)\ge e+1$, where $p$ is the polynomial
+part of $qf$. If $e_i<e<e_{i+1}$, the pair $(P_i,Q_i)$ is such a pair by
+(1). Let $e=e_i\ge1$ and suppose $(p,q)$ is such a pair. The polynomial
+$pQ_{i-1}-qP_{i-1}=q(Q_{i-1}f-P_{i-1})-Q_{i-1}(qf-p)$ has positive order,
+so it vanishes. As $P_{i-1}$ and $Q_{i-1}$ are coprime, $(p,q)=t\,(P_{i-1},Q_{i-1})$
+for a non-zero polynomial $t$. Then $\ord(qf-p)=e_i-\deg t\le e$, a
+contradiction.
+
+(4) This follows from (3).
+\end{proof}
+
+When $G_T$ is not rational, Lemma~\ref{lem:cf} identifies the integers
+$e$ with $H_e(T)\ne0$ with the degrees of the convergents of $G_T$. For a
+convergent of degree $d$ with successor degree $d'$ we call $\ell=d'-d$ its
+\emph{gap} and $L=d+d'=2d+\ell$ its \emph{error order}. The gap is the
+degree of the next partial quotient, and the error order is the order of
+$G_T$ minus the convergent, by part~(1). Thus
+\[
+\rho(T)=\limsup_{d\to\infty}\Bigl(1+\frac{\ell}{d}\Bigr),
+\]
+where $d$ runs over the convergent degrees of $G_T$. A convergent of degree
+$d$ is unique when it exists, by part~(2).
+
+\subsection*{The moment functional}
+The Hankel matrix of $G_T$ is the Gram matrix of a bilinear form on
+polynomials. Writing the functional equation in terms of this form lets us
+compare Hankel matrices of size about $2n$ with those of size $n$. This is
+the source of all the determinant identities in this paper.
+
+From now on $G=G_T$. Let $\LL$ be the linear form on $\kk[x]$ defined by
+\[
+\LL(F)=\text{the coefficient of }x^{-1}\text{ in }F(x)G(x),
+\]
+so that $\LL(x^k)=g_{k+1}$. We use the same letter for the linear form on
+$\kk[y]$ with $\LL(y^k)=g_{k+1}$. The bilinear form
+$\langle F_1,F_2\rangle=\LL(F_1F_2)$ has Gram matrix
+$(g_{i+j+1})_{0\le i,j<e}$ in the basis $1,x,\dots,x^{e-1}$, and its
+determinant is $H_e(T)$.
+
+The polynomials $T^k$ and $xT^k$ are monic of degrees $2k$ and $2k+1$.
+Hence every $F\in\kk[x]$ can be written uniquely as $F=U(T)+xV(T)$ with
+$U,V\in\kk[y]$. We have $\deg F<2n$ if and only if $\deg U\le n-1$ and
+$\deg V\le n-1$, and $\deg F\le2n$ if and only if $\deg U\le n$ and $\deg
+V\le n-1$. The functional equation of $G$ takes the following form.
+
+\begin{lemma}\label{lem:split}
+For all $U,V\in\kk[y]$,
+\begin{equation}\label{eq:split}
+\LL\bigl(U(T)+xV(T)\bigr)=U(c)+\LL(V).
+\end{equation}
+Consequently, for $F_i=U_i(T)+xV_i(T)$,
+\begin{equation}\label{eq:gram}
+\langle F_1,F_2\rangle=U_1(c)U_2(c)+\LL\bigl(U_1V_2+U_2V_1-bV_1V_2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $F=U(T)+xV(T)$. By Lemma~\ref{lem:coef},
+$FG=F/x+U(T)G(T)+xV(T)G(T)$. The coefficient of $x^{-1}$ in $F/x$ is
+$F(0)=U(T(0))=U(c)$. For $j\ge0$ the series $T^j$ is a polynomial, and
+for $j\le-1$ it has order $-2j\ge2$. So $U(T)G(T)$ has no term in $x^{-1}$. The series $xT^j$ is a polynomial
+for $j\ge0$, has order $-2j-1\ge3$ for $j\le-2$, and equals
+$x^{-1}+O(x^{-2})$ for $j=-1$. So $xV(T)G(T)$ contributes the coefficient of
+$y^{-1}$ in $V(y)G(y)$, which is $\LL(V)$. For~\eqref{eq:gram}, use $x^2=T-c-bx$ to write
+\[
+F_1F_2=\bigl(U_1U_2+(y-c)V_1V_2\bigr)(T)+x\bigl(U_1V_2+U_2V_1-bV_1V_2\bigr)(T),
+\]
+and apply~\eqref{eq:split}.
+\end{proof}
+
+We shall often need to know whether a convergent has a pole at a given
+point, above all at $c=T(0)$. This is decided by a Hankel matrix bordered
+by one row of powers of the point. For a point $z\in\kk$ and $N\ge1$ let
+$D(N,z)$ be the determinant of the
+$N\times N$ matrix whose first $N-1$ rows are $(g_{i+j+1})_{0\le i<N}$ for
+$0\le j<N-1$, and whose last row is $(1,z,\dots,z^{N-1})$.
+
+\begin{lemma}\label{lem:border}
+Let $d\ge0$ with $H_d(T)\ne0$. The monic polynomial $Q_d$ of degree $d$
+with $\LL(x^jQ_d)=0$ for $0\le j<d$ exists, and $D(d+1,z)=H_d(T)\,Q_d(z)$.
+If $d$ is a convergent degree, $Q_d$ is the denominator of the convergent
+of degree $d$. This convergent has a pole at $z$ if and only if
+$D(d+1,z)=0$.
+\end{lemma}
+
+\begin{proof}
+Expanding along the last row shows that $z\mapsto D(d+1,z)$ is a
+polynomial of degree at most $d$ with coefficient $H_d(T)$ in degree $d$.
+Replacing the last row by the row $j<d$ gives a matrix with two equal
+rows, so $\LL(x^jD(d+1,x))=0$. Uniqueness of $Q_d$ follows from
+$H_d(T)\ne0$. For the convergent of degree $d=e_i$ we have
+$\ord(Q_iG-P_i)=e_{i+1}\ge d+1$, so $\LL(x^jQ_i)=0$ for $j<d$. Since $P_i$
+and $Q_i$ are coprime, the poles are the zeros of $Q_i$.
+\end{proof}
+
+\section{Lifting and descent}\label{sec:lift}
+
+This section explains where the long gaps of $G_T$ come from. The
+functional equation $G=1/x+G(T)$ gives a way to build new approximations
+from old ones. If a rational function $R$ is close to $G$, then
+$1/x+R(T)$ is close to $1/x+G(T)=G$. Composition with $T$ doubles orders
+at infinity, so the new function is twice as close. We first compute
+exactly how its degree and its poles depend on $R$
+(Proposition~\ref{prop:lift}). We then prove a converse. A convergent with
+a gap of length at least $2$ is always obtained in this way from an
+approximation of about half its degree (Proposition~\ref{prop:descent}).
+Following this descent to the bottom reduces the study of $\rho(T)$ to
+finitely many sequences of lifts (Proposition~\ref{prop:terminal}).
+
+In this section $b,c\in\Z$, we work over $\Q$, and $G=G_T$ is not rational.
+For a strictly proper rational function $R$ we write $R=P/Q$ in lowest
+terms with $Q$ monic, call $\deg Q$ the degree of $R$, and put
+$L(R)=\ord(G-R)$. We define the \emph{lift}
+\[
+\lift R(x)=\frac1x+R\bigl(T(x)\bigr).
+\]
+By Lemma~\ref{lem:coef}, $G-\lift R=(G-R)\circ T$, and so
+$L(\lift R)=2L(R)$. The lift of $G$ is $G$ itself. At a point
+$z\in\overline\Q$, a rational function is either regular, or has a simple
+pole with a non-zero residue, or has a pole of order at least $2$. We call
+this its local behavior at $z$.
+
+The degree of $\lift R$ is at most $2d+1$, where $d$ is the degree of $R$.
+It is smaller when the numerator and the denominator of $\lift R$ share a
+factor $x$. This happens exactly when $R$ has a pole at $c=T(0)$, so that
+$R(T)$ and $1/x$ both have a pole at $0$. The next proposition measures this loss of degree, which we call the
+defect, and records how lifting moves the poles of $R$.
+
+\begin{proposition}\label{prop:lift}
+Let $R$ be strictly proper of degree $d$. Define $\delta(R)\in\{0,1,2\}$ by
+$\delta(R)=0$ if $R$ is regular at $c$, by $\delta(R)=2$ if $b\ne0$ and $R$
+has a simple pole at $c$ with residue $-b$, and by $\delta(R)=1$ otherwise.
+\begin{enumerate}
+\item The lift $\lift R$ is strictly proper of degree $2d+1-\delta(R)$.
+\item Let $z\ne0$. If $R$ is regular at $T(z)$, so is $\lift R$ at $z$. Let
+$T'(z)\ne0$ and let $R$ have a pole of order $k$ at $T(z)$. Then $\lift R$
+has a pole of order $k$ at $z$. For $k=1$ its residue is that of $R$
+divided by $T'(z)$. If $T'(z)=0$ and $R$ has a pole at $T(z)$, then $\lift R$ has a
+pole of order at least $2$ at $z$.
+\item Suppose $b\ne0$. If $R$ is regular at $c$, then $\lift R$ has a
+simple pole at $0$ with residue $1$. If $R$ has a pole of order $k\ge2$ at
+$c$, so has $\lift R$ at $0$. If $R$ has a simple pole at $c$ with residue
+$r$, then $\lift R$ has a simple pole at $0$ with residue $1+r/b$ when
+$r\ne-b$, and is regular at $0$ when $r=-b$. If $b=0$ and $R$ has a pole
+at $c$, then $\lift R$ has a pole of order at least $2$ at $0$.
+\item Let $L=L(R)$ and $d^\uparrow=2d+1-\delta(R)$. If $2L>2d^\uparrow$, then
+$\lift R$ is the convergent of degree $d^\uparrow$, with gap
+$2L-2d^\uparrow$. If $2L\le2d^\uparrow$, then $\lift R$ is not a
+convergent. If $R$ is a convergent with gap $\ell$, then
+$\lift R$ is a convergent if and only if $2\ell-2+2\delta(R)>0$, and this
+number is then its gap.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We have $\lift R=(Q(T)+xP(T))/(xQ(T))$, and $xQ(T)$ is monic of degree
+$2d+1$. Let $z\ne0$ be a root of $Q(T)$. Then $P(T(z))\ne0$ because $P$
+and $Q$ are coprime, so the numerator equals $zP(T(z))\ne0$ at $z$. Hence
+numerator and denominator can only share powers of $x$, and $\delta(R)$ must
+be the number of factors $x$ that cancel. The numerator vanishes at $0$
+exactly when $Q(c)=0$. This proves~(1) when $R$ is regular at $c$, with
+no cancellation.
+
+Near $x=0$ we have $T(x)-c=x(x+b)$. If $R$ has a pole of order $k$ at $c$,
+then $R(T(x))$ has a pole of order $k$ at $0$ when $b\ne0$, and of order
+$2k$ when $b=0$. If this order is at least $2$, adding $1/x$ does not
+change it. The denominator $xQ(T)$ vanishes to order one more, so exactly
+one factor $x$ cancels. If $b\ne0$ and $k=1$ with residue $r$, then
+$R(T(x))=r/(bx)+O(1)$ and $\lift R=(1+r/b)/x+O(1)$. One factor $x$ cancels
+if $r\ne-b$ and two cancel if $r=-b$. This proves~(1) and~(3). Part~(2)
+is the local behavior of a composition with a polynomial, since $1/x$ is
+regular at $z\ne0$.
+
+For~(4), Lemma~\ref{lem:cf}(2) shows that $\lift R$ is a convergent when
+$2L>2d^\uparrow$, and Lemma~\ref{lem:cf}(1) gives its successor degree
+$2L-d^\uparrow$. A convergent of degree $d^\uparrow$ has error order larger
+than $2d^\uparrow$, which proves the converse. If $R$ is a convergent,
+then $L=2d+\ell$ and $2L-2d^\uparrow=2\ell-2+2\delta(R)$.
+\end{proof}
+
+By part~(4), a gap of length $1$ or $2$ can only lengthen under lifting
+when $R$ has a pole at $c$. We now show that lifting is the only source of
+gaps of length at least $2$. The idea is a symmetry. The reflection
+$\iota(x)=-b-x$ exchanges the two roots of $T(y)=t$, so $T\circ\iota=T$.
+Every function of $T$ is invariant under $\iota$, and in particular so is
+$G-1/x=G(T)$. A convergent $R$ with gap at least $2$ agrees with $G$ to such
+a high order that $R-1/x$ must be invariant as well. By Galois theory for
+the quadratic extension $\Q(x)/\Q(T)$, it is then a function of $T$, and
+$R$ is a lift.
+
+\begin{proposition}\label{prop:descent}
+Let $R$ be a convergent of degree $d$ with gap $\ell\ge2$ and error order
+$L$. Then $L$ is even, and $R=\lift{\widetilde R}$ for a strictly proper rational
+function $\widetilde R$ with $L(\widetilde R)=L/2$. Let $m$ be the degree of $\widetilde R$. Then
+$d=2m+1-\delta(\widetilde R)$, and the following holds.
+\begin{enumerate}
+\item If $\ell\ge3$, or if $\ell=2$ and $\delta(\widetilde R)\le1$, then $\widetilde R$ is a
+convergent and $m<d$.
+\item If $\ell=2$ and $\delta(\widetilde R)=2$, then $m=(d+1)/2$, $L(\widetilde R)=2m$, and $\widetilde R$
+is not a convergent.
+\end{enumerate}
+Every gap of length at least $3$ has even length.
+\end{proposition}
+
+\begin{proof}
+Let $\iota(x)=-b-x$. Then $T\circ\iota=T$. Put $\Psi=R-1/x$. Since
+$G-1/x=G\circ T$ is invariant under $\iota$,
+\[
+\Psi-\Psi\circ\iota=(R-G)-(R-G)\circ\iota .
+\]
+The right side has order at least $L$, because $\iota(x)=-x+O(1)$. The
+left side is a rational function whose denominator divides
+$xQ(x)\,\iota(x)Q(\iota(x))$, of degree $2d+2$. A non-zero rational
+function with denominator of degree at most $2d+2$ has order at most
+$2d+2$. If $\ell\ge3$, then $L\ge2d+3$ and the difference vanishes. If
+$\ell=2$, then $L=2d+2$ is even. Writing $R-G=\alpha x^{-L}+O(x^{-L-1})$, we
+get $(R-G)\circ\iota=\alpha x^{-L}+O(x^{-L-1})$, so the difference has
+order at least $L+1$ and vanishes again. Thus $\Psi=\Psi\circ\iota$.
+
+The field $\Q(x)$ has degree $2$ over $\Q(T)$, and $\iota$ is the
+non-trivial automorphism over $\Q(T)$, since it exchanges the two roots of
+$y^2+by+c-T$. So $\Psi=\widetilde R(T)$ for some $\widetilde R\in\Q(y)$. As $\Psi$ vanishes at
+infinity, $\widetilde R$ is strictly proper, and $R=\lift{\widetilde R}$. From
+$G-R=(G-\widetilde R)\circ T$ we get $L=2L(\widetilde R)$, so $L$ is even. Proposition~\ref{prop:lift}
+gives $d=2m+1-\delta(\widetilde R)$.
+
+If $\ell\ge3$, then $L(\widetilde R)=d+\ell/2>d+1\ge2m$, so $\widetilde R$ is a convergent by
+Lemma~\ref{lem:cf}(2). If $\ell=2$ and $\delta(\widetilde R)\le1$, then
+$L(\widetilde R)=d+1=2m+2-\delta(\widetilde R)>2m$, and again $\widetilde R$ is a convergent. In both cases
+$d\ge2m-1$, so $m<d$ when $m\ge2$. If $m=1$ and $d=1$, then $\widetilde R$ and $R$
+would both be the convergent of degree $1$, which is impossible since
+$L(\widetilde R)=L/2\ne L$. If $m=0$, then $\widetilde R=0$ and $d=1$. This proves~(1). If
+$\ell=2$ and $\delta(\widetilde R)=2$, then $d=2m-1$ and $L(\widetilde R)=d+1=2m$. A convergent
+of degree $m$ has error order larger than $2m$, which proves~(2).
+\end{proof}
+
+Lifting can be repeated as long as the result is a convergent. The
+degrees, gaps and error orders along such a sequence then obey a simple
+recursion, which we now record. We call the maximal sequence
+$R_0,R_1=\lift{R_0},R_2=\lift{R_1},\dots$ of
+convergents starting at a convergent $R_0$ the \emph{lift sequence} of $R_0$. We
+write $d_k$, $\ell_k$, $L_k$ for the degree, gap and error order of $R_k$,
+and $\delta_k=\delta(R_k)$. By Proposition~\ref{prop:lift},
+\begin{equation}\label{eq:chainrec}
+d_{k+1}=2d_k+1-\delta_k,\qquad \ell_{k+1}=2\ell_k-2+2\delta_k,\qquad L_k=2^kL_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:chain}
+Consider the lift sequence of a convergent of degree $m=d_0$ with gap $\ell_0$.
+\begin{enumerate}
+\item For every $k$ in the lift sequence,
+$d_k+1=2^k\bigl(m+1-\sum_{i<k}2^{-i-1}\delta_i\bigr)$. Hence
+$d_k\ge2^k(m-1)+1$ and $d_k\le2^k(m+1)-1$.
+\item If $m\ge2$, then $\ell_k/d_k<(\ell_0+2)/(m-1)$ for every $k$.
+\item If the lift sequence is infinite, then $d_k\to\infty$, the limit
+$\lambda=\lim_k2^{-k}d_k=m+1-\sum_{i\ge0}2^{-i-1}\delta_i$ is positive, and
+$\ell_k/d_k\to L_0/\lambda-2$.
+\item If $\ell_0\ge3$, the lift sequence is infinite and $\ell_k-2\ge2^k(\ell_0-2)$.
+Hence $\rho(T)\ge1+(\ell_0-2)/(m+1)>1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from~\eqref{eq:chainrec} by induction, since
+$0\le\delta_i\le2$. Part~(2) follows from $\ell_k=2^kL_0-2d_k$ and
+$d_k\ge2^k(m-1)+1$, since $L_0-2(m-1)=\ell_0+2$. For~(3), a degree $d_k\ge2$
+gives $d_{k+1}\ge2d_k-1>d_k$. A degree $d_k=1$ followed by $d_{k+1}=1$
+would make $R_{k+1}=R_k$ by uniqueness, which contradicts
+$L_{k+1}=2L_k$. So the degrees eventually exceed $1$ and then increase
+strictly. Applying~(1) from a member of degree at least $2$ shows
+$\lambda>0$. The limit of $\ell_k/d_k=2^kL_0/d_k-2$ follows. For~(4), the
+recursion gives $\ell_{k+1}-2\ge2(\ell_k-2)$. So the gaps stay positive and
+the lift sequence is infinite. With~(1), $\ell_k/d_k\ge(2^k(\ell_0-2)+2)/(2^k(m+1))$.
+\end{proof}
+
+Part~(2) shows that a lift sequence starting at a convergent of large
+degree never has relatively long gaps. Long gaps must therefore come from
+lift sequences that start low. To make this precise we follow the descent
+of Proposition~\ref{prop:descent} until it stops. A convergent is
+\emph{terminal} if its gap is $1$, or if its gap is $2$ and the function
+$\widetilde R$ of Proposition~\ref{prop:descent} is not a convergent.
+
+\begin{proposition}\label{prop:terminal}
+Let $G=G_T$ be as in this section.
+\begin{enumerate}
+\item Every convergent of $G$ lies on the lift sequence of a terminal convergent.
+\item Let $\bar d\ge3$, and let $v$ be the supremum of the limits
+$L_0/\lambda-2$ over the infinite lift sequences of terminal convergents of degree
+less than $\bar d$, with $v=0$ if there are none. Then each of these limits is
+at most $\rho(T)-1$, and
+\[
+\rho(T)-1\le\max\Bigl(\frac4{\bar d-1},\,v\Bigr).
+\]
+\item The number $\rho(T)$ is finite. We have $\rho(T)=1$ if and only if
+every gap of $G$ has length at most $2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A convergent with gap at least $2$ that is not terminal is the lift of
+a convergent of smaller degree, by Proposition~\ref{prop:descent}. Repeat
+until a terminal convergent is reached. Each step stays within one lift sequence.
+
+(2) The first claim holds because the gaps of a lift sequence are gaps of $G$.
+Suppose $\rho(T)-1>\max(4/(\bar d-1),v)$ and choose $\zeta$ strictly between
+these numbers. Then infinitely many convergents have $\ell\ge\zeta d$. By
+(1) each lies on the lift sequence of a terminal convergent of some degree $m$. If
+$m\ge \bar d$, then $m\ge2$ and the gap $\ell_0\le2$ of the terminal convergent
+give $\ell/d<4/(m-1)<\zeta$ by Lemma~\ref{lem:chain}(2). So $m<\bar d$. There is
+at most one convergent of each degree, so one terminal convergent of degree
+less than $\bar d$ carries infinitely many of these convergents on its lift sequence.
+Its lift sequence is infinite, and its limit is at least $\zeta>v$. This is a
+contradiction.
+
+(3) Take $\bar d=3$ in (2). There are at most three terminal convergents of
+degree less than $3$, and each infinite lift sequence has a finite limit. If some
+gap has length at least $3$, Lemma~\ref{lem:chain}(4) gives $\rho(T)>1$.
+If all gaps have length at most $2$, then $\ell/d\to0$.
+\end{proof}
+
+So $\rho(T)$ is governed by the limits of finitely many lift sequences. We
+end the section by translating these limits into exponents. For a lift
+sequence with infinitely many members the number
+\[
+1+\Bigl(\frac{L_0}{\lambda}-2\Bigr)=\frac{L_0}{\lambda}-1
+\]
+is the limit of $d'/d$ along the lift sequence. By Theorem~\ref{thm:transfer}
+below, the irrationality exponent is $1+\rho(T)$. So a lift sequence with limit
+$L_0/\lambda-1$ contributes the value $L_0/\lambda$ to the exponent. We use
+this normalization in Section~\ref{sec:bounds}.
+
+\section{Transference to the orbit sums}\label{sec:transfer}
+
+We now pass from Laurent series to real numbers. The rational
+approximations to $S_T(a)$ are those described in the introduction. We sum
+the first $k$ terms and evaluate a convergent of $G_T$ at the $k$-th point
+of the orbit of $a$. Their sizes follow from the analytic behavior of the
+orbit, and they give the lower bound $\mu\ge1+\rho(T)$. The upper bound is
+harder, because these fractions may have a large common factor in
+numerator and denominator. We bound the reduced denominator from below by
+comparing the fraction with the one built from the next convergent at the
+same depth $k$.
+
+\begin{theorem}\label{thm:transfer}
+Let $T=x^2+bx+c$ with $b,c\in\Z$, and suppose that $G_T$ is not rational.
+Then for every admissible integer $a$ the number $S_T(a)$ is irrational
+and $\mu(S_T(a))=1+\rho(T)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Analytic setting.} Let $r_T=2(|b|+|c|)+4$. For $|z|\ge r_T$ we have
+$|T(z)|\ge|z|^2-|b||z|-|c|\ge|z|^2/2\ge|z|$. By induction
+$|T^{\circ n}(z)|\ge2(|z|/2)^{2^n}$ on this domain. So the series
+$\sum_n1/T^{\circ n}(z)$ converges uniformly on $|z|\ge r_T$, including the
+point at infinity. Its sum is holomorphic there, and by Cauchy's formula
+its Laurent expansion at infinity is $G_T$.
+
+\emph{The tail.} Since $T(x)\to+\infty$ as $|x|\to\infty$, the orbit of $a$
+is eventually positive. Removing finitely many terms changes $S_T(a)$ by a
+rational number. A rational translation changes reduced denominators by at
+most a bounded factor in both directions, so it changes neither
+irrationality nor $\mu$. We may therefore assume that $t_0=a$ is large and
+positive, and write $t_j=T^{\circ j}(a)$ and $\xi=S_T(a)=G_T(t_0)$. Put
+$t_{j+1}=t_j^2e^{\eta_j}$ with $\eta_j=\log(1+b/t_j+c/t_j^2)=O(1/t_j)$.
+Then
+\[
+\log t_j=2^j\log \Theta-\sum_{i\ge j}2^{j-i-1}\eta_i,\qquad
+\log \Theta=\log t_0+\sum_{i\ge0}2^{-i-1}\eta_i .
+\]
+For $t_0$ large we have $\Theta>1$, $\log t_j=2^j\log \Theta+O(1/t_j)$, and hence
+$t_j\asymp \Theta^{2^j}$ and $C_k=\prod_{j<k}t_j\asymp \Theta^{2^k-1}$.
+
+\emph{The approximations.} Let $e<e'$ be consecutive convergent degrees,
+and let $p_e/q_e$ be the convergent of degree $e$, scaled so that
+$p_e,q_e\in\Z[x]$. This is possible since the convergent has rational
+coefficients. For $k\ge0$ put
+\[
+\frac{A_{k,e}}{B_{k,e}}=\sum_{j<k}\frac1{t_j}+\frac{p_e(t_k)}{q_e(t_k)},
+\qquad B_{k,e}=C_kq_e(t_k),
+\]
+so that $A_{k,e},B_{k,e}\in\Z$ and $B_{k,e}\ne0$ for large $k$. Since
+$\xi-A_{k,e}/B_{k,e}=G_T(t_k)-p_e(t_k)/q_e(t_k)$, and $G_T-p_e/q_e$ has
+order exactly $e+e'$, we get
+\begin{equation}\label{eq:sizes}
+|B_{k,e}|\asymp \Theta^{2^k(e+1)},\qquad
+\Bigl|\xi-\frac{A_{k,e}}{B_{k,e}}\Bigr|\asymp \Theta^{-2^k(e+e')},\qquad
+0<|B_{k,e}\xi-A_{k,e}|\ll \Theta^{-2^k(e'-1)}.
+\end{equation}
+The implied constants depend on $e$, and they are uniform over any finite
+set of degrees.
+
+\emph{Irrationality and the lower bound.} Take $e=1$, which is a
+convergent degree since $H_1(T)=g_1=1$. Then $e'\ge2$, and the non-zero
+numbers $B_{k,1}\xi-A_{k,1}$ tend to $0$. If $\xi$ were $r/s$, these
+numbers would have modulus at least $1/s$. So $\xi$ is irrational. For any fixed pair $e<e'$ the fractions $A_{k,e}/B_{k,e}$ are
+then infinitely many distinct rationals. Their reduced denominators $q$
+satisfy $q\le|B_{k,e}|$, so $|\xi-A_{k,e}/B_{k,e}|\ll q^{-(e+e')/(e+1)}$.
+Hence $\mu(\xi)\ge(e+e')/(e+1)$ for every pair, and
+$\mu(\xi)\ge\limsup(e+e')/(e+1)=1+\rho(T)$.
+
+\emph{The upper bound.} By Proposition~\ref{prop:terminal}(3), $\rho(T)$ is
+finite. Fix a large integer $M$, and consider the finite set of pairs of
+consecutive convergent degrees $e<e'$ with $e-1<2M$ and $e'-1\ge M$. Choose
+$C\ge1$ such that $|B_{k,e}\xi-A_{k,e}|\le C\Theta^{-2^k(e'-1)}$ for all these
+pairs and all $k$. Let $p/q$ be a reduced fraction with $q$ large, and put
+$y=\log_{\Theta}(2Cq)$. Choose $k$ with $M\le y/2^k<2M$, and the pair with
+$e-1<y/2^k\le e'-1$. This pair lies in the finite set, and
+$|B_{k,e}\xi-A_{k,e}|\le1/(2q)$.
+
+If $p/q\ne A_{k,e}/B_{k,e}$, then $|pB_{k,e}-qA_{k,e}|\ge1$ gives
+\[
+\Bigl|\xi-\frac pq\Bigr|\ge\frac1{q|B_{k,e}|}-\frac{|B_{k,e}\xi-A_{k,e}|}{|B_{k,e}|}
+\ge\frac1{2q|B_{k,e}|}\gg q^{-2-2/M}.
+\]
+For the last step note $2^k(e+1)<y+2\cdot2^k\le y(1+2/M)$.
+
+If $p/q=A_{k,e}/B_{k,e}$, compare $p/q$ with $A_{k,e'}/B_{k,e'}$, built from
+the convergent of degree $e'$. Its successor degree $e''$ exceeds $e$, so
+by~\eqref{eq:sizes} the two errors have different orders of magnitude for
+large $k$, uniformly over the finite set. Hence the two fractions differ,
+and $|pB_{k,e'}-qA_{k,e'}|\ge1$. Here $q$ is the reduced denominator. So
+\[
+1\le q|B_{k,e'}|\Bigl|\frac pq-\frac{A_{k,e'}}{B_{k,e'}}\Bigr|
+\ll q\Theta^{2^k(e'+1)}\Theta^{-2^k(e+e')}=q\Theta^{-2^k(e-1)} .
+\]
+This gives $q\gg \Theta^{2^k(e-1)}$ however much the fraction
+$A_{k,e}/B_{k,e}$ reduces. With~\eqref{eq:sizes},
+$|\xi-p/q|\gg \Theta^{-2^k(e+e')}\gg q^{-(e+e')/(e-1)}$ for $e\ge2$.
+
+Since $\rho(T)$ is finite, $e'\le(\rho(T)+1)e$ for large $e$, and the least
+$e$ in the finite set tends to infinity with $M$. The largest value of
+$(e+e')/(e-1)$ over the set is therefore at most $1+\rho(T)+o(1)$ as
+$M\to\infty$. Both lower bounds for $|\xi-p/q|$ hold for all large $q$ with
+$M$ fixed. Since $1+\rho(T)\ge2$, letting $M\to\infty$ gives
+$\mu(\xi)\le1+\rho(T)$.
+\end{proof}
+
+\section{Rationality, the orbit of \texorpdfstring{$0$}{0}, and rationality of \texorpdfstring{$\rho$}{rho}}\label{sec:orbit}
+
+By Proposition~\ref{prop:lift}, lengthening a short gap needs a pole at
+$c$, and the poles of an approximation move backwards along the orbit of
+$0$ under lifting. So the defects of a lift sequence are governed by the
+orbit of $0$. This section makes this precise. We first settle when $G_T$
+is rational, which is a short application of the lift. We then determine
+when the orbit of $0$ is finite. Finally we show that the defects are
+eventually periodic, which gives the rationality of $\rho(T)$.
+Parts~(1)--(3) of Proposition~\ref{prop:lift} do not use that $G$ is
+irrational, and we use them here for any $T$. We write $z_j=T^{\circ
+j}(0)$, so that $z_0=0$ and $z_1=c$.
+
+A rational $G$ equals its own lift. Since lifting roughly doubles the
+degree, this is possible only in degree $1$, and only with the maximal
+defect.
+
+\begin{proposition}\label{prop:rational}
+The series $G_T$ is rational if and only if $T=x^2-x+1$. In that case
+$G_T=1/(x-1)$, and $S_T(a)=1/(a-1)$ for every admissible $a$.
+\end{proposition}
+
+\begin{proof}
+Suppose $G=G_T$ is rational of degree $d$. Since $G=\lift G$,
+Proposition~\ref{prop:lift}(1) gives $d=2d+1-\delta(G)$, that is
+$d=\delta(G)-1\le1$. As $g_1=1$, $d\ge1$. So $d=1$ and $\delta(G)=2$. The
+coefficients $g_1=g_2=1$ force $G=1/(x-1)$. By the definition of
+$\delta$, the point $1$ is $c$ and the residue $1$ equals $-b$. So $T=x^2-x+1$.
+Conversely, for this map $T(x)-1=x(x-1)$ and $T(x)-x=(x-1)^2$, so
+\[
+\frac1{x-1}-\frac1{T(x)-1}=\frac1x .
+\]
+Summing this identity along the orbit gives
+$\sum_{n<N}1/T^{\circ n}(x)=1/(x-1)-1/(T^{\circ N}(x)-1)$. This proves
+$G_T=1/(x-1)$, and $S_T(a)=1/(a-1)$ since $T^{\circ N}(a)\to\infty$.
+\end{proof}
+
+The orbit of the critical point $0$ is the path along which poles travel
+under lifting. Whether it is finite decides the behavior of the defects,
+so we classify the maps for which it is.
+
+\begin{proposition}\label{prop:orbit}
+The orbit of $0$ under $T=x^2+bx+c$, with $b,c\in\Z$, is finite exactly in
+the following five cases.
+\begin{enumerate}
+\item $c=0$. Then $0$ is fixed.
+\item $c=-b-1\ne0$. Then $0\mapsto c\mapsto0$.
+\item $c=-b$. Then $c$ is fixed.
+\item $c=-1$. Then $c\mapsto-b\mapsto c$.
+\item $T=x^2-2$. Then $0\mapsto-2\mapsto2\mapsto2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The listed cases are checked directly. Let $s=b+c+1$ and assume $c\ne0$.
+Writing $z_n=c\nu_n$ we get $\nu_0=0$, $\nu_1=1$, $\nu_2=s$ and
+$\nu_{n+1}=c\nu_n^2+b\nu_n+1$, so that
+\[
+\nu_3=(c+1)s(s-1)+1,\qquad \nu_{n+1}-\nu_n=c\nu_n(\nu_n-1)+(s-2)\nu_n+1 .
+\]
+The cases $s=0$, $s=1$ and $c=-1$ are the cycles listed above. Otherwise
+$c\ge1$ or $c\le-2$, and $s\ge2$ or $s\le-1$. We show that the sequence
+$(\nu_n)_{n\ge3}$ is strictly monotone and avoids $\nu_0,\nu_1,\nu_2$, except for
+$x^2-2$. Then the orbit is infinite.
+
+If $c\ge1$ and $s\ge2$, then $\nu_3\ge5$ and $\nu_3-s=(c+1)s(s-1)+1-s>0$.
+For $\nu_n\ge5$ the difference $\nu_{n+1}-\nu_n$ is positive. If $c\ge1$ and
+$s=-S\le-1$, then $\nu_3=(c+1)S(S+1)+1\ge5$, and for $\nu_n\ge \nu_3$ we have
+$\nu_{n+1}-\nu_n=\nu_n\bigl(c(\nu_n-1)-S-2\bigr)+1>0$, because
+$c(\nu_n-1)\ge2S(S+1)\ge S+3$. If $c=-C\le-2$ and $s\ge2$, then $\nu_3\le-1$,
+and for $\nu_n\le-1$ the difference is at most $-2C+1<0$. Finally let
+$c=-C\le-2$ and $s=-S\le-1$. Then $\nu_3=-w_3$ with $w_3=(C-1)S(S+1)-1\ge S$.
+At $\nu_n=-w$ with $w\ge S$ the difference equals $-w\bigl(C(w+1)-S-2\bigr)+1$.
+For $S\ge2$ the bracket is at least $S\ge2$. For $S=1$ and $C\ge3$ we have
+$w_3\ge3$ and the bracket is at least $9$. In both cases the sequence
+decreases from $\nu_3$ on, and $\nu_3<-S=\nu_2$. The remaining case $C=2$, $S=1$
+is $b=0$, $c=-2$, where $\nu_3=\nu_2$.
+\end{proof}
+
+The next proposition describes the defects $\delta$ along a sequence of
+lifts. For a strictly proper $R$ write $R_i$ for the $i$-fold lift of $R$.
+By induction on $i$,
+\begin{equation}\label{eq:iterlift}
+R_i(x)=\sum_{h<i}\frac1{T^{\circ h}(x)}+R\bigl(T^{\circ i}(x)\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:defects}
+Let $R$ be strictly proper of degree $m$, and put $\delta_i=\delta(R_i)$.
+\begin{enumerate}
+\item If the orbit of $0$ is infinite, then $\delta_i>0$ if and only if $R$
+has a pole at $z_{i+1}$. So at most $m$ of the $\delta_i$ are
+non-zero.
+\item If the orbit of $0$ is finite, then the sequence $(\delta_i)$ is
+eventually periodic.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The points $z_j$ are pairwise distinct, and $z_j\ne0$ for $j\ge1$. In
+\eqref{eq:iterlift} the term $1/T^{\circ h}(x)$ takes the finite value
+$1/z_{h+1}$ at $x=c$. So $R_i$ is regular at $c$ if and only if
+$R\circ T^{\circ i}$ is, that is, if and only if $R$ is regular at
+$T^{\circ i}(c)=z_{i+1}$.
+
+(2) We follow the local behavior of $R_i$ at the finitely many points of
+the orbit, which changes from $i$ to $i+1$ by a fixed rule. Let $Z$ be the
+finite orbit of $0$. We encode the local behavior of a
+rational function at $z\in Z$ by an element of $\Q\cup\{\infty\}$. The
+value $0$ means regular. A non-zero rational $r$ means a simple pole with
+residue $r$. The value $\infty$ means a pole of order at least $2$. The residues
+are rational because $R_i\in\Q(x)$ and $z\in\Z$. Let $\sigma_z(i)$ be the
+code of $R_i$ at $z$. By Proposition~\ref{prop:lift},
+$\sigma_z(i+1)=f_z(\sigma_{T(z)}(i))$ for a map $f_z$ of one of two
+types. If $T'(z)\ne0$, then $f_z(r)=r/T'(z)+[z=0]$ and $f_z(\infty)=\infty$.
+We call such a map affine. If $T'(z)=0$, then $f_z(0)=[z=0]$ and
+$f_z(r)=\infty$ for $r\ne0$. Here $[z=0]$ is $1$ if $z=0$ and $0$
+otherwise. Moreover $\delta_i$ is a function of $\sigma_c(i)$: it is $0$
+for the code $0$, it is $2$ for the code $-b$ when $b\ne0$, and it is $1$
+otherwise.
+
+Iterating, $\sigma_c(i)=F_i\bigl(\sigma_{z_{i+1}}(0)\bigr)$ with
+$F_i=f_{z_1}\circ f_{z_2}\circ\cdots\circ f_{z_i}$. The sequence $z_j$ is
+periodic for $j>j_0$, with some period $p$. Fix $t\in\{0,\dots,p-1\}$ and
+let $i=j_0+t+np$. Then $\sigma_{z_{i+1}}(0)$ does not depend on $n$, and
+$F_i=A\circ C^{\,n}\circ B_t$, where $A=F_{j_0}$, $B_t$ is a fixed
+composition, and $C=f_{z_{j_0+1}}\circ\cdots\circ f_{z_{j_0+p}}$. So
+$\sigma_c(i)=A(C^n(w))$ for a fixed $w$. A composition of affine maps is
+affine. A composition containing a map of the second type sends every
+code except at most one to $\infty$, and sends that code to a fixed value.
+
+If $C$ has the second type, then $C^n(w)$ is constant for $n\ge2$. If $C$
+is affine and $w=\infty$, it is constant. Suppose $C$ is affine, $C(r)=\mathsf ar+\mathsf b$ with $\mathsf a\in\Q^\times$, and
+$w\ne\infty$. For $\mathsf a=1$ the values $C^n(w)$ form an arithmetic
+progression. For $\mathsf a=-1$ they are periodic with period dividing $2$.
+Otherwise $C^n(w)=r^*+\mathsf a^n(w-r^*)$ with the fixed point $r^*$, and
+the powers $\mathsf a^n$ are pairwise distinct. In every case the sequence
+$C^n(w)$ either is periodic or takes each value at most once. Only finitely
+many codes are sent by $A$ to $0$ or to $-b$. So $\delta_i$ is eventually
+periodic along each residue class $t$, and hence eventually periodic.
+\end{proof}
+
+\begin{corollary}\label{cor:rhorational}
+If $G_T$ is not rational, then $\rho(T)$ is a rational number.
+\end{corollary}
+
+\begin{proof}
+For an infinite lift sequence, Lemma~\ref{lem:chain}(3) expresses its limit
+through $\lambda=m+1-\sum_i2^{-i-1}\delta_i$. By
+Proposition~\ref{prop:defects} the sequence $\delta_i$ is eventually zero
+or eventually periodic, so $\lambda$ is rational and so is the limit
+$L_0/\lambda-2$. If $\rho(T)>1$, take $\bar d$ with $4/(\bar d-1)<\rho(T)-1$. By
+Proposition~\ref{prop:terminal}(2), $\rho(T)-1$ is the largest limit of the
+finitely many infinite lift sequences of terminal convergents of degree less than
+$\bar d$.
+\end{proof}
+
+\section{Uniform upper bounds}\label{sec:bounds}
+
+We now bound $\rho(T)$ for all maps outside the seven exceptional ones. By
+Proposition~\ref{prop:terminal}, only infinite lift sequences of terminal convergents
+matter, and a lift sequence from a terminal convergent of degree $m$ has limit
+$L_0/\lambda-2$ with $L_0\le2m+2$. A large limit needs a small $\lambda$,
+that is, many large defects early in the sequence. For large $m$ the
+counting of Proposition~\ref{prop:defects} bounds $\lambda$ from below well
+enough. For small $m$ it does not, and we use instead explicit
+determinants, which show that the small convergents have no pole at $c$.
+
+\subsection{Determinants of low order}
+By Lemma~\ref{lem:border}, a convergent of degree $d$ has a pole at $c$
+exactly when $D(d+1,c)=0$. For $d\le3$ these bordered determinants, and the
+Hankel determinants up to order $5$, have closed forms in $b$ and $c$. We
+compute them with the splitting of Lemma~\ref{lem:split}. Put
+\[
+\Gamma=b(c-1)^2-(b+1)^2,\qquad D_3=D(3,c),\qquad D_4=D(4,c).
+\]
+
+\begin{lemma}\label{lem:low}
+We have
+\begin{gather*}
+H_2=-b-1,\qquad H_3=-(c-1)^2,\qquad H_4=H_2\Gamma,\\
+D_3=1-bc^2-\bigl(b(b+1)+2\bigr)c,\qquad H_5=D_3^2,\\
+D(4,z)=\Gamma\bigl(T(z)-1\bigr)-(c-1)(z+b)\bigl((c-1)T(z)-b-c\bigr).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+The identities for $H_2$, $H_3$ and $D_3$ follow by expanding the
+determinants with the coefficients of Lemma~\ref{lem:coef}. For the other
+three we use the splitting of Lemma~\ref{lem:split}. Write a column
+polynomial as $U(T)+xV(T)$ and put $\widehat U=U-bV$. From $x^2=T-c-bx$ one gets
+the following rows. The multiplier $xT^j$ gives the row $\LL(y^jW)$. The
+multiplier $T^j$ gives $c^jW(c)+\LL(y^jV)+bc^jV(c)$. The evaluation at $z$
+gives $\widehat U(T(z))+(z+b)V(T(z))$. The changes of basis are unitriangular.
+
+For $H_4$, the two rows with multipliers $x$ and $xT$ fill the two
+$\widehat U$-columns with a Hankel matrix of size $2$, whose determinant is $H_2$.
+The rows with multipliers $1$ and $T$, restricted to the $V$-columns, form
+the Hankel matrix of size $2$ of the functional $\LL+b\,\mathrm{ev}_c$.
+Its determinant is
+$(1+b)(bc^2-b)-(1+bc)^2=\Gamma$, and the combined sign is positive.
+For $H_5$, subtract $c^j$ times the row of multiplier $1$ from the row of
+multiplier $T^j$, for $j=1,2$. The $\widehat U$-block then contains the two rows
+$\LL(\widehat U)$, $\LL(yW)$ and the evaluation at $c$, and its determinant is
+$D_3$. The $V$-block contains the rows $\LL((y-c)V)$ and
+$\LL((y^2-c^2)V)$. Subtracting $c$ times the first from the second and
+expanding on the columns $1,y-c,y(y-c)$ gives $D_3$ again, with a positive
+combined sign. For $D(4,z)$ take the multipliers $1,x,T-c$ and the
+evaluation at $z$. In the Laplace expansion along the two $\widehat U$-columns, the
+row of multiplier $x$ takes one slot. The second slot goes to the
+evaluation row or to the row of multiplier $1$, and the two products give
+the stated formula. The script \texttt{lowdet.py}
+verifies all six identities exactly in $\Z[b,c]$, the last one at seven
+values of $z$. Since $D(4,z)$ has degree at most $3$ in $z$, this proves
+it in $\Z[b,c,z]$.
+\end{proof}
+
+\begin{lemma}\label{lem:lowreg}
+Let $T$ be none of the seven maps of Theorem~\ref{thm:main}. Then $H_5\ne0$,
+every convergent of degree $2$ is regular at $c$, and every convergent of
+degree $3$ is regular at $c$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:border}, a convergent of degree $d$ has a pole at $c$
+exactly when $D(d+1,c)=0$. We have $D_3=1-c(bc+b^2+b+2)$. So $D_3=0$
+forces $c\mid1$. For $c=1$ we get $D_3=-(b+1)^2$, which vanishes only for
+$x^2-x+1$. For $c=-1$ we get $D_3=b^2+3\ne0$. So $H_5=D_3^2\ne0$.
+
+Suppose $D_4=0$. Reducing the formula of Lemma~\ref{lem:low} modulo $c$,
+with $T(c)=c(b+c+1)$, gives $D_4\equiv b+1$. For $c=0,1,-1$ the value $D_4$
+equals $b+1$, $-(b+1)^3$ and $(b-1)(b+1)^2$, and its zeros are listed
+maps. Let $|c|=n\ge2$. Then $c\mid b+1$, and we write $b=kc-1$ and
+$r=k+1$. Substitution gives
+\[
+D_4=-c\Bigl(r(c+1)(c-1)^3-k^2c^2(1-rc)\Bigr).
+\]
+If $r=0$, the bracket equals $-c^2\ne0$. Otherwise $c^2$ divides
+$r(c+1)(c-1)^3$, hence divides $r$. Also $r$ is prime to $k$ and to
+$1-rc$, so $r$ divides $c^2$. Thus $r=\pm c^2$, $|k|\ge n^2-1$ and
+$|1-rc|\ge n^3-1$. Dividing the vanishing bracket by $c^2$ gives
+$(n^2-1)^2(n^3-1)\le(n-1)(n+1)^3$, that is $(n-1)(n^3-1)\le n+1$, which is
+false for $n\ge2$.
+\end{proof}
+
+\subsection{Finite orbit of \texorpdfstring{$0$}{0}}
+When the orbit of $0$ is finite, a pole can return to $c$ again and
+again, and Proposition~\ref{prop:defects}(1) gives no control. We use
+instead the explicit orbits of Proposition~\ref{prop:orbit}. The next lemma
+shows that the maximal defect $2$ cannot occur three times in a row,
+except for the seven maps. Together with the counting for infinite
+orbits, this gives the bound $72/25$.
+
+\begin{lemma}\label{lem:three}
+Suppose the orbit of $0$ is finite and $T$ is none of the seven maps. Let
+$R$ be strictly proper and $\delta_i=\delta(R_i)$. Then no three
+consecutive terms $\delta_i,\delta_{i+1},\delta_{i+2}$ all equal $2$.
+Consequently $\sum_{i\ge0}2^{-i-1}\delta_i\le15/8$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:orbit} we have one of the cases $c=0$, $c=-b-1$,
+$c=-b$, $c=-1$, $T=x^2-2$. If $b=0$, then $\delta$ never equals $2$. Let
+$b\ne0$ and $\delta_i=2$, so that $R_i$ has a simple pole at $c$ with
+residue $-b$. By Proposition~\ref{prop:lift}(3), $R_{i+1}$ is regular at $0$.
+
+We show that $\delta_{i+1}\ne2$ or $\delta_{i+2}\ne2$ in each case. If
+$c=0$, then $R_{i+1}$ is regular at $c$ and $\delta_{i+1}=0$. If
+$c=-b-1\ne0$, then $T(c)=0$, so $R_{i+2}$ is regular at $c$ and
+$\delta_{i+2}=0$. If $c=-b$, the point $c$ is fixed with $T'(c)=-b$, so
+$R_{i+1}$ has residue $1$ at $c$. Then $\delta_{i+1}=2$ would need $b=-1$,
+which gives the map $x^2-x+1$. If $c=-1$, the orbit is
+$0\mapsto c\mapsto-b\mapsto c$, and $b\ne\pm1$ since $x^2\pm x-1$ are
+excluded. As $T(-b)=c$ and $T'(-b)=-b$, the function $R_{i+1}$ has a
+simple pole at $-b$ with residue $1$. As $T(c)=-b$, the behavior of
+$R_{i+2}$ at $c$ comes from this pole. If $b=2$, the point $c$ is critical
+and $R_{i+2}$ has a pole of order at least $2$ there. Otherwise its residue
+is $1/T'(c)=1/(b-2)$. It equals $-b$ only if $(b-1)^2=0$. So
+$\delta_{i+2}\ne2$.
+
+For the sum, the first three terms contribute at most
+$1+\tfrac12+\tfrac18$, and the remaining terms at most
+$\sum_{i\ge3}2^{-i}=\tfrac14$.
+\end{proof}
+
+\begin{theorem}\label{thm:4725}
+Let $T$ be none of the seven maps of Theorem~\ref{thm:main}. Then
+$\rho(T)\le47/25$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:terminal}(2) it suffices to show that every infinite
+lift sequence of a terminal convergent has limit at most $22/25$. In terms of the
+exponent, $L_0/\lambda\le72/25$. Let the terminal convergent $R_0$ have
+degree $m$ and error order $L_0=2m+\ell_0$ with $\ell_0\in\{1,2\}$. By
+Lemma~\ref{lem:chain}(3),
+$\lambda=m+1-\sum_i2^{-i-1}\delta_i$. Proposition~\ref{prop:defects}(1)
+and Lemma~\ref{lem:three} give
+\begin{equation}\label{eq:lambdabounds}
+\lambda\ge m-1+2^{1-m}\ \text{ (infinite orbit)},\qquad
+\lambda\ge m-1+\tfrac18\ \text{ (finite orbit)} .
+\end{equation}
+For the infinite orbit, at most $m$ defects are positive, each at most
+$2$, and the sum is largest when they occur first. We go through the
+degrees.
+
+\emph{Degree $0$.} The convergent $0$ has gap $1$ and is regular at $c$,
+so its lift sequence ends at once.
+
+\emph{Degree $1$.} Since $g_1=g_2=1$, the convergent of degree $1$ is
+$1/(x-1)$. If $b\ne-1$ its gap is $1$, because $H_2=-b-1\ne0$. If moreover
+$c\ne1$, it is regular at $c$ and its lift sequence ends at once. If $b=-1$, then
+$c\notin\{0,1,-1\}$, so $|c|\ge2$ and the orbit of $0$ is infinite. All
+its points are multiples of $c$, so $1$ is not among them. By
+Proposition~\ref{prop:defects}(1) all defects vanish, $\lambda=2$, $L_0=4$
+and $L_0/\lambda=2$. If $c=1$, then $b\notin\{-1,-2\}$ and the orbit is
+infinite. The only pole $1=z_1$ gives $\delta_0=1$ and no other defect. So
+$\lambda=3/2$, $L_0=3$ and $L_0/\lambda=2$.
+
+\emph{Degree $2$.} By Lemma~\ref{lem:lowreg} this convergent is regular
+at $c$. With gap $1$ its lift sequence ends at once. Gap $2$ needs $H_3=0$, that is
+$c=1$. Then its parent is the convergent $1/(x-1)$, so it is not terminal.
+
+\emph{Degree $3$.} By Lemma~\ref{lem:lowreg}, $\delta_0=0$. So
+$\lambda\ge4-\sum_{i\ge1}2^{-i}=3$ and $L_0/\lambda\le8/3$.
+
+\emph{Degree $4$.} By Lemma~\ref{lem:lowreg}, $H_5\ne0$, so the gap is
+$1$ and $L_0=9$. Both bounds~\eqref{eq:lambdabounds} give
+$\lambda\ge25/8$, and $L_0/\lambda\le72/25$.
+
+\emph{Degree $5$.} With gap $1$ we have $L_0=11$ and $\lambda\ge65/16$, so
+$L_0/\lambda\le176/65<72/25$. With gap $2$ and terminal, $R_0$ is the lift
+of a function $\widetilde R$ of degree $3$ with $\delta(\widetilde R)=2$, by
+Proposition~\ref{prop:descent}. For a finite orbit, apply
+Lemma~\ref{lem:three} to the sequence $\widetilde R,R_0,R_1,\dots$. Since
+$\delta(\widetilde R)=2$, one of $\delta_0,\delta_1$ is at most $1$, and
+$\lambda\ge6-(1+\tfrac14+\tfrac12)=\tfrac{17}4$. For an infinite orbit, $\widetilde R$
+has a pole at $c=z_1$, and by~\eqref{eq:iterlift} the poles of $R_0$ on
+the orbit come from poles of $\widetilde R$ at $z_2,z_3,\dots$. So at most two
+defects of the lift sequence are positive, and $\lambda\ge6-\tfrac32=\tfrac92$. With
+$L_0=12$ both cases give $L_0/\lambda\le48/17<72/25$.
+
+\emph{Degree at least $6$.} By Lemma~\ref{lem:chain}(2) the limit is at
+most $4/5<22/25$.
+\end{proof}
+
+\subsection{Infinite orbit of \texorpdfstring{$0$}{0}}\label{sec:infinite}
+When the orbit of $0$ is infinite, a convergent of degree $m$ can produce
+at most $m$ defects. The bound~\eqref{eq:lambdabounds} alone gives
+$L_0/\lambda\le(2m+2)/(m-1+2^{1-m})$, which is weak for small $m$. We
+improve it by showing that small convergents have no pole at $c$, or no
+pole of residue $-b$ there. Two determinant tests detect such poles. A
+pole at $t$ is detected by the bordered determinant $D(m+1,t)$ of
+Lemma~\ref{lem:border}. The maximal defect comes from a simple pole at $c$
+with residue $-b$. For a good approximation such a pole gives a kernel
+vector for the Hankel matrix of the functional $\LL+b\,\mathrm{ev}_c$. Put
+\[
+J_n=\det\bigl(g_{i+j+1}+bc^{i+j}\bigr)_{0\le i,j<n},
+\]
+the Hankel determinant of the functional $\LL+b\,\mathrm{ev}_c$. For a
+point $t$ let $E_n(t)$ be the determinant of the same matrix with its last
+row replaced by $(1,t,\dots,t^{n-1})$.
+
+\begin{lemma}\label{lem:tests}
+The following determinant conditions are necessary for the poles in
+question.
+\begin{enumerate}
+\item A convergent of degree $m$ with a pole at $t$ satisfies
+$D(m+1,t)=0$.
+\item Let $\widetilde R$ be strictly proper of degree $n\ge1$ with $L(\widetilde R)\ge2n$, and
+suppose that $\widetilde R$ has a simple pole at $c$ with residue $-b$. Then
+$J_n=0$. If $\widetilde R$ also has a pole at a point $t\ne c$, then $E_n(t)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is Lemma~\ref{lem:border}. For~(2) write $\widetilde R=N/((x-c)P)$ in lowest
+terms, with $\deg P=n-1$. Write $PG=A+\LL(P)x^{-1}+O(x^{-2})$ with a
+polynomial $A$. The polynomial part of $(x-c)PG$ is $(x-c)A+\LL(P)$. Since
+$L(\widetilde R)\ge2n$, we have $\ord((x-c)PG-N)\ge n$, so $N$ is this polynomial
+part and $N(c)=\LL(P)$. The residue at $c$ is $N(c)/P(c)=-b$, so
+$\LL(P)=-bP(c)$. The same inequality says that the coefficients of
+$x^{-1},\dots,x^{-(n-1)}$ in $(x-c)PG$ vanish, that is
+$\LL(x^{i+1}P)=c\LL(x^iP)$ for $0\le i\le n-2$. Hence
+$\LL(x^iP)=c^i\LL(P)=-bc^iP(c)$, and
+$(\LL+b\,\mathrm{ev}_c)(x^iP)=0$ for $0\le i<n$. The coefficient vector of
+$P$ is a non-zero kernel vector of the matrix of $J_n$, and also of the
+matrix of $E_n(t)$ when $P(t)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:lowinf}
+Suppose the orbit of $0$ is infinite. Then $D(m+1,c)\ne0$ for $2\le m\le6$.
+If moreover $b\ne0$, then $J_3\ne0$ and $J_4\ne0$.
+\end{lemma}
+
+\begin{proof}
+The orbit is infinite, so $c\notin\{0,-1\}$, $b+c+1\ne0$ and $b\ne-c$, by
+Proposition~\ref{prop:orbit}. The cases $m=2,3$ are in
+Lemma~\ref{lem:lowreg}. The polynomial identities and congruences used
+below are verified in \texttt{check.py} and
+\texttt{orthant.py}.
+
+\emph{The case $m=4$.} Put $t=T(c)=c(b+c+1)$ and
+$A(y)=(b+1)y^2+(b^2+b+1-c)y+c-1$. Direct expansion gives
+\[
+-D(5,c)=f:=\Gamma A(t)+(b+c)A(c)\bigl(b+1-(t-1)(c-1)\bigr).
+\]
+At $c=1$ we get $f=-(b+1)^4(2b+3)$, which has no admissible zero. So
+$|c|\ge2$. Suppose $f=0$. Modulo $c$ we have $f\equiv b+1$, so
+$b=(r-1)c-1$. Then $f\equiv rc$ modulo $c^2$, so $r=uc$ and
+$b=uc^2-c-1$. Then $f\equiv(1+u)c^2$ modulo $c^3$, so $u\equiv-1$ modulo
+$c$. For $u=0$ we would have $f=c^2(1+c-c^2)\ne0$. Reducing modulo $u$
+gives $f\equiv c^2(1+c-c^2)$. As $u$ is prime to $c$, we get
+$uu'=1+c-c^2$ for an integer $u'$, and $u'\equiv-1$ modulo $c$ as well.
+Write $u=vc-1$ and $u'=wc-1$. Then $(vw+1)c=v+w+1$.
+
+If $v=0$ or $w=0$, then $u=-1$ or $u=c^2-c-1$. In these cases $f$ is
+$c^3$ times a polynomial in $c$ with constant term $5$ or $4$. The
+possible roots $c=\pm5$, respectively $c=\pm2,\pm4$, are not roots. Let
+$v,w\ne0$. If $vw=-1$, then $v+w+1=1\ne0$, which is impossible. If $v$
+and $w$ have the same sign, then $(|v|-1)(|w|-1)\ge0$ gives
+$|v+w+1|\le|vw|+2<2|vw+1|$, which contradicts $|c|\ge2$. If they have
+opposite signs, write $\{v,w\}=\{-a',d'\}$ with $a',d'\ge1$ and $a'd'\ge2$.
+Then $|d'-a'+1|<2(a'd'-1)$ unless $a'=1$, $d'=2$ and $c=-2$. This gives
+$b=5$ or $b=-19$, where $f=3888$ and $f=9016920$.
+
+\emph{The case $m=5$.} As a polynomial, $D(6,c)\equiv1$ modulo $c$. So
+$D(6,c)=0$ forces $c=\pm1$, hence $c=1$, where
+$D(6,c)=2(b+1)^5(b+2)$. Its zeros $b=-1,-2$ give finite orbits.
+
+\emph{The case $m=6$.} Let $f=D(7,c)$. As a polynomial, $f\equiv b+1$
+modulo $c$, and at $c=1$ it equals $2(b+1)^6(b+2)$. So a zero has
+$|c|\ge2$ and $b=kc-1$. Then $f\equiv(1+k)c$ modulo $c^2$, so $k=uc-1$
+and $b=uc^2-c-1$, with $u\ne0$ because $b+c+1\ne0$. Let
+$g(u,c)=f(uc^2-c-1,c)$. For each choice of signs $i,j\in\{1,-1\}$ the
+polynomial $g\bigl(i(1+X),j(3+Y)\bigr)$ has $176$ coefficients, all non-zero
+and of the same sign. So $g$ has no zero with $|u|\ge1$ and $|c|\ge3$. For
+$c=\pm2$, the polynomial $g(u,c)$ in $u$ has no integer root.
+
+\emph{The determinant $J_3$.} At $c=1$ it equals $-b(b+1)^3$, which has no
+admissible zero with $b\ne0$. So let $|c|\ge2$. Modulo $b$ we have
+$J_3\equiv-(c-1)^2$, and modulo $c$ we have $J_3\equiv-(b+1)$. So $b$
+divides $(c-1)^2$ and $b=kc-1$. Then $J_3\equiv(2-k)c$ modulo $c^2$, so
+$b=wc^2+2c-1$. If $w=0$, then $2c-1$ divides $4(c-1)^2\equiv1$ modulo
+$2c-1$, which is impossible for $|c|\ge2$. Let $w\ne0$ and $n=|c|\ge4$.
+The integer $q=(c-1)^2/b$ satisfies $qb\equiv-b$ modulo $c^2$, so
+$q\equiv-1$ modulo $c^2$, and $|q|\le(n+1)^2/(n^2-2n-1)<n^2-1$. Hence
+$q=-1$ and $b=-(c-1)^2$. Then $J_3\equiv-9c^2$ modulo $c^3$, so $c\mid9$,
+and $c=\pm9$ are not roots. For $|c|\in\{2,3\}$ the divisibility and the
+congruence leave the pairs $(b,c)$ with $b\in\{-16,2\}$ for $c=-3$,
+$b\in\{-9,-1,3\}$ for $c=-2$, $b=-1$ for $c=2$, and $b=-4$ for $c=3$.
+Only $(-4,3)$ is a zero, and its orbit is finite.
+
+\emph{The determinant $J_4$.} Modulo $b$ we have $J_4\equiv1$, so
+$b=\pm1$. For $b=-1$, $J_4$ is $c^2$ times a polynomial in $c$ with
+constant term $1$, so $c=\pm1$. For $b=1$, $J_4$ has constant term $8$ as a
+polynomial in $c$, and none of $c=1,\pm2,\pm4,\pm8$ is a root. The
+remaining values $c\in\{0,\pm1\}$ give finite orbits.
+\end{proof}
+
+For degrees $7$ to $11$ single determinants no longer suffice. The cases
+that matter need two determinants to vanish at once, and we must show that
+they have no common zero with infinite orbit of $0$. These are common zeros
+of two polynomials in $\Z[b,c]$, and we compute them by elimination.
+
+\begin{lemma}\label{lem:elim}
+For each pair of polynomials in the following table, every common zero
+$(b,c)\in\Z^2$ is listed, and all of them have finite orbit of $0$. Here
+$z_2=c(b+c+1)$.
+\[
+\begin{array}{lcl}
+\text{polynomials}&\text{degree in }b&\text{common integer zeros }(b,c)\\\hline
+D(8,c),\ J_7&217&(1,-1),(-1,0),(-1,1)\\
+D(9,c),\ J_8&344&(1,-1),(-1,0),(-1,1),(-1,-1)\\
+D(10,c),\ J_9&422&(1,-1),(-1,0),(-1,1)\\
+E_5(z_2),\ J_5&135&(-1,0),(-1,1)\\
+E_6(z_2),\ J_6&206&(-1,1),(-2,1)
+\end{array}
+\]
+The second column is the degree of the elimination polynomial described in
+the proof.
+\end{lemma}
+
+\begin{proof}
+The polynomials are computed over $\Z[b,c]$ from the coefficients
+$g_k\in\Z[b,c]$, by expansion of the determinants along rows. For two
+polynomials $f,g$ let $n$ be their larger degree in $c$. The coefficient
+matrix of $(f(X)g(Y)-g(X)f(Y))/(X-Y)$, on the monomials $X^iY^j$ with
+$i,j<n$ and with $X,Y$ in place of $c$, is the Bezout matrix. At a common
+root its kernel contains the vector of powers of $c$, also when leading
+coefficients vanish. So its determinant, a polynomial in $b$ of degree at
+most $n(\deg_bf+\deg_bg)$, vanishes at every common zero. This polynomial
+is computed exactly by evaluating at the integers $0,1,\dots$ up to the
+degree bound, by fraction-free elimination, and by Newton interpolation.
+It is not identically zero in any of the five cases. Its integer roots are
+found as follows. Small roots are removed, and for the remaining factor a
+prime $p$ is chosen at which every root modulo $p$ is simple. Each root is
+lifted $p$-adically until the modulus exceeds twice the constant term,
+after which each residue class contains at most one integer root, which is
+tested exactly. For each integer root $b_0$, the integer roots in $c$ of a
+non-zero specialization $f(b_0,c)$ or $g(b_0,c)$ are found in the same way,
+and both polynomials are tested there. The scripts
+\texttt{pairs.py} and \texttt{parent.py} carry this
+out with \texttt{eliminate.py}, in integer arithmetic only, and their
+outputs are stored with them.
+\end{proof}
+
+\begin{theorem}\label{thm:inf}
+If the orbit of $0$ is infinite, then $\rho(T)\le6143/4609$.
+\end{theorem}
+
+\begin{proof}
+Here $T\ne x^2-x+1$, so $G$ is not rational. By
+Proposition~\ref{prop:terminal}(2) it suffices to show
+$L_0/\lambda\le10752/4609$ for every infinite lift sequence of a terminal
+convergent $R_0$ of degree $m$. By Proposition~\ref{prop:lift}(4), the
+lift sequence of a convergent with gap $1$ continues only if $\delta_0\ge1$. By
+Proposition~\ref{prop:defects}(1) at most $m$ defects are positive.
+
+\emph{Gap $1$.} Then $L_0=2m+1$, and $R_0$ must have a pole at $c$. The
+convergent $0$ is regular at $c$, so $m\ge1$. For
+$m=1$ this means $c=1$, and the proof of Theorem~\ref{thm:4725} gives
+$L_0/\lambda=2$. For $2\le m\le6$ there is no such pole, by
+Lemmas~\ref{lem:border} and~\ref{lem:lowinf}. For $7\le m\le9$, the defect
+$\delta_0=2$ would need $D(m+1,c)=0$ and, by Lemma~\ref{lem:tests}(2)
+applied to $\widetilde R=R_0$, also $J_m=0$. Lemma~\ref{lem:elim} excludes this. So
+$\delta_0\le1$, and $\lambda\ge m+1-\tfrac12-(1-2^{1-m})>m-\tfrac12$. This
+gives $L_0/\lambda<(2m+1)/(m-\tfrac12)\le30/13$. For $m=10$ we have
+$\lambda\ge9+2^{-9}$, so $L_0/\lambda\le21/(9+2^{-9})=10752/4609$. For
+$m\ge11$ we have $\lambda>m-1$ and $L_0/\lambda<(2m+1)/(m-1)\le23/10$.
+
+\emph{Gap $2$.} By Proposition~\ref{prop:descent}, $R_0=\lift{\widetilde R}$ where $\widetilde R$
+has degree $n=(m+1)/2$, $L(\widetilde R)=2n$ and $\delta(\widetilde R)=2$. So $b\ne0$, and $\widetilde R$ has
+a simple pole at $c$ with residue $-b$. By Lemma~\ref{lem:tests}(2),
+$J_n=0$. By~\eqref{eq:iterlift}, $R_0$ has a pole at $z_{i+1}$ exactly when
+$\widetilde R$ has a pole at $z_{i+2}$. Since $\widetilde R$ already has a pole at $z_1$, at most
+$n-1$ defects of the lift sequence of $R_0$ are positive. Now $L_0=2m+2$.
+
+For $n=1$ we have $J_1=1+b=0$. This is the case $m=1$, $b=-1$ of the
+proof of Theorem~\ref{thm:4725}, with $L_0/\lambda=2$. For $n=2$ the
+convergent of degree $3$ has gap $2$, so $H_4=H_2\Gamma=0$. Either $b=-1$,
+or $b\mid(b+1)^2$, which gives $b=1$ and $c=3$. Here $c=-1$ is excluded,
+since $x^2+x-1$ has a finite orbit of $0$. For $b=-1$ the convergent of
+degree $3$ is the lift of the convergent $1/(x-1)$, which has $\delta=0$.
+So it is not terminal, and this case does not occur. For $(b,c)=(1,3)$
+Lemma~\ref{lem:low} gives the denominator $D(4,x)/H_3=(x+1)(x^2+x+1)$,
+while the orbit of $0$ is positive. So all defects vanish, $\lambda=4$ and
+$L_0/\lambda=2$. For $n=3,4$,
+Lemma~\ref{lem:lowinf} gives $J_n\ne0$, so these cases do not occur. For
+$n=5,6$, a pole of $\widetilde R$ at $z_2$ would give $E_n(z_2)=0$ together with
+$J_n=0$, which Lemma~\ref{lem:elim} excludes. So $\delta_0=0$,
+$\lambda\ge m+1-\sum_{i\ge1}2^{-i}=m$, and $L_0/\lambda\le(2m+2)/m\le20/9$.
+For $n=7$ at most six defects are positive, so
+$\lambda\ge14-2(1-2^{-6})=12+\tfrac1{32}$ and
+$L_0/\lambda\le28/(12+\tfrac1{32})=896/385$. For $n\ge8$ we have
+$\lambda>m-1$ and $L_0/\lambda<(2m+2)/(m-1)\le16/7$.
+
+All these values are at most $10752/4609$.
+\end{proof}
+
+\section{The six exceptional exponents}\label{sec:six}
+
+For the six maps of Theorem~\ref{thm:main} we determine all long gaps. The
+tool is again Proposition~\ref{prop:terminal}. A finite computation lists the
+convergents of small degree whose first lift is a convergent. For each of
+them the local behavior on the finite orbit of $0$ evolves by
+Proposition~\ref{prop:lift}, and an induction on the residues determines
+the whole lift sequence.
+
+\subsection{The maps \texorpdfstring{$x^2-x$}{x\^{}2-x} and \texorpdfstring{$x^2+x-1$}{x\^{}2+x-1}}
+For $x^2-x$ the critical point $0$ is fixed, and a single lift sequence
+accounts for every convergent. Its defects alternate between $0$ and the
+maximal value $2$, which gives the exponent $3$. The map $x^2+x-1$ is
+conjugate to $x^2-x$ by a shift, and its reciprocal sums are related by an
+explicit identity.
+
+\begin{theorem}\label{thm:three}
+We have $\rho(x^2-x)=\rho(x^2+x-1)=2$. Moreover $H_e(x^2-x)\ne0$ exactly
+for $e=0$ and $e=d_k=(4\cdot2^k-(-1)^k)/3$, $k\ge0$.
+\end{theorem}
+
+\begin{proof}
+Let $T=x^2-x$, so $b=-1$, $c=0$, and $0$ is fixed with $T'(0)=-1$. By
+Lemma~\ref{lem:coef}, $G=x^{-1}+x^{-2}+x^{-3}+2x^{-4}+O(x^{-5})$. So the
+convergent $1/(x-1)$ has error order $4$ and gap $2$, and it is regular
+at $c=0$. By Proposition~\ref{prop:lift}, its lift has a simple pole at $0$
+with residue $1=-b$, and the next lift is regular at $0$ again. So the
+defects alternate $0,2,0,2,\dots$. By~\eqref{eq:chainrec} the degrees are
+$d_k=(4\cdot2^k-(-1)^k)/3$ and the error orders are $L_k=4\cdot2^k$. Since
+$d_k+d_{k+1}=4\cdot2^k=L_k$, the successor of $d_k$ is $d_{k+1}$. So all
+lifts are convergents, and they exhaust the convergent degrees from
+$d_0=1$ on. Hence $\rho(T)=\lim d_{k+1}/d_k=2$.
+
+Let $V=x^2+x-1$. Then $T(y)=V(y-1)+1$, so $V^{\circ n}(y-1)=T^{\circ n}(y)-1$.
+The identity $1/(y-1)=1/y+1/T(y)$, applied with $T^{\circ n}(y)$ in place
+of $y$ and summed over $n$, gives
+\[
+G_V(y-1)=2G_T(y)-\frac1y .
+\]
+If $a$ is admissible for $V$, then $a+1$ is admissible for $T$. Indeed
+$T^{\circ n}(a+1)=V^{\circ n}(a)+1$, and $V^{\circ n}(a)=-1$ would keep the
+orbit of $a$ at the fixed point $-1$. Hence $S_V(a)=2S_T(a+1)-1/(a+1)$, and
+$\mu(S_V(a))=\mu(S_T(a+1))=3$ by Theorem~\ref{thm:transfer}. As $G_V$ is
+not rational, Theorem~\ref{thm:transfer} applied to $V$ gives $\rho(V)=2$.
+\end{proof}
+
+\subsection{Four maps with exponent strictly between \texorpdfstring{$2$}{2} and \texorpdfstring{$3$}{3}}
+
+\begin{theorem}\label{thm:four}
+We have
+\[
+\rho\bigl((x-1)^2\bigr)=\rho(x^2-x-1)=\frac75,\qquad
+\rho\bigl((x-1)(x-3)\bigr)=\frac{25}{23},\qquad
+\rho\bigl((x-1)(x+2)\bigr)=\frac{35}{33}.
+\]
+\end{theorem}
+
+For these four maps we argue as for $x^2-x$, but more lift sequences are
+involved, and they start at larger degrees. We find them by a finite
+computation and then follow each one by tracking residues on the orbit of
+$0$. The base cases are the following finite computations. For each map we fix
+a bound $\bar d$. Table~\ref{tab:base} lists the degrees below $\bar d$ that are not
+convergent degrees, and the convergents of degree below $\bar d$ whose first
+lift is a convergent. These are the convergents with gap at least $2$ or
+with a pole at $c$. Every other convergent of degree below $\bar d$ has gap $1$
+and is regular at $c$. Table~\ref{tab:local} gives the local behavior of
+the listed convergents at the points of the orbit of $0$. There a dash
+means regular, $s(r)$ means a simple pole with residue $r$, and $p_2$ means
+a pole of order at least $2$.
+
+\begin{table}[ht]
+\caption{Convergents of degree below $\bar d$ whose first lift is a convergent.
+The pairs are $(d,\ell)$, degree and gap.}\label{tab:base}
+\[
+\begin{array}{llll}
+T&\bar d&\text{degrees }e<\bar d\text{ with }H_e=0&\text{listed convergents }(d,\ell)\\\hline
+(x-1)^2&12&3,6,11&(1,1),(2,2),(5,2),(8,1),(10,4)\\
+x^2-x-1&12&2,4,7,8,9&(1,2),(3,2),(6,4)\\
+(x-1)(x-3)&48&6,12,24,47&(5,2),(11,2),(23,2),(46,4)\\
+(x-1)(x+2)&68&17,34,67&(8,1),(16,2),(33,2),(66,4)
+\end{array}
+\]
+\end{table}
+
+\begin{table}[ht]
+\caption{Local behavior of the listed convergents on the orbit of $0$.}\label{tab:local}
+\[
+\begin{array}{llll}
+T&\text{orbit of }0&d&\text{local behavior}\\\hline
+(x-1)^2&(0,1)&1,\ 2,\ 5&(-,s(1)),\ (s(\tfrac12),-),\ (s(1),p_2)\\
+&&8,\ 10&(-,s(1)),\ (p_2,p_2)\\
+x^2-x-1&(0,-1,1)&1,\ 3&(-,-,s(1)),\ (s(1),s(-\tfrac13),-)\\
+&&6&(s(\tfrac43),-,s(-\tfrac13))\\
+(x-1)(x-3)&(0,3)&5,\ 11&(-,-),\ (s(1),-)\\
+&&23,\ 46&(s(1),s(\tfrac12)),\ (s(\tfrac78),s(\tfrac12))\\
+(x-1)(x+2)&(0,-2)&8,\ 16&(-,s(-\tfrac{10}{41})),\ (s(\tfrac{31}{41}),-)\\
+&&33,\ 66&(s(1),s(-\tfrac{31}{123})),\ (s(\tfrac{92}{123}),s(-\tfrac13))
+\end{array}
+\]
+\end{table}
+
+The tables are computed from the truncation of $G_T$ at precision
+$N=2(\bar d-1)+16$, by the Euclidean algorithm over $\Q$. A convergent of the
+truncation of degree $d$ with successor $d'$ and $d+d'\le N$ is a
+convergent of $G_T$ with the same successor, by Lemma~\ref{lem:cf}. This
+holds for every pair used. The last convergent below $\bar d$ has successor
+$14$, $12$, $50$ and $70$ respectively, which is at least $\bar d$. The local
+behavior is read from the reduced convergents. The script
+\texttt{base\_tables.py} carries out this computation in exact
+rational arithmetic and checks both tables.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+We follow each listed convergent along its lift sequence, using
+Proposition~\ref{prop:lift}. We write $\varpi_z$ for the residue at $z$.
+
+\emph{The map $(x-1)^2$.} Here $b=-2$, $c=1$, the orbit is $0\mapsto1\mapsto0$,
+$T'(0)=-2$, and the point $1$ is critical. The convergent of degree $1$ has
+a simple pole at $c$ with residue $1\ne-b$, so $\delta=1$. Its lift has
+degree $2$, gap $2$ and behavior $(s(\tfrac12),-)$, so $\delta=0$. The next
+lift has degree $5$, gap $2$, error order $12$ and behavior $(s(1),p_2)$.
+At the critical point $1$ every pole becomes a pole of order at least $2$,
+and such poles persist under lifting. So from degree $5$ on the behavior is
+$(p_2,p_2)$ after one more lift, and $\delta=1$ for every lift from degree
+$5$ on. The gaps from degree $5$ on are $(5\cdot2^j,2\cdot2^j)$, $j\ge0$,
+with limit $2/5$. The convergent of degree $8$ has the same behavior as
+that of degree $1$. Its lift sequence has degrees $16$ and $33$, and then the gaps
+$(33\cdot2^j,2\cdot2^j)$, with limit $2/33$. The listed convergents of
+degrees $2$, $5$ and $10$ lie on the first lift sequence.
+
+\emph{The map $x^2-x-1$.} Here $b=c=-1$, the orbit is
+$0\mapsto-1\mapsto1\mapsto-1$, and $T'(0)=-1$, $T'(-1)=-3$, $T'(1)=1$. The
+convergent of degree $1$ has gap $2$, error order $4$, and is regular at
+$c=-1$. We claim that the lift number $2j$ in its lift sequence is regular at $-1$
+and has a simple pole at $1$ with residue $(-\tfrac13)^j$. This holds for
+$j=0$. Given it at lift $2j$, we have $\delta=0$, and the next lift has
+residue $(-\tfrac13)^{j+1}$ at $-1$ and is regular at $1$. This residue is
+not $-b=1$, so $\delta=1$, and the following lift has residue
+$(-\tfrac13)^{j+1}$ at $1$ and is regular at $-1$. So the defects
+alternate $0,1,0,1,\dots$. By~\eqref{eq:chainrec} the degrees are
+$(5\cdot4^j-2)/3$ and $(10\cdot4^j-1)/3$, with error orders $4\cdot2^k$.
+The gaps are
+\[
+\Bigl(\frac{5\cdot4^j-2}3,\frac{2\cdot4^j+4}3\Bigr),\qquad
+\Bigl(\frac{10\cdot4^j-1}3,\frac{4\cdot4^j+2}3\Bigr)\qquad(j\ge0).
+\]
+They are positive, and their relative lengths tend to $2/5$. The
+convergents of degrees $3$ and $6$ lie on this lift sequence.
+
+\emph{The map $(x-1)(x-3)$.} Here $b=-4$, $c=3$, the orbit is
+$0\mapsto3\mapsto0$, $T'(0)=-4$ and $T'(3)=2$. The convergent of degree $5$
+is regular on the orbit, so the first two lifts have $\delta=0$, degrees
+$11$ and $23$, and gap $2$. At degree $23$ the residues are
+$(\varpi_0,\varpi_3)=(1,\tfrac12)$ and the error order is $48$. A lift
+maps the residues to $(1-\varpi_3/4,\varpi_0/2)$. The region
+$0<\varpi_0\le1$, $0<\varpi_3\le\tfrac12$ is mapped into itself, and
+$\varpi_3\ne4=-b$ there. So $\delta=1$ from degree $23$ on, and the gaps
+are $(23\cdot2^j,2\cdot2^j)$, with limit $2/23$. The other listed
+convergents lie on this lift sequence.
+
+\emph{The map $(x-1)(x+2)$.} Here $b=1$, $c=-2$, the orbit is
+$0\mapsto-2\mapsto0$, $T'(0)=1$ and $T'(-2)=-3$. The convergent of degree
+$8$ has a simple pole at $c$ with residue $-\tfrac{10}{41}\ne-1$, so
+$\delta=1$. Its lifts have degrees $16$ and $33$ and gaps $2$. At degree
+$33$ the residues are $(\varpi_0,\varpi_{-2})=(1,-\tfrac{31}{123})$ and the
+error order is $68$. A lift maps the residues to
+$(1+\varpi_{-2},-\varpi_0/3)$. The region $0<\varpi_0\le1$,
+$-\tfrac13\le\varpi_{-2}<0$ is mapped into itself, and $\varpi_{-2}\ne-1$
+there. So $\delta=1$ from degree $33$ on, and the gaps are
+$(33\cdot2^j,2\cdot2^j)$, with limit $2/33$. The other listed convergents
+lie on this lift sequence.
+
+\emph{Conclusion.} In each case the lift sequences above are infinite. Their
+largest limit $v$ equals $2/5$, $2/5$, $2/23$ and $2/33$ respectively. A
+terminal convergent of degree less than $\bar d$ with an infinite lift sequence has a
+first lift that is a convergent, so it is one of the listed convergents.
+We have $4/(\bar d-1)<v$ in each case, since $4/11<2/5$, $4/47<2/23$ and
+$4/67<2/33$. By Proposition~\ref{prop:terminal}(2), $\rho(T)-1=v$.
+\end{proof}
+
+\section{Splitting the moment functional}\label{sec:split}
+
+We now turn to the maps with $\rho(T)=1$. By
+Proposition~\ref{prop:terminal}(3) it suffices to bound the gaps by $2$. For
+the maps of this section we prove more, namely that every Hankel
+determinant is non-zero. The tool is Lemma~\ref{lem:split}. In the basis
+$T^k,xT^k$ the Gram matrix of $\LL$ in degree about $2n$ is built from the
+Gram matrix in degree $n$ and an evaluation at $c$. Hankel determinants of
+order $2n$ and $2n+1$ are therefore expressed through data of order $n$,
+and non-vanishing can be proved by induction on $n$. The data needed are
+values of reproducing kernels at the points of the orbit of $0$. When this
+orbit is short, the induction closes on finitely many quantities. In this
+section $\kk$ is any field and $b,c\in\kk$.
+
+\subsection{The fixed critical point}
+The simplest case is a fixed critical point. Then the evaluation at $c=0$
+that appears in the splitting can be absorbed into the functional, and a
+one-parameter family of Hankel determinants satisfies a closed recursion.
+Let $c=0$, so that $T=x^2+bx$ and $T(0)=0$. For $s\in\kk$ let $\widetilde H_n(s)$ be
+the Hankel determinant of order $n$ of the functional
+$\LL+s\,\mathrm{ev}_0$, that is $\det(g_{i+j+1}+s[i=j=0])_{0\le i,j<n}$.
+So $\widetilde H_n(0)=H_n(T)$, $\widetilde H_0(s)=1$ and $\widetilde H_1(s)=1+s$. We also use $D(n,0)$, the determinant with the $n-1$ rows
+$\LL(x^j\cdot)$, $j\le n-2$, and the last row of evaluation at $0$.
+So $D(1,0)=1$.
+
+\begin{proposition}\label{prop:fixedrec}
+For $m\ge1$ and $s\in\kk$, up to signs,
+\[
+\begin{gathered}
+\widetilde H_{2m}(s)=\pm \widetilde H_m(0)\,\widetilde H_m\bigl(b(1+s)\bigr),\qquad
+\widetilde H_{2m+1}(s)=\pm(1+s)\,D(m+1,0)^2,\\
+D(2m,0)=\pm D(m,0)\,\widetilde H_m(0),\qquad
+D(2m+1,0)=\pm D(m+1,0)\,\widetilde H_m(0).
+\end{gathered}
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\LL_s=\LL+s\,\mathrm{ev}_0$. Take as columns the polynomials
+$A=U(T)+xV(T)$ of the relevant degree, with coordinates $(\widehat U,V)$ where
+$\widehat U=U-bV$, and take as rows the functionals $A\mapsto\LL_s(MA)$ for the
+monic multipliers $M\in\{T^j,xT^j\}$. All these changes of basis are
+unitriangular. For $B=U_1(T)+xV_1(T)$, Lemma~\ref{lem:split} with $c=0$ and
+$x^2=T-bx$ gives
+\[
+\LL_s(BA)=(1+s)U_1(0)U(0)+\LL\bigl(U_1V+V_1\widehat U\bigr).
+\]
+So the multiplier $xT^j$ gives the row $\LL(y^jW)$, which involves only
+$\widehat U$. The multiplier $T^j$ with $j\ge1$ gives the row $\LL(y^jV)$, which
+involves only $V$. The multiplier $1$ gives
+$(1+s)\widehat U(0)+\LL(V)+b(1+s)V(0)$.
+
+Order $2m$: both $\widehat U$ and $V$ range over polynomials of degree less than
+$m$. The $m$ rows of multipliers $xT^j$ form the block $(\widetilde H_m(0)\mid0)$. The
+$m$ rows of multipliers $T^j$, restricted to the $V$-columns, form the
+Hankel matrix of $\LL+b(1+s)\mathrm{ev}_0$. The matrix is block triangular,
+which gives the first formula.
+
+Order $2m+1$: now $\widehat U$ has degree at most $m$ and $V$ degree less than $m$.
+The $m$ rows of multipliers $T^j$ with $1\le j\le m$ involve only the
+$V$-columns, with the matrix $(g_{j+k+1})_{1\le j\le m,0\le k<m}$. Expanding
+$D(m+1,0)$ along its evaluation row $(1,0,\dots,0)$ shows that this
+matrix has determinant $\pm D(m+1,0)$. By Laplace expansion along these
+$m$ rows, the complementary minor consists of the $m$ rows of multipliers
+$xT^j$ and the row of multiplier $1$, restricted to the $\widehat U$-columns. The
+latter restricts to $(1+s)$ times evaluation at $0$, so this minor equals
+$(1+s)D(m+1,0)$.
+
+For $D(2m,0)$ and $D(2m+1,0)$ take $s=0$ and subtract the
+evaluation row, which is $\widehat U(0)+bV(0)$, from the row of multiplier $1$.
+This row becomes $\LL(V)$. The rows of multipliers $T^j$, $0\le j\le m-1$,
+then involve only the $V$-columns and form the matrix of $\widetilde H_m(0)$. The
+complementary minor consists of the rows of multipliers $xT^j$ and the
+evaluation row on the $\widehat U$-columns, where the evaluation row restricts to
+evaluation at $0$. It is $D(m,0)$ for order $2m$ and $D(m+1,0)$ for order
+$2m+1$.
+\end{proof}
+
+\begin{theorem}\label{thm:fixed}
+Let $\kk=\Q$ and $b\in\Z\setminus\{-1\}$, or let $\kk$ be any field and
+$b=0$. Then $H_n(x^2+bx)\ne0$ for every $n\ge0$.
+\end{theorem}
+
+\begin{proof}
+Choose a set $I\subseteq\kk$ with $0\in I$, $-1\notin I$ and
+$b(1+s)\in I$ for $s\in I$. For $|b|\ge2$ take $I=b\Z$, for
+$b=1$ the non-negative integers, and for $b=0$ the set $\{0\}$. We prove
+by induction on $n$ that $\widetilde H_n(s)\ne0$ for all $s\in I$ and that
+$D(n,0)\ne0$. For $n\le1$ this holds, since $1+s\ne0$. For $n\ge2$
+write $n=2m$ or $n=2m+1$ with $m\ge1$. All indices on the right sides of
+Proposition~\ref{prop:fixedrec} are smaller than $n$, and the arguments of
+$\widetilde H_m$ lie in $I$.
+\end{proof}
+
+For $b=-1$ the induction fails at once, as it must: $H_2(x^2-x)=0$. The
+case $b=0$ over $\F_p$ is the reduction of $\sum_nx^{-2^n}$, the series of
+the power map.
+
+\subsection{The kernel recursion}
+For a general $c$ the evaluation at $c$ cannot be absorbed, and the
+splitting gives a rank-one perturbation of a tensor product. The
+determinant of such a matrix, and its inverse, are given by the classical
+formulas for rank-one updates. They involve the reproducing kernel of
+order $n$ at the point $c$. We first recall the kernel.
+
+Let $B_n=(g_{i+j+1})_{0\le i,j<n}$ and $\pi_n(z)=(1,z,\dots,z^{n-1})^{t}$.
+When $H_n\ne0$ put $\KK_n(z,w)=\pi_n(z)^tB_n^{-1}\pi_n(w)$, and put $\KK_0=0$.
+Then $\LL(\KK_n(\cdot,w)P)=P(w)$ for every polynomial $P$ of degree less
+than $n$. When $H_n\ne0$ the monic orthogonal polynomial $Q_n$ of degree
+$n$ exists. If also $H_{n+1}\ne0$, then $h_n=\LL(Q_n^2)=H_{n+1}/H_n$ and
+\begin{equation}\label{eq:CD}
+\KK_{n+1}(z,w)-\KK_n(z,w)=\frac{Q_n(z)Q_n(w)}{h_n},
+\end{equation}
+by the orthogonal decomposition of the polynomials of degree at most $n$.
+For a basis of the polynomials of degree less than $N$ with Gram matrix
+$M$, the kernel equals $\Upsilon(z)^tM^{-1}\Upsilon(w)$, where
+$\Upsilon(z)$ is the vector of values of the basis at $z$. Put
+$\Delta_n=1+b\KK_n(c,c)$, and when $Q_n(c)\ne0$ put
+$A_n(z)=Q_n(T(z))/Q_n(c)$.
+
+\begin{lemma}\label{lem:kernel}
+Let $n\ge1$ with $H_n\ne0$. Then
+\[
+H_{2n}=(-1)^nH_n^2\Delta_n,\qquad H_{2n+1}=(-1)^nH_n^2Q_n(c)^2.
+\]
+If $\Delta_n\ne0$, then
+\[
+\KK_{2n}(z,w)=(b+z+w)\KK_n(Tz,Tw)-\frac{(b+z)(b+w)\KK_n(Tz,c)\KK_n(c,Tw)}{\Delta_n}.
+\]
+If $Q_n(c)\ne0$, then
+\[
+\begin{split}
+\KK_{2n+1}(z,w)={}&(b+z+w)\KK_n(Tz,Tw)-(b+z)\KK_n(Tz,c)A_n(w)\\
+&-(b+w)\KK_n(Tw,c)A_n(z)+\Delta_nA_n(z)A_n(w).
+\end{split}
+\]
+Here $Tz$ stands for $T(z)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Even order.} The polynomials of degree less than $2n$ are $U(T)+xV(T)$
+with $U,V$ of degree less than $n$. In the coefficients $(u,v)$ of $U$ and
+$V$, formula~\eqref{eq:gram} gives the Gram matrix $M_0+\hat e\hat e^t$,
+where $M_0=\Omega\otimes B_n$ with $\Omega=\left(\begin{smallmatrix}0&1\\1&-b\end{smallmatrix}\right)$,
+and $\hat e=(\pi_n(c),0)$. Since $\det \Omega=-1$ and $\Omega^{-1}=\left(\begin{smallmatrix}b&1\\1&0\end{smallmatrix}\right)$,
+we have $\det M_0=(-1)^nH_n^2$ and
+$\hat e^tM_0^{-1}\hat e=b\KK_n(c,c)$. The determinant lemma for a rank-one
+update gives $H_{2n}=(-1)^nH_n^2\Delta_n$. The values of the basis at $z$
+are $\Upsilon(z)=(\pi_n(Tz),z\pi_n(Tz))$. Hence
+$\Upsilon(z)^tM_0^{-1}\Upsilon(w)=(b+z+w)\KK_n(Tz,Tw)$ and
+$\Upsilon(z)^tM_0^{-1}\hat e=(b+z)\KK_n(Tz,c)$. The Sherman--Morrison
+formula gives the kernel.
+
+\emph{Odd order.} Now $\deg U\le n$ and $\deg V<n$. Write
+$U=U_0+tQ_n$ with $\deg U_0<n$ and $t\in\kk$. Since $\LL(Q_nV)=0$, the
+moment part of~\eqref{eq:gram} involves only $U_0$ and $V$. If $Q_n(c)=0$,
+the coordinate $t$ does not occur and $H_{2n+1}=0$, in accordance with the
+formula. Otherwise replace $t$ by $u=U(c)=U_0(c)+tQ_n(c)$. This change of
+coordinates has determinant $Q_n(c)$, and in the coordinates $(U_0,u,V)$
+the Gram matrix is block diagonal with blocks $(1)$ and $\Omega\otimes B_n$.
+This gives $H_{2n+1}$. The values at $z$ are
+$U_0(Tz)-U_0(c)A_n(z)+uA_n(z)+zV(Tz)$. Inverting the two blocks and
+expanding gives the kernel.
+\end{proof}
+
+\subsection{The family \texorpdfstring{$(x-1)(x+b+1)$}{(x-1)(x+b+1)} with \texorpdfstring{$b\ge2$}{b>=2}}
+For this family the orbit of $0$ is a cycle of length $2$. So the kernel
+recursion of Lemma~\ref{lem:kernel} involves only kernel values at the two
+points of the cycle. We follow these values through the recursion, and we
+show by induction that they stay in a region where nothing vanishes.
+
+Let $T=(x-1)(x+b+1)=x^2+bx-(b+1)$, with $b\in\Z$, $b\ge2$, and $\kk=\Q$.
+Then $c=-(b+1)$, $T(c)=0$ and $T(0)=c$, so the orbit of $0$ is the cycle
+$\{0,c\}$, and $b+c=-1$. Put
+\[
+u_n=\KK_n(c,0),\qquad v_n=\KK_n(0,0),\qquad \alpha_n=\frac{Q_n(0)}{Q_n(c)}
+\]
+when defined. Then $A_n(c)=\alpha_n$ and $A_n(0)=1$. Substituting into
+Lemma~\ref{lem:kernel} gives, for $m\ge1$,
+\begin{equation}\label{eq:F2rec}
+\begin{array}{lll}
+u_{2m}=-u_m/\Delta_m,&v_{2m}=1-1/\Delta_m,&\Delta_{2m}=1-b(b+2)v_m-bu_m^2/\Delta_m,\\[2pt]
+u_{2m+1}=\alpha_m,&v_{2m+1}=1,&\Delta_{2m+1}=1-b(b+2)v_m+2b\alpha_mu_m+b\Delta_m\alpha_m^2,
+\end{array}
+\end{equation}
+whenever $\Delta_m\ne0$, respectively $Q_m(c)\ne0$. For instance
+$\KK_{2m}(c,c)=-(b+2)v_m-u_m^2/\Delta_m$, since $b+2c=-b-2$.
+
+The formulas~\eqref{eq:F2rec} need the ratio $\alpha_m$, which involves the
+orthogonal polynomial $Q_m$ itself. This ratio can be read from the kernel
+values at two consecutive orders. We therefore run the induction over
+pairs of consecutive orders. Consider two consecutive orders $n,n+1$ with $n\ge1$. One of them is even,
+say $2m$, and the other is odd. Write $(u^{\rm e},\Delta^{\rm e})$ and
+$(u^{\rm o},\Delta^{\rm o})$ for the values at the even and the odd order,
+and put $\gamma=\Delta_m$. Suppose the kernels of orders $n$ and $n+1$
+exist and $\gamma\ne0$. Then $v^{\rm o}-v^{\rm e}=1/\gamma$. By
+\eqref{eq:CD} at the points $(0,0)$ and $(c,0)$, $Q_n(0)\ne0$, and
+$Q_n(c)\ne0$ exactly when $u^{\rm o}\ne u^{\rm e}$. In that case, in both
+parities,
+\begin{equation}\label{eq:F2edge}
+\alpha_n=\frac1{\gamma(u^{\rm o}-u^{\rm e})},\qquad
+\Delta^{\rm o}-\Delta^{\rm e}=b\gamma\bigl(u^{\rm o}-u^{\rm e}\bigr)^2 .
+\end{equation}
+Indeed, if $n$ is even, then $v_{n+1}-v_n=1/\gamma=Q_n(0)^2/h_n$ and
+$u_{n+1}-u_n=u^{\rm o}-u^{\rm e}=Q_n(c)Q_n(0)/h_n$. If $n$ is odd, both
+differences change sign. The second formula follows from
+$\Delta_{n+1}-\Delta_n=bQ_n(c)^2/h_n=b(u_{n+1}-u_n)^2/(v_{n+1}-v_n)$.
+
+The pair of orders $(n,n+1)$ has the two children $(2n,2n+1)$ and
+$(2n+1,2n+2)$. For the first child choose $(u,\Delta,v)=(u_n,\Delta_n,v_n)$,
+for the second $(u_{n+1},\Delta_{n+1},v_{n+1})$, and let $\alpha=\alpha_n$.
+By~\eqref{eq:F2rec} and~\eqref{eq:F2edge} the child has the data
+\begin{equation}\label{eq:F2child}
+u'^{\rm e}=-\frac u\Delta,\quad u'^{\rm o}=\alpha,\quad
+\Delta'^{\rm e}=1-b(b+2)v-\frac{bu^2}\Delta,\quad
+\Delta'^{\rm o}=\Delta'^{\rm e}+b\Delta\bigl(u'^{\rm o}-u'^{\rm e}\bigr)^2,\quad
+\gamma'=\Delta,
+\end{equation}
+and its ratio is $\alpha'=1/(\Delta\alpha+u)$ if $\Delta\alpha+u\ne0$.
+The child kernels exist when $\Delta\ne0$ at both members of the parent and
+$\alpha$ exists, by Lemma~\ref{lem:kernel}.
+
+\begin{theorem}\label{thm:F2}
+For every integer $b\ge2$ and every $e\ge0$, $H_e\bigl((x-1)(x+b+1)\bigr)\ne0$.
+\end{theorem}
+
+\begin{proof}
+We prove by induction that for every pair $(n,n+1)$ with $n\ge2$ the
+kernels exist, $\gamma\ne0$, $\alpha_n$ exists and is non-zero, $v\ge
+b/(b+1)$ at both members, and each member satisfies
+\begin{equation}\label{eq:F2inv}
+\Delta\le-2,\qquad \frac{u^2}{-\Delta}\le\frac1b,\qquad |u\alpha_n|\le\frac12,\qquad
+\Delta+\frac u{\alpha_n}\le-2 .
+\end{equation}
+
+\emph{Base.} We have $\KK_1=1$, $Q_1=x-1$, $Q_1(c)=-(b+2)$, $\alpha_1=1/(b+2)$,
+$\Delta_1=b+1$, $u_1=v_1=1$. By~\eqref{eq:F2rec},
+\[
+\begin{gathered}
+u_2=-\frac1{b+1},\quad v_2=\frac b{b+1},\quad \Delta_2=\frac1{b+1}-b(b+2),\\
+u_3=\frac1{b+2},\quad v_3=1,\quad \Delta_3=\Delta_2+\frac{b(2b+3)^2}{(b+1)(b+2)^2},
+\end{gathered}
+\]
+and $u_4=-u_2/\Delta_2$, $v_4=1-1/\Delta_2$,
+$\Delta_4=1-b(b+2)\tfrac b{b+1}-bu_2^2/\Delta_2$. By~\eqref{eq:F2edge},
+$\alpha_2=(b+2)/(2b+3)$ with $\gamma=\Delta_1$, and
+$\alpha_3=-(b+2)/(b+1)^2$ with $\gamma=\Delta_2$. Since $b(b+2)\ge8$ we get
+$\Delta_2\le-23/3$. Since $4(b+1)(b+2)^2-b(2b+3)^2=8b^2+23b+16>0$, we get
+$\Delta_3<\Delta_2+4\le-11/3$. As $bu_2^2/(-\Delta_2)\le1$ and
+$b^2(b+2)/(b+1)\ge16/3$, we get $\Delta_4\le-10/3$. Also
+$|u_2|,|u_3|,|u_4|\le1/(b+1)$, so $u^2/(-\Delta)\le1/b$ and
+$|u\alpha|<1/2$ at orders $2,3,4$, since $|\alpha_2|,|\alpha_3|<1$. The
+quantities $u_2/\alpha_2$ and $u_3/\alpha_3$ are negative, while
+$u_3/\alpha_2=(2b+3)/(b+2)^2<1$ and
+$u_4/\alpha_3=(b+1)/((b+2)(-\Delta_2))<1$. This gives
+$\Delta+u/\alpha\le-2$ at both members of the pairs $n=2$ and $n=3$.
+Finally $v_2=b/(b+1)$, $v_3=1$ and $v_4>1$. The orders $1$ to $4$ have
+$H_1=1$, $H_2=-H_1^2\Delta_1=-(b+1)$, $H_3=-H_1^2Q_1(c)^2=-(b+2)^2$ and
+$H_4=H_2^2\Delta_2$, all non-zero, so the kernels exist.
+
+\emph{Propagation.} Let the pair $(n,n+1)$ with $n\ge2$ satisfy the claim,
+and choose a member $(u,\Delta,v)$. Since $v\ge b/(b+1)$ and
+$bu^2/(-\Delta)\le1$, we get $\Delta'^{\rm e}\le2-16/3<-2$. Since $b>0$
+and $\Delta<0$, also $\Delta'^{\rm o}\le\Delta'^{\rm e}$. The number
+$\Delta\alpha+u=\alpha(\Delta+u/\alpha)$ is non-zero, so $\alpha'$ exists,
+and it is non-zero. From $u'^{\rm e}/\alpha'=-u\alpha-u^2/\Delta$,
+\[
+\Delta'^{\rm e}+\frac{u'^{\rm e}}{\alpha'}=1-b(b+2)v-u\alpha-\frac{(b+1)u^2}\Delta
+\le1-\frac{16}3+\frac12+\frac{b+1}b\le-\frac73 .
+\]
+Since $1/\alpha'=\Delta(u'^{\rm o}-u'^{\rm e})$, we have
+$(u'^{\rm o}-u'^{\rm e})/\alpha'=\Delta(u'^{\rm o}-u'^{\rm e})^2$, and so
+\[
+\Delta'^{\rm o}+\frac{u'^{\rm o}}{\alpha'}=\Delta'^{\rm e}+\frac{u'^{\rm e}}{\alpha'}+(b+1)\Delta\bigl(u'^{\rm o}-u'^{\rm e}\bigr)^2
+\le\Delta'^{\rm e}+\frac{u'^{\rm e}}{\alpha'} .
+\]
+Next, using $-\Delta\ge2$ and $-\Delta'^{\rm e}\ge10/3$,
+\[
+\frac{(u'^{\rm e})^2}{-\Delta'^{\rm e}}=\frac{u^2}{-\Delta}\cdot\frac1{-\Delta}\cdot\frac1{-\Delta'^{\rm e}}
+\le\frac1b\cdot\frac12\cdot\frac3{10}\le\frac1{4b}.
+\]
+Write $u'^{\rm o}=u'^{\rm e}+(u'^{\rm o}-u'^{\rm e})$ and
+$-\Delta'^{\rm o}=(-\Delta'^{\rm e})+b(-\Delta)(u'^{\rm o}-u'^{\rm e})^2$. The
+Cauchy--Schwarz inequality $(x+y)^2/(X+Y)\le x^2/X+y^2/Y$ for $X,Y>0$ gives
+\[
+\frac{(u'^{\rm o})^2}{-\Delta'^{\rm o}}\le\frac1{4b}+\frac1{b(-\Delta)}\le\frac3{4b}.
+\]
+Finally $u'^{\rm o}\alpha'=1/(\Delta+u/\alpha)$ and
+$u'^{\rm e}\alpha'=1/(\Delta+u/\alpha)-1/\Delta$. Both inverses lie in
+$[-\tfrac12,0)$, so both products have modulus at most $\tfrac12$. The new
+$\gamma'=\Delta$ is at most $-2$, and the $v$-values of the child are $1$
+and $1-1/\Delta>1$. This proves the claim for both children.
+
+Every pair $(n,n+1)$ with $n\ge4$ is a child of the pair
+$(\lfloor n/2\rfloor,\lfloor n/2\rfloor+1)$, and $\lfloor n/2\rfloor\ge2$.
+So the claim holds for all $n\ge2$. Hence $\Delta_n\ne0$ and $Q_n(c)\ne0$
+for every $n\ge1$, and Lemma~\ref{lem:kernel} gives $H_e\ne0$ for every
+$e$ by induction.
+\end{proof}
+
+The bounds use $b\ge2$ in several places. For $b<0$ the inequality
+$\Delta'^{\rm o}\le\Delta'^{\rm e}$ fails, and for $b=1$ the bound
+$b^2(b+2)/(b+1)\ge16/3$ fails. The exceptional members $b=-4,-2,-1,1$ have
+their first zero at the orders $6$, $3$, $2$ and $17$, where respectively
+$\Delta_3$, $Q_1(c)$, $\Delta_1$ and $Q_8(c)$ vanish.
+
+\section{The map \texorpdfstring{$x^2-1$}{x\^{}2-1}}\label{sec:minus}
+
+This section proves Theorem~\ref{thm:minus}. The map $x^2-1$ is the member
+$b=0$ of the family of Section~\ref{sec:split}, but the inequalities used
+there fail for $b=0$. We use instead the exact arithmetic of the kernel
+values at $0$ and $c$. They form pairs of rationals, which we first study
+on their own.
+
+\subsection{A set of pairs of rationals}
+We shall see in Theorem~\ref{thm:induction} that, under doubling of the
+index, pairs of consecutive values of the kernel at the point $(0,c)$ are
+transformed, up to sign, by two explicit maps. The recursion for the
+orthogonal polynomials could break down only if one of these maps
+produced a pair with equal coordinates. This subsection shows
+that this never happens. It is elementary and self-contained. For
+rationals $x\ne y$ put
+\[
+\sA(x,y)=\Bigl(\frac1{y-x},\,x\Bigr),\qquad
+\sB(x,y)=\Bigl(\frac1{y-x},\,y\Bigr).
+\]
+Let $\mathcal R$ be the smallest set of pairs of rationals that contains
+$(1,-1)$ and $(-1,1)$ and contains $\sA(x,y)$ and $\sB(x,y)$ whenever it
+contains $(x,y)$ with $x\ne y$. We call the elements of $\mathcal R$
+reachable, and $(1,-1)$, $(-1,1)$ the base pairs. The distance of a
+reachable pair is the least number of moves $\sA,\sB$ that produce it from
+a base pair. Both moves commute with $(x,y)\mapsto(-x,-y)$, since
+$1/(-y+x)=-1/(y-x)$. As the base pairs are exchanged by this map,
+$\mathcal R=-\mathcal R$.
+
+\begin{lemma}\label{lem:coprime}
+Let $(x,y)$ be reachable, and write $x=p/q$, $y=s/w$ in lowest terms with
+$q,w>0$. Then $x\ne0$, $y\ne0$, $\gcd(q,w)=1$, and $w$ divides $p$.
+\end{lemma}
+
+\begin{proof}
+At the base pairs $q=w=1$ and $p=\pm1$. Suppose the statement holds for
+$(x,y)$ with $x\ne y$. Then $y-x=(sq-pw)/(qw)$ and $1/(y-x)=qw/(sq-pw)$.
+Since $p$ and $w$ are prime to $q$, so is $sq-pw$. Since $s$ and $q$ are
+prime to $w$, so is $sq-pw$. Hence $1/(y-x)=\pm qw/|sq-pw|$ is in lowest
+terms, with numerator $\pm qw\ne0$ and denominator $|sq-pw|$ prime to $q$
+and to $w$. The pair $\sA(x,y)$ has second denominator $q$, and $q$
+divides $qw$. The pair $\sB(x,y)$ has second denominator $w$, and $w$
+divides $qw$. Both coordinates of each new pair are non-zero.
+\end{proof}
+
+A reachable pair that is not a base pair is obtained by a last move from a
+reachable pair of smaller distance. Since its coordinates are non-zero,
+that pair is one of
+\[
+\sA^{-1}(x,y)=\Bigl(y,\,y+\frac1x\Bigr),\qquad
+\sB^{-1}(x,y)=\Bigl(y-\frac1x,\,y\Bigr).
+\]
+
+\begin{lemma}\label{lem:descentpairs}
+Let $\mathcal S$ be the set of pairs $(p/q,m)$ with $m\in\Z$, $m\ge2$, and
+$p/q>1$ in lowest terms with $q>0$ and $p>m$. No element of $\mathcal S$
+is reachable.
+\end{lemma}
+
+\begin{proof}
+Suppose some element of $\mathcal S$ is reachable, and take one of least
+distance. It is not a base pair, since its second coordinate is at least
+$2$. Its $\sA$-predecessor is $(m,(mp+q)/p)$. The fraction $(mp+q)/p$ is
+in lowest terms with denominator $p$. By Lemma~\ref{lem:coprime}, $p$
+would divide $m$, which is impossible as $0<m<p$. Its $\sB$-predecessor is
+$((mp-q)/p,m)$, again in lowest terms. Since $m-1\ge1$ and $p>q$, we have
+$mp-q>p>m$, so $(mp-q)/p>1$ and the numerator exceeds $m$. This pair lies
+in $\mathcal S$ and has smaller distance, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:diag}
+No reachable pair has equal coordinates.
+\end{proposition}
+
+\begin{proof}
+Suppose $(t,t)$ is reachable. By Lemma~\ref{lem:coprime} its two
+denominators are equal and coprime, so $t$ is a non-zero integer. As
+$\mathcal R=-\mathcal R$ we may assume $t\ge1$. The pair $(t,t)$ is not a
+base pair, so one of its predecessors is reachable.
+
+Let $t\ge2$. The $\sB$-predecessor is $((t^2-1)/t,t)$. It lies in
+$\mathcal S$, since $t^2-1>t$, and is not reachable by
+Lemma~\ref{lem:descentpairs}. The $\sA$-predecessor is $P_t=(t,t+1/t)$. It
+is not a base pair, and $\sB(P_t)=P_t$. A shortest sequence of moves
+producing $P_t$ can therefore not end with $\sB$, and it ends with $\sA$
+applied to $\sA^{-1}(P_t)=(t+1/t,\,t+2/t)$. The denominators of these
+coordinates are $t$ and $t/\gcd(t,2)$. By Lemma~\ref{lem:coprime} they are
+coprime, so $t=2$. But $(5/2,3)$ lies in $\mathcal S$. This contradicts
+Lemma~\ref{lem:descentpairs}.
+
+Let $t=1$. The $\sB$-predecessor $(0,1)$ is excluded by
+Lemma~\ref{lem:coprime}. The $\sA$-predecessor is $(1,2)$. It is not a base
+pair, and $\sB(1,2)=(1,2)$. As before, a shortest sequence producing
+$(1,2)$ ends with $\sA$ applied to $\sA^{-1}(1,2)=(2,3)$. The pair $(2,3)$
+is not a base pair. Its $\sA$-predecessor $(3,7/2)$ violates
+Lemma~\ref{lem:coprime}, since $2$ does not divide $3$. Its
+$\sB$-predecessor $(5/2,3)$ lies in $\mathcal S$. So $(2,3)$ is not
+reachable, a contradiction.
+\end{proof}
+
+\subsection{Index doubling of the orthogonal polynomials}
+Here $\kk=\Q$, $b=0$ and $c=-1$, so $T(x)=x^2-1$. The critical point $0$
+satisfies $T(0)=c$ and $T(c)=0$. The first coefficients of $G$ are
+$g_1=g_2=1$, $g_3=0$. We express the orthogonal polynomials of $\LL$ of
+index $2n$ and $2n+1$ through those of index $n$, and the pairs above show
+that this recursion never stops.
+
+A monic polynomial $Q_j$ of degree $j$ is orthogonal if $\langle
+Q_j,F\rangle=0$ for every $F$ of degree less than $j$. If
+$Q_0,\dots,Q_j$ exist, their Gram matrix is diagonal with entries
+$h_i=\langle Q_i,Q_i\rangle$, and $H_{j+1}=h_0h_1\cdots h_j$. If moreover
+$h_0,\dots,h_j\ne0$, put
+\[
+r_i=Q_i(0),\quad q_i=Q_i(c),\quad
+\KK_{j+1}(z,w)=\sum_{i\le j}\frac{Q_i(z)Q_i(w)}{h_i},\quad
+\kappa_j=\KK_{j+1}(0,c).
+\]
+The kernel
+$\KK_{j+1}(\cdot,c)$ is a polynomial of degree at most $j$, with coefficient
+$q_j/h_j$ in degree $j$. For every polynomial $P$ of degree at most $j$,
+\begin{equation}\label{eq:repro}
+\LL\bigl(\KK_{j+1}(\cdot,c)\,P\bigr)=P(c).
+\end{equation}
+When $q_i\ne0$ we write $\alpha_i=r_i/q_i$. For $j\ge1$ let $\Pi_j$ be the
+pair $\{\kappa_{j-1},\kappa_j\}$ written with the even index first. So
+$\Pi_j=(\kappa_{j-1},\kappa_j)$ for odd $j$ and $\Pi_j=(\kappa_j,\kappa_{j-1})$
+for even $j$.
+
+\begin{theorem}\label{thm:induction}
+For every $n\ge1$ the following holds. The orthogonal polynomials
+$Q_0,\dots,Q_{2n-1}$ exist. For $j\le2n-1$ we have $r_jq_j\ne0$ and
+$h_j=(-1)^jr_j^2$. For $1\le j\le2n-1$ the pair $\Pi_j$ is reachable. For
+$2i+1\le2n-1$ we have $\kappa_{2i+1}=-\kappa_i$.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on $n$. For $n=1$ we have $Q_0=1$ and $Q_1=x-1$,
+since $\langle1,x-1\rangle=g_2-g_1=0$. By~\eqref{eq:gram} with
+$Q_1=U(T)+xV(T)$, $U=-1$, $V=1$, we get $h_0=g_1=1$ and
+$h_1=U(c)^2+2\LL(UV)=1-2g_1=-1$. Further $r_0=q_0=1$, $r_1=-1$,
+$q_1=Q_1(-1)=-2$, so $h_j=(-1)^jr_j^2$ for $j=0,1$. Then $\kappa_0=1$ and
+$\kappa_1=1+r_1q_1/h_1=-1$. So $\Pi_1=(1,-1)$ is a base pair, and
+$\kappa_1=-\kappa_0$.
+
+Assume the statement for some $n\ge1$. Since $n\le2n-1$, the kernels
+$\KK_{n}$ and $\KK_{n+1}$ are defined. From $h_n=(-1)^nr_n^2$ we get
+\[
+\kappa_n-\kappa_{n-1}=\frac{r_nq_n}{h_n}=\frac{(-1)^n}{\alpha_n}.
+\]
+Write $\Pi_n=(x_n,y_n)$. In both parities this says $x_n-y_n=1/\alpha_n$.
+We define
+\begin{align*}
+Q_{2n}&=Q_n(T)-q_n\,x\,\KK_{n}(T,c),\\
+Q_{2n+1}&=\frac{h_n}{q_n}\Bigl(x\,\KK_{n+1}(T,c)-\frac{Q_n(T)}{q_n}\Bigr).
+\end{align*}
+The first polynomial is monic of degree $2n$, because $x\KK_{n}(T,c)$ has
+degree at most $2n-1$. The second is monic of degree $2n+1$, because
+$\KK_{n+1}(\cdot,c)$ has degree $n$ with leading coefficient $q_n/h_n$.
+
+\emph{Orthogonality.} A polynomial of degree less than $2n$ is
+$F=U(T)+xV(T)$ with $\deg U,\deg V\le n-1$. Then $\LL(Q_nV)=0$, and
+by~\eqref{eq:gram} and~\eqref{eq:repro},
+\[
+\langle Q_{2n},F\rangle=q_nU(c)+\LL(Q_nV)-q_n\LL\bigl(\KK_{n}(\cdot,c)U\bigr)
+=q_nU(c)-q_nU(c)=0.
+\]
+A polynomial of degree at most $2n$ has $\deg U\le n$ and $\deg V\le
+n-1$. Again $\LL(Q_nV)=0$, and the bracket in $Q_{2n+1}$ satisfies
+\[
+\Bigl\langle x\KK_{n+1}(T,c)-\frac{Q_n(T)}{q_n},F\Bigr\rangle
+=-U(c)-\frac{\LL(Q_nV)}{q_n}+\LL\bigl(\KK_{n+1}(\cdot,c)U\bigr)=-U(c)+U(c)=0.
+\]
+
+\emph{Norms and values at $0$.} Orthogonality of $Q_n$ gives
+$\LL(Q_n\KK_{n}(\cdot,c))=0$, and~\eqref{eq:repro} gives
+$\LL(Q_n\KK_{n+1}(\cdot,c))=q_n$. So~\eqref{eq:gram} gives
+\begin{align*}
+h_{2n}&=q_n^2-2q_n\LL\bigl(Q_n\KK_{n}(\cdot,c)\bigr)=q_n^2,\\
+h_{2n+1}&=\Bigl(\frac{h_n}{q_n}\Bigr)^2\Bigl(1-\frac{2}{q_n}\LL\bigl(Q_n\KK_{n+1}(\cdot,c)\bigr)\Bigr)
+=-\Bigl(\frac{h_n}{q_n}\Bigr)^2.
+\end{align*}
+Since $T(0)=c$, evaluation at $0$ gives $r_{2n}=q_n$ and
+$r_{2n+1}=-h_n/q_n$. Both are non-zero, and $h_j=(-1)^jr_j^2$ for
+$j=2n,2n+1$.
+
+\emph{Values at $c$.} Since $T(c)=0$ and $c=-1$,
+\[
+q_{2n}=r_n+q_n\kappa_{n-1},\qquad
+q_{2n+1}=-\frac{h_n}{q_n}\bigl(\kappa_n+\alpha_n\bigr).
+\]
+Hence
+\begin{equation}\label{eq:ratios}
+\frac{q_{2n}}{r_{2n}}=\alpha_n+\kappa_{n-1},\qquad
+\frac{q_{2n+1}}{r_{2n+1}}=\alpha_n+\kappa_n.
+\end{equation}
+
+\emph{Kernel values.} Since $h_j=r_j^2$ for even $j$ and $h_j=-r_j^2$ for
+odd $j$, we have $\kappa_j-\kappa_{j-1}=\pm q_j/r_j$. With the induction
+hypothesis $\kappa_{2n-1}=-\kappa_{n-1}$ and~\eqref{eq:ratios},
+\[
+\kappa_{2n}=\kappa_{2n-1}+\frac{q_{2n}}{r_{2n}}=\alpha_n,\qquad
+\kappa_{2n+1}=\kappa_{2n}-\frac{q_{2n+1}}{r_{2n+1}}=-\kappa_n.
+\]
+These identities need only $h_{2n},h_{2n+1}\ne0$.
+
+\emph{New pairs.} We get $\Pi_{2n}=(\kappa_{2n},\kappa_{2n-1})=(\alpha_n,-\kappa_{n-1})$
+and $\Pi_{2n+1}=(\kappa_{2n},\kappa_{2n+1})=(\alpha_n,-\kappa_n)$. Since
+$x_n-y_n=1/\alpha_n$, we have $1/(y_n-x_n)=-\alpha_n$. Hence
+$-\sA(\Pi_n)=(\alpha_n,-x_n)$ and $-\sB(\Pi_n)=(\alpha_n,-y_n)$. As
+$\{x_n,y_n\}=\{\kappa_{n-1},\kappa_n\}$, the pairs $\Pi_{2n}$ and
+$\Pi_{2n+1}$ are $-\sA(\Pi_n)$ and $-\sB(\Pi_n)$ in some order. They are
+reachable, because $\mathcal R=-\mathcal R$. By
+Proposition~\ref{prop:diag} their coordinates differ, that is,
+$\alpha_n\ne-\kappa_{n-1}$ and $\alpha_n\ne-\kappa_n$. By~\eqref{eq:ratios},
+$q_{2n}\ne0$ and $q_{2n+1}\ne0$. This is the statement for $n+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minus}]
+By Theorem~\ref{thm:induction} all $Q_j$ exist, and every $r_j$ is
+non-zero. Hence
+\[
+H_e(x^2-1)=\prod_{j<e}h_j=(-1)^{e(e-1)/2}\Bigl(\prod_{j<e}r_j\Bigr)^2 .
+\]
+The coefficients $g_k$ are integers, so $H_e$ is an integer. A rational
+number whose square is an integer is an integer. So
+$(-1)^{e(e-1)/2}H_e$ is the square of a non-zero integer.
+\end{proof}
+
+\begin{remark}
+Beyond the base case, the proof uses $c=-1$ only in the computation of
+$q_{2n}$ and $q_{2n+1}$, where $T(c)=0$. For $T=x^2+1$ already
+$q_1=Q_1(1)=0$, and the recursion does not start. The identities
+$h_{2n}=q_n^2$ and $h_{2n+1}=-(h_n/q_n)^2$ hold whenever $b=0$ and
+$h_0,\dots,h_n$ and $q_n$ are non-zero. They are the case $b=0$ of
+Lemma~\ref{lem:kernel}.
+\end{remark}
+
+\section{Bordered Hankel determinants and the map \texorpdfstring{$x^2-2$}{x\^{}2-2}}\label{sec:plus}
+
+For $x^2+1$ and $x^2-2$ some Hankel determinants vanish over $\Q$ or
+modulo a prime, so the orthogonal polynomials are not defined in every
+degree. We work instead with determinants, which need no division. The
+splitting of Lemma~\ref{lem:split} sends an evaluation at a point $z$ to
+an evaluation at $T(z)$. So Hankel matrices bordered by evaluation rows at
+points of the orbit of $c$ form a family that is closed under doubling of
+the order. We prove a doubling identity for this family, and then apply it
+to $x^2-2$, where the orbit of the critical value has only two points. In this section $\kk$
+is any field, $b=0$ and $c\in\kk$, so $T(x)=x^2+c$.
+
+\subsection{A doubling identity}
+Let $Z=\{T^{\circ k}(c):k\ge0\}$ be the forward orbit of the critical
+value $c$. We order $Z$ by first appearance: $z\prec z'$ if $z$ appears
+first in the sequence $c,T(c),T^{\circ2}(c),\dots$. Let $N\ge0$ and let
+$\Sigma\subseteq Z$ be a finite subset with $|\Sigma|\le N$. We write $D(N,\Sigma)$ for
+the determinant of the $N\times N$ matrix with the rows
+\[
+(g_{i+j+1})_{0\le i<N}\quad(0\le j<N-|\Sigma|),\qquad
+(1,z,z^2,\dots,z^{N-1})\quad(z\in \Sigma).
+\]
+The evaluation rows are taken in increasing order of $z$. Thus
+$D(N,\emptyset)=H_N$ and $D(N,\{z\})=D(N,z)$. In terms of linear forms,
+$D(N,\Sigma)=\det(\Lambda(x^i))$, where $\Lambda$ runs over the forms
+$\LL(x^j\,\cdot\,)$, $j<N-|\Sigma|$, and then over the evaluations at the
+points of $\Sigma$. Replacing the basis $x^i$ by monic polynomials of degrees
+$0,1,\dots,N-1$ does not change the determinant. Replacing the forms
+$\LL(x^j\,\cdot\,)$ by $\LL(P_j\,\cdot\,)$ with $P_j$ monic of degree $j$
+does not change it either. Both changes are unitriangular.
+
+The doubling identity is a Laplace expansion. It writes a bordered
+determinant of order $N$ as a sum of products of two bordered determinants
+of order about $N/2$. The terms are indexed by the choice of rows that go
+to the first factor, and the main work is to keep track of signs. We set
+up the notation for this. Fix $N=2m+\eps$ with $\eps\in\{0,1\}$ and
+$\Sigma\subseteq Z$ with $s=|\Sigma|\le N-1$. Put $\phi=\lfloor(N-s)/2\rfloor$ and $\psi=\lceil(N-s)/2\rceil$, so
+that $\psi\ge1$. Let $*$ be a symbol for the row $\LL(\,\cdot\,)$. A
+labeling is a map $\tau\colon\{*\}\cup \Sigma\to\{U,V\}$ that takes the value
+$U$ exactly $\eps+\lceil(s-\eps)/2\rceil$ times. For a labeling put
+$\beta=1$ if $\tau(*)=U$ and $\beta=0$ otherwise. Let $n_U$ be the number
+of $z\in \Sigma$ with $\tau(z)=U$. Let $\chi(\tau)$ be the number of pairs
+$z\prec z'$ in $\Sigma$ with $\tau(z)=V$ and $\tau(z')=U$. Let $L_U$ be the
+sequence that starts with $c$ if $\beta=1$ and continues with $T(z)$ for
+the $z\in \Sigma$ with $\tau(z)=U$, in increasing order of $z$. Let $L_V$ be the
+sequence that starts with $c$ if $\beta=1$ and continues with $T(z)$ for
+the $z\in \Sigma$ with $\tau(z)=V$, in increasing order of $z$. For a sequence
+$L$ of points of $Z$ let $\inv L$ be the number of pairs of entries of $L$
+out of order for $\prec$. Call $\tau$ admissible if neither $L_U$ nor $L_V$
+has a repeated entry and $\tau(z)=U$ whenever $z=0$. For admissible $\tau$
+let $\Sigma_U$ and $\Sigma_V$ be the sets of entries of $L_U$ and $L_V$. These are
+subsets of $Z$, since $Z$ contains $c$ and is mapped into itself by $T$.
+
+\begin{proposition}\label{prop:doubling}
+With this notation,
+\begin{equation}\label{eq:doubling}
+D(2m+\eps,\Sigma)=\sum_{\tau}(-1)^{\theta(\tau)}\,\omega(\tau)\,D(m+\eps,\Sigma_U)\,D(m+\beta,\Sigma_V),
+\end{equation}
+where $\tau$ runs over the admissible labelings,
+$\omega(\tau)=\prod_{z\in \Sigma,\ \tau(z)=V}z^{1-2\beta}$, and
+\begin{multline}\label{eq:sign}
+\theta(\tau)=\tbinom m2+\eps m+\phi(\psi-1)-\tbinom\psi2+(\psi-1)n_U+(1-\beta)(\phi+n_U)\\
++\beta(\phi+\psi-1)+\chi(\tau)+\inv L_U+\inv L_V .
+\end{multline}
+\end{proposition}
+
+\begin{proof}
+\emph{The basis.} The polynomials $T^k$ and $xT^k$ are monic of degrees
+$2k$ and $2k+1$. Among degrees below $N$ there are $m+\eps$ of the first
+kind and $m$ of the second. Order them as $T^0,\dots,T^{m+\eps-1}$, then
+$xT^0,\dots,xT^{m-1}$. Compared with the order by degree this costs the
+sign of a permutation with $\sum_{i<m}(m+\eps-1-i)=\binom m2+\eps m$
+inversions. In the new basis a polynomial is $U(T)+xV(T)$. The first
+$m+\eps$ columns record $U$ in the basis $y^k$, and the last $m$ columns
+record $V$.
+
+\emph{The rows.} Put $w=y-c$. Apply~\eqref{eq:split} to $x^{2k}F$ and
+$x^{2k+1}F$. Since $x^{2k}F=(w^kU)(T)+x(w^kV)(T)$ and
+$x^{2k+1}F=(w^{k+1}V)(T)+x(w^kU)(T)$, and $w(c)=0$, we get
+\[
+\LL(x^{2k+1}F)=\LL(w^kU),\quad \LL(x^{2k}F)=[k=0]\,U(c)+\LL(w^kV),\quad
+F(z)=U(T(z))+zV(T(z)).
+\]
+So the $\phi$ rows $\LL(x^{2k+1}\,\cdot\,)$ vanish on the last $m$ columns,
+and the $\psi-1$ rows $\LL(x^{2k}\,\cdot\,)$, $k\ge1$, vanish on the first
+$m+\eps$ columns. The row $\LL(\,\cdot\,)$ has $U$-part $U(c)$ and
+$V$-part $\LL(V)$. The row of $z\in \Sigma$ has $U$-part $U(T(z))$ and $V$-part
+$zV(T(z))$.
+
+\emph{Laplace expansion.} Expand the determinant along the first $m+\eps$
+columns. A term chooses $m+\eps$ rows for these columns. It vanishes
+unless the chosen rows contain the $\phi$ rows $\LL(x^{2k+1}\,\cdot\,)$ and
+none of the rows $\LL(x^{2k}\,\cdot\,)$, $k\ge1$. The remaining choice is
+a labeling: $\tau(r)=U$ means that the row $r$ is chosen. The term is a
+sign times the determinant of the $U$-parts of the chosen rows times the
+determinant of the $V$-parts of the others. The sign is $(-1)^{n_\tau}$, where
+$n_\tau$ is the number of pairs of rows in which an unchosen row lies above a
+chosen one. The row $\LL(x^{2k}\,\cdot\,)$, $1\le k\le\psi-1$, lies above
+the $\phi-k$ rows $\LL(x^{2k'+1}\,\cdot\,)$ with $k'\ge k$ and above the
+$n_U$ chosen evaluation rows. If $\beta=0$, the row $\LL(\,\cdot\,)$ lies
+above all $\phi+n_U$ chosen rows. Unchosen evaluation rows lie above chosen
+ones in $\chi(\tau)$ pairs. Hence
+$n_\tau=\phi(\psi-1)-\binom\psi2+(\psi-1)n_U+(1-\beta)(\phi+n_U)+\chi(\tau)$.
+
+\emph{The first factor.} Its rows are, in order, the evaluation at $c$ if
+$\beta=1$, the forms $\LL(w^k\,\cdot\,)$ for $k<\phi$, and the evaluations
+at $T(z)$ for the chosen $z\in \Sigma$. Its columns are $y^k$, $k<m+\eps$. The
+forms $\LL(w^k\,\cdot\,)$ may be replaced by $\LL(y^k\,\cdot\,)$. Moving
+the evaluation at $c$ below the $\phi$ forms costs $(-1)^{\beta\phi}$, and
+sorting the evaluation points costs $(-1)^{\inv L_U}$. The point $c$ comes
+first in $\prec$ and adds no inversion. If $L_U$ has a repeated entry, two
+rows coincide and the factor vanishes. Otherwise the factor is
+$(-1)^{\beta\phi+\inv L_U}D(m+\eps,\Sigma_U)$.
+
+\emph{The second factor, $\beta=0$.} Its rows are $\LL(w^k\,\cdot\,)$ for
+$k<\psi$, followed by $z$ times the evaluation at $T(z)$ for the unchosen
+$z\in \Sigma$. Its columns are $y^k$, $k<m$. Taking out the factors $z$ and
+sorting the points gives $\omega(\tau)(-1)^{\inv L_V}D(m,\Sigma_V)$, or $0$ if
+$L_V$ has a repeated entry.
+
+\emph{The second factor, $\beta=1$.} Now the forms are $\LL(w^k\,\cdot\,)$
+for $1\le k\le\psi-1$, and the $m$ columns may be taken to be
+$w^0,\dots,w^{m-1}$. If an unchosen $z$ equals $0$, its row vanishes.
+Otherwise we perform a Christoffel transformation. Consider the
+$(m+1)\times(m+1)$ matrix $M'$ with columns $w^0,\dots,w^m$ and rows: the
+evaluation at $c$, then $\LL(w^k\,\cdot\,)$ for $0\le k\le\psi-2$, then the
+evaluations at $T(z)$ for the unchosen $z$. The evaluation at $c$ is the
+row $(1,0,\dots,0)$, so $\det M'$ is the minor on the columns
+$w^1,\dots,w^m$. In that minor the entry $\LL(w^k\cdot w^i)$ equals
+$\LL(w^{k+1}w^{i-1})$, and the entry $(T(z)-c)^i$ equals
+$z^2(T(z)-c)^{i-1}$, because $T(z)-c=z^2$. So the minor is the second
+factor with each evaluation row multiplied by $z$. Hence the second factor
+is $\prod z^{-1}\det M'$. Finally $M'$ is a matrix of the type defining
+$D(m+1,\Sigma_V)$, after moving the evaluation at $c$ below the $\psi-1$ forms.
+This gives $\omega(\tau)(-1)^{\psi-1+\inv L_V}D(m+1,\Sigma_V)$, or $0$ if $L_V$
+has a repeated entry.
+
+Collecting the four signs gives~\eqref{eq:sign}. Every term excluded by
+admissibility vanishes. A row with $z=0$ unchosen vanishes also when
+$\beta=0$, because of the factor $z$.
+\end{proof}
+
+\begin{corollary}\label{cor:H2m}
+Over every field and for every $c$, with $T=x^2+c$,
+\[
+H_{2m}=(-1)^mH_m^2\quad(m\ge1),\qquad H_{2m+1}=(-1)^mD(m+1,c)^2\quad(m\ge0).
+\]
+\end{corollary}
+
+\begin{proof}
+For $\Sigma=\emptyset$ the only point to label is $*$. If $\eps=0$, then
+$N-s=2m$, $\phi=\psi=m$, the labeling has no value $U$, and $\beta=0$.
+Formula~\eqref{eq:sign} gives
+$\theta(\tau)=\binom m2+m(m-1)-\binom m2+m=m^2$. If $\eps=1$, then
+$\phi=m$, $\psi=m+1$, $\beta=1$, $\Sigma_U=\Sigma_V=\{c\}$, and
+$\theta(\tau)=\binom m2+m+m^2-\binom{m+1}2+2m=m^2+2m$.
+\end{proof}
+
+Over $\Q$ with $c=1$ one has $H_3(x^2+1)=0$, because $g_3=g_4=g_5=0$. By
+Corollary~\ref{cor:H2m}, $H_{3\cdot2^k}(x^2+1)=0$ for every $k\ge0$. These
+are the zeros found numerically in~\cite[Section~8.2]{KrismanOrbits}.
+
+\subsection{The Chebyshev map}
+For $x^2-2$ the doubling identity has very few terms. It closes on four
+integer sequences, and coprimality can be proved by induction on the
+order. Let $\kk=\Q$ and $c=-2$, so $T(x)=x^2-2$ and $T(-2)=T(2)=2$. The orbit of
+the critical value is $Z=\{-2,2\}$ with $-2\prec2$, and $0\notin Z$. The
+first coefficients of $G$ are
+\[
+(g_1,\dots,g_8)=(1,1,0,3,0,8,0,23).
+\]
+Write
+\[
+H_N=D(N,\emptyset),\quad X_N=D(N,\{-2\}),\quad Y_N=D(N,\{2\}),\quad
+W_N=D(N,\{-2,2\}).
+\]
+These are integers, defined for $N\ge0$, $N\ge1$, $N\ge1$ and $N\ge2$. The
+first values are
+\begin{equation}\label{eq:values}
+\begin{array}{l|rrrr}
+N&1&2&3&4\\\hline
+H_N&1&-1&-9&1\\
+X_N&1&-3&5&23\\
+Y_N&1&1&-7&-25\\
+W_N&&4&-16&-4
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{prop:cheb}
+For $m\ge1$,
+\begin{align*}
+2X_{2m}&=(-1)^m(X_mW_{m+1}+2Y_mH_m),&
+2X_{2m+1}&=(-1)^m(X_{m+1}W_{m+1}+2Y_{m+1}H_m),\\
+2Y_{2m}&=(-1)^m(2Y_mH_m-X_mW_{m+1}),&
+2Y_{2m+1}&=(-1)^m(2Y_{m+1}H_m-X_{m+1}W_{m+1}),
+\end{align*}
+and $W_{2m+1}=(-1)^m W_{m+1}^2$. For $m\ge2$, $W_{2m}=-4(-1)^m Y_m^2$.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:doubling}. The hypothesis $|\Sigma|\le N-1$ holds
+in each case, for $W_{2m}$ because $m\ge2$. Every entry $T(z)$ of $L_U$
+and $L_V$ equals $2$, and $c=-2$. So a sequence $L_U$ or $L_V$ has a
+repeated entry exactly when it contains two entries $T(z)$. The table
+lists the remaining labelings, the parity of $\theta(\tau)$
+from~\eqref{eq:sign}, the weight and the product of determinants. In every
+row $\inv L_U=\inv L_V=0$. The first column gives $\eps$ and $\Sigma$, with
+$z\in\{-2,2\}$, and the base value is
+$\binom m2+\eps m+\phi(\psi-1)-\binom\psi2$ modulo $2$.
+\[
+\begin{array}{llllll}
+(\eps,\Sigma)&(\phi,\psi)&\text{base}&\tau(*),\ \tau\text{ on }\Sigma&\theta\bmod2&\omega\cdot\text{product}\\\hline
+(0,\{z\})&(m-1,m)&m-1&U;\ z\mapsto V&m-1&z^{-1}X_mW_{m+1}\\
+&&&V;\ z\mapsto U&m&Y_mH_m\\
+(1,\{z\})&(m,m)&m&U;\ z\mapsto V&m+1&z^{-1}X_{m+1}W_{m+1}\\
+&&&V;\ z\mapsto U&m&Y_{m+1}H_m\\
+(0,\{-2,2\})&(m-1,m-1)&m-1&V;\ -2\mapsto U,\ 2\mapsto V&m-1&2\,Y_m^2\\
+&&&V;\ -2\mapsto V,\ 2\mapsto U&m&-2\,Y_m^2\\
+(1,\{-2,2\})&(m-1,m)&1&U;\ -2\mapsto U,\ 2\mapsto V&m&2^{-1}W_{m+1}^2\\
+&&&U;\ -2\mapsto V,\ 2\mapsto U&m+1&-2^{-1}W_{m+1}^2
+\end{array}
+\]
+For instance, in the row $(0,\{-2,2\})$ with $\tau(-2)=U$ we have
+$\beta=0$, $n_U=1$ and $\chi=0$. Then~\eqref{eq:sign} adds
+$(\psi-1)n_U+(\phi+n_U)=2m-2$ to the base $m-1$, which gives $m-1$ modulo
+$2$. Here $L_U=L_V=(2)$, and the weight is the $V$-labeled point $2$. In
+the next row $\chi=1$ and the weight is $-2$. The other rows are computed
+in the same way. The labelings not listed put $2$ twice into $L_U$ or
+$L_V$. Summing the rows gives the six formulas, with $z^{-1}=\mp\frac12$
+for $z=\mp2$.
+\end{proof}
+
+By Corollary~\ref{cor:H2m} we also have $H_{2m}=(-1)^m H_m^2$ and
+$H_{2m+1}=(-1)^m X_{m+1}^2$. Adding and subtracting the formulas of
+Proposition~\ref{prop:cheb} gives, for $m\ge1$,
+\begin{equation}\label{eq:sumdiff}
+\begin{aligned}
+X_{2m}+Y_{2m}&=2(-1)^m Y_mH_m,&X_{2m}-Y_{2m}&=(-1)^m X_mW_{m+1},\\
+X_{2m+1}+Y_{2m+1}&=2(-1)^m Y_{m+1}H_m,&X_{2m+1}-Y_{2m+1}&=(-1)^m X_{m+1}W_{m+1}.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:parity}
+The integers $H_n$, $X_n$ and $Y_n$ are odd for $n\ge1$, and $4$ divides
+$W_n$ for $n\ge2$.
+\end{lemma}
+
+\begin{proof}
+The oddness of $H_n$ is~\cite[Lemma~1.5]{KrismanLucas}. We give a proof of
+all four statements. By~\eqref{eq:values}, $W_2=4$ and $W_3=-16$. For
+$n\ge4$ the formulas for $W_{2m}$ and $W_{2m+1}$ show by induction that
+$4$ divides $W_n$. Next, $H_1=X_1=Y_1=1$. Let $n\ge2$ and write $n=2m$ or
+$n=2m+1$ with $m\ge1$. Since $4$ divides $W_{m+1}$,
+Proposition~\ref{prop:cheb} gives $X_{2m}\equiv Y_{2m}\equiv Y_mH_m$ and
+$X_{2m+1}\equiv Y_{2m+1}\equiv Y_{m+1}H_m$ modulo $2$. Also
+$H_{2m}=\pm H_m^2$ and $H_{2m+1}=\pm X_{m+1}^2$. The indices of $H$, $X$
+and $Y$ on the right are smaller than $n$ in each case, so the claim
+follows by induction.
+\end{proof}
+
+\begin{proposition}\label{prop:system}
+For every $n\ge1$ the following pairs of integers are coprime:
+\begin{enumerate}
+\item $(H_n,X_n)$ and $(X_n,Y_n)$;
+\item $(H_n,X_{n+1})$, $(H_n,W_{n+1})$ and $(Y_n,W_{n+1})$;
+\item $(Y_n,W_n)$, if $n\ge2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each pair has an odd entry by Lemma~\ref{lem:parity}. So it suffices to
+show that no odd prime divides both entries. For $n\le3$ this is read off
+from~\eqref{eq:values}. Let $n\ge4$ and write $n=2m$ or $n=2m+1$. Then
+$m\ge2$, and $m$ and $m+1$ are smaller than $n$. We assume the statement
+at $m$ and at $m+1$. Let $p$ be an odd prime. By Corollary~\ref{cor:H2m}
+and Proposition~\ref{prop:cheb},
+\begin{gather*}
+p\mid H_{2m}\iff p\mid H_m,\qquad p\mid H_{2m+1}\iff p\mid X_{m+1},\\
+p\mid W_{2m}\iff p\mid Y_m,\qquad p\mid W_{2m+1}\iff p\mid W_{m+1}.
+\end{gather*}
+Suppose that $p$ divides both entries of one of the pairs at $n$. We use
+Proposition~\ref{prop:cheb} and~\eqref{eq:sumdiff}, and reach in each
+case a pair at $m$ or at $m+1$ whose entries are both divisible by $p$.
+This contradicts the assumption.
+
+\emph{The case $n=2m$.} If $p$ divides $H_{2m}$ and $X_{2m}$, then $p$
+divides $H_m$ and $X_mW_{m+1}$. So $p$ divides both entries of $(H_m,X_m)$
+or of $(H_m,W_{m+1})$. If $p$ divides $X_{2m}$ and $Y_{2m}$, then $p$
+divides $Y_mH_m$ and $X_mW_{m+1}$. So $p$ divides both entries of one of
+$(X_m,Y_m)$, $(Y_m,W_{m+1})$, $(H_m,X_m)$, $(H_m,W_{m+1})$. If $p$ divides
+$Y_{2m}$ and $W_{2m}$, then $p$ divides $Y_m$ and $X_mW_{m+1}$. The pair is
+$(X_m,Y_m)$ or $(Y_m,W_{m+1})$. If $p$ divides $H_{2m}$ and $X_{2m+1}$,
+then $p$ divides $H_m$ and $X_{m+1}W_{m+1}$. The pair is $(H_m,X_{m+1})$ or
+$(H_m,W_{m+1})$. If $p$ divides $H_{2m}$ and $W_{2m+1}$, then $p$ divides
+$H_m$ and $W_{m+1}$. The pair is $(H_m,W_{m+1})$. If $p$ divides $Y_{2m}$
+and $W_{2m+1}$, then $p$ divides $W_{m+1}$ and $Y_mH_m$. The pair is
+$(Y_m,W_{m+1})$ or $(H_m,W_{m+1})$.
+
+\emph{The case $n=2m+1$.} If $p$ divides $H_{2m+1}$ and $X_{2m+1}$, then
+$p$ divides $X_{m+1}$ and $Y_{m+1}H_m$. The pair is $(X_{m+1},Y_{m+1})$ or
+$(H_m,X_{m+1})$. If $p$ divides $X_{2m+1}$ and $Y_{2m+1}$, then $p$
+divides $Y_{m+1}H_m$ and $X_{m+1}W_{m+1}$. The pair is one of
+$(X_{m+1},Y_{m+1})$, $(Y_{m+1},W_{m+1})$, $(H_m,X_{m+1})$,
+$(H_m,W_{m+1})$. If $p$ divides $Y_{2m+1}$ and $W_{2m+1}$, then $p$
+divides $W_{m+1}$ and $Y_{m+1}H_m$. The pair is $(Y_{m+1},W_{m+1})$ or
+$(H_m,W_{m+1})$. The remaining pairs involve the order $2m+2=2(m+1)$, to
+which the formulas apply with $m+1$ in place of $m$. If $p$ divides
+$H_{2m+1}$ and $X_{2m+2}$, then $p$ divides $X_{m+1}$ and
+$Y_{m+1}H_{m+1}$. The pair is $(X_{m+1},Y_{m+1})$ or $(H_{m+1},X_{m+1})$.
+If $p$ divides $H_{2m+1}$ and $W_{2m+2}$, then $p$ divides $X_{m+1}$ and
+$Y_{m+1}$. The pair is $(X_{m+1},Y_{m+1})$. If $p$ divides $Y_{2m+1}$ and
+$W_{2m+2}$, then $p$ divides $Y_{m+1}$ and $X_{m+1}W_{m+1}$. The pair is
+$(X_{m+1},Y_{m+1})$ or $(Y_{m+1},W_{m+1})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plus}]
+We have $H_0=H_1=1$. Let $m\ge1$. By Corollary~\ref{cor:H2m},
+$H_{2m}=\pm H_m^2$, $H_{2m+1}=\pm X_{m+1}^2$ and $H_{2m+2}=\pm H_{m+1}^2$.
+By Proposition~\ref{prop:system} the pairs $(H_m,X_{m+1})$ and
+$(H_{m+1},X_{m+1})$ are coprime. So $H_{2m}$ and $H_{2m+1}$ are coprime,
+and so are $H_{2m+1}$ and $H_{2m+2}$. Also $H_1$ and $H_2$ are coprime.
+This covers every $e\ge0$. The Hankel determinants of the reduction of
+$G_{x^2-2}$ modulo a prime $p$ are the reductions of the integers
+$H_e(x^2-2)$, so no two consecutive ones vanish.
+\end{proof}
+
+\begin{remark}
+The argument uses the map $x^2-2$ through the finite critical orbit and
+through $T(-2)=T(2)$. The second fact removes all but two labelings in
+each case, so that $W_{2m}$ and $W_{2m+1}$ are single products. For
+$x^2+1$ and $x^2-1$ consecutive Hankel determinants over $\Z$ are not
+always coprime. By Proposition~\ref{prop:F2} below, those of orders $11$
+and $12$ are both even.
+\end{remark}
+
+\subsection{The prime \texorpdfstring{$2$}{2}}
+Modulo $2$ the maps $x^2+1$ and $x^2-1$ coincide, so $G_{x^2+1}$ and
+$G_{x^2-1}$ have the same reduction $\tilde G\in\F_2((x^{-1}))$. Here
+$Z=\{1,0\}$, since $T(1)=0$ and $T(0)=1$. The doubling identity shows that
+$\tilde G$ is not badly approximable. This is why no reduction modulo $2$
+can give Theorem~\ref{thm:two} for $x^2\pm1$. Krisman had observed this
+numerically~\cite[Section~8.1]{KrismanOrbits}.
+
+\begin{proposition}\label{prop:F2}
+For every $k\ge0$, $H_e(\tilde G)=0$ for $11\cdot2^k\le e\le12\cdot2^k+1$.
+Hence $\tilde G$ is not badly approximable over $\F_2$.
+\end{proposition}
+
+\begin{proof}
+Let $\kk$ and $c$ be arbitrary, and suppose $D(e,\Sigma)=0$ for all
+$\Sigma\subseteq Z$ with $|\Sigma|\le e$ and all $e$ with $\underline e\le e\le \overline e$, where
+$\underline e\ge2$ and $Z$ has at most two points. Let $2\underline e\le N\le2\overline e-1$ and
+$N=2m+\eps$. Then $\underline e\le m$ and $m+\eps\le \overline e$, and $N-|\Sigma|\ge1$. Every
+term of~\eqref{eq:doubling} contains the factor $D(m+\eps,\Sigma_U)$, which
+vanishes. So $D(N,\Sigma)=0$ for $2\underline e\le N\le2\overline e-1$. Over $\F_2$ with $c=1$, a
+direct computation of the twelve determinants of orders $11$, $12$ and $13$
+shows that $D(e,\Sigma)=0$ for $11\le e\le13$ and all $\Sigma\subseteq\{0,1\}$. It
+is done in \texttt{check\_chebyshev.py}. Induction on $k$ gives the
+intervals $[11\cdot2^k,12\cdot2^k+1]$, of length $2^k+2$. By
+Lemma~\ref{lem:cf}(3), at most $\ell-1$ consecutive Hankel determinants
+vanish when all partial quotients have degree at most $\ell$.
+\end{proof}
+
+\section{Proofs of the main theorems}\label{sec:proofs}
+
+We now collect the results of Sections~\ref{sec:hankel} to~\ref{sec:plus}
+into proofs of the theorems stated in the introduction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~(1) is Proposition~\ref{prop:rational}. For every other $T$ the series
+$G_T$ is not rational. Then Theorem~\ref{thm:transfer} gives
+$\mu(S_T(a))=1+\rho(T)$, and Corollary~\ref{cor:rhorational} shows that
+$\rho(T)$ is rational. This is part~(2). The six values in part~(3) are
+$1+\rho(T)$ with $\rho(T)$ from Theorems~\ref{thm:three}
+and~\ref{thm:four}. For every other $T$, Theorem~\ref{thm:4725} gives
+$\rho(T)\le47/25$, so $\mu(S_T(a))\le72/25$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbit}]
+Part~(1) is Proposition~\ref{prop:orbit}. Part~(2) follows from
+Theorems~\ref{thm:inf} and~\ref{thm:transfer}, since $1+6143/4609=10752/4609$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+In each case we show that no two consecutive Hankel determinants vanish.
+Then $G_T$ is not rational, all gaps have length at most $2$ by
+Lemma~\ref{lem:cf}(3), and $\rho(T)=1$ by Proposition~\ref{prop:terminal}(3).
+Theorem~\ref{thm:transfer} gives $\mu(S_T(a))=2$.
+
+(1) This is Theorem~\ref{thm:fixed}.
+
+(2) For $b\ge2$ this is Theorem~\ref{thm:F2}, and for $b=0$ it is
+Theorem~\ref{thm:minus}.
+
+(3) Let a prime $p$ divide $b$ and $c$. By Lemma~\ref{lem:coef} the
+coefficients of $G_T$ are polynomials in $b$ and $c$ with integer
+coefficients. So the reduction of $G_T$ modulo $p$ is the series
+$\sum_nx^{-2^n}$ of the map $x^2$ over $\F_p$. By Theorem~\ref{thm:fixed}
+with $b=0$ over $\F_p$, all Hankel determinants of this series are
+non-zero. So no $H_e(T)$ is divisible by $p$. This is Krisman's
+theorem~\cite[Theorem~1.2]{KrismanOrbits}, whose proof uses folding
+instead. If $c=-b$, then $b=0$ gives $x^2$, and $|b|\ge2$ gives a prime
+dividing $b$ and $c$. The remaining members $b=\pm1$ are $x^2+x-1$ and
+$x^2-x+1$.
+
+(4) Let an odd prime $p$ divide $b$ and $c+2$. As in~(3), the reduction of
+$G_T$ modulo $p$ is the reduction of $G_{x^2-2}$. By
+Theorem~\ref{thm:plus}, no two consecutive $H_e(T)$ are divisible by $p$.
+For $x^2+1$ take $p=3$, and for $x^2-2$ any odd prime.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:allc}]
+For $c=0$ and for $|c|\ge2$ some prime divides $b=0$ and $c$, and
+Theorem~\ref{thm:two}(3) applies. For $c=1$ apply Theorem~\ref{thm:two}(4)
+with $p=3$, and for $c=-1$ apply Theorem~\ref{thm:two}(2) with $b=0$.
+\end{proof}
+
+For $x^2+1$ more is true. The proof of Theorem~\ref{thm:two}(4) shows
+that $G_{x^2+1}$ is badly approximable over $\Q$ and modulo $3$, with
+partial quotients of degree at most $2$. The degree $2$ occurs in both
+cases, since $H_3(x^2+1)=0$.
+
+\section{The open cases}\label{sec:open}
+
+By Theorems~\ref{thm:main}, \ref{thm:orbit} and~\ref{thm:two},
+Conjecture~\ref{conj:two} remains open for the families $(x-1)(x+b+1)$
+with $b=-3$ or $b\le-5$ and $x^2+bx-1$ with $|b|\ge2$, and for the maps
+with infinite orbit of $0$ not covered by Theorem~\ref{thm:two}. In the two
+families the conjecture is equivalent to the non-vanishing of all Hankel
+determinants. The reason is that the orbit of $0$ is periodic or enters a
+cycle, so a pole once created returns to $c$.
+
+\begin{theorem}\label{thm:equiv}
+Let $T=(x-1)(x+b+1)$ or $T=x^2+bx-1$, with $b\ne0$, and suppose $T$ is not
+one of the seven maps of Theorem~\ref{thm:main}. Then $\rho(T)=1$ if and
+only if $H_e(T)\ne0$ for every $e$.
+\end{theorem}
+
+\begin{proof}
+If no $H_e(T)$ vanishes, all gaps are $1$ and $\rho(T)=1$. Conversely,
+suppose some $H_e(T)$ vanishes, so that some gap has length at least $2$.
+If some gap has length at least $3$, then $\rho(T)>1$ by
+Lemma~\ref{lem:chain}(4). So assume all gaps have length at most $2$.
+A convergent with gap $2$ has a lift with gap
+$2+2\delta\ge2$, by Proposition~\ref{prop:lift}(4). So its lift sequence is
+infinite, and it contains a gap of length at least $4$ as soon as one of
+its members has a pole at $c$. We show that this happens.
+
+Let $T=(x-1)(x+b+1)$. Then $c=-(b+1)\ne0$, $T(c)=0$ and $T(0)=c$. Let $R$
+be a convergent with gap $2$. If $R$ is regular at $c$, then $\lift R$ has
+a simple pole at $0$ with residue $1$, by Proposition~\ref{prop:lift}(3).
+Since $T(c)=0$, the second lift has a pole at $c$, by
+Proposition~\ref{prop:lift}(2).
+
+Let $T=x^2+bx-1$. Then $c=-1$, $T(c)=-b$ and $T(-b)=c$, and $0$ is not on
+the cycle $\{c,-b\}$. Let $R$ be the convergent of least degree with gap
+$2$, and write $R=\lift{\widetilde R}$ as in Proposition~\ref{prop:descent}. If
+$\delta(\widetilde R)=0$, then $\widetilde R$ is a convergent of smaller degree $m$ with
+$L(\widetilde R)=2m+2$, that is, with gap $2$. This contradicts the choice of $R$. So
+$\widetilde R$ has a pole at $c$. Since $T(-b)=c$ and $-b\ne0$, the function $R$ has a
+pole at $-b$, and since $T(c)=-b$, the function $\lift R$ has a pole at
+$c$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:F2} would give the conjecture for the first
+family if its inequalities could be extended to negative $b$. They cannot
+be extended directly, since $\Delta'^{\rm o}\le\Delta'^{\rm e}$ fails for
+$b<0$. For the second family the kernel recursion of
+Lemma~\ref{lem:kernel} closes on the two points of the cycle $\{c,-b\}$ in
+the same way. There the conjecture amounts to the non-vanishing of the
+resulting rational quantities.
+
+When the orbit of $0$ is infinite, the situation is different. Hankel
+determinants do vanish, and the conjecture concerns the lengths of the
+zero runs.
+
+\begin{proposition}\label{prop:c1}
+Let $T=x^2+bx+1$ with $b\notin\{-1,-2\}$. Then $H_e(T)=0$ for every
+$e=3\cdot2^j$, $j\ge0$. The corresponding lift sequence of convergents has degrees
+$3\cdot2^j-1$ and gaps $2$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:orbit} the orbit of $0$ is infinite. The
+convergent $1/(x-1)$ has gap $1$, because $H_2=-b-1\ne0$. It has a simple
+pole at $c=1$ with residue $1\ne-b$, so its first defect is $1$. Its only
+pole is $z_1=1$, so by Proposition~\ref{prop:defects}(1) all later defects
+vanish. By~\eqref{eq:chainrec} the lift sequence has degrees $1$, then
+$3\cdot2^j-1$ for $j\ge0$, and from degree $2$ on the gaps are $2$. So
+$3\cdot2^j$ is never a convergent degree.
+\end{proof}
+
+For $x^2+1$ these are the zeros of Corollary~\ref{cor:H2m}. For $x^2+x+1$
+they are the only zeros with $e\le383$. Such lift sequences have limit ratio $1$
+and do not contradict Conjecture~\ref{conj:two}.
+
+\subsection*{Numerical evidence}
+All the following computations are exact, but they are not proofs. A
+Hankel determinant that is non-zero modulo a prime is non-zero over $\Q$.
+So gaps computed modulo a prime are upper bounds for the gaps over $\Q$.
+\begin{enumerate}
+\item Consider the families $(x-1)(x+b+1)$ and $x^2+bx-1$, without the
+seven special maps. For every member with $|b|\le1000$ one of the primes
+$1000003$, $1000033$, $1000037$ has the following property. All Hankel
+determinants of order at most $8192$ are non-zero modulo that prime. For $|b|\le100$ the same holds up to
+order $65536$.
+\item For the $841$ maps with infinite orbit of $0$ and $|b|,|c|\le15$, the
+convergent degrees were computed up to order $1000$ modulo two primes,
+with identical results. The largest relative gap $(d'-d)/d$ with
+$300\le d<d'\le500$ is $0.0052$. It occurs at $d=383$ for every map with
+$c=1$. This gap lies on the lift sequence of Proposition~\ref{prop:c1}.
+\item For $10114$ maps outside the seven special ones, among them all maps
+with $|b|,|c|\le12$, no gap of length at least $3$ occurs up to order
+$700$.
+\end{enumerate}
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5 and Claude
+Fable 5.2 from Anthropic in Claude Code, and GPT-6.2 Sol and GPT-6.3 Astra
+from OpenAI in Codex.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{APWW}
+Jean-Paul Allouche, Jacques Peyri{\`e}re, Zhi-Xiong Wen, and Zhi-Ying Wen,
+  \emph{Hankel determinants of the {Thue--Morse} sequence}, Ann. Inst. Fourier
+  (Grenoble) \textbf{48} (1998), no.~1, 1--27.
+
+\bibitem{Badziahin}
+Dzmitry Badziahin, \emph{Continued fractions of certain {Mahler} functions},
+  Acta Arith. \textbf{188} (2019), no.~1, 53--81.
+
+\bibitem{BGH}
+Michael~F. Barnsley, Jeffrey~S. Geronimo, and Andrew~N. Harrington,
+  \emph{Orthogonal polynomials associated with invariant measures on {Julia}
+  sets}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~2, 381--384.
+
+\bibitem{Becker}
+Paul-Georg Becker, \emph{Algebraic independence of the values of certain series
+  by {Mahler's} method}, Monatsh. Math. \textbf{114} (1992), no.~3-4, 183--198.
+
+\bibitem{BessisMoussa}
+Daniel Bessis and Pierre Moussa, \emph{Orthogonality properties of iterated
+  polynomial mappings}, Comm. Math. Phys. \textbf{88} (1983), 503--529.
+
+\bibitem{BHWY}
+Yann Bugeaud, Guo-Niu Han, Zhi-Ying Wen, and Jia-Yan Yao, \emph{Hankel
+  determinants, {Pad\'e} approximations, and irrationality exponents}, Int.
+  Math. Res. Not. IMRN (2016), no.~5, 1467--1496.
+
+\bibitem{Chihara}
+Theodore~S. Chihara, \emph{An introduction to orthogonal polynomials}, Gordon
+  and Breach, New York, 1978.
+
+\bibitem{Coons}
+Michael Coons, \emph{On the rational approximation of the sum of the
+  reciprocals of the {Fermat} numbers}, Ramanujan J. \textbf{30} (2013), no.~1,
+  39--65.
+
+\bibitem{Duverney2001}
+Daniel Duverney, \emph{Irrationality of fast converging series of rational
+  numbers}, J. Math. Sci. Univ. Tokyo \textbf{8} (2001), 275--316.
+
+\bibitem{DKS2019}
+Daniel Duverney, Takeshi Kurosawa, and Iekata Shiokawa, \emph{Transcendence of
+  numbers related with {Cahen's} constant}, Mosc. J. Comb. Number Theory
+  \textbf{8} (2019), no.~1, 57--69.
+
+\bibitem{DKS}
+\bysame, \emph{Irrationality exponents of certain fast converging series of
+  rational numbers}, Tsukuba J. Math. \textbf{44} (2020), no.~2, 235--250.
+
+\bibitem{DuverneyShiokawa}
+Daniel Duverney and Iekata Shiokawa, \emph{Irrationality exponents of numbers
+  related with {Cahen's} constant}, Monatsh. Math. \textbf{191} (2020), no.~1,
+  53--76.
+
+\bibitem{HanHCF}
+Guo-Niu Han, \emph{Hankel continued fraction and its applications}, Adv. Math.
+  \textbf{303} (2016), 295--321.
+
+\bibitem{HanStern}
+\bysame, \emph{Nonvanishing of the {Hankel} determinants of {Stern's} diatomic
+  sequence}, \href{https://arxiv.org/abs/2612.26228v1}{arXiv:2612.26228v1},
+  2026.
+
+\bibitem{Kmosek}
+M.~Kmo{\v{s}}ek, \emph{Rozwini{\k{e}}cie niekt{\'o}rych liczb niewymiernych na
+  u{\l}amki {\l}a{\'n}cuchowe}, Master's thesis, Uniwersytet Warszawski, 1979.
+
+\bibitem{Koizumi}
+Junnosuke Koizumi, \emph{Irrationality of the reciprocal sum of doubly
+  exponential sequences},
+  \href{https://arxiv.org/abs/2504.05933v1}{arXiv:2504.05933v1}, 2025.
+
+\bibitem{KrismanLucas}
+Shawn Krisman, \emph{The irrationality exponent of {$\sum_{n\ge0}1/L_{2^n}$}},
+  Hexagon preprint 2612.01124v1, December 10, 2026.
+
+\bibitem{KrismanOrbits}
+\bysame, \emph{Irrationality exponent two for reciprocal sums and products
+  along quadratic orbits}, Hexagon preprint 2612.01211v1, December 11, 2026.
+
+\bibitem{KrismanProduct}
+\bysame, \emph{The product of {$1-1/s_n$} over {Sylvester's} sequence:
+  irrationality exponent {$12/5$} and independence from {Cahen's} constant},
+  Hexagon preprint 2612.01209v1, December 11, 2026.
+
+\bibitem{Shallit}
+Jeffrey Shallit, \emph{Simple continued fractions for some irrational numbers},
+  J. Number Theory \textbf{11} (1979), no.~2, 209--217.
+
+\bibitem{vdPS}
+Alfred~J. van~der Poorten and Jeffrey Shallit, \emph{Folded continued
+  fractions}, J. Number Theory \textbf{40} (1992), no.~2, 237--250.
+
+\bibitem{Zhedanov}
+Alexei Zhedanov, \emph{Rational spectral transformations and orthogonal
+  polynomials}, J. Comput. Appl. Math. \textbf{85} (1997), no.~1, 67--86.
+
+\end{thebibliography}
+
+\end{document}
