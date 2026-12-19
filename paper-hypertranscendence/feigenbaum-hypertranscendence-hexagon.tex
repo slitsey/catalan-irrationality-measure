@@ -1,0 +1,1663 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Hypertranscendence of the Feigenbaum fixed point}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+\title[Hypertranscendence of the Feigenbaum fixed point]{Hypertranscendence of the\\ Feigenbaum fixed point}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 19, 2026}
+
+\begin{document}
+\begin{abstract}
+Let \(g(x)=f(x^2)\) be the quadratic Feigenbaum fixed point of
+period-doubling renormalization, and let \(h\) be the branch of
+\(f^{-1}\) with \(h(1)=0\). We prove that \(f\), \(g\) and \(h\)
+satisfy no algebraic differential equation over the rational
+functions: they are hypertranscendental. We prove more.
+Let \(\dot f\) be the first variation of \(f\) along the unique
+unstable direction of renormalization, and \(H\) the corresponding
+variation of \(h\). All derivatives of \(f(Q^jz)\), \(\dot f(Q^jz)\),
+\(h(q^jz)\) and \(H(q^jz)\), for \(j\in\mathbb Z\) and \(Q=q^2\),
+are algebraically independent over \(\mathbb C(z)\), where \(q=g(1)\)
+is the spatial scaling constant. The proof produces local
+self-correspondences of \(g\) from rescaled inverse branches of
+iterates. It then shows that these correspondences move when \(g\) is
+varied along the unstable direction.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{se:intro}
+
+Feigenbaum's function governs the universal geometry of the
+accumulation of period doublings.
+It is defined by a functional equation that involves both a composition
+and a change of scale. In this paper we ask whether it satisfies an
+algebraic differential equation. We prove that it does not.
+
+\subsection{The results}
+
+Let \(g\) be the real analytic fixed point of period-doubling
+renormalization with a quadratic critical point at zero. Thus
+\begin{equation}\label{eq:feig}
+       g(0)=1,\qquad -1<q=g(1)<0,\qquad
+       g(g(qx))=qg(x).
+\end{equation}
+Write \(g(x)=f(x^2)\), \(Q=q^2\) and \(a=-q\).
+Let \(h\) be the branch of \(f^{-1}\) with \(h(1)=0\),
+continued along \([0,1]\) to a germ at zero.
+A function is \emph{hypertranscendental} if its derivatives of all
+orders are algebraically independent over the field of rational
+functions in its variable.
+
+\begin{theorem}\label{th:hyper}
+The functions \(f\) and \(g\) and their regular local inverses,
+including \(h\), are hypertranscendental.
+\end{theorem}
+
+We prove a stronger statement that involves the unstable direction
+of renormalization.
+The normalized return on profiles is
+\[
+ \mathcal N(F)(t)=\frac{F\bigl(F(F(1)^2t)^2\bigr)}{F(1)},
+                       \qquad F(0)=1 .
+\]
+Its derivative at \(f\) has a unique expanding eigenvalue \(\delta>1\)
+(Proposition~\ref{pr:spectral}). Let \(\dot f\) be a nonzero real
+eigenvector for \(\delta\). It is the first variation of \(f\) along the
+unstable manifold. Put
+\[
+ H=-h'\,(\dot f\circ h),
+\]
+which is the corresponding first variation of the inverse \(h\).
+Here the variation is taken at a fixed argument, before any dilation is
+applied. For instance \(\dot f(Q^jz)\) denotes the function \(\dot f\)
+evaluated at \(Q^jz\). The scale \(q\) is not varied in any of the
+dilations in the theorem below.
+
+\begin{theorem}\label{th:four}
+All the distinct entries of the following array are algebraically
+independent over \(\mathbb C(z)\):
+\begin{equation}\label{eq:array}
+ \frac{d^i}{dz^i}f(Q^jz),\quad
+ \frac{d^i}{dz^i}\dot f(Q^jz),\quad
+ \frac{d^i}{dz^i}h(q^jz),\quad
+ \frac{d^i}{dz^i}H(q^jz)
+ \qquad (j\in\mathbb Z,\ i\ge0).
+\end{equation}
+Choosing \(n\) distinct indices \(j\) in each family and
+\(0\le i\le\ell\) gives transcendence degree \(4n(\ell+1)\).
+The sets of indices can differ between families.
+\end{theorem}
+
+Independence of an infinite array means independence of each
+finite collection of entries with distinct indices, including the
+family index.
+The case of a single family and a single index in
+Theorem~\ref{th:four} contains Theorem~\ref{th:hyper}.
+We prove Theorem~\ref{th:hyper} first, in Section~\ref{sp:one},
+because its proof is shorter and carries the main idea.
+
+\subsection{Why the variation, and why these dilations}
+
+The families \(\dot f\) and \(H\) have a clear meaning.
+Renormalization has a single unstable direction at its fixed point,
+and \(\dot f\) spans it. A relation between \(f\) and \(\dot f\)
+would be a relation, valid to first order, along the only direction in
+which the fixed point is not attracting. Theorem~\ref{th:four}
+shows that renormalization creates no hidden algebraic constraint
+between the fixed point, its unstable deformation, and the inverses
+of both. The variation is also where the proof needs a new idea.
+The correspondences used for \(g\) must be deformed together with \(g\),
+and some of them must move (Section~\ref{sp:moving}).
+
+Only the dilations \(Q^j\) and \(q^j\) occur in Theorem~\ref{th:four}.
+These are the dilations that the equation \eqref{eq:feig} itself produces.
+Iterating the equation gives \(g^{\circ 2^d}(u)=q^dg(q^{-d}u)\).
+It converts compositions of \(g\) into rescalings of \(g\) by powers
+of \(q\). Our correspondences are built from this identity.
+For a dilation \(c\notin\{Q^j\}\) the equation gives no relation between
+\(f(z)\) and \(f(cz)\), and our method produces no correspondence
+at that scale. We therefore ask:
+\begin{quote}
+\emph{Are \(f(z)\) and \(f(cz)\) differentially independent over
+\(\mathbb C(z)\) for every \(c\in\mathbb C^\times\)
+outside \(\{Q^j:j\in\mathbb Z\}\)?}
+\end{quote}
+The analogous problem for uniformizers of genus zero Fuchsian groups is
+treated by Casale, Freitag and Nagloo \cite{CFN}.
+Independence of dilates of a different class of functions, with
+countably many exceptional scales, is proved by Helminen
+\cite{Helminen}.
+Those objects have no functional equation of the present kind.
+
+\subsection{Earlier work}
+
+Feigenbaum \cite{clFeigenbaum78,clFeigenbaum79} and
+Coullet and Tresser \cite{clCoulletTresser} introduced renormalization
+to study the accumulation of period doublings.
+Feigenbaum credits Cvitanovi\'c for the exact functional equation
+\cite[p.~46]{clFeigenbaum78}.
+Lanford \cite{clLanford} gave a computer-assisted proof of existence
+and hyperbolicity in a normalized space. Epstein \cite{clEpstein} gave an
+analytic construction.
+Epstein and Lascoux \cite{EpsteinLascoux} studied the analytic
+continuation of the fixed point through its inverse, which is
+a Herglotz function.
+Sullivan \cite[Theorem 2 and Corollary 1]{clSullivan} proved convergence
+and uniqueness for the limiting map. McMullen
+\cite[Theorems 7.16 and 9.21]{clMcMullen} proved rigidity and
+exponential convergence in the stationary setting. Lyubich
+\cite[Theorems 6.3 and 6.6]{clLyubich} established hyperbolicity,
+with one expanding direction for quadratic-like germs modulo
+rescaling. Buff \cite{Buff} described the analytic continuation of
+the fixed point through its interpretation as a linearizing map.
+Eaton \cite{EatonSpectrum} reports a formal proof in Lean of existence
+and hyperbolicity in a weighted Taylor space. He distinguishes the
+spectrum on the normalized tangent space from that on the full
+coefficient space. The same distinction enters Section~\ref{se:normal}.
+
+Differential algebraicity of solutions of functional equations has a
+long history. Ritt \cite{Ritt26} proved that a Poincar\'e function
+\(\mathcal P\) of a rational map \(R\), defined by
+\(R(\mathcal P(t))=\mathcal P(qt)\) with \(|q|>1\),
+is differentially algebraic only in a short list of exceptional
+cases. In all other cases it is hypertranscendental.
+Di Vizio and Fernandes \cite{DiVizioFernandes} give a Galoisian proof.
+Becker and Bergweiler \cite{BeckerBergweiler} classify the
+differentially algebraic Schr\"oder, Poincar\'e and B\"ottcher
+conjugacies of rational maps. Fernandes \cite{Fernandes} surveys this
+line. Aschenbrenner and Bergweiler \cite{AschenbrennerBergweiler}
+prove that the iterative logarithm of a nonlinear entire function is
+not differentially algebraic over the entire functions. Adamczewski, Dreyfus and Hardouin
+\cite[Theorem 1.2]{ADH} prove a dichotomy for solutions of linear
+difference equations, including equations with a dilation.
+Pakovich \cite{Pakovich} describes algebraic, not differential,
+dependences between Poincar\'e functions of different rational maps.
+
+None of these results applies to \(f\). Put
+\(\varphi(y)=\sqrt{h(qy)}\). Near \(y=1\) the equation \eqref{eq:feig} is equivalent to
+\[
+   h(\varphi(y))=Q\,h(y),
+\]
+with the branch of the square root equal to \(1\) at \(y=1\).
+Thus \(h\) is the Koenigs linearizer of \(\varphi\) at its fixed point
+\(y=1\), where \(\varphi'(1)=Q\).
+Equivalently, \(f(Qt)=\varphi(f(t))\), so \(f\) is the Poincar\'e function
+of the local inverse of \(\varphi\). The map \(\varphi\) is defined from
+\(h\) itself, and it is not rational: \(h\) has a square root branch
+point at each \(q^{-j}\), \(j\ge1\) (Section~\ref{sp:geometry}).
+The theorems for rational maps do not apply.
+The equation is nonlinear and not autonomous, since the unknown is both
+the outer map and the inner argument. A linear difference equation
+\cite{ADH} is not available either.
+
+There is a conceptual framework for results of this kind.
+The local self-correspondences of a differentially algebraic
+function are constrained by one differential equation. This is the
+principle behind the Galois groupoids of Malgrange \cite{Malgrange} and
+Casale \cite{Casale}. Lemma~\ref{sp:coherent}
+is an elementary form of it, and we do not use that theory. The new point is to
+produce enough self-correspondences of \(g\) to exhaust the jet space.
+In this respect the argument is close to the proof of Ax--Lindemann--Weierstrass
+theorems with derivatives \cite{CFN}.
+
+We found no earlier claim that the Feigenbaum function, or the fixed
+point of any renormalization operator, is hypertranscendental.
+
+\subsection{Ideas of the proof}
+
+The equation gives exact coincidences between branches of iterates.
+To exclude a differential relation we must produce enough branches
+to vary an arbitrary finite jet, and, for Theorem~\ref{th:four},
+we must separate the motion of these branches along the unstable
+direction. We use three ideas.
+\begin{enumerate}
+\item A critical point of a correspondence gives a nonzero
+Jacobian for a sequence of rescaled inverse branches.
+Section~\ref{sp:one} uses this to prove Theorem~\ref{th:hyper}.
+The same Jacobian enters the proof of Theorem~\ref{th:four}.
+\item A change of coordinate fixes the dilation to first order.
+One inverse branch must then move (Lemma~\ref{sp:motion}).
+Interlacing it with the ramified correspondence, and averaging
+over roots of unity in the scaling ratios, separates the jets of the
+variation from those of the fixed map (Proposition~\ref{sp:density}).
+\item The inverse and the forward families are handled in turn.
+We peel off one composition factor at a time. The forward jets are
+placed in the coefficient field for the inverse family, so that
+the two families are independent jointly.
+\end{enumerate}
+
+\subsection{Organization and notation}
+
+Section~\ref{se:normal} gives the real estimates and the spectral
+facts that we need.
+The proof of Lemma~\ref{le:real} uses only the functional equation and the
+Herglotz representation of the inverse. No numerical value of
+\(q\) or \(\delta\) is imported. The inequalities used later are
+\(a<11/25\) (Lemma~\ref{le:real}), and \(1/a<\delta<1/Q\)
+(Proposition~\ref{pr:spectral}), both proved there.
+Sections~\ref{sp:geometry} and \ref{sp:one} give the continuation
+domains and the proof of Theorem~\ref{th:hyper}.
+Sections~\ref{sp:moving}--\ref{sp:forward} prove
+Theorem~\ref{th:four}. Section~\ref{se:end} collects remarks.
+
+The following symbols keep one meaning throughout. The local letters of the
+proof of Lemma~\ref{le:real} are not listed.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\(q,\ a=-q,\ Q=q^2\) & scale, its modulus, and its square\\
+\(\delta,\ r=\delta^{-1}\) & unstable eigenvalue and its inverse\\
+\(\theta=\log r/\log|q|\) & ratio of exponents in Proposition~\ref{sp:density}\\
+\(\lambda(t)=Qt,\ \sigma(t)=f(Qt)^2\) & the two argument maps of the linearized equation\\
+\(\mathcal L,\ \mathcal R\) & derivatives of the return at fixed scale and normalized\\
+\(\beta=-h'(1)\) & a derivative of the inverse\\
+\(\nu\) & Herglotz measure of \(h\)\\
+\(\gamma\) & contraction rate in \eqref{eq:test}\\
+\(\eta=v(1)\) & variation of the scale \(q\)\\
+\(V,\ U_m,\ K,\ \Omega,\ \mathcal J\) & domains of Section~\ref{sp:geometry}\\
+\(S\) & a self-correspondence \(g\circ S=g\) (or \(G_s\circ S_s=G_s\))\\
+\(A\) & a map used as a link in a chain of correspondences\\
+\(\chi,\ P_s=P+s\dot P\) & ramified and moving correspondences\\
+\(\Lambda_m\) & the restriction of \(g^{\circ m}\) (or \(p_s^{\circ m}\)) to \(U_m\)\\
+\(\mathcal M_0,\ \mathcal M_{\mathbb R}\) & coefficient fields\\
+\(\operatorname{jet}_\ell\) & derivatives through order \(\ell\), including order zero
+\end{tabular}
+\end{center}
+\section{The real fixed point and the expanding direction}\label{se:normal}
+
+The proofs below use the real solution through two kinds of fact.
+We need the continuation domains of Section~\ref{sp:geometry}, and we
+need the unstable eigenvector \(\dot f\) of the renormalization
+derivative, together with two inequalities on its eigenvalue.
+Both argument maps in the linearized equation take a common complex
+neighborhood strictly inside itself. The two contraction factors used
+in Section~\ref{sp:moving} satisfy
+\begin{equation}\label{eq:scales}
+                    Q<r<a,\qquad r=\delta^{-1},\qquad a=-q .
+\end{equation}
+The space on which the derivative acts matters for the spectrum, so we
+record the estimates. Every bound that we use is derived here from
+\eqref{eq:feig} and the Herglotz representation of the inverse
+(Lemma~\ref{le:real} and Proposition~\ref{pr:spectral}).
+No external numerical enclosure of \(q\) or \(\delta\) is imported.
+
+\subsection{Real bounds}
+
+We take the real period-doubling fixed point of quadratic type
+\cite[Theorem 6.6]{clLyubich}. Its inverse is described in
+\cite[Definition 7 and Theorems 3 and 4]{Buff}.
+Section~\ref{sp:geometry} describes the continuation domains.
+Here we need only that \(h\) is univalent off the two real rays
+ending at \(-1/a,1/a^2\) and maps the upper half-plane into the lower
+half-plane. The real branch is decreasing, with
+\[
+        h(1)=0,\qquad h(-a)=1,\qquad h'(-a)=-2a .
+\]
+The last equality follows by differentiating \(f(\sigma(t))=qf(t)\)
+at zero, where \(\sigma(t)=f(Qt)^2\) as in \eqref{eq:T} below.
+Also \(g(qx)\) cannot vanish on \([-1,1]\), since
+\(|qg(x)|<1=g(0)\) there. Thus \(g(a)>0\).
+By the Herglotz representation of Epstein and Lascoux
+\cite{EpsteinLascoux} there is a finite positive measure
+\(\nu\) such that
+\begin{equation}\label{eq:pick}
+        h(y)=h(0)-\int_{-a}^{a^2}\frac{y}{1-ty}\,d\nu(t).
+\end{equation}
+For a direct derivation apply Cauchy's formula to
+\((h(y)-h(0))/y\) on the cut plane. The large circle contributes
+nothing in the limit since \(h\) is bounded. The boundary difference
+is \(2i\operatorname{Im}h(x+i0)/x\). Thus \(\nu\) is the image under
+\(x\mapsto1/x\) of \(-\operatorname{Im}h(x+i0)\,dx/(\pi x^2)\)
+on the two rays.
+
+The next lemma contains the only place where the size of \(a\) enters.
+Its idea is as follows. The representation \eqref{eq:pick} gives an
+upper and a lower bound for \(h\) in terms of \(a\) alone. The
+fixed point equation at \(x=1\) gives \(h(\sqrt{h(a^2)})=a^2\).
+Inserting the two bounds produces an inequality in \(a\). This
+inequality fails for \(a\ge 11/25\), by the sign of an explicit
+polynomial of degree 11.
+
+\begin{lemma}\label{le:real}
+We have \(a<11/25\). On \([0,1]\) the function \(\sigma\) is strictly
+convex, \(\sigma(1)>Q\), and \(Q<|\sigma'(t)|<1\).
+\end{lemma}
+
+\begin{proof}
+Subtract the value of \(h\) at 1. Weight \(\nu\) by
+\((1+a)/((1-t)(1+at))\) to obtain a probability measure.
+For \(s=t/(1+at)\) this gives
+\[
+ h(y)=\frac{1-y}{1+a}\,\mathbb E\frac1{1-s(y+a)},\qquad
+ l=-\frac a{1-a^2}\le s\le u=\frac{a^2}{1+a^3}.
+\]
+Differentiation at \(-a\) gives \(\bar s=\mathbb E s=(1+a)^{-1}-2a\).
+For \(0\le y\le 1\) the integrand is convex in \(s\).
+Evaluating at \(\bar s\) gives a lower bound. Interpolation between \(l,u\)
+gives an upper bound. In particular, with
+\[
+ \Theta=1-a+2a^2+2a^3,\quad
+ \Xi=(\bar s-l-u)(1-a)(1+a^3),\quad \Pi=(1-a)(1+a^3)+a\Xi,
+\]
+we have
+\[
+ h(a^2)\ge (1-a)/\Theta,\qquad
+ h(y)\le U(y)=\frac{(1-y)(\Pi+\Xi y)}{(1+ay)(1-a^2y)}.
+\]
+The equation at \(x=1\) gives \(g(g(a))=a^2\), and \(g(a)=f(a^2)>0\).
+Hence \(g(a)=\sqrt{h(a^2)}\) and
+\(h(\sqrt{h(a^2)})=h(f(a^2))=a^2\). Since \(h\) decreases,
+\begin{equation}\label{eq:chord}
+                  a^2\le U\bigl(\sqrt{(1-a)/\Theta}\bigr).
+\end{equation}
+
+We now show that \eqref{eq:chord} fails for \(11/25\le a<1\).
+Put
+\[
+ E=(a^2-\Pi)\Theta+(\Xi-a^5)(1-a),\qquad F=a^2(a-a^2)+\Pi-\Xi .
+\]
+Clearing the positive denominators, the left side of \eqref{eq:chord}
+minus the right side has the sign of
+\[
+ \Phi(a)=E+F\sqrt{\Theta(1-a)} .
+\]
+We must show \(\Phi>0\) on \([11/25,1)\).
+Let \(\widetilde\Phi=E-F\sqrt{\Theta(1-a)}\). Then
+\(\Phi\widetilde\Phi=E^2-F^2\Theta(1-a)\).
+Substitute \(a=(11+x)/(25+x)\), so that \(x\) increases from \(0\) to
+\(\infty\) as \(a\) increases from \(11/25\) to \(1\).
+Expansion gives
+\[
+ E^2-F^2\Theta(1-a)=\frac{a^3(1-a^2)^2}{(25+x)^{11}}\,\Gamma(x),
+\]
+where
+\begin{align*}
+ \Gamma(x)={}&36x^{11}+4468x^{10}+211132x^9+2888428x^8\\
+        &-154819528x^7-9442272616x^6-252702095800x^5\\
+        &-4055930112664x^4-40526939220956x^3\\
+        &-236809217502348x^2-646383370549124x-204784794912724 .
+\end{align*}
+The prefactor is positive. The coefficients of \(\Gamma\) have exactly one
+sign change. By Descartes' rule \(\Gamma\) has exactly one positive zero
+counted with multiplicity, so this zero is simple and \(\Gamma\) changes
+sign there.
+
+We check the two ends. At \(x=0\), that is \(a=11/25\), we have
+\(F=144916772/244140625>0\) and \(\Gamma(0)<0\). Thus
+\(E^2<F^2\Theta(1-a)\), so \(|E|<F\sqrt{\Theta(1-a)}\) and
+\(\Phi>0\). As \(a\to1\) we have \(E=12(1-a)+O((1-a)^2)\)
+and \(F=O(1-a)\), so \(\Phi=12(1-a)+O((1-a)^{3/2})>0\).
+Suppose \(\Phi\) vanished somewhere in between. Every zero of
+\(\Phi\) is a zero of \(\Gamma\), so the only possible zero is the
+simple zero \(a_0\) of \(\Gamma\). At \(a_0\) the functions \(\Phi\) and
+\(\widetilde\Phi\) cannot both vanish, for then \(E=F=0\) and
+\(\Gamma\) would vanish to order two. Hence \(\widetilde\Phi\) has constant sign near
+\(a_0\), and \(\Phi\) changes sign at \(a_0\), because
+\(\Phi\widetilde\Phi\) does. But \(\Phi\) is positive at both ends of the interval and
+has no other zero. A continuous function with a single zero where
+it changes sign cannot have equal signs at both ends. Therefore \(\Phi>0\) throughout.
+This contradicts \eqref{eq:chord} for \(a\ge11/25\), and proves
+\(a<11/25\).
+
+Now \(\sigma(1)=h(a^2)\ge (1-a)/\Theta>Q\).
+Put \(\beta=-h'(1)\). The endpoint bounds on \(s\) yield
+\[
+       2Q<\frac{1-a}{1+a}\le \beta\le\frac{1-a+a^2}{1-a^2}<1 .
+\]
+The derivative kernels in \eqref{eq:pick} give
+\[
+ |h'(Q)|\ge 2a\left(\frac{1-a^2}{1+a^3}\right)^2>2Q,\qquad
+ \frac{h''(y)}{h'(y)}\le\frac{2Q}{1-Q}<1\quad (0\le y\le1).
+\]
+For the first inequality minimize \((1+at)/(1-Qt)\) at \(-a\).
+For the second take the weighted mean of \(2t/(1-ty)\).
+The inverse of \(\sigma\) is \(h(\sqrt{x})/Q\) on its range.
+It decreases and has strictly positive second derivative by the
+last bound. The same holds for \(\sigma\). Thus
+\[
+ Q<|h'(Q)|/2=|\sigma'(1)|\le |\sigma'(t)|\le |\sigma'(0)|=2Q/\beta<1 .
+\]
+\end{proof}
+
+\subsection{The derivative in two coordinates}
+
+The renormalization derivative acts on functions of \(t\).
+We use it in two forms. The first, \(\mathcal L\), holds the scale
+\(q\) fixed. The second, \(\mathcal R\), is the true derivative of the
+normalized return \(\mathcal N\). The second has the unstable eigenvector, and
+the first is convenient for estimates.
+
+Take a sufficiently thin open neighborhood \(\Delta_0\) of \([0,1]\)
+of constant Euclidean width. Put
+\begin{equation}\label{eq:T}
+  \lambda(t)=Qt,\qquad \sigma(t)=f(Qt)^2,\qquad
+  (Tw)(t)=\frac{w(\lambda(t))}{Q}+\frac{w(\sigma(t))}{\sigma'(t)} .
+\end{equation}
+Both \(\lambda\) and \(\sigma\) carry \(\overline{\Delta_0}\)
+into \(\Delta_0\). Indeed their derivatives have modulus less than one
+there, by Lemma~\ref{le:real}.
+Compare each point with a nearest point of the interval.
+We can also require \(f'\) and \(\sigma'\) to have no zero on
+\(\overline{\Delta_0}\). Use the space \(\mathcal X\) of continuous
+functions on \(\overline{\Delta_0}\) holomorphic in \(\Delta_0\),
+with the uniform norm.
+The two summands of \(T\) are compact by the normal family theorem.
+
+Let \(\mathcal L\) be the derivative of the profile return with
+\(q,Q\) held fixed. Write \(\mathcal R\) for the derivative on the
+normalized space \(\mathcal X_0=\{w\in\mathcal X:w(0)=0\}\), allowing
+\(q=f(1)\) to vary. Then
+\begin{align}
+  \mathcal Lw(t)&=q^{-1} w(\sigma(t))+
+       \frac{f'(t)}{Q f'(Qt)}w(Qt),&
+  \mathcal L(f' w)&=f'Tw, \label{eq:frozen}\\
+  \omega(t)&=f(t)-2t f'(t),&
+  \mathrm{Pr}\,w&=w-w(0)\omega,\qquad
+  \mathcal R=\mathrm{Pr}\,\mathcal L|_{\mathcal X_0}. \label{eq:project}
+\end{align}
+Indeed \(f'(\sigma)\sigma'=qf'\). This gives \eqref{eq:frozen} by the chain rule.
+The family \(c f(t/c^2)\) solves the equation at fixed \(q\).
+Thus \(\mathcal L\omega=\omega\), with \(\omega(0)=1\).
+The variation of the scale contributes \(-w(1)\omega/q\).
+This is precisely the correction in \eqref{eq:project}.
+Hence \(\mathcal L\) has diagonal blocks \(1,\mathcal R\) for
+\(\mathcal X=\mathbb C\omega\oplus\mathcal X_0\).
+
+\begin{proposition}\label{pr:spectral}
+The only eigenvalue of \(\mathcal R\) of modulus at least one is the
+simple positive expanding multiplier \(\delta\) of renormalization.
+Consequently \(T\) has this same simple multiplier and an additional
+simple eigenvalue \(1\) on the line spanned by \(\omega/f'\).
+The bounds \eqref{eq:scales} hold.
+\end{proposition}
+
+\begin{proof}
+\emph{Comparison of normalizations.}
+Lyubich's hyperbolicity theorem concerns the renormalization operator on
+quadratic-like germs modulo affine conjugacy
+\cite[\S5.3, Theorems 6.3 and 6.6]{clLyubich}.
+We use the following dictionary.
+A germ \(G\) with a simple critical point at zero is conjugated
+to a germ with critical value one by \(G\mapsto c^{-1}G(c\,\cdot)\)
+with \(c=G(0)\), and by no other dilation.
+Hence the slice of even germs with \(G(0)=1\) is an analytic section of
+the quotient of the even germs near the fixed map, and its tangent space is the set of
+even germs vanishing at zero. Lyubich normalizes the quadratic
+coefficient instead. The two normalizations differ by
+\(G(x)\mapsto cG(x/c)\), which divides the quadratic coefficient
+by \(c\) and multiplies the critical value by \(c\).
+Both normalizations are analytic near the fixed map.
+On the slice the renormalization of \(G\) is the restriction of
+\(G^{\circ2}\) rescaled by \(G(1)\), because the second critical value is
+\(G(1)\). For \(G(x)=F(x^2)\) this is \(\mathcal N(F)\).
+Thus the derivative of Lyubich's operator, restricted to even germs, is
+conjugate to the derivative of \(\mathcal N\) on germs near the filled
+Julia set,
+and they have the same spectrum.
+There are two distinct function spaces. Lyubich's germs live on a
+neighborhood of the filled Julia set, which contains \([-1,1]\).
+Our space \(\mathcal X_0\) consists of functions of \(t=x^2\) on the
+neighborhood \(\Delta_0\) of \([0,1]\). We compare them below by testing on
+polynomials. Eaton's formal development \cite{EatonSpectrum} also
+separates the normalized tangent space from the full coefficient space.
+
+Everything here concerns even perturbations. The expanding vector
+is even. Indeed the renormalization of a map with a simple critical
+point at zero has zero linear term. For an arbitrary perturbation
+\(u\) of the even map \(g\), the odd part of the derivative of
+the return is
+\[
+      q^{-1}g'(g(qx))u_{\rm odd}(qx).
+\]
+If the odd part of an expanding eigenvector starts in degree \(m\),
+then \(m\ge3\), and \(g'(1)=1/q\) gives the multiplier \(q^{m-2}\),
+which has modulus less than one. This is impossible.
+Restriction of the expanding vector therefore
+gives the eigenvalue \(\delta\) on \(\mathcal X_0\) after decreasing the
+width of \(\Delta_0\).
+
+\smallskip
+\emph{The converse comparison.}
+A polynomial
+\(w(t)\) vanishing at zero gives the perturbation \(w(x^2)\)
+on a neighborhood of the filled set. On such a neighborhood an iterate
+of renormalization acts analytically on a Banach space and has compact
+derivative \cite[pp.~373--374]{clLyubich}. Its stable part contracts
+exponentially. For each fixed \(t\in[0,1]\) this gives
+\begin{equation}\label{eq:test}
+    (\mathcal R^j w)(t)=\delta^j c(w)\dot f(t)+O_{w,t}(\gamma^j),
+                 \qquad 0<\gamma<1 .
+\end{equation}
+Indeed take the derivative of that iterate on its expanding line and
+its stable complement. For the finitely many remaining steps use
+analyticity on a smaller neighborhood, then evaluate at \(\sqrt t\).
+This also justifies the two changes of normalization. On the real
+interval the iterates agree with \eqref{eq:project} by the chain rule.
+
+Polynomials vanishing at zero are dense in \(\mathcal X_0\).
+One can first shrink the argument toward the center of the interval,
+then approximate on the convex closure by polynomials and subtract the
+value at zero. Evaluations on the interval separate vectors.
+For a compact operator every nonzero spectral point yields a pole of
+the resolvent. Test the principal parts of \((I-z\mathcal R)^{-1}\)
+first on these polynomials and then by such evaluations. By
+\eqref{eq:test} all principal parts in \(|z|\le1\) vanish except a
+simple one at \(1/\delta\), with image in \(\mathbb C\dot f\).
+Density and separation give the same statement for the operator.
+This proves the spectral assertion, including algebraic simplicity.
+
+\smallskip
+\emph{Bounds on \(\delta\).}
+Use the cone of nonnegative decreasing real
+functions on the interval, as in
+\cite[Lemmas 3.2, 3.4 and 4.1]{EckmannEpstein}.
+For \(w\) in this cone, \(Tw\ge0\) since \(\sigma(t)>Qt\) and
+\(|\sigma'(t)|>Q\). Moreover
+\[
+ (Tw)'(t)=w'(Qt)+w'(\sigma(t))-
+                 \frac{\sigma''(t)w(\sigma(t))}{\sigma'(t)^2}\le0 .
+\]
+Thus
+\[
+ \frac{1-\beta/2}{Q}\,w(0)\le
+         (Tw)(0)=\frac{w(0)-(\beta/2)w(1)}{Q}\le\frac{w(0)}{Q},
+       \qquad \beta=-h'(1).
+\]
+Iterating the lower bound on the constant function \(1\) gives
+\(\delta\ge(1-\beta/2)/Q>1/(2Q)>1/a\).
+The last inequality is \(a>2Q=2a^2\), that is \(a<1/2\), which holds
+by Lemma~\ref{le:real}.
+The spectral projection of \(1\) at \(\delta\) is nonzero since
+the other spectral points have modulus at most one. It belongs to the
+cone as the limit of \(\delta^{-j}T^j1\). Denote it by \(w_*\).
+Then \(w_*(1)>0\). Otherwise \((Tw_*)(1)=0\) forces \(w_*(Q)=0\)
+by the strict inequality \(|\sigma'(1)|>Q\). The eigenfunction would vanish
+on \([Q,1]\), contrary to analyticity. Evaluation at zero now gives
+\(\delta<1/Q\).
+\end{proof}
+
+Fix a nonzero real vector \(\dot f\) on this expanding line of \(\mathcal R\).
+We shall use
+\[
+    v(x)=\dot f(x^2),\qquad \eta=v(1),\qquad
+    H(y)=-\dot f(h(y))h'(y).
+\]
+The last equality is the first variation of the inverse.
+Writing \(g_s=g+sv,\ q_s=q+s\eta\), the eigenvector equation is
+\begin{equation}\label{eq:vary}
+             g_s^{\circ2}(q_s x)=q_s g_{\delta s}(x)\pmod {s^2}.
+\end{equation}
+In particular \(v(0)=0\). Only the internal normalization in
+\eqref{eq:vary} varies. All arguments of the four families in
+Theorem~\ref{th:four} remain fixed.
+\newcommand{\spjet}{\operatorname{jet}}
+\newcommand{\spM}{\mathcal M}
+\newcommand{\spJ}{\mathcal J}
+
+\section{The domains of the fixed point}\label{sp:geometry}
+
+The equation for \(g\) gives access to inverse branches far from
+the origin. We describe the domains on which we use this equation.
+We need a connected set on which arbitrarily many iterates
+can be formed.
+
+\subsection{The inverse and the proper restrictions}
+
+We use Epstein's description of the inverse, as given by
+Buff~\cite[Theorems 3 and 4, Corollary 1]{Buff}.
+In our notation the branch \(h=f^{-1}\) with \(h(1)=0\)
+is univalent on
+\[
+ V=\mathbb C\setminus
+ \bigl((-\infty,q^{-1}]\cup[q^{-2},\infty)\bigr).
+\]
+Its germ at zero is obtained by continuation from \(1\) along
+the real interval. On the upper half-plane it has an injective
+continuous extension to the real axis. At each \(q^{-j}\),
+\(j\ge1\), this extension has a square root branch point.
+The values of \(h\) tend to a finite nonreal limit at infinity
+in the upper half-plane.
+
+Set \(U_0=V\) and \(U_1=\{x:x^2\in h(V)\}\).
+On \(U_1\) the map \(g\) is proper of degree two onto \(V\).
+Its only critical point is zero, of local degree two.
+We have \(U_1\subset V\).
+The interval \(I=[-1,1]\) lies in \(U_1\) and \(g(I)=[q,1]\).
+Take all further preimages in this restriction, writing
+\[
+ U_{m+1}=(g|_{U_1})^{-1}(U_m),\qquad
+ K=\bigcap_{m\ge1}U_m .
+\]
+The filled Julia set \(K\) is connected and completely invariant
+in the restriction. It contains \(I\).
+Each \(U_m\) is a topological disk, since the preimage of a disk
+containing \(1\) by the proper restriction is a disk, by the square map
+description.
+Thus \(\Lambda_m=g^{\circ m}|_{U_m}:U_m\to V\) is proper of degree \(2^m\).
+
+\subsection{Rescaling}
+
+We use the exhaustion in the proof of
+\cite[Proposition 1]{Buff} and the inclusion \(qK\subset K\)
+of \cite[Proposition 2]{Buff}. The sign of the latter inclusion
+is immaterial since \(K=-K\). To check the signs in the exhaustion,
+first apply the fixed point equation near \(I\).
+Pairing successive iterates gives
+\[
+ g^{\circ 2^d}(q^d x)=q^d g(x)
+\]
+near zero. The passage from \(d\) to \(d+1\) uses
+the formula at \(qx\) and at \(g(qx)\). Both belong to \(I\)
+for \(x\in I\), so induction gives the identity near \(I\).
+
+Put \(\Omega_d=q^{-d}U_{2^d}\).
+The functions \(q^{-d}g^{\circ 2^d}(q^d x)\) are proper on
+\(\Omega_d\) onto \(q^{-d}V\) and agree near zero.
+The image domains are nested since \(V\subset q^{-1}V\).
+The component of \(\Omega_d\cap\Omega_{d+1}\) containing zero
+is closed relative to \(\Omega_d\).
+Along a sequence in this component converging inside
+\(\Omega_d\), the common values stay in a compact subset of
+\(q^{-d-1}V\). Properness on \(\Omega_{d+1}\) puts the limit
+in the intersection. Thus \(\Omega_d\subset\Omega_{d+1}\).
+We obtain a single even extension \(g\) to the simply connected
+domain \(\Omega=\bigcup_{d\ge0}\Omega_d\), with
+\begin{equation}\label{sp:tower}
+ g^{\circ 2^d}(u)=q^d g(q^{-d}u)\qquad(u\in U_{2^d}).
+\end{equation}
+This domain is a proper subset of the plane.
+Otherwise \(g\) would remain bounded along a sequence of square
+roots of \(h(iy)\) as \(y\to+\infty\), whereas its value there is \(iy\).
+
+The maps \(x\mapsto qx\) and \(G(x)=g(qx)\) preserve \(\Omega\).
+For \(x\in\Omega_{d+1}\) we have \(qx\in\Omega_d\) and
+\[
+ G(x)=q^{-d}g^{\circ 2^d}(q^{d+1}x)\in\Omega_d .
+\]
+It follows that \(g\circ G=qg\) on \(\Omega\).
+We also use
+\[
+ \spJ=\bigcup_{d\ge0}q^{-d}K\subset\Omega .
+\]
+This is a connected increasing union with \(q\spJ=\spJ\).
+By \eqref{sp:tower}, \(g(\spJ)\subset\spJ\).
+Finally \(g^{\circ 2^d}(0)=q^d\), so the critical orbit never
+repeats. An orbit in a proper restriction can visit zero at most once.
+
+\section{Hypertranscendence of one function}\label{sp:one}
+
+Consider a nonconstant holomorphic germ \(S\) at zero with
+\(S(0)\in\Omega\) and \(g\circ S=g\).
+If \(g\) satisfied a differential equation, one equation would hold for all
+these germs. We will vary their derivatives independently.
+The same construction will later allow a first variation of \(g\).
+
+Write \(\spM_0\) for the field of meromorphic germs in \(x\)
+at zero and \(\spjet_\ell Y=(Y,Y',\ldots,Y^{(\ell)})\).
+
+\begin{lemma}\label{sp:coherent}
+If \(g\) is differentially algebraic over \(\mathbb C(x)\),
+some nonzero polynomial over \(\spM_0\) vanishes on
+\(\spjet_N S\) for every such \(S\), with \(N\) fixed.
+\end{lemma}
+
+This is the elementary form of the principle that the self-maps of a
+differentially algebraic function lie in a proper algebraic D-groupoid
+\cite{Malgrange,Casale}. We prove it directly.
+
+\begin{proof}
+Take a polynomial differential equation of least order \(m\),
+then of least degree in the last derivative.
+Its partial derivative in that variable does not vanish identically
+after evaluation. Differentiating gives a rational expression
+\[
+ g^{(m+1)}=\rho(x,g,\ldots,g^{(m)})
+\]
+valid meromorphically on \(\Omega\).
+Put \(u_i=g^{(i)}\circ S\). The rules
+\[
+ S'=g'/u_1,\qquad u_i'=u_{i+1}S',\qquad
+ u_{m+1}=\rho(S,u_0,\ldots,u_m)
+\]
+express every derivative of \(S\) rationally in \(S,u_0,\ldots,u_m\)
+over \(\spM_0\). For \(m=0\) use the last rule also in the first.
+The same formal expressions work with \(m+2\) independent variables.
+In that rational function field the expressions of orders \(0\)
+through \(m+2\) satisfy a nonzero polynomial over \(\spM_0\).
+We can specialize the identity at every \(S\).
+Only \(u_1\) and the denominator of \(\rho\) need to be inverted.
+They are nonzero as meromorphic germs by the open mapping theorem
+and the choice of the equation.
+\end{proof}
+
+\subsection{A ramified correspondence}
+
+By a correspondence for \(g^{\circ m}\) we mean a holomorphic
+germ \(A\) at zero with \(A(0)\in U_m\) and
+\(g^{\circ m}\circ A=g^{\circ m}\).
+It takes nearby points of \(K\) into \(K\) by complete invariance.
+One such germ has a critical point away from zero after continuation.
+
+\begin{lemma}\label{sp:ramified}
+There is a correspondence \(\chi\) for \(g^{\circ3}\) which
+continues without vanishing along a path from zero to \(x_*\ne0\),
+with \(\chi'(x_*)=0\) and \(\chi''(x_*)\ne0\).
+Also \((g^{\circ3})'(\chi(0))\ne0\).
+\end{lemma}
+
+\begin{proof}
+Choose \(x_*,x_\dagger\in K\) with \(g(x_*)=0\) and
+\(g^{\circ2}(x_\dagger)=-1\). These preimages exist by properness
+and complete invariance. Both points map to \(q\) by \(\Lambda_3\).
+The local degree is two at \(x_*\) and one at \(x_\dagger\).
+We have \(x_\dagger\ne0\) since \(g^{\circ2}(0)=q\ne-1\), and
+\(g(x_\dagger)\ne0\) since \(g(0)=1\).
+Invert \(\Lambda_3\) at \(x_\dagger\) and compose with \(\Lambda_3\) at \(x_*\).
+
+Join \(x_*\) to zero in \(U_3\) by a path avoiding the finite
+preimage of the critical values except at the endpoints.
+Use straight segments near the endpoints.
+The chosen germ continues along the interior by the covering
+property away from the critical values. Properness and local
+power coordinates give a limit in the fiber over \(\Lambda_3(0)\).
+The source degree at zero is two.
+Every target degree is one or two, so the local equation
+\(v^e=u^2\) in these coordinates gives a holomorphic germ at zero.
+A limit at zero would give the germ \(x\) or \(-x\), by evenness
+and the local degree. Neither can continue to a critical point.
+The other points over \(\Lambda_3(0)\) are regular, since a later visit
+to zero would repeat the critical orbit. The continuation never
+vanishes in the interior because \(\Lambda_3(0)\) was avoided.
+Reverse the path to obtain \(\chi\).
+\end{proof}
+
+\subsection{Independent changes of scale}
+
+Here is the rank computation used twice below.
+Suppose \(A\) has the continuation and the simple critical point
+of Lemma~\ref{sp:ramified}. For \(L\ge2\) put
+\begin{equation}\label{sp:chain}
+ Z_1=A(X),\qquad Z_{i+1}=A(t_i Z_i),\qquad
+ \tau=\prod_{i=1}^{L-1} t_i .
+\end{equation}
+The \(Z_i\) are holomorphic for \(X,t_1,\ldots,t_{L-1}\) near zero.
+All jets in the next lemma are taken in \(X\), with the ratios \(t_i\)
+held fixed.
+
+\begin{lemma}\label{sp:wronskian}
+If \(L\ge\ell+2\), the Jacobian of
+\(\spjet_\ell(Z_L/\tau)\) in the first \(\ell+1\) ratios
+has nonzero determinant as a meromorphic germ.
+\end{lemma}
+
+\begin{proof}
+Clear the monomial denominators.
+Continue the determinant as \(X\) follows the given path, setting
+all \(t_i=X/A(X)\) at the successive centers of continuation.
+Each input to \(A\) then equals \(X\).
+Hence the same continuation of \(A\) defines \eqref{sp:chain}
+on open neighborhoods of these centers in all the variables.
+
+At the endpoint hold all ratios fixed at
+\(t_*=x_*/A(x_*)\ne0\). The order of \(Z_i-A(x_*)\) at
+\(X=x_*\) is \(2^i\). Thus \(A'(t_*Z_i)\) has order \(2^i\).
+In the derivative
+\[
+ \partial_{t_j} Z_L
+ = Z_j A'(t_*Z_j)\prod_{i=j+1}^{L-1} t_* A'(t_*Z_i)
+\]
+the orders add to \(2^L-2^j\).
+After multiplication by \(\tau\) the Jacobian columns are
+the jets of
+\[
+ \partial_{t_j}Z_L-Z_L/t_* .
+\]
+The first function has order zero. Subtract it from the others.
+The resulting functions have distinct positive orders \(2^L-2^j\)
+for \(2\le j\le\ell+1\).
+Their Wronskian together with the first function is nonzero.
+For distinct orders the first coefficient of the Wronskian
+is the product of the leading coefficients times the Vandermonde
+determinant of the orders. This follows by differentiating
+the initial powers in each column.
+The determinant therefore cannot vanish identically at the start
+of the continuation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:hyper}]
+Use \(A=\chi\) in \eqref{sp:chain}.
+Choose independently large positive integers \(n_i\) and set
+\[
+ t_i=q^{n_i},\quad j_i=\sum_{u=i}^{L-1} n_u,\quad
+ d=2+j_1,\quad X=q^3x,\quad
+ S(x)=q^{-d-1} Z_L(X).
+\]
+We show that \(G\circ S=G\), whence \(g\circ S=g\)
+by \(g\circ G=qg\).
+
+Start at \(q^{d+1}x=q^{j_1}X\).
+At step \(i\) divide the current point by \(q^{j_i}\),
+apply \(\chi\), and multiply back.
+The unscaled inputs are \(X,t_1 Z_1,\ldots,t_{L-1}Z_{L-1}\).
+At \(x=0\) they lie in \(K\) by \(qK\subset K\) and
+complete invariance. They stay in the chosen germ of \(\chi\)
+since the ratios are small. By \eqref{sp:tower} the change at
+step \(i\) preserves the output of \(g^{\circ(3\cdot 2^{j_i})}\).
+One applies \eqref{sp:tower} three times along each
+unscaled orbit. The identities hold as germs around the
+indicated points of \(K\). Since \(3\cdot 2^{j_i}\le 2^d\),
+further iteration gives the same output at time \(2^d\) for
+each change. The final point is \(Z_L\). Thus
+\[
+ g^{\circ 2^d}(Z_L)=g^{\circ 2^d}(q^{d+1}x).
+\]
+Rescaling by \eqref{sp:tower} proves the assertion, with
+\(S(0)\in q^{-d-1}K\subset\spJ\).
+
+Suppose \(g\) were differentially algebraic.
+Take \(N\) from Lemma~\ref{sp:coherent} and \(L=N+2\).
+Since \(S=q^{-3}Z_L/\tau\), the common equation becomes
+holomorphic near the origin in \(x,t\) after multiplication
+by powers of \(x\) and \(\tau\).
+For every allowed tuple it vanishes as a germ in \(x\),
+hence on a common small disk. The identity theorem in each
+\(t_i\) gives the equation for all small nonzero complex ratios.
+By Lemma~\ref{sp:wronskian} the \(N\)-jets fill an open set
+for \(x\) in a nonempty open set near zero.
+Every coefficient must vanish there, a contradiction.
+
+The change \(z=x^2\) is triangular on derivatives away from zero
+with nonzero diagonal. Thus an equation for \(f\) would give
+one for \(g\). Inversion at a regular point exchanges the two
+coordinates and transforms derivatives birationally by implicit
+differentiation. A differential equation for a regular local inverse
+would therefore give one for the original function, first locally
+and then by continuation.
+\end{proof}
+
+\section{Moving inverse branches}\label{sp:moving}
+
+To distinguish derivatives of the profile from those of its
+variation, we need correspondences which move with the map.
+We first show that some inverse branch must move.
+We then alternate this branch with the ramified correspondence
+of Lemma~\ref{sp:ramified}.
+
+\subsection{A fixed dilation}
+
+Work modulo \(s^2\) throughout.
+The dilation in the linearized equation depends on \(s\).
+We remove its variation by a homothety. Write
+\[
+ b=-\frac{\eta}{q(\delta-1)},\qquad c_s=1+bs,\qquad
+ p_s(x)=c_s^{-1}g_s(c_s x)=g(x)+sW(x).
+\]
+Then \(W=v+b(xg'-g)\). It is nonzero, since \(W(0)=-b\)
+and \(v\ne0\). The identity \(q_s c_{\delta s}=q c_s\)
+gives \(p_s^{\circ2}(qx)=q p_{\delta s}(x)\), or
+\begin{equation}\label{sp:variation}
+ W(G(x))+g'(G(x))W(qx)=q\delta W(x).
+\end{equation}
+
+The function \(W\) extends holomorphically to \(\Omega\).
+The maps \(G\) and \(x\mapsto qx\) map \(I\) into itself.
+Neither is an automorphism of \(\Omega\).
+The first has a critical point and the second fixes zero with
+derivative of modulus less than one.
+On every closed hyperbolic neighborhood of \(I\) of finite radius,
+both hyperbolic derivatives have a common bound strictly below one,
+by compactness and the Schwarz--Pick lemma.
+Integrate along a shortest segment to \(I\), which stays in
+that neighborhood. Each map contracts the distance to \(I\)
+by this bound. Thus all sufficiently long compositions send
+the neighborhood into a smaller invariant neighborhood where
+\eqref{sp:variation} already holds.
+Iterate \eqref{sp:variation} to that depth to define \(W\).
+Further iteration gives the same function by the equation on
+the smaller neighborhood. These extensions agree on overlaps.
+Evenness persists by continuation.
+
+Pairing successive iterates as for \eqref{sp:tower} now gives
+\begin{equation}\label{sp:ptower}
+ p_s^{\circ 2^d}(u)=q^d p_{\delta^d s}(q^{-d}u)
+ \qquad (u\in U_{2^d}).
+\end{equation}
+The induction first gives the formula near \(q^d I\).
+All intermediate arguments at \(s=0\) are in \(I\).
+Both sides extend to \(U_{2^d}\), which is connected.
+
+\subsection{Nontrivial motion}
+
+\begin{lemma}\label{sp:motion}
+For some \(M=2^d\) there is a germ \(P_s=P+s\dot P\) at zero with
+\[
+ p_s^{\circ M}\circ P_s=p_s^{\circ M},\qquad
+ P(0)\in U_M\setminus\{0\},\qquad \dot P\not\equiv0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(M\) and write \(p_s^{\circ M}=\Lambda_M+sZ\) on \(U_M\).
+Each point of \(\Lambda_M^{-1}(\Lambda_M(0))\) other than zero is regular.
+A visit to zero at a positive time before \(M\)
+would repeat the critical orbit. At every such point invert
+\(\Lambda_M\) and compose with \(\Lambda_M\) near zero. This gives a germ \(P\),
+and the unique variation is
+\[
+ \dot P=\frac{Z-Z\circ P}{\Lambda_M'\circ P}.
+\]
+If all these variations vanish, \(Z\) factors through \(\Lambda_M\).
+To see this, take a regular value near \(\Lambda_M(0)\).
+The two preimages near zero give the same value of \(Z\)
+by evenness and the local degree two. Every other preimage
+gives this value by \(Z\circ P=Z\).
+Continuing the full fiber along paths in \(V\) outside the finite
+set of critical values preserves these equalities.
+The resulting function on the complement is bounded near each
+deleted point by properness. Thus \(Z=\psi_d\circ \Lambda_M\) for
+a holomorphic function \(\psi_d\) on \(V\).
+
+Suppose this happens for every \(d\).
+By \eqref{sp:ptower} we obtain \(W=u_d\circ g\) on \(\Omega_d\),
+where
+\[
+ u_d(z)=q^{-d}\delta^{-d}\psi_d(q^d z)
+ \qquad(z\in q^{-d}V).
+\]
+These functions agree near \(1\) by openness of \(g\) at zero.
+Since the nested domains exhaust the plane they give an entire
+function \(u\) with \(W=u\circ g\). Substitution into
+\eqref{sp:variation} yields
+\[
+ g'(t)u(t)=\mathcal B(g(t)),\qquad \mathcal B(z)=q\delta u(z/q)-u(z),
+\]
+first for \(t=G(x)\), then on \(\Omega\) by continuation.
+
+Choose a square root \(t(z)=\sqrt{h(z)}\) in the upper half-plane.
+This is possible since the only zero of \(h\) is \(1\).
+Then \(t(z)\in U_1\), \(g(t(z))=z\) and
+\[
+ u(t(z))=\mathcal B(z)t'(z).
+\]
+At \(z_j=q^{-j}\), \(j\ge3\), the function \(t\) has a square
+root expansion with finite nonzero constant term \(t_j\).
+The derivative has a nonzero term of order \(-1/2\).
+The left side is bounded, forcing \(\mathcal B(z_j)=0\).
+The right side now tends to zero, so \(u(t_j)=0\).
+By the boundary properties of \(h\) the points \(t_j\)
+are distinct and bounded. Thus \(u=0\), contrary to \(W\ne0\).
+\end{proof}
+
+\subsection{Correspondences in one fiber}
+
+Put \(G_s(x)=p_{rs}(qx)\).
+Then \(p_{rs}\circ G_s=q p_s\).
+The following statement concerns a polynomial common to a family
+of germs. Its coefficients may be arbitrary fixed meromorphic
+germs at zero.
+
+\begin{proposition}\label{sp:density}
+Consider all germs \(S_s=S+s\dot S\) at zero with
+\(S(0)\in\spJ\) and \(G_s\circ S_s=G_s\).
+For each \(\ell\ge0\), the pairs
+\[
+ (\spjet_\ell S,\spjet_\ell\dot S)
+\]
+are Zariski dense in affine space over \(\spM_0\).
+Every one of these correspondences also satisfies \(p_s\circ S_s=p_s\).
+\end{proposition}
+
+\begin{proof}
+The last assertion follows by composition with \(p_{rs}\).
+For density we construct an explicit subfamily.
+
+\smallskip
+\noindent\emph{The construction.}
+Lift \(\chi\) to \(\chi_s\) for \(p_s^{\circ3}\) by
+the regularity at \(\chi(0)\), as in Lemma~\ref{sp:motion}.
+Take \(2L\) maps \(A_{i,s}\), alternately \(\chi_s\) and \(P_s\)
+in order of application. Fix \(k_0\) with \(2^{k_0}\ge\max(3,M)\).
+Choose independently large positive even integers \(n_i\)
+for \(1\le i<2L\). Write
+\[
+ \begin{aligned}
+ t_i&=q^{n_i}, & \mu_i&=r^{n_i}, & R_i&=\prod_{u<i} \mu_u,\\
+ \tau&=\prod_{i<2L}t_i, & d&=k_0+\sum_{i<2L}n_i,
+ & X&=q^{k_0+1}x .
+ \end{aligned}
+\]
+In particular \(R_1=1\). Form
+\begin{equation}\label{sp:word}
+ \begin{aligned}
+ Y_1&=A_{1,r^{k_0+1}s}(X),\\
+ Y_{i+1}&=A_{i+1,r^{k_0+1}R_{i+1}s}(t_iY_i),\\
+ S_s(x)&=q^{-k_0-1}Y_{2L}/\tau .
+ \end{aligned}
+\end{equation}
+
+To verify the fiber identity, start at \(q^{d+1}x\)
+and use \(p_\varsigma^{\circ 2^d}\) with \(\varsigma=r^{d+1}s\).
+As in the proof of Theorem~\ref{th:hyper}, divide by \(q^{j_i}\)
+before applying the \(i\)-th map and multiply back afterwards,
+where \(j_i=\sum_{u=i}^{2L-1}n_u\).
+By \eqref{sp:ptower} the parameter after division is
+\[
+ \delta^{j_i}\varsigma=r^{k_0+1}R_i s .
+\]
+If the map preserves the output at time \(m_i\), with
+\(m_i=3\) or \(M\), the rescaled map preserves the output
+at time \(m_i 2^{j_i}\le 2^d\).
+All these comparisons and further iterates are defined as germs.
+At \(x=s=0\) the successive unscaled inputs are small points of
+\(K\), since the correspondences preserve \(K\) locally and
+\(qK\subset K\). Thus
+\(p_\varsigma^{\circ 2^d}(Y_{2L})=p_\varsigma^{\circ 2^d}(q^{d+1}x)\).
+By \eqref{sp:ptower} this says \(G_s\circ S_s=G_s\), since
+\(q^{-d}Y_{2L}=qS_s\).
+Also \(S(0)\in q^{-d-1}K\).
+
+\smallskip
+\noindent\emph{Interpolation in the ratios.}
+For fixed \(L\) let the \(t_i\) be small complex variables.
+The dependence on the \(\mu_i\) takes a simple form,
+\begin{equation}\label{sp:sum}
+ \dot S=r^{k_0+1}\sum_{i=1}^{2L}R_i \Sigma_i .
+\end{equation}
+Here \(\Sigma_i\) is the variation of the last expression
+in \eqref{sp:word} when only the \(i\)-th map varies, with
+unit speed in its own parameter. Both \(\tau S\) and
+\(\tau \Sigma_i\) are holomorphic in \(x,t\) near zero.
+
+Suppose a nonzero polynomial in the proposition vanishes,
+of total degree \(\varkappa\) in the moving derivatives including order zero.
+After substitution clear powers of \(x\) and \(\tau\).
+The resulting identity is holomorphic in \(x,t\) and polynomial
+in the \(\mu_i\). For each allowed tuple it holds on a common small
+disk in \(x\) by the identity theorem.
+Set
+\[
+ \theta=\frac{\log r}{\log |q|}.
+\]
+The inequalities \(q^2<r<|q|\) of \eqref{eq:scales} give \(1<\theta<2\).
+The even integers give the substitutions \(\mu_i=t_i^\theta\)
+with \(t_i>0\).
+
+If \(\theta\) is irrational, the identity holds with all
+\(t_i,\mu_i\) independent. In one pair of variables the
+monomials \(t^a b^c\) have distinct exponents \(a+\theta c\)
+after substitution. The exponents are locally finite.
+The least exponent with nonzero coefficient dominates as
+\(t\to0^+\), since the expansion is polynomial in \(b\)
+and convergent in \(t\). This contradicts vanishing along the
+allowed sequence. Apply the argument in each pair in turn.
+
+If \(\theta=\varrho/e\) in lowest terms, then \(e\ge2\).
+Substitute \(t_i=\epsilon_i^e\), \(\mu_i=\epsilon_i^\varrho\).
+The ordinary identity theorem in each variable gives an identity
+for all small \(\epsilon_i\). At fixed small positive \(t_i\) we may
+therefore multiply each \(\mu_i\) independently by any \(e\)-th
+root of unity, since \(\gcd(\varrho,e)=1\).
+In the irrational case we may use the same conclusion with \(e=2\).
+By successive quotients these choices allow independent factors
+in the same group for \(R_2,\ldots,R_{2L}\).
+
+\smallskip
+\noindent\emph{The top degree in the variation.}
+Choose
+\[
+ L\ge\max\{\ell+2,\varkappa(\ell+1)\}.
+\]
+Let \(\Phi\) be the symmetric \(\varkappa\)-linear form associated
+with the homogeneous part of degree \(\varkappa\) in the moving variables.
+Its coefficients are polynomials in the fixed jet.
+Choose \(\varkappa\) distinct even positions \(i_1,\ldots,i_\varkappa\).
+Multiply \(R_i\) by \(\zeta_i\) for \(i\ge2\), weight the
+identity by \(\prod_{c=1}^\varkappa\zeta_{i_c}^{-1}\), and average
+over all the roots of unity just described.
+Each surviving monomial must contain every selected \(R_i\)
+with exponent \(1\) modulo \(e\).
+By the degree bound all these exponents equal one.
+There is no room for another factor from \eqref{sp:sum}.
+Dividing out the nonzero constants and weights yields
+\begin{equation}\label{sp:polar}
+ \Phi_{\spjet_\ell S}
+ \bigl(\spjet_\ell \Sigma_{i_1},\ldots,\spjet_\ell \Sigma_{i_\varkappa}\bigr)=0 .
+\end{equation}
+The subscript indicates evaluation of the fixed jet variables.
+For \(\varkappa=0\) this is just the original identity.
+By holomorphic continuation it holds for small complex ratios
+off the coordinate hyperplanes.
+
+\smallskip
+\noindent\emph{The two Jacobians.}
+We claim that the fixed jet of \(S\) has rank \(\ell+1\)
+in the even ratios. We also claim that any \(\ell+1\) of
+the jets \(\spjet_\ell \Sigma_{2i}\) are linearly independent
+at generic small \(x,t\).
+To prove these nonvanishing statements, choose \(y_0\ne0\)
+arbitrarily small with \(P(y_0)P'(y_0)\dot P(y_0)\ne0\).
+Such points exist by Lemma~\ref{sp:motion} and the nonconstancy of \(P\).
+Give all odd ratios the value \(\varpi=y_0/\chi(x_*)\) and put
+\[
+ A(X)=P(\varpi\chi(X)).
+\]
+The odd ratios are the ones that feed the maps \(P_s\) in
+\eqref{sp:word}. The value \(\varpi\) is nonzero and small, because
+\(y_0\) can be taken arbitrarily small. It therefore lies in the region
+of small complex ratios off the coordinate hyperplanes, to which
+\eqref{sp:polar} has been continued, and the identity \eqref{sp:polar}
+holds with the odd ratios frozen at \(\varpi\).
+By compactness of the continuation path for \(\chi\), we can
+make all \(\varpi\chi(X)\) stay in the original domains of \(P,\dot P\).
+The function \(A\) is nonzero on this path since \(P(0)\ne0\)
+and \(\varpi\) is small. It has a simple critical point at \(x_*\).
+The fixed part of \eqref{sp:word} now consists of \(L\)
+successive copies of \(A\) with ratios \(t_{2i}\).
+Up to constant input and output factors it is the normalized
+function in Lemma~\ref{sp:wronskian}. This proves the first claim.
+
+For the second claim continue the required determinants along
+the path of that lemma with \(t_{2i}=X/A(X)\), after clearing
+monomial denominators. Only the fixed \(\chi\) is continued.
+Freeze the even ratios at \(t_*=x_*/A(x_*)\).
+Write \(Z_i\) for the output after \(i\) copies of \(A\)
+before the final normalization. In the \(i\)-th copy, varying
+\(P\) inserts a factor with value \(\dot P(y_0)\ne0\) at \(x_*\).
+The remaining factors from the chain rule are
+\(t_* A'(t_* Z_j)\) for \(i\le j<L\).
+Their orders are \(2^j\), so \(\Sigma_{2i}\) has order \(2^L-2^i\),
+including order zero for \(i=L\).
+The Wronskian of each selected list is nonzero by the same
+Vandermonde computation. This proves the second claim.
+In these continuations we used only the determinants formed
+from the maps, with no continuation of the coefficients of \(\Phi\).
+
+At a common point of nonvanishing take \(\varkappa\) disjoint sets of
+\(\ell+1\) even positions. Each gives a basis of the jet space.
+Equation~\eqref{sp:polar} tests every tuple with one vector
+from each basis, hence the whole form vanishes.
+This holds on an open set in \(x,t\), since only finitely many
+nonzero determinants are required. By the first rank assertion
+the map to \((x,\spjet_\ell S)\) has open image there.
+Thus all coefficients of the highest homogeneous part vanish
+identically, a contradiction. The open image alone suffices
+when \(\varkappa=0\).
+\end{proof}
+
+\section{The two inverse families}\label{sp:inverse}
+
+The inverse functions admit a larger field of coefficients than
+we need in Theorem~\ref{th:four}. This will let us include both
+forward families among the coefficients.
+
+Let \(\spM_{\mathbb R}\) be the field of single-valued functions
+meromorphic on some open neighborhood of the whole real line,
+identified as germs along the line. For any finite list use the
+component of the intersection of the domains containing the line.
+No common width is prescribed. This field is closed under
+differentiation and invariant under every nonzero real dilation.
+
+\begin{proposition}\label{sp:inversepair}
+All finite lists of distinct derivatives of
+\(h(q^jz)\) and \(H(q^jz)\), \(j\in\mathbb Z\),
+are algebraically independent over \(\spM_{\mathbb R}\).
+\end{proposition}
+
+\begin{proof}
+We first use \(z=g(x)\).
+On \(\Omega\) introduce the meromorphic derivation and function
+\[
+ \partial_g=\frac{1}{g'(x)}\frac{d}{dx},\qquad
+ \Psi(x)=-\frac{W(x)}{g'(x)} .
+\]
+Consider the list
+\begin{equation}\label{sp:inversejet}
+ \bigl(\partial_g^i G^{\circ j},\ \partial_g^i(\Psi\circ G^{\circ j})\bigr)
+ \qquad(0\le i\le\ell,\ 0\le j\le N).
+\end{equation}
+We claim it is algebraically independent at zero over
+\(\{\Upsilon\circ g:\Upsilon\in\spM_{\mathbb R}\}\).
+The coefficient map is injective by openness of \(g\) at zero
+and the identity theorem.
+
+\smallskip
+\noindent\emph{The component of continuation.}
+Suppose we have a polynomial relation, and let \(\mathcal U\) be a common
+connected neighborhood of the real line for its coefficients \(\Upsilon\).
+The relation holds meromorphically on
+\[
+ \Omega_{\mathcal U}^0=\text{the component of }
+     \{x\in\Omega:g(x)\in \mathcal U\}\text{ containing }0 .
+\]
+We show that \(S(0)\) lies in this component for every
+correspondence of Proposition~\ref{sp:density}.
+We have \(g(S(0))=1\). Choose \(d\) with \(u=q^d S(0)\in K\).
+By \eqref{sp:tower}, \(g^{\circ 2^d}(u)=q^d\in I\).
+
+For every \(w\in K\) with \(g^{\circ m}(w)\in I\) there is
+a path in \(K\) from \(w\) to zero whose \(g^{\circ m}\)-image
+lies in \(I\). For \(m=0\) use the segment.
+For \(m>0\) apply induction to \(g(w)\) and \(m-1\).
+Append the segment from zero to \(1\), whose iterates lie in \(I\).
+Lift the resulting path starting at \(w\) by the proper restriction
+of \(g\). This is possible by its description as a square map
+followed by a univalent map. A continuous square root along a path
+can be chosen on each interval between zeros, with value zero
+at the zeros. The lift stays in \(K\) by complete invariance
+and ends at zero, the only preimage of \(1\) in \(U_1\).
+This proves the assertion. Apply it with \(w=u\), \(m=2^d\)
+and multiply the path by \(q^{-d}\). The new path lies in
+\(\Omega\) and its \(g\)-image lies in \(q^{-d}I\subset \mathcal U\).
+It joins \(S(0)\) to zero as required.
+
+\smallskip
+\noindent\emph{Removal of the first pair.}
+We may now substitute \(S(x)\) in the relation.
+Composition by \(S\) fixes the coefficients and commutes with
+\(\partial_g\), since \(g\circ S=g\).
+Every pair with \(j\ge1\) is unchanged by \(G\circ S=G\).
+For \(j=0\) the two functions become
+\[
+ S,\qquad \Psi\circ S=\dot S+S' \Psi .
+\]
+Indeed \(W(S)+g'(S)\dot S=W(x)\) by Proposition~\ref{sp:density},
+and \(g'(S)S'=g'(x)\).
+Retain fixed derivatives through order \(\ell+1\) and moving
+derivatives through order \(\ell\).
+The change from ordinary jets of \(S,\dot S\) to \(\partial_g\)-jets
+of the displayed pair is triangular and invertible over
+\(\spM_0\). Recover the fixed derivatives first, then the moving
+ones. In either case the diagonal factors are \(g'(x)^{-i}\).
+The extra fixed derivative accounts for \(S'\Psi\).
+Thus Proposition~\ref{sp:density} forces every coefficient
+of the polynomial in the first pair of jets to vanish after
+the remaining pairs are evaluated.
+
+In each such identity put \(y=G(x)\).
+For \(j\ge1\) we have \(G^{\circ j}(x)=G^{\circ (j-1)}(y)\).
+On pullbacks \(\partial_g=q\partial_{g,y}\) because \(g(y)=qg(x)\),
+where \(\partial_{g,y}\) is the derivation in the variable \(y\).
+The coefficients become \(\Upsilon(g(y)/q)\).
+Consequently a nonzero coefficient polynomial would give a nonzero
+polynomial relation of the same type on the shorter list.
+Both the changes of scale in the jets and \(\Upsilon(z)\mapsto \Upsilon(z/q)\)
+are invertible. By openness of \(G\) the new identity holds
+as a germ at \(y=G(0)=1\).
+It continues to zero in \(\Omega_{q\mathcal U}^0\), since the segment
+\([0,1]\) lies in \(\Omega\) and has real \(g\)-image.
+We may repeat the argument in this new component.
+Induction ends with the injectivity of \(\Upsilon\mapsto \Upsilon\circ g\).
+This proves the claim for \eqref{sp:inversejet}.
+
+\smallskip
+\noindent\emph{Return to the inverse of the profile.}
+The inverse in the squared coordinate for \(p_s\) is
+\[
+ \widehat h_s(z)=c_s^{-2} h_s(c_s z)
+               =h(z)+s\widehat H(z),\qquad
+ \widehat H=H+bzh'-2bh .
+\]
+Here \(h_s=h+sH\) is the inverse of \(f+s\dot f\) to first order.
+Near \(x=0\),
+\begin{equation}\label{sp:square}
+ h(q^j g(x))=(G^{\circ j})^2,\qquad
+ \widehat H(q^j g(x))=2G^{\circ j}\,\Psi(G^{\circ j}).
+\end{equation}
+Indeed \(g(G^{\circ j})=q^jg(x)\), and \(G^{\circ j}(0)\in I\).
+The inverse identity holds along \(I\) with this choice of \(h\).
+Varying the inverse at a fixed argument gives the second formula
+at regular points. At zero the product \(x\Psi(x)\) is regular
+by simple criticality.
+
+From the two entries on the right of \eqref{sp:square}
+we recover \(G^{\circ j}\) algebraically and then \(\Psi(G^{\circ j})\)
+by division. The same holds for their \(\partial_g\)-jets by triangular
+differentiation, with diagonal \(2G^{\circ j}\ne0\) in the germ field.
+Hence the equal number of entries on the left, with derivatives,
+has full transcendence degree. These \(\partial_g\)-derivatives are
+precisely the \(z\)-derivatives of the dilated functions
+evaluated at \(z=g(x)\).
+
+A relation in \(z\) near zero for nonnegative shifts would
+continue to \(1\) along \([0,1]\), since all shifted inputs lie
+in \([q,1]\) there. The inverse and its variation are holomorphic
+near that interval by univalence of the profile on \(h(V)\)
+and analyticity of the variation near \(I\) in the \(x\)-coordinate.
+Substitution gives the excluded relation in \(x\).
+To replace \(\widehat H\) by \(H\), retain the fixed derivatives
+through order \(\ell+1\). The displayed change of variation
+is then invertible, and we may discard the extra derivatives.
+Finally a dilation by a power of \(q\) moves any finite set
+of indices into the nonnegative integers and preserves the
+coefficient field.
+\end{proof}
+
+\section{The forward families and the joint rank}\label{sp:forward}
+
+For the forward functions the useful change of variable is
+in the opposite direction. With \(F=g/q\), the fixed point
+equation gives
+\[
+ g(q^{-j}x)=F^{\circ j}(g(x))\qquad(j\ge0)
+\]
+as germs at zero. We will remove the innermost map at each
+step by using its inverse as a coordinate.
+
+\begin{lemma}\label{sp:forwardjet}
+Take maps \(A_{i,s}=a_i p_{\kappa_i s}\), \(1\le i\le n\),
+where \(a_i\in\{1,q^{-1}\}\) and \(\kappa_i\ne0\).
+Write
+\[
+ A_{i,s}\circ\cdots\circ A_{1,s}=Y_i+s\dot Y_i .
+\]
+Then \(x\) and the entries of
+\[
+ \bigl(\spjet_{\ell+1}Y_i,\spjet_\ell\dot Y_i\bigr)
+ \qquad(1\le i\le n)
+\]
+are algebraically independent over \(\mathbb C\) as germs at zero.
+\end{lemma}
+
+\begin{proof}
+Each \(A_{i,0}\) preserves \(\spJ\).
+The common open domain of the compositions at \(s=0\)
+therefore contains \(\spJ\) in one component, by connectedness.
+All the jets are defined there. We argue by induction on \(n\).
+The assertion for \(n=0\) concerns only \(x\).
+
+Put \(A_s=A_{1,s}\), \(y=A_0(x)\).
+At a regular point use the local inverse
+\(\xi_s(y)=\xi(y)+s\dot\xi(y)\) of \(A_s\).
+Replace \(x\) and the first pair of jets by
+\[
+ y,\qquad\spjet_{\ell+1}\xi,\qquad\spjet_\ell\dot\xi ,
+\]
+with derivatives now taken in \(y\).
+Replace all remaining compositions by their compositions on
+the right with \(\xi_s\). These are just the shorter list in \(y\)
+starting with \(A_{2,s}\).
+The coordinate change is birational where \(A_0'(x)\ne0\).
+We have \(\xi(y)=x\), \(\xi'(y)=1/A_0'(x)\) and
+\[
+ \dot\xi(y)=-\frac{[s]A_s(x)}{A_0'(x)},
+\]
+where \([s]\) takes the linear coefficient.
+Implicit differentiation and the chain rule require fixed
+derivatives through order \(i+1\) for a variation of order \(i\).
+The reverse change uses the same operations, inverting \(\xi_s\)
+and composing back with \(A_s\).
+These formulas give meromorphic identities in \(x\) even at
+critical points.
+
+A nonzero polynomial relation would therefore give a nonzero
+polynomial in the new variables after clearing denominators.
+Continue the relation in \(x\) to each \(S(0)\) from
+Proposition~\ref{sp:density}, which lies in \(\spJ\).
+On substituting \(S(x)\), both \(y\) and the shorter list are
+unchanged. The inverse at the new point is \(S_{\kappa_1s}\circ\xi_s\),
+since \(A_s\circ S_{\kappa_1s}=A_s\). This calculation is valid first off
+the isolated critical points and then meromorphically.
+The fixed jets of this inverse are triangular in those of \(S\).
+Its variation is
+\[
+ \kappa_1\dot S\circ\xi+(S'\circ\xi)\dot\xi .
+\]
+After recovering the fixed jets, we thus have a triangular change
+in the moving jets too. The two diagonal entries at order \(i\) are
+\(1/A_0'(x)^i\) and \(\kappa_1/A_0'(x)^i\).
+Both are nonzero in \(\spM_0\).
+The order \(\ell+1\) in the fixed list suffices for the second term.
+
+By Proposition~\ref{sp:density}, every coefficient in the inverse
+variables must vanish after evaluation of the shorter list.
+At least one coefficient is a nonzero polynomial in \(y\) and
+that list. Its identity holds near \(y=A_0(0)\) by openness.
+As \(A_0(0)\in\spJ\), it continues to zero in the component
+for the shorter list. This contradicts induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:four}]
+Start with \(p_s(x)\) and apply successively the maps
+\[
+ p_s/q,\quad p_{\delta s}/q,\quad p_{\delta^2 s}/q,\ \ldots .
+\]
+The output after \(j\) of these additional maps is
+\(p_{\delta^j s}(q^{-j}x)\), since
+\[
+ q^{-1}p_{\delta^j s}^{\circ2}(q^{-j}x)
+     =p_{\delta^{j+1}s}(q^{-j-1}x).
+\]
+The factors \(\delta^j\) in the variations are nonzero.
+Lemma~\ref{sp:forwardjet} thus gives independence for the
+fixed and moving jets of \(g(q^{-j}x)\) and \(W(q^{-j}x)\)
+over \(\mathbb C(x)\).
+Use the extra fixed derivative to undo \(W=v+b(xg'-g)\).
+A common rescaling of \(x\) gives all finite sets of integral
+shifts. Under \(z=x^2\) the derivatives of \(f(Q^jz)\)
+and \(\dot f(Q^jz)\) become triangular expressions in the jets
+of \(g(q^jx)\) and \(v(q^jx)\), with diagonal \((2x)^{-i}\)
+at order \(i\). This proves forward independence over \(\mathbb C(z)\).
+
+It remains to place these forward jets in the coefficient field
+of Proposition~\ref{sp:inversepair}. We have
+\begin{equation}\label{sp:axes}
+ \mathbb R\cup i\mathbb R\subset\spJ\subset\Omega .
+\end{equation}
+Indeed \(I\subset K\). For small imaginary \(x\),
+\(g(x)\) is real near \(1\) by evenness and real symmetry.
+Then \(g^{\circ2}(x)\) is real near \(q\), hence belongs to \(I\).
+The first two inputs are in \(U_1\), so \(x\in K\)
+by complete invariance. Scaling proves \eqref{sp:axes}.
+Now \(g\) and \(v=W-b(xg'-g)\) are even and holomorphic on
+\(\Omega\). They descend under squaring to holomorphic functions
+on its open image, including at zero by their Taylor expansions.
+This image contains the whole real line.
+Thus all forward jets belong to \(\spM_{\mathbb R}\).
+
+Write a proposed relation as a polynomial in the inverse jets
+with coefficients polynomial in the forward jets over \(\mathbb C(z)\).
+At least one coefficient stays nonzero by forward independence.
+All evaluated coefficients lie in \(\spM_{\mathbb R}\),
+contrary to Proposition~\ref{sp:inversepair}.
+This proves the joint assertion.
+\end{proof}
+\section{Remarks}\label{se:end}
+
+\subsection{Values at a point}
+Differential independence concerns germs and not values.
+The functions \(h(z)\) and \(h(qz)\) are differentially independent
+over \(\mathbb C(z)\) by Theorem~\ref{th:four}. At \(z=1\)
+they take the values \(0\) and \(1\), respectively.
+The orbit identity \(g^{\circ 2^m}(0)=q^m\) follows by induction
+from \eqref{eq:feig}. It gives exact values of an iterate at the
+critical point. Neither example says anything about the arithmetic
+nature of \(q\) or \(\delta\). The coefficient field \(\mathbb C(z)\)
+already contains both numbers, and our conclusions concern functions only.
+
+\subsection{Other renormalization fixed points}
+The proof uses three features of the quadratic fixed point.
+The first is the tower identity \eqref{sp:tower}, which turns
+iterates into rescalings of \(g\).
+The second is a correspondence with a simple critical point after
+continuation, which exists because \(g\) has a quadratic critical point whose
+orbit never returns to it.
+The third is a branch of a correspondence that moves under the
+unstable variation.
+We have not examined which of these survive for other critical orders
+or for other combinatorial types of renormalization. This is a natural
+direction.
+
+\subsection{Dilations}
+The relation between Theorem~\ref{th:four} and the question
+raised in Section~\ref{se:intro} is as follows.
+Our method needs, for every dilation used, a family of
+correspondences relating \(g\) to \(g\) at that scale.
+The tower identity supplies this only for the powers of \(q\).
+Whether \(f(z)\) and \(f(cz)\) are differentially independent
+for a single \(c\notin\{Q^j\}\) is open.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible
+for the results. The project used Claude Opus 5.5, Claude Sonnet 5.5,
+Claude Haiku 5.5 and Claude Fable 5.2 from Anthropic in Claude Code.
+It also used GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra from OpenAI
+in Codex.
+
+\clearpage
+\raggedright
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\def\bibsetup{}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ADH}
+Boris Adamczewski, Thomas Dreyfus, and Charlotte Hardouin,
+  \emph{{Hypertranscendence and linear difference equations}}, J. Amer. Math.
+  Soc. \textbf{34} (2021), no.~2, 475--503, Numbering of arXiv:1910.01874v2.
+
+\bibitem{AschenbrennerBergweiler}
+Matthias Aschenbrenner and Walter Bergweiler, \emph{{Julia's equation and
+  differential transcendence}}, Illinois J. Math. \textbf{59} (2015), 277--294.
+
+\bibitem{BeckerBergweiler}
+Paul-Georg Becker and Walter Bergweiler, \emph{{Hypertranscendency of
+  conjugacies in complex dynamics}}, Math. Ann. \textbf{301} (1995), 463--468.
+
+\bibitem{Buff}
+Xavier Buff, \emph{{Geometry of the Feigenbaum map}}, Conform. Geom. Dyn.
+  \textbf{3} (1999), 79--101, Numbering of the author's version,
+  \url{https://www.math.univ-toulouse.fr/~buff/Preprints/Feigenbaum/Feigenbaum.pdf}.
+
+\bibitem{Casale}
+Guy Casale, \emph{{Le groupo{\"\i}de de Galois de {$P_1$} et son
+  irr{\'e}ductibilit{\'e}}}, Comment. Math. Helv. \textbf{83} (2008), no.~3,
+  471--519.
+
+\bibitem{CFN}
+Guy Casale, James Freitag, and Joel Nagloo, \emph{{Ax--Lindemann--Weierstrass
+  with derivatives and the genus 0 Fuchsian groups}}, Ann. of Math. (2)
+  \textbf{192} (2020), no.~3, 721--765.
+
+\bibitem{clCoulletTresser}
+P.~Coullet and C.~Tresser, \emph{{It{\'e}rations d'endomorphismes et groupe de
+  renormalisation}}, J. Physique Colloques \textbf{39} (1978), no.~C5,
+  C5--25--C5--28.
+
+\bibitem{EatonSpectrum}
+Michael~R. Eaton, \emph{{A normalised period-doubling fixed point and its
+  spectrum in Lean}},
+  \url{https://github.com/michaelreaton/lean-proofs/tree/8d54df696e88ac859d821111e95122620ecef7fd/feigenbaum},
+  2026.
+
+\bibitem{EckmannEpstein}
+J.-P. Eckmann and H.~Epstein, \emph{{Bounds on the Unstable Eigenvalue for
+  Period Doubling}}, Comm. Math. Phys. \textbf{128} (1990), 427--435.
+
+\bibitem{clEpstein}
+H.~Epstein, \emph{{New proofs of the existence of the Feigenbaum functions}},
+  Comm. Math. Phys. \textbf{106} (1986), 395--426.
+
+\bibitem{EpsteinLascoux}
+H.~Epstein and J.~Lascoux, \emph{{Analyticity properties of the Feigenbaum
+  function}}, Comm. Math. Phys. \textbf{81} (1981), no.~3, 437--453.
+
+\bibitem{clFeigenbaum78}
+Mitchell~J. Feigenbaum, \emph{{Quantitative Universality for a Class of
+  Nonlinear Transformations}}, J. Statist. Phys. \textbf{19} (1978), no.~1,
+  25--52.
+
+\bibitem{clFeigenbaum79}
+\bysame, \emph{{The Universal Metric Properties of Nonlinear Transformations}},
+  J. Statist. Phys. \textbf{21} (1979), no.~6, 669--706.
+
+\bibitem{Fernandes}
+Gwladys Fernandes, \emph{{A survey on the hypertranscendence of the solutions
+  of the Schr{\"o}der's, B{\"o}ttcher's and Abel's equations}},
+  arXiv:2102.12168, 2021.
+
+\bibitem{Helminen}
+Jouni Helminen, \emph{{Differential Transcendence After Factorial Division:
+  Countable Singular Sets, Exact Ranks and Independent Dilates}}, Hexagon
+  2612.04415, 2026.
+
+\bibitem{clLanford}
+Oscar~E. Lanford, III, \emph{{A Computer-Assisted Proof of the Feigenbaum
+  Conjectures}}, Bull. Amer. Math. Soc. (N.S.) \textbf{6} (1982), no.~3,
+  427--434.
+
+\bibitem{clLyubich}
+Mikhail Lyubich, \emph{{Feigenbaum-Coullet-Tresser universality and Milnor's
+  Hairiness Conjecture}}, Ann. of Math. (2) \textbf{149} (1999), no.~2,
+  319--420.
+
+\bibitem{Malgrange}
+Bernard Malgrange, \emph{{Le groupo{\"\i}de de Galois d'un feuilletage}},
+  Essays on geometry and related topics, Vol. 1, 2, Monogr. Enseign. Math.,
+  vol.~38, Enseignement Math., Geneva, 2001, pp.~465--501.
+
+\bibitem{clMcMullen}
+Curtis~T. McMullen, \emph{{Renormalization and 3-Manifolds which Fiber over the
+  Circle}}, Annals of Mathematics Studies, no. 142, Princeton University Press,
+  Princeton, NJ, 1996.
+
+\bibitem{Pakovich}
+Fedor Pakovich, \emph{{On algebraic dependencies between Poincar{\'e}
+  functions}}, Ergodic Theory Dynam. Systems \textbf{45} (2025), 915--935.
+
+\bibitem{Ritt26}
+J.~F. Ritt, \emph{{Transcendental transcendency of certain functions of
+  Poincar{\'e}}}, Math. Ann. \textbf{95} (1926), no.~1, 671--682.
+
+\bibitem{clSullivan}
+Dennis Sullivan, \emph{{Bounds, Quadratic Differentials, and Renormalization
+  Conjectures}}, {Mathematics into the Twenty-first Century} (Felix~E. Browder,
+  ed.), American Mathematical Society Centennial Publications, vol.~II,
+  American Mathematical Society, Providence, RI, 1992, pp.~417--466.
+
+\bibitem{DiVizioFernandes}
+Lucia~Di Vizio and Gwladys Fernandes, \emph{{A Galoisian proof of Ritt theorem
+  on the differential transcendence of Poincar{\'e} functions}},
+  arXiv:2102.08268, 2021.
+
+\end{thebibliography}
+\end{document}

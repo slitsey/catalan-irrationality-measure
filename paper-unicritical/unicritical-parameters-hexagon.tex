@@ -1,0 +1,3076 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.2cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sparse relations, heights and an effective Zilber-Pink theorem for unicritical parameters},
+  pdfauthor={Sean Litsey},
+  pdfsubject={Arithmetic dynamics},
+  pdfkeywords={unicritical polynomial, postcritically finite, small points, sparse relation, critical height, unlikely intersections, Zilber-Pink, optimal subvarieties}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Qtr}{\Q^{\rm tr}}
+\newcommand{\PCF}{\mathcal P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\AG}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\Prep}{\operatorname{Prep}}
+\newcommand{\kk}{\kappa_d}
+\newcommand{\Kg}{K_G}
+\newcommand{\pc}{\mathcal P_d}
+\newcommand{\bd}{S_d}
+\newcommand{\Hd}{\widehat h}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\langle #1\rangle}
+\title[Sparse relations, heights and Zilber--Pink for unicritical parameters]{Sparse relations, heights and an effective\\
+Zilber--Pink theorem for unicritical parameters}
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+\date{December 19, 2026}
+
+\begin{document}
+\begin{abstract}
+We study differences of parameters $c$ for which the critical point of $z^d+c$
+has small canonical height, and the preperiodic points of fixed polynomials.
+For quadratic postcritically finite parameters, the differences of any $k$
+parameters are multiplicatively independent modulo torsion outside a finite
+computable set, for every $k$. This contrasts with singular moduli, where a
+special curve already occurs at six terms. More generally we decide when a
+sparse sum of products of powers of differences, with arbitrary exponents, can
+vanish, and we bound the height of such a product from below. We also classify
+the subvarieties of a product of parameter lines and dynamical lines that carry
+a generic sequence of small points. These results give an effective
+Zilber--Pink theorem for such products when the dynamical lines are unrelated.
+The sum of the degrees of all optimal subvarieties of a variety is bounded by a
+recursive function of its degree, and the optimal subvarieties can be listed.
+The qualitative statement is easy in this setting, and the new content is the
+computable bound, the allowance for small height and the listing. As
+consequences we obtain a computable form of the DeMarco--Mavraki bound for
+postcritically finite pairs on plane curves, for every degree $d$ of the
+polynomials $z^d+c$, and an effective
+form of the unrelated case of a conjecture of Ghioca and Nguyen.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge2$ be an integer and put
+\[
+       f_c(z)=z^d+c,\qquad P_j(c)=f_c^j(0),\qquad
+       \kk(c)=\Hd_{f_c}(0)=\lim_{j\to\infty}d^{-j}h(P_j(c))\quad(c\in\Qbar),
+\]
+where $h$ is the absolute logarithmic Weil height. A parameter $c$ is
+postcritically finite, or PCF, if the orbit of zero is finite. The set $\pc$ of
+these parameters is the zero set of $\kk$ in $\Qbar$. All PCF parameters are
+algebraic integers, since $P_j-P_i$ is monic for $j>i\ge0$. Put $G=\mu_{d-1}$.
+For $\xi\in G$ the map $z\mapsto\xi z$ conjugates $f_c$ to $f_{\xi c}$, so
+$\pc$ and $\kk$ are invariant under $G$.
+
+PCF parameters play the role that CM points play on the modular curve. Baker and
+DeMarco~\cite{BD} proved that for fixed $a,b$ the parameters $c$ for which both
+$a$ and $b$ are preperiodic under $f_c$ are infinite in number exactly when
+$a^d=b^d$. Ghioca, Krieger, Nguyen and Ye~\cite[Theorem 1.1]{GKNY} proved that
+an irreducible plane curve contains infinitely many PCF pairs exactly when it is
+a line $x=b$ or $y=b$ with $b\in\pc$, or a line $y=\xi x$ with $\xi\in G$.
+DeMarco and Mavraki~\cite{DM} extended this to all dimensions for $d=2$. In the
+language of unlikely intersections, the special subvarieties of $\AG^n$ are cut
+out by equations $x_j=b$ and $x_j=\xi x_i$. This paper studies three questions
+about tuples of such parameters. Which sparse relations can hold among their
+differences? How small can the height of a product of differences be? How many
+optimal subvarieties can a variety of given degree have? The first two questions
+lead to a classification of small points. The classification, together with an
+effective cutting method, answers the third.
+
+\subsection{Sparse relations}
+Given distinct $c_1,\ldots,c_k$, we ask which equations of the form
+\begin{equation}\label{eq:sum}
+ \sum_{\nu=1}^s a_\nu U_{m_\nu}(c)=0,\qquad
+ U_m(c)=\prod_{i<j}(c_i-c_j)^{m_{ij}},\quad
+ m\in\Z^{\binom{k}{2}},
+\end{equation}
+can hold when the $\kk(c_i)$ are small. The equation
+$(c_1-c_2)+(c_2-c_3)=c_1-c_3$ holds identically. For $d>2$ there is a second
+source of identities. If $\xi\in G$, $\xi\ne1$ and $c\ne0$, the three distinct
+entries $0,c,\xi c$ satisfy $(\xi c-0)^{d-1}=(c-0)^{d-1}$. There are such
+examples in $\pc$ of unbounded degree.
+
+The simplest consequence concerns quadratic parameters and no coefficients.
+For singular moduli, Aslanyan, Eterovi\'c and Fowler~\cite[Theorems 1.4 and 1.5,
+Example 1.7]{AEF} study the equation
+$\prod_{i=1}^n(x_i-y)^{a_i}=1$ with $a_i\in\Z\setminus\{0\}$. For fixed $n$, all
+but finitely many solutions lie on finitely many explicitly determinable
+multiplicative special curves. There are no such curves for $n\le5$, and one
+occurs for $n=6$. For quadratic PCF parameters nothing of this kind happens, at
+any number of terms.
+
+\begin{corollary}\label{cor:quad}
+Let $k\ge2$ and let $\Gamma\subset\Qbar^\times$ be a group. Suppose that
+$\gamma_1,\ldots,\gamma_t\in\Gamma$ are such that every element of $\Gamma$ has a
+positive power in the group they generate. There is a finite set
+$E\subset\mathcal P_2$ containing $0$, which one can compute from $k$ and
+$\gamma_1,\ldots,\gamma_t$, with the following property. Let
+$c_1,\ldots,c_k$ be distinct PCF parameters for $z^2+c$. If a product of
+integral powers of differences $c_i-c_j$, each having at least one endpoint
+outside $E$, has some positive power in $\Gamma$, then all the exponents vanish.
+\end{corollary}
+
+For $\Gamma=\{1\}$ this says that the differences with an endpoint outside $E$
+are multiplicatively independent modulo torsion. The corollary follows from the
+general criterion below.
+
+Let $K\subset\Qbar$ be any field and write $\Kg=K(G)$. Choose one
+representative $t_j$ among the entries of each nonzero $G$-orbit in the tuple.
+Write $c(X)$ for the list obtained by replacing every entry $\xi t_j$ by
+$\xi X_j$ and keeping zero fixed. The variables $X_j$ are independent, and
+$c(t)=c$.
+
+\begin{theorem}\label{thm:sparse}
+For $d,k,r\ge2$ one can compute a positive integer $D=D(d,k,r)$ and a positive
+rational number $\eps=\eps(d,k,r)$ with the following property. Suppose that the
+$c_i\in\Qbar$ are distinct and $\kk(c_i)\le\eps$ for all $i$. Put
+\[
+ I=\{j:[\Kg(t_j):\Kg]\le D\},\qquad
+ x_j=\begin{cases}t_j& j\in I,\\ X_j&j\notin I.\end{cases}
+\]
+For $1\le s\le r$, $a_\nu\in K$ and arbitrary integer exponent vectors,
+\eqref{eq:sum} holds if and only if
+\[
+      \sum_{\nu=1}^s a_\nu U_{m_\nu}(c(x))=0
+        \quad\text{in }\Kg(t_j:j\in I)(X_j:j\notin I).
+\]
+\end{theorem}
+
+The degrees are measured before adjoining any representatives. Changing a
+representative preserves its degree and rescales one variable. For $d=2$ each
+nonzero parameter has its own variable. Thus even for PCF parameters of
+unrestricted portraits and coefficients of unrestricted height, the only
+relations left after this substitution are rational function identities. The
+bounds on the number of terms and on the number of parameters cannot be
+dropped, as we show in Section~\ref{sec:necessity}.
+
+Theorem~\ref{thm:sparse} is the dynamical analogue of the finiteness theorems for
+multiplicative relations among singular moduli of Pila and
+Tsimerman~\cite[Theorem 1.2]{PT}, Fowler~\cite[Theorems 1.6 and 1.7]{Fowler} and
+Aslanyan, Eterovi\'c and Fowler~\cite{AEF}. For roots of unity a vanishing sum of $r$ terms has, up
+to the obvious symmetry, boundedly many nondegenerate solutions in terms of $r$
+alone, by Mann~\cite{Mann}, Conway and Jones~\cite{ConwayJones} and
+Evertse~\cite{Evertse}. Theorem~\ref{thm:sparse} plays the role of Mann's
+theorem. The symmetry that acts on roots of unity is replaced by the finite group
+$G$.
+
+\subsection{Relative heights}
+For two terms the identity can be read off by collecting proportional linear
+factors. Write
+\begin{equation}\label{eq:collected}
+ U_m(c(X))=\alpha\prod_{e\in\mathcal E}\ell_e(X)^{n_e},
+ \qquad \alpha\in\Q(G)^\times,
+\end{equation}
+where the forms $\ell_e$ are $X_i$ and $X_i-\xi X_j$ with $i<j$ and $\xi\in G$.
+Use each form once, allowing $n_e=0$. A difference with zero and a difference
+within one orbit both give a unary factor. The forms are pairwise
+nonproportional, so the $n_e$ are unique. Write $\supp e$ for the set of one or
+two indices in $\ell_e$.
+
+\begin{theorem}\label{thm:height}
+For $d,k\ge2$ one can compute a positive integer $\Lambda=\Lambda(d,k)$ and
+positive rationals $\beta=\beta(d,k)$ and $\eps_0=\eps_0(d,k)$ as follows. Suppose that
+$\kk(c_i)\le\eps_0$ for the distinct entries $c_i$. Let $y\in\Qbar^\times$ and
+$a,q\ge1$ be integers such that $[\Kg(y^a):\Kg]\le q$. Then
+\begin{equation}\label{eq:relative}
+ h(U_m(c)/y)\ \ge\
+ \beta\sum_{\substack{e\in\mathcal E\\
+       \max_{j\in\supp e}[\Kg(t_j):\Kg]>q\Lambda}}|n_e| .
+\end{equation}
+\end{theorem}
+
+In degree two this counts $|m_{ij}|$ whenever at least one endpoint has degree
+greater than $q\Lambda$ over $K$. The other exponents may be arbitrarily large.
+Linear dependence on $q$ is necessary. Indeed take $c_1=y$ a nonzero PCF
+parameter, $c_2=0$, $m_{12}=a=1$, $K=\Q$ and $q=[\Q(G,y):\Q(G)]$. The height is
+zero and $q$ can be arbitrarily large.
+
+Habegger~\cite{Habegger} proved that only finitely many singular moduli are
+algebraic units, and Bilu, Habegger and K\"uhne~\cite{BHK} made this effective
+and showed that no singular modulus is a unit. Both proofs average
+$\log|x|$ over equidistributing Galois conjugates. Theorem~\ref{thm:height} uses
+the same mechanism, with two differences. The bound is linear in the exponents
+and uniform in $y$ of bounded degree. And the conjugates of the product itself
+are compared with the product, so that every factor to be estimated occurs
+twice and the factors of small degree cancel.
+
+\begin{theorem}\label{thm:real}
+Let $\Qtr$ be the field of all totally real algebraic numbers. For $d\ge2$ and
+$s\ge1$ one can compute a positive rational $\eps'$ and the finite set
+\[
+ \{c\in\Qbar:[\Qtr(c):\Qtr]\le s,\ \kk(c)<\eps'\}
+     =\{c\in\pc:[\Qtr(c):\Qtr]\le s\}.
+\]
+\end{theorem}
+
+Here the extension of $\Qtr$ can vary. The theorem is a critical height gap over
+a field of infinite degree, in the spirit of Ingram~\cite{Ingram} and of
+Benedetto, Ingram, Jones and Levy~\cite{BIJL}, who proved bounded height and
+finiteness for PCF maps over number fields of bounded degree. Noytaptim and
+Petsche~\cite[Theorem 1]{NP} classified the totally real PCF parameters of
+$z^d+c$. For $d=2$ they are $-2,-1,0$. See also Buff and
+Koch~\cite[Proposition 1]{BK}. Sano~\cite[Theorem 1.1 and Corollary 1.3]{Sano}
+gives the list in CM fields and over $\Q^{\rm ab}$. Ingram and
+Mello~\cite[Theorem 1]{IM} prove finiteness for monic centered PCF polynomials of
+fixed degree over $K_0(\mu_\infty)$, and G.-R.~Zhang~\cite[Theorems 1.1 and
+1.2]{GRZ} proves finiteness and a positive critical height gap in polynomial
+moduli over the maximal abelian extension of $K_0$.
+
+\subsection{Classification of small points}
+Both theorems rest on a rigidity statement. A sequence of algebraic points of an
+irreducible variety is \emph{generic} if each proper closed subset contains only
+finitely many terms. It is \emph{small} if the sum of the heights of its
+coordinates tends to zero. We use the height $d\kk$ on a parameter line.
+
+\begin{theorem}\label{thm:class}
+Let $X$ be a nonempty irreducible closed subvariety of $\AG^n_\C$. The following
+are equivalent.
+\begin{enumerate}
+\item $X$ contains a generic small sequence.
+\item $X\cap\pc^n$ is Zariski dense in $X$.
+\item $X$ is defined by equations of the forms
+\begin{equation}\label{eq:special}
+      x_j=b\quad(b\in\pc),\qquad x_j=\xi x_i\quad(\xi\in G).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:small} proves this together with its mixed version for products
+of parameter lines and dynamical lines (Theorem~\ref{thm:mixed}). For plane curves
+Theorem~\ref{thm:class} is the theorem of Ghioca, Krieger, Nguyen and Ye in
+every degree. For $d=2$ it is the theorem of DeMarco and Mavraki~\cite[Theorems
+1.2 and 2.1]{DM}. Their proof uses the theorem of Luo~\cite[Theorem 1.1]{Luo} that
+the boundary of the Mandelbrot set has no nontrivial local conformal symmetry.
+Luo~\cite[Remark 1.2]{Luo} states that the result generalizes to the Multibrot
+sets $M_d$ with the same proof. For $d>2$ the statement needs a modification, since
+$M_d$ is invariant under the rotations $z\mapsto\xi z$ with $\xi\in G$, which are
+local conformal symmetries. We do not know of a published statement of the
+modified result. Given it, we expect that the argument of DeMarco and Mavraki
+would yield Theorem~\ref{thm:class} for every $d$. We do not use Luo's theorem. We replace it
+by an obstruction to a holomorphic function of two variables preserving the
+boundary of $M_d$ (Lemma~\ref{lem:two}), which holds in every degree and
+handles relations among three or more coordinates directly. Thus
+Theorem~\ref{thm:class} is a new proof for $d=2$ and, as far as we know,
+the first written proof for $d>2$ in dimension at least three.
+
+\subsection{An effective Zilber--Pink theorem}
+Fix $d$ and monic polynomials $g_1,\ldots,g_b\in\Z[X]$ of degrees
+$d_1,\ldots,d_b\ge2$, none of them exceptional, that is, none affinely
+conjugate to a power map $z^e$ or to $\pm T_e$ with $T_e$ the Chebyshev
+polynomial. Write $\Prep(g_k)$ for the set of preperiodic points of $g_k$ in $\C$
+and $\Hd_{g_k}$ for its canonical height. We call the list \emph{pairwise
+unrelated} if for $k\ne l$ there are no positive integers $u,v$ with $d_k^u=d_l^v$
+and an irreducible curve in $\C^2$ projecting onto both factors that is
+preperiodic under $(g_k^{u},g_l^{v})$. This holds when the degrees are pairwise
+multiplicatively independent. It is a hypothesis on the input, and no algorithm
+in this paper tests it.
+
+The ambient space is $\AG^n=\AG^a\times\AG^b$ with $n=a+b\ge1$. The first $a$
+coordinates $x_1,\ldots,x_a$ are \emph{parameter coordinates}, and the last $b$
+coordinates $y_1,\ldots,y_b$ are \emph{dynamical coordinates}, with $y_k$ acted
+on by $g_k$. Either block may be empty. On a parameter coordinate we use the
+height $d\kk$, and on $y_k$ the height $\Hd_{g_k}$. We write $h^*$ for the height
+attached to a coordinate.
+
+\begin{definition}\label{def:special}
+Choose sets $\Sigma_0\subset\Qbar$, stable under $G$ and containing $0$, and
+$\Sigma_1,\ldots,\Sigma_b\subset\Qbar$. A \emph{special flat} is a nonempty subset
+of $\AG^n_\C$ defined by finitely many equations of the forms
+\begin{equation}\label{eq:constraints}
+  x_i=\xi x_j\quad(i\ne j,\ \xi\in G),\qquad
+  x_i=c\quad(c\in\Sigma_0),\qquad
+  y_k=e\quad(e\in\Sigma_k).
+\end{equation}
+The \emph{standard} choice is $\Sigma_0=\pc$ and $\Sigma_k=\Prep(g_k)$.
+\end{definition}
+
+The ambient space is a special flat, defined by no equations. Every special flat
+is an affine linear space. For a nonempty irreducible variety $Z\subset\AG^n_\C$
+let $\cl Z$ be the smallest special flat containing $Z$, and define the
+\emph{defect} $\delta(Z)=\dim\cl Z-\dim Z$. Let $Y\subset\AG^n_\C$ be locally
+closed. A nonempty irreducible relatively closed subset $Z$ of $Y$ is
+\emph{optimal} in $Y$ if every irreducible relatively closed subset of $Y$
+strictly containing $Z$ has strictly larger defect. The \emph{degree} of a locally
+closed set is the sum of the degrees of the irreducible components of its closure
+in $\PP^n$. These notions are the usual ones of Bombieri, Masser and
+Zannier~\cite{BMZ}, Zilber~\cite{Zilber} and Pink~\cite{Pink}. For the standard
+choice and a pairwise unrelated list, Theorem~\ref{thm:mixed} shows that the
+special flats are exactly the irreducible subvarieties containing a Zariski dense
+set of points all of whose coordinates have height zero. Because the only
+bivariate special relations are the rotations $x_i=\xi x_j$, there are no infinite
+families of special correspondences. This is what makes the problem tractable.
+
+\begin{theorem}\label{thm:zp}
+Fix $d$, $a$, $b$ and a pairwise unrelated list $g_1,\ldots,g_b$ as above. There are
+a recursive function $F$ and a computable function $\eta$ with positive rational
+values, depending only on these data, with the following properties. Let $B\ge1$
+and let $Y\subset\AG^n_\C$ be locally closed of degree at most $B$.
+\begin{enumerate}
+\item The sum of the degrees of the optimal subvarieties of $Y$ is at most
+$F(B)$. This holds for the standard choice and for every choice of sets as in
+Definition~\ref{def:special} contained in $\{h^*\le\eta(B)\}$ on each line.
+\item If $Y$ is given by a Boolean combination of polynomial equations over
+$\Qbar$, one can list the optimal subvarieties of $Y$ for the standard choice,
+together with their defects and special closures. The same holds for sets in
+$\{h^*\le\eta(B)\}$ with decidable membership.
+\item If $Y$ is irreducible and contained in no proper special flat, then the
+union of the sets $Y\cap T$, over all special flats $T$ with $\dim T+\dim Y<n$, is
+contained in a proper Zariski closed subset of $Y$ of degree at most $F(B)$.
+\end{enumerate}
+\end{theorem}
+
+The function $F$ is the recursion~\eqref{eq:recursion} below. It is recursive
+because it is built from a function $A(B)$ that is given by a terminating search,
+not by a formula. It is uniform in the complex coefficients of $Y$. For a suitable computable
+$\theta\le\eta(B)$ membership in $\{h^*\le\theta\}$ is decidable
+(Remark~\ref{rem:theta}).
+
+Part~3 is the Zilber--Pink statement in its usual form, and in this setting it is
+not hard. Because the only bivariate special relations are the rotations, the
+qualitative statement reduces, by the projection argument of
+Lemma~\ref{lem:projection}, to the classification of small points on coordinate
+projections, that is, to the dynamical Andr\'e--Oort and Manin--Mumford theorems
+of~\cite{GKNY,GNY2} together with Theorems~\ref{thm:class}
+and~\ref{thm:mixed}. What is new is the rest. Part~1 bounds the optima of every
+defect, not only the special points, by a computable function of the degree,
+uniformly in the coefficients. Part~2 lists them. The allowance $\eta(B)$ is
+computable and works for arbitrary sets of points of small height, chosen
+independently on each line. Optima of positive defect need not be special. The
+algorithm in part 2 must, for example, return a nonspecial curve when it is itself
+the input. Example~\ref{ex:worked} below shows optima of positive defect on a line
+that has one coordinate of each kind.
+
+For the dynamical block alone, Ghioca and Nguyen~\cite[Conjecture 1.1(2)]{GN}
+conjecture that for equal degrees and an irreducible $X$ of dimension $m$ such that
+$X\cap\mathrm{Prep}[m+1]$ is Zariski dense in $X$, the variety $X$ lies in a
+proper preperiodic subvariety. They call part (2) particularly challenging,
+since no dynamical bounded height conjecture is known for preperiodic
+subvarieties. Their conjecture also covers the related case, where diagonals,
+graphs of iterates and commuting polynomials occur. That case is excluded here
+and remains untouched by our method (Section~\ref{sec:scope}). In the unrelated case the conjecture follows from
+Theorem~\ref{thm:zp}, together with the dynamical Manin--Mumford theorem, and
+we obtain the following effective form.
+
+\begin{corollary}\label{cor:gn}
+Let $g_1,\ldots,g_n\in\Z[X]$ be monic, nonexceptional, of a common degree and
+pairwise unrelated, and let $\varphi=(g_1,\ldots,g_n)$ act on $\AG^n$. There is a
+recursive function $F_\varphi$ with the following property. Let $X\subset\AG^n_\C$
+be irreducible of dimension $m$ and degree at most $B$. Either $X$ lies in a proper
+irreducible preperiodic subvariety of $\AG^n$, or the union of $X\cap T$ over all
+irreducible preperiodic subvarieties $T$ of codimension at least $m+1$ lies in a
+proper Zariski closed subset of $X$ of degree at most $F_\varphi(B)$. In particular
+if $X\cap\mathrm{Prep}[m+1]$ is Zariski dense in $X$ then $X$ lies in a proper
+irreducible preperiodic subvariety.
+\end{corollary}
+
+Here $\mathrm{Prep}[m+1]$ is the union of the irreducible preperiodic
+subvarieties of codimension $m+1$. For parameter coordinates alone we obtain the
+analogue of the bound of DeMarco and Mavraki~\cite[Theorem 1.3]{DM} for plane
+curves.
+
+\begin{corollary}\label{cor:dm}
+For every $d\ge2$ there is a recursive function $M(d,B)$ such that, for every
+$B\ge1$, every plane curve $C\subset\C^2$ of degree at most $B$, none of whose components is
+a line $x=b$ or $y=b$ with $b\in\pc$ or a line $y=\xi x$ with $\xi\in G$, contains at
+most $M(d,B)$ points of $\pc^2$.
+\end{corollary}
+
+DeMarco and Mavraki prove this for $d=2$ with a constant that depends only on the
+degree and is not computable by their method. Section~\ref{sec:consequences}
+proves both corollaries and gives a worked example with one parameter coordinate
+and two dynamical coordinates.
+
+\medskip
+Theorem~\ref{thm:zp} is the dynamical counterpart of the effective results for
+mixed Shimura varieties. In December 2026 the Zilber--Pink conjecture was proved there.
+OpenAI~\cite[Theorems 1.1 and 1.2]{OpenAIZP} proved that, for a fixed mixed Shimura
+variety in a fixed projective embedding, the sum of the degrees of the optima of an
+irreducible locally closed complex subvariety is bounded by a recursive function of
+its degree. They also gave an algorithm listing the optima, their defects and
+special closures at congruence level. Alp\"oge, an anonymous collaborator and
+Claude stated pure and mixed versions with explicit bounds as Lean
+theorems~\cite{AAC}, and Sutherland's page~\cite{Sutherland} records their
+verification. The conclusions of Theorem~\ref{thm:zp} have the same strength as
+those of~\cite[Theorems 1.1 and 1.2]{OpenAIZP}. The setting is not a mixed
+Shimura variety, because a nonexceptional polynomial and the PCF locus are not
+Shimura data, so the December theorems do not apply to it. The method also differs.
+OpenAI pass from complex $Y$ to a single variety over $\Qbar$ through fiber powers of
+the family of all $Y$ of bounded degree. Our determinant $\Delta_{I,B}$ on several
+copies of the product plays the same role by removing the dependence on the complex
+coefficients. It is cruder, but it needs no additivity of the defect.
+
+A second general framework is that of Barroero and Dill~\cite{BarroeroDill},
+who reduce the Zilber--Pink conjecture in a distinguished category to optimal
+points. Our special flats do not form such a category once dynamical lines are
+present. Their axiom of direct products produces the diagonal of a repeated line as
+the image of a distinguished morphism, and so as a special subvariety. Here the
+diagonal of a repeated dynamical line is not special, and it is precisely the
+related situation that the method cannot treat. We use only the elementary
+reductions of Section~\ref{sec:recursion}.
+
+Finally, a sparse version. For parameter lines alone the bound of
+Theorem~\ref{thm:zp} depends on the degree, and a bound in terms of the number of
+terms is available. Put $U_n=\{x\in\AG^n:\ x_i\ne0,\ x_i\ne x_j\ (i\ne j)\}$. A
+\emph{sparse equation with at most $r$ terms} is an equation
+\begin{equation}\label{eq:sparsequation}
+  \sum_{\nu=1}^r a_\nu\prod_{i}x_i^{u_{i\nu}}
+          \prod_{i<j}(x_i-x_j)^{v_{ij\nu}}=0,
+  \qquad a_\nu\in\C,\quad u_{i\nu},v_{ij\nu}\in\Z,
+\end{equation}
+considered on $U_n$. A special flat $S$ is \emph{contained} in a set of such
+equations if $S\cap U_n$ is nonempty and contained in their common zero set.
+
+\begin{theorem}\label{thm:sparsecount}
+Let $b=0$. For $n\ge1$ and $r\ge2$ there are a recursive bound $N(d,n,r)$ and a
+computable $\eta(d,n,r)>0$ with the following property. For every set, finite or
+infinite, of sparse equations with at most $r$ terms each and arbitrary complex
+coefficients and integer exponents, at most $N(d,n,r)$ special flats are maximal
+among those contained in the set. This holds for the standard choice and for every
+$G$-stable $\Sigma_0\ni0$ contained in $\{\kk\le\eta(d,n,r)\}$. For a finite set of
+equations with algebraic coefficients, and for $\Sigma_0$ with decidable
+membership, these flats can be listed. For a single equation, every optimal
+subvariety of its zero set on $U_n$ other than an irreducible component is among
+them.
+\end{theorem}
+
+The bound does not depend on the exponents, so the equations can have any degree.
+Theorem~\ref{thm:sparsecount} is the analogue of Mann's theorem for special flats,
+and it follows from Theorem~\ref{thm:sparse} by the same determinant device as
+Theorem~\ref{thm:zp}. It has no counterpart in~\cite{DMhigher,JY}, whose bounds
+depend on the degree. The components of a single equation can have unbounded total
+degree, and the theorem says nothing about them. Example~\ref{ex:twoeq} shows that
+for systems of two equations the number of proper optima of positive defect is not
+bounded in terms of $n$ and $r$.
+
+\subsection{Related work}
+For plane curves the classification of Ghioca, Krieger, Nguyen and Ye was
+extended by Favre and Gauthier~\cite[Theorem B]{FG}, who characterized the existence
+of infinitely many simultaneous preperiodic specializations of two active
+nonintegrable polynomial pairs on a curve over a number field, by proportional
+heights and common semiconjugacies after iteration. They also classified special
+curves in the cubic family~\cite{FGcubic}. Baker and DeMarco~\cite{BDspecial}
+characterized the curves in the moduli space of critically marked polynomials
+with infinitely many PCF maps by critical orbit relations. Ghioca, Krieger and
+Nguyen~\cite{GKN} treated polynomial graphs in the plane of unicritical parameters
+and showed that no polynomial has the Multibrot set as its filled Julia set.
+DeMarco, Mavraki and Ye~\cite{DMY} bounded the geometry of PCF-special
+subvarieties in moduli spaces. By~\cite[Theorem 1.3]{DM}, the number of quadratic
+PCF pairs on a plane curve without a special component is bounded in terms of its
+degree. See Scanlon~\cite[Theorem 2.4]{Scanlon} for the uniformity problem in
+algebraic families.
+
+For split maps on $(\PP^1)^n$, Medvedev and Scanlon~\cite{MS} described the
+invariant subvarieties of split polynomial maps by pair projections. Ghioca,
+Nguyen and Ye proved the dynamical Manin--Mumford and Bogomolov conjectures for
+curves under split rational maps~\cite{GNY1} and for subvarieties of $(\PP^1)^n$
+under nonexceptional split maps~\cite[Theorems 1.1 and 1.3]{GNY2}. Mavraki,
+Schmidt and Wilms~\cite[Theorem 1.1]{MSW} proved a coincidence of heights on
+hypersurfaces with a generic small sequence. Ghioca and
+Nguyen~\cite{GNanomalous} proved structure and bounded height theorems for
+dynamical anomalous subvarieties of $(\PP^1)^n$ under split maps, as an analogue of
+the bounded height theorem of Habegger~\cite{Habegger} for anomalous intersections,
+and the periodic cases of the dynamical Pink--Zilber conjecture in
+\cite[Theorem 1.2]{GN}.
+
+Two recent papers give uniform versions. DeMarco and Mavraki~\cite[Theorem
+1.6]{DMhigher} bound the sum of the degrees of the components of the Zariski
+closure of the preperiodic points on an irreducible subvariety of $(\PP^1)^N$ of
+bounded degree projecting onto every factor, uniformly over all split rational
+maps of bounded degrees. Ji and Yap~\cite[Theorem 1.4]{JY} bound the number of
+preperiodic components for split maps of a common degree with at most one
+exceptional factor, without the projection hypothesis. These bounds are not
+computable and are uniform in the maps, which Theorem~\ref{thm:zp} is not. On the
+dynamical block, at height zero, they give a qualitative form of part~1 of
+Theorem~\ref{thm:zp}, once combined with the projection argument of
+Section~\ref{sec:recursion} (Remark~\ref{rem:qualitative}). Gauthier and
+Taflin~\cite{GT} study uniformity and exceptional loci in spaces of
+endomorphisms.
+
+The comparison with the quantitative fundamental inequality of Mavraki and
+Yap~\cite[Theorems 1.1 and 4.11]{MY} is the most delicate. For a polarized
+endomorphism it puts all points of height below a fixed fraction of the height of a
+variety $X$ into a proper subvariety $Z$ of explicitly bounded degree, in terms of
+the degree of $X$, the height of the map and the canonical height of $X$. A split
+map of a common degree on $(\PP^1)^n$ is polarized by $\mathcal O(1,\ldots,1)$. So
+on the dynamical block, in common degree, their theorem gives a cut with explicit
+constants wherever a positive lower bound for the canonical height of the variety
+is available. We know no way to compute such a lower bound from the degree alone,
+so on this block we obtain computability and not explicit constants. Two cases do
+not reduce to their theorem. The parameter height $\kk$ is not the canonical
+height of a polarized endomorphism, because the skew product
+$(c,z)\mapsto(c,z^d+c)$ is not a regular endomorphism of a projective variety.
+Maps of multiplicatively independent degrees are not polarizable on $(\PP^1)^n$.
+Remark~\ref{rem:qualitative} says this again where it is used.
+
+For singular moduli and units, see the discussion after
+Theorem~\ref{thm:height}. Bérczes, Ostafe, Shparlinski and Silverman~\cite{BOSS} study
+multiplicative dependence among iterated values of rational functions modulo
+finitely generated groups, and Ostafe, Sha, Shparlinski and
+Zannier~\cite{OSSZ} study it among values of rational functions. Their questions concern values
+in one orbit, not parameters, so they bear on Corollary~\ref{cor:quad} only through
+the use of $\sqrt\Gamma$. The formulation of Goel~\cite[Theorems A and B]{Goel}, an
+unreviewed Hexagon deposit, concerns critical or marked points of one family of
+maps, while here each coordinate specifies its own map. Another unreviewed deposit
+of Goel~\cite[Theorems B and C]{GoelPakovich} characterizes periodic curves in
+products of lines by the genera of the components of their inverse images, and
+shows that two maps whose forward orbits meet infinitely often have a common
+iterate. This is the setting of the related case, which we do not treat.
+
+\subsection{Ideas of the proofs}
+There are two difficulties even for a fixed number of parameters. The equations can
+have large powers of the same factors, and the coefficients can generate a
+different field for each equation.
+
+The first idea is a local obstruction. At a parabolic parameter, one boundary arc of
+the connectedness locus has nearby boundary points off the arc. If a holomorphic
+function of two variables mapped a product of boundary pieces into the boundary,
+fixing one real component of its output would force the other component to be
+constant along both pieces, by connectedness. This contradicts local
+invertibility (Lemma~\ref{lem:two}). Combined with arithmetic equidistribution, it
+proves that a generic sequence of small points exists only on special flats, for
+dependences among three or more coordinates and for mixed pairs. For
+two parameter coordinates, equidistribution gives equal heights on the curve and the
+theorem of~\cite{GKNY} finishes.
+
+The second idea is the method of effective cuts. A strict small section on a proper
+subvariety of a product of lines leads, by Zhang's successive minima, to an integer
+polynomial of modulus less than one on the connectedness locus. We use a single
+denominator for all powers of the section. The polynomial is a certificate that a
+search can find and a decision procedure can check. The ineffective inputs,
+equidistribution and Zhang's minima, are used only to show that a certificate
+exists. By allowing a small total escape rate we obtain computable bounds for
+exceptional degrees and for the fraction of a joint orbit in an open box.
+
+The third idea is to eliminate unknown coefficients by a determinant on several
+conjugate tuples. For sparse relations, the determinant is a sum of products of
+powers of differences with arbitrary exponents. Before comparing sizes of terms in
+it, we collect columns whose exponent vectors differ by bounded amounts. A finite
+recursion handles every such difference, including exact cancellation inside a
+minor. For the height bound we fix the entries of small absolute degree, and then
+choose a conjugation moving every orbit of large relative degree away from all the
+original orbits. In the quotient of conjugate products each exponent to be
+estimated occurs twice. For optimal subvarieties, the dimension of fibers of a
+coordinate projection jumps along an optimum of positive defect. This gives a
+nonzero polynomial of bounded degree that vanishes at the constants of the optimum.
+The determinant of its monomials on several tuples is a fixed integer polynomial.
+The effective cut reduces its zero set to equations of three simple kinds, and a
+greedy choice of tuples avoids equations that link two copies of one line.
+
+\subsection{Organization and notation}
+Section~\ref{sec:boundary} proves the local obstruction on the boundary of the
+connectedness locus. Section~\ref{sec:small} proves the classification of small
+points, in the mixed form. Section~\ref{sec:effective} gives the orbit estimate in a box. Section~\ref{sec:sparse} proves Theorem~\ref{thm:sparse}
+and Section~\ref{sec:heights} proves Theorems~\ref{thm:height} and~\ref{thm:real}.
+Section~\ref{sec:recursion} proves the projection test and the recursion for
+optimal subvarieties. Section~\ref{sec:cutting} gives the effective cut and proves
+Theorem~\ref{thm:zp}. Sections
+~\ref{sec:sparsecount} and~\ref{sec:consequences} prove Theorem~\ref{thm:sparsecount}
+and the corollaries, and give the examples. Section~\ref{sec:scope} discusses related
+maps and exceptional maps. All algorithms are termination results. We give no
+estimates of running times.
+
+Table~\ref{tab:notation} lists the symbols that occur in several sections. Each has
+one meaning throughout.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}p{4.6cm}p{10cm}@{}}
+$d$, $G=\mu_{d-1}$ & degree of $z^d+c$, and the group of rotations \\
+$\kk$, $\Hd_g$, $h^*$ & critical height, canonical height of $g$, height on a coordinate \\
+$\pc$, $M_d$, $S_d$, $\omega_d$ & PCF parameters, connectedness locus, its boundary, harmonic measure \\
+$\Gam$ & the real analytic arc of $S_d$ in Lemma~\ref{lem:arc} \\
+$K$, $\Kg=K(G)$, $E$ & coefficient field, its extension by $G$, a number field \\
+$t_j$, $X_j$, $c(X)$ & representatives, variables, tuple after substitution \\
+$D(d,k,r)$, $\eps(d,k,r)$ & degree bound and height threshold of Theorem~\ref{thm:sparse} \\
+$\Lambda$, $\beta$, $\eps_0$ & constants of Theorem~\ref{thm:height} \\
+$\mathcal E$, $\ell_e$, $n_e$ & index set, linear forms and exponents in~\eqref{eq:collected} \\
+$A_W$, $\eps_W$, $\rho_W$ & degree, height and proportion in Theorem~\ref{thm:box} \\
+$\Phi$, $\mathcal K$, $\varsigma$ & a list of fixed constants, a compact set of directions, the number of rows in Section~\ref{sec:sparse} \\
+$A_\Delta$, $\eps_\Delta$ & thresholds of Proposition~\ref{prop:det} \\
+$a$, $b$, $n=a+b$ & numbers of parameter, dynamical and all coordinates \\
+$g_k$, $\Prep(g_k)$ & the fixed polynomials and their preperiodic points \\
+$\vartheta$ & an attachment point of the arc $\Gam$ \\
+$\Sigma_0,\Sigma_k$ & sets of special constants \\
+$\cl Z$, $\delta(Z)$ & special closure and defect \\
+$B$ & bound for the degree of $Y$ \\
+$A(B)$, $\eta(B)$, $F(B)$ & cover bound, height allowance and degree bound of Theorem~\ref{thm:zp} \\
+$H_B$ & number of hyperplanes in the recursion~\eqref{eq:recursion} \\
+\end{tabular}
+\caption{Notation used in several sections.}\label{tab:notation}
+\end{table}
+
+\section{The boundary of the connectedness locus}\label{sec:boundary}
+Let $M_d$ be the compact set of parameters with bounded critical orbit and put
+$S_d=\partial M_d$. A local feature of $S_d$ is used twice. It excludes certain
+holomorphic functions on products of boundary pieces. It also gives simultaneous
+avoidance of logarithmic level sets. Neither argument requires local
+connectivity of $M_d$.
+
+\begin{lemma}\label{lem:arc}
+There is a regular real analytic arc $\Gam\subset S_d$ with a dense set of points
+$\vartheta$, called \emph{attachment points}, having the following property. In every
+neighborhood of $\vartheta$ there is a compact connected subset of $S_d$ containing $\vartheta$, a
+subarc of $\Gam$ about $\vartheta$, and points outside the local arc arbitrarily close to
+$\vartheta$.
+\end{lemma}
+
+The set $S_d$ contains the boundary of the hyperbolic component of the fixed point
+and the boundaries of the satellite components attached to it. The lemma says
+that at a dense set of parabolic points on the first boundary, the satellite
+boundary leaves it. This is classical for $d=2$ (see Milnor~\cite{MilnorRays} for the results of
+Douady and Hubbard). We give the argument for every $d$, since we need the
+analytic structure.
+
+\begin{proof}
+We use Fatou's theorem that every attracting cycle of a polynomial attracts a
+critical point. Here the only finite critical point is $0$. Hence $f_c$ has at most
+one attracting cycle, and if it has one then $c\in M_d$. The fixed points of $f_c$
+are the points $u$ with $u^d-u+c=0$. Take a short arc of
+\[
+                    c=u-u^d,\qquad |d u^{d-1}|=1,
+\]
+avoiding $d u^{d-1}=1$. The map from $u$ has nonzero derivative there. Choose the
+arc short enough that $u=u(c)$ is holomorphic on a neighborhood and
+$\lambda(c)=d u(c)^{d-1}$ is a local coordinate. Every point with $|\lambda|\le1$
+lies in $M_d$. Indeed for $|\lambda|<1$ the fixed point attracts, and the points
+with $|\lambda|=1$ are limits of these. When $\lambda$ is a root of unity the
+parameter is parabolic. By Eberlein, Mukherjee and
+Schleicher~\cite[Theorem 1.1(2)]{EMS} it is the landing point of a parameter ray,
+hence belongs to $S_d$. The fixed-point arc $\Gam$, given locally by
+$|\lambda|=1$, lies in $S_d$ by density of roots of unity and closedness. Choose $\vartheta$
+with $\lambda(\vartheta)$ of exact order $q>1$.
+
+We construct a second curve through the parameter $\vartheta$. Near $(\vartheta,0)$ set
+\[
+       P(c,w)=\frac{f_c^q(u(c)+w)-u(c)-w}{w}.
+\]
+This function is holomorphic at $w=0$ and $P(c,0)=\lambda(c)^q-1$ has a simple zero
+at $\vartheta$. The implicit function theorem writes $P=0$ as $c=C(w)$. The germ $C$ is
+nonconstant since $P(\vartheta,w)$ is a nonzero polynomial. After a holomorphic change of
+parameter we have
+\begin{equation}
+                c=\vartheta+t^e,\qquad z=u(c)+w(t),\qquad
+                w(0)=0,\quad w'(0)\ne0                       \label{eq:para}
+\end{equation}
+for some $e\ge1$. Indeed write $C(w)-\vartheta=w^e V(w)$ with $V(0)\ne0$ and take
+$t=w V(w)^{1/e}$. The point $z$ has exact period $q$ for all small nonzero $t$. For
+every proper divisor $a$ of $q$, the analogous quotient for $f_c^a$ has nonzero
+value $\lambda(\vartheta)^a-1$ at $(\vartheta,0)$.
+
+The multiplier $m(t)=(f_{b+t^e}^q)'(z)$ is holomorphic with $m(0)=1$. It cannot be
+identically $1$. Otherwise the discriminant of $f_c^q(Z)-Z$ would vanish on an open
+set, while at $c=0$ the polynomial $Z^{d^q}-Z$ is squarefree. A local coordinate
+$v$ at zero makes $\log m(t)=v^s$ with $s\ge1$. Thus $|m|=1$ consists locally of
+finitely many radial segments in the $v$-plane. On each segment the values of $m$
+that are roots of unity are dense. Each such value gives a parabolic parameter, so
+the images of the entire segments under~\eqref{eq:para} lie in $S_d$.
+
+Suppose every such image is contained in $\Gam$ near $\vartheta$. Take a small disk $\Delta$
+about $\vartheta$ in which $\Gam$ separates the connected sides $\Delta^-=\{|\lambda|<1\}$
+and $\Delta^+=\{|\lambda|>1\}$, and such that all points of $\{|m|=1\}$ over
+$\Delta$ map into $\Gam$. There are arbitrarily small $t$ with $|m(t)|<1$, since
+$m$ is open. The set of such $t$ is open and $\Gam$ has empty interior, so
+there are arbitrarily small $t$ with $|m(t)|<1$ and $c=\vartheta+t^e\notin\Gam$. For
+such $t$ the parameter $c$ has an attracting $q$-cycle. It cannot lie in
+$\Delta^-$, where the fixed point is attracting, since $f_c$ has only one
+critical point to attract. So $c\in\Delta^+$. Let $c_1$ be any point of $\Delta^+$ and join $c_0=\vartheta+t_0^e$
+with $|m(t_0)|<1$ to $c_1$ by a path in $\Delta^+$. The map $t\mapsto \vartheta+t^e$ is a
+covering of the punctured disk, so the path lifts to a path starting at $t_0$.
+Along the lift, $|m|\ne1$, since the image points lie off $\Gam$. The set of
+parameters on the lift where $|m|<1$ is open by continuity, and closed since
+$|m|=1$ does not occur. Hence $|m|<1$ along the whole lift, and $c_1$ has an
+attracting cycle. The entire side $\Delta^+$ therefore lies in $M_d$. So does
+$\Delta^-\cup\Gam$, and $\vartheta$ lies in the interior of $M_d$. This contradicts $\vartheta\in S_d$.
+
+Consequently some segment image leaves the arc arbitrarily close to $\vartheta$. Truncate
+this segment and the fixed-point arc inside the prescribed neighborhood and take
+their union in parameter space. This gives the required connected set.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let $\gamma$ be a regular real analytic arc through a point $u_0\in\C$, let $\vartheta$ be an
+attachment point, and let $T\subset\C$ be closed with empty interior. No
+holomorphic function $F(u,v)$ near $(u_0,\vartheta)$ with $F_u(u_0,\vartheta)F_v(u_0,\vartheta)\ne0$ maps every
+point of $\gamma\times S_d$ near $(u_0,\vartheta)$ into $T$.
+\end{lemma}
+
+\begin{proof}
+Parametrize $\gamma$ by $u=\gamma(s)$ for real $s$ near zero, with $\gamma(0)=u_0$ and
+$\gamma'(0)\ne0$. Apply a complex affine isometry in the output so that
+$H(s,v)$, the transformed value of $F(\gamma(s),v)$, vanishes at $(0,\vartheta)$ and
+$\partial_s\operatorname{Re}H(0,\vartheta)\ne0$. The transformed target $T'$ has empty
+interior. Use the real implicit function theorem to solve
+\[
+         \operatorname{Re}H(s,v)=t,\qquad s=s(t,v),\qquad
+         V(t,v)=\operatorname{Im}H(s(t,v),v)
+\]
+on a product of a real interval about zero and a disk about $\vartheta$. Let $\Omega$ be the
+compact connected subset of $S_d$ from Lemma~\ref{lem:arc} in this disk. For every
+$t$ the points $t+iV(t,v)$ with $v\in\Omega$ lie in $T'$. If $V(t_0,\cdot)$ took two
+values on $\Omega$, the connected image would contain an interval, and by continuity
+the same interval would lie in $\{V(t,\cdot)\}$ for all $t$ near $t_0$. Then $T'$
+would contain an open rectangle. Hence $V(t,\cdot)$ is constant on $\Omega$ for every
+$t$. In particular $V(0,\cdot)=0$ on $\Omega$.
+
+The real differential of $V(0,\cdot)$ at $\vartheta$ is nonzero. In the direction
+$i/H_v(0,\vartheta)$ the change in $\operatorname{Re}H$ at fixed $s$ is zero, hence the
+differential of $s(0,\cdot)$ is zero in that direction. The change in
+$\operatorname{Im}H$ is one. The zero set of $V(0,\cdot)$ near $\vartheta$ is therefore a
+single regular real arc. It contains the fixed-point subarc of $\Gam$ through $\vartheta$,
+so by the inverse function theorem it coincides with that subarc. But $\Omega$ has
+points off the arc arbitrarily close to $\vartheta$, by Lemma~\ref{lem:arc}. This
+contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:avoid}
+Let $\ell_e$ be finitely many nonconstant complex affine linear forms in $v\ge1$
+variables, no two proportional. Let a finite list of tests consist of nonzero
+complex polynomials and expressions
+\begin{equation}
+                   A_0+\sum_e t_e\log|\ell_e|,\qquad
+                   A_0,t_e\in\mathbb R,\quad (t_e)_e\ne0.       \label{eq:logtest}
+\end{equation}
+There is a point of $S_d^v$ at which every form and every test is nonzero. They
+stay bounded away from zero on a compact neighborhood of the point.
+\end{lemma}
+
+\begin{proof} Include the forms in the polynomial tests. In one variable absorb
+constants into $A_0$. Each logarithmic test $H$ has
+\[
+              2\frac{\partial H}{\partial z}
+                           =\sum_e \frac{t_e}{z-\vartheta_e}
+\]
+with distinct $\vartheta_e$. This rational function is nonzero by its residues. Delete the
+finitely many poles and critical points of the tests, and all the zeros of the
+polynomial tests. Choose a short open subarc of $\Gam$ avoiding this finite set, and
+a closed subarc of positive length in its interior. Each test restricts to a real
+analytic function on the open arc. Unless identically zero there it has only
+finitely many zeros on the closed subarc. By Lemma~\ref{lem:arc} choose an
+attachment in the interior of the closed subarc avoiding those zeros for all the
+tests. Each test vanishing identically on the arc has nonzero differential at the
+attachment. Thus its local zero set is precisely the arc. Now take a point of $S_d$
+arbitrarily close to the attachment off that arc by Lemma~\ref{lem:arc}. All tests
+are nonzero there for a sufficiently close choice.
+
+Induct on $v$. Put $z=x_v$ and $x'=(x_1,\ldots,x_{v-1})$. For every polynomial test
+pick a nonzero coefficient in its expansion in $z$ and require its nonvanishing in
+$x'$. Every form involving $z$ can be uniquely written as $a_e(z-p_e(x'))$ with
+$a_e\ne0$. Distinct such forms have different affine functions $p_e$, since
+proportional forms have been excluded. Include the nonzero polynomials $p_e-p_f$
+for every pair. Keep all tests \eqref{eq:logtest} with no nonzero coefficient on a
+form involving $z$. Apply induction in $x'$ with the forms independent of $z$ and
+these requirements. After this choice every remaining polynomial in $z$ is nonzero
+and every remaining logarithmic test has distinct poles with some nonzero residue.
+The one-variable step finishes the induction. Continuity gives the compact
+neighborhood.
+\end{proof}
+
+\section{Small points in products of lines}\label{sec:small}
+
+In this section we consider a product of $n$ lines. Each coordinate is either a
+\emph{parameter coordinate}, on which $c$ stands for $z^d+c$, or a
+\emph{dynamical coordinate} for one of fixed monic nonexceptional polynomials
+$g_1,\ldots,g_b\in\Z[X]$ of degrees $d_k\ge2$. The list may be empty. In
+Theorem~\ref{thm:mixed}(1) the lines may repeat. Coordinates of the same
+dynamical line are called \emph{copies}. The heights are those of the introduction.
+
+\begin{theorem}\label{thm:mixed}
+Let $V$ be an irreducible closed subvariety of $\AG^n_\C$.
+\begin{enumerate}
+\item If $V$ contains a generic small sequence, then no minimal algebraically
+dependent set of coordinate functions on $V$ contains coordinates of both kinds.
+\item Suppose that the $g_k$ are distinct and pairwise unrelated, and that no
+dynamical line repeats. Then the following are equivalent.
+\begin{enumerate}
+\item[(i)] $V$ contains a generic small sequence.
+\item[(ii)] The set of points of $V$ all of whose coordinates have height zero is
+Zariski dense in $V$.
+\item[(iii)] $V$ is a special flat for the standard choice.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+For $b=0$ part~(2) is Theorem~\ref{thm:class}, for which no unrelatedness is
+needed. The proof occupies the rest of the section.
+
+\subsection{Algebraic points}
+We use the following facts repeatedly. A sequence of algebraic points of $V$ is
+generic if each proper closed subset of $V$ over $\C$ contains only finitely many
+terms.
+
+\begin{lemma}\label{lem:algebraic}
+Let $V\subset\AG^n_\C$ be irreducible and closed. (a) If $V$ contains a Zariski
+dense set of algebraic points, then $V$ is defined over $\Qbar$. (b) If $V$ is
+defined over $\Qbar$ and contains a Zariski dense set of algebraic points, then
+$V$ contains a generic sequence of algebraic points, which can be chosen from any
+given dense set.
+\end{lemma}
+
+\begin{proof}
+(a) In any given degree finitely many evaluation conditions at algebraic points
+span the row space of all such conditions on the coefficients of a polynomial of
+that degree. Apply this to generators of the ideal. (b) Enumerate the proper closed
+subsets of $V$ defined over $\Qbar$ and choose the $m$th term outside the first
+$m$ of them. This sequence is generic also over $\C$. Indeed a polynomial relation
+on a subsequence can be split into relations over $\Qbar$ by expanding its
+coefficients in a basis of their finite linear span over $\Qbar$, and one of them is
+nonzero on $V$.
+\end{proof}
+
+\subsection{Metrics and measures}
+Let $\omega_d$ be the harmonic measure on $M_d$ viewed from infinity. Its support
+is $S_d$. On the projective parameter line take the adelic metric
+$\overline A$ on $\mathcal O(1)$ obtained as
+\begin{equation}
+           \lim_{N\to\infty} d^{1-N} P_N^*
+                      \overline{\mathcal O}(1)_{\rm sup}.       \label{eq:metric}
+\end{equation}
+Each map is a morphism of degree $d^{N-1}$ with monic polynomial and integral
+coefficients. At finite places the local weight on the affine chart is
+$\log^+|c|_v$ at every stage. At infinity the weights $d^{1-N}\log^+|P_N|$ converge
+uniformly after subtracting the standard weight. This is the parameter line case
+of~\cite[Lemma 3.2, Proposition 3.3, Theorem 3.4 and Proposition 3.5]{GKNY}. The
+limit is nef. Indeed the standard adelic bundle is nef, being the usual model with
+nonnegative point heights and semipositive metric. Its maximum norm at infinity can
+also be obtained by uniform approximation with the weights
+$(2j)^{-1}\log(1+|z|^{2j})$. Pullback, positive rational scaling and the uniform
+limit in~\eqref{eq:metric} preserve nefness. At finite $c$ the height is
+$d\,\widehat h_{f_c}(0)$, nonnegative and zero on PCF parameters. At infinity in
+the parameter line the height is zero. The complex weight on the affine line is the
+Green function $G_{M_d}$ of $M_d$ by~\cite[Proposition 3.3]{BD}. Its curvature
+measure is $\omega_d$, of total mass one, with continuous local potentials.
+
+For a monic $g\in\Z[X]$ of degree $e$ we use the limit of
+$e^{-l}(g^{l})^*\overline{\mathcal O}(1)_{\sup}$. The bound on
+$\log^+|g(z)|-e\log^+|z|$ gives uniform convergence of the weights. At finite
+places the weight is $\log^+|z|_v$ at every stage, since $g$ is monic and integral.
+At infinity the weight is the escape rate $G_g(z)=\lim e^{-l}\log^+|g^l(z)|$. It is
+continuous and nonnegative, vanishes exactly on the filled Julia set $K(g)$, and is
+harmonic off $K(g)$. Its curvature measure $\mu_g$ is the equilibrium measure. Its
+support is the Julia set $J(g)=\partial K(g)$, by the maximum principle. The height
+is $\Hd_g$. This metric is nef too.
+
+For a coordinate $i$ we write $B_i$ for $M_d$ or $K(g_k)$, $S_i$ for its boundary,
+$G_i$ for the archimedean weight and $\nu_i$ for $\omega_d$ or $\mu_{g_k}$. At a
+place $w$ we write $G_w$ for the weight of the metric at $w$. It equals $G_i$ at
+an archimedean place and $\log^+|\cdot|_w$ at a finite place. Each
+$S_i$ is a closed set with empty interior, and it is infinite. Call a tuple of
+parameter coordinates \emph{separated} if $x_i^{d-1}\ne x_j^{d-1}$ for all
+$i\ne j$.
+
+\subsection{Equidistribution}
+Let $\overline V$ be an irreducible projective variety of dimension $l\ge1$ over a
+number field $E$ containing $\sqrt{-1}$. Let $\psi_1,\ldots,\psi_N:\overline V\to\PP^1$
+be morphisms, each the coordinate of a parameter line or of a dynamical line.
+Let $\mathcal J$ be a nonempty set of subsets $J$ of $\{1,\ldots,N\}$ with $l$
+elements, such that each map $p_J=(\psi_k)_{k\in J}:\overline V\to(\PP^1)^l$ is
+dominant, hence generically finite. Suppose that $\overline V$ carries a generic
+sequence of points with $\sum_kh^*(\psi_k)\to0$. Examples are a hypersurface of
+$\AG^{l+1}$ with its coordinates, where $\mathcal J$ consists of the sets omitting
+one coordinate, a smooth projective curve with two nonconstant functions, where
+$l=1$, and the full product $(\PP^1)^l$ with $J$ the set of all coordinates.
+
+\begin{lemma}\label{lem:supports}
+At every place of $E$ the Galois orbits of the sequence equidistribute towards
+a probability measure $\mu$ that does not depend on $J\in\mathcal J$. On a
+nonempty open subset of $\overline V(\C)$ on which every $p_J$ is a local
+biholomorphism, $\mu=p_J^*\big(\bigotimes_{k\in J}\nu_k\big)/\deg p_J$ at the
+archimedean places. In particular the sets $p_J^{-1}\big(\prod_{k\in J}S_k\big)$
+coincide for all $J$ on that open set.
+\end{lemma}
+
+\begin{proof}
+Let $\overline L_J$ be the pullback by $p_J$ of the sum of the $l$ metrized bundles
+of the retained factors. It is nef, and its underlying bundle is big of geometric
+degree $l!\deg p_J$, being the pullback of an ample bundle by a generically finite
+morphism. Its essential minimum is zero, by nonnegativity of the heights and the
+small sequence. Yuan and Zhang~\cite[Theorem 5.3.3]{YZ} bound the normalized height
+of $\overline V$ between that minimum divided by $l+1$ and the minimum itself.
+Thus the sequence has heights tending to the height of $\overline V$. Theorem 5.4.3
+of~\cite{YZ} gives equidistribution at every place towards
+\begin{equation}
+             \mu_J=\frac{c_1(\overline L_J)^l}{l!\deg p_J}.           \label{eq:prob}
+\end{equation}
+All these probability measures agree since the sequence and its Galois orbits are
+the same. On a smooth open chart where $p_J$ is biholomorphic, in the coordinates
+of $p_J$ each term of the curvature sum comes from one coordinate. Only the $l!$
+products involving all coordinates survive. This computation works for continuous
+potentials by locally smoothing each one-variable potential, or by successive
+integration in the separate coordinates. The support on that chart consists exactly
+of the points that project into $\prod_{k\in J}S_k$.
+\end{proof}
+
+\begin{corollary}\label{cor:joint}
+Let $b=0$ and fix a number field $F$. For a separated small sequence of tuples in
+$\AG^v$ whose coordinates individually escape every finite set, the simultaneous
+$F$-orbit probability measures converge to $\omega_d^{\otimes v}$.
+\end{corollary}
+
+\begin{proof}
+If a proper closed subset contains an infinite subsequence as in the statement,
+take an irreducible one of minimal dimension with that property. The
+subsequence in it is generic on that component by minimality, but the equations
+\eqref{eq:special} of Theorem~\ref{thm:class}(3) are impossible for these terms,
+since the tuples are separated and no coordinate stays in a finite set. By
+Theorem~\ref{thm:class} this contradicts the existence of a generic small
+sequence on a proper component. Thus the sequence is generic. Apply
+Lemma~\ref{lem:supports} on the full product with the identity projection, which
+gives the limit $\omega_d^{\otimes v}$ at the place $\infty$ over $F(i)$. For a
+real embedding of $F$ one may first work over $F(i)$. The $F$-orbit measure
+averages the $F(i)$-orbit measures of the finitely many translates by fixed coset
+representatives. Each translated sequence again satisfies the hypotheses since
+field automorphisms permute $G$ and preserve $\kk$. The limit is the same.
+\end{proof}
+
+Thus a rational open box meeting $S_d^v$ eventually contains a conjugate of each
+tuple over $F$. Section~\ref{sec:effective} makes this effective over $\Q$.
+
+\subsection{Three or more coordinates}
+\begin{proposition}\label{prop:three}
+Let $V$ be as in Theorem~\ref{thm:mixed} and suppose that $V$ contains a generic
+small sequence. Then no minimal algebraically dependent set of coordinate functions
+on $V$ has at least three elements and contains a parameter coordinate.
+\end{proposition}
+
+\begin{proof}
+Suppose that such a set exists. Project $V$ to these coordinates. The closure $V'$
+of the image is an irreducible hypersurface in $\AG^{l+1}$ with $l\ge2$ defined over
+a number field, by Lemma~\ref{lem:algebraic}, and the image of the sequence is
+generic and small. By minimality each projection $p_j$ omitting one coordinate is
+dominant, hence generically finite, and every variable occurs in an irreducible
+defining polynomial $F$. Choose a parameter coordinate $x$, another coordinate $y$
+and a third coordinate $z$. Since every variable occurs in $F$, no partial
+derivative vanishes identically on $V'$. Hence there is a nonempty Zariski open
+subset of $V'$ on which all partial derivatives are nonzero and all $p_j$ are local
+biholomorphisms. Its image under the projection omitting $y$ contains a nonempty
+Zariski open subset of $\AG^l$. A product of infinite subsets of the line is
+Zariski dense, by the univariate root bound in succession. So we may choose a point
+of this open subset with $x$ an attachment point $\vartheta$ of Lemma~\ref{lem:arc} and all
+other coordinates in their sets $S_k$. Lift it to a point $P$ of $V'$.
+
+Near $P$ solve $F=0$ for $y=\phi(x,\ldots)$. Keep all coordinates but $x$ and $y$
+fixed and let $x$ run along $\Gam$. These points have all coordinates other than $y$
+in their sets $S_k$. By Lemma~\ref{lem:supports} for the projections omitting $y$
+and $x$, the coordinate $y$ lies in $S_y$. Since $\phi_x=-F_x/F_y\ne0$, we obtain a
+regular real analytic arc $\gamma\subset S_y$ through $y(P)$.
+
+Now solve $F=0$ for $z=\psi(x,y,\ldots)$ near $P$, keeping the other coordinates
+fixed. Here $\psi_x\psi_y\ne0$. For every nearby pair with $x\in S_d$ and $y\in S_y$
+the point has all coordinates other than $z$ in their sets. Lemma~\ref{lem:supports}
+for the projections omitting $z$ and $x$ gives $z\in S_z$. In particular $\psi$ maps
+every point of $\gamma\times S_d$ near $(y(P),x(P))$ into $S_z$. This contradicts
+Lemma~\ref{lem:two}, with $T=S_z$.
+\end{proof}
+
+The proof uses only the presence of one parameter coordinate. For parameter
+coordinates alone it handles every relation among three or more coordinates.
+
+\subsection{Two coordinates}
+\begin{proposition}\label{prop:two}
+Let $V$ be as in Theorem~\ref{thm:mixed} and suppose that $V$ contains a generic
+small sequence. Let $\{x,y\}$ be a minimal algebraically dependent set of two
+coordinate functions on $V$, with $x$ a parameter coordinate. Then $y$ is a
+parameter coordinate and $y=\xi x$ on $V$ for some $\xi\in G$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be the smooth projective model of the closure of the image of $V$ in
+$\AG^2$ under $(x,y)$, over a number field $E\ni\sqrt{-1}$. The functions $x,y$ on
+$C$ have degrees $p,q>0$, since neither is constant. Lift the sequence to $C$,
+discarding finitely many terms. Write $G_x$ and $G_y$ for the archimedean weights
+of the two lines and $h_x,h_y$ for their heights, so $h_x=d\kk$. By
+Lemma~\ref{lem:supports} with $l=1$ the measures $x^*\nu_x/p$ and $y^*\nu_y/q$ agree,
+and so do their analogues at finite places. At a place $w$ put
+\[
+     \Psi_w=q\,G_{x,w}(x)-p\,G_{y,w}(y),
+\]
+where $G_{x,w}$ and $G_{y,w}$ are the weights of the two metrics.
+
+Let $w$ be archimedean. Then $\Psi_w$ is harmonic off the poles. Off the poles and
+the ramification points of $x$ and $y$, the common support of the two measures is
+$x^{-1}(S_x)=y^{-1}(S_y)$, and both weights vanish there. Take a small disk of
+regular values of $x$ meeting $\Gam$ and avoiding the images of poles and
+ramification points of both maps. Work on one branch of $x^{-1}$ over it. If
+$\Psi_w$ were nonconstant there, its critical points would be isolated. At an
+attachment point on $\Gam$ that is not critical, the zero set of $\Psi_w$ would be a
+single regular arc. It would contain $\Gam$ and the points of $S_d$ off $\Gam$ near
+the attachment point, by Lemma~\ref{lem:arc}. This is impossible. Hence $\Psi_w$
+vanishes on an open set, and so on the connected complement of finitely many points
+of $C$. The logarithmic singularities give $q(x)_\infty=p(y)_\infty$.
+
+Identify the $q$-th power of the first bundle with the $p$-th power of the second
+through the sections with this common divisor. The difference of the metrics is then
+continuous on $C^{\rm an}_w$ at every place. At a finite place its Laplacian
+vanishes, so it is constant by the maximum principle on a compact connected curve,
+as in Favre and Gauthier~\cite[Section 5.2.2]{FG}. It is zero at archimedean
+places, and zero at all but finitely many places by spreading out. Hence
+$q\,h_x(x(P))-p\,h_y(y(P))$ is constant on the algebraic points of the finite part
+of $C$. The small sequence shows that the constant is zero:
+\begin{equation}\label{eq:heights}
+   q\,h_x(x(P))=p\,h_y(y(P)).
+\end{equation}
+
+\emph{Both coordinates are parameter coordinates.} Then $q\kk(x)=p\kk(y)$ on
+$C$. The map $x$ is surjective onto the projective line, so infinitely many PCF
+values of $x$ avoid all images of excluded points. Each gives a simultaneous PCF
+pair. By Ghioca, Krieger, Nguyen and Ye~\cite[Theorem 1.1]{GKNY}, the image curve
+is $y=\xi x$ with $\xi\in G$, since neither coordinate is constant.
+
+\emph{$y$ is a dynamical coordinate for $g$ of degree $e$.} Let $W\subset C\times C$
+be a component of the curve $\{(P,P'):y(P')=g(y(P))\}$ dominating the first factor.
+It exists because $y$ is finite and surjective. It also dominates the second factor,
+since $y$ is nonconstant. Let $e_1,e_2$ be the degrees of the projections $W\to C$.
+The closure $\Gamma_W$ of the image of $W$ under $(x(P),x(P'))$ is a curve with both
+projections nonconstant. There are infinitely many algebraic $P$ with
+$x(P)\in\pc$. For each of them and each $(P,P')\in W$, \eqref{eq:heights} shows
+that $y(P)$ is preperiodic, hence so is $y(P')=g(y(P))$. By~\eqref{eq:heights}
+again $x(P')$ is finite and PCF. Thus $\Gamma_W$ contains infinitely many PCF pairs.
+By~\cite[Theorem 1.1]{GKNY}, $x(P')=\xi x(P)$ on $W$ for some $\xi\in G$. Comparing
+degrees, $pe_2=pe_1$. But $y(P')=g(y(P))$ gives $qe_2=eqe_1$ with $e\ge2$. This
+contradiction rules out a dynamical $y$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:mixed}}
+\begin{proof}
+(1) Let $S$ be a minimal algebraically dependent set containing both kinds.
+Proposition~\ref{prop:three} excludes $|S|\ge3$. If $|S|=2$ it contains a parameter
+coordinate, and Proposition~\ref{prop:two} excludes a dynamical partner.
+
+(2) The implication (iii)$\Rightarrow$(ii) holds because $\pc$ and each
+$\Prep(g_k)$ are infinite, so every special flat for the standard choice contains a
+dense set of points of height zero. For $\pc$, note that for each prime $l$, $P_l$
+has degree $d^{l-1}$ and a simple zero at zero, since $P_l(c)=c+O(c^d)$. Any other
+root has $0$ of exact period $l$, giving infinitely many distinct parameters. The
+implication (ii)$\Rightarrow$(i) is Lemma~\ref{lem:algebraic}(b).
+
+For (i)$\Rightarrow$(iii), let $V$ carry a generic small sequence. A constant
+coordinate has height zero, hence lies in the standard set. Remove the constant
+coordinates and keep one parameter coordinate in each class of coordinates linked by
+an equation $x_i=\xi x_j$ on $V$. The removed coordinates are determined by the
+others, so the image is closed, irreducible and carries a generic small sequence.
+Suppose that it is proper, and take a minimal algebraically dependent set $S$ of the
+remaining coordinates. It has at least two elements, since no remaining coordinate is
+constant. By part~(1) it is not of mixed type. If it contains a parameter coordinate,
+Propositions~\ref{prop:three} and~\ref{prop:two} give $|S|=2$ and a relation
+$x_j=\xi x_i$ between two retained coordinates, contrary to the choice. If it
+consists of dynamical coordinates, let $V_S$ be the closure of the image of $V$ in
+$\AG^S$, an irreducible hypersurface carrying a generic small sequence. Ghioca,
+Nguyen and Ye~\cite[Theorem 1.1(2)]{GNY2} show that $V_S$ is an irreducible
+component of an intersection of preimages $\pi_{ij}^{-1}(C_{ij})$, with
+$C_{ij}\subset\PP^1\times\PP^1$ curves preperiodic under
+$(g_i^{u},g_j^{v})$ and $\deg g_i^u=\deg g_j^v$. Since $V_S$ is a hypersurface it
+equals one such preimage. No coordinate of $S$ is constant on $V_S$, so $C_{ij}$
+projects onto both factors. Every coordinate of $S$ occurs in a defining equation,
+so $|S|=2$. This is a preperiodic curve for two distinct factors, which
+unrelatedness excludes. Hence the image is the whole space, and $V$ is the special
+flat defined by its constants of height zero and its rotations.
+\end{proof}
+
+\begin{remark}\label{rem:FG}
+For a curve with one coordinate of each kind, Proposition~\ref{prop:two} also
+follows from Favre and Gauthier~\cite[Theorem 40]{FG}, after marking $0$ for
+$z^d+x$ and $y$ for $g$ translated to be centered. Both pairs are active and
+nonintegrable. Item (4) of that theorem is the small sequence, and it implies
+item (7), with the positive degrees of Theorem B(3) there. The multiplier of the
+fixed point $\alpha$ of $z^d+x$ is nonconstant and compares, through the
+semiconjugacies, with a constant multiplier of $g$, a contradiction. For
+dependences of any length one can adapt the specialization argument of Mavraki,
+Schmidt and Wilms~\cite[Lemmas 3.2--3.4 and Proposition 3.5]{MSW}, which is written
+for canonical heights of fixed maps, to the parameter height. Our proof by a local
+argument on the boundary of the Multibrot set avoids both.
+\end{remark}
+
+\section{Effective bounds for joint orbits}\label{sec:effective}
+
+The sparse and relative-height theorems need to move a tuple of small
+height into a prescribed box by a Galois conjugation, and the Zilber--Pink
+theorem needs to cut a variety by an integer polynomial that is small on the
+connectedness locus. In both cases one needs the constants to be computable.
+Corollary~\ref{cor:joint} supplies them only as limits. This section replaces
+the limits by a search that terminates. Only the existence of the constants
+and the termination of the search are used later. The reader may skip the
+details of the search on first reading.
+
+A rational open box in $\C^v$ is a product of open intervals with rational
+endpoints in the $2v$ real coordinates. Write $\Orb_\Q(x)$ for the set of
+distinct simultaneous conjugates of $x$ over $\Q$.
+
+\begin{theorem}\label{thm:box}
+Given a rational open box $W\subset\C^v$ meeting $S_d^v$, one can compute
+positive rationals $\eps_W,\rho_W$ and an integer $A_W\ge1$ such that for
+every separated algebraic tuple $x$ we have
+\begin{equation}\label{eq:box}
+ \min_i[\Q(x_i):\Q]>A_W,\quad \sum_i\kk(x_i)\le\eps_W
+ \quad\Longrightarrow\quad
+ \frac{\#(\Orb_\Q(x)\cap W)}{\#\Orb_\Q(x)}\ge\rho_W.
+\end{equation}
+For any nonzero $P\in\Z[X_1,\ldots,X_v]$, one can also compute $A_P$ and
+$\eps_P>0$ such that $P(x)=0$ and $\sum_i\kk(x_i)\le\eps_P$ imply
+$\min_i[\Q(x_i):\Q]\le A_P$ for separated tuples.
+\end{theorem}
+
+The algorithm searches for integer polynomials satisfying strict bounds on
+compact sets. We first show why such polynomials exist on a possibly singular
+variety. The crucial point is that we can use the same denominator for all
+powers of a small section.
+
+\begin{lemma}\label{lem:den}
+Let $V\subset\AG^v_\Q$ be irreducible and reduced over $\Q$. Write
+$\Z[x]=\Z[x_1,\ldots,x_v]$ and $\mathcal A=\Z[x]/(I(V)\cap\Z[x])$. Suppose
+$0\ne s\in\mathcal A\otimes\Q$ and
+\begin{equation}
+ |s(x)|_p\le1\quad\text{for every prime }p\text{ and }
+ x\in V(\overline{\Q}_p)\text{ with }\max_i|x_i|_p\le1.\label{eq:integrality}
+\end{equation}
+Then $s$ is integral over $\mathcal A$. In particular, if $\sup_T|s|<1$ on a
+compact subset $T$ of $V(\C)$, there is an integer polynomial nonzero on the
+generic point of $V$ whose absolute value is strictly below one on $T$.
+\end{lemma}
+
+\begin{proof}
+Put $u=1/s$ and $\mathcal B=\mathcal A[u]$ in the fraction field of $\mathcal A$.
+Integrality of $s$ is equivalent to $1\in u\mathcal B$, by dividing a monic
+equation by its leading power and conversely. Suppose a maximal ideal
+$\mathcal M$ of $\mathcal B$ contains $u$. It contains a positive integer
+clearing the denominator of $s$, since $a=u(as)$ for a denominator $a$. Hence
+its residue characteristic is a prime $p$ and its residue field is finite by the
+field form of the Nullstellensatz.
+
+There is a prime $\mathcal Q\subset\mathcal M$ avoiding $pu$ such that
+$\mathcal M/\mathcal Q$ has height one. Indeed, work in the local domain
+$\mathcal B_{\mathcal M}$. While its dimension is at least two, choose an
+element of its maximal ideal outside the finitely many height-one primes
+containing $pu$, by prime avoidance. Such primes are minimal over $(pu)$. The
+chosen element is nonzero. Quotient by a minimal prime over this element, of
+height one by the principal ideal theorem~\cite[Tag 00KD]{Stacks}. The image
+of $pu$ is still nonzero and still in the maximal ideal. The dimension
+strictly decreases and stays positive. Contract the resulting prime to
+$\mathcal B$.
+
+The dimension formula for finite type domains over $\Z$~\cite[Tags 00NH
+and 02II]{Stacks} gives
+\[
+ 1=\operatorname{ht}(\mathcal M/\mathcal Q)
+  =1+\operatorname{trdeg}_{\Q}\operatorname{Frac}(\mathcal B/\mathcal Q).
+\]
+Here the residue field has transcendence degree zero over $\mathbb F_p$, and
+$\Z$ is universally catenary. Thus the fraction field is a number field $E$.
+Adjoin its ring of integers to $\mathcal B/\mathcal Q$ inside $E$ and take a
+prime above $\mathcal M/\mathcal Q$ by integrality. The local ring there
+contains the corresponding localization of $\mathcal O_E$. It equals this
+discrete valuation ring since any strictly larger subring of $E$ would invert
+$p$. We have obtained a point over $\overline\Q_p$ with integral coordinates
+and $0<|u|_p<1$, contradicting \eqref{eq:integrality}. In this specialization
+the equation $u(as)=a$ still holds in characteristic zero.
+
+Finally $\mathcal A[s]$ is generated as an $\mathcal A$-module by finitely
+many powers of $s$. A single positive integer $D_0$ clears their denominators.
+For every $j$, $D_0s^j\in\mathcal A$. For large $j$ this element is nonzero
+and has norm at most $D_0(\sup_T|s|)^j<1$. Take any integral polynomial
+representative. This argument uses no regularity, geometric irreducibility,
+resolution or normalization algorithm. It only proves existence. The search
+below enumerates the final polynomials.
+\end{proof}
+
+\subsection{A strict inequality on a subvariety}
+On $X=(\PP^1_\Q)^v$ take $L=\mathcal O(1,\ldots,1)$ with the sum of the
+metrics~\eqref{eq:metric}. The affine weights are $\sum_i G_{w}(x_i)$, with
+$G_w$ the weight of Section~\ref{sec:small} at the place $w$. The height of a
+finite tuple is $d\sum_i\kk(x_i)$. The metric admits the positive
+approximations required in~\cite[(1.2)--(1.3)]{Zhang}, also after restriction
+to any integral projective subvariety. Indeed put $d_n=d^{n-1}$ and take in
+one factor the smooth weights
+\[
+       \frac{\log(1+|P_n(c)|^2)+\log(1+|c|^2)}{2(d_n+1)} .
+\]
+Before division by $d_n+1$ these come from the pullback along $P_n$ and one
+additional Fubini--Study metric. The models at finite places are the standard
+ones since $P_n$ is monic integral. On the projective closure inside
+$(\PP^1_\Z)^v$ the exterior tensor products restrict to relatively ample
+bundles. The complex metrics extend with positive curvature to the ambient
+manifold. The difference $\log^+|P_{n+1}|-d\log^+|P_n|$ is uniformly bounded.
+For $|c|\le3$ use the two triangle inequalities. For $|c|>3$ use $|P_n|\ge|c|$
+and $|c/P_n^d|\le1/3$. Telescoping proves uniform convergence after
+subtracting the standard weight, including at infinity.
+
+First consider a proper affine subvariety $V$ irreducible over $\Q$. If a
+geometric component lies on $x_i^{d-1}=x_j^{d-1}$ with $i\ne j$, so do all
+conjugates. If one has a constant coordinate, the same coordinate satisfies one
+nonzero univariate rational polynomial on all of $V$, by conjugacy. In either
+case we have a terminal test. In the remaining case $v\ge2$, all coordinates
+are nonconstant and no geometric component is defined by equations of
+type~\eqref{eq:special}.
+
+On the projective closure $\overline V$ the essential minimum of the above
+height is strictly positive. Here heights and minima are taken on a geometric
+component $V_0$ of $\overline V$, defined over a number field and with the
+conjugate components forming one Galois orbit. Otherwise for every $n$ the
+points of height $<1/n$ in its affine part are dense in $V_0$, since the sets
+are Galois invariant and the boundary of their closure is a proper closed
+subset. Enumerate the proper closed subsets of $V_0$ defined over $\Qbar$ and
+avoid the first $n$ at step $n$. This sequence is generic also over $\C$ by
+the expansion argument of Lemma~\ref{lem:algebraic}. It contradicts
+Theorem~\ref{thm:class} on the affine component.
+
+Write $m=1+\dim V$. By Zhang~\cite[(1.10)]{Zhang},
+\[
+ h_{\overline L}(\overline V)\ \ge\ \frac{e_1+\cdots+e_m}{m}>0 ,
+\]
+since the other minima are nonnegative. Zhang (1.7) and the Minkowski step at
+the beginning of the proof of (1.8) give a nonzero rational section of some
+power on $\overline V$, of sup norm at most one at every finite place and
+strictly below one at infinity. Indeed the positive leading term of the adelic
+Euler characteristic has order $n^m$, whereas the dimension has order $n^{m-1}$.
+One needs only a single section. No positivity on every smaller subvariety is
+assumed. Section 1 of~\cite{Zhang} works on an irreducible projective variety
+over $\Q$ with no smoothness assumption. We work with the whole variety over
+$\Q$.
+
+Restrict the section to the affine frame. It is regular there, hence an element
+of $\mathcal A\otimes\Q$ as in Lemma~\ref{lem:den}. At every integral
+algebraic $p$-adic point the frame has norm one. On $V(\C)\cap M_d^v$ it also
+has norm one. By Lemma~\ref{lem:den} there is a polynomial
+$R_0\in\Z[x_1,\ldots,x_v]$ nonzero on the generic point of $V$ with
+\begin{equation}
+       |R_0|<1\quad\text{on }V(\C)\cap M_d^v .\label{eq:strict}
+\end{equation}
+
+\subsection{A strict inequality outside a box}
+On the full product the height of $X$ is zero by the dense PCF grid and the
+inequalities for the successive minima. The normalized curvature measure at
+infinity is $\omega_d^{\otimes v}$ by Lemma~\ref{lem:supports}. Put
+$U=W\cup\overline W$, where the bar means coordinatewise conjugation. Choose a
+nonnegative smooth real function $f$ supported in $U$, invariant under
+conjugation and positive at a point of $S_d^v$. Its mean $\mu$ under the
+normalized measure is positive. For the metric with norms at infinity
+multiplied by $\exp(-\epsilon f)$, the height of $X$ is
+$h_{\overline L}(X)+\epsilon\mu+O(\epsilon^2)$. By Yuan~\cite[Lemma 3.3 and
+pp.~36--38]{Yuan}, the adelic Euler characteristic in degree $N$ divided by
+$N\dim H^0(X,NL)$ has lower limit at least this perturbed height minus
+$O(\epsilon^2)$. Here $X$ is projective over $\Q$, the initial metric is
+semipositive, the algebraic bundle is ample, and the variation is smooth.
+Choose $\epsilon>0$ sufficiently small. Minkowski's theorem again gives a
+nonzero section of a power with finite norms at most one and perturbed
+archimedean norm strictly below one. Outside $U$ the perturbation vanishes. In
+the affine frame the section has modulus strictly below one on
+$M_d^v\setminus U$. Its coefficients are integral by the finite Gauss norms, or
+use Lemma~\ref{lem:den} on affine space.
+
+\subsection{The finite search}
+For $l\ge1$ and $\delta\ge0$ put
+\[
+ M_{l,\delta}=\{c:\ |P_j(c)|\le2+\delta,\quad 1\le j\le l\}.
+\]
+The sets $M_{l,0}$ decrease to $M_d$ by escape once an iterate exceeds two in
+modulus. For any strict inequality just obtained we may take a power, then
+enlarge $M_d$ to $M_{l,\delta}$ for some $l$ and rational $\delta>0$,
+retaining a bound of $1/2$. This follows by nested compactness, first in $l$
+and then as $\delta$ decreases to zero. In particular we can search for a
+nonzero integer polynomial $R_W$ satisfying
+\begin{equation}\label{eq:outside}
+                 |R_W|\le1/2\quad\text{on }M_{l,\delta}^v\setminus U.
+\end{equation}
+
+For an input polynomial $P$, or for this $R_W$, enumerate finite rooted trees.
+Label each vertex by finitely many integer equations for a closed affine set
+$Y$, starting with the zero set of the polynomial. A terminal vertex must
+satisfy one of the following tests.
+\begin{enumerate}
+\item $Y$ is empty.
+\item $Y$ lies on $x_i^{d-1}=x_j^{d-1}$ for some $i\ne j$.
+\item A specified nonconstant univariate integer polynomial in one coordinate
+vanishes on $Y$. Record its degree.
+\end{enumerate}
+At an internal vertex give an integer polynomial $R$, a positive integer $l$,
+a positive rational $\delta$, and child sets covering $Y\cap\{R=0\}$. Require
+\[
+               |R|\le1/2\quad\text{on }Y(\C)\cap M_{l,\delta}^v.
+\]
+Allow $R=0$ to decompose a reducible set. All tests, including the covering
+and~\eqref{eq:outside}, are decidable by quantifier elimination over real
+closed fields in real and imaginary parts. Enumerate finite descriptions in
+increasing length, breaking ties lexicographically. A successful tree exists
+by rational irreducible decomposition and~\eqref{eq:strict}, since each cut on
+a nonterminal component lowers dimension. No test of dimension decrease on the
+submitted tree is needed.
+
+\subsection{The error for positive critical height}
+At an archimedean place, if $|P_j|>2$ then $|P_j|\ge|c|$ and
+$|P_{n+1}|\ge|P_n|^d/2>|P_n|$ for $n\ge j$. Thus
+\[
+ G_\infty(c)\ge d^{1-j}\left(\log|P_j(c)|-\frac{\log2}{d-1}\right),
+ \qquad c\notin M_{l,\delta}\ \Longrightarrow\
+ G_\infty(c)\ge r_{l,\delta}:=d^{1-l}\frac{\delta}{2+\delta}.
+\]
+In particular $\log^+|c|\le\log2+G_\infty(c)$ and
+\begin{equation}\label{eq:heightbound}
+                    h(c)\le\log2+d\kk(c).
+\end{equation}
+
+Let $R$ be any nonzero cutting polynomial, or $R_W$ from~\eqref{eq:outside}.
+Take $U=\varnothing$ at a cutting vertex. Choose $2^p$, $p\ge0$, bounding the
+sum of the absolute coefficients of $R$. Put
+\[
+         L_R=p+\deg R+1,\qquad C_R=\deg R+L_R/r_{l,\delta}.
+\]
+For $x\in Y(\C)$, using $Y=\AG^v$ in the box case, we have
+\[
+ \log|R(x)|\le-\log2+L_R(\log2)\mathbf 1_U(x)
+                              +C_R\sum_iG_\infty(x_i).
+\]
+Indeed inside $M_{l,\delta}^v\setminus U$ use the strict bound. Elsewhere use
+the coefficient bound and $\log^+|x_i|\le\log2+G_\infty(x_i)$. Outside
+$M_{l,\delta}^v$ the extra term $L_R\sum_iG_\infty(x_i)/r_{l,\delta}$ is at
+least $L_R$. At a finite place the upper bound is $\deg R\sum_iG_w(x_i)$. If
+$R(x)\ne0$ the product formula now gives
+\begin{equation}\label{eq:prod}
+             0\le-\log2+L_R(\log2)\rho_U
+                              +d C_R\sum_i\kk(x_i),
+\end{equation}
+where $\rho_U$ is the fraction of the absolute orbit in $U$. Every
+simultaneous conjugate lies on the rational variety at that vertex.
+
+Take the minimum of $1$ and all $1/(4dC_R)$ as the threshold and the maximum
+of $1$ and the recorded degrees as the degree bound. At a cutting vertex
+\eqref{eq:prod} would give $\log2\le1/4$. The tuple therefore lies on a child
+set. A separated tuple on the original zero set reaches a univariate terminal,
+proving the polynomial assertion of Theorem~\ref{thm:box}. At larger minimum
+degree $R_W(x)\ne0$. Applying~\eqref{eq:prod} to $R_W$ gives
+$\rho_U>1/(2L_{R_W})$ since $\log2>1/2$. Invariance under complex conjugation
+gives~\eqref{eq:box} with $\rho_W=1/(4L_{R_W})$. This proves the theorem.
+
+The tests certify the orbit estimate even if one does not know whether the box
+meets $S_d^v$. That intersection was used only to ensure termination. Thus one
+may enumerate boxes together with the finite data proving the estimate.
+
+\section{Sparse identities}\label{sec:sparse}
+
+We now eliminate the coefficients of~\eqref{eq:sum} by choosing several
+simultaneous conjugates of part of the tuple. The result is a determinant
+whose entries are products of powers of linear forms. We must show that this
+determinant does not vanish, uniformly in all the exponents. This uniformity
+is the main difficulty. For a fixed finite set of exponent arrays one could
+enumerate the finitely many cases. Here the exponents are arbitrary integers.
+The sizes of the terms in the Laplace expansion depend on the exponents only
+through the signs of finitely many logarithmic sums, and the sign pattern
+depends on the direction of the exponent vector. These directions form a
+compact set, and Lemma~\ref{lem:avoid} gives finitely many boxes that decide the
+sign for all of them. When two exponent vectors are close, we merge their
+columns and recurse, and the recursion terminates because the number of classes
+drops.
+
+\subsection{Linear factors on a row}
+Let $\Phi$ be a separated list of $u\ge0$ nonzero algebraic constants. Use
+$h\ge0$ shared variables $Y$ and $w\ge1$ variables $Z$ in each row. After
+absorbing into the coefficient all differences involving no row variable, the
+factors are, up to scalars,
+\begin{equation}\label{eq:rowforms}
+     Z_i,\qquad Z_i-\xi Z_j\ (i<j),\qquad Z_i-\xi Y_j,\qquad
+       Z_i-\xi\varphi\quad (\varphi\in\Phi,\ \xi\in G).
+\end{equation}
+The unary factor includes a difference with zero or within the same orbit.
+Write $\ell_e$, $e\in\mathcal F$, for the whole list~\eqref{eq:rowforms}.
+These forms are pairwise nonproportional. Forms from different rows also
+cannot be proportional since each uses a variable unique to its row. For
+$p\in\Z^{\mathcal F}$ put $M_p(Z,Y)=\prod_e\ell_e(Z,Y)^{p_e}$. Use $Z_i$
+henceforth for an entire row of $w$ variables.
+
+\begin{proposition}\label{prop:det}
+For each $\varsigma,w\ge1$, $h\ge0$ and $\Phi$ as above, one can compute an
+integer $A_\Delta(\varsigma,w,h,\Phi)\ge1$ and a positive rational
+$\eps_\Delta$ such that every formally nonzero determinant
+\begin{equation}\label{eq:det}
+              \Delta=\det\big(M_{a_j}(Z_i,Y)\big)_{i,j=1}^\varsigma,
+                        \qquad a_j\in\Z^{\mathcal F},
+\end{equation}
+stays nonzero when the $\varsigma w+h$ arguments are specialized to nonzero
+algebraic numbers of minimum absolute degree greater than $A_\Delta$ and sum
+of critical heights at most $\eps_\Delta$, provided that the arguments and
+$\Phi$ together are separated.
+\end{proposition}
+
+The proof has three steps. The first expands the determinant over classes of
+columns. The second shows that one term dominates when the class exponents are
+far apart. The third merges classes that are close.
+
+\subsubsection*{Step 1: expansion over classes}
+Partition the columns into classes $C_\alpha$ and choose a representative column
+in each. Fix integral offsets $q_j$, zero at the representatives. Consider the
+arrays $a_j=p_\alpha+q_j$ for $j\in C_\alpha$, with $p_\alpha$ still arbitrary.
+Initially all classes are singletons. For assignments $\pi$ of rows to classes
+with $\#\pi^{-1}(\alpha)=\#C_\alpha$, Laplace expansion gives
+\begin{equation}\label{eq:expansion}
+\begin{aligned}
+ \Delta&=\sum_\pi D_\pi T_\pi,\qquad
+ T_\pi=\prod_i M_{p_{\pi(i)}}(Z_i,Y),\\
+ D_\pi&=\pm\prod_\alpha
+  \det\big(M_{q_j}(Z_i,Y)\big)_{\pi(i)=\alpha,\ j\in C_\alpha}.
+\end{aligned}
+\end{equation}
+The signs depend only on the assignment and the orders of the indices. The
+factor $D_\pi$ is a minor of fixed exponents, and $T_\pi$ is the part that
+depends on the class exponents $p_\alpha$. Discard the identically zero
+$D_\pi$ by exact computation over $\Q(G,\Phi)$. Let $m$ be the number retained.
+If $m=0$ the determinant is identically zero for all arrays under consideration
+and we can use both bounds equal to one.
+
+\subsubsection*{Step 2: dominance}
+For each unordered pair of different retained assignments choose an ordering
+$(\pi,\nu)$. Use an independent direction $t_{\pi\nu}$ on the boundary of
+$[-1,1]^{\varsigma\#\mathcal F}$ for every pair. The product $\mathcal K$ of
+these boundaries is compact, with the empty product a singleton. We seek a
+finite cover of $\mathcal K$ by rational open rectangles. For each rectangle
+choose a rational box $W\subset\C^{\varsigma w+h}$ and rationals
+$0<c_W<C_W$, $s_W>1$. Use every embedding of $\Q(G,\Phi)$. On the two closures
+require the arguments to be nonzero and separated together with the embedded
+constants, $c_W<|D_\pi|<C_W$ for all retained assignments, and
+\begin{equation}\label{eq:dir}
+ \left|\sum_{i,e} t_{\pi\nu;i,e}\log|\ell_e(Z_i,Y)|\right|>\log s_W
+\end{equation}
+for each pair. Fix one sign for the sum on the rectangle and box for each pair
+and each embedding. Require also the finite data of
+Section~\ref{sec:effective} giving~\eqref{eq:box} for $W$.
+
+These conditions can be checked. For the chosen sign use linearity in the
+direction and test the rational vertices of the full closed rectangle,
+including vertices away from $\mathcal K$. Clearing powers and squaring gives
+real algebraic inequalities. All the remaining tests, including coverage, are
+decidable by real quantifier elimination. To see that a finite cover exists,
+fix a point of $\mathcal K$. We apply Lemma~\ref{lem:avoid} simultaneously to the
+following tests. First, the embedded logarithmic expressions~\eqref{eq:dir},
+normalized as in the lemma by collecting repeated forms and keeping the added
+constants. Within any single test the forms are nonproportional and the
+direction has maximum norm one, so the test still has a nonzero coefficient.
+Second, the numerators and denominators of the nonzero minors. Third, the
+\emph{exclusion polynomials}, which are the polynomials
+$z_i^{d-1}-z_j^{d-1}$ and $z_i^{d-1}$ in the arguments and
+$z_i^{d-1}-\varphi^{d-1}$ for $\varphi\in\Phi$, taken for every embedding of
+the constants. The lemma gives an argument in $S_d^{\varsigma w+h}$ at which all
+tests are nonzero, and they stay bounded away from zero on a compact
+neighborhood. In particular the exclusion polynomials stay bounded away from
+zero on this neighborhood. Hence the arguments remain nonzero and separated,
+together with the embedded constants, on the closure of a small box, and all
+the bounds hold strictly for suitable constants. By continuity choose the
+rectangle and a box containing this argument with the stated bounds on their
+closures. This box admits the extra orbit data. Compactness gives a finite
+cover. Enumerate the full records together so that no separate search has to
+terminate for a box disjoint from the support.
+
+Take $A_*=\max_WA_W$ and choose $J\ge1$ with $s_W^J>1+mC_W/c_W$ for every box.
+Suppose all different class representatives have maximum-norm distances at
+least $J$ in their exponent vectors. Then
+\[
+ v_{\pi\nu}=(p_{\pi(i)}-p_{\nu(i)})_i,\qquad
+                      \|v_{\pi\nu}\|_\infty\ge J .
+\]
+Use the directions $v_{\pi\nu}/\|v_{\pi\nu}\|_\infty$ and a covering rectangle.
+On its box, for every embedding, the ratio of the larger to the smaller
+modulus of $T_\pi,T_\nu$ exceeds $1+mC_W/c_W$ by~\eqref{eq:dir}. The summand
+with largest $|T_\pi|$ in~\eqref{eq:expansion} therefore dominates the sum of
+the moduli of the others. For $m=1$ the minor bound suffices. With minimum
+degree greater than $A_*$ and sum of critical heights at most
+$\min_W\eps_W$, an absolute conjugate reaches this box. The automorphism
+sending the arguments there also sends the coefficients to one of the tested
+embeddings. A zero of $\Delta$ would remain zero, a contradiction.
+
+\subsubsection*{Step 3: merging}
+Otherwise merge a pair of classes $\alpha,\beta$ with distance $<J$. Retain the
+representative of $\alpha$, add $p_\beta-p_\alpha$ to every offset of $\beta$,
+and leave all other offsets unchanged. Include as children all such pairs and
+all integer vectors of norm $<J$ for the added difference. Retain the maximum of
+$A_*$ and the degree thresholds of all children, and the minimum of all the
+corresponding critical height thresholds. For one class the child list is
+empty. The number of classes decreases, so the recursion terminates and at the
+initial state the two bounds work for all arrays. This proves
+Proposition~\ref{prop:det}.
+
+\subsection{The two degree bounds}
+For $a\ge1$ let $\mathcal L_a$ consist of the roots of integer polynomials of
+degree $1\le j\le a$ with coefficient of $X^{j-i}$ bounded in modulus by
+$\binom ji4^j$, including $i=0$. If $\kk(c)\le1/(2d)$ then $h(c)<\log4$
+by~\eqref{eq:heightbound} and $\log2>1/2$. Thus $\mathcal L_a$ contains every
+such $c$ of absolute degree at most $a$, by expanding the primitive minimal
+polynomial and using its Mahler measure $\exp(jh(c))$.
+
+Use Proposition~\ref{prop:det} in the range
+\[
+                 u+h+w\le k,\qquad w\ge1,\quad 1\le\varsigma\le r.
+\]
+A single row variable with $u=h=0$ is allowed. Put $a_0=1$, and for
+$0\le j\le k$ let $a_{j+1}$ be one plus the maximum of $a_j$ and all such
+$A_\Delta$ with $\Phi$ a separated nonzero tuple from $\mathcal L_{a_j}$ in the
+stated range of dimensions, including the empty tuple. Set
+\begin{equation}
+       t_0^*=a_{k+1},\qquad
+       t_{i+1}^*=(d-1)rk^2(t_i^*)^k\quad(0\le i\le k),\qquad
+       D(d,k,r)=t_{k+1}^* .                                     \label{eq:D}
+\end{equation}
+Take $\eps(d,k,r)$ to be the minimum of $1/(2d)$ and all $\eps_W/(rk)$
+encountered in these searches.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Every formal identity specializes since all differences at the tuple are
+nonzero. Conversely, suppose~\eqref{eq:sum} holds but the substituted rational
+function is nonzero. Choose one of the $k+1$ intervals $(t_i^*,t_{i+1}^*]$
+containing none of the at most $k$ relative degrees of the representatives over
+$\Kg$. Fix only the representatives with degrees at most $t_i^*$.
+Specialization shows that the expression is still formally nonzero, and at
+least one free representative remains. Adjoining the fixed ones to $\Kg$ costs
+at most $(t_i^*)^k$ in degree. Thus each remaining degree over that enlarged
+field exceeds $(d-1)rk^2$, and each free absolute degree exceeds $a_{k+1}$.
+Split the fixed entries again using an interval $(a_j,a_{j+1}]$ without any of
+their absolute degrees. Those at most $a_j$ form the list $\Phi$. The others are
+the shared arguments of degrees above $a_{j+1}$.
+
+Let $E$ be the enlarged field and write $Y_0$ for the shared representatives
+and $Z_0$ for the $w$ free ones. Using~\eqref{eq:rowforms}, absorb all scalars
+into the coefficients in $E$. Choose from the resulting functions of $Z$ a
+basis of their $E$-linear span, with $Y=Y_0$. Let its size be $\varsigma\le r$.
+The expression in this basis has a nonzero coefficient vector and vanishes at
+$Z_0$.
+
+Choose $\varsigma$ simultaneous conjugates of $Z_0$ over $E$ with all entries
+in different rotation orbits. Indeed in a finite normal extension of $E$
+containing all entries a uniform automorphism distributes each entry uniformly
+on its orbit. With $i-1$ rows chosen, the fraction meeting a previous rotation
+orbit is bounded by
+\[
+     \frac{(d-1)(i-1)w^2}{\min_{t_j\text{ free}}[E(t_j):E]}<1 .
+\]
+There are no internal coincidences up to rotation, nor can a row meet rotations
+of $\Phi,Y_0$, since these and $G$ are fixed. Every row satisfies the same
+numerical linear relation. Consequently the basis determinant~\eqref{eq:det}
+vanishes at these rows and $Y_0$.
+
+On independent rows it is formally nonzero even with $Y=Y_0$. Otherwise their
+evaluation vectors on $E^w$ off the factor hyperplanes could not span
+$E^\varsigma$. A nonzero linear functional annihilating all those vectors gives
+a rational dependence on a dense open set over the infinite field $E$, contrary
+to basis independence. Making $Y$ indeterminate also gives a nonzero
+determinant. Its $\varsigma w+h\le rk$ arguments have minimum absolute degree
+exceeding the chosen $A_\Delta$ and total critical height below or equal to the
+required threshold. This contradicts Proposition~\ref{prop:det}.
+\end{proof}
+
+\subsection{Multiplicative relations and fields}
+For a group $\Gamma\subset\Qbar^\times$ write $\sqrt\Gamma$ for the set of
+algebraic numbers some positive power of which belongs to $\Gamma$. Put
+$\mathcal A(m)=\bigcup_{e:n_e\ne0}\supp e$ in~\eqref{eq:collected}.
+
+\begin{corollary}\label{cor:index}
+Under the assumptions of Theorem~\ref{thm:sparse} with $r=2$, put $U=U_m(c)$
+and $D=D(d,k,2)$. If $U\in\sqrt{\Kg^\times}$, then $[\Kg(t_i):\Kg]\le D$ for all
+$i\in\mathcal A(m)$. Moreover for every nonzero integer $N$,
+\begin{equation}\label{eq:index}
+                 [\Kg(t_i:i\in\mathcal A(m)):\Kg(U^N)]\le D^{\#\mathcal A(m)}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $a=U^N\in\Kg^\times$ for some $N\ge1$ and apply Theorem~\ref{thm:sparse}
+over $\Kg$ to $U_{Nm}-a$. After fixing the representatives of bounded degree,
+the factors with a free variable remain nonconstant and pairwise
+nonproportional by the list~\eqref{eq:rowforms}. Unique factorization gives
+$Nn_e=0$ for every such factor. This proves the first assertion. For arbitrary
+$N\ne0$, apply it with base field $\Kg(U^N)$, which is contained in
+$\Kg(t_i:i\in\mathcal A(m))$ by~\eqref{eq:collected}. Multiplying the individual
+degree bounds proves~\eqref{eq:index}.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+For fixed $d,k$ and a subgroup $\Gamma\subset\Qbar^\times$ with elements
+$\gamma_1,\ldots,\gamma_t$ such that every element of $\Gamma$ has a positive power
+in the group they generate, there is a finite set of PCF parameters such that for every tuple of distinct PCF
+parameters
+\[
+       U_m(c)\in\sqrt\Gamma\quad\Longrightarrow\quad
+       t_i\text{ belongs to this set for every }i\in\mathcal A(m).
+\]
+The set can be computed from $d$, $k$ and $\gamma_1,\ldots,\gamma_t$.
+\end{corollary}
+
+\begin{proof}
+Put $K=\Q(\gamma_1,\ldots,\gamma_t)$. A positive power of each element of $\Gamma$
+lies in the group generated by the $\gamma_i$, hence in $K^\times$. So
+$\sqrt\Gamma\subseteq\sqrt{K^\times}$. Corollary~\ref{cor:index} bounds each
+indicated absolute degree by $[\Kg:\Q]D$. There are only finitely many PCF
+parameters of bounded degree, and one can list them, since a PCF parameter is
+an algebraic integer all of whose conjugates have modulus at most $2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:quad}]
+Let $d=2$, so that $G$ is trivial and each nonzero parameter is its own
+representative. The forms $X_i$ and $X_i-X_j$ are the factors of~\eqref{eq:collected},
+one for each unordered pair of entries of the tuple and one for each entry and
+zero. Take $E$ from Corollary~\ref{cor:finite}, enlarged by $0$. Suppose that
+$U_m(c)$ has a positive power in $\Gamma$ and that $m_{ij}=0$ whenever both
+$c_i$ and $c_j$ lie in $E$. For a pair with $m_{ij}\ne0$ and an endpoint
+$c_i\notin E$ the corresponding form has $n_e=m_{ij}\ne0$ and support containing
+$i$. Corollary~\ref{cor:finite} puts $c_i$ in $E$, a contradiction. So all
+exponents vanish.
+\end{proof}
+
+For $\Gamma=\{1\}$ this says that the differences with at least one endpoint
+outside $E$ are multiplicatively independent modulo torsion. For higher degree
+Corollary~\ref{cor:finite} forces the collected exponent of each factor meeting
+a representative outside the finite set to vanish. The rotation triple in the
+introduction shows why collection is necessary.
+
+Write $C_j$ for the set of centers of period $j$. For the quadratic family
+Poonen's identity~\cite[Lemma 27]{BEK} gives, for $p,q>1$ distinct,
+\begin{equation}\label{eq:resultant}
+                  \prod_{c\in C_p}\prod_{c'\in C_q}(c-c')=\pm1 .
+\end{equation}
+Indeed for $c\ne0$ the change of variable $z=cw$ gives $cw^2+1$. The monic
+exact-period polynomials in~\cite[Section 3]{BEK} thus have root sets $C_j$ for
+$j>1$, with simple roots. All factors are algebraic integers and consequently
+are units. For general PCF parameters this may fail, as $-2$ and $0$ show in
+degree two.
+
+\subsection{Necessity of the bounds}\label{sec:necessity}
+Identity~\eqref{eq:resultant} shows why the number of parameters in
+Theorem~\ref{thm:sparse} must be bounded. Let $p$ and $q$ tend to infinity
+through distinct primes. Both sets of centers are nonempty by the proof of
+Theorem~\ref{thm:mixed}. For any fixed degree bound, all the centers eventually
+exceed it in absolute degree. Indeed there are only finitely many PCF
+parameters of bounded degree and each center has a single exact period. Square
+\eqref{eq:resultant} and subtract $1$. This gives a two-term relation over $\Q$
+which is not an identity in the free variables. Every factor in the product
+gives a distinct linear divisor. Hence no bound independent of $k$ can work.
+
+To see why the number of terms must be bounded, keep $k=2$, take $K=\Q$ and
+choose a center $c$ of degree larger than any proposed bound $D\ge1$. Its
+minimal polynomial gives a relation in powers of the difference $c-0$. Fixing
+zero leaves a nonzero polynomial in the other variable. Finally, if we replace
+$\Q$ by $K=\Q(c)$ the two-term relation $(c-0)-c=0$ uses $c$ as a coefficient
+in its second term. This rules out replacing relative degree by absolute degree
+for arbitrary coefficient fields.
+
+\section{Relative heights and totally real fields}\label{sec:heights}
+
+\subsection{An absolute lower bound}
+We first keep the entries of small absolute degree fixed. In this step all
+factors supported on them are excluded. A quotient of two conjugates will then
+remove this restriction.
+
+\begin{lemma}\label{lem:abs}
+Consider first a separated tuple $z$ of $v\ge1$ nonzero entries. For a product
+$V_l(z)$ of the normalized factors of~\eqref{eq:collected} alone with exponent
+vector $l$, we can compute an integer $A_v\ge1$ and positive rationals
+$\eps_v,\beta_v$ such that
+\begin{equation}
+ \left.
+ \begin{aligned}
+  &\kk(z_i)\le\eps_v \quad(1\le i\le v),\\
+  &l_e=0\quad\text{if }\max_{j\in\supp e}[\Q(z_j):\Q]\le A_v
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad h(V_l(z))\ge\beta_v\|l\|_1 .       \label{eq:abs}
+\end{equation}
+This includes $v=1$.
+\end{lemma}
+
+\begin{proof}
+For any $0\le u<v$ fix a separated list $\Phi$ of $u$ nonzero constants. Use
+$v-u$ variables and take all the normalized factors with at least one variable.
+Order variables before constants. Reordering a factor changes it only by a root
+of unity and possibly inverts the label $\xi$. For real exponent directions on
+the unit sphere in the sum norm seek a finite cover by rational rectangles with
+boxes $W$ and the finite data giving~\eqref{eq:box}. On each pair of closures
+require the absolute value of the directional log sum to exceed $\log s_W$ for
+a rational $s_W>1$, for every embedding of $\Q(G,\Phi)$, allowing the sign to
+depend on that embedding. Require all arguments to be nonzero and separated from
+one another and from the embedded constants. Apply Lemma~\ref{lem:avoid} to all
+the embedded lists simultaneously, as in Step 2 of the proof of
+Proposition~\ref{prop:det}. The sphere is nonempty because it includes the unary
+directions. Rational vertex tests and simultaneous enumeration give a
+terminating search.
+
+Let $A'(\Phi)$ be the maximum of 1 and all thresholds of the resulting boxes.
+Reset $a_0=1$. For $0\le j\le v$ set $a_{j+1}$ equal to one plus the maximum of
+$a_j$ and all $A'(\Phi)$ with $u<v$ and $\Phi$ selected as above from
+$\mathcal L_{a_j}$. Set
+\[
+ A_v=a_{v+1},\qquad \eps_v=\min\bigl(\{1/(2d)\}\cup\{\eps_W/v\}\bigr),
+ \qquad \beta_v=\tfrac12\min_W \rho_W(1-1/s_W)
+\]
+using all the boxes in these searches, counted with their records. For $l\ne0$
+choose a vacant interval $(a_j,a_{j+1}]$ for the $v$ absolute degrees. The
+entries below it form $\Phi$. At least one entry lies above it and no supported
+factor is confined to $\Phi$, by the hypothesis of~\eqref{eq:abs}. The
+direction $l/\|l\|_1$ on the remaining factors selects a rectangle.
+By~\eqref{eq:box} the moving entries reach the corresponding box on at least
+the fraction $\rho_W$ of absolute embeddings. Each such embedding gives
+absolute log modulus of the product greater than $\|l\|_1\log s_W$,
+independently of the embedding on $G,\Phi$. The product formula gives twice the
+height at least the average absolute archimedean logarithm. Since
+$\log s_W\ge1-1/s_W$, this proves~\eqref{eq:abs}. The zero vector is immediate.
+\end{proof}
+
+\subsection{Removing factors of small degree}
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Take $A=\max_{1\le v\le2k}A_v$, $\Lambda(d,k)=(d-1)k^2A^k$,
+$\beta(d,k)=\min_{1\le v\le2k}\beta_v$ and
+$\eps_0(d,k)=\min_{1\le v\le2k}\eps_v$. Put
+\[
+        I=\{i:[\Kg(t_i):\Kg]>q\Lambda\},\qquad
+        E=\Kg(y^a,t_j:[\Q(t_j):\Q]\le A).
+\]
+The extension degree over $\Kg$ is at most $qA^k$. Thus each $t_i$ with $i\in I$
+has degree over $E$ greater than $(d-1)k^2$. By the same count as in the proof
+of Theorem~\ref{thm:sparse}, choose an automorphism $\sigma$ over $E$ sending
+each such entry outside all original rotation orbits. Conversely none of those
+original entries occurs up to rotation in the image list. Indeed
+$\sigma t_j=\xi t_i$ with $i\in I$ implies $j\in I$ by invariance of the
+relative degree.
+
+List once each nonzero orbit represented among $t,\sigma t$, taking the
+original representative when available. This gives a separated tuple $z$ of
+length at most $2k$. Its entries satisfy the same critical height bound. In
+$U_m/\sigma U_m$ the scalar in $\Q(G)^*$ cancels exactly. Expressing the
+remaining normalized factors in terms of $z$ changes them only by roots of unity
+and permutes the rotation labels for each pair bijectively. Within either list
+distinct factors remain nonproportional. The quotient is therefore a root of
+unity times $V_l(z)$ for a collected array $l$. All factors confined to entries
+of absolute degree at most $A$ cancel since these representatives are fixed.
+Every factor meeting $I$ survives in both copies with its full absolute
+exponent because at least one of its orbit indices is absent in the opposite
+list. This proves
+\[
+   \|l\|_1\ge 2\sum_{e:\,\supp(e)\cap I\ne\varnothing}|n_e|,
+   \qquad
+   \beta\|l\|_1\le h(U_m/\sigma U_m)\le2h(U_m/y).
+\]
+The lower bound follows from~\eqref{eq:abs}, since $A$ dominates each $A_v$.
+The last inequality uses that $\sigma y/y$ is torsion. These are the required
+constants.
+\end{proof}
+
+\subsection{Parameters of bounded degree over the totally real field}
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+The open set
+\[
+                       \Omega=\{z:\Im(z^{d-1})>0\}
+\]
+is invariant under $G$, and is disjoint from its complex conjugate. It meets
+$S_d$. Indeed on the fixed-point boundary with $d u^{d-1}=\lambda$ on the unit
+circle we have
+\[
+                    (u-u^d)^{d-1}=(\lambda/d)(1-\lambda/d)^{d-1}.
+\]
+The imaginary part of this nonconstant polynomial cannot vanish on the whole
+circle by the maximum principle and the open mapping theorem. Its coefficients
+are real, so positive values occur away from $\lambda=1$, as in
+Lemma~\ref{lem:arc}.
+
+For each $1\le w\le s$ search simultaneously for a rational box with closure in
+$\Omega^w$ and the finite data proving~\eqref{eq:box} for it. This terminates by
+the preceding observation and Theorem~\ref{thm:box}, without testing membership
+in $S_d$. Take $A$ the maximum of the thresholds and $\eps$ the minimum of
+$1/(2d)$ and the corresponding $\eps_W/w$. Suppose
+$[\Qtr(c):\Qtr]\le s$ and $\kk(c)\le\eps$. We claim that $[\Q(c):\Q]\le A$.
+
+Zero already satisfies the bound. Otherwise take the whole list of roots of the
+minimal polynomial over $\Qtr$, and retain one entry per rotation orbit. All
+roots are absolute conjugates of $c$, of the same degree and critical height.
+The retained tuple is separated and has length some $w\le s$. If the absolute
+degree were greater than $A$, \eqref{eq:box} would put one simultaneous
+absolute conjugate of this tuple in $\Omega^w$. Because embeddings permute $G$,
+the whole transformed root set would then belong to $\Omega$. Its polynomial has
+real coefficients under every embedding, so the set is stable under
+conjugation. This is impossible, proving the claim.
+
+It remains to decide the finite list $\mathcal L_A$. Test the degree over $\Qtr$
+by enumerating subsets of the rational conjugates that contain $c$ and have
+totally real elementary symmetric functions. Take the least cardinality. Total
+reality is decidable by exact real root isolation. This criterion is exact since
+the minimal polynomial over $\Qtr$ divides the rational one. For $c$ of absolute
+degree $n$ with primitive minimal polynomial of positive leading coefficient
+$b\ge2$, the finite contributions to $d\kk(c)$ total $\log b/n$, so
+$\kk(c)>1/(2dn)$. For an algebraic integer run the exact critical orbit until
+repetition or escape beyond two at some embedding. This terminates since without
+escape the integral iterates all have bounded degree and bounded conjugates. If
+$|P_j|>2+\delta$ at one embedding for rational $\delta>0$, the escape estimate
+of Section~\ref{sec:effective} gives $\kk(c)\ge d^{-j}\delta/(n(2+\delta))$.
+Thus the PCF subset is decidable and one can decrease $\eps$ to the minimum of
+$\eps$ and the positive lower bounds for the remaining candidates. The strict
+inequality in Theorem~\ref{thm:real} now gives precisely the desired list.
+\end{proof}
+
+In particular for fields with $[\Kg\Qtr:\Qtr]\le l$ the sum in~\eqref{eq:relative}
+includes every factor meeting a representative outside the common list in
+Theorem~\ref{thm:real} with $s=lq\Lambda$, provided all critical heights are also
+below $\eps'$ for these $d,s$. Indeed
+$[\Qtr(t_i):\Qtr]\le[\Kg\Qtr:\Qtr][\Kg(t_i):\Kg]$. This includes fields with
+$[K\Qtr:\Qtr]$ bounded, since adjoining $G$ costs at most $d-1$.
+\section{Special flats and a recursion}\label{sec:recursion}
+
+This section reduces both theorems to a statement about tuples of
+constants. We fix $d$, $a$, $b$, the polynomials $g_k$ and a choice of
+sets $\Sigma=(\Sigma_0,\ldots,\Sigma_b)$ as in
+Definition~\ref{def:special}. For a coordinate $i$ write $\Sigma(i)$
+for $\Sigma_0$ if $i$ is a parameter coordinate and for $\Sigma_k$ if
+$i$ is the coordinate $y_k$. When the type of a coordinate does not
+matter we write all coordinates as $x_1,\ldots,x_n$. Nothing in this
+section uses heights or the unrelatedness hypothesis.
+
+\subsection{Basic hyperplanes}
+A \emph{basic hyperplane} is the zero set of a single equation
+in~\eqref{eq:constraints}. A special flat containing an irreducible
+variety $Z$ is defined by equations that hold identically on $Z$.
+Hence $\cl Z$ is the common zero set of all equations
+in~\eqref{eq:constraints} that hold on $Z$. In a special flat the
+parameter coordinates fall into blocks linked by rotations. A block is
+either free, or fixed at constants, or forced to vanish by two
+inconsistent rotations. A special flat is therefore an affine space
+with one free variable for each free block and each free dynamical
+coordinate.
+
+\begin{lemma}\label{lem:basic}
+Let $L$ be a basic hyperplane. Deleting one coordinate identifies $L$
+with an affine space $\AG^{n-1}$ whose coordinates keep their types.
+Under this identification the special flats contained in $L$ are
+exactly the special flats of $\AG^{n-1}$, and degrees and defects are
+preserved.
+\end{lemma}
+
+\begin{proof}
+If $L$ is $x_i=\xi x_j$ we delete $x_i$, and otherwise we delete the
+coordinate that $L$ fixes. The identification is an affine linear
+isomorphism, so it preserves degrees. Substitute the equation of $L$
+into another equation in~\eqref{eq:constraints}. The result is a
+tautology, an impossibility, or again an equation
+in~\eqref{eq:constraints}. For instance on $x_1=\xi x_2$ the equation
+$x_1=c$ becomes $x_2=\xi^{-1}c$, and $\xi^{-1}c\in\Sigma_0$ by
+$G$-stability. The equation $x_1=\xi'x_2$ becomes $x_2=0$ or a
+tautology, and $0\in\Sigma_0$. Conversely every equation on
+$\AG^{n-1}$ is one on $\AG^n$. Thus special flats correspond, and so do
+special closures and defects.
+\end{proof}
+
+\subsection{Degrees}
+We use four elementary facts. Let $V\subset\AG^m$ be irreducible and
+closed.
+\begin{enumerate}
+\item[(D1)] For an affine linear map $\varphi$, the closure $W$ of
+$\varphi(V)$ has degree at most $\deg V$. Here is an argument from (D3). Let $v=\dim V$ and $w=\dim W$. A general
+affine subspace $\Lambda$ of codimension $w$ in the target meets $W$ in exactly
+$\deg W$ points, all in $\varphi(V)$ and all with fibers of dimension $v-w$ in
+$V$. Hence $V\cap\varphi^{-1}(\Lambda)$ has at least $\deg W$ components of
+dimension $v-w$, lying over different points. By (D3), applied $w$ times to the
+hyperplanes cutting out $\varphi^{-1}(\Lambda)$, these components have total
+degree at most $\deg V$.
+\item[(D2)] If $V$ is proper of degree at most $B$, some nonzero
+polynomial of degree at most $B$ vanishes on $V$. Choose $\dim V$
+coordinates that are algebraically independent on $V$ and one more
+coordinate. By (D1) the projection to these coordinates is a
+hypersurface of degree at most $B$. Its equation is the required
+polynomial.
+\item[(D3)] If $L$ is a hyperplane not containing $V$, the components
+of $V\cap L$ have total degree at most $\deg V$. This is the Bézout
+inequality of Heintz~\cite[Theorem 1]{Heintz}.
+\item[(D4)] If $V$ is defined over a number field $K$, the polynomial
+in (D2) can be chosen over $K$. Its coefficients solve a system of
+linear equations over $K$ that has a nonzero complex solution.
+\end{enumerate}
+
+\subsection{The projection test}
+The next lemma is the geometric core of the recursion. It turns the
+jump in dimension along an optimal subvariety into an equation on its
+constant coordinates.
+
+\begin{lemma}\label{lem:projection}
+Let $Y\subset\AG^n$ be irreducible and closed of dimension $s$ and
+degree at most $B$, contained in no basic hyperplane. Let $Z\subsetneq
+Y$ be optimal in $Y$. Suppose that no equation $x_i=\xi x_j$ or
+$x_i=0$ between parameter coordinates holds on $Z$. Let $I$ be the
+set of coordinates $i$ that are constant on $Z$ with value $c_i$ in
+$\Sigma(i)$, and put $m=|I|$. Then $m\ge1$ and $\dim Z\ge s-m+1$.
+Moreover there is a list of at most $2^n$ nonzero polynomials in the
+variables $x_I$ of degree at most $B$, depending only on $Y$ and $I$,
+one of which vanishes at $c=(c_i)_{i\in I}$. The parameter entries of
+$c$ are nonzero and lie in distinct $G$-orbits.
+\end{lemma}
+
+\begin{proof}
+By the description of $\cl Z$ above and the hypotheses, $\cl Z$ is the
+flat $x_I=c$. Hence $\delta(Z)=n-m-\dim Z$. Since $Y$ lies in no basic
+hyperplane, $\delta(Y)=n-s$. Optimality gives $\delta(Y)>\delta(Z)$,
+that is $\dim Z>s-m$. As $\dim Z<s$ we get $m\ge1$.
+
+If $m>s$, the closure of the projection of $Y$ to the coordinates in
+$I$ has dimension at most $s<m$. By (D1) and (D2) a nonzero polynomial
+of degree at most $B$ vanishes on it, hence at $c$. This is the list.
+
+Let $m\le s$. For every set $J$ of $s-m+1$ coordinates outside $I$ the
+projection of $Y$ to $I\cup J$ has dimension at most $s<|I\cup J|$. By
+(D1) and (D2) there is a nonzero polynomial $F_J$ of degree at most
+$B$ vanishing on it. Expand $F_J=\sum_\alpha c_{J,\alpha}(x_I)x_J^\alpha$
+and choose one $\alpha$ with $c_{J,\alpha}\ne0$. The list consists of
+these coefficients, one for each $J$. The coordinates generate the
+function field of $Z$, and those in $I$ are constant on $Z$. As
+$\dim Z\ge s-m+1$, some $J$ consists of coordinates algebraically
+independent on $Z$. For this $J$ the restriction
+$\sum_\alpha c_{J,\alpha}(c)x_J^\alpha$ of $F_J$ to $Z$ vanishes, so
+every $c_{J,\alpha}(c)$ vanishes. The last assertion holds because no
+equation $x_i=0$ or $x_i=\xi x_j$ holds on $Z$.
+\end{proof}
+
+When $Y$ is defined over a number field, (D4) gives the list over the
+same field.
+
+\subsection{Covers and the degree bound}
+Lemma~\ref{lem:projection} produces tuples of constants on a
+polynomial of bounded degree. We now isolate the property of such
+tuples that drives the recursion.
+
+\begin{definition}\label{def:cover}
+Let $I$ be a nonempty set of coordinates and $P\in\C[x_I]$. A
+\emph{hit} of $P$ is a point $c\in\prod_{i\in I}\Sigma(i)$ with
+$P(c)=0$ whose parameter entries are nonzero and lie in distinct
+$G$-orbits. We say that $\Sigma$ \emph{admits covers with bound}
+$A(B)$ if for every $I$ and every nonzero $P$ of degree at most $B$,
+the hits of $P$ lie in the union of at most $A(B)$ hyperplanes
+$x_i=e$ with $i\in I$ and $e\in\Sigma(i)$.
+\end{definition}
+
+After a coordinate is deleted as in Lemma~\ref{lem:basic}, the hits for
+the smaller product are hits for the same set $I$ in the original one.
+A cover bound for $\AG^n$ therefore serves for all the smaller
+products that occur below. Put
+\[
+     h_n=n+|G|\binom n2,
+\]
+an upper bound for the number of basic hyperplanes of the forms $x_i=0$
+and $x_i=\xi x_j$ with $i<j$ among parameter coordinates.
+
+\begin{proposition}\label{prop:recursion}
+Suppose that $\Sigma$ admits covers with bound $A(B)$.
+Put $H_B=h_n+4^nA(B)$ and
+\begin{equation}\label{eq:recursion}
+   F_0=1,\qquad F_j=B+H_BBF_{j-1}\quad(1\le j\le n),\qquad F(B)=BF_n .
+\end{equation}
+Then the sum of the degrees of the optima of every locally closed
+$Y\subset\AG^n_\C$ of degree at most $B$ is at most $F(B)$. If $Y$ is
+irreducible and contained in no proper special flat, then the
+intersections of $Y$ with special flats $T$ with $\dim T+\dim Y<n$ lie
+in a proper Zariski closed subset of $Y$ of degree at most $F(B)$.
+\end{proposition}
+
+\begin{proof}
+We first show that an irreducible closed $Y$ of degree at most $B$, in
+a product of $j$ of the lines, has optima of total degree at most
+$F_j$. For $j=0$ the only such $Y$ is a point. Let $j\ge1$. If $Y$ lies
+in a basic hyperplane, Lemma~\ref{lem:basic} reduces to $j-1$.
+
+Suppose not. The variety $Y$ contributes at most $B$. Let $Z$ be a
+proper optimum. If an equation $x_i=0$ or $x_i=\xi x_j$ holds on $Z$,
+then $Z$ lies in one of at most $h_n$ basic hyperplanes. Otherwise
+Lemma~\ref{lem:projection} applies. There are at most $2^n$ choices of
+$I$ and at most $2^n$ polynomials for each. The tuple $c$ of the lemma
+is a hit of one of them. By the cover property it lies on a hyperplane
+$x_i=e$ with $i\in I$ and $e\in\Sigma(i)$. Since $x_i=c_i$ on $Z$,
+this basic hyperplane contains $Z$. Altogether at most $H_B$ basic
+hyperplanes contain all proper optima, and none contains $Y$.
+
+Let $L$ be one of them. By (D3) the components of $Y\cap L$ have total
+degree at most $B$. An optimum $Z\subset L$ of $Y$ lies in one of these
+components $W$. It is optimal in $W$, since the competitors in $W$ are
+competitors in $Y$ and defects do not depend on the ambient variety.
+By Lemma~\ref{lem:basic} and induction the optima of $W$ have total
+degree at most $F_{j-1}$. Summing over $L$ and $W$ gives
+$F_j\le B+H_BBF_{j-1}$.
+
+A reducible closed $Y$ has at most $B$ components, each of degree at
+most $B$. Each optimum of $Y$ lies in a component and is optimal there.
+This gives $F(B)$. If $Y$ is locally closed, closure identifies the
+irreducible relatively closed subsets of $Y$ with the irreducible
+closed subsets of $\overline Y$ meeting $Y$. Degrees and special closures
+are unchanged. A competitor in $\overline Y$ of such a closure meets
+$Y$, so optima of $Y$ have optimal closures in $\overline Y$.
+
+For the last assertion note that $\delta(Y)=n-\dim Y$. Let $p\in Y\cap
+T$ with $\dim T+\dim Y<n$. Then $\delta(\{p\})\le\dim T<\delta(Y)$.
+Among the irreducible relatively closed subsets of $Y$ containing $p$
+with defect at most $\delta(\{p\})$, choose one of maximal dimension,
+$Z$. A strictly larger one of defect at most $\delta(Z)$ would
+contradict the choice. Hence $Z$ is a proper optimum. The union of the
+proper optima is a proper closed subset of degree at most $F(B)$.
+\end{proof}
+
+\subsection{Listing}
+For the algorithm we need to locate the hits, not only to count the
+hyperplanes.
+
+\begin{definition}\label{def:located}
+Let $B\ge1$. We say that $\Sigma$ \emph{admits located covers in
+degree $B$} if there is an algorithm with the following property. Its
+input is a number field $K\supseteq\Q(G)$, a set $I$ and a nonzero
+$P\in K[x_I]$ of degree at most $B$. Its output
+is a finite set $\mathcal L\subset\Qbar$ such that every hit of $P$
+has some coordinate in $\mathcal L$.
+\end{definition}
+
+Algebraic numbers are given by their minimal polynomials and isolating
+rational boxes. The set $\Sigma$ has \emph{decidable membership} if each
+$\Sigma_k$ does.
+
+\begin{proposition}\label{prop:listing}
+Suppose that $\Sigma$ admits located covers in degree $B$ and has
+decidable membership. Let $Y$ be locally closed of degree at most $B$,
+given by a Boolean combination of polynomial equations over $\Qbar$. Then one can list the optima of $Y$, their
+defects and their special closures.
+\end{proposition}
+
+\begin{proof}
+Polynomial ideal algorithms over number fields compute irreducible
+components, dimensions, inclusions and the linear forms in a given
+ideal. On a given irreducible $Z$ they detect the constant
+coordinates and their values, and every equation $x_i=\xi x_j$ that
+holds. With the membership test this computes $\cl Z$ and $\delta(Z)$.
+
+As in the proof of Proposition~\ref{prop:recursion} the optima of $Y$
+are the optima of $\overline Y$ that meet $Y$. Build a finite tree. The
+root is labelled by the components of $\overline Y$. At a node labelled
+by an irreducible closed $W$ in a product of $j$ lines, record $W$ as a
+candidate. If $W$ lies in a basic hyperplane, pass to the smaller
+product. Otherwise the children are the components of $W\cap L$, for
+the following hyperplanes $L$. First the $h_n$ hyperplanes $x_i=0$ and
+$x_i=\xi x_j$. Next, for every $I$, compute the polynomials of
+Lemma~\ref{lem:projection} over a number field $K$ containing $G$ and
+the equations of $W$. Apply the located cover to each and take the
+hyperplanes $x_i=b$ for every $i\in I$ and every $b\in\mathcal
+L\cap\Sigma(i)$. The ambient dimension drops at each step, so the tree
+is finite.
+
+The argument of Proposition~\ref{prop:recursion} shows that every
+optimum of $\overline Y$ is a candidate. This finite list may be
+longer than the bound $F(B)$. Discard the candidates not meeting $Y$
+and compute the defects of the others. Remove each candidate that is
+strictly contained in a candidate of no greater defect. An optimum is
+never removed. If $Z$ is not optimal, choose among the irreducible
+closed $W\supsetneq Z$ in $\overline Y$ with $\delta(W)\le\delta(Z)$ one
+of maximal dimension. It is optimal, hence a candidate, and it removes
+$Z$.
+\end{proof}
+
+\subsection{Sets of small height with decidable membership}
+On a parameter line we have
+$|h(f_c(x))-d\,h(x)|\le h(c)+\log2$. For a monic $g\in\Z[X]$ of degree
+$e$ there is a computable $C_g$ with $|h(g(z))-e\,h(z)|\le C_g$.
+
+\begin{lemma}\label{lem:decidable}
+Membership of an algebraic number in $\pc$ or in $\Prep(g_k)$ is
+decidable, and the heights $d\kk$ and $\Hd_{g_k}$ of algebraic numbers
+are computable.
+\end{lemma}
+
+\begin{proof}
+We treat $g=g_k$. The parameter case is the same with $C=h(c)+\log2$.
+Iterate $z$ in its number field. If $h(z)>C_g/(e-1)$ then
+$h(g(z))>h(z)$, and the heights increase from then on. Stop when the
+orbit repeats or when a rational upper bound for $C_g/(e-1)$ falls
+below a rational lower bound for the height of an iterate, the
+approximations having error at most one. If the orbit never repeats, it
+is infinite in a fixed number field, so its heights are unbounded by
+Northcott's theorem and the test eventually succeeds. The estimate
+$|e^{-j-1}h(g^{j+1}(z))-e^{-j}h(g^j(z))|\le C_ge^{-j-1}$ computes
+$\Hd_g(z)$ with a geometric error.
+
+\end{proof}
+
+\begin{remark}\label{rem:theta}
+Membership in $\{h^*\le\eta\}$ for a given rational $\eta$ need not be
+decidable, since $h^*(z)=\eta$ cannot be excluded by approximation. But for
+each rational $\eta>0$ there is a computable real $\theta\in[\eta/2,\eta]$
+different from every value of every $h^*$ at an algebraic number, and
+membership in $\{h^*\le\theta\}$ is decidable. Enumerate the pairs consisting
+of an algebraic number and a line type. Inside $[\eta/2,\eta]$ choose nested
+closed rational intervals of positive length, each at most a quarter of the
+previous one. At step $i$ the interval excludes the $i$-th height value with
+certified strict separation. Two disjoint candidate subintervals and a
+sufficiently accurate approximation of that value suffice. The intervals shrink
+to a computable $\theta$ distinct from all values. To decide $h^*(z)\le\theta$
+approximate both numbers until they separate. Thus in part 2 of
+Theorem~\ref{thm:zp} one may take the sets $\{h^*\le\theta\}$ with
+$\theta=\theta(\eta(B))$.
+\end{remark}
+
+The height $\kk$ is invariant under $G$, since $\xi$ conjugates $f_c$
+to $f_{\xi c}$ and heights are invariant under roots of unity. Hence
+$\{\kk\le\theta\}$ is $G$-stable and contains $0$.
+\section{Effective cuts and the proof of Theorem~\ref{thm:zp}}\label{sec:cutting}
+
+We now verify the cover properties of Section~\ref{sec:recursion}.
+The coefficients of the polynomials in Lemma~\ref{lem:projection} are
+arbitrary complex numbers. We eliminate them with a determinant on
+several copies of the product, and then cut the zero set of that
+determinant by small sections.
+
+\subsection{An effective cut}
+As in Section~\ref{sec:small} we consider a product of finitely many
+lines, each a parameter line or a dynamical line of one of the $g_k$.
+The $g_k$ are pairwise unrelated, but a line may occur several times.
+We call two coordinates of the same dynamical line \emph{copies}.
+
+\begin{lemma}\label{lem:cut}
+Given a nonzero polynomial $P$ with rational coefficients in the
+coordinates of such a product, one can compute a rational $\eps>0$
+and a finite list of equations of the following kinds.
+\begin{enumerate}
+\item[(i)] A nonconstant polynomial equation $u(x_i)=0$ with $u\in\Z[X]$.
+\item[(ii)] An equation $x_i^{d-1}=x_j^{d-1}$ between distinct
+parameter coordinates.
+\item[(iii)] An equation $F(x_i,x_j)=0$ between two copies, with
+$F\in\Z[X,Y]$ nonzero and without factors depending on only one
+variable.
+\end{enumerate}
+Every algebraic zero of $P$ whose coordinates all satisfy $h^*\le\eps$
+satisfies one of the listed equations.
+\end{lemma}
+
+An equation of kind (iii) has finite fibers in both directions. The
+list may be empty.
+
+\begin{proof}
+We build a finite tree of subvarieties of affine space irreducible
+over $\Q$, starting with the components of $P=0$ over $\Q$. A $\Q$-irreducible
+$V$ need not be geometrically irreducible. Its geometric components form one
+Galois orbit and have the same heights. The essential minimum below is that of
+the variety $V$ over $\Q$, and it is detected on one geometric component
+$V_0$ defined over a number field. At a node $V$ we
+first apply three terminal tests, all decidable by elimination and
+factorization over number fields.
+\begin{enumerate}
+\item[(T1)] Some geometric component of $V$ has a constant coordinate
+$x_i=\alpha$. The minimal polynomial of $\alpha$ vanishes on all
+conjugate components, hence on $V$. This gives an equation of kind (i).
+\item[(T2)] Some geometric component lies on $x_i=\xi x_j$ with
+$\xi\in G$. Then $x_i^{d-1}=x_j^{d-1}$ holds on $V$.
+\item[(T3)] For two copies $x_i,x_j$, the projection of a geometric
+component to $(x_i,x_j)$ is not dense. If (T1) fails, this projection
+is a curve projecting onto both factors. Multiply a defining
+irreducible polynomial over a finite normal field by its conjugates
+and clear denominators. The result is of kind (iii) and vanishes on
+$V$.
+\end{enumerate}
+
+Let $V$ pass none of the tests. We claim that the essential minimum
+of the sum of the heights $h^*$ on the closure $\overline V$ in the
+product of projective lines is positive. Otherwise, for every $k$ the
+points of height less than $1/k$ are dense in a fixed geometric
+component $V_0$, by Galois invariance of the heights. Avoiding the
+first $k$ proper closed subsets of $V_0$ defined over $\Qbar$ at step
+$k$ gives a generic small sequence on $V_0$. It is generic also for
+complex closed subsets, by expanding a complex relation in a basis of
+its coefficients over $\Qbar$. Since $V_0$ lies in the proper
+hypersurface $P=0$, its coordinates contain a minimal dependent set.
+By Theorem~\ref{thm:mixed} it is not of mixed type. If it consists
+of parameter coordinates, Theorem~\ref{thm:class} shows that its
+image is a basic hyperplane, so (T1) or (T2) holds. If it consists of
+dynamical coordinates, a single one is constant and (T1) holds.
+Otherwise Ghioca--Nguyen--Ye~\cite[Theorem 1.1(2)]{GNY2} give a
+preperiodic curve for two of them projecting onto both factors.
+By unrelatedness the two coordinates are copies, and (T3) holds. This
+proves the claim.
+
+Next we find a strict integral polynomial on $V$. On
+$(\PP^1_\Q)^N$ take $\mathcal O(1,\ldots,1)$ with the sum of the
+metrics of Section~\ref{sec:small}. For a coordinate let $Q_l$ be the
+monic integral polynomial $f_c^l(0)$, of degree $d^{l-1}$ in $c$, or
+$g_k^l$, of degree $d_k^l$. The archimedean weights are uniform limits
+of the smooth weights
+\[
+  \frac{\log(1+|Q_l(x)|^2)+\log(1+|x|^2)}{2(\deg Q_l+1)} ,
+\]
+which come from positive metrics after clearing denominators. The
+finite weights are those of the standard integral model. The
+differences from the standard weight converge uniformly, also at
+infinity. These are the hypotheses of Zhang~\cite[(1.2)--(1.3)]{Zhang},
+as in Section~\ref{sec:effective}. By Zhang~\cite[(1.10)]{Zhang} the
+normalized height of $\overline V$ is positive, since the first minimum
+is positive and the others are nonnegative.
+By~\cite[(1.7)]{Zhang} and Minkowski's theorem, as in the proof
+of~\cite[(1.8)]{Zhang}, some power of the bundle has a nonzero section
+of norm at most one at every finite place and of sup norm less than
+one at infinity. In the affine frame it is a regular function on $V$.
+It has modulus less than one on $V(\C)\cap\prod_iB_i$, where all
+weights vanish. It has $p$-adic absolute value at most one at every
+algebraic point with integral coordinates. By Lemma~\ref{lem:den}
+there is a polynomial $R_0\in\Z[x]$, nonzero on $V$, with $|R_0|<1$ on
+$V(\C)\cap\prod_iB_i$.
+
+We now make this effective and compute an allowance. For a dynamical
+coordinate choose an integer $\varrho_i\ge4$ such that $|g_k(z)|\ge|z|^{d_k}/2$
+and $|g_k(z)|\ge2|z|$ for $|z|\ge \varrho_i$. Then
+$G_i(z)\ge\log|z|-\log2/(d_k-1)$ for $|z|\ge \varrho_i$. Hence if
+$|g_k^{j}(z)|>\varrho_i$ for some $0\le j\le l$, then
+$G_i(z)\ge d_k^{-l}\log2$. Also $\log^+|z|\le\log \varrho_i+G_i(z)$. For a
+parameter coordinate put $\varrho_i=3$. If $|f_c^j(0)|>3$ for some $1\le j\le
+l$, then $G_i(c)\ge d^{1-l}\log(3/2)$, and
+$\log^+|c|\le\log2+G_i(c)$, by~\eqref{eq:heightbound}. Let $T_l$ be
+the set of $x\in\C^N$ passing all these tests up to $l$, and let
+$r_l>0$ be a rational lower bound for the failure constants. The
+compact sets $T_l$ decrease to $\prod_iB_i$.
+
+Search over $l$ and nonzero integer polynomials $R$, not vanishing
+identically on $V$, until $|R|\le1/2$ on $V(\C)\cap T_l$. A power of
+$R_0$ succeeds for large $l$, by nested compactness. Each test is
+decidable by quantifier elimination over the real numbers. Let $e_R=\deg
+R$ and let $C\ge0$ be a computable upper bound for the logarithm of
+the sum of the absolute values of the coefficients plus
+$e_R\max_i\log \varrho_i$. On $V(\C)\cap T_l$ we have $\log|R|\le-\log2$.
+Outside $T_l$ the sum of the $G_i$ is at least $r_l$, and
+$\log|R(x)|\le C+e_R\sum_iG_i(x_i)$. In all cases
+\[
+  \log|R(x)|\le-\log2+\Big(e_R+\frac{C+1}{r_l}\Big)\sum_iG_i(x_i)
+  \qquad(x\in V(\C)).
+\]
+At a finite place $\log|R(x)|_v\le e_R\sum_i\log^+|x_i|_v$. Let $x\in V$
+be algebraic with $R(x)\ne0$. All its conjugates lie on $V$. Averaging
+over the places of a field of definition and using the product
+formula gives
+\[
+  0\le-\log2+\Big(e_R+\frac{C+1}{r_l}\Big)\sum_ih^*(x_i).
+\]
+So $R(x)=0$ once every $h^*(x_i)$ is below a computable positive
+threshold. We decrease it to a rational number strictly below, to
+allow weak inequalities. The children of $V$ are the components of
+$V\cap\{R=0\}$ over $\Q$. Their dimension is smaller, so the tree is
+finite. Take for $\eps$ the minimum of $1$ and the allowances at the
+internal nodes, and list the equations found at the terminal nodes.
+\end{proof}
+
+\subsection{The cover}
+Let $I$ be a nonempty set of coordinates of $\AG^n$, put $m=|I|$, and
+let $\mu_1,\ldots,\mu_s$ be the monomials of degree at most $B$ in
+$x_I$, so $s=\binom{m+B}{m}$. Consider $s$ copies of the product of the
+lines in $I$, with coordinates $x^{(1)},\ldots,x^{(s)}$, and put
+\[
+  \Delta_{I,B}=\det\big(\mu_k(x^{(l)})\big)_{1\le k,l\le s}.
+\]
+This is a nonzero integer polynomial, because the monomials are
+linearly independent functions. Apply Lemma~\ref{lem:cut} to
+$\Delta_{I,B}$. Let $\eps_{I,B}$ be the allowance, let $U_{I,B}$ be the
+sum of the degrees of the equations of kind (i), and let $V_{I,B}$ be
+the sum of the degrees of the equations of kind (iii). Put
+\[
+ A(B)=\max_I\Big(U_{I,B}+(s-1)\big(m^2|G|+2V_{I,B}\big)\Big),\qquad
+ \eta(B)=\min_{B'\le B}\min_I\eps_{I,B'} .
+\]
+Both are computable.
+
+\begin{proposition}\label{prop:cover}
+The standard choice, and every choice of sets in
+$\{h^*\le\eta(B)\}$, admit covers with bound $A(B)$.
+\end{proposition}
+
+\begin{proof}
+Let $P\in\C[x_I]$ be nonzero of degree at most $B$. If
+$c^{(1)},\ldots,c^{(s)}$ are hits of $P$, then the coefficient vector of
+$P$ is a nonzero vector in the kernel of the matrix
+$(\mu_k(c^{(l)}))$. Hence $\Delta_{I,B}(c^{(1)},\ldots,c^{(s)})=0$, and
+by Lemma~\ref{lem:cut} the tuple satisfies a listed equation. The
+coordinates of one row are distinct lines, since the $g_k$ are
+distinct. So every equation of kind (iii) connects two different rows.
+An equation of kind (ii) inside a row fails for a hit.
+
+First cover the hits having a coordinate $c_i$ that is a root of an
+equation of kind (i) for some copy of $i$. This takes at most
+$U_{I,B}$ hyperplanes $x_i=c_i$. Now choose rows greedily among all
+remaining hits, including those already chosen. A hit is admissible
+as the next row if it satisfies two conditions. First, none of its
+parameter entries lies in the $G$-orbit of a parameter entry of an
+earlier row. Second, for every earlier row and every equation of kind
+(iii) between any copies of two coordinates, it avoids the fibers over
+the entries of that row. For one earlier
+row this forbids at most $m^2|G|+2V_{I,B}$ values of single
+coordinates. If $s$ rows were chosen, they would satisfy no listed
+equation, a contradiction. So the choice stops after at most $s-1$
+rows. Then every remaining hit takes a forbidden value in some
+coordinate. The forbidden values $e$ with $e\notin\Sigma(i)$ carry no
+hits, and a rotation of an entry of $\Sigma_0$ lies in $\Sigma_0$.
+Thus at most $A(B)$ hyperplanes $x_i=e$ with $e\in\Sigma(i)$ cover all
+hits.
+\end{proof}
+
+The cover does not depend on the coefficients of $P$, and no search for
+the rows is needed. The next proposition locates the hits when the
+coefficients are algebraic. Its point is that the height allowance does
+not depend on the field of coefficients.
+
+\begin{proposition}\label{prop:located}
+Let $K\supseteq\Q(G)$ be a number field and let $P\in K[x_I]$ be
+nonzero of degree at most $B$. Let $c$ be an algebraic point with
+$P(c)=0$, whose coordinates satisfy $h^*\le\eta(B)$ and whose
+parameter entries are nonzero and lie in distinct $G$-orbits. Then
+some coordinate satisfies $[K(c_i):K]\le A(B)$. In particular the
+standard choice, and every choice of sets in $\{h^*\le\eta(B)\}$, admit
+located covers in degree $B$.
+\end{proposition}
+
+\begin{proof}
+Run the greedy choice of the previous proof, drawing the rows from the
+simultaneous $K$-conjugates of $c$. These are zeros of $P$, they have
+the same heights since the $g_k$ have integer coefficients, and their
+parameter entries are still nonzero and in distinct orbits. Membership
+in the sets $\Sigma(i)$ plays no role in the argument. At each step at
+most $A(B)$ values of single coordinates are forbidden. The
+conjugates of $c$ are equidistributed in each coordinate among the
+$[K(c_i):K]$ conjugates of $c_i$. So one forbidden value of the
+coordinate $i$ excludes a fraction at most $1/[K(c_i):K]$ of them. If
+every $[K(c_i):K]$ exceeded $A(B)$, an admissible row would remain at
+every step, and we could choose $s$ rows. This is impossible.
+
+For the last assertion note that $h(c)\le\log2+d\kk(c)$
+by~\eqref{eq:heightbound} and $|h(z)-\Hd_{g_k}(z)|\le C_{g_k}/(d_k-1)$.
+Hence the coordinates in question have bounded Weil height and
+absolute degree at most $[K:\Q]A(B)$. They lie in a finite computable
+set, obtained by listing integer polynomials whose coefficients are
+bounded through the Mahler measure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zp}]
+Part 1 and part 3 follow from Propositions~\ref{prop:cover}
+and~\ref{prop:recursion}, with $F$ given by~\eqref{eq:recursion}.
+Part 2 follows from Propositions~\ref{prop:located}
+and~\ref{prop:listing}, with membership decided by
+Lemma~\ref{lem:decidable}. For sets $\{h^*\le\eta(B)\}$ the decidability is
+supplied by Remark~\ref{rem:theta}, which replaces $\eta(B)$ by a computable
+$\theta\in[\eta(B)/2,\eta(B)]$. For the standard choice the sets are
+$\{h^*=0\}$.
+\end{proof}
+
+The recursive function $F$ is not given by a formula. It is built
+from $A(B)$, which in turn comes from the search of Lemma~\ref{lem:cut}, a
+terminating procedure whose output we cannot bound in advance.
+
+We now identify the special flats on the dynamical block. For a subvariety of
+$\AG^b$ write $\varphi=(g_1,\ldots,g_b)$. An irreducible closed $V\subset\AG^b$ is
+\emph{preperiodic} if the closures of $\varphi^{M+P}(V)$ and $\varphi^M(V)$
+agree for some $M\ge0$, $P\ge1$.
+
+\begin{lemma}\label{lem:prep}
+Let $g_1,\ldots,g_b$ be nonexceptional and pairwise unrelated. An irreducible closed subvariety of
+$\AG^b$ is preperiodic under $\varphi$ if and only if it is a special flat for the
+standard choice.
+\end{lemma}
+
+\begin{proof}
+A special flat is a product of points $y_k=e_k$ with $e_k\in\Prep(g_k)$ for
+$k\in J$ and free lines for $k\notin J$. Since each $g_k$ is surjective on
+$\AG^1$, $\varphi^N$ maps it onto the flat with $y_k=g_k^N(e_k)$. These flats
+repeat, so it is preperiodic.
+
+Conversely let $V$ be preperiodic. A coordinate $y_k$ that is constant on $V$,
+equal to $p$, satisfies $g_k^{M+P}(p)=g_k^M(p)$, so $p\in\Prep(g_k)$. Let $L$
+be the flat of all constant coordinates of $V$. It is a special flat and
+$V\subset L$, so we must show that $V=L$. Let $J$ be the set of nonconstant
+coordinates and $V'\subset\AG^J$ the image of $V$, which is irreducible and
+preperiodic under $(g_k)_{k\in J}$ with $\dim V'=\dim V$. It suffices to show
+$V'=\AG^J$. The closure $\overline{V'}$ in $(\PP^1)^J$ is preperiodic, since the
+map is projective and fixes infinity. Ghioca, Nguyen and
+Ye~\cite[Theorem 1.3]{GNY2} give a finite set of pairs $(i,j)$ in $J$, with
+$i=j$ allowed, and curves $C_{ij}\subset\PP^1\times\PP^1$ preperiodic under
+$(g_i,g_j)$, such that $\overline{V'}$ is an irreducible component of
+$\bigcap\pi_{ij}^{-1}(C_{ij})$. Replace each $C_{ij}$ by the component
+containing the image of $\overline{V'}$. It is again preperiodic. Since $y_i$
+and $y_j$ are not constant, the image of $V'$ in the $(y_i,y_j)$-plane is
+infinite and contained in $C_{ij}$. If $i=j$ the image lies in the diagonal, so
+$C_{ii}$ is the diagonal and imposes no condition. Suppose $i\ne j$. Then
+$C_{ij}$ projects onto both factors. Some image of $C_{ij}$ under an
+iterate of $(g_i,g_j)$ is a periodic curve, of period $P$ say, and if $s$ is
+the degree of $(g_i^P,g_j^P)$ on it, comparing degrees of the two projections
+gives $s=d_i^P=d_j^P$. Hence the affine part of $C_{ij}$ is an irreducible
+curve preperiodic under $(g_i^P,g_j^P)$ and projecting onto both factors, with
+$d_i^P=d_j^P$, which unrelatedness excludes. So there are no pairs with
+$i\ne j$, the intersection is all of $(\PP^1)^J$, and $V'=\AG^J$. Hence
+$V=L$.
+\end{proof}
+
+Thus Theorem~\ref{thm:zp} bounds the intersections of $Y$ with actual
+preperiodic subvarieties of excessive codimension, on the dynamical block.
+
+\begin{remark}\label{rem:projective}
+The dynamical version extends to locally closed subsets of $(\PP^1)^b$
+with Segre degree, since infinity is fixed by each $g_k$. For an
+irreducible input in a face at infinity delete those coordinates.
+Otherwise pass to the affine part, and treat optima in a face by the
+component argument of Proposition~\ref{prop:recursion} inside the
+face. Each face is cut out by linear equations in Segre coordinates.
+In the affine chart the ordinary degree is at most the Segre degree,
+by projection to $1,x_1,\ldots,x_b$. Conversely the Segre degree of a
+closure of dimension $s$ is at most $b^s$ times the affine degree, by
+cutting with $s$ general Segre hyperplanes. An optimum meeting the
+affine chart restricts to an optimum there. Induction on $b$ gives
+recursive bounds and the listing. At positive thresholds one also
+allows infinity among the constants.
+\end{remark}
+
+\begin{remark}\label{rem:qualitative}
+On the dynamical block alone a weaker, qualitative form of
+Theorem~\ref{thm:zp} follows from the uniform theorems of~\cite{DMhigher,JY}.
+In the unrelated case a component of the closure of the preperiodic points of a
+variety is a coordinate flat, by the pair classification~\cite[Theorem
+1.1(2)]{GNY2}. Apply DeMarco--Mavraki~\cite[Theorem 1.6]{DMhigher}, or
+Ji--Yap~\cite[Theorem 1.4]{JY} in common degree, to the components of the
+projective closure of the zero set of the polynomial in
+Lemma~\ref{lem:projection}. Components with a constant coordinate are treated
+directly. This bounds the number of coordinate hyperplanes needed to cover its
+preperiodic points. Then Proposition~\ref{prop:recursion} gives a bound for the
+optima of every defect, at height zero, without an algorithm. In common degree
+the quantitative fundamental inequality of Mavraki and Yap~\cite[Theorems 1.1
+and 4.11]{MY}, in the form of Corollary 8.6 of~\cite{JY}, gives an explicit cut
+once a positive lower bound for the canonical height of the variety is known.
+We know no way to obtain such a bound from the degree alone. So on the
+dynamical block what is new is the computability, the listing and the case of
+unequal degrees. The parameter height is not covered by these theorems.
+\end{remark}
+\section{Counting maximal special flats of sparse equations}\label{sec:sparsecount}
+
+In this section $b=0$. The tests now have a bounded number of terms but
+unbounded degree. Instead of the effective cut we use the sparse criterion,
+Theorem~\ref{thm:sparse}.
+
+\subsection{An incidence lemma}
+Let $S\subset\AG^n$ be a special flat. In each free block choose one of
+its coordinates as the free variable, giving $t_1,\ldots,t_v$. Let
+$S^\circ\subset S$ be the open subset on which the $t_i$ are nonzero, lie
+in distinct $G$-orbits, and lie outside the $G$-orbits of the nonzero
+constant coordinates of $S$. Its complement lies in at most
+\[
+     h_n'=n+|G|\Big(\binom n2+n^2\Big)
+\]
+proper special hyperplanes of $S$. A \emph{sparse test on $S$ with at
+most $r$ terms} is a complex linear combination $P$ of at most $r$
+products of integral powers of the functions $x_i$ and $x_i-x_j$,
+restricted to $S$. We require that no factor vanishes identically on
+$S$ and that $P\ne0$ in $\C(S)$. Every factor is then nonzero on
+$S^\circ$.
+
+\begin{lemma}\label{lem:incidence}
+Let $n\ge1$ and $r\ge2$. There are computable $\eta>0$ and $A_1\ge1$,
+depending on $d,n,r$, with the following property. Let $S$ be a
+special flat in $\AG^n$, let $P$ be a sparse test on $S$ with at most
+$r$ terms, and let $\Sigma_0\ni0$ be $G$-stable and contained in
+$\{\kk\le\eta\}$. Then the zeros of $P$ in $S^\circ$ with all
+coordinates in $\Sigma_0$ lie on at most $A_1$ hyperplanes $t_i=e$ with
+$e\in\Sigma_0$. The number $A_1$ does not depend on the coefficients, the
+exponents or the constants of $S$.
+\end{lemma}
+
+\begin{proof}
+Let $D_*$ be the maximum of $D(d,k,r')$ over $2\le k\le1+n+nr$ and
+$2\le r'\le r!$. Let $\eta$ be at most $1/(2d)$ and at most the
+corresponding allowances $\eps(d,k,r')$. If $\kk(c)\le1/(2d)$ then
+$h(c)\le\log2+\tfrac12<\log4$ by~\eqref{eq:heightbound}. A parameter of
+relative degree at most $D_*$ over $\Q(G)$ has absolute degree
+$j\le D_*[\Q(G):\Q]$. The coefficients of its primitive minimal
+polynomial are bounded by $2^je^{jh(c)}<8^j$. Let $\mathcal L$ be the
+finite computable set of such parameters. Cover the zeros having some
+free variable in $\mathcal L$ by at most $n|\mathcal L|$ hyperplanes.
+Call the other zeros in question \emph{hits}.
+
+Choose among the products a basis $P_1,\ldots,P_s$ of their span in
+$\C(S)$, with $s\le r$. If $s=1$, then $P$ is a nonzero multiple of
+$P_1$, which does not vanish on $S^\circ$. Let $s\ge2$, and suppose that
+$w^{(1)},\ldots,w^{(s)}$ are hits whose sets of free $G$-orbits are
+pairwise disjoint. Since $P$ is a nontrivial combination of the $P_j$
+vanishing at all of them, $\det(P_j(w^{(k)}))=0$. Expand this
+determinant in the original coordinates of the rows. List the constants
+of $S$ once, identify equal entries, and adjoin $0$ to write powers of
+$x_i$ as powers of differences. The result is a sum of at most $s!$
+products of powers of differences of at most $1+n+ns$ distinct
+parameters, with coefficients $\pm1$. All its factors are nonzero, and
+all parameters satisfy $\kk\le\eta$.
+
+Apply the sparse criterion over $K=\Q$, choosing each free
+representative among the original coordinates of its block. Every free
+orbit has relative degree greater than $D_*$, so it is replaced by an
+independent variable. The free orbits of different rows are disjoint,
+so the rows receive independent variables. Some constant orbits may
+also be freed. Specialize those variables back to their values. This
+keeps all factors nonzero, since the values preserve every distinctness
+used in the products. We obtain $\det(P_j(T^{(k)}))=0$ for independent
+generic points $T^{(1)},\ldots,T^{(s)}$ of $S$. But the $P_j$ are
+linearly independent, so their evaluation vectors on $S^\circ$ span
+$\C^s$ and the determinant is not identically zero. This contradiction
+shows that a maximal set of hits with pairwise disjoint free orbits has
+at most $s-1$ members. Every other hit has a free variable in the
+$G$-orbit of one of their at most $n(s-1)$ entries. Hence
+\[
+      A_1=n|\mathcal L|+n^2(r-1)|G|
+\]
+hyperplanes suffice. If $S$ is a point there are no zeros.
+\end{proof}
+
+To locate the zeros we apply the criterion to a single zero. Let the
+coefficients of $P$ and the constants of $S$ lie in a number field $K$
+containing $G$. If every free variable of a zero had relative degree
+greater than $D_*$ over $K$, the criterion would make $P$ vanish
+identically on $S$. Hence every zero has a free variable in the finite
+computable set of parameters of height less than $\log4$ and absolute
+degree at most $[K:\Q]D_*$. This set may be larger than $A_1$.
+
+\subsection{Proof of Theorem~\ref{thm:sparsecount}}
+Let $\eta(d,n,r)$ and $A_1$ be as in Lemma~\ref{lem:incidence}. We build a
+tree of special flats meeting $U_n$, starting with $\AG^n$. On a
+special flat $S$ meeting $U_n$ no function $x_i$ or $x_i-x_j$ vanishes
+identically. So every equation restricts to $S$ as a rational
+function. If all equations vanish identically on $S$, the flat is
+contained in the set of equations. We retain it and stop. Otherwise
+choose an equation that does not vanish identically. It is a sparse
+test on $S$ with at most $r$ terms.
+
+We claim that every special flat $S'\subsetneq S$ contained in the set
+of equations lies in one of at most $h_n'+A_1$ proper special hyperplanes
+of $S$. Enlarge $\Sigma_0$ to $\Sigma_0\cup\pc$ for this step. It is
+still $G$-stable and of small height, and it is infinite. Its points
+are dense in $S'\cap U_n$, by the parametrization of $S'$ by its free
+variables. These points are zeros of the chosen equation. Those in
+$S^\circ$ lie on the hyperplanes of Lemma~\ref{lem:incidence}, and the
+others lie on the $h_n'$ hyperplanes containing $S\setminus S^\circ$.
+By irreducibility $S'$ lies in one of them. If it lies in $t_i=e$, then
+$t_i$ is constant on $S'$, so $e\in\Sigma_0$ since $S'$ is special for
+$\Sigma_0$. Discard the hyperplanes with $e\notin\Sigma_0$ and those not
+meeting $U_n$. This proves the claim.
+
+Recurse into each remaining hyperplane. The depth is at most $n$, so at
+most $(1+h_n'+A_1)^n$ flats are retained. A maximal contained flat $S'$
+lies in a retained flat $S$ with $S'\subseteq S$, by the claim. Since $S$
+is contained, $S'=S$. This gives the bound
+$N(d,n,r)=(1+h_n'+A_1)^n$, for any set of equations.
+
+For a finite set of equations with algebraic coefficients the same tree
+is computable. Whether an equation vanishes identically on a flat is
+decidable. Replace the hyperplanes of Lemma~\ref{lem:incidence} by the
+hyperplanes $t_i=e$ for all $i$ and all $e$ in the finite set located
+above, with $e\in\Sigma_0$. This set also contains the free variable of
+every zero in $\Sigma_0\cup\pc$. Finally keep the maximal retained
+flats.
+
+Let a single equation be given and let $Y$ be its zero set on $U_n$.
+If the equation vanishes identically on $U_n$, then $Y=U_n$ has defect
+zero and no proper optima. Otherwise
+every component of $Y$ has codimension one, hence defect at most one.
+Let $Z$ be optimal in $Y$ and strictly contained in a component. Then
+$\delta(Z)=0$. So $Z$ is open in $\cl Z\cap U_n$, and being closed in
+$U_n$ it equals $\cl Z\cap U_n$. Thus $\cl Z$ is contained in the
+equation. If a strictly larger special flat were contained, it would
+give a competitor of defect zero. Hence $\cl Z$ is maximal.
+\qed
+
+\subsection{Two equations}
+The last assertion of Theorem~\ref{thm:sparsecount} fails for systems. The
+following curve is defined by two equations with at most four terms
+each.
+
+\begin{example}\label{ex:twoeq}
+Let $d=2$, so $G$ is trivial, and let $N\ge2$ be even. In $\AG^3$
+consider the curve
+\[
+         y=x^N,\qquad z=x^{N+1}+x-2 .
+\]
+Its intersection with $U_3$ is irreducible. No coordinate is constant
+and no two coordinates agree on it, so its defect is two. Let $x$ be a
+root of $x^N=-1$. Then $y=-1$ and $z=-2$. The three entries are distinct
+and nonzero, since $x$ is not real. Both $-1$ and $-2$ are PCF for
+$z^2+c$. So the special closure of this point lies in the line
+$y=-1,z=-2$, and its defect is at most one. The only larger irreducible
+subset is the curve, of defect two. Hence all $N$ points are optimal.
+Let $N$ be a power of two. Then every root is a primitive $2N$-th root
+of unity and has the conjugate $e^{\pi i/N}$. This conjugate tends to
+$1$, which escapes for $z^2+c$, so it escapes for large $N$. Since the
+set of PCF parameters is Galois stable, no root is PCF for large $N$.
+The $N$ points then have defect exactly one.
+\end{example}
+
+So the number of proper optima of positive defect of an irreducible
+curve is not bounded by the number of variables and terms of a system
+of two equations. Theorem~\ref{thm:sparsecount} still bounds the maximal
+special flats of such a system. Theorem~\ref{thm:zp} bounds all
+optima in terms of the degree, here $N+1$.
+
+\section{Consequences and an example}\label{sec:consequences}
+
+We prove the two corollaries of the introduction from Theorem~\ref{thm:zp} and
+give a worked example with one parameter coordinate and two dynamical
+coordinates.
+
+\subsection{Plane curves}
+\begin{proof}[Proof of Corollary~\ref{cor:dm}]
+Take $a=2$, $b=0$ and the standard choice. The special flats of $\AG^2$ are the
+whole plane, the lines $x=c$, $y=c$ with $c\in\pc$, the lines $y=\xi x$ with
+$\xi\in G$, and the points of $\pc^2$. Let $Y\subset\C^2$ be a curve of degree at
+most $B$ none of whose components is one of these lines. Each irreducible
+component of $Y$ lies in no proper special flat, so its special closure is
+$\AG^2$ and its defect is $2-1=1$. Let $p\in Y\cap\pc^2$. The point $\{p\}$ is a
+special flat, so $\delta(\{p\})=0$. The irreducible closed subsets of $Y$
+strictly containing $\{p\}$ are the components of $Y$ through $p$, and these
+have defect $1>0$. Hence $\{p\}$ is optimal in $Y$. By part~1 of
+Theorem~\ref{thm:zp} the sum of the degrees of the optima is at most $F(B)$.
+Each point has degree one, so $\#(Y\cap\pc^2)\le F(B)$, and $M(d,B)=F(B)$ works.
+Here $F$ is computed from $d$, $a=2$ and $b=0$ alone.
+\end{proof}
+
+DeMarco and Mavraki~\cite[Theorem 1.3]{DM} obtain a constant $M(2)$ for quadratic
+PCF pairs by a compactness argument and give no formula for it. The corollary
+gives a recursive function of the degree in every degree $d$ of the polynomial
+family. It is also uniform over curves with complex coefficients.
+
+\subsection{Preperiodic subvarieties of a product}
+\begin{proof}[Proof of Corollary~\ref{cor:gn}]
+Take $a=0$, $b=n$ and the standard choice. By Lemma~\ref{lem:prep} the proper
+irreducible preperiodic subvarieties of $\AG^n$ are exactly the proper special
+flats. Let $X$ be irreducible of dimension $m$ and degree at most $B$. If $X$ lies
+in a proper special flat, then it lies in a proper irreducible preperiodic
+subvariety. Otherwise part~3 of Theorem~\ref{thm:zp} applies. An irreducible
+preperiodic subvariety $T$ of codimension at least $m+1$ is a special flat with
+$\dim T+\dim X\le n-1<n$. So the union of the sets $X\cap T$ lies in a proper
+Zariski closed subset of $X$ of degree at most $F_\varphi(B)=F(B)$.
+
+For the last assertion, suppose $X\cap\mathrm{Prep}[m+1]$ is Zariski dense in $X$.
+Its points lie in the union of the sets $X\cap T$ with $T$ of codimension $m+1$.
+This union is contained in a proper closed subset unless $X$ lies in a proper
+special flat. Hence $X$ lies in a proper irreducible preperiodic subvariety.
+\end{proof}
+
+Ghioca and Nguyen state their conjecture for disintegrated polynomials of a
+common degree over $\Qbar$. Corollary~\ref{cor:gn} treats monic integral
+polynomials of a common degree, and it gives the bound in terms of the degree
+of $X$. Theorem~\ref{thm:zp} itself does not need the degrees to agree.
+The monic integral hypothesis is used where the models at finite places are
+standard, in Lemma~\ref{lem:den} and in the metrics of Section~\ref{sec:small}.
+We do not know whether it can be removed. Unrelatedness is a hypothesis on the
+input and is not decided by our method. It holds for pairwise multiplicatively
+independent degrees, as in the example below. For a common degree it excludes
+the diagonal and every other correspondence discussed in
+Section~\ref{sec:scope}.
+
+\subsection{An example with both kinds of coordinate}
+\begin{example}\label{ex:worked}
+Let $d=2$, so that $G$ is trivial, and take one parameter coordinate $x$ and two
+dynamical coordinates $y_1,y_2$. Let
+\[
+   g_1(X)=X^2-X,\qquad g_2(X)=X^3+6 .
+\]
+Both are monic with integer coefficients. They are nonexceptional. Indeed
+$g_2$ has the critical point $0$ escaping to infinity, and $g_1$ is conjugate
+to $w^2-3/4$, while a quadratic polynomial is exceptional only if it is
+conjugate to $w^2$ or $w^2-2$. Their degrees $2$ and $3$ are
+multiplicatively independent. The conjugation of $g_1$ is $u=z-1/2$, and the
+filled Julia sets $K(g_k)$ are the sets of bounded
+orbits. Let
+\[
+   Y=\{(t,\,t+4,\,-t-7):t\in\C\}\subset\AG^3 ,
+\]
+a line of degree one, with coordinates $(x,y_1,y_2)$. No coordinate is constant
+on $Y$ and $Y$ lies in no proper special flat. So $\cl Y=\AG^3$ and
+$\delta(Y)=2$.
+
+\emph{The optima are $Y$ and exactly two points.} They are
+\[
+   p_0=(-2,\,2,\,-5),\qquad p_1=(-5,\,-1,\,-2).
+\]
+Three elementary bounds do the work. First $M_2\subset\{|c|\le2\}$, and
+$M_2\cap\{|c|=2\}=\{-2\}$. Indeed let $|c|=2$ and $c\ne-2$. Then $|c+1|>1$, since
+$|c+1|=1$ with $|c|=2$ forces $c=-2$. So $|P_2(c)|=|c||c+1|>2$ and the orbit
+escapes, because $|z|>2\ge|c|$ gives $|z^2+c|\ge|z|^2-2>|z|$. In particular
+$\Re c\ge-2$ on $M_2$ with equality only at $c=-2$. Second, put $u=z-1/2$. Then
+$g_1(z)-1/2=u^2-3/4$, and $|u|>3/2$ implies $|u^2-3/4|\ge|u|^2-3/4>|u|$, so the
+orbit escapes. If $|u|=3/2$ and the orbit is bounded, the same inequality is an
+equality, so $u^2>0$ and $u=\pm3/2$. Hence $K(g_1)\subset\{|z-1/2|\le3/2\}$, which
+gives $-1\le\Re z\le2$ on $K(g_1)$ with equality only at $z=2$ and $z=-1$. Third,
+$|z|>2$ gives $|z^3+6|\ge|z|^3-6>|z|$, so $K(g_2)\subset\{|z|\le2\}$ and
+$\Re z\ge-2$ on $K(g_2)$ with equality only at $z=-2$. Preperiodic points lie in
+the filled Julia sets, and in the parameter case in $M_2$.
+
+The special closure of a point $p\in Y$ is cut out by its special coordinates.
+There are three possible pairs. For the pair $(x,y_1)$, $x\in\pc$ and
+$y_1=x+4\in\Prep(g_1)$ give $\Re y_1\ge2$ and $\Re y_1\le2$. Equality holds in
+both, so $x=-2$ and $y_1=2$. For the pair $(y_1,y_2)$, $y_2=-3-y_1$ with
+$\Re y_2\ge-2$ gives $\Re y_1\le-1$, and $\Re y_1\ge-1$ on $K(g_1)$. So
+$y_1=-1$ and $y_2=-2$. For the pair $(x,y_2)$ we have $|y_2|=|x+7|\ge5>2$ for
+$|x|\le2$, so there is none. Now $-2\in\pc$, with orbit $0\mapsto-2\mapsto2\mapsto2$.
+The points $2$ and $-1$ map to the fixed point $2$ of $g_1$, and $-2$ is fixed
+by $g_2$. So $p_0$ and $p_1$ have two special coordinates each. Their third
+coordinates $-5$ do not lie in $\pc$ or $\Prep(g_2)$, since $|-5|>2$ in both
+cases. So $\delta(\{p_0\})=\delta(\{p_1\})=1$, and the only irreducible closed
+subset of $Y$ strictly containing either is $Y$, of defect $2>1$. They are
+optimal. A point of $Y$ with exactly one special coordinate has defect $2$, equal
+to that of $Y$, so it is not optimal. A point with none has defect $3$. No point
+of $Y$ has three special coordinates.
+
+The sum of the degrees of the optima is $3$, so $F(1)\ge3$. These are the
+optima that the algorithm of part 2 of Theorem~\ref{thm:zp} returns for the
+input $Y$. The optimum $Y$ itself and both points have positive defect, so none
+is a special point. The point $p_0$ has one parameter and one dynamical special
+coordinate, and the point $p_1$ has two dynamical ones. The case of $p_0$ uses
+the mixed rigidity of Theorem~\ref{thm:mixed}.
+\end{example}
+
+\section{Scope}\label{sec:scope}
+
+\subsection{Related maps}
+The unrelatedness hypothesis cannot simply be dropped from the definitions.
+Take two copies of $g(X)=X^2+1$. The diagonal is invariant under $(g,g)$, and
+the curve $y=-x$ maps onto it, since $g$ is even. Both are irreducible
+preperiodic curves. Their affine intersection is the single point $(0,0)$. It
+is not preperiodic, because the orbit of $0$ under $g$ escapes. So no smallest
+preperiodic subvariety contains $(0,0)$, and the special closure is not defined.
+Passing to $(\PP^1)^2$ adds the point at infinity to the intersection and does
+not change this. Moreover the graphs $y=g^N(x)$ are invariant curves of degree
+$2^N$.
+
+Our proof fails at two places for related maps. Deleting a coordinate with the
+equation $y=g^N(x)$ raises the degree without bound. And in the proof of
+Proposition~\ref{prop:cover} an equation of kind (iii) can hold inside one row,
+before any other row is chosen. Neither disjoint rows nor conjugation can avoid
+an equation that the tuple itself satisfies. The example refutes neither the
+dynamical Pink--Zilber conjecture of Ghioca and Nguyen~\cite[Conjecture
+1.1]{GN}, which is stated in terms of codimension, nor a formulation with
+another closure operation. For a fixed pair of nonspecial maps
+Pakovich~\cite[Theorem 1.1]{Pakovich} shows that one iterate fixes all
+dominating periodic curves. A bound on periods does not bound their degrees.
+The deposits of Goel~\cite{GoelPakovich} bear on this case. We do not use them.
+
+\subsection{Exceptional maps}
+For exceptional maps the problem becomes one about algebraic groups. On
+$\mathbb G_m$ the power maps act as endomorphisms, and the signed Chebyshev maps
+are their images under $z\mapsto z+z^{-1}$. Preperiodic points correspond to
+torsion points. The torus $\mathbb G_m^r$ and the split families of elliptic
+curves times tori are mixed Shimura varieties. The December theorems
+of~\cite{OpenAIZP,AAC,Sutherland} concern such varieties. They say nothing
+about nonexceptional polynomials or the PCF locus, and a mixed list with one
+nonexceptional factor does not reduce to them, because projecting away that
+factor need not lower the dimension. On a parameter line the special points are
+not torsion points of any group structure. For instance $-2$ is PCF for $z^2+c$
+and is not a root of unity. We use none of these results in the proofs.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.1 Sol,
+GPT-6.2 Sol and GPT-6.2 Astra from OpenAI in Codex.
+
+\clearpage
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AAC}
+Levent Alp{\"o}ge, {Anonymous}, and {Claude}, \emph{Lean statements
+  {ZilberPinkConjecture} and {ZilberPinkHeights}},
+  \url{https://alpo.ge/statements_only.tar.gz}, 2026.
+
+\bibitem{AEF}
+Vahagn Aslanyan, Sebastian Eterovi{\'c}, and Guy Fowler, \emph{Multiplicative
+  relations among differences of singular moduli}, Ann. Sc. Norm. Super. Pisa
+  Cl. Sci. (5), published online, 2024,
+  \href{https://arxiv.org/abs/2308.12244v2}{arXiv:2308.12244v2}.
+
+\bibitem{BD}
+Matthew Baker and Laura {DeMarco}, \emph{Preperiodic points and unlikely
+  intersections}, Duke Math. J. \textbf{159} (2011), no.~1, 1--29.
+
+\bibitem{BDspecial}
+\bysame, \emph{Special curves and postcritically finite polynomials}, Forum
+  Math. Pi \textbf{1} (2013), e3.
+
+\bibitem{BarroeroDill}
+Fabrizio Barroero and Gabriel~A. Dill, \emph{Distinguished categories and the
+  {Zilber--Pink} conjecture}, Amer. J. Math. \textbf{147} (2025), no.~3,
+  715--778.
+
+\bibitem{BIJL}
+Robert Benedetto, Patrick Ingram, Rafe Jones, and Alon Levy, \emph{Attracting
+  cycles in {$p$}-adic dynamics and height bounds for postcritically finite
+  maps}, Duke Math. J. \textbf{163} (2014), no.~13, 2325--2356.
+
+\bibitem{BOSS}
+Attila B{\'e}rczes, Alina Ostafe, Igor~E. Shparlinski, and Joseph~H. Silverman,
+  \emph{Multiplicative dependence among iterated values of rational functions
+  modulo finitely generated groups}, Int. Math. Res. Not. IMRN \textbf{2021}
+  (2021), no.~12, 9045--9082.
+
+\bibitem{BHK}
+Yuri Bilu, Philipp Habegger, and Lars K{\"u}hne, \emph{No singular modulus is a
+  unit}, Int. Math. Res. Not. IMRN \textbf{2020} (2020), no.~24, 10005--10041.
+
+\bibitem{BMZ}
+Enrico Bombieri, David Masser, and Umberto Zannier, \emph{Intersecting a curve
+  with algebraic subgroups of multiplicative groups}, Int. Math. Res. Not.
+  \textbf{1999} (1999), no.~20, 1119--1140.
+
+\bibitem{BEK}
+Xavier Buff, Adam~L. Epstein, and Sarah Koch, \emph{Rational maps with a
+  preperiodic critical point},
+  \href{https://websites.umich.edu/~kochsc/Misiurewicz.pdf}{Author manuscript},
+  2018, Section 3, Lemma 27. Also
+  \href{https://arxiv.org/abs/1806.11221v2}{arXiv:1806.11221v2}.
+
+\bibitem{BK}
+Xavier Buff and Sarah Koch, \emph{Totally real points in the {Mandelbrot} set},
+  \href{https://arxiv.org/abs/2211.15725v1}{arXiv:2211.15725v1}, 2022.
+
+\bibitem{ConwayJones}
+John~H. Conway and Alan~J. Jones, \emph{Trigonometric diophantine equations (on
+  vanishing sums of roots of unity)}, Acta Arith. \textbf{30} (1976), no.~3,
+  229--240.
+
+\bibitem{DM}
+Laura {DeMarco} and Niki~Myrto Mavraki, \emph{Geometry of {PCF} parameters in
+  spaces of quadratic polynomials}, Algebra Number Theory \textbf{19} (2025),
+  2163--2183, numbering of the
+  \href{https://people.math.harvard.edu/~demarco/PCF_Mandelbrot.pdf}{author
+  version}.
+
+\bibitem{DMhigher}
+\bysame, \emph{Dynamical relations on {$\mathbb{P}^1$}, higher bifurcations,
+  and arithmetic bigness},
+  \href{https://arxiv.org/abs/2610.40147v2}{arXiv:2610.40147v2}, 2026.
+
+\bibitem{DMY}
+Laura {DeMarco}, Niki~Myrto Mavraki, and Hexi Ye, \emph{Bounded geometry for
+  {PCF}-special subvarieties},
+  \href{https://arxiv.org/abs/2405.17343}{arXiv:2405.17343}, 2024.
+
+\bibitem{EMS}
+Dominik Eberlein, Sabyasachi Mukherjee, and Dierk Schleicher, \emph{Rational
+  parameter rays of the {Multibrot} sets},
+  \href{https://arxiv.org/abs/1410.6729}{arXiv:1410.6729}, 2015.
+
+\bibitem{Evertse}
+Jan-Hendrik Evertse, \emph{The number of solutions of linear equations in roots
+  of unity}, Acta Arith. \textbf{89} (1999), no.~1, 45--51.
+
+\bibitem{FGcubic}
+Charles Favre and Thomas Gauthier, \emph{Classification of special curves in
+  the space of cubic polynomials},
+  \href{https://arxiv.org/abs/1603.05126}{arXiv:1603.05126}, 2016.
+
+\bibitem{FG}
+\bysame, \emph{The arithmetic of polynomial dynamical pairs},
+  \href{https://arxiv.org/abs/2004.13801}{arXiv:2004.13801}, 2020.
+
+\bibitem{Fowler}
+Guy Fowler, \emph{Multiplicative independence of modular functions}, J.
+  Th\'eor. Nombres Bordeaux \textbf{33} (2021), no.~2, 459--509.
+
+\bibitem{GT}
+Thomas Gauthier and Johan Taflin, \emph{Sparsity and uniformity in dynamical
+  {Manin--Mumford} problems},
+  \href{https://arxiv.org/abs/2610.15169v1}{arXiv:2610.15169v1}, 2026.
+
+\bibitem{GKN}
+Dragos Ghioca, Holly Krieger, and Khoa Nguyen, \emph{A case of the dynamical
+  {Andr\'e--Oort} conjecture},
+  \href{https://arxiv.org/abs/1404.6011}{arXiv:1404.6011}, 2014.
+
+\bibitem{GKNY}
+Dragos Ghioca, Holly Krieger, Khoa Nguyen, and Hexi Ye, \emph{The dynamical
+  {Andr\'e--Oort} conjecture: unicritical polynomials},
+  \href{https://arxiv.org/abs/1505.01447}{arXiv:1505.01447}, 2015.
+
+\bibitem{GNanomalous}
+Dragos Ghioca and Khoa~D. Nguyen, \emph{Dynamical anomalous subvarieties:
+  structure and bounded height theorems}, Adv. Math. \textbf{288} (2016),
+  1433--1462.
+
+\bibitem{GNY2}
+Dragos Ghioca, Khoa~D. Nguyen, and Hexi Ye, \emph{The dynamical
+  {Manin--Mumford} conjecture and the dynamical {Bogomolov} conjecture for
+  endomorphisms of {$(\mathbb P^1)^n$}}, Compos. Math. \textbf{154} (2018),
+  no.~7, 1441--1472, numbering of
+  \href{https://arxiv.org/abs/1705.04873v1}{arXiv:1705.04873v1}.
+
+\bibitem{GNY1}
+\bysame, \emph{The dynamical {Manin--Mumford} conjecture and the dynamical
+  {Bogomolov} conjecture for split rational maps}, J. Eur. Math. Soc. (JEMS)
+  \textbf{21} (2019), no.~5, 1571--1594, numbering of
+  \href{https://arxiv.org/abs/1511.06081v2}{arXiv:1511.06081v2}.
+
+\bibitem{GN}
+Dragos Ghioca and Khoa~Dang Nguyen, \emph{A dynamical variant of the
+  {Pink--Zilber} conjecture}, Algebra Number Theory \textbf{12} (2018), no.~7,
+  1749--1771.
+
+\bibitem{Goel}
+Dave Goel, \emph{The {Baker--DeMarco} (2013) dynamical {Andr\'e--Oort}
+  conjecture proved in every dimension},
+  \href{https://hexagonmath.org/pdf/2612.02814}{Hexagon 2612.02814v1}, 2026.
+
+\bibitem{GoelPakovich}
+\bysame, \emph{{Pakovich's} conjecture solved: two chaotic maps whose orbits
+  keep meeting share a common iterate},
+  \href{https://hexagonmath.org/pdf/2612.03303}{Hexagon 2612.03303v1}, 2026.
+
+\bibitem{Habegger}
+Philipp Habegger, \emph{Singular moduli that are algebraic units}, Algebra
+  Number Theory \textbf{9} (2015), no.~7, 1515--1524.
+
+\bibitem{Heintz}
+Joos Heintz, \emph{Definability and fast quantifier elimination in
+  algebraically closed fields}, Theoret. Comput. Sci. \textbf{24} (1983),
+  no.~3, 239--277.
+
+\bibitem{Ingram}
+Patrick Ingram, \emph{A finiteness result for post-critically finite
+  polynomials}, Int. Math. Res. Not. IMRN \textbf{2012} (2012), no.~3,
+  524--543.
+
+\bibitem{IM}
+Patrick Ingram and Jorge Mello, \emph{Postcritically finite polynomials over
+  cyclotomic closures of number fields},
+  \href{https://arxiv.org/abs/2610.15257v1}{arXiv:2610.15257v1}, 2026.
+
+\bibitem{JY}
+Zhuchao Ji and Jit~Wu Yap, \emph{Non-{Archimedean} rigidity and the uniform
+  dynamical {Manin--Mumford} for {$(\mathbb P^1)^n$}},
+  \href{https://arxiv.org/abs/2610.40152v2}{arXiv:2610.40152v2}, 2026.
+
+\bibitem{Luo}
+Yusheng Luo, \emph{On the inhomogeneity of the {Mandelbrot} set}, Int. Math.
+  Res. Not. IMRN \textbf{2021} (2021), no.~8, 6051--6076.
+
+\bibitem{Mann}
+Henry~B. Mann, \emph{On linear relations between roots of unity}, Mathematika
+  \textbf{12} (1965), 107--117.
+
+\bibitem{MSW}
+Niki~Myrto Mavraki, Harry Schmidt, and Robert Wilms, \emph{Height coincidences
+  in products of the projective line},
+  \href{https://arxiv.org/abs/2208.01597}{arXiv:2208.01597}, 2022.
+
+\bibitem{MY}
+Niki~Myrto Mavraki and Jit~Wu Yap, \emph{A quantitative dynamical {Zhang}
+  fundamental inequality and {Bogomolov}-type problems},
+  \href{https://arxiv.org/abs/2512.07655}{arXiv:2512.07655}, 2025.
+
+\bibitem{MS}
+Alice Medvedev and Thomas Scanlon, \emph{Invariant varieties for polynomial
+  dynamical systems}, Ann. of Math. (2) \textbf{179} (2014), no.~1, 81--177,
+  numbering of \href{https://arxiv.org/abs/0901.2352v3}{arXiv:0901.2352v3}.
+
+\bibitem{MilnorRays}
+John Milnor, \emph{Periodic orbits, external rays and the {Mandelbrot} set: an
+  expository account}, G\'eom\'etrie complexe et syst\`emes dynamiques
+  ({O}rsay, 1995), Ast\'erisque, no. 261, Soci\'et\'e Math\'ematique de France,
+  2000, Preprint \href{https://arxiv.org/abs/math/9905169}{arXiv:math/9905169},
+  pp.~277--333.
+
+\bibitem{NP}
+Chatchai Noytaptim and Clayton Petsche, \emph{Totally real algebraic integers
+  in short intervals, {Jacobi} polynomials, and unicritical families in
+  arithmetic dynamics},
+  \href{https://arxiv.org/abs/2211.07086v1}{arXiv:2211.07086v1}, 2022.
+
+\bibitem{OpenAIZP}
+{OpenAI}, \emph{Effective {Zilber--Pink} for mixed {Shimura} varieties},
+  Preprint released December 11, 2026, \url{https://github.com/openai/math},
+  2026.
+
+\bibitem{OSSZ}
+Alina Ostafe, Min Sha, Igor~E. Shparlinski, and Umberto Zannier, \emph{On
+  multiplicative dependence of values of rational functions and a
+  generalization of the {Northcott} theorem}, Michigan Math. J. \textbf{68}
+  (2019), no.~2, 385--407.
+
+\bibitem{Pakovich}
+Fedor Pakovich, \emph{Bounds on periods of curves for split rational maps},
+  \href{https://arxiv.org/abs/2611.29437}{arXiv:2611.29437}, 2026.
+
+\bibitem{PT}
+Jonathan Pila and Jacob Tsimerman, \emph{Multiplicative relations among
+  singular moduli}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{17} (2017),
+  no.~4, 1357--1382.
+
+\bibitem{Pink}
+Richard Pink, \emph{A common generalization of the conjectures of
+  {Andr\'e--Oort}, {Manin--Mumford}, and {Mordell--Lang}}, Preprint,
+  \url{https://people.math.ethz.ch/~pink/ftp/AOMMML.pdf}, 2005.
+
+\bibitem{Sano}
+Kaoru Sano, \emph{Postcritically finite unicritical polynomials over {CM}
+  fields}, \href{https://arxiv.org/abs/2611.16354v1}{arXiv:2611.16354v1}, 2026.
+
+\bibitem{Scanlon}
+Thomas Scanlon, \emph{Automatic uniformity}, Int. Math. Res. Not. \textbf{2004}
+  (2004), no.~62, 3317--3326.
+
+\bibitem{Sutherland}
+Andrew~V. Sutherland, \emph{Verification of the {Alp{\"o}ge--Anonymous--Claude}
+  {Lean} proofs: {Zilber--Pink}},
+  \url{https://math.mit.edu/~drew/alpoge-anon-claude/projects/15-zilber-pink/index.html},
+  2026, Dated December 14, 2026.
+
+\bibitem{Stacks}
+{The Stacks Project Authors}, \emph{The {Stacks Project}}, Tags
+  \href{https://stacks.math.columbia.edu/tag/00KD}{00KD},
+  \href{https://stacks.math.columbia.edu/tag/00NH}{00NH} and
+  \href{https://stacks.math.columbia.edu/tag/02II}{02II}, 2026.
+
+\bibitem{Yuan}
+Xinyi Yuan, \emph{{Big line bundles over arithmetic varieties}},
+  \href{https://arxiv.org/abs/math/0612424}{arXiv:math/0612424}, 2012.
+
+\bibitem{YZ}
+Xinyi Yuan and Shou-Wu Zhang, \emph{Adelic line bundles on quasi-projective
+  varieties}, \href{https://arxiv.org/abs/2105.13587}{arXiv:2105.13587}, 2025.
+
+\bibitem{GRZ}
+Geng-Rui Zhang, \emph{A {Bogomolov} property for moduli spaces of polynomials
+  over abelian extensions},
+  \href{https://arxiv.org/abs/2610.06382v2}{arXiv:2610.06382v2}, 2026.
+
+\bibitem{Zhang}
+Shouwu Zhang, \emph{Small points and adelic metrics},
+  \href{https://web.math.princeton.edu/~shouwu/publications/smpoint.pdf}{Author's
+  version}, 1994.
+
+\bibitem{Zilber}
+Boris Zilber, \emph{Exponential sums equations and the {Schanuel} conjecture},
+  J. London Math. Soc. (2) \textbf{65} (2002), no.~1, 27--44.
+
+\end{thebibliography}
+\end{document}

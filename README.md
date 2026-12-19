@@ -1,6 +1,8 @@
-# Irrationality measures for Catalan's constant, ζ(5), dilogarithms and related constants
+# Irrationality, transcendence and arithmetic dynamics
 
-Nine papers on irrationality exponents, with a Lean 4 formalization of the measures of papers 1 to 7. The
+Twelve papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 12 concern
+polynomial dynamics: the Feigenbaum fixed point, postcritically finite parameters and Böttcher coordinates. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
@@ -19,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it.
+independent of it. Papers 10 to 12 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -49,6 +51,48 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 12. Böttcher values
+
+S. Litsey, *A Lindemann-type measure for Böttcher values* (2026): LaTeX source and PDF in
+[`paper-bottcher/`](paper-bottcher/) (`bottcher-measure-hexagon.tex` is the single-file version). This paper has no
+Lean proof. Let `f, g` be monic polynomials of a common degree `d ≥ 2` with algebraic coefficients, neither affinely
+conjugate to a power map or a signed Chebyshev polynomial, and let `w, v` be values of their Böttcher coordinates at
+algebraic points whose orbit pair escapes and is Zariski dense. The paper proves an effective lower bound for
+`|w^m v^n − β|` over integers `m, n` and algebraic `β`, by Mahler's method and an effective escape estimate for orbits
+of split polynomial maps along plane curves. The qualitative statement, multiplicative independence, is due to
+Nguyen and to Xie; the measure is new. The paper extends the measure to `n` values and to maps of different degrees
+with one active degree class. For the inverse coordinates at a common argument it bounds the order of a polynomial
+relation with the optimal exponent, using Zorin's multiplicity estimate. For positive rational powers of a Böttcher
+value it determines the algebraic values of the inverse coordinate and bounds its distance to algebraic numbers.
+The exponents are far from optimal.
+
+### 11. Unicritical parameters: sparse relations, heights and an effective Zilber–Pink theorem
+
+S. Litsey, *Sparse relations, heights and an effective Zilber–Pink theorem for unicritical parameters* (2026): LaTeX
+source and PDF in [`paper-unicritical/`](paper-unicritical/) (`unicritical-parameters-hexagon.tex` is the single-file
+version). This paper has no Lean proof. For quadratic postcritically finite parameters `c`, the differences of any
+`k` of them are multiplicatively independent modulo torsion outside a finite computable set, for every `k`; for
+singular moduli a special curve already occurs at six terms. The paper decides when a sparse sum of products of
+powers of differences of parameters of `z^d + c` with small critical height can vanish, bounds such products from
+below in height, and classifies the subvarieties of a product of parameter lines and dynamical lines that carry a
+generic sequence of small points. These give an effective Zilber–Pink theorem for such products when the dynamical
+lines are unrelated: the total degree of the optimal subvarieties is bounded by a recursive function of the degree,
+and they can be listed. The qualitative statement is easy in this setting; the new content is the computable bound,
+the small-height allowance and the listing. Consequences are a computable form of the DeMarco–Mavraki bound for
+postcritically finite pairs on plane curves in every degree `d`, and the effective unrelated case of a conjecture of
+Ghioca and Nguyen.
+
+### 10. Hypertranscendence of the Feigenbaum fixed point
+
+S. Litsey, *Hypertranscendence of the Feigenbaum fixed point* (2026): LaTeX source and PDF in
+[`paper-hypertranscendence/`](paper-hypertranscendence/) (`feigenbaum-hypertranscendence-hexagon.tex` is the
+single-file version). This paper has no Lean proof. Let `g(x) = f(x²)` be the quadratic Feigenbaum fixed point of
+period-doubling renormalization and `h` the branch of `f⁻¹` with `h(1) = 0`. The paper proves that `f`, `g` and `h`
+satisfy no algebraic differential equation over the rational functions. More generally, all derivatives of
+`f(Q^j z)`, `h(q^j z)` and of their first variations along the unstable direction of renormalization, for `j ∈ ℤ`,
+are algebraically independent over `ℂ(z)`, where `q = g(1)` and `Q = q²`. The paper says nothing about the
+arithmetic of the Feigenbaum constants α and δ, whose irrationality remains open.
 
 ### 9. Reciprocal sums along integer quadratic orbits
 
