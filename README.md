@@ -54,7 +54,7 @@ bound from other work that we know.
 
 ### 12. Böttcher values
 
-S. Litsey, *A Lindemann-type measure for Böttcher values* (2026): LaTeX source and PDF in
+S. Litsey, *A Lindemann-type measure for Böttcher values* (2026, Hexagon 2612.04497): LaTeX source and PDF in
 [`paper-bottcher/`](paper-bottcher/) (`bottcher-measure-hexagon.tex` is the single-file version). This paper has no
 Lean proof. Let `f, g` be monic polynomials of a common degree `d ≥ 2` with algebraic coefficients, neither affinely
 conjugate to a power map or a signed Chebyshev polynomial, and let `w, v` be values of their Böttcher coordinates at
@@ -69,7 +69,7 @@ The exponents are far from optimal.
 
 ### 11. Unicritical parameters: sparse relations, heights and an effective Zilber–Pink theorem
 
-S. Litsey, *Sparse relations, heights and an effective Zilber–Pink theorem for unicritical parameters* (2026): LaTeX
+S. Litsey, *Sparse relations, heights and an effective Zilber–Pink theorem for unicritical parameters* (2026, Hexagon 2612.04496): LaTeX
 source and PDF in [`paper-unicritical/`](paper-unicritical/) (`unicritical-parameters-hexagon.tex` is the single-file
 version). This paper has no Lean proof. For quadratic postcritically finite parameters `c`, the differences of any
 `k` of them are multiplicatively independent modulo torsion outside a finite computable set, for every `k`; for
@@ -85,7 +85,7 @@ Ghioca and Nguyen.
 
 ### 10. Hypertranscendence of the Feigenbaum fixed point
 
-S. Litsey, *Hypertranscendence of the Feigenbaum fixed point* (2026): LaTeX source and PDF in
+S. Litsey, *Hypertranscendence of the Feigenbaum fixed point* (2026, Hexagon 2612.04495): LaTeX source and PDF in
 [`paper-hypertranscendence/`](paper-hypertranscendence/) (`feigenbaum-hypertranscendence-hexagon.tex` is the
 single-file version). This paper has no Lean proof. Let `g(x) = f(x²)` be the quadratic Feigenbaum fixed point of
 period-doubling renormalization and `h` the branch of `f⁻¹` with `h(1) = 0`. The paper proves that `f`, `g` and `h`
