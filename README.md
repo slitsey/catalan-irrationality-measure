@@ -54,7 +54,8 @@ bound from other work that we know.
 
 ### 15. The spectrum of period-doubling renormalization
 
-S. Litsey, *The poles of the resolvent of the Feigenbaum linearization* (2026): LaTeX source and PDF in
+S. Litsey, *The poles of the resolvent of the Feigenbaum linearization* (2026), Hexagon preprint
+[`hexagon:2612.04677`](https://hexagonmath.org/2612.04677): LaTeX source and PDF in
 [`paper-resolvent/`](paper-resolvent/) (`resolvent-poles-hexagon.tex` is the single-file version). This paper has no
 Lean proof. Let `T` be the derivative of the period-doubling renormalization operator at the quadratic Feigenbaum
 fixed point, acting on even functions, and let `R(z) = [(I − zT)^(−1) 1](1)`, the generating function of the numbers
