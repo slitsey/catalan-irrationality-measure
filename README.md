@@ -62,7 +62,7 @@ fixed point, acting on even functions, and let `R(z) = [(I − zT)^(−1) 1](1)`
 `d_m = (T^m 1)(1)`. The paper determines every pole of `R`: all are simple, and they are the reciprocals of the
 expanding eigenvalue `δ`, of the powers `Q^j` of the coordinate eigenvalue, and of one negative eigenvalue `λ_(2l)` for
 each `l ≥ 1`. Every nonzero eigenvalue of `T` is real, algebraically simple and visible in `R`; `λ_m` lies close to
-`q^(m−1)` with explicit relative error, and the residues obey an explicit asymptotic law. The paper also proves that
+`q^(m−1)` with explicit relative error, and the amplitudes at these poles obey an explicit asymptotic law. The paper also proves that
 `R` is differentially independent at distinct dilations. Parts of the proof are computer-assisted, with integer and
 rational arithmetic only: the standalone scripts in [`paper-resolvent/anc/`](paper-resolvent/anc/) reproduce every
 certified inequality, and `anc/README.md` maps each inequality to its output line.

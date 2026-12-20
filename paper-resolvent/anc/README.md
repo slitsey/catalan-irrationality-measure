@@ -8,8 +8,7 @@ https://github.com/slitsey/catalan-irrationality-measure.
 All Node scripts use only the standard library. `low5.js` and `cones5.js` are
 self-contained (the integer arithmetic they need is copied into each), and
 `prop_numbers.py` is self-contained as well. `certify.js` is not read by any
-script. They were run with Node.js v24.22.1. `compare4_audit2.py` uses only the Python standard library (`fractions`).
-`monotone_m.py` needs numpy.
+script. They were run with Node.js v24.22.1.
 
 ## Run order
 
@@ -19,8 +18,6 @@ Run from this folder.
     node cones5.js                # compare with cones5.out
     node geo4.js                  # compare with geo4.out
     python prop_numbers.py            # compare with prop_numbers.out
-    python compare4_audit2.py     # compare with compare4_audit2.out
-    python monotone_m.py          # compare with monotone_m.out (needs numpy)
 
 Output is deterministic, and the saved `.out` files are the outputs of these
 commands. `low5.js` writes `w4.json` and `cones5.js` writes `tmp120.json`.
@@ -35,9 +32,7 @@ exception if any inequality fails.
 | `prop_numbers.py`, `prop_numbers.out` | the constants a, Q, psi, beta, f(Q), S(1), computed from the enclosed polynomial with exact rational interval arithmetic, and compared with the brackets of Proposition 2.1 | Section 2 |
 | `low5.js`, `low5.out` | enclosure of the fixed point (radius 1e-15), local inverse of the branch and the local solution, shifted inverses, bordered systems for the coordinate modes 1 and Q^2, and for the negative eigenvalues m=2 and m=4 | Section 9 |
 | `cones5.js`, `cones5.out` | the fixed ten-row inverse and the two majorants for the rows 6 to 15 | Section 6 |
-| `geo4.js`, `geo4.out` | geometry of the contour, slit envelope of the local solution (this also gives -.12 < W_*(0) < -.105, at the center j=0 of the slit grid), circle weights and moments at m=16 | Sections 7 and 9 |
-| `compare4_audit2.py`, `compare4_audit2.out` | exact rational verification of the kernel sums, the matrices M and M_real, the readout row and the supersolutions | Section 7 |
-| `monotone_m.py`, `monotone_m.out` | floating-point check (needs numpy) that the matrix entries of the weighted estimate stay below the listed ones for m = 16 to 399, 500, 800, 1200. Extra check of the monotonicity argument, not used in a proof | Section 7 |
+| `geo4.js`, `geo4.out` | geometry of the contour, slit envelope of the local solution (this also gives -.12 < W_*(0) < -.105, at the center j=0 of the slit grid), circle weights, the first-image disk maximum below 1.646, and the circle moments for m = 10 to 20. Section 7 uses the moments at m = 15, 16 (line `15` and line `16` of `geo4.out`; the columns are m, I, T_2, T_3, T_1) | Sections 7 and 9 |
 
 ## `cones5.js`: what the paper cites and where it is printed
 
@@ -133,6 +128,5 @@ quotes the inequality.
 | same | the scalar for (f', 0) is -.5747, error below 4e-9 | line 11: `force` = -.57466, `error` = 2.778e-9 |
 | Table 1, m = 2, 4 | the centers -0.123652712552687 and -0.0573070210666818 and half-width 1e-12 | the array `guess` and `halfWidth` in `verifyNegativeModes`; they are inputs and are not printed |
 
-Not printed by any script: the numbers of Proposition 2.1 (the bounds on a, Q,
-psi, beta and f(Q)), which the paper reads as evaluations of the polynomial
-enclosed by line 1.
+The numbers of Proposition 2.1 are printed in prop_numbers.out by prop_numbers.py,
+including the tighter brackets for a and psi used in Section 7.
