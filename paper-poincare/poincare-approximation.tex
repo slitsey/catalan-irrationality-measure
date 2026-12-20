@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.2cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp algebraic approximation to values of Poincar\'e functions at small arguments}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+\title[Algebraic approximation to Poincar\'e functions]{Sharp algebraic approximation to values of\\ Poincar\'e functions at small arguments}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 19, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $F$ be the Poincar\'e function of a polynomial at a repelling fixed point.
+For a small algebraic number $z$ we bound from below the distance from $F(z)$ to an algebraic number $\xi$ in terms of the degree and the height of $\xi$.
+We also construct algebraic numbers of prescribed degree and height for which the bound is attained.
+Both statements hold at every scale $L=-\log|z|$ for degrees up to about $\sqrt L$.
+For every budget $W(L)=o(L)$ they hold in a much wider range outside a set of scales of density zero, and at every scale either the wide range holds or an explicit algebraic root of an auxiliary polynomial approximates $F(z)$ unusually well.
+Conversely, uniform approximation of this kind implies the wide range up to constants, which explains why the exceptional scales cannot be removed by the method.
+The results give no transcendence statement, and we explain why Mahler's method does not reach a fixed argument.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+How closely can an algebraic number approximate the value of a Poincar\'e function at a small algebraic argument?
+We bound the distance from below in terms of the degree and the height of the approximant.
+We then construct approximants of prescribed degree and height for which the bound is attained.
+
+\subsection*{Setting}
+Let $P$ be a polynomial of degree $d\ge2$ over a number field $K$.
+Suppose that $P(r)=r\in K$ and that $\lambda=P'(r)$ satisfies $|\lambda|_v>1$ at a place $v$ of $K$.
+There is a unique germ $F$ at the origin satisfying
+\begin{equation}\label{eq:lin}
+ F(0)=r,\qquad F'(0)=1,\qquad F(\lambda Z)=P(F(Z)).
+\end{equation}
+This is the Poincar\'e function of $P$ at $r$.
+For instance, at an infinite place $P(Y)=Y^d$ and $r=1$ give the exponential function when $d=2$ and $\lambda=2$.
+For the complex equation and the growth of its solutions see Derfel, Grabner and Vogl \cite[\S5.3]{DGV}.
+At an infinite place $F$ is entire of order $\log d/\log|\lambda|$, as shown by Valiron \cite{Val}.
+For the precise growth law see \cite[\S1.1]{DGVb}.
+
+We use absolute logarithmic Weil heights $h$ and fix an extension of $|\cdot|_v$ to $\overline K$.
+Absolute values are the usual moduli at infinity and satisfy $|p|_w=p^{-1}$ above a rational prime $p$.
+For algebraic $z\ne0$ with $|z|_v<1$ we call
+\[
+ L=-\log|z|_v
+\]
+the \emph{scale} of $z$, and we put
+\[
+ \mathcal A(z,\xi)=-\log|F(z)-\xi|_v .
+\]
+The function is evaluated in the completion at the chosen place, with $\mathcal A(z,\xi)=+\infty$ in case of equality.
+Constants may depend on $K,P,r,v$, and on a constant $C_z$ where it is mentioned.
+
+\subsection*{The range of the method}
+Each result below is proved with an auxiliary polynomial in $Z$ and $Y$ whose bidegree $(A,B)$ is a large multiple of the degrees involved.
+Put $N=AB$.
+The method works only when $N$ is a small multiple of $L$, so its natural range is $N=o(L)$.
+We reach $N\ll\sqrt L$ at every scale (Theorem~\ref{th:main}) and $N=o(L)$ at almost every scale (Theorem~\ref{th:density}).
+At every scale there is a dichotomy: either the conclusions of the wide range hold, or an explicit algebraic root of an auxiliary polynomial approximates $F(z)$ unusually well (Theorem~\ref{th:dichotomy}).
+A converse in the same theorem shows why the exceptional scales cannot be removed by the method.
+
+\subsection*{Results}
+\begin{theorem}\label{th:main}
+\textup{(i)} For $z,\xi\in\overline K$ with $0<|z|_v<1$, write
+\[
+ D=[K(z,\xi):K],\qquad
+ M=\left(1+\frac{Dh(z)}{L}\right)\left(1+\frac{Dh(\xi)}{L}\right).
+\]
+There are positive constants $L_0,c,C$ such that
+\begin{equation}\label{eq:sep}
+ L\ge L_0,\qquad M(M+D)\le cL
+ \quad\Longrightarrow\quad
+ \mathcal A(z,\xi)\le CML .
+\end{equation}
+
+\smallskip
+\noindent\textup{(ii)} Fix $C_z>0$. Suppose that $z\in K^*$ and $h(z)\le C_zL$.
+For all integers $A,B\ge C_0$ with $L\ge C_1(AB)^2$ there exists $\xi\in\overline K$ such that
+\begin{equation}\label{eq:attain}
+ D=[K(\xi):K]\le B,\qquad D\asymp B,\qquad
+ h(\xi)\asymp AL/B,\qquad \mathcal A(z,\xi)\asymp ABL.
+\end{equation}
+The positive constants $C_0,C_1$ and the implied constants in \textup{(ii)} may depend also on $C_z$.
+\end{theorem}
+
+Part (i) is an approximation measure for the values of $F$ at small algebraic arguments.
+Part (ii) shows that its order $ML$ is attained, and that the approximant has degree comparable to $B$.
+
+For $z\in K^*$ and $\xi\in\overline K$ of degree $D=[K(\xi):K]$ we put
+\[
+ V=V(z,\xi)=D\Bigl(1+\frac{Dh(\xi)}{L}\Bigr).
+\]
+If $h(z)\asymp L$ then $M\asymp V$.
+
+\begin{theorem}\label{th:density}
+Fix $C_z>0$ and a locally bounded function $W:[1,\infty)\to[1,\infty)$ with $W(L)/L\to0$.
+There are constants $C_4,C_6>0$ and $0<c_2<c_1<1$, depending only on $K,P,r,v$ and $C_z$.
+There are also a number $L_0$ and a closed set $E_W\subset[L_0,\infty)$, depending in addition on $W$, with the following properties.
+The set $E_W$ is a union of intervals of length at most $8$, of which $o(x)$ meet $[1,x]$ as $x\to\infty$.
+For every $z\in K^*$ with $h(z)\le C_zL$ and $L\ge L_0$, $L\notin E_W$, the following hold.
+
+\smallskip
+\noindent\textup{(i)} Every $\xi\in\overline K$ with $V\le c_1W(L)$ and $DV\le c_1L$ satisfies $\mathcal A(z,\xi)\le C_6VL$.
+
+\smallskip
+\noindent\textup{(ii)} For all integers $A,B\ge C_4$ with $AB\le c_2W(L)$ and $AB^2\le c_2L$ there is a number $\xi$ satisfying the hypotheses of \textup{(i)}, with
+\[
+ D\le B,\quad D\asymp B,\quad h(\xi)\asymp AL/B,\quad
+ \mathcal A(z,\xi)\asymp ABL .
+\]
+\end{theorem}
+
+The set $E_W$ does not depend on $z$, on $\xi$ or on $A,B$, and one set serves both parts.
+The quantitative form is Theorem~\ref{th:quant}, which gives an explicit count of intervals in a block of scales.
+For $z\in K^*$, Theorem~\ref{th:main} is essentially the case $W(L)=c\sqrt L$ of Theorem~\ref{th:density} for a small constant $c$, and then $E_W$ is empty.
+Theorem~\ref{th:main} keeps two things.
+Part (i) holds for algebraic $z$ of any degree, and it does not need the hypothesis $h(z)\le C_zL$.
+
+The degree ceiling stays at $\sqrt L$ in Theorem~\ref{th:density}, because $D^2\le DV\le c_1L$.
+Only the height range and the matching range widen.
+The reason is that $h(z)\ge L/[K:\mathbb Q]$ by the product formula.
+A polynomial in $Z,Y$ that is to detect an approximant of degree $D$ must then have degree in $Y$ at least a large multiple of $D$, and the cost of its value at $\xi$ is of order $DN$.
+This cost must stay below $L$.
+A concrete picture is the following.
+Take $P(Y)=Y^2-5/16$, $r=5/4$ and $\lambda=5/2$, so that both the real place and the $2$-adic place expand, and take $z=\lambda^{-n}$.
+For $A=B=k$ and $n\asymp k^{7/2}$, Theorem~\ref{th:density} gives, for all but $o(k^{7/2})$ values of $n$, an algebraic number of degree comparable to $k$, height comparable to $n$ and accuracy comparable to $k^2n$.
+Theorem~\ref{th:main} gives such numbers only for $n\gg k^4$.
+Section~\ref{sec:cons} gives the details.
+
+For the third result we use the constants of Theorem~\ref{th:quant}.
+Fix $X\ge X_0$ and $1\le T\le X$.
+Let $\mathcal W$ be the set of $\xi\in\overline K$ with $V\le c_1T$ and $DV\le c_1X$.
+Call integers $A,B\ge C_0$ \emph{admissible} if $AB\le c_2T$ and $AB^2\le c_2X$.
+Section~\ref{sec:aux} defines, for each pair of powers of two $(\mu,\nu)$ with $\nu$ and $\mu\nu$ large, a \emph{contact} $Q_{\mu,\nu}\in\mathbb Z[Z,Y]$.
+It is a reduced auxiliary polynomial that vanishes to high order along the germ $(Z,F(Z)-r)$.
+
+\begin{theorem}\label{th:dichotomy}
+Fix $C_z>0$.
+There are constants $X_0$, $0<c_2<c_1<1$ and $C_0,C,k,H>0$ depending only on $K,P,r,v$ and $C_z$ such that the following hold.
+Let $X\ge X_0$, $1\le T\le X$, and let $z\in K^*$ satisfy $X\le L\le2X$ and $h(z)\le C_zL$.
+Write $\theta=F(z)$ and $\mathcal A(\xi)=\mathcal A(z,\xi)$.
+
+\smallskip
+\noindent\textup{(a)} \emph{Matching at every scale.}
+For every admissible pair $(A,B)$ there is a number $\xi\in\mathcal W$ with
+\begin{equation}\label{eq:weak}
+ D\le B,\qquad Dh(\xi)\le HAL,\qquad
+ \mathcal A(\xi)\ge kD\bigl(AL+Bh(\xi)\bigr).
+\end{equation}
+It is a root of $Q_{\mu,\nu}(z,Y-r)$, where $\mu,\nu$ are $A,B$ rounded down to powers of two.
+With $\rho=\min\{1,\sqrt L/(AB)\}$ the same number satisfies
+\begin{equation}\label{eq:weakrho}
+ \rho B\ll D\le B,\qquad \rho\,\frac{AL}B\ll h(\xi)\ll\rho^{-1}\frac{AL}B,\qquad \mathcal A(\xi)\gg\sqrt\rho\,ABL.
+\end{equation}
+
+\smallskip
+\noindent\textup{(b)} \emph{The dichotomy.}
+Exactly one of the following holds.
+\begin{itemize}
+\item[\textup{(S)}] Every $\eta\in\mathcal W$ satisfies $\mathcal A(\eta)\le CV(z,\eta)L$, and for every admissible pair the number of \textup{(a)} satisfies
+\begin{equation}\label{eq:full}
+ D\asymp B,\qquad h(\xi)\asymp AL/B,\qquad \mathcal A(\xi)\asymp ABL .
+\end{equation}
+\item[\textup{(X)}] Some $\eta\in\mathcal W$ has $\mathcal A(\eta)>CV(z,\eta)L$. Every such $\eta$ is a root of $Q_{\mu,\nu}(z,Y-r)$, where $D=[K(\eta):K]$, $\mu$ is the least power of $2$ with $\mu\ge R(1+Dh(\eta)/L)$, $\nu$ is the least power of $2$ with $\nu\ge RD$, and $R$ is a fixed constant.
+There is at most one such $\eta$ for each pair $(\mu,\nu)$, and $V(z,\eta)\gg\sqrt L$.
+For each admissible pair, either \eqref{eq:full} holds for the number of \textup{(a)}, or that number is itself one of these exceptional $\eta$.
+\end{itemize}
+
+\smallskip
+\noindent\textup{(c)} \emph{Counting.}
+The number of pairs $(z,\eta)$ in alternative \textup{(X)}, over all $z$ as above, is
+\[
+ O\!\left(\frac{T^2}{X}\Bigl(1+\log\frac XT\Bigr)\right).
+\]
+In particular this bounds the number of inputs $z$ for which \textup{(X)} holds, and the scales of these inputs lie in the exceptional intervals of Theorem~\ref{th:quant}.
+
+\smallskip
+\noindent\textup{(d)} \emph{Converse.}
+Suppose that for a given $z$ every admissible pair has a number $x$ with
+\begin{equation}\label{eq:one-sided}
+ D_x\le B,\qquad h(x)\le H'\frac{AL}B,\qquad \mathcal A(x)\ge k'ABL,
+\end{equation}
+for fixed $H',k'>0$.
+Then there are $c'>0$ and $C'$ depending also on $H',k'$ such that $\mathcal A(y)\le C'V(z,y)L$ for every $y$ with $V(z,y)\le c'T$ and $D_yV(z,y)\le c'X$.
+\end{theorem}
+
+Alternative (X) means that $F(z)$ is approximated unusually well by an algebraic number, which is a root of an explicit polynomial.
+Part (d) shows that (X), in a slightly smaller window, is incompatible with the one-sided matching statement \eqref{eq:one-sided} at every admissible pair.
+Hence the exceptional set cannot be removed by proving matching in this weaker form.
+Any proof of \eqref{eq:one-sided} at all scales would give wide separation at all scales, up to constants.
+Together with the implications from separation to \eqref{eq:full} and from \eqref{eq:full} to \eqref{eq:one-sided}, part (d) closes a cycle of three statements, up to constants and with a shrinking window.
+Section~\ref{sec:cons} states the cycle precisely.
+
+For the grid $z=t\lambda^{-n}$ with $t\in K^*$ fixed we have $h(z)=nh(\lambda)+O_t(1)$ and $L=n\log|\lambda|_v+O_t(1)$.
+Since $h(\lambda)>0$, Theorem~\ref{th:main}\textup{(i)} gives, for $n$ sufficiently large,
+\begin{equation}\label{eq:grid}
+ D\left(1+\frac{Dh(\xi)}{n}\right)\le c_t\sqrt n
+ \quad\Longrightarrow\quad
+ \mathcal A(t\lambda^{-n},\xi)\le C_t D\bigl(n+Dh(\xi)\bigr).
+\end{equation}
+Here $D=[K(\xi):K]$.
+The approximants of \eqref{eq:attain} with $A=B=k$ and $n=k^5$ have degree comparable to $k$, height comparable to $n$ and accuracy comparable to $k^2n$, and they lie in the range of \eqref{eq:grid}.
+So $D(n+h(\xi))$ cannot replace the right hand side of \eqref{eq:grid} up to a constant.
+
+\subsection*{What the theorems do not give}
+The theorems contain no transcendence statement.
+Theorem~\ref{th:main}\textup{(i)} constrains only the algebraic numbers $\xi$ with $M(M+D)\le cL$.
+Theorems~\ref{th:density} and \ref{th:dichotomy} constrain only those with $V\le c_1T$ and $DV\le c_1X$, where $T\le X$.
+Algebraic numbers of large height compared with $L$ are outside these ranges, so no value $F(z)$ is shown to be transcendental.
+Nor do the theorems give any information at a fixed argument $t$.
+At a fixed $t$ the scale $L$ is fixed, so the range contains only algebraic numbers of bounded degree and bounded height.
+
+The reason is visible in the hypotheses of Becker \cite{Bec}.
+He studies a function $f$ with $Q(z,f(z),f(\sigma z))=0$, where $\sigma$ is algebraic over $\mathbb Q(z)$ and has a fixed point $\omega$ of some order $k$.
+Let $s_1,s_2$ be the degrees in $z$ and in $w$ of the minimal polynomial of $\sigma$, so that $w=\sigma z$.
+Let $q_u,q_w$ be the degrees of $Q$ in the variables $u$ and $w$ that stand for $f(z)$ and $f(\sigma z)$.
+Under standing hypotheses on $f$ and on $\alpha$, where $\sigma^m\alpha\to\omega$, Becker proves that $f(\alpha)$ is transcendental provided
+\begin{equation}\label{eq:becker}
+ s_1\max\{s_1,q_u\}\,(s_2q_w)^2<k^3 .
+\end{equation}
+For $\sigma z=z^d$ and $\omega=0$ we have $k=d$, and for $\alpha$ near $0$ the scale $L$ grows like $k^m$ along the orbit.
+Our equation \eqref{eq:lin} has the form $F(z)=P(F(z/\lambda))$, with $\sigma z=z/\lambda$ and $Q(z,u,w)=u-P(w)$.
+Here $k=1$, $s_1=s_2=q_u=1$ and $q_w=d$, so the left side of \eqref{eq:becker} equals $d^2$ and the inequality fails.
+Along the orbit $z=t\lambda^{-n}$ we only have $L\asymp n$.
+Since $F(t)=P^{\circ n}(F(z))$, an approximant $\xi$ of $F(z)$ gives the approximant $P^{\circ n}(\xi)$ of $F(t)$, whose height may be as large as $d^nh(\xi)$.
+The Liouville inequality for it then needs an error exponent of order $Dd^nh(\xi)$.
+The gain is linear in $n$ and the loss is exponential in $n$.
+So our method gives no transcendence statement for $F(t)$ at a fixed algebraic argument $t$.
+
+A transcendence statement at all small algebraic arguments would have one consequence of interest.
+Take $P(Y)=Y^2-1$, $r=(1+\sqrt5)/2$ and $\lambda=2r$, and put $x_0=0$ and $x_{j+1}=\sqrt{1+x_j}$.
+The Paris constant is $C_{\rm P}=\tfrac12\lim_{n\to\infty}\lambda^n(r-x_n)>0$, see Finch \cite[\S1]{Finch}.
+Kutsenko \cite[\S\S1--2]{Kut} observed that $F(-2C_{\rm P})=0$.
+The same construction gives $F(-2C_{\rm P}\lambda^{-j})=x_j$, which is algebraic for every $j\ge0$.
+If $F$ took transcendental values at all nonzero algebraic arguments in a disk about zero, then $C_{\rm P}$ would be transcendental.
+
+\subsection*{Related work}
+Wallisser \cite{Wal} and Duverney \cite{Duv} began the arithmetic study of the values of solutions of Poincar\'e's equation.
+Wallisser's equations are affine in the unknown function, as are those of Amou, Katsurada and V\"a\"an\"anen \cite[Theorem 1]{AKV}.
+They treat approximation at a fixed argument for equations of the form $Z^sf(Z)=P_1(Z)f(qZ)+Q_1(Z)$.
+Duverney proves irrationality of values at rational arguments.
+The order of vanishing in Lemma~\ref{lem:aux} is a multiplicity estimate of the kind used in Mahler's method.
+See the book of Nishioka \cite{NiB} and the paper of Nishioka and T\"opfer \cite{NT}.
+Part (i) of Theorem~\ref{th:main} is also a small-argument theorem, in the sense of Bombieri's theory of $G$-functions \cite{Bom}.
+The argument must be small in terms of the heights, and the coefficient denominators of the series grow like $\exp(k^2)$, as for $q$-series.
+Becker and Bergweiler \cite[Theorem 2]{BB} prove a transcendence theorem for values of nonlinear B\"ottcher conjugacies near infinity.
+Their theorem concerns two polynomials of equal degree at least two and imposes a nonexceptionality condition.
+Wachs \cite{Wachs} proves that every transcendental value of a Mahler function at a nonzero algebraic point of the open unit disk is an $S$-number.
+There the argument is fixed and the equation is linear.
+Meng \cite{Meng} studies the branch points of the analytic continuation of Poincar\'e functions of rational maps.
+
+The functional properties of Poincar\'e functions are better understood.
+Ritt \cite{Ritt} proved that they are differentially transcendental except in the cases of the exponential function, the cosine and the Weierstrass function.
+Becker and Bergweiler \cite{BB2} extended this to conjugacies of rational maps, and Di Vizio and Fernandes \cite{DVF} gave a Galois-theoretic proof.
+Pakovich \cite{Pak} describes the algebraic relations between two Poincar\'e functions, and Medvedev and Scanlon \cite{MS} describe the invariant curves of pairs of polynomial maps.
+Eremenko and Sodin \cite{ES} study the distribution of values of Poincar\'e functions, and Eremenko and Levin \cite{EL} use them to study periodic points of polynomials.
+Lower bounds for polynomials in the values of the inverse B\"ottcher coordinates of several polynomials at a common argument are proved in the companion paper \cite{Bot}.
+
+The dominant-term lemma of Section~\ref{sec:dominant} rests on two classical facts.
+For a complex power series, the index of the largest term is monotone in the radius, and ties occur only at isolated radii.
+These are the basic facts of the Wiman--Valiron method, see Hayman \cite{Hay}.
+For a $v$-adic series the tie radii are the breaks of the Newton polygon, see Robert \cite[Chapter~6]{Rob}.
+What is new here is the arithmetic use of a finite window with an explicit count, uniform in the argument and in a family of polynomials, and a single exceptional set that serves both separation and matching.
+
+\subsection*{Method}
+The proofs have three ingredients.
+First, we choose the two degrees of an auxiliary polynomial separately, so that the product formula gives the dependence on both heights.
+A resultant bounds its order of vanishing from above, and Liouville's inequality at $(z,\xi)$ gives the separation estimate from a lower bound for the value of the polynomial at $F(z)$.
+Second, a small product of distances from $F(z)$ to the conjugates of a root need not give a small distance to any one conjugate.
+We apply the product formula to pairs of conjugates, so that a bounded number of conjugates accounts for a fixed proportion of the logarithmic sum.
+This gives a single root of the required degree and height.
+It needs only an upper bound for the value of the auxiliary polynomial at $F(z)$, and so it works at every scale.
+
+Third, the lower bound for the value at $F(z)$ is where the exceptional scales arise.
+The value of a contact at $F(z)$ is governed by the largest term of a power series in $z$, and that is the first term when $L$ is large compared with $N^2$.
+When $L$ is only a large multiple of $N$ the largest term depends on $L$.
+The index of the largest term decreases weakly with the radius, so the number of radii at which two terms tie is at most the total drop of the index, which is at most a constant multiple of $N^2/X$ for scales near $X$.
+We collect the tie radii of all dyadic bidegrees that are needed.
+The resulting set does not depend on $z$, on $\xi$ or on $A,B$.
+A restriction on the degree in $Y$ turns a factor $\log T$ in its size into $\log(X/T)$.
+Away from this set, separation holds in the wide range and the root of the second step matches.
+On it, either the root still matches, or it is itself an exceptional algebraic number, and a Lagrange interpolation argument counts these individually.
+The same estimates, run backwards, give the converse.
+The sections after the construction use the germ $F$ only through the estimates of Lemma~\ref{lem:contact} and the bound $|F(z)-r|_v\le1$ for large $L$.
+They apply to any germ whose reduced auxiliary polynomials satisfy those estimates.
+
+\subsection*{Organization}
+Section~\ref{sec:aux} constructs the auxiliary polynomials and the contacts.
+Section~\ref{sec:dominant} studies the largest term of the series and defines the exceptional set.
+Section~\ref{sec:sepmatch} proves the separation estimate once and the matching estimate once.
+Section~\ref{sec:proofs} proves the four theorems.
+Section~\ref{sec:cons} gives the grid statement, the comparison with Theorem~\ref{th:main}, the example, and the cycle of implications behind the converse.
+
+\input{approximation}
+
+\input{density}
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol and GPT-6.3 Astra from OpenAI in Codex.
+
+\clearpage
+\raggedright
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\def\bibsetup{}
+\makeatother
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,484 @@
+\section{Auxiliary polynomials and contacts}\label{sec:aux}
+
+We need polynomials in $Z$ and $Y$ whose value along the germ is small and controlled from both sides.
+We first bound the denominators of the Taylor coefficients.
+A resultant then gives an upper bound for the order of vanishing, and a reduction by a common factor gives the contacts used in the rest of the paper.
+
+Put $U=F-r$ and $p(Y)=P(r+Y)-r=\lambda Y+\sum_{j=2}^d b_jY^j$.
+We write $\ell(\Phi)$ for the sum of the absolute values of the coefficients of an integral polynomial $\Phi$.
+For a coefficient vector $\mathbf a$ over a number field $E$ we put
+\[
+ h_{\rm pr}(\mathbf a)=\sum_w \omega_w\log\max_i|a_i|_w,\qquad
+ \omega_w=\frac{[E_w:\mathbb Q_{w_0}]}{[E:\mathbb Q]},
+\]
+where $w_0$ is the place of $\mathbb Q$ below $w$.
+We write $h_{\rm pr}(1,\mathbf a)$ for the same quantity for the vector $(1,\mathbf a)$, and for a polynomial we use the vector of its coefficients.
+This is the only notation for heights of coefficient vectors in what follows.
+A \emph{dyadic} integer is a power of $2$ with exponent $\ge0$.
+
+\subsection{Coefficients}
+For $u_s=[Z^s]U$ we have $u_1=1$ and
+\[
+ (\lambda^s-\lambda)u_s=\sum_{j=2}^d b_j[Z^s]U^j\qquad(s\ge2).
+\]
+On iteration, a coefficient of $U^b$ at index $k$ is a sum over ordered forests with $b$ roots and $k$ leaves.
+Each internal vertex of arity $j$ with $s$ leaves below it contributes $b_j/(\lambda^s-\lambda)$.
+There are at most $2k$ vertices and $\exp(O(k))$ forests, by reading the arities in preorder.
+This proves convergence at $v$, since the inverse denominators are bounded there, and it gives
+\begin{equation}\label{eq:coefsize}
+ \log\bigl|[Z^k]U^b\bigr|_v\le O(k)\qquad(b\ge1,\ k\ge1).
+\end{equation}
+Conversely the recursion determines every coefficient, so the germ is unique.
+It extends to the whole completed algebraic closure by the compatible formulas $F(Z)=P^{\circ m}(F(\lambda^{-m}Z))$ on increasing disks.
+
+At the other embeddings there may be small denominators.
+Choose an integer $m_0\ge1$ clearing $\lambda,b_2,\ldots,b_d$.
+The integer
+\[
+ m_0^k\prod_{s=2}^k
+ |N_{K/\mathbb Q}(m_0^s(\lambda^s-\lambda))|^{\lfloor k/s\rfloor}
+\]
+clears every coefficient through $k$ of every power, since vertices with the same $s$ have disjoint sets of leaves.
+In fact, for $\alpha_s=m_0^s(\lambda^s-\lambda)$ the quotient $N_{K/\mathbb Q}(\alpha_s)/\alpha_s$ is integral.
+Each norm has logarithm $O(s)$ and each conjugate inverse has logarithmic size at most $O(s)$, by the norm formula.
+Thus the logarithm of the common denominator is $O(k^2)$, and so is the logarithm of the maximum of $1$ and all conjugate moduli.
+Consequently every coefficient of every power $U^b$ at an index $k$ has height $O(k^2)$ in the sense that its denominator and all its conjugates are at most $\exp(O(k^2))$.
+
+\subsection{Order of vanishing}
+\begin{lemma}\label{lem:aux}
+There are $\kappa\in(0,1]$ and $N_0\ge1$ with the following property.
+Let $\mu,\nu$ be positive integers with $N=\mu\nu\ge N_0$.
+There is a nonzero $\Phi\in\mathbb Z[Z,Y]$ of bidegree at most $(\mu,\nu)$ with $\log\ell(\Phi)\ll N^2$ and
+\begin{equation}\label{eq:order}
+ \kappa N\le\operatorname{ord}_0 \Phi(Z,U(Z))\le(d+3)N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The number of unknown coefficients is $(\mu+1)(\nu+1)>N$.
+Equating to zero the first $\lfloor N/(2[K:\mathbb Q])\rfloor$ coefficients of $\Phi(Z,U(Z))$ gives at most $N/2$ integer equations of log size $O(N^2)$ after clearing and expanding in an integral basis.
+The images of integer vectors in a box of side $\exp(CN^2)$ are fewer than the vectors for $C$ sufficiently large.
+Use the difference of two with the same image.
+This gives the lower bound in \eqref{eq:order} and the bound for $\ell(\Phi)$.
+
+For the upper bound take a mixed irreducible factor $\Psi$ of $\Phi$ of bidegree $(a,b)$ over $\overline K$.
+It cannot divide $\Psi(\lambda Z,p(Y))$, since the quotient would depend on $Y$ alone.
+Indeed, dividing two nonzero coefficient identities in $Z$ would give $g(p(Y))=\lambda^{j-i}g(Y)$ for their ratio $g$ and $i\ne j$.
+Comparison of degrees forces $g$ constant, which is impossible.
+There must be two such coefficients by irreducibility.
+The resultant in $Y$ is consequently nonzero of degree at most $(d+1)ab$ in $Z$.
+Its order at zero is at least that of $\Psi(Z,U(Z))$.
+Indeed, in the B\'ezout identity for the resultant the second polynomial at $Y=U(Z)$ equals $\Psi(\lambda Z,U(\lambda Z))$ and therefore has the same order as the first.
+This argument excludes identical vanishing as well.
+Pure factors contribute at most their degrees since $U'(0)=1$.
+The sum of the products $ab$, counted with multiplicity, is at most $\mu\nu$.
+Since $\mu+\nu\le2\mu\nu$, this proves the upper bound in \eqref{eq:order}.
+\end{proof}
+
+\subsection{Contacts}
+The polynomial $\Phi$ of Lemma~\ref{lem:aux} may share a factor in $Z$ with all its coefficients in $Y$.
+Then $\Phi(z,Y-r)$ vanishes identically at some $z$, and the specialization carries no information.
+We remove the common factor.
+We call the result a contact.
+
+\begin{lemma}\label{lem:contact}
+Let $\kappa$ and $N_0$ be as in Lemma~\textup{\ref{lem:aux}}.
+There is $J\ge1$ with the following property.
+Let $\mu,\nu$ be positive integers with $N=\mu\nu\ge N_0$ and $\nu\ge2/\kappa$.
+There is $Q\in\mathbb Z[Z,Y]$ of bidegree at most $(\mu,\nu)$ such that the following hold.
+
+\smallskip
+\noindent\textup{(a)} We have $\log\ell(Q)\le JN^2$, and the coefficients of $Q$ as a polynomial in $Y$ have no common zero in $\overline K$.
+In particular $Q(z,Y-r)\in\overline K[Y]$ is nonzero for every $z\in\overline K$.
+
+\smallskip
+\noindent\textup{(b)} We have $Q(Z,U(Z))=Z^qf(Z)$ with $f(Z)=\sum_{j\ge0}b_jZ^j$, $b_0\ne0$, and
+\begin{equation}\label{eq:contact}
+ \tfrac12\kappa N\le q\le(d+3)N,\qquad
+ \log|b_0|_v\ge-JN^2,\qquad
+ \log|b_j|_v\le J(N^2+j)\quad(j\ge0).
+\end{equation}
+Here a zero coefficient has logarithm $-\infty$.
+\end{lemma}
+
+\begin{proof}
+Take $\Phi$ from Lemma~\ref{lem:aux} and write $\Phi=\sum_k f_k(Z)Y^k$.
+Let $g\in\mathbb Z[Z]$ be the greatest common divisor in $\mathbb Z[Z]$ of the nonzero $f_k$, with positive leading coefficient, and put $Q=\Phi/g$.
+The quotients $f_k/g$ have greatest common divisor $1$ in $\mathbb Z[Z]$.
+By Gauss's lemma they have no common zero in $\overline K$, since the minimal polynomial over $\mathbb Q$ of a common zero would be a common factor.
+This is the second claim of (a).
+
+Write a nonzero $f_k=gf_1$.
+Let $\operatorname{Mah}$ denote the Mahler measure.
+Then $\operatorname{Mah}(g)\ge1$, and by Jensen's formula $\operatorname{Mah}(f_k)\le\ell(f_k)$.
+Expansion in the roots gives $\ell(f_1)\le2^{\deg f_1}\operatorname{Mah}(f_1)$.
+Hence
+\[
+ \ell(f_1)\le2^\mu \operatorname{Mah}(f_1)\le2^\mu \operatorname{Mah}(f_k)\le2^\mu\ell(f_k).
+\]
+Summing over $k$ gives $\ell(Q)\le2^\mu\ell(\Phi)$, which proves the bound for $\ell(Q)$ in (a) after enlarging $J$.
+
+Next, $\Phi(Z,U(Z))=g(Z)Q(Z,U(Z))$ and $g$ has order at most $\mu$ at $0$.
+So $q=\operatorname{ord}_0Q(Z,U(Z))$ satisfies $q\le(d+3)N$ and $q\ge\kappa N-\mu\ge\kappa N/2$, because $\nu\ge2/\kappa$ gives $\mu\le\kappa N/2$.
+By \eqref{eq:coefsize}, the coefficient of $Z^i$ in $Q(Z,U(Z))$ has modulus at most $\ell(Q)\exp(O(i))$ at $v$.
+Since $q\le(d+3)N^2$, this gives the third estimate of \eqref{eq:contact}.
+Finally $b_0\in K$ is nonzero.
+By the previous subsection its denominator and all its conjugates are bounded by $\exp(O(N^2))$, because $q\le(d+3)N$ and $\ell(Q)\le\exp(JN^2)$.
+The product formula gives the second estimate of \eqref{eq:contact}.
+\end{proof}
+
+For each pair of dyadic integers $(\mu,\nu)$ with $N=\mu\nu\ge N_0$ and $\nu\ge2/\kappa$ we fix one such polynomial $Q=Q_{\mu,\nu}$.
+The constants $\kappa$ and $J$ are now fixed.
+For $z\in\overline K$ with $0<|z|_v<1$ we write $L=-\log|z|_v$, $\theta=F(z)$ and
+\[
+ G(Y)=G_{\mu,\nu,z}(Y)=Q_{\mu,\nu}(z,Y-r),
+\]
+so that $G(\theta)=Q_{\mu,\nu}(z,U(z))$.
+The series for $F(z)$ and for $Q(z,U(z))$ converge when $L>J$.
+
+\begin{lemma}\label{lem:hpr}
+For $z\in\overline K$ we have
+\begin{equation}\label{eq:hpr}
+ h_{\rm pr}(1,G)\le\mu h(z)+\nu h(r)+\log\ell(Q)+\nu\log2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficient of $Y^k$ in $G$ is $\sum_{i,j}Q_{ij}\binom jk(-r)^{j-k}z^i$.
+At a place $w$ its modulus is at most $\max(1,|r|_w)^\nu\max(1,|z|_w)^\mu$ if $w$ is finite.
+If $w$ is infinite it is at most $\ell(Q)2^\nu$ times the same product.
+The vector $(1,G)$ has the entry $1$.
+So each local maximum is at most the same bound, and the weights of the infinite places add to $1$.
+\end{proof}
+
+\section{The dominant term and the exceptional set}\label{sec:dominant}
+
+Let $Q(Z,U(Z))=Z^qf(Z)$ be a contact.
+The value of $f$ at a small $z$ is governed by its largest term.
+This is the first term when $L$ is large compared with $N^2$.
+When $L$ is only a large multiple of $N$, the largest term depends on $L$.
+The value can be small near a radius at which two terms are equal in modulus.
+We show that for one contact such radii are few.
+Then we collect the bad radii of all contacts needed in one set, and this set does not depend on $z$.
+
+\subsection{Constants and ranges}
+We fix
+\begin{equation}\label{eq:delta}
+ \delta\in(0,1),\qquad J\delta\le\min\{1,\kappa/8\},
+\end{equation}
+and $\delta$ is further restricted in Section~\ref{sec:proofs}, where the restriction is stated.
+Put $\alpha=\kappa/4$ and $\beta=d+5$.
+Let $X\ge X_0$ and $1\le T\le X$.
+Let $\mathcal P(X,T)$ be the set of pairs of dyadic integers $(\mu,\nu)$ with $\nu\ge2/\kappa$ and
+\begin{equation}\label{eq:range}
+ N_0\le N=\mu\nu\le\delta T,\qquad \nu N\le\delta X .
+\end{equation}
+The second condition is not used to prove Lemma~\ref{lem:dom} below.
+It is used to cut the number of pairs in Lemma~\ref{lem:count}, and later to put the selected root back in the range of the separation estimate.
+For $z$ with $L\ge X$ and a pair satisfying \eqref{eq:range} we have $N\le\delta T\le\delta L$.
+
+\subsection{The dominant term}
+For real $\tau$ and for each $j\ge0$ with $b_j\ne0$ put $\ell_j(\tau)=\log|b_j|_v-j\tau$.
+
+\begin{lemma}\label{lem:dom}
+Let $X\ge X_0$ and let $(\mu,\nu)$ be dyadic with $\nu\ge2/\kappa$ and $N_0\le N\le\delta X$.
+Let $z\in\overline K$ with $0<|z|_v<1$ and $L\ge X$.
+
+\smallskip
+\noindent\textup{(a)} The polynomial $G=G_{\mu,\nu,z}$ satisfies $|G(\theta)|_v\le e^{-\alpha NL}$.
+
+\smallskip
+\noindent\textup{(b)} There is a set $\mathcal T_{\mu,\nu}\subset[X-4,2X+4]$ with at most $4JN^2/X$ points with the following property.
+If $L\in[X,2X]$ and $|L-\tau|>4$ for all $\tau\in\mathcal T_{\mu,\nu}$, then $|G(\theta)|_v\ge e^{-\beta NL}$.
+In particular $G(\theta)\ne0$.
+
+The set $\mathcal T_{\mu,\nu}$ does not depend on $z$.
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} We have $|G(\theta)|_v=e^{-qL}|f(z)|_v$ and, by \eqref{eq:contact} for $L\ge J+1$,
+\[
+ |f(z)|_v\le\sum_{j\ge0}e^{J(N^2+j)-jL}\le2e^{JN^2}.
+\]
+By \eqref{eq:delta} and $N\le\delta L$ we have $JN^2\le J\delta NL\le\kappa NL/8$.
+With $q\ge\kappa N/2$ this gives
+\[
+ \log|G(\theta)|_v\le\log2+\tfrac18\kappa NL-\tfrac12\kappa NL\le-\tfrac14\kappa NL
+\]
+for $X_0$ large in terms of $\kappa$.
+Here the slack $\kappa NL/8$ absorbs the factor $2$, because $\log2\le\kappa NL/8$.
+
+\smallskip
+\noindent\textup{(b)} Let $I=[X-4,2X+4]$.
+Let $j\ge0$ with $b_j\ne0$ and suppose $\ell_j(\tau)\ge\ell_0(\tau)$ for some $\tau\in I$.
+By \eqref{eq:contact},
+\[
+ j\tau\le\log|b_j|_v-\log|b_0|_v\le2JN^2+Jj .
+\]
+Since $\tau-J\ge X/2$ for large $X_0$, we get $0\le j\le4JN^2/X$.
+So on $I$ the maximum $\Phi=\max_j\ell_j$ is attained among the finitely many lines with $j$ in this range.
+Let $W(\tau)$ be the set of maximizing indices.
+Let $\tau<\tau'$ in $I$, and let $j\in W(\tau)$ and $j'\in W(\tau')$.
+Adding $\ell_j(\tau)\ge\ell_{j'}(\tau)$ and $\ell_{j'}(\tau')\ge\ell_j(\tau')$ gives $(j-j')(\tau'-\tau)\ge0$, so $j'\le j$.
+
+Let $\mathcal T_{\mu,\nu}$ be the set of $\tau\in I$ with $|W(\tau)|\ge2$.
+At such a $\tau$ the largest and the smallest index in $W(\tau)$ differ by at least $1$.
+By monotonicity the smallest index at a tie is at least the largest index at the next tie.
+All indices lie in $[0,4JN^2/X]$.
+Hence the sum of the drops is at most $4JN^2/X$, and so is the number of ties.
+
+Now let $L$ be as in the statement.
+The interval $[L-4,L+4]\subset I$ contains no tie, so a single index $j_*$ wins throughout it.
+For $j>j_*$ compare at $L-4$, and for $j<j_*$ compare at $L+4$.
+This gives
+\[
+ \frac{|b_jz^j|_v}{|b_{j_*}z^{j_*}|_v}\le e^{-4|j-j_*|}.
+\]
+Here $|z^j|_v=e^{-jL}$ whatever the argument of $z$ is.
+The other terms add up to at most $2/(e^4-1)<1/2$ times the winner.
+Hence $\tfrac12|b_{j_*}z^{j_*}|_v\le|f(z)|_v$.
+Since $j_*$ maximizes $\ell_j(L)$, we have $|b_{j_*}z^{j_*}|_v\ge|b_0|_v\ge e^{-JN^2}$.
+Therefore
+\[
+ -\log|G(\theta)|_v\le qL+JN^2+\log2\le(d+3)NL+NL+NL=\beta NL,
+\]
+using $JN^2\le J\delta NL\le NL$.
+\end{proof}
+
+\subsection{The exceptional set}
+Let $E(X,T)$ be the union over $\mathcal P(X,T)$ of the closed intervals $[\tau-4,\tau+4]$ with $\tau\in\mathcal T_{\mu,\nu}$, intersected with $[X,2X]$.
+This set depends on $K,P,r,v,X,T$ and, through the constant $\delta$ of Section~\ref{sec:proofs}, on $C_z$.
+It does not depend on $z$, $\xi$, $A$ or $B$.
+
+\begin{lemma}\label{lem:count}
+There is $C_5$ such that for $X\ge X_0$ and $1\le T\le X$ the set $E(X,T)$ is a union of at most
+\[
+ C_5\,\frac{T^2}{X}\Bigl(1+\log\frac XT\Bigr)
+\]
+closed intervals of length at most $8$.
+If $T\le\sqrt X/2$ then $E(X,T)$ is empty.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:dom} the number of intervals is at most $4JX^{-1}\sum N^2$ over $\mathcal P(X,T)$.
+Fix a dyadic $\nu$.
+Then $N=\mu\nu$ runs through dyadic integers at most $N_\nu=\delta\min\{T,X/\nu\}$.
+So $\sum_\mu N^2\le\frac43N_\nu^2$.
+There are at most $1+\log_2(X/T)$ dyadic $\nu\le X/T$, and each gives at most $\frac43\delta^2T^2$.
+The terms with $\nu>X/T$ form a geometric series with sum at most $\frac43\cdot\frac43\delta^2T^2$.
+If $T\le\sqrt X/2$ then $4JN^2/X\le4J\delta^2T^2/X\le\delta<1$ by \eqref{eq:delta}.
+So no pair has a tie, and the set is empty.
+\end{proof}
+
+\begin{remark}\label{rem:sharpcount}
+The count of Lemma~\ref{lem:count} cannot be improved if only the estimates \eqref{eq:contact} are used.
+Let $C_7\sqrt X\le T\le X$ with $C_7$ large, and let $N$ be the largest power of $2$ not exceeding $\delta T$.
+For each dyadic $\nu\le X/T$ choose pairwise disjoint sets $I_\nu$ of $\lfloor\epsilon N^2/X\rfloor$ integers $m$ with $X\le m\log2\le2X$, where $\epsilon\le1/3$ is small and fixed.
+This is possible because $(T/X)^2(1+\log(X/T))$ is bounded.
+Put $Q_\nu(Z)=Z^N\prod_{m\in I_\nu}(1-2^mZ)$.
+Then $q=N$, $b_0=1$, and $\log\ell(Q_\nu)\le|I_\nu|(2X+\log2)\le3\epsilon N^2$, so \eqref{eq:contact} holds, and $(N/\nu,\nu)\in\mathcal P(X,T)$.
+Each $Q_\nu$ vanishes at $z=2^{-m}$ with $m\in I_\nu$, that is at $L=m\log2$.
+These scales number $\gg(T^2/X)(1+\log(X/T))$ and are at distance at least $\log2$ from each other.
+At each of them the lower bound of Lemma~\ref{lem:dom}\textup{(b)} fails for the corresponding series.
+An interval of length $8$ contains fewer than $13$ of them.
+So at least $\gg(T^2/X)(1+\log(X/T))$ intervals of length at most $8$ are needed to cover them.
+This concerns the information in \eqref{eq:contact} for a family of series.
+The polynomials $Q_\nu$ are not contacts of a Poincar\'e germ.
+So the remark says nothing about $F$, and it gives no failure of approximation at the omitted scales.
+\end{remark}
+
+\section{Separation and matching}\label{sec:sepmatch}
+
+This section proves the two estimates that both theorems need.
+Separation turns a lower bound for the value of a contact at $F(z)$ into an upper bound for $\mathcal A(z,\xi)$.
+Matching selects, from the roots of a contact, an approximant of the required degree and height.
+Matching uses only the upper bound for the contact, which holds at every scale.
+
+\subsection{Separation}
+At a pair $(\mu,\nu)$ of dyadic integers with $N=\mu\nu\ge N_0$, $\nu\ge2/\kappa$, we write $G=G_{\mu,\nu,z}$.
+By the proof of Lemma~\ref{lem:hpr}, the coefficients of $G$ have modulus at most $\ell(Q)2^\nu\max(1,|r|_v)^\nu$ if $|z|_v<1$.
+
+\begin{proposition}\label{prop:sep}
+There are constants $\Omega_2$ and $C_*$ with the following property.
+Let $z,\xi\in\overline K$ with $0<|z|_v<1$, put $D=[K(z,\xi):K]$, and let $(\mu,\nu)$ be as above with $N\le\delta L$ and $L\ge X_0$.
+Suppose
+\begin{equation}\label{eq:costhyp}
+ \Omega_2D\bigl(N^2+\mu h(z)+\nu h(\xi)\bigr)\le\tfrac12\alpha NL .
+\end{equation}
+\begin{itemize}
+\item[\textup{(a)}] If $G(\xi)\ne0$, or if $|G(\theta)|_v\ge e^{-\beta NL}$, then $\mathcal A(z,\xi)\le C_*NL$.
+\item[\textup{(b)}] If $\mathcal A(z,\xi)>C_*NL$, then $G(\xi)=0$ and $|G(\theta)|_v\le\exp\bigl(-\mathcal A(z,\xi)+C_*N^2\bigr)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Suppose $G(\xi)\ne0$.
+The product formula in $K(z,\xi)$, applied with the fixed extension of $v$, gives
+\[
+ -\log|G(\xi)|_v\le[K:\mathbb Q]\,D\,h(G(\xi)).
+\]
+The vector bound \eqref{eq:hpr} gives $h(G(\xi))\le h_{\rm pr}(1,G)+\nu h(\xi)+\log(\nu+1)$.
+Since $\nu\le N\le N^2$ and $\log\ell(Q)\le JN^2$, we obtain for a suitable $\Omega_2$
+\[
+ -\log|G(\xi)|_v\le\Omega_2D\bigl(N^2+\mu h(z)+\nu h(\xi)\bigr)\le\tfrac12\alpha NL .
+\]
+By Lemma~\ref{lem:dom}\textup{(a)} we have $|G(\theta)|_v\le e^{-\alpha NL}\le\frac12e^{-\alpha NL/2}$ for $NL$ large.
+Hence $|G(\theta)-G(\xi)|_v\ge\frac12e^{-\alpha NL/2}$.
+If $G(\xi)=0$ and $|G(\theta)|_v\ge e^{-\beta NL}$, then $|G(\theta)-G(\xi)|_v\ge e^{-\beta NL}$ as well.
+
+If $|\theta-\xi|_v>1$ then $\mathcal A(z,\xi)<0$ and there is nothing to prove.
+Otherwise $\theta$ and $\xi$ lie in a fixed disk, because $|z|_v<1$.
+The difference $G(\theta)-G(\xi)$ equals $\theta-\xi$ times a sum of at most $\nu^2$ terms.
+Each term is a coefficient of $G$ times a product of powers of $\theta$ and $\xi$.
+By the bound for the coefficients stated before the proposition, this sum has modulus at most $\exp(c_NN^2)$ for a constant $c_N$.
+Hence
+\[
+ \mathcal A(z,\xi)\le\max\{\tfrac12\alpha,\beta\}NL+c_NN^2+\log2\le C_*NL,
+\]
+with $C_*=\beta+c_N+1$, using $N\le L$.
+This proves (a).
+For (b), if $\mathcal A(z,\xi)>C_*NL$ then by (a) $G(\xi)=0$ and $|G(\theta)|_v=|G(\theta)-G(\xi)|_v\le|\theta-\xi|_v\exp(c_NN^2)$.
+\end{proof}
+
+\subsection{Distances to conjugates}
+At each place $w$ we use the functions
+\[
+ \|x\|_w=\max(1,|x|_w),\quad
+ \chi_w(x,y)=\frac{|x-y|_w}{\|x\|_w\|y\|_w},\quad
+ t_w(x,y)=\log^+(1/\chi_w(x,y)).
+\]
+
+\begin{lemma}\label{lem:conj}
+Let $x_1,\ldots,x_D$ be the distinct $K$-conjugates of an algebraic number of height $h_0$ and let $\theta$ differ from each of them.
+Order the conjugates so that $t_i=t_v(x_i,\theta)$ are nonincreasing.
+Then
+\begin{equation}\label{eq:cluster}
+ \sum_{i=1}^D(i-1)t_i\ll_K D^2(h_0+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a finite Galois extension $E/K$ containing the conjugates.
+The product formula gives, for $i\ne j$,
+\[
+ \sum_w\omega_w\bigl(-\log\chi_w(x_i,x_j)\bigr)=2h_0.
+\]
+Passing to positive parts adds at most $\log2$ to the sum.
+The sum over pairs $i<j$ of $t_w(x_i,x_j)$ is the same at every place above $v$, since the Galois group permutes these pairs.
+The places above $v$ have total weight at least $1/[K:\mathbb Q]$.
+We have $\chi_v(x_i,x_j)\le\chi_v(x_i,\theta)+\chi_v(x_j,\theta)$.
+Indeed, normalize $(x_i,1),(x_j,1),(\theta,1)$ to have maximum norm one.
+Expand the determinant of the first two vectors using a coordinate of modulus one of the third.
+Hence $t_v(x_i,x_j)\ge t_j-\log2$ for $i<j$.
+Summation gives \eqref{eq:cluster}.
+\end{proof}
+
+\subsection{Matching}
+\begin{proposition}\label{prop:match}
+Fix $C_z>0$.
+There are constants $c_2^0\in(0,\delta]$, $C_0^0$, $H$, $k$ and $X_0$, depending only on $K,P,r,v$ and $C_z$, with the following property.
+Let $z\in K^*$ with $0<|z|_v<1$, $L\ge X_0$ and $h(z)\le C_zL$.
+Let $A,B\ge C_0^0$ be integers with $AB^2\le c_2^0L$.
+Let $\mu,\nu$ be $A,B$ rounded down to dyadic integers, and $G=G_{\mu,\nu,z}$.
+There is a root $\xi$ of $G$ with
+\begin{equation}\label{eq:matching}
+ D=[K(\xi):K]\le B,\qquad Dh(\xi)\le HAL,\qquad
+ \mathcal A(z,\xi)\ge kD\bigl(AL+Bh(\xi)\bigr).
+\end{equation}
+The same holds with $C_0^0$ replaced by any larger constant and $c_2^0$ by any smaller one, with the same $H$ and $k$.
+If moreover $\mathcal A(z,\xi)\le C'V(z,\xi)L$ for a constant $C'$ and $A\ge2C'/k$, then
+\begin{equation}\label{eq:matchfull}
+ D\asymp B,\qquad h(\xi)\asymp AL/B,\qquad\mathcal A(z,\xi)\asymp ABL,
+\end{equation}
+with implied constants depending on $C',k,H$ only.
+\end{proposition}
+
+\begin{proof}
+We have $\mu\in(A/2,A]$ and $\nu\in(B/2,B]$.
+Hence $AB/4<N\le AB$, $\nu N\le AB^2$ and $\mu,\nu\le AB$.
+Take $c_2^0\le\delta$ and $C_0^0$ so large that $N\ge N_0$ and $\nu\ge2/\kappa$.
+We have $N\le AB^2\le\delta L$.
+Hence Lemma~\ref{lem:dom}\textup{(a)} gives
+\begin{equation}\label{eq:upper}
+ |G(\theta)|_v\le e^{-\alpha NL}.
+\end{equation}
+We use two inequalities,
+\[
+ N^2\le A\cdot AB^2\le AL,\qquad B\le AB\le L\le AL .
+\]
+
+\emph{Heights of the roots.}
+By \eqref{eq:hpr} and these inequalities,
+\begin{equation}\label{eq:hprAL}
+ h_{\rm pr}(1,G)\le AC_zL+Bh(r)+JN^2+B\log2\le H_*AL .
+\end{equation}
+The constant $H_*$ does not depend on $c_2^0\le1$.
+Factor $G=g\prod_{i=1}^s(Y-\gamma_i)$ with multiplicity, where $s\le\nu\le B$.
+Put $\mathcal M_w=|g|_w\prod_i\|\gamma_i\|_w$, and let $\mathcal J_w$ be the largest modulus of a coefficient of $G$.
+By Gauss's lemma $\mathcal M_w=\mathcal J_w$ at finite places.
+At infinite places $2^{-s}\mathcal J_w\le\mathcal M_w\le(s+1)\mathcal J_w$, by expansion and Jensen's formula on the unit circle.
+We sum over the places of a splitting field with the weights of Section~\ref{sec:aux}.
+The product formula cancels $g$, and we obtain
+\begin{equation}\label{eq:sumh}
+ \sum_ih(\gamma_i)\le h_{\rm pr}(G)+\log(s+1)\le HAL,\qquad H=H_*+1 .
+\end{equation}
+Moreover $\mathcal J_v=|a|_v$ for some nonzero coefficient $a\in K$ of $G$.
+Its height is at most $h_{\rm pr}(1,G)$, because the vector $(1,G)$ contains both $1$ and $a$.
+Therefore $\log \mathcal J_v\ge-[K:\mathbb Q]h_{\rm pr}(1,G)$.
+At an infinite place we also lose $s\log2\le AL$.
+Hence
+\begin{equation}\label{eq:Mv}
+ \log\mathcal M_v\ge-H_1AL .
+\end{equation}
+
+\emph{The case $G(\theta)=0$.}
+Then $\theta$ is a root of $G$, and so is its whole list of conjugates.
+Take $\xi=\theta$.
+Then $D\le s\le B$, $Dh(\xi)\le HAL$ by \eqref{eq:sumh}, and $\mathcal A(z,\xi)=+\infty$.
+
+\emph{A cluster of roots.}
+Suppose $G(\theta)\ne0$.
+Since $|\theta-\gamma_i|_v=\chi_v(\theta,\gamma_i)\|\theta\|_v\|\gamma_i\|_v$, we have
+\[
+ \sum_i t_v(\gamma_i,\theta)\ge-\log|G(\theta)|_v+\log\mathcal M_v+s\log\|\theta\|_v .
+\]
+By \eqref{eq:upper}, \eqref{eq:Mv} and $N>AB/4$, the right hand side is at least $\alpha ABL/4-H_1AL\ge\alpha ABL/8$, if $C_0^0$ is large.
+In particular $s>0$.
+The roots form complete lists of distinct $K$-conjugates, repeated according to multiplicity.
+In particular none of them equals $\theta$.
+Give a list of $D$ conjugates of common height $h_0$ the weight $D/B+Dh_0/(AL)$.
+The weights add up to at most $1+H$, by $s\le B$ and \eqref{eq:sumh}.
+The sums $S$ of the lists add up to the left hand side above.
+So by averaging, one list $x_1,\ldots,x_D$, ordered so that $t_i=t_v(x_i,\theta)$ is nonincreasing, has
+\begin{equation}\label{eq:S}
+ S=\sum_it_i\ge c_*\,D\,(AL+Bh_0).
+\end{equation}
+By Lemma~\ref{lem:conj}, $\sum_i(i-1)t_i\ll_KD^2(h_0+1)$.
+We have $D\le B\le AL$.
+So $D^2(h_0+1)\le D(Bh_0+AL)$ and, by \eqref{eq:S}, $\sum_i(i-1)t_i\le\Omega_6S$ for a constant $\Omega_6$.
+Put $m_1=\lceil2\Omega_6\rceil$.
+Then $\sum_{i>m_1}t_i\le S/2$, so $t_1\ge S/(2m_1)$.
+The number $\theta$ is bounded.
+If $|x|_v>2\|\theta\|_v$ then $\chi_v(x,\theta)\ge1/(2\|\theta\|_v)$.
+By \eqref{eq:S} the number $t_1$ is large, so $x_1$ is bounded.
+Take $\xi=x_1$.
+Removing the bounded normalizations gives
+\[
+ \mathcal A(z,\xi)\ge kD(AL+Bh(\xi)),\qquad Dh(\xi)\le HAL 
+\]
+for a constant $k>0$.
+This is \eqref{eq:matching}.
+The constants $H,k$ depend only on $c_*,\Omega_6,H_*,H_1$ and $\alpha$.
+So they do not depend on $C_0^0$ and $c_2^0$, once these are large and small enough respectively.
+
+\emph{From matching to \eqref{eq:matchfull}.}
+Suppose $\mathcal A(z,\xi)\le C'VL$ with $V=D(1+Dh(\xi)/L)$.
+Then $kD(AL+Bh(\xi))\le C'D(L+Dh(\xi))$, that is
+\[
+ kAL+kBh(\xi)\le C'L+C'Dh(\xi).
+\]
+For $A\ge2C'/k$ this gives $\tfrac12kAL+kBh(\xi)\le C'Dh(\xi)$.
+So $h(\xi)>0$, $D\ge kB/C'$ and $Dh(\xi)\ge kAL/(2C')$.
+Together with $D\le B$ and $Dh(\xi)\le HAL$ this gives $D\asymp B$ and $h(\xi)\asymp AL/B$.
+Finally $kDAL\le\mathcal A(z,\xi)\le C'D(L+HAL)$ gives $\mathcal A(z,\xi)\asymp ABL$.
+\end{proof}

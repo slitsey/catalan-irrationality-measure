@@ -1,0 +1,1308 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.2cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sharp algebraic approximation to values of Poincar\'e functions at small arguments}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+\title[Algebraic approximation to Poincar\'e functions]{Sharp algebraic approximation to values of\\ Poincar\'e functions at small arguments}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 19, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $F$ be the Poincar\'e function of a polynomial at a repelling fixed point.
+For a small algebraic number $z$ we bound from below the distance from $F(z)$ to an algebraic number $\xi$ in terms of the degree and the height of $\xi$.
+We also construct algebraic numbers of prescribed degree and height for which the bound is attained.
+Both statements hold at every scale $L=-\log|z|$ for degrees up to about $\sqrt L$.
+For every budget $W(L)=o(L)$ they hold in a much wider range outside a set of scales of density zero, and at every scale either the wide range holds or an explicit algebraic root of an auxiliary polynomial approximates $F(z)$ unusually well.
+Conversely, uniform approximation of this kind implies the wide range up to constants, which explains why the exceptional scales cannot be removed by the method.
+The results give no transcendence statement, and we explain why Mahler's method does not reach a fixed argument.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+How closely can an algebraic number approximate the value of a Poincar\'e function at a small algebraic argument?
+We bound the distance from below in terms of the degree and the height of the approximant.
+We then construct approximants of prescribed degree and height for which the bound is attained.
+
+\subsection*{Setting}
+Let $P$ be a polynomial of degree $d\ge2$ over a number field $K$.
+Suppose that $P(r)=r\in K$ and that $\lambda=P'(r)$ satisfies $|\lambda|_v>1$ at a place $v$ of $K$.
+There is a unique germ $F$ at the origin satisfying
+\begin{equation}\label{eq:lin}
+ F(0)=r,\qquad F'(0)=1,\qquad F(\lambda Z)=P(F(Z)).
+\end{equation}
+This is the Poincar\'e function of $P$ at $r$.
+For instance, at an infinite place $P(Y)=Y^d$ and $r=1$ give the exponential function when $d=2$ and $\lambda=2$.
+For the complex equation and the growth of its solutions see Derfel, Grabner and Vogl \cite[\S5.3]{DGV}.
+At an infinite place $F$ is entire of order $\log d/\log|\lambda|$, as shown by Valiron \cite{Val}.
+For the precise growth law see \cite[\S1.1]{DGVb}.
+
+We use absolute logarithmic Weil heights $h$ and fix an extension of $|\cdot|_v$ to $\overline K$.
+Absolute values are the usual moduli at infinity and satisfy $|p|_w=p^{-1}$ above a rational prime $p$.
+For algebraic $z\ne0$ with $|z|_v<1$ we call
+\[
+ L=-\log|z|_v
+\]
+the \emph{scale} of $z$, and we put
+\[
+ \mathcal A(z,\xi)=-\log|F(z)-\xi|_v .
+\]
+The function is evaluated in the completion at the chosen place, with $\mathcal A(z,\xi)=+\infty$ in case of equality.
+Constants may depend on $K,P,r,v$, and on a constant $C_z$ where it is mentioned.
+
+\subsection*{The range of the method}
+Each result below is proved with an auxiliary polynomial in $Z$ and $Y$ whose bidegree $(A,B)$ is a large multiple of the degrees involved.
+Put $N=AB$.
+The method works only when $N$ is a small multiple of $L$, so its natural range is $N=o(L)$.
+We reach $N\ll\sqrt L$ at every scale (Theorem~\ref{th:main}) and $N=o(L)$ at almost every scale (Theorem~\ref{th:density}).
+At every scale there is a dichotomy: either the conclusions of the wide range hold, or an explicit algebraic root of an auxiliary polynomial approximates $F(z)$ unusually well (Theorem~\ref{th:dichotomy}).
+A converse in the same theorem shows why the exceptional scales cannot be removed by the method.
+
+\subsection*{Results}
+\begin{theorem}\label{th:main}
+\textup{(i)} For $z,\xi\in\overline K$ with $0<|z|_v<1$, write
+\[
+ D=[K(z,\xi):K],\qquad
+ M=\left(1+\frac{Dh(z)}{L}\right)\left(1+\frac{Dh(\xi)}{L}\right).
+\]
+There are positive constants $L_0,c,C$ such that
+\begin{equation}\label{eq:sep}
+ L\ge L_0,\qquad M(M+D)\le cL
+ \quad\Longrightarrow\quad
+ \mathcal A(z,\xi)\le CML .
+\end{equation}
+
+\smallskip
+\noindent\textup{(ii)} Fix $C_z>0$. Suppose that $z\in K^*$ and $h(z)\le C_zL$.
+For all integers $A,B\ge C_0$ with $L\ge C_1(AB)^2$ there exists $\xi\in\overline K$ such that
+\begin{equation}\label{eq:attain}
+ D=[K(\xi):K]\le B,\qquad D\asymp B,\qquad
+ h(\xi)\asymp AL/B,\qquad \mathcal A(z,\xi)\asymp ABL.
+\end{equation}
+The positive constants $C_0,C_1$ and the implied constants in \textup{(ii)} may depend also on $C_z$.
+\end{theorem}
+
+Part (i) is an approximation measure for the values of $F$ at small algebraic arguments.
+Part (ii) shows that its order $ML$ is attained, and that the approximant has degree comparable to $B$.
+
+For $z\in K^*$ and $\xi\in\overline K$ of degree $D=[K(\xi):K]$ we put
+\[
+ V=V(z,\xi)=D\Bigl(1+\frac{Dh(\xi)}{L}\Bigr).
+\]
+If $h(z)\asymp L$ then $M\asymp V$.
+
+\begin{theorem}\label{th:density}
+Fix $C_z>0$ and a locally bounded function $W:[1,\infty)\to[1,\infty)$ with $W(L)/L\to0$.
+There are constants $C_4,C_6>0$ and $0<c_2<c_1<1$, depending only on $K,P,r,v$ and $C_z$.
+There are also a number $L_0$ and a closed set $E_W\subset[L_0,\infty)$, depending in addition on $W$, with the following properties.
+The set $E_W$ is a union of intervals of length at most $8$, of which $o(x)$ meet $[1,x]$ as $x\to\infty$.
+For every $z\in K^*$ with $h(z)\le C_zL$ and $L\ge L_0$, $L\notin E_W$, the following hold.
+
+\smallskip
+\noindent\textup{(i)} Every $\xi\in\overline K$ with $V\le c_1W(L)$ and $DV\le c_1L$ satisfies $\mathcal A(z,\xi)\le C_6VL$.
+
+\smallskip
+\noindent\textup{(ii)} For all integers $A,B\ge C_4$ with $AB\le c_2W(L)$ and $AB^2\le c_2L$ there is a number $\xi$ satisfying the hypotheses of \textup{(i)}, with
+\[
+ D\le B,\quad D\asymp B,\quad h(\xi)\asymp AL/B,\quad
+ \mathcal A(z,\xi)\asymp ABL .
+\]
+\end{theorem}
+
+The set $E_W$ does not depend on $z$, on $\xi$ or on $A,B$, and one set serves both parts.
+The quantitative form is Theorem~\ref{th:quant}, which gives an explicit count of intervals in a block of scales.
+For $z\in K^*$, Theorem~\ref{th:main} is essentially the case $W(L)=c\sqrt L$ of Theorem~\ref{th:density} for a small constant $c$, and then $E_W$ is empty.
+Theorem~\ref{th:main} keeps two things.
+Part (i) holds for algebraic $z$ of any degree, and it does not need the hypothesis $h(z)\le C_zL$.
+
+The degree ceiling stays at $\sqrt L$ in Theorem~\ref{th:density}, because $D^2\le DV\le c_1L$.
+Only the height range and the matching range widen.
+The reason is that $h(z)\ge L/[K:\mathbb Q]$ by the product formula.
+A polynomial in $Z,Y$ that is to detect an approximant of degree $D$ must then have degree in $Y$ at least a large multiple of $D$, and the cost of its value at $\xi$ is of order $DN$.
+This cost must stay below $L$.
+A concrete picture is the following.
+Take $P(Y)=Y^2-5/16$, $r=5/4$ and $\lambda=5/2$, so that both the real place and the $2$-adic place expand, and take $z=\lambda^{-n}$.
+For $A=B=k$ and $n\asymp k^{7/2}$, Theorem~\ref{th:density} gives, for all but $o(k^{7/2})$ values of $n$, an algebraic number of degree comparable to $k$, height comparable to $n$ and accuracy comparable to $k^2n$.
+Theorem~\ref{th:main} gives such numbers only for $n\gg k^4$.
+Section~\ref{sec:cons} gives the details.
+
+For the third result we use the constants of Theorem~\ref{th:quant}.
+Fix $X\ge X_0$ and $1\le T\le X$.
+Let $\mathcal W$ be the set of $\xi\in\overline K$ with $V\le c_1T$ and $DV\le c_1X$.
+Call integers $A,B\ge C_0$ \emph{admissible} if $AB\le c_2T$ and $AB^2\le c_2X$.
+Section~\ref{sec:aux} defines, for each pair of powers of two $(\mu,\nu)$ with $\nu$ and $\mu\nu$ large, a \emph{contact} $Q_{\mu,\nu}\in\mathbb Z[Z,Y]$.
+It is a reduced auxiliary polynomial that vanishes to high order along the germ $(Z,F(Z)-r)$.
+
+\begin{theorem}\label{th:dichotomy}
+Fix $C_z>0$.
+There are constants $X_0$, $0<c_2<c_1<1$ and $C_0,C,k,H>0$ depending only on $K,P,r,v$ and $C_z$ such that the following hold.
+Let $X\ge X_0$, $1\le T\le X$, and let $z\in K^*$ satisfy $X\le L\le2X$ and $h(z)\le C_zL$.
+Write $\theta=F(z)$ and $\mathcal A(\xi)=\mathcal A(z,\xi)$.
+
+\smallskip
+\noindent\textup{(a)} \emph{Matching at every scale.}
+For every admissible pair $(A,B)$ there is a number $\xi\in\mathcal W$ with
+\begin{equation}\label{eq:weak}
+ D\le B,\qquad Dh(\xi)\le HAL,\qquad
+ \mathcal A(\xi)\ge kD\bigl(AL+Bh(\xi)\bigr).
+\end{equation}
+It is a root of $Q_{\mu,\nu}(z,Y-r)$, where $\mu,\nu$ are $A,B$ rounded down to powers of two.
+With $\rho=\min\{1,\sqrt L/(AB)\}$ the same number satisfies
+\begin{equation}\label{eq:weakrho}
+ \rho B\ll D\le B,\qquad \rho\,\frac{AL}B\ll h(\xi)\ll\rho^{-1}\frac{AL}B,\qquad \mathcal A(\xi)\gg\sqrt\rho\,ABL.
+\end{equation}
+
+\smallskip
+\noindent\textup{(b)} \emph{The dichotomy.}
+Exactly one of the following holds.
+\begin{itemize}
+\item[\textup{(S)}] Every $\eta\in\mathcal W$ satisfies $\mathcal A(\eta)\le CV(z,\eta)L$, and for every admissible pair the number of \textup{(a)} satisfies
+\begin{equation}\label{eq:full}
+ D\asymp B,\qquad h(\xi)\asymp AL/B,\qquad \mathcal A(\xi)\asymp ABL .
+\end{equation}
+\item[\textup{(X)}] Some $\eta\in\mathcal W$ has $\mathcal A(\eta)>CV(z,\eta)L$. Every such $\eta$ is a root of $Q_{\mu,\nu}(z,Y-r)$, where $D=[K(\eta):K]$, $\mu$ is the least power of $2$ with $\mu\ge R(1+Dh(\eta)/L)$, $\nu$ is the least power of $2$ with $\nu\ge RD$, and $R$ is a fixed constant.
+There is at most one such $\eta$ for each pair $(\mu,\nu)$, and $V(z,\eta)\gg\sqrt L$.
+For each admissible pair, either \eqref{eq:full} holds for the number of \textup{(a)}, or that number is itself one of these exceptional $\eta$.
+\end{itemize}
+
+\smallskip
+\noindent\textup{(c)} \emph{Counting.}
+The number of pairs $(z,\eta)$ in alternative \textup{(X)}, over all $z$ as above, is
+\[
+ O\!\left(\frac{T^2}{X}\Bigl(1+\log\frac XT\Bigr)\right).
+\]
+In particular this bounds the number of inputs $z$ for which \textup{(X)} holds, and the scales of these inputs lie in the exceptional intervals of Theorem~\ref{th:quant}.
+
+\smallskip
+\noindent\textup{(d)} \emph{Converse.}
+Suppose that for a given $z$ every admissible pair has a number $x$ with
+\begin{equation}\label{eq:one-sided}
+ D_x\le B,\qquad h(x)\le H'\frac{AL}B,\qquad \mathcal A(x)\ge k'ABL,
+\end{equation}
+for fixed $H',k'>0$.
+Then there are $c'>0$ and $C'$ depending also on $H',k'$ such that $\mathcal A(y)\le C'V(z,y)L$ for every $y$ with $V(z,y)\le c'T$ and $D_yV(z,y)\le c'X$.
+\end{theorem}
+
+Alternative (X) means that $F(z)$ is approximated unusually well by an algebraic number, which is a root of an explicit polynomial.
+Part (d) shows that (X), in a slightly smaller window, is incompatible with the one-sided matching statement \eqref{eq:one-sided} at every admissible pair.
+Hence the exceptional set cannot be removed by proving matching in this weaker form.
+Any proof of \eqref{eq:one-sided} at all scales would give wide separation at all scales, up to constants.
+Together with the implications from separation to \eqref{eq:full} and from \eqref{eq:full} to \eqref{eq:one-sided}, part (d) closes a cycle of three statements, up to constants and with a shrinking window.
+Section~\ref{sec:cons} states the cycle precisely.
+
+For the grid $z=t\lambda^{-n}$ with $t\in K^*$ fixed we have $h(z)=nh(\lambda)+O_t(1)$ and $L=n\log|\lambda|_v+O_t(1)$.
+Since $h(\lambda)>0$, Theorem~\ref{th:main}\textup{(i)} gives, for $n$ sufficiently large,
+\begin{equation}\label{eq:grid}
+ D\left(1+\frac{Dh(\xi)}{n}\right)\le c_t\sqrt n
+ \quad\Longrightarrow\quad
+ \mathcal A(t\lambda^{-n},\xi)\le C_t D\bigl(n+Dh(\xi)\bigr).
+\end{equation}
+Here $D=[K(\xi):K]$.
+The approximants of \eqref{eq:attain} with $A=B=k$ and $n=k^5$ have degree comparable to $k$, height comparable to $n$ and accuracy comparable to $k^2n$, and they lie in the range of \eqref{eq:grid}.
+So $D(n+h(\xi))$ cannot replace the right hand side of \eqref{eq:grid} up to a constant.
+
+\subsection*{What the theorems do not give}
+The theorems contain no transcendence statement.
+Theorem~\ref{th:main}\textup{(i)} constrains only the algebraic numbers $\xi$ with $M(M+D)\le cL$.
+Theorems~\ref{th:density} and \ref{th:dichotomy} constrain only those with $V\le c_1T$ and $DV\le c_1X$, where $T\le X$.
+Algebraic numbers of large height compared with $L$ are outside these ranges, so no value $F(z)$ is shown to be transcendental.
+Nor do the theorems give any information at a fixed argument $t$.
+At a fixed $t$ the scale $L$ is fixed, so the range contains only algebraic numbers of bounded degree and bounded height.
+
+The reason is visible in the hypotheses of Becker \cite{Bec}.
+He studies a function $f$ with $Q(z,f(z),f(\sigma z))=0$, where $\sigma$ is algebraic over $\mathbb Q(z)$ and has a fixed point $\omega$ of some order $k$.
+Let $s_1,s_2$ be the degrees in $z$ and in $w$ of the minimal polynomial of $\sigma$, so that $w=\sigma z$.
+Let $q_u,q_w$ be the degrees of $Q$ in the variables $u$ and $w$ that stand for $f(z)$ and $f(\sigma z)$.
+Under standing hypotheses on $f$ and on $\alpha$, where $\sigma^m\alpha\to\omega$, Becker proves that $f(\alpha)$ is transcendental provided
+\begin{equation}\label{eq:becker}
+ s_1\max\{s_1,q_u\}\,(s_2q_w)^2<k^3 .
+\end{equation}
+For $\sigma z=z^d$ and $\omega=0$ we have $k=d$, and for $\alpha$ near $0$ the scale $L$ grows like $k^m$ along the orbit.
+Our equation \eqref{eq:lin} has the form $F(z)=P(F(z/\lambda))$, with $\sigma z=z/\lambda$ and $Q(z,u,w)=u-P(w)$.
+Here $k=1$, $s_1=s_2=q_u=1$ and $q_w=d$, so the left side of \eqref{eq:becker} equals $d^2$ and the inequality fails.
+Along the orbit $z=t\lambda^{-n}$ we only have $L\asymp n$.
+Since $F(t)=P^{\circ n}(F(z))$, an approximant $\xi$ of $F(z)$ gives the approximant $P^{\circ n}(\xi)$ of $F(t)$, whose height may be as large as $d^nh(\xi)$.
+The Liouville inequality for it then needs an error exponent of order $Dd^nh(\xi)$.
+The gain is linear in $n$ and the loss is exponential in $n$.
+So our method gives no transcendence statement for $F(t)$ at a fixed algebraic argument $t$.
+
+A transcendence statement at all small algebraic arguments would have one consequence of interest.
+Take $P(Y)=Y^2-1$, $r=(1+\sqrt5)/2$ and $\lambda=2r$, and put $x_0=0$ and $x_{j+1}=\sqrt{1+x_j}$.
+The Paris constant is $C_{\rm P}=\tfrac12\lim_{n\to\infty}\lambda^n(r-x_n)>0$, see Finch \cite[\S1]{Finch}.
+Kutsenko \cite[\S\S1--2]{Kut} observed that $F(-2C_{\rm P})=0$.
+The same construction gives $F(-2C_{\rm P}\lambda^{-j})=x_j$, which is algebraic for every $j\ge0$.
+If $F$ took transcendental values at all nonzero algebraic arguments in a disk about zero, then $C_{\rm P}$ would be transcendental.
+
+\subsection*{Related work}
+Wallisser \cite{Wal} and Duverney \cite{Duv} began the arithmetic study of the values of solutions of Poincar\'e's equation.
+Wallisser's equations are affine in the unknown function, as are those of Amou, Katsurada and V\"a\"an\"anen \cite[Theorem 1]{AKV}.
+They treat approximation at a fixed argument for equations of the form $Z^sf(Z)=P_1(Z)f(qZ)+Q_1(Z)$.
+Duverney proves irrationality of values at rational arguments.
+The order of vanishing in Lemma~\ref{lem:aux} is a multiplicity estimate of the kind used in Mahler's method.
+See the book of Nishioka \cite{NiB} and the paper of Nishioka and T\"opfer \cite{NT}.
+Part (i) of Theorem~\ref{th:main} is also a small-argument theorem, in the sense of Bombieri's theory of $G$-functions \cite{Bom}.
+The argument must be small in terms of the heights, and the coefficient denominators of the series grow like $\exp(k^2)$, as for $q$-series.
+Becker and Bergweiler \cite[Theorem 2]{BB} prove a transcendence theorem for values of nonlinear B\"ottcher conjugacies near infinity.
+Their theorem concerns two polynomials of equal degree at least two and imposes a nonexceptionality condition.
+Wachs \cite{Wachs} proves that every transcendental value of a Mahler function at a nonzero algebraic point of the open unit disk is an $S$-number.
+There the argument is fixed and the equation is linear.
+Meng \cite{Meng} studies the branch points of the analytic continuation of Poincar\'e functions of rational maps.
+
+The functional properties of Poincar\'e functions are better understood.
+Ritt \cite{Ritt} proved that they are differentially transcendental except in the cases of the exponential function, the cosine and the Weierstrass function.
+Becker and Bergweiler \cite{BB2} extended this to conjugacies of rational maps, and Di Vizio and Fernandes \cite{DVF} gave a Galois-theoretic proof.
+Pakovich \cite{Pak} describes the algebraic relations between two Poincar\'e functions, and Medvedev and Scanlon \cite{MS} describe the invariant curves of pairs of polynomial maps.
+Eremenko and Sodin \cite{ES} study the distribution of values of Poincar\'e functions, and Eremenko and Levin \cite{EL} use them to study periodic points of polynomials.
+Lower bounds for polynomials in the values of the inverse B\"ottcher coordinates of several polynomials at a common argument are proved in the companion paper \cite{Bot}.
+
+The dominant-term lemma of Section~\ref{sec:dominant} rests on two classical facts.
+For a complex power series, the index of the largest term is monotone in the radius, and ties occur only at isolated radii.
+These are the basic facts of the Wiman--Valiron method, see Hayman \cite{Hay}.
+For a $v$-adic series the tie radii are the breaks of the Newton polygon, see Robert \cite[Chapter~6]{Rob}.
+What is new here is the arithmetic use of a finite window with an explicit count, uniform in the argument and in a family of polynomials, and a single exceptional set that serves both separation and matching.
+
+\subsection*{Method}
+The proofs have three ingredients.
+First, we choose the two degrees of an auxiliary polynomial separately, so that the product formula gives the dependence on both heights.
+A resultant bounds its order of vanishing from above, and Liouville's inequality at $(z,\xi)$ gives the separation estimate from a lower bound for the value of the polynomial at $F(z)$.
+Second, a small product of distances from $F(z)$ to the conjugates of a root need not give a small distance to any one conjugate.
+We apply the product formula to pairs of conjugates, so that a bounded number of conjugates accounts for a fixed proportion of the logarithmic sum.
+This gives a single root of the required degree and height.
+It needs only an upper bound for the value of the auxiliary polynomial at $F(z)$, and so it works at every scale.
+
+Third, the lower bound for the value at $F(z)$ is where the exceptional scales arise.
+The value of a contact at $F(z)$ is governed by the largest term of a power series in $z$, and that is the first term when $L$ is large compared with $N^2$.
+When $L$ is only a large multiple of $N$ the largest term depends on $L$.
+The index of the largest term decreases weakly with the radius, so the number of radii at which two terms tie is at most the total drop of the index, which is at most a constant multiple of $N^2/X$ for scales near $X$.
+We collect the tie radii of all dyadic bidegrees that are needed.
+The resulting set does not depend on $z$, on $\xi$ or on $A,B$.
+A restriction on the degree in $Y$ turns a factor $\log T$ in its size into $\log(X/T)$.
+Away from this set, separation holds in the wide range and the root of the second step matches.
+On it, either the root still matches, or it is itself an exceptional algebraic number, and a Lagrange interpolation argument counts these individually.
+The same estimates, run backwards, give the converse.
+The sections after the construction use the germ $F$ only through the estimates of Lemma~\ref{lem:contact} and the bound $|F(z)-r|_v\le1$ for large $L$.
+They apply to any germ whose reduced auxiliary polynomials satisfy those estimates.
+
+\subsection*{Organization}
+Section~\ref{sec:aux} constructs the auxiliary polynomials and the contacts.
+Section~\ref{sec:dominant} studies the largest term of the series and defines the exceptional set.
+Section~\ref{sec:sepmatch} proves the separation estimate once and the matching estimate once.
+Section~\ref{sec:proofs} proves the four theorems.
+Section~\ref{sec:cons} gives the grid statement, the comparison with Theorem~\ref{th:main}, the example, and the cycle of implications behind the converse.
+
+\section{Auxiliary polynomials and contacts}\label{sec:aux}
+
+We need polynomials in $Z$ and $Y$ whose value along the germ is small and controlled from both sides.
+We first bound the denominators of the Taylor coefficients.
+A resultant then gives an upper bound for the order of vanishing, and a reduction by a common factor gives the contacts used in the rest of the paper.
+
+Put $U=F-r$ and $p(Y)=P(r+Y)-r=\lambda Y+\sum_{j=2}^d b_jY^j$.
+We write $\ell(\Phi)$ for the sum of the absolute values of the coefficients of an integral polynomial $\Phi$.
+For a coefficient vector $\mathbf a$ over a number field $E$ we put
+\[
+ h_{\rm pr}(\mathbf a)=\sum_w \omega_w\log\max_i|a_i|_w,\qquad
+ \omega_w=\frac{[E_w:\mathbb Q_{w_0}]}{[E:\mathbb Q]},
+\]
+where $w_0$ is the place of $\mathbb Q$ below $w$.
+We write $h_{\rm pr}(1,\mathbf a)$ for the same quantity for the vector $(1,\mathbf a)$, and for a polynomial we use the vector of its coefficients.
+This is the only notation for heights of coefficient vectors in what follows.
+A \emph{dyadic} integer is a power of $2$ with exponent $\ge0$.
+
+\subsection{Coefficients}
+For $u_s=[Z^s]U$ we have $u_1=1$ and
+\[
+ (\lambda^s-\lambda)u_s=\sum_{j=2}^d b_j[Z^s]U^j\qquad(s\ge2).
+\]
+On iteration, a coefficient of $U^b$ at index $k$ is a sum over ordered forests with $b$ roots and $k$ leaves.
+Each internal vertex of arity $j$ with $s$ leaves below it contributes $b_j/(\lambda^s-\lambda)$.
+There are at most $2k$ vertices and $\exp(O(k))$ forests, by reading the arities in preorder.
+This proves convergence at $v$, since the inverse denominators are bounded there, and it gives
+\begin{equation}\label{eq:coefsize}
+ \log\bigl|[Z^k]U^b\bigr|_v\le O(k)\qquad(b\ge1,\ k\ge1).
+\end{equation}
+Conversely the recursion determines every coefficient, so the germ is unique.
+It extends to the whole completed algebraic closure by the compatible formulas $F(Z)=P^{\circ m}(F(\lambda^{-m}Z))$ on increasing disks.
+
+At the other embeddings there may be small denominators.
+Choose an integer $m_0\ge1$ clearing $\lambda,b_2,\ldots,b_d$.
+The integer
+\[
+ m_0^k\prod_{s=2}^k
+ |N_{K/\mathbb Q}(m_0^s(\lambda^s-\lambda))|^{\lfloor k/s\rfloor}
+\]
+clears every coefficient through $k$ of every power, since vertices with the same $s$ have disjoint sets of leaves.
+In fact, for $\alpha_s=m_0^s(\lambda^s-\lambda)$ the quotient $N_{K/\mathbb Q}(\alpha_s)/\alpha_s$ is integral.
+Each norm has logarithm $O(s)$ and each conjugate inverse has logarithmic size at most $O(s)$, by the norm formula.
+Thus the logarithm of the common denominator is $O(k^2)$, and so is the logarithm of the maximum of $1$ and all conjugate moduli.
+Consequently every coefficient of every power $U^b$ at an index $k$ has height $O(k^2)$ in the sense that its denominator and all its conjugates are at most $\exp(O(k^2))$.
+
+\subsection{Order of vanishing}
+\begin{lemma}\label{lem:aux}
+There are $\kappa\in(0,1]$ and $N_0\ge1$ with the following property.
+Let $\mu,\nu$ be positive integers with $N=\mu\nu\ge N_0$.
+There is a nonzero $\Phi\in\mathbb Z[Z,Y]$ of bidegree at most $(\mu,\nu)$ with $\log\ell(\Phi)\ll N^2$ and
+\begin{equation}\label{eq:order}
+ \kappa N\le\operatorname{ord}_0 \Phi(Z,U(Z))\le(d+3)N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The number of unknown coefficients is $(\mu+1)(\nu+1)>N$.
+Equating to zero the first $\lfloor N/(2[K:\mathbb Q])\rfloor$ coefficients of $\Phi(Z,U(Z))$ gives at most $N/2$ integer equations of log size $O(N^2)$ after clearing and expanding in an integral basis.
+The images of integer vectors in a box of side $\exp(CN^2)$ are fewer than the vectors for $C$ sufficiently large.
+Use the difference of two with the same image.
+This gives the lower bound in \eqref{eq:order} and the bound for $\ell(\Phi)$.
+
+For the upper bound take a mixed irreducible factor $\Psi$ of $\Phi$ of bidegree $(a,b)$ over $\overline K$.
+It cannot divide $\Psi(\lambda Z,p(Y))$, since the quotient would depend on $Y$ alone.
+Indeed, dividing two nonzero coefficient identities in $Z$ would give $g(p(Y))=\lambda^{j-i}g(Y)$ for their ratio $g$ and $i\ne j$.
+Comparison of degrees forces $g$ constant, which is impossible.
+There must be two such coefficients by irreducibility.
+The resultant in $Y$ is consequently nonzero of degree at most $(d+1)ab$ in $Z$.
+Its order at zero is at least that of $\Psi(Z,U(Z))$.
+Indeed, in the B\'ezout identity for the resultant the second polynomial at $Y=U(Z)$ equals $\Psi(\lambda Z,U(\lambda Z))$ and therefore has the same order as the first.
+This argument excludes identical vanishing as well.
+Pure factors contribute at most their degrees since $U'(0)=1$.
+The sum of the products $ab$, counted with multiplicity, is at most $\mu\nu$.
+Since $\mu+\nu\le2\mu\nu$, this proves the upper bound in \eqref{eq:order}.
+\end{proof}
+
+\subsection{Contacts}
+The polynomial $\Phi$ of Lemma~\ref{lem:aux} may share a factor in $Z$ with all its coefficients in $Y$.
+Then $\Phi(z,Y-r)$ vanishes identically at some $z$, and the specialization carries no information.
+We remove the common factor.
+We call the result a contact.
+
+\begin{lemma}\label{lem:contact}
+Let $\kappa$ and $N_0$ be as in Lemma~\textup{\ref{lem:aux}}.
+There is $J\ge1$ with the following property.
+Let $\mu,\nu$ be positive integers with $N=\mu\nu\ge N_0$ and $\nu\ge2/\kappa$.
+There is $Q\in\mathbb Z[Z,Y]$ of bidegree at most $(\mu,\nu)$ such that the following hold.
+
+\smallskip
+\noindent\textup{(a)} We have $\log\ell(Q)\le JN^2$, and the coefficients of $Q$ as a polynomial in $Y$ have no common zero in $\overline K$.
+In particular $Q(z,Y-r)\in\overline K[Y]$ is nonzero for every $z\in\overline K$.
+
+\smallskip
+\noindent\textup{(b)} We have $Q(Z,U(Z))=Z^qf(Z)$ with $f(Z)=\sum_{j\ge0}b_jZ^j$, $b_0\ne0$, and
+\begin{equation}\label{eq:contact}
+ \tfrac12\kappa N\le q\le(d+3)N,\qquad
+ \log|b_0|_v\ge-JN^2,\qquad
+ \log|b_j|_v\le J(N^2+j)\quad(j\ge0).
+\end{equation}
+Here a zero coefficient has logarithm $-\infty$.
+\end{lemma}
+
+\begin{proof}
+Take $\Phi$ from Lemma~\ref{lem:aux} and write $\Phi=\sum_k f_k(Z)Y^k$.
+Let $g\in\mathbb Z[Z]$ be the greatest common divisor in $\mathbb Z[Z]$ of the nonzero $f_k$, with positive leading coefficient, and put $Q=\Phi/g$.
+The quotients $f_k/g$ have greatest common divisor $1$ in $\mathbb Z[Z]$.
+By Gauss's lemma they have no common zero in $\overline K$, since the minimal polynomial over $\mathbb Q$ of a common zero would be a common factor.
+This is the second claim of (a).
+
+Write a nonzero $f_k=gf_1$.
+Let $\operatorname{Mah}$ denote the Mahler measure.
+Then $\operatorname{Mah}(g)\ge1$, and by Jensen's formula $\operatorname{Mah}(f_k)\le\ell(f_k)$.
+Expansion in the roots gives $\ell(f_1)\le2^{\deg f_1}\operatorname{Mah}(f_1)$.
+Hence
+\[
+ \ell(f_1)\le2^\mu \operatorname{Mah}(f_1)\le2^\mu \operatorname{Mah}(f_k)\le2^\mu\ell(f_k).
+\]
+Summing over $k$ gives $\ell(Q)\le2^\mu\ell(\Phi)$, which proves the bound for $\ell(Q)$ in (a) after enlarging $J$.
+
+Next, $\Phi(Z,U(Z))=g(Z)Q(Z,U(Z))$ and $g$ has order at most $\mu$ at $0$.
+So $q=\operatorname{ord}_0Q(Z,U(Z))$ satisfies $q\le(d+3)N$ and $q\ge\kappa N-\mu\ge\kappa N/2$, because $\nu\ge2/\kappa$ gives $\mu\le\kappa N/2$.
+By \eqref{eq:coefsize}, the coefficient of $Z^i$ in $Q(Z,U(Z))$ has modulus at most $\ell(Q)\exp(O(i))$ at $v$.
+Since $q\le(d+3)N^2$, this gives the third estimate of \eqref{eq:contact}.
+Finally $b_0\in K$ is nonzero.
+By the previous subsection its denominator and all its conjugates are bounded by $\exp(O(N^2))$, because $q\le(d+3)N$ and $\ell(Q)\le\exp(JN^2)$.
+The product formula gives the second estimate of \eqref{eq:contact}.
+\end{proof}
+
+For each pair of dyadic integers $(\mu,\nu)$ with $N=\mu\nu\ge N_0$ and $\nu\ge2/\kappa$ we fix one such polynomial $Q=Q_{\mu,\nu}$.
+The constants $\kappa$ and $J$ are now fixed.
+For $z\in\overline K$ with $0<|z|_v<1$ we write $L=-\log|z|_v$, $\theta=F(z)$ and
+\[
+ G(Y)=G_{\mu,\nu,z}(Y)=Q_{\mu,\nu}(z,Y-r),
+\]
+so that $G(\theta)=Q_{\mu,\nu}(z,U(z))$.
+The series for $F(z)$ and for $Q(z,U(z))$ converge when $L>J$.
+
+\begin{lemma}\label{lem:hpr}
+For $z\in\overline K$ we have
+\begin{equation}\label{eq:hpr}
+ h_{\rm pr}(1,G)\le\mu h(z)+\nu h(r)+\log\ell(Q)+\nu\log2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficient of $Y^k$ in $G$ is $\sum_{i,j}Q_{ij}\binom jk(-r)^{j-k}z^i$.
+At a place $w$ its modulus is at most $\max(1,|r|_w)^\nu\max(1,|z|_w)^\mu$ if $w$ is finite.
+If $w$ is infinite it is at most $\ell(Q)2^\nu$ times the same product.
+The vector $(1,G)$ has the entry $1$.
+So each local maximum is at most the same bound, and the weights of the infinite places add to $1$.
+\end{proof}
+
+\section{The dominant term and the exceptional set}\label{sec:dominant}
+
+Let $Q(Z,U(Z))=Z^qf(Z)$ be a contact.
+The value of $f$ at a small $z$ is governed by its largest term.
+This is the first term when $L$ is large compared with $N^2$.
+When $L$ is only a large multiple of $N$, the largest term depends on $L$.
+The value can be small near a radius at which two terms are equal in modulus.
+We show that for one contact such radii are few.
+Then we collect the bad radii of all contacts needed in one set, and this set does not depend on $z$.
+
+\subsection{Constants and ranges}
+We fix
+\begin{equation}\label{eq:delta}
+ \delta\in(0,1),\qquad J\delta\le\min\{1,\kappa/8\},
+\end{equation}
+and $\delta$ is further restricted in Section~\ref{sec:proofs}, where the restriction is stated.
+Put $\alpha=\kappa/4$ and $\beta=d+5$.
+Let $X\ge X_0$ and $1\le T\le X$.
+Let $\mathcal P(X,T)$ be the set of pairs of dyadic integers $(\mu,\nu)$ with $\nu\ge2/\kappa$ and
+\begin{equation}\label{eq:range}
+ N_0\le N=\mu\nu\le\delta T,\qquad \nu N\le\delta X .
+\end{equation}
+The second condition is not used to prove Lemma~\ref{lem:dom} below.
+It is used to cut the number of pairs in Lemma~\ref{lem:count}, and later to put the selected root back in the range of the separation estimate.
+For $z$ with $L\ge X$ and a pair satisfying \eqref{eq:range} we have $N\le\delta T\le\delta L$.
+
+\subsection{The dominant term}
+For real $\tau$ and for each $j\ge0$ with $b_j\ne0$ put $\ell_j(\tau)=\log|b_j|_v-j\tau$.
+
+\begin{lemma}\label{lem:dom}
+Let $X\ge X_0$ and let $(\mu,\nu)$ be dyadic with $\nu\ge2/\kappa$ and $N_0\le N\le\delta X$.
+Let $z\in\overline K$ with $0<|z|_v<1$ and $L\ge X$.
+
+\smallskip
+\noindent\textup{(a)} The polynomial $G=G_{\mu,\nu,z}$ satisfies $|G(\theta)|_v\le e^{-\alpha NL}$.
+
+\smallskip
+\noindent\textup{(b)} There is a set $\mathcal T_{\mu,\nu}\subset[X-4,2X+4]$ with at most $4JN^2/X$ points with the following property.
+If $L\in[X,2X]$ and $|L-\tau|>4$ for all $\tau\in\mathcal T_{\mu,\nu}$, then $|G(\theta)|_v\ge e^{-\beta NL}$.
+In particular $G(\theta)\ne0$.
+
+The set $\mathcal T_{\mu,\nu}$ does not depend on $z$.
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} We have $|G(\theta)|_v=e^{-qL}|f(z)|_v$ and, by \eqref{eq:contact} for $L\ge J+1$,
+\[
+ |f(z)|_v\le\sum_{j\ge0}e^{J(N^2+j)-jL}\le2e^{JN^2}.
+\]
+By \eqref{eq:delta} and $N\le\delta L$ we have $JN^2\le J\delta NL\le\kappa NL/8$.
+With $q\ge\kappa N/2$ this gives
+\[
+ \log|G(\theta)|_v\le\log2+\tfrac18\kappa NL-\tfrac12\kappa NL\le-\tfrac14\kappa NL
+\]
+for $X_0$ large in terms of $\kappa$.
+Here the slack $\kappa NL/8$ absorbs the factor $2$, because $\log2\le\kappa NL/8$.
+
+\smallskip
+\noindent\textup{(b)} Let $I=[X-4,2X+4]$.
+Let $j\ge0$ with $b_j\ne0$ and suppose $\ell_j(\tau)\ge\ell_0(\tau)$ for some $\tau\in I$.
+By \eqref{eq:contact},
+\[
+ j\tau\le\log|b_j|_v-\log|b_0|_v\le2JN^2+Jj .
+\]
+Since $\tau-J\ge X/2$ for large $X_0$, we get $0\le j\le4JN^2/X$.
+So on $I$ the maximum $\Phi=\max_j\ell_j$ is attained among the finitely many lines with $j$ in this range.
+Let $W(\tau)$ be the set of maximizing indices.
+Let $\tau<\tau'$ in $I$, and let $j\in W(\tau)$ and $j'\in W(\tau')$.
+Adding $\ell_j(\tau)\ge\ell_{j'}(\tau)$ and $\ell_{j'}(\tau')\ge\ell_j(\tau')$ gives $(j-j')(\tau'-\tau)\ge0$, so $j'\le j$.
+
+Let $\mathcal T_{\mu,\nu}$ be the set of $\tau\in I$ with $|W(\tau)|\ge2$.
+At such a $\tau$ the largest and the smallest index in $W(\tau)$ differ by at least $1$.
+By monotonicity the smallest index at a tie is at least the largest index at the next tie.
+All indices lie in $[0,4JN^2/X]$.
+Hence the sum of the drops is at most $4JN^2/X$, and so is the number of ties.
+
+Now let $L$ be as in the statement.
+The interval $[L-4,L+4]\subset I$ contains no tie, so a single index $j_*$ wins throughout it.
+For $j>j_*$ compare at $L-4$, and for $j<j_*$ compare at $L+4$.
+This gives
+\[
+ \frac{|b_jz^j|_v}{|b_{j_*}z^{j_*}|_v}\le e^{-4|j-j_*|}.
+\]
+Here $|z^j|_v=e^{-jL}$ whatever the argument of $z$ is.
+The other terms add up to at most $2/(e^4-1)<1/2$ times the winner.
+Hence $\tfrac12|b_{j_*}z^{j_*}|_v\le|f(z)|_v$.
+Since $j_*$ maximizes $\ell_j(L)$, we have $|b_{j_*}z^{j_*}|_v\ge|b_0|_v\ge e^{-JN^2}$.
+Therefore
+\[
+ -\log|G(\theta)|_v\le qL+JN^2+\log2\le(d+3)NL+NL+NL=\beta NL,
+\]
+using $JN^2\le J\delta NL\le NL$.
+\end{proof}
+
+\subsection{The exceptional set}
+Let $E(X,T)$ be the union over $\mathcal P(X,T)$ of the closed intervals $[\tau-4,\tau+4]$ with $\tau\in\mathcal T_{\mu,\nu}$, intersected with $[X,2X]$.
+This set depends on $K,P,r,v,X,T$ and, through the constant $\delta$ of Section~\ref{sec:proofs}, on $C_z$.
+It does not depend on $z$, $\xi$, $A$ or $B$.
+
+\begin{lemma}\label{lem:count}
+There is $C_5$ such that for $X\ge X_0$ and $1\le T\le X$ the set $E(X,T)$ is a union of at most
+\[
+ C_5\,\frac{T^2}{X}\Bigl(1+\log\frac XT\Bigr)
+\]
+closed intervals of length at most $8$.
+If $T\le\sqrt X/2$ then $E(X,T)$ is empty.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:dom} the number of intervals is at most $4JX^{-1}\sum N^2$ over $\mathcal P(X,T)$.
+Fix a dyadic $\nu$.
+Then $N=\mu\nu$ runs through dyadic integers at most $N_\nu=\delta\min\{T,X/\nu\}$.
+So $\sum_\mu N^2\le\frac43N_\nu^2$.
+There are at most $1+\log_2(X/T)$ dyadic $\nu\le X/T$, and each gives at most $\frac43\delta^2T^2$.
+The terms with $\nu>X/T$ form a geometric series with sum at most $\frac43\cdot\frac43\delta^2T^2$.
+If $T\le\sqrt X/2$ then $4JN^2/X\le4J\delta^2T^2/X\le\delta<1$ by \eqref{eq:delta}.
+So no pair has a tie, and the set is empty.
+\end{proof}
+
+\begin{remark}\label{rem:sharpcount}
+The count of Lemma~\ref{lem:count} cannot be improved if only the estimates \eqref{eq:contact} are used.
+Let $C_7\sqrt X\le T\le X$ with $C_7$ large, and let $N$ be the largest power of $2$ not exceeding $\delta T$.
+For each dyadic $\nu\le X/T$ choose pairwise disjoint sets $I_\nu$ of $\lfloor\epsilon N^2/X\rfloor$ integers $m$ with $X\le m\log2\le2X$, where $\epsilon\le1/3$ is small and fixed.
+This is possible because $(T/X)^2(1+\log(X/T))$ is bounded.
+Put $Q_\nu(Z)=Z^N\prod_{m\in I_\nu}(1-2^mZ)$.
+Then $q=N$, $b_0=1$, and $\log\ell(Q_\nu)\le|I_\nu|(2X+\log2)\le3\epsilon N^2$, so \eqref{eq:contact} holds, and $(N/\nu,\nu)\in\mathcal P(X,T)$.
+Each $Q_\nu$ vanishes at $z=2^{-m}$ with $m\in I_\nu$, that is at $L=m\log2$.
+These scales number $\gg(T^2/X)(1+\log(X/T))$ and are at distance at least $\log2$ from each other.
+At each of them the lower bound of Lemma~\ref{lem:dom}\textup{(b)} fails for the corresponding series.
+An interval of length $8$ contains fewer than $13$ of them.
+So at least $\gg(T^2/X)(1+\log(X/T))$ intervals of length at most $8$ are needed to cover them.
+This concerns the information in \eqref{eq:contact} for a family of series.
+The polynomials $Q_\nu$ are not contacts of a Poincar\'e germ.
+So the remark says nothing about $F$, and it gives no failure of approximation at the omitted scales.
+\end{remark}
+
+\section{Separation and matching}\label{sec:sepmatch}
+
+This section proves the two estimates that both theorems need.
+Separation turns a lower bound for the value of a contact at $F(z)$ into an upper bound for $\mathcal A(z,\xi)$.
+Matching selects, from the roots of a contact, an approximant of the required degree and height.
+Matching uses only the upper bound for the contact, which holds at every scale.
+
+\subsection{Separation}
+At a pair $(\mu,\nu)$ of dyadic integers with $N=\mu\nu\ge N_0$, $\nu\ge2/\kappa$, we write $G=G_{\mu,\nu,z}$.
+By the proof of Lemma~\ref{lem:hpr}, the coefficients of $G$ have modulus at most $\ell(Q)2^\nu\max(1,|r|_v)^\nu$ if $|z|_v<1$.
+
+\begin{proposition}\label{prop:sep}
+There are constants $\Omega_2$ and $C_*$ with the following property.
+Let $z,\xi\in\overline K$ with $0<|z|_v<1$, put $D=[K(z,\xi):K]$, and let $(\mu,\nu)$ be as above with $N\le\delta L$ and $L\ge X_0$.
+Suppose
+\begin{equation}\label{eq:costhyp}
+ \Omega_2D\bigl(N^2+\mu h(z)+\nu h(\xi)\bigr)\le\tfrac12\alpha NL .
+\end{equation}
+\begin{itemize}
+\item[\textup{(a)}] If $G(\xi)\ne0$, or if $|G(\theta)|_v\ge e^{-\beta NL}$, then $\mathcal A(z,\xi)\le C_*NL$.
+\item[\textup{(b)}] If $\mathcal A(z,\xi)>C_*NL$, then $G(\xi)=0$ and $|G(\theta)|_v\le\exp\bigl(-\mathcal A(z,\xi)+C_*N^2\bigr)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Suppose $G(\xi)\ne0$.
+The product formula in $K(z,\xi)$, applied with the fixed extension of $v$, gives
+\[
+ -\log|G(\xi)|_v\le[K:\mathbb Q]\,D\,h(G(\xi)).
+\]
+The vector bound \eqref{eq:hpr} gives $h(G(\xi))\le h_{\rm pr}(1,G)+\nu h(\xi)+\log(\nu+1)$.
+Since $\nu\le N\le N^2$ and $\log\ell(Q)\le JN^2$, we obtain for a suitable $\Omega_2$
+\[
+ -\log|G(\xi)|_v\le\Omega_2D\bigl(N^2+\mu h(z)+\nu h(\xi)\bigr)\le\tfrac12\alpha NL .
+\]
+By Lemma~\ref{lem:dom}\textup{(a)} we have $|G(\theta)|_v\le e^{-\alpha NL}\le\frac12e^{-\alpha NL/2}$ for $NL$ large.
+Hence $|G(\theta)-G(\xi)|_v\ge\frac12e^{-\alpha NL/2}$.
+If $G(\xi)=0$ and $|G(\theta)|_v\ge e^{-\beta NL}$, then $|G(\theta)-G(\xi)|_v\ge e^{-\beta NL}$ as well.
+
+If $|\theta-\xi|_v>1$ then $\mathcal A(z,\xi)<0$ and there is nothing to prove.
+Otherwise $\theta$ and $\xi$ lie in a fixed disk, because $|z|_v<1$.
+The difference $G(\theta)-G(\xi)$ equals $\theta-\xi$ times a sum of at most $\nu^2$ terms.
+Each term is a coefficient of $G$ times a product of powers of $\theta$ and $\xi$.
+By the bound for the coefficients stated before the proposition, this sum has modulus at most $\exp(c_NN^2)$ for a constant $c_N$.
+Hence
+\[
+ \mathcal A(z,\xi)\le\max\{\tfrac12\alpha,\beta\}NL+c_NN^2+\log2\le C_*NL,
+\]
+with $C_*=\beta+c_N+1$, using $N\le L$.
+This proves (a).
+For (b), if $\mathcal A(z,\xi)>C_*NL$ then by (a) $G(\xi)=0$ and $|G(\theta)|_v=|G(\theta)-G(\xi)|_v\le|\theta-\xi|_v\exp(c_NN^2)$.
+\end{proof}
+
+\subsection{Distances to conjugates}
+At each place $w$ we use the functions
+\[
+ \|x\|_w=\max(1,|x|_w),\quad
+ \chi_w(x,y)=\frac{|x-y|_w}{\|x\|_w\|y\|_w},\quad
+ t_w(x,y)=\log^+(1/\chi_w(x,y)).
+\]
+
+\begin{lemma}\label{lem:conj}
+Let $x_1,\ldots,x_D$ be the distinct $K$-conjugates of an algebraic number of height $h_0$ and let $\theta$ differ from each of them.
+Order the conjugates so that $t_i=t_v(x_i,\theta)$ are nonincreasing.
+Then
+\begin{equation}\label{eq:cluster}
+ \sum_{i=1}^D(i-1)t_i\ll_K D^2(h_0+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a finite Galois extension $E/K$ containing the conjugates.
+The product formula gives, for $i\ne j$,
+\[
+ \sum_w\omega_w\bigl(-\log\chi_w(x_i,x_j)\bigr)=2h_0.
+\]
+Passing to positive parts adds at most $\log2$ to the sum.
+The sum over pairs $i<j$ of $t_w(x_i,x_j)$ is the same at every place above $v$, since the Galois group permutes these pairs.
+The places above $v$ have total weight at least $1/[K:\mathbb Q]$.
+We have $\chi_v(x_i,x_j)\le\chi_v(x_i,\theta)+\chi_v(x_j,\theta)$.
+Indeed, normalize $(x_i,1),(x_j,1),(\theta,1)$ to have maximum norm one.
+Expand the determinant of the first two vectors using a coordinate of modulus one of the third.
+Hence $t_v(x_i,x_j)\ge t_j-\log2$ for $i<j$.
+Summation gives \eqref{eq:cluster}.
+\end{proof}
+
+\subsection{Matching}
+\begin{proposition}\label{prop:match}
+Fix $C_z>0$.
+There are constants $c_2^0\in(0,\delta]$, $C_0^0$, $H$, $k$ and $X_0$, depending only on $K,P,r,v$ and $C_z$, with the following property.
+Let $z\in K^*$ with $0<|z|_v<1$, $L\ge X_0$ and $h(z)\le C_zL$.
+Let $A,B\ge C_0^0$ be integers with $AB^2\le c_2^0L$.
+Let $\mu,\nu$ be $A,B$ rounded down to dyadic integers, and $G=G_{\mu,\nu,z}$.
+There is a root $\xi$ of $G$ with
+\begin{equation}\label{eq:matching}
+ D=[K(\xi):K]\le B,\qquad Dh(\xi)\le HAL,\qquad
+ \mathcal A(z,\xi)\ge kD\bigl(AL+Bh(\xi)\bigr).
+\end{equation}
+The same holds with $C_0^0$ replaced by any larger constant and $c_2^0$ by any smaller one, with the same $H$ and $k$.
+If moreover $\mathcal A(z,\xi)\le C'V(z,\xi)L$ for a constant $C'$ and $A\ge2C'/k$, then
+\begin{equation}\label{eq:matchfull}
+ D\asymp B,\qquad h(\xi)\asymp AL/B,\qquad\mathcal A(z,\xi)\asymp ABL,
+\end{equation}
+with implied constants depending on $C',k,H$ only.
+\end{proposition}
+
+\begin{proof}
+We have $\mu\in(A/2,A]$ and $\nu\in(B/2,B]$.
+Hence $AB/4<N\le AB$, $\nu N\le AB^2$ and $\mu,\nu\le AB$.
+Take $c_2^0\le\delta$ and $C_0^0$ so large that $N\ge N_0$ and $\nu\ge2/\kappa$.
+We have $N\le AB^2\le\delta L$.
+Hence Lemma~\ref{lem:dom}\textup{(a)} gives
+\begin{equation}\label{eq:upper}
+ |G(\theta)|_v\le e^{-\alpha NL}.
+\end{equation}
+We use two inequalities,
+\[
+ N^2\le A\cdot AB^2\le AL,\qquad B\le AB\le L\le AL .
+\]
+
+\emph{Heights of the roots.}
+By \eqref{eq:hpr} and these inequalities,
+\begin{equation}\label{eq:hprAL}
+ h_{\rm pr}(1,G)\le AC_zL+Bh(r)+JN^2+B\log2\le H_*AL .
+\end{equation}
+The constant $H_*$ does not depend on $c_2^0\le1$.
+Factor $G=g\prod_{i=1}^s(Y-\gamma_i)$ with multiplicity, where $s\le\nu\le B$.
+Put $\mathcal M_w=|g|_w\prod_i\|\gamma_i\|_w$, and let $\mathcal J_w$ be the largest modulus of a coefficient of $G$.
+By Gauss's lemma $\mathcal M_w=\mathcal J_w$ at finite places.
+At infinite places $2^{-s}\mathcal J_w\le\mathcal M_w\le(s+1)\mathcal J_w$, by expansion and Jensen's formula on the unit circle.
+We sum over the places of a splitting field with the weights of Section~\ref{sec:aux}.
+The product formula cancels $g$, and we obtain
+\begin{equation}\label{eq:sumh}
+ \sum_ih(\gamma_i)\le h_{\rm pr}(G)+\log(s+1)\le HAL,\qquad H=H_*+1 .
+\end{equation}
+Moreover $\mathcal J_v=|a|_v$ for some nonzero coefficient $a\in K$ of $G$.
+Its height is at most $h_{\rm pr}(1,G)$, because the vector $(1,G)$ contains both $1$ and $a$.
+Therefore $\log \mathcal J_v\ge-[K:\mathbb Q]h_{\rm pr}(1,G)$.
+At an infinite place we also lose $s\log2\le AL$.
+Hence
+\begin{equation}\label{eq:Mv}
+ \log\mathcal M_v\ge-H_1AL .
+\end{equation}
+
+\emph{The case $G(\theta)=0$.}
+Then $\theta$ is a root of $G$, and so is its whole list of conjugates.
+Take $\xi=\theta$.
+Then $D\le s\le B$, $Dh(\xi)\le HAL$ by \eqref{eq:sumh}, and $\mathcal A(z,\xi)=+\infty$.
+
+\emph{A cluster of roots.}
+Suppose $G(\theta)\ne0$.
+Since $|\theta-\gamma_i|_v=\chi_v(\theta,\gamma_i)\|\theta\|_v\|\gamma_i\|_v$, we have
+\[
+ \sum_i t_v(\gamma_i,\theta)\ge-\log|G(\theta)|_v+\log\mathcal M_v+s\log\|\theta\|_v .
+\]
+By \eqref{eq:upper}, \eqref{eq:Mv} and $N>AB/4$, the right hand side is at least $\alpha ABL/4-H_1AL\ge\alpha ABL/8$, if $C_0^0$ is large.
+In particular $s>0$.
+The roots form complete lists of distinct $K$-conjugates, repeated according to multiplicity.
+In particular none of them equals $\theta$.
+Give a list of $D$ conjugates of common height $h_0$ the weight $D/B+Dh_0/(AL)$.
+The weights add up to at most $1+H$, by $s\le B$ and \eqref{eq:sumh}.
+The sums $S$ of the lists add up to the left hand side above.
+So by averaging, one list $x_1,\ldots,x_D$, ordered so that $t_i=t_v(x_i,\theta)$ is nonincreasing, has
+\begin{equation}\label{eq:S}
+ S=\sum_it_i\ge c_*\,D\,(AL+Bh_0).
+\end{equation}
+By Lemma~\ref{lem:conj}, $\sum_i(i-1)t_i\ll_KD^2(h_0+1)$.
+We have $D\le B\le AL$.
+So $D^2(h_0+1)\le D(Bh_0+AL)$ and, by \eqref{eq:S}, $\sum_i(i-1)t_i\le\Omega_6S$ for a constant $\Omega_6$.
+Put $m_1=\lceil2\Omega_6\rceil$.
+Then $\sum_{i>m_1}t_i\le S/2$, so $t_1\ge S/(2m_1)$.
+The number $\theta$ is bounded.
+If $|x|_v>2\|\theta\|_v$ then $\chi_v(x,\theta)\ge1/(2\|\theta\|_v)$.
+By \eqref{eq:S} the number $t_1$ is large, so $x_1$ is bounded.
+Take $\xi=x_1$.
+Removing the bounded normalizations gives
+\[
+ \mathcal A(z,\xi)\ge kD(AL+Bh(\xi)),\qquad Dh(\xi)\le HAL 
+\]
+for a constant $k>0$.
+This is \eqref{eq:matching}.
+The constants $H,k$ depend only on $c_*,\Omega_6,H_*,H_1$ and $\alpha$.
+So they do not depend on $C_0^0$ and $c_2^0$, once these are large and small enough respectively.
+
+\emph{From matching to \eqref{eq:matchfull}.}
+Suppose $\mathcal A(z,\xi)\le C'VL$ with $V=D(1+Dh(\xi)/L)$.
+Then $kD(AL+Bh(\xi))\le C'D(L+Dh(\xi))$, that is
+\[
+ kAL+kBh(\xi)\le C'L+C'Dh(\xi).
+\]
+For $A\ge2C'/k$ this gives $\tfrac12kAL+kBh(\xi)\le C'Dh(\xi)$.
+So $h(\xi)>0$, $D\ge kB/C'$ and $Dh(\xi)\ge kAL/(2C')$.
+Together with $D\le B$ and $Dh(\xi)\le HAL$ this gives $D\asymp B$ and $h(\xi)\asymp AL/B$.
+Finally $kDAL\le\mathcal A(z,\xi)\le C'D(L+HAL)$ gives $\mathcal A(z,\xi)\asymp ABL$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+We prove Theorem~\ref{th:main} first, since the small-argument range is needed in the other proofs.
+Then we state and prove the quantitative form of Theorem~\ref{th:density}, deduce Theorem~\ref{th:density}, and prove Theorem~\ref{th:dichotomy}.
+
+\subsection{Order of the constants}
+The constants are chosen in the following order.
+First $\kappa,N_0$ of Lemma~\ref{lem:aux} and $J$ of Lemma~\ref{lem:contact}.
+Then $\delta$ satisfying \eqref{eq:delta} and the further condition
+\begin{equation}\label{eq:delta0}
+ \delta\le\frac3{9J+8JC_s+2},\qquad C_s=[K:\mathbb Q](4C_z+\log2),
+\end{equation}
+which is used in the proof of Theorem~\ref{th:dichotomy}\textup{(c)}.
+This gives $\alpha=\kappa/4$ and $\beta=d+5$.
+Next $\Omega_2$ and $C_*$ of Proposition~\ref{prop:sep}.
+Then $R\ge\max\{2/\kappa,\sqrt{N_0}\}$ with $\Omega_2(2+C_z)/R\le\alpha/4$.
+Then $c_1$ with $4R^2c_1\le\delta$, $8R^3c_1\le\delta$ and $4\Omega_2R^2c_1\le\alpha/4$.
+Then $c$ of Theorem~\ref{th:main}\textup{(i)}, chosen in its proof in terms of $R$, and $b,C_b$ of Corollary~\ref{cor:small}.
+Then $C$, as indicated in the proof of Theorem~\ref{th:dichotomy}.
+Then $H,k,c_2^0,C_0^0$ of Proposition~\ref{prop:match}, which do not depend on $R$, $c_1$ or $C$.
+Then $c_2$ and $C_0=C_4$.
+The threshold $X_0$ is chosen last.
+It is increased finitely many times, each time that we write ``$X$ large''.
+The set $E(X,T)$ is that of Lemma~\ref{lem:count}.
+
+\subsection{Proof of Theorem~\ref{th:main}}
+\begin{proof}[Proof of Theorem~\ref{th:main}\textup{(i)}]
+Let $c\in(0,1]$ be small, to be chosen in terms of $R$.
+Let $z,\xi\in\overline K$ and put $a=1+Dh(\xi)/L$ and $b=1+Dh(z)/L$, so that $M=ab$.
+Let $\mu$ and $\nu$ be the least powers of $2$ with $\mu\ge Ra$ and $\nu\ge Rb$.
+Then $R^2M\le N<4R^2M$, with $N=\mu\nu$.
+Suppose $M(M+D)\le cL$.
+Then $M^2\le cL$ and $DM\le cL$.
+We check the hypotheses of Proposition~\ref{prop:sep}.
+We have $\nu\ge R\ge2/\kappa$ and $N\ge R^2\ge N_0$.
+Also $N\le4R^2\sqrt{cL}\le\delta L$ for $L\ge L_0$.
+Next $DN^2\le N\cdot4R^2DM\le4R^2cNL$.
+Since $Dh(z)=(b-1)L\le bL\le\nu L/R$, we get $D\mu h(z)\le NL/R$.
+Likewise $Dh(\xi)\le aL\le\mu L/R$ gives $D\nu h(\xi)\le NL/R$.
+So the left side of \eqref{eq:costhyp} is at most $\Omega_2(4R^2c+2/R)NL$, which is at most $\alpha NL/2$ for $c$ small.
+
+Take $X=L$.
+Then $4JN^2/X\le64JR^4M^2/L\le64JR^4c<1$ for $c$ small.
+So $\mathcal T_{\mu,\nu}$ is empty, and Lemma~\ref{lem:dom}\textup{(b)} gives $|G(\theta)|_v\ge e^{-\beta NL}$.
+Proposition~\ref{prop:sep}\textup{(a)} gives $\mathcal A(z,\xi)\le C_*NL\le4R^2C_*ML$.
+This is \eqref{eq:sep} with $C=4R^2C_*$.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+There are $b,C_b>0$ such that for $z\in K^*$ with $h(z)\le C_zL$ and $L$ large, and $\xi\in\overline K$,
+\begin{equation}\label{eq:small}
+ V(z,\xi)\le b\sqrt L\quad\Longrightarrow\quad\mathcal A(z,\xi)\le C_bV(z,\xi)L .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We have $D\le V$ and $1+Dh(z)/L\le1+DC_z\le(1+C_z)D$.
+So $M\le(1+C_z)V$ and $M(M+D)\le(2+C_z)^2V^2$.
+Take $b=\sqrt c/(2+C_z)$ and $C_b=4R^2C_*(1+C_z)$ in Theorem~\ref{th:main}\textup{(i)}, with $c$ the constant found there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}\textup{(ii)}]
+Let $z\in K^*$ with $h(z)\le C_zL$, and let $A,B\ge C_0$ with $L\ge C_1(AB)^2$.
+Take $C_0\ge C_0^0$.
+Then $AB^2\le(AB)^2\le L/C_1\le c_2^0L$, and $L\ge C_1C_0^4\ge X_0$, for $C_1$ large.
+Proposition~\ref{prop:match} gives a root $\xi$ satisfying \eqref{eq:matching}.
+We have $V(z,\xi)\le(1+H)AB\le(1+H)\sqrt{L/C_1}\le b\sqrt L$ for $C_1$ large, since $D\le B$ and $Dh(\xi)\le HAL$ give $V\le B+BHA$.
+By Corollary~\ref{cor:small}, $\mathcal A(z,\xi)\le C_bV(z,\xi)L$.
+For $C_0\ge2C_b/k$, the last part of Proposition~\ref{prop:match} gives \eqref{eq:attain}.
+\end{proof}
+
+\subsection{The quantitative form of Theorem~\ref{th:density}}
+For $z$ and $\eta\in\overline K$ write $V(z,\eta)=D(1+Dh(\eta)/L)$ with $D=[K(\eta):K]$.
+
+\begin{theorem}\label{th:quant}
+Fix $C_z>0$.
+There are $X_0,C_4,C_5,C_6>0$ and $0<c_2<c_1<1$, depending only on $K,P,r,v$ and $C_z$, with the following property.
+Let $X\ge X_0$ and $1\le T\le X$.
+There is a union $E=E(X,T)\subset[X,2X]$ of at most
+\[
+ C_5\,\frac{T^2}{X}\Bigl(1+\log\frac XT\Bigr)
+\]
+closed intervals of length at most $8$, empty if $T\le\sqrt X/2$, such that the following hold for every $z\in K^*$ with $h(z)\le C_zL$ and $L\in[X,2X]\setminus E$.
+
+\smallskip
+\noindent\textup{(i)} Every $\xi\in\overline K$ with $V\le c_1T$ and $DV\le c_1X$ satisfies $\mathcal A(z,\xi)\le C_6VL$.
+
+\smallskip
+\noindent\textup{(ii)} For all integers $A,B\ge C_4$ with $AB\le c_2T$ and $AB^2\le c_2X$ there is a number $\xi$ satisfying the hypotheses of \textup{(i)}, with
+\[
+ D\le B,\quad D\asymp B,\quad h(\xi)\asymp AL/B,\quad\mathcal A(z,\xi)\asymp ABL .
+\]
+The implied constants depend only on $K,P,r,v$ and $C_z$.
+\end{theorem}
+
+We record what is used again.
+For $\eta\in\mathcal W=\{V\le c_1T,\ DV\le c_1X\}$ let $\mu$ and $\nu$ be the least powers of $2$ with $\mu\ge R(1+Dh(\eta)/L)$ and $\nu\ge RD$.
+Here $R$ and $c_1$ are the constants fixed in the previous subsection.
+
+\begin{lemma}\label{lem:pairs}
+Let $z\in K^*$ with $L\in[X,2X]$ and $h(z)\le C_zL$, and let $\eta\in\mathcal W$.
+With $N=\mu\nu$ we have $R^2V\le N<4R^2V$, $D\le\nu/R$, $Dh(\eta)\le\mu L/R$, and $(\mu,\nu)\in\mathcal P(X,T)$.
+Moreover \eqref{eq:costhyp} holds for $(z,\eta)$ and $(\mu,\nu)$.
+\end{lemma}
+
+\begin{proof}
+The inequalities $\mu\ge R(1+Dh(\eta)/L)$ and $\nu\ge RD$ give the second and third claims.
+They also give $R^2V\le N$, and $N<4R^2V$ because $\mu<2R(1+Dh(\eta)/L)$ and $\nu<2RD$.
+Then $N\le4R^2c_1T\le\delta T$, $\nu N<8R^3DV\le8R^3c_1X\le\delta X$, $N\ge R^2\ge N_0$ and $\nu\ge R\ge2/\kappa$.
+So $(\mu,\nu)\in\mathcal P(X,T)$.
+For \eqref{eq:costhyp} we have $DN^2\le N\cdot4R^2DV\le4R^2c_1NL$, since $DV\le c_1X\le c_1L$.
+Next $D\mu h(z)\le\mu C_zDL\le C_zNL/R$ and $D\nu h(\eta)\le\nu\mu L/R=NL/R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:quant}]
+The set $E=E(X,T)$ and its properties are given by Lemma~\ref{lem:count}.
+
+\smallskip
+\emph{Part \textup{(i)}.}
+Let $\xi\in\mathcal W$ and $L\in[X,2X]\setminus E$.
+By Lemma~\ref{lem:pairs} the pair $(\mu,\nu)$ lies in $\mathcal P(X,T)$, and $L$ has distance more than $4$ from every point of $\mathcal T_{\mu,\nu}$.
+So Lemma~\ref{lem:dom}\textup{(b)} gives $|G(\theta)|_v\ge e^{-\beta NL}$.
+Proposition~\ref{prop:sep}\textup{(a)} applies, and gives $\mathcal A(z,\xi)\le C_*NL\le4R^2C_*VL$.
+Put $C_6=C$, where $C\ge4R^2C_*$ is the constant fixed at the beginning of the proof of Theorem~\ref{th:dichotomy}.
+The conclusion holds for every larger constant.
+
+\smallskip
+\emph{Part \textup{(ii)}.}
+Take $C_4=C_0$ and $c_2$ as in Theorem~\ref{th:dichotomy}, so that $c_2\le c_2^0$ and $c_2\le c_1/(1+H)$.
+Let $A,B$ be as stated.
+Then $AB^2\le c_2X\le c_2^0L$, and Proposition~\ref{prop:match} gives a root $\xi$ with \eqref{eq:matching}.
+We have $V(z,\xi)\le(1+H)AB\le c_1T$ and $DV\le(1+H)AB^2\le c_1X$.
+So $\xi\in\mathcal W$, and by part (i) $\mathcal A(z,\xi)\le C_6V(z,\xi)L$.
+Since $A\ge C_4\ge2C_6/k$, the last part of Proposition~\ref{prop:match} gives the stated sizes.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:density}}
+\begin{proof}
+Let $W$ be given.
+Put $X_i=2^iX_0$ and $T_i=\max\{1,\sup_{[X_i,2X_i]}W\}$.
+Since $W$ is locally bounded and $W(L)/L\to0$, we have $u_i=T_i/X_i\to0$.
+Fix $i_0$ with $T_i\le X_i$ for $i\ge i_0$, and put
+\[
+ E_W=\bigcup_{i\ge i_0}E(X_i,T_i),\qquad L_0=X_{i_0}.
+\]
+This set depends only on the data, $C_z$ and $W$.
+It is closed, since the blocks $[X_i,2X_i]$ are locally finite.
+By Theorem~\ref{th:quant} the number of intervals of $E(X_i,T_i)$ is at most $\varepsilon_iX_i$ with $\varepsilon_i=C_5u_i^2(1+\log(1/u_i))\to0$.
+The intervals meeting $[1,x]$ come from blocks with $X_i\le x$.
+Since the $X_i$ form a geometric progression, $\sum_{X_i\le x}\varepsilon_iX_i=o(x)$.
+
+Let $c_1',c_2'$ be $c_1/2$ and $\min\{c_2/2,c_1/(2(1+H))\}$, with the constants of Theorem~\ref{th:quant}.
+Let $L\ge L_0$, $L\notin E_W$, and let $i$ be the index with $L\in[X_i,2X_i)$.
+Then $L\notin E(X_i,T_i)$.
+For part (i), a number $\xi$ with $V\le c_1'W(L)$ and $DV\le c_1'L$ has $V\le c_1T_i$ and $DV\le2c_1'X_i=c_1X_i$.
+So Theorem~\ref{th:quant}\textup{(i)} applies.
+For part (ii), $AB\le c_2'W(L)\le c_2T_i$ and $AB^2\le c_2'L\le c_2X_i$.
+Theorem~\ref{th:quant}\textup{(ii)} gives $\xi$ with the stated sizes.
+It satisfies $V\le(1+H)AB\le c_1'W(L)$ and $DV\le(1+H)AB^2\le c_1'L$, by $D\le B$, $Dh(\xi)\le HAL$ in Proposition~\ref{prop:match} and the choice of $c_2'$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:dichotomy}}
+\begin{proof}
+\emph{Constants.}
+Take $R,c_1$ as above.
+Put $C$ equal to the largest of $C_b$, $48[K:\mathbb Q]$ and $4R^2(C_*+d+6)$.
+Take $H,k,c_2^0,C_0^0$ from Proposition~\ref{prop:match}.
+Take $c_2\le\min\{c_2^0,\ c_1/(1+H),\ b^2/4\}$ and $C_0\ge\max\{C_0^0,2C/k,4/\kappa\}$, with $b$ and $C_b$ of Corollary~\ref{cor:small}.
+Then take $X_0$ large.
+These are the constants of Theorem~\ref{th:quant}, with $C_4=C_0$ and $C_6=C$.
+
+\smallskip
+\emph{Part \textup{(a)}.}
+Let $(A,B)$ be admissible.
+Then $AB^2\le c_2X\le c_2^0L$, so Proposition~\ref{prop:match} gives a root $\xi$ of $G_{\mu,\nu,z}$ with \eqref{eq:matching}.
+As in the proof of Theorem~\ref{th:quant}\textup{(ii)}, $\xi\in\mathcal W$, because $V(z,\xi)\le(1+H)AB$ and $DV\le(1+H)AB^2$.
+This gives \eqref{eq:weak}.
+
+For \eqref{eq:weakrho}, suppose first that $\mathcal A(\xi)\le CV(z,\xi)L$.
+Since $A\ge2C/k$, Proposition~\ref{prop:match} gives \eqref{eq:full}, and \eqref{eq:weakrho} follows from $\rho\le1$.
+Suppose next that $\mathcal A(\xi)>CV(z,\xi)L$, with $V=V(z,\xi)$.
+Then $V>b\sqrt L$ by Corollary~\ref{cor:small}.
+Since $B^2\le AB^2\le c_2L$, we have $D\le B\le\sqrt{c_2L}\le b\sqrt L/2$.
+Hence
+\[
+ D^2h(\xi)=L(V-D)\ge\tfrac12bL^{3/2}.
+\]
+With $Dh(\xi)\le HAL$ this gives $D\ge bL^{1/2}/(2HA)$, and with $D\le B$ it gives $h(\xi)\ge bL^{3/2}/(2B^2)$.
+If $\rho=1$ then $\sqrt L\ge AB$, so $D\gg B$ and $h(\xi)\gg AL/B$.
+If $\rho<1$ then $\sqrt L/A=\rho B$ and $L^{3/2}/B^2=\rho AL/B$.
+In both cases $\rho B\ll D$ and $\rho AL/B\ll h(\xi)$.
+The upper bound $h(\xi)\ll\rho^{-1}AL/B$ follows from $Dh(\xi)\le HAL$.
+Finally the arithmetic-geometric mean inequality and \eqref{eq:weak} give
+\[
+ \mathcal A(\xi)\ge2k\sqrt{ABL\cdot D^2h(\xi)}\gg\sqrt{ABL\cdot L^{3/2}}\ge\sqrt\rho\,ABL,
+\]
+because $\rho\le\sqrt L/(AB)$.
+
+\smallskip
+\emph{Part \textup{(b)}.}
+The alternatives are exclusive and exhaustive by definition.
+If (S) holds, the numbers of (a) lie in $\mathcal W$ and so satisfy $\mathcal A\le CVL$.
+Proposition~\ref{prop:match} then gives \eqref{eq:full}.
+
+Suppose (X), and let $\eta\in\mathcal W$ with $\mathcal A(\eta)>CV(z,\eta)L$.
+By Lemma~\ref{lem:pairs} the pair $(\mu,\nu)$ of the statement lies in $\mathcal P(X,T)$ and \eqref{eq:costhyp} holds.
+Since $N<4R^2V$ we have $\mathcal A(\eta)>CNL/(4R^2)\ge C_*NL$.
+Proposition~\ref{prop:sep}\textup{(b)} gives $G(\eta)=0$, so $\eta$ is a root of $G_{\mu,\nu,z}$, and
+\begin{equation}\label{eq:forced}
+ |G(\theta)|_v\le\exp\bigl(-\mathcal A(\eta)+C_*N^2\bigr)\le e^{-(d+6)NL}.
+\end{equation}
+Here we used $N\le L$, $\mathcal A(\eta)>CNL/(4R^2)$ and $C\ge4R^2(C_*+d+6)$.
+Corollary~\ref{cor:small} gives $V>b\sqrt L$.
+
+For uniqueness we use a Liouville estimate.
+For distinct algebraic $u,w$ the product formula in $K(u,w)$ gives
+\begin{equation}\label{eq:twoapprox}
+ \min\{\mathcal A(u),\mathcal A(w)\}\le\log2+[K:\mathbb Q]D_uD_w\bigl(h(u)+h(w)+\log2\bigr).
+\end{equation}
+Let $\eta,\eta'$ be two exceptional numbers with the same pair $(\mu,\nu)$.
+By Lemma~\ref{lem:pairs}, $D_u\le\nu/R$ and $D_uh(u)\le\mu L/R$ for $u\in\{\eta,\eta'\}$.
+So $D_uD_wh(u)\le NL/R^2$, and $D_uD_w\log2\le\nu^2\log2/R^2\le NL\log2/R^2$ since $\nu\le N\le L$.
+Hence the right hand side of \eqref{eq:twoapprox} is at most $\log2+3[K:\mathbb Q]NL/R^2$.
+But both numbers exceed $CNL/(4R^2)\ge12[K:\mathbb Q]NL/R^2$ in accuracy.
+This is a contradiction for $NL$ large.
+The last claim of (X) is the case of the selected number in (a).
+
+\smallskip
+\emph{Part \textup{(c)}.}
+Let $(z,\eta)$ be a pair in alternative (X), with pair $(\mu,\nu)\in\mathcal P(X,T)$.
+By \eqref{eq:forced} and $G(\theta)=z^qf(z)$ we have $|f(z)|_v\le e^{qL}e^{-(d+6)NL}\le e^{-3NL}\le e^{-3NX}$, where $f=f_{\mu,\nu}$ is the series of Lemma~\ref{lem:contact}.
+Fix $(\mu,\nu)$.
+We show that at most $8JN^2/X$ distinct $z\in K^*$ with $X\le L\le2X$ and $h(z)\le C_zL$ satisfy $|f(z)|_v\le e^{-3NX}$.
+
+Suppose that there are $m=\lfloor8JN^2/X\rfloor+1$ such numbers $z_1,\dots,z_m$.
+Put $w_i=\prod_{j\ne i}(-z_j)/(z_i-z_j)$.
+By Lagrange interpolation at $0$, $\sum_iw_iz_i^j=\delta_{j0}$ for $0\le j<m$.
+For $j\ge m$ we claim
+\[
+ \sum_iw_iz_i^j=(-1)^{m-1}\Bigl(\prod_iz_i\Bigr)\sum_{a_1+\cdots+a_m=j-m}\ \prod_iz_i^{a_i}.
+\]
+Indeed $\sum_iw_i/(1-z_it)-1$ has denominator $\prod_i(1-z_it)$.
+Its numerator is $\sum_iw_i\prod_{j\ne i}(1-z_jt)-\prod_j(1-z_jt)$, a polynomial of degree at most $m$.
+It vanishes to order at least $m$ at $t=0$, and its coefficient of $t^m$ is $(-1)^{m-1}\prod_iz_i$.
+Expanding the quotient gives the claim.
+So the modulus is at most $2^je^{-jX}$ at an infinite place and at most $e^{-jX}$ at a finite place, as $|z_i|_v\le e^{-X}$.
+By \eqref{eq:contact},
+\[
+ \Bigl|b_0-\sum_iw_if(z_i)\Bigr|_v\le e^{JN^2}\sum_{j\ge m}e^{-j(X-J-\log2)}\le2e^{JN^2-mX/2}\le\tfrac14e^{-JN^2}
+\]
+for $X$ large, since $mX>8JN^2$ and $mX\ge X$.
+On the other hand, the product formula in $K$ gives $-\log|z_i-z_j|_v\le[K:\mathbb Q](h(z_i)+h(z_j)+\log2)\le C_sX$.
+Since also $|z_j|_v<1$, we have $|w_i|_v\le e^{C_s(m-1)X}$ and
+\[
+ \Bigl|\sum_iw_if(z_i)\Bigr|_v\le m\exp\bigl(C_s(m-1)X-3NX\bigr)\le\tfrac14e^{-JN^2}.
+\]
+Indeed $\log m\le m-1$, $(m-1)X\le8JN^2$ and $NX\ge N^2/\delta$, so this follows from \eqref{eq:delta0} for $X$ large.
+Together the two estimates give $|b_0|_v\le\tfrac12e^{-JN^2}$, which contradicts \eqref{eq:contact}.
+So at most $8JN^2/X$ inputs $z$ occur for the pair $(\mu,\nu)$.
+
+By part (b) there is at most one $\eta$ for each pair and input, and $\eta$ determines its pair.
+So the number of pairs $(z,\eta)$ is at most $8JX^{-1}\sum N^2$ over $\mathcal P(X,T)$, and the sum is estimated as in Lemma~\ref{lem:count}.
+Finally, if $L\notin E(X,T)$ then Theorem~\ref{th:quant}\textup{(i)} gives $\mathcal A(\eta)\le CV(z,\eta)L$ for every $\eta\in\mathcal W$, so (S) holds.
+Hence every $z$ in (X) has $L\in E(X,T)$.
+
+\smallskip
+\emph{Part \textup{(d)}.}
+Let $y$ satisfy $V=V(z,y)\le c'T$ and $DV\le c'X$, with $D=D_y$, and put $u=Dh(y)/L$.
+Choose $c'\le b^2/2$.
+If $u\le1$ then $V^2=DV(1+u)\le2c'X\le2c'L$, so $V\le b\sqrt L$, and Corollary~\ref{cor:small} applies.
+
+Let $u>1$.
+Put $C_K=4[K:\mathbb Q]$ and choose an integer $S\ge\max\{C_0,\,8H'+1,\,C_K/k'+1\}$.
+Put
+\[
+ A=\lceil S(1+u)\rceil,\qquad B=S^2D .
+\]
+Then $S^3V\le AB\le2S^3V$ and $AB^2\le2S^5DV$.
+For $c'\le c_2/(2S^5)$ the pair $(A,B)$ is admissible.
+Suppose $x$ satisfies \eqref{eq:one-sided} for this pair.
+Then
+\[
+ h(x)\le2H'(1+u)\frac L{SD}\le\frac{4H'}S h(y)<\frac12h(y),
+\]
+so $x\ne y$.
+Apply \eqref{eq:twoapprox}.
+We have $D_x\le B=S^2D$, $D^2h(y)\le VL$ and $D^2\le DL\le VL$, because $D^2\le DV\le c'X\le L$.
+So $D_xD_y(h(x)+h(y)+\log2)\le S^2D^2(\tfrac32h(y)+\log2)\le3S^2VL$.
+Thus $\min\{\mathcal A(x),\mathcal A(y)\}\le C_KS^2VL$ for $X$ large.
+But $\mathcal A(x)\ge k'ABL\ge k'S^3VL>C_KS^2VL$ for $S>C_K/k'$.
+Hence $\mathcal A(y)\le C_KS^2VL$.
+The theorem follows with $C'=\max\{C_b,C_KS^2\}$ and $S$ chosen before $c'$.
+\end{proof}
+
+\section{Consequences, comparison and the cycle}\label{sec:cons}
+
+\subsection{Comparison with Theorem~\ref{th:main}}
+Let $z\in K^*$ with $h(z)\le C_zL$.
+Then $D'=[K(z,\xi):K]=D$.
+By the product formula $h(z)\ge L/[K:\mathbb Q]$, so $1+Dh(z)/L\asymp D$.
+The quantity $M$ of Theorem~\ref{th:main} satisfies $M\asymp V$, and $D\le V$.
+Hence the windows of Theorem~\ref{th:main} have the shape
+\[
+ V\ll\sqrt L,\qquad AB\ll\sqrt L,
+\]
+and they hold at every scale.
+Theorem~\ref{th:quant} gives windows of this shape, with its own constants, at every scale.
+Indeed for $T\le\sqrt X/2$ the set $E(X,T)$ is empty, and $AB^2\le(AB)^2\le c_2X$ is automatic.
+For $W(L)=\max\{1,\sqrt L/4\}$ the set $E_W$ is therefore empty, because then $T_i\le\sqrt{X_i}/2$.
+At $T=X^{2/3}$ the exceptional count is $O(X^{1/3}\log X)$.
+At bounded degree one may take $T=X/\log X$, and then the height may be as large as a fixed multiple of $X^2/\log X$.
+The degree stays below a constant times $\sqrt X$ in every case, because $D^2\le DV\le c_1X$.
+
+\subsection{The grid}
+Fix $t\in K^*$ and put $z_n=t\lambda^{-n}$.
+Then $L_n=n\log|\lambda|_v-\log|t|_v$ and $h(z_n)=nh(\lambda)+O_t(1)$, so $h(z_n)\le C_zL_n$ holds for large $n$ with one $C_z$.
+
+\begin{remark}\label{rem:grid}
+Let $W_0:\mathbb N\to[1,\infty)$ satisfy $W_0(n)=o(n)$.
+There are constants $c,c',C,C_4'$ and a set of positive integers of density one such that for large $n$ in this set the following hold.
+For $\xi\in\overline K$ of degree $D$ put $V_n=D(1+Dh(\xi)/n)$.
+\begin{itemize}
+\item[\textup{(a)}] If $V_n\le cW_0(n)$ and $DV_n\le cn$, then $-\log|F(z_n)-\xi|_v\le C\,D\bigl(n+Dh(\xi)\bigr)$.
+\item[\textup{(b)}] For integers $A,B\ge C_4'$ with $AB\le c'W_0(n)$ and $AB^2\le c'n$ there is $\xi$ satisfying \textup{(a)}, with $D\le B$, $D\asymp B$, $h(\xi)\asymp An/B$ and accuracy $\asymp ABn$.
+\end{itemize}
+\end{remark}
+
+Indeed, apply Theorem~\ref{th:density} with $W(L)=W_0(n)$ for $L\in[L_n,L_{n+1})$.
+Consecutive scales differ by $\log|\lambda|_v>0$, so an interval of length $8$ contains at most $1+8/\log|\lambda|_v$ of them.
+Hence the indices with $L_n\in E_W$ have density zero.
+Since $L_n\asymp n$, the quantities $V$ and $V_n$ are comparable, and $VL\ll D(n+Dh(\xi))$.
+So (a) and (b) follow from Theorem~\ref{th:density}, for small $c,c'$.
+
+\subsection{A growing example}
+Let $P(Y)=Y^2-5/16$, $r=5/4$ and $\lambda=5/2$.
+Both the real place and the $2$-adic place expand.
+Take $t=1$ and $W_0(n)=n^{2/3}$.
+Let $k$ be large, $k^{7/2}\le n\le2k^{7/2}$ and $A=B=k$.
+Then $AB=k^2=o(n^{2/3})$ and $AB^2=k^3=o(n)$, whereas $k^4/n\to\infty$.
+So these $A,B$ lie in the windows of Remark~\ref{rem:grid}, and outside those of Theorem~\ref{th:main}.
+At each of the two places, all but $o(k^{7/2})$ indices $n$ in the interval have an algebraic number of degree $\asymp k$, height $\asymp n$ and accuracy $\asymp k^2n$.
+On the same indices every competitor of degree at most $k$ and of height at most a fixed multiple of $n$ has $V_n\ll k^2$ and $DV_n\ll k^3$.
+By part (a) of the remark its accuracy is $O(k^2n)$ for large $k$.
+This concerns a whole interval of indices.
+We make no claim for a prescribed sparse sequence of $n$ and none for one root at both places.
+
+\subsection{The cycle}
+On the roots of Theorem~\ref{th:quant}\textup{(ii)} we have $VL\asymp ABL$.
+So the order of the bound in part (i) is attained throughout the matching range.
+The restriction $DV\le c_1X$ pays for $DN^2$ against $NL$ in the proof of separation, and its counterpart $AB^2\le c_2X$ pays for $N^2$ against $AL$ in \eqref{eq:hprAL}.
+These are sufficient arithmetic costs, and we make no claim that they are necessary for the germ $F$.
+
+We end with the relation among the three statements of Theorem~\ref{th:dichotomy}, for a fixed $z$ with $L\in[X,2X]$ and $h(z)\le C_zL$.
+\begin{itemize}
+\item[\textup{(Sep)}] Every $y$ with $V\le cT$ and $DV\le cX$ satisfies $\mathcal A(y)\le C''VL$.
+\item[\textup{(Full)}] For every admissible pair there is $\xi$ with $D\asymp B$, $h(\xi)\asymp AL/B$ and $\mathcal A(\xi)\asymp ABL$.
+\item[\textup{(One)}] For every admissible pair there is $x$ satisfying \eqref{eq:one-sided}.
+\end{itemize}
+By Theorem~\ref{th:dichotomy}\textup{(a),(b)}, (Sep) with $c=c_1$ and $C''=C$ implies (Full), with implied constants depending on the data.
+Trivially (Full) implies (One), with $H'$ and $k'$ given by the implied constants.
+By Theorem~\ref{th:dichotomy}\textup{(d)}, (One) implies (Sep) with a smaller $c'<c_2/(2S^5)<c_1$ and a larger $C'$.
+So the three statements are equivalent up to constants, but the window of (Sep) shrinks each time the cycle is run.
+This explains why the exceptional set cannot simply be removed.
+Matching in the weak form \eqref{eq:one-sided}, at every admissible pair and at one argument, already contains separation in a wide window.
+Whether alternative (X) ever occurs for the germ $F$ is not decided by these methods.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol and GPT-6.3 Astra from OpenAI in Codex.
+
+\clearpage
+\raggedright
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\def\bibsetup{}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AKV}
+M.~Amou, M.~Katsurada, and K.~V\"a\"an\"anen, \emph{{Arithmetical properties of
+  the values of functions satisfying certain functional equations of
+  Poincar\'e}}, Acta Arith. \textbf{99} (2001), 389--407.
+
+\bibitem{Bec}
+P.-G. Becker, \emph{{Transcendence of the values of functions satisfying
+  generalized {M}ahler type functional equations}}, J. reine angew. Math.
+  \textbf{440} (1993), 111--128.
+
+\bibitem{BB2}
+P.-G. Becker and W.~Bergweiler, \emph{{Hypertranscendency of conjugacies in
+  complex dynamics}}, Math. Ann. \textbf{301} (1995), 463--468.
+
+\bibitem{BB}
+Paul-Georg Becker and Walter Bergweiler, \emph{{Transcendency of local
+  conjugacies in complex dynamics and transcendency of their values}},
+  Manuscripta Math. \textbf{81} (1993), 329--337.
+
+\bibitem{Bom}
+E.~Bombieri, \emph{{On {$G$}-functions}}, Recent Progress in Analytic Number
+  Theory, Vol. 2, Academic Press, London, 1981, pp.~1--67.
+
+\bibitem{DGVb}
+G.~Derfel, P.~J. Grabner, and F.~Vogl, \emph{{Complex asymptotics of
+  {P}oincar\'e functions and properties of {J}ulia sets}}, Math. Proc.
+  Cambridge Philos. Soc. \textbf{145} (2008), no.~3, 699--718.
+
+\bibitem{DGV}
+\bysame, \emph{{Laplace operators on fractals and related functional
+  equations}}, \href{https://arxiv.org/abs/1206.1211v1}{arXiv:1206.1211v1},
+  2012.
+
+\bibitem{Duv}
+D.~Duverney, \emph{{Propri\'et\'es arithm\'etiques des solutions de certaines
+  \'equations fonctionnelles de {P}oincar\'e}}, J. Th\'eor. Nombres Bordeaux
+  \textbf{8} (1996), no.~2, 443--447.
+
+\bibitem{EL}
+A.~E. Eremenko and G.~M. Levin, \emph{{Periodic points of polynomials}},
+  Ukrainian Math. J. \textbf{41} (1989), no.~11, 1258--1262.
+
+\bibitem{ES}
+A.~\'E. Eremenko and M.~L. Sodin, \emph{{Iterations of rational functions and
+  the distribution of the values of {P}oincar\'e functions}}, J. Soviet Math.
+  \textbf{58} (1992), no.~6, 504--509.
+
+\bibitem{Finch}
+S.~Finch, \emph{{Iterated radical expansions and convergence}},
+  \href{https://arxiv.org/abs/2410.02114v2}{arXiv:2410.02114v2}, 2024.
+
+\bibitem{Hay}
+W.~K. Hayman, \emph{{The local growth of power series: a survey of the
+  {W}iman--{V}aliron method}}, Canad. Math. Bull. \textbf{17} (1974), no.~3,
+  317--358.
+
+\bibitem{Kut}
+A.~A. Kutsenko, \emph{{An entire function connected with the approximation of
+  the golden ratio}},
+  \href{https://arxiv.org/abs/1906.01059v3}{arXiv:1906.01059v3}, 2019.
+
+\bibitem{Bot}
+S.~Litsey, \emph{{A {L}indemann-type measure for {B}\"ottcher values}}, Hexagon
+  preprint 2612.04497, 2026.
+
+\bibitem{MS}
+A.~Medvedev and T.~Scanlon, \emph{{Invariant varieties for polynomial dynamical
+  systems}}, Ann. of Math. (2) \textbf{179} (2014), no.~1, 81--177.
+
+\bibitem{Meng}
+T.~Meng, \emph{{Delayed branch points of Poincar\'e functions}},
+  \href{https://arxiv.org/abs/2611.12213v3}{arXiv:2611.12213v3}, 2026.
+
+\bibitem{NiB}
+K.~Nishioka, \emph{{Mahler Functions and Transcendence}}, Lecture Notes in
+  Mathematics, vol. 1631, Springer, Berlin, 1996.
+
+\bibitem{NT}
+K.~Nishioka and T.~T\"opfer, \emph{{Transcendence measures and nonlinear
+  functional equations of {M}ahler type}}, Arch. Math. (Basel) \textbf{57}
+  (1991), 370--378.
+
+\bibitem{Pak}
+F.~Pakovich, \emph{{On algebraic dependencies between {P}oincar\'e functions}},
+  Ergodic Theory Dynam. Systems \textbf{45} (2025), no.~3, 915--935.
+
+\bibitem{Ritt}
+J.~F. Ritt, \emph{{Transcendental transcendency of certain functions of
+  {P}oincar\'e}}, Math. Ann. \textbf{95} (1926), 671--682.
+
+\bibitem{Rob}
+A.~M. Robert, \emph{{A Course in $p$-adic Analysis}}, Graduate Texts in
+  Mathematics, vol. 198, Springer, New York, 2000.
+
+\bibitem{Val}
+G.~Valiron, \emph{{Lectures on the General Theory of Integral Functions}},
+  Chelsea, New York, 1949.
+
+\bibitem{DVF}
+L.~Di Vizio and G.~Fernandes, \emph{{A {G}aloisian proof of {R}itt theorem on
+  the differential transcendence of {P}oincar\'e functions}},
+  \href{https://arxiv.org/abs/2102.08268v1}{arXiv:2102.08268v1}, 2021.
+
+\bibitem{Wachs}
+D.~Wachs, \emph{{Transcendental {M}ahler values are {$S$}-numbers}}, Zenodo,
+  \href{https://doi.org/10.5281/zenodo.25251542}{doi:10.5281/zenodo.25251542},
+  2026.
+
+\bibitem{Wal}
+R.~Wallisser, \emph{{\"Uber die arithmetische Natur der Werte der L\"osungen
+  einer Funktionalgleichung von {H}. {P}oincar\'e}}, Acta Arith. \textbf{25}
+  (1973), 81--92.
+
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,8 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Twelve papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 12 concern
-polynomial dynamics: the Feigenbaum fixed point, postcritically finite parameters and Böttcher coordinates. The
+Thirteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 13 concern
+polynomial dynamics: the Feigenbaum fixed point, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 12 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 13 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,19 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 13. Poincaré functions at small arguments
+
+S. Litsey, *Sharp algebraic approximation to values of Poincaré functions at small arguments* (2026): LaTeX source
+and PDF in [`paper-poincare/`](paper-poincare/) (`poincare-approximation-hexagon.tex` is the single-file version).
+This paper has no Lean proof. Let `F` be the Poincaré function of a polynomial with algebraic coefficients at a
+repelling fixed point with multiplier `λ`, and let `z` be a small algebraic number, at scale `L = −log|z|`. The paper
+bounds from below the distance from `F(z)` to algebraic numbers of given degree and height, and constructs algebraic
+numbers that attain the bound. Both statements hold at every scale for degrees up to about `√L`. For every budget
+`W(L) = o(L)` they hold in a much wider range outside a set of scales of density zero. At every scale, either the wide
+range holds or an explicit root of an auxiliary polynomial approximates `F(z)` unusually well, and conversely uniform
+approximation of this kind would give the wide range. The paper gives no transcendence statement and explains why
+Mahler's method does not reach a fixed argument.
 
 ### 12. Böttcher values
 
