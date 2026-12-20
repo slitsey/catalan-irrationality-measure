@@ -1,0 +1,238 @@
+\section{The rows \(6\le m\le15\) by one fixed inverse}\label{se:finite}
+
+The contour estimate of Section~\ref{se:weighted} starts at \(m=16\). For
+the ten rows \(6\le m\le15\) we do not verify \eqref{eq:A} on the complex
+band. We only produce a real eigenvalue \(\lambda_m\) near \(q^{m-1}\) with
+the two scalar tests. That the eigenvalue is the only one in the band, and that
+it is simple, is proved by counting in Section~\ref{se:census}.
+The point of this section is that a single matrix serves all ten rows.
+
+\subsection{A fixed inverse and a comparison principle}
+
+We work in the space of absolutely summable Taylor series of radius \(1.7\).
+Let \(\Pi\) be the projection onto the degrees below \(10\), and put
+\begin{equation}\label{eq:ZH}
+ Z=(I+\Pi\KK)^{-1},\qquad H=\KK Z,\qquad
+ \chi v=(Zv)(q),\qquad G=-Q\varrho,\qquad \Phi=HG .
+\end{equation}
+The matrix \(H\) is used coefficientwise before smoothing. The inverse
+\(Z\) exists, because the first ten pivots in Section~\ref{su:ca1} do not
+vanish. Neither \(Z\) nor \(H\) depends on \(m\) or on \(\zeta\).
+
+Put \(D'=P-\Pi\), a diagonal operator. Then
+\(\JJ=I+P\KK=(I+D'H)(I+\Pi\KK)\), because
+\(D'\KK Z(I+\Pi\KK)=D'\KK\). So for a vector \(v\),
+\begin{equation}\label{eq:Jinv}
+ \JJ^{-1}v=Z(v-b),\qquad b=D'H(v-b).
+\end{equation}
+The right side of the equation for \(b\) contains the perturbation \(D'\) once
+in the force term, and again in the operator. The first application can be
+bounded more sharply than the later ones.
+
+For a sequence \(v\) write \(\Psi(v)\in[0,\infty)^{53}\) for the vector with
+entries \(|v_i|\), \(0\le i<52\), and \(\Psi(v)_{52}=\sum_{i\ge52}1.7^{i-52}|v_i|\).
+This is the tail convention: the coordinates from \(52\) on are aggregated.
+The map \(v\mapsto\max_i\Psi(v)_i/w_i\), for a positive vector \(w\), is a norm
+equivalent to \(\sum_i1.7^i|v_i|\).
+
+\begin{lemma}\label{le:comparison}
+Let \(L_i\ge|D'_{ii}|\) be nonnegative numbers for \(i\ge0\), and let \(A\) be a
+nonnegative \(53\times53\) matrix such that \(\Psi(D'Hv)\le A\Psi(v)\)
+componentwise for every \(v\) with \(\sum_i1.7^i|v_i|<\infty\). Let \(x\) be a
+vector with \(\Psi(D'Hv_0)\le x\) for the data \(v_0\) under consideration, and
+suppose that a positive vector \(w\) satisfies \(x+Aw<w\). Then \(I+D'H\) is
+invertible, and the solution \(b\) of \eqref{eq:Jinv} for the data \(v_0\)
+satisfies \(\Psi(b)\le w\).
+\end{lemma}
+
+In Section~\ref{su:ca1} the matrix \(A\) is built from the entries of
+\(H\) as \(A_{ij}=L_i\bar H_{ij}\), where for \(i,j<52\) the number \(\bar H_{ij}\) bounds
+\(|H_{ij}|\), the column \(52\) bounds \(\sup_{j\ge52}1.7^{-(j-52)}|H_{ij}|\), and the
+row \(52\) is \(5L_{52}\) times a bound for \(\sup_{i\ge52}|H_{ij}|\). The last
+factor is justified by \(\sum_{i\ge52}1.7^{i-52}L_i\le5L_{52}\), which holds because
+\(L_{i+1}\le.41L_i\) for \(i\ge52\) and \(\sum(.41\cdot1.7)^k<3.31\).
+With these entries the hypothesis \(\Psi(D'Hv)\le A\Psi(v)\) is the triangle
+inequality.
+
+\begin{proof}
+Since \(Aw<w\) with \(w>0\), put \(\theta=\max_i(Aw)_i/w_i<1\). For
+\(\|v\|_w=\max_i\Psi(v)_i/w_i\) we have \(\Psi(v)\le\|v\|_ww\), so
+\(\Psi(D'Hv)\le A\Psi(v)\le\|v\|_wAw\le\theta\|v\|_ww\). Hence
+\(\|D'Hv\|_w\le\theta\|v\|_w\). The norm \(\|\cdot\|_w\) is equivalent to the one of
+the space, so \(I+D'H\) is invertible by the Neumann series.
+Next \(b=(I+D'H)^{-1}D'Hv_0\) satisfies \(b=D'Hv_0-D'Hb\). Thus
+\(\Psi(b)\le x+A\Psi(b)\), and by iteration
+\(\Psi(b)\le\sum_{k<N}A^kx+A^N\Psi(b)\). The spectral radius of \(A\) is at most
+\(\theta<1\), so \(A^N\Psi(b)\to0\) and \(\Psi(b)\le\sum_kA^kx\). Finally
+\(w\ge x+Aw\) gives \(w\ge\sum_{k<N}A^kx\) for every \(N\), by induction.
+\end{proof}
+
+\subsection{The two blocks}
+
+We use the lemma twice, with \(L_i\), \(A\), \(x\), \(w\) as in Section~\ref{su:ca1}. For the monomial data \(v=y^m\) we write \(u\) for the
+majorant and for the forcing data \(v=G\) we write \(w\). The multipliers
+\(p_i\) depend on the resonance \(m\). We bound \(|D'_{ii}|\) over all
+resonances in a block.
+
+\emph{The upper block, \(10\le m\le15\), with \(.98\le\zeta\le1.02\).} Put
+\[
+ L_i=\begin{cases}
+ 1.23(.4)^{10-i}&i<10,\\
+ 1.20&10\le i<15,\\
+ 1.23(.4)^{i-15}&i\ge15 .
+ \end{cases}
+\]
+Here \(D'_{ii}=p_i-\Pi_{ii}\), with \(\Pi_{ii}=1\) for \(i<10\). Put
+\(l=|i-m|\) and \(x=\zeta a^l\), so \(.98a^l\le x\le1.02a^l\). For \(i<10\) the
+difference \(p_i-1\) equals \(\zeta q^{m-i}/(1-\zeta q^{m-i})\). Since
+\(q<0\), the sign of \(\zeta q^{m-i}\) is \((-1)^{l}\). So the modulus is
+\(x/(1+x)\) for odd \(l\) and \(x/(1-x)\) for even \(l\). At \(l=1\) it is at most
+\(.30\), and at \(l=2\) it is at most \(.195\). Since \(l\ge10-i\) and \(a<.4\),
+both are below \(1.23(.4)^{10-i}\). For \(10\le i<15\) with \(i\ne m\) we
+have \(|p_i|\le1/(1-1.02Q)<1.20\) when \(i<m\), the worst case being \(l=2\), and
+\(|p_i|=x'/(1\pm x')\le.30\) with \(x'=a^l/\zeta\) when \(i>m\). For \(i\ge15\)
+the same bound with \(i>m\) gives \(1.23(.4)^{i-15}\). The resonant multiplier is
+zero. For \(x_i\) take the maximum over the columns \(10,\dots,15\) of
+\(L_i|H_{im}|\).
+
+\emph{The lower block, \(6\le m\le9\), with \(.96\le\zeta\le1.04\).} For
+a column \(j\) of the block put \(d_{jj}=1\). For \(i\ne j\) put
+\(b=1.05(.4)^{|i-j|}\) and \(\sigma=(-1)^{i-j}\), and
+\[
+ d_{ij}=\begin{cases}
+ 1/(1-b)&j<i<10,\ \sigma=1,\\
+ 1&j<i<10,\ \sigma=-1,\\
+ b/(1-\sigma b)&\text{otherwise}.
+ \end{cases}
+\]
+These bound \(|p_i-\Pi_{ii}|\) at the resonance \(j\), since
+\(1/.96<1.05\), by the same parity rule. Take \(L_i=\max_jd_{ij}\) and
+\(x_i=\max_jd_{ij}|H_{ij}|\).
+
+\begin{proposition}\label{pr:finite}
+Let \(6\le m\le15\) and let \(\zeta\) be real in the window of its block.
+Then \(\JJ_m\) is invertible, and
+\[
+ |[\KK U]_m|<.015\ (m\ge10),\qquad |[\KK U]_m|<.036\ (m\le9),
+\]
+and \(U(q)>0\) and \([\KK W]_m<0\). So the real function
+\(s(\zeta)=1-\zeta+[\KK U]_m\) is positive at the left end of its window and
+negative at the right end. It has a real zero \(\zeta_m\) in the window.
+At the zero, \(q^{m-1}\zeta_m\) is an eigenvalue of \(T\) with an
+eigenfunction \(U(\zeta_m)\) whose coefficient of \(y^m\) is one, and the two
+scalar tests \eqref{eq:scalar} hold.
+\end{proposition}
+
+\begin{proof}
+Let \(u\) and \(w\) be the majorants for the monomial and for the forcing data.
+They exist, by the computation of Section~\ref{su:ca1}, in the sense that
+\(x+Au<u\) and \(y+Aw<w\), where \(y_i=L_i|\Phi_i|\) is the first application
+for the forcing data. By Lemma~\ref{le:comparison},
+\(\JJ\) is invertible and the vectors \(b\) of \eqref{eq:Jinv} for \(v=y^m\)
+and for \(v=G\) are bounded by \(u\) and by \(w\). Write
+\(\sum\) for the row sum of absolute values. With \(v=y^m\),
+\(U=Z(y^m-b)\), so
+\[
+ [\KK U]_m=H_{mm}-(Hb)_m,\qquad U(q)=\chi_m-\chi b ,
+\]
+where \(\chi_m\) is the \(m\)th entry of \(\chi\). With \(v=G\) the same
+identity gives \([\KK W]_m=\Phi_m-(Hb')_m\). The computation of
+Section~\ref{su:ca1} provides the following numbers for each block.
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\hline
+block & \(|\chi|u<\) & \(\min\chi_i>\) & \(\max|H_{ii}|<\) &
+\(\max(|H|u)_i<\) & \(\max i^2(|H|w)_i<\) & \(\min-i^2\Phi_i>\)\\
+\hline
+\(10\le i\le15\) & \(1.94\) & \(2.06\) & \(.004\) & \(.011\) & \(.373\) & \(.605\)\\
+\(6\le i\le9\) & \(2.31\) & \(2.91\) & \(.003\) & \(.033\) & \(.644\) & \(.657\)\\
+\hline
+\end{tabular}
+\end{center}
+They give \(|[\KK U]_m|\le|H_{mm}|+(|H|u)_m<.004+.011\) and
+\(<.003+.033\) respectively, and \(U(q)\ge\min\chi_i-|\chi|u>0\). They give
+\([\KK W]_m\le\Phi_m+(|H|w)_m<(-.605+.373)/m^2<0\), and
+\((-.657+.644)/m^2<0\) in the lower block. At the left end of the window,
+\(1-\zeta=.02\) and \(.04\) exceed the bounds on \([\KK U]_m\). At the right end
+the sign is reversed. By continuity of \(s\), which follows from
+the invertibility of \(\JJ\), there is a real zero. The matrix \(\JJ\) is
+invertible there for every real \(\zeta\) in the window, since no other
+diagonal resonance occurs. At the zero, rows \(j\ne m\) of the eigenvalue
+equation say \(\JJ Y=cy^m\), so \(Y=cU\), and row \(m\) reads \(cs(\zeta)=0\).
+\end{proof}
+
+\subsection{Computer-assisted: the fixed inverse and the two majorants}\label{su:ca1}
+% CA-PART 1: fixed ten-mode inverse and the majorants.
+
+We describe what is checked and why it suffices. The program is
+\texttt{cones5.js}. It works with integers at scale \(10^{94}\) and with
+\(120\) Taylor coefficients. Every comparison is an integer comparison before
+any number is printed.
+
+\emph{The data.} The program starts from the polynomial \(P_f\) with \(54\)
+terms of Section~\ref{se:certificates}, which encloses \(f\) within \(10^{-15}\)
+by Proposition~\ref{pr:enclosure}. It computes the Taylor coefficients at
+\(y=0\) of \(h\), \(\varrho\) and \(u\), modulo \(y^{120}\), by Newton iteration
+from \(P_f\). These proposals are checked by residuals, so that their
+construction needs no accuracy assumption. In the norm
+\(\sum|c_j|(7/4)^j\) the checks give \(\|h\|<2.5\), \(\|h-1\|<2\) and
+\(\|1+.7\varrho\|<.6\), and the residual of \(P_f(h)=y\) is below \(10^{-35}\).
+The map \(h\mapsto h-.7(P_f(h)-y)\) has derivative of norm below \(.61\) on
+the ball of radius \(2\cdot10^{-15}\) about the proposal, in the weighted norm.
+This uses the derivative bound of Proposition~\ref{pr:enclosure} for the
+profile error and the bound \(10\) for the second derivative of \(P_f\) at
+\(2.5\). Hence it has a fixed point in that ball, which is the germ of the true
+inverse. In the unit-disk norm the derivative is below \(.31\), and the errors
+are \(1.1\cdot10^{-15}\) for \(h\), and \(10^{-14}\) for \(\varrho\) and
+\(u\). The last one uses the half-reciprocal iteration for the square root,
+with reciprocal norm below \(27\). We use the decreasing real branch of the
+inverse and the positive square root. The scale \(q\) is enclosed within
+\(2\cdot10^{-15}\).
+
+\emph{The matrix.} On \(|y|\le1\) the mixture representation
+\eqref{eq:mixture} and the checked norm of \(h\) give \(|u|<1.24\). Each
+coefficient of \(\KK y^j=2\varrho u^{j+1}\) is then at most \(6(1.24)^j\) in
+modulus. Expand the perturbed power of \(u\) by the binomial formula. The
+error of each retained entry is less than \(10^{-10}(1.24)^j\), including the
+error in \(\varrho\). For the forcing column the allowance is \(10^{-9}\). It
+comes from \(|G_j|\le.27\cdot2^{-j}\), before the column is shortened.
+The initial omitted forcing entries cost at most
+\(6\cdot.27/(1-.62)<5\).
+
+\emph{The retained block.} The program keeps \(52\) rows and columns, plus the
+endpoint functional \(\chi\) and the forcing column. Only the first ten pivots
+\(1+(H_n)_{nn}\) of the recursion
+\[
+ (H_{n+1})_{ij}=(H_n)_{ij}-\frac{(H_n)_{in}(H_n)_{nj}}{1+(H_n)_{nn}}
+\]
+are taken, with \(H_0=\KK\). This is the Sherman--Morrison formula for adding
+one row of \(\KK\) to \(\Pi\KK\). Nonzero pivots establish the inverse
+\eqref{eq:ZH}. All other entries measure the action of this single inverse.
+Their errors follow the rules for a rounded quotient and a rounded product:
+for a rounded quotient center \(b_0\) of a numerator \(x\) by a pivot \(p\),
+with errors \(e_x\) and \(e_p\), the radius in integer units at scale \(S\) is
+at most \(1+\lceil(Se_x+(|b_0|+1)e_p)/(|p|-e_p)\rceil\). The product update
+adds the two linear errors, the cross error and the rounding.
+
+\emph{The infinite indices.} One extra column bounds all inputs \(j\ge52\),
+after division by the weight \(1.7^{j-52}\). One extra row bounds all omitted
+output coefficients. The entries of both start at zero with radii
+\(6(1.24)^{\min(j,52)}\), including the corner. In the final extra row
+the program uses five times the multiplier bound at \(52\). Indeed
+\(\sum_{k\ge0}(.4\cdot1.7)^k=3.125\), and for the lower block even allowing the
+ratio \((1+b)/(1-b)\) at distance at least \(43\) costs less than five in total.
+This gives the finite domination of Lemma~\ref{le:comparison}.
+
+\emph{The majorants.} For each right side \(f=x\) and \(f=y\), start at
+\(f\), apply \(v\mapsto f+Av\) \(35\) times, multiply by \(1.001\) and add
+\(100\) units of the integer scale in every component. The program then checks
+\(x+Au<u\) directly with upward rounding, and the six comparisons of the table.
+The number \(35\) of iterations has no bearing on validity.
+The two blocks are checked separately. The program prints, in the order of the
+table, \(1.9241,\ 2.0608,\ .003429,\ .009988,\ .3721,\ .6059\) for the upper
+block and \(2.3081,\ 2.9183,\ .002586,\ .03219,\ .6429,\ .6576\) for the lower
+block. The tightest comparison is the second one of the upper block, with margin
+\(8\cdot10^{-4}\), and the last one of the lower block, with margin \(6\cdot10^{-4}\).
+The saved output is \texttt{cones5.out}.
+This ends the computer-assisted part of this section.

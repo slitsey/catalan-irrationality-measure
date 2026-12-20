@@ -1,0 +1,3348 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The poles of the resolvent of the Feigenbaum linearization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\vr}{\varrho}
+\newcommand{\Ex}{\mathbb E}
+
+\title[The poles of the resolvent of the Feigenbaum linearization]{The poles of the resolvent of the\\ Feigenbaum linearization}
+
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+
+\date{December 19, 2026}
+
+\begin{document}
+\begin{abstract}
+Let \(T\) be the derivative of the period-doubling renormalization
+operator at the quadratic Feigenbaum fixed point. It acts on even
+functions, with the spatial scale held fixed.
+Let \(R(z)=[(I-zT)^{-1}1](1)\), the generating function of the numbers
+\(d_m=(T^m1)(1)\). We determine every pole of \(R\). All poles are
+simple. They are the reciprocals of the expanding eigenvalue \(\delta\),
+of the coordinate eigenvalues \(Q^j\) with \(Q=q^2\) and \(j\ge0\),
+and of one negative eigenvalue \(\lambda_{2l}\) for each \(l\ge1\).
+Every nonzero eigenvalue of \(T\) is real, algebraically simple and
+visible in \(R\). The eigenvalue \(\lambda_m\) lies within a relative
+distance \(.04\) of \(q^{m-1}\) for every \(m\ge6\), and within \(.077\,(.9)^{m-16}\)
+for \(m\ge16\). The residues decay like \(q^{m-1}m^{-3/2}\) with an explicit constant.
+The negative eigenvalues \(\lambda_2,\lambda_4,\lambda_6\) agree with the
+entries of Varin's numerical table of the spectrum that are not powers of the
+scaling constant.
+Parts of the proof are computer assisted.
+We also prove that the functions \(R(b_1z),\dots,R(b_nz)\) and all their
+derivatives are algebraically independent over \(\C(z)\) for distinct
+nonzero complex numbers \(b_i\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{se:intro}
+
+Let \(g\) be the real analytic fixed point of period-doubling
+renormalization with a quadratic critical point at zero. It satisfies
+the equation of Cvitanovi\'c and Feigenbaum,
+\begin{equation}\label{eq:feig}
+       g(0)=1,\qquad -1<q=g(1)<0,\qquad
+       g(g(qx))=qg(x).
+\end{equation}
+Write \(g(x)=f(x^2)\), \(Q=q^2\) and \(a=-q\).
+The renormalization operator has one expanding direction at \(g\).
+Its eigenvalue \(\delta=4.669\ldots\) is Feigenbaum's constant.
+The rest of the spectrum of its derivative is smaller than one, and
+this spectrum governs how fast a general map approaches \(g\).
+In this paper we study the part of the spectrum that a single
+scalar function can see.
+
+\subsection{The results}\label{su:results}
+
+Hold the scale \(q\) fixed while differentiating the return map.
+In the coordinate obtained by dividing a variation by \(f'\), the
+derivative becomes the operator
+\begin{equation}\label{eq:T}
+  A(t)=Qt,\qquad S(t)=f(Qt)^2,\qquad
+  (Tw)(t)=\frac{w(A(t))}{Q}+\frac{w(S(t))}{S'(t)}
+\end{equation}
+on functions of \(t=x^2\) near \([0,1]\).
+Section~\ref{se:setting} gives the space.
+Let
+\begin{equation}\label{eq:R}
+ R(z)=\big[(I-zT)^{-1}1\big](1)=\sum_{m\ge0}d_mz^m,
+ \qquad d_m=(T^m1)(1).
+\end{equation}
+Thus \(R\) is the generating function of the numbers obtained by
+applying \(T\) repeatedly to the constant function \(1\) and evaluating
+at the endpoint \(t=1\). The coefficients \(d_m\) are real and
+\(d_0=1\).
+An eigenvalue \(\lambda\ne0\) of \(T\) is \emph{visible} if \(R\) has a
+pole at \(1/\lambda\).
+
+Put \(\beta=-h'(1)\), where \(h\) is the branch of \(f^{-1}\) with
+\(h(1)=0\). Let \(W_*\) be the germ at zero of the solution of
+\begin{equation}\label{eq:Wstar}
+ W_*(y)=-\varrho(y)\bigl(Q+2u(y)W_*(u(y))\bigr),\qquad
+ u=\sqrt h,\quad \varrho=1/h',
+\end{equation}
+as defined in Section~\ref{se:inverse}.
+
+\begin{theorem}\label{th:census}
+The function \(R\) is meromorphic in the plane and has only simple
+poles. Its set of poles is exactly
+\begin{equation}\label{eq:poles}
+ \{1/\delta\}\ \cup\ \{Q^{-j}:\ j=0,1,2,\ldots\}\ \cup\
+ \{\lambda_{2l}^{-1}:\ l=1,2,\ldots\},
+\end{equation}
+where \(\lambda_2,\lambda_4,\ldots\) are the negative eigenvalues of
+\(T\), ordered by decreasing modulus.
+More precisely, the following hold.
+\begin{enumerate}
+\item[(a)] Every nonzero eigenvalue of \(T\) is real, algebraically simple
+and visible. The nonzero spectrum of \(T\) is
+\(\{\delta\}\cup\{Q^j:j\ge0\}\cup\{\lambda_{2l}:l\ge1\}\).
+\item[(b)] The eigenvalues \(\lambda_2\) and \(\lambda_4\)
+lie in the intervals of Table~\ref{ta:varin}. There are exactly ten
+eigenvalues of modulus above \(1.6a^9\) and eleven above \((5/8)a^9\).
+The extra one is \(\lambda_{10}\).
+\item[(c)] For every integer \(m\ge6\), the closed annulus
+\((5/8)a^{m-1}\le|\lambda|\le(8/5)a^{m-1}\) contains exactly one
+eigenvalue \(\lambda_m\) of \(T\). It is real and
+\[
+ \bigl|\lambda_m/q^{m-1}-1\bigr|<
+\begin{cases}.04&6\le m\le9,\\.02&10\le m\le15,\\.077\,(.9)^{m-16}&m\ge16.\end{cases}
+\]
+For odd \(m\) it equals \(Q^{(m-1)/2}\). For even \(m\) it is negative.
+\item[(d)] For \(m\ge6\) let \(U_m\) be an eigenfunction of
+\(\lambda_m\) in the inverse coordinate of Section~\ref{se:inverse},
+normalized so that the coefficient of \(y^m\) is one. Then
+\(U_m(y)=y^m+O(1.77^m\,.94^m)\) uniformly on \(|y|\le1.77\), with an
+absolute implied constant. In the original variable the eigenfunction
+is \(U_m(f(t))/f'(t)\).
+\item[(e)] Let \(\mathbf a_m=\lim_{z\to1/\lambda_m}(1-\lambda_mz)R(z)\).
+As \(m\to\infty\), for both parities of \(m\),
+\[
+ \mathbf a_m\ \sim\ \frac{2W_*(0)}{\sqrt{\pi\beta}}\;q^{m-1}\,m^{-3/2},
+ \qquad -.12<W_*(0)<-.105 .
+\]
+The amplitude at \(1/\delta\) is positive. The amplitude at \(z=1\) is
+positive, and the amplitude at \(Q^{-2}\) is negative.
+\end{enumerate}
+\end{theorem}
+
+The residue of \(R\) in the variable \(z\) at \(1/\lambda_m\) is
+\(-\mathbf a_m/\lambda_m\).
+The pole at \(z=1\) is the eigenvalue \(1\) that
+comes from the freedom to rescale. We comment on it in
+Section~\ref{se:setting}.
+
+In Table~\ref{ta:varin} the index \(m\) is that of \(\lambda_m\) in
+Theorem~\ref{th:census}, and the last column gives the label in Varin's table
+\cite{Varin}. Varin computed the spectrum of the derivative numerically on bounded
+analytic functions in an ellipse. His Table~1 lists the first eleven
+eigenvalues. Apart from \(\delta_2=\delta\), he observes that the entries
+\(\delta_6,\delta_8,\delta_{11}\) are not related to powers of
+the scaling constant.
+The eigenvalues \(\lambda_2,\lambda_4,\lambda_6\) of Theorem~\ref{th:census}
+agree with these three entries to the digits he gives, as far as the
+enclosures reach, and Section~\ref{su:varin} states what this agreement does
+and does not show. The theorem also locates every eigenvalue after the eleventh.
+
+\begin{table}[ht]
+\centering
+\caption{The negative eigenvalues of \(T\) that are not powers of \(q\)
+and Varin's table \cite[Table~1]{Varin}. The first two intervals have the
+stated center and radius. The third is the interval of
+Theorem~\ref{th:census}\,(c). All three contain Varin's entry to the digits
+he gives.}\label{ta:varin}
+\small
+\begin{tabular}{cccc}
+\hline
+\(m\) & enclosure of \(\lambda_m\) & radius & Varin's entry\\
+\hline
+2 & \(-0.123652712552687\) & \(10^{-12}\) & \(\delta_6=-0.123652712\)\\
+4 & \(-0.0573070210666818\) & \(10^{-12}\) & \(\delta_8=-0.057307021\)\\
+6 & \((-0.01060,\,-0.00976)\) & --- & \(\delta_{11}=-0.010145805\)\\
+\hline
+\end{tabular}
+\end{table}
+
+The pole set \eqref{eq:poles} has a simple structure.
+There is one pole for each natural number \(m\ge1\)
+near \(q^{1-m}\), apart from the expanding eigenvalue and the
+eigenvalue \(1\). For odd \(m\) the pole is exactly \(Q^{-(m-1)/2}\).
+For even \(m\) it is the reciprocal of the negative eigenvalue
+\(\lambda_m\). The mechanism behind the even poles
+is the subject of this paper.
+
+The second result concerns arbitrary dilations of \(R\).
+Put \(C(z)=(1-d_1z-1/R(z))/z^2\). Both \(R\) and \(C\) are regular at
+zero, since \(d_0=1\).
+
+\begin{theorem}\label{th:independence}
+Let \(b_1,\ldots,b_n\) be distinct nonzero complex numbers.
+For each \(i\) choose \(Y_i=R\) or \(Y_i=C\).
+The functions \(Y_i(b_iz)\) and all their derivatives are
+algebraically independent over \(\C(z)\).
+Their jets through order \(\ell\) have transcendence degree \(n(\ell+1)\).
+Taking both functions at every dilation gives the same transcendence degree.
+\end{theorem}
+
+There is no condition on the ratios of the \(b_i\).
+For example \(R(z)\), \(R(-z)\) and \(C(Qz)\) are differentially
+independent. Without the poles this could fail. The function
+\(\sum_{j\ge0}Q^j/(1-Q^jz)\) has simple poles at every \(Q^{-j}\) and
+satisfies a linear difference equation. Independence uses the finer
+structure of \(R\) at its even poles.
+
+\subsection{Earlier work}
+
+Feigenbaum \cite{clFeigenbaum78,clFeigenbaum79} and
+Coullet and Tresser \cite{clCoulletTresser} introduced renormalization
+to explain the universal scaling at the accumulation of period doublings.
+Feigenbaum credits Cvitanovi\'c for the functional equation
+\eqref{eq:feig} \cite[p.~46]{clFeigenbaum78}.
+Feigenbaum conjectured that the derivative of the renormalization
+operator has a single eigenvalue outside the unit disk.
+Collet, Eckmann and Lanford \cite{CEL} proved this for critical
+exponents near one. Lanford \cite{clLanford} gave a computer-assisted
+proof for the quadratic case in a normalized space. Epstein
+\cite{clEpstein} gave an analytic construction.
+Sullivan \cite[Theorem~2 and Corollary~1]{clSullivan} proved
+convergence and uniqueness for the limiting map. McMullen
+\cite[Theorems 7.16 and 9.21]{clMcMullen} proved rigidity and
+exponential convergence in the stationary setting.
+Lyubich \cite[Theorems 6.3 and 6.6]{clLyubich} established
+hyperbolicity: modulo rescaling the derivative has one expanding
+direction on quadratic-like germs.
+Eckmann and Epstein \cite{EckmannEpstein} bounded \(\delta\) by means
+of a cone of positive decreasing functions. Their coordinate is
+the one in \eqref{eq:T}.
+Epstein and Lascoux \cite{EpsteinLascoux} showed that the inverse of
+the fixed point is a Herglotz function. Buff \cite{Buff} described its
+analytic continuation.
+
+Part of the spectrum is known in closed form.
+Feigenbaum \cite[pp.~686--687]{clFeigenbaum79} noted that a change of
+coordinate \(x\mapsto x+\epsilon x^m\) produces the infinitesimal
+variations
+\[
+   g(x)^m-x^mg'(x).
+\]
+For \(m=2j+1\) such a variation is an eigenfunction of the derivative at
+fixed scale, with eigenvalue \(q^{m-1}=Q^j\). For \(j=1\) the
+eigenfunction is \(g^3-x^3g'\) and the eigenvalue is \(Q\).
+The same coordinate changes appear in Varin \cite[Proposition~4]{Varin},
+and Raju and Sethna \cite{RajuSethna} discuss their role.
+
+Varin \cite{Varin} computed the spectrum numerically.
+He found three eigenvalues in his first eleven that are not
+related to powers of the scaling constant, and he observed that their
+eigenfunctions are even. We found no proof that these
+eigenvalues exist, nor a description of the remaining ones.
+Rigorous enclosures of the fixed point itself are due to Breden,
+Gonzalez and Mireles James \cite{BGM}. Eaton \cite{EatonSpectrum}
+reports a formal proof in Lean of existence and hyperbolicity in a
+weighted Taylor space.
+
+The scalar function \(R\) is built from one number per power of
+\(T\), namely the value at \(1\) of \(T^m1\).
+It sees exactly the eigenvalues along which the constant function has a
+nonzero component, evaluated at \(1\).
+Our companion \cite{Hyper} proves that \(f\) is hypertranscendental.
+The present paper concerns the same operator and
+proves the same kind of independence for the scalar function \(R\).
+For dilations by powers of \(Q\) one expects relations, because the
+fixed-point equation links them. We prove independence for
+arbitrary distinct dilations of \(R\). This is the analogue for \(R\)
+of the question posed for \(f\) in \cite{Hyper}. Differential transcendence of dilates of other
+functions was studied by Helminen \cite{Helminen} and, for
+uniformizers, by Casale, Freitag and Nagloo \cite{CFN}.
+Hypertranscendence results for conjugacies are due to Becker and
+Bergweiler \cite{BeckerBergweiler}, and for solutions of linear
+difference equations to Adamczewski, Dreyfus and Hardouin \cite{ADH}.
+
+\subsection{What is needed beyond the existing method}
+
+Two difficulties arise.
+The first is that \(R\) sees an eigenvalue only if the constant
+function has a nonzero component along it.
+The coordinate eigenvalues have no reason to be visible, and
+the eigenvalues that are not coordinate eigenvalues have no
+closed form. For each of them the visibility is a nonvanishing
+statement about a value of an eigenvector.
+The second difficulty is that the eigenvalues \(q^{m-1}\) are
+geometrically spaced and the operator \(T\) is not normal.
+A perturbative argument locates the eigenvalue near \(q^{m-1}\)
+only for \(m\) large. To finish the count one must make the argument
+effective, pass down to \(m=6\), and count what is left.
+
+\subsection{New ideas}
+
+\begin{enumerate}
+\item \emph{An inverse coordinate.} Pass to the variable \(y=f(t)\).
+One of the two branches in \eqref{eq:T} becomes the dilation
+\(y\mapsto qy\). The other becomes a composition with a square root
+\(u=\sqrt h\). In this coordinate \(T=\DD(I+\KK)\) with \(\DD\)
+diagonal on Taylor coefficients, with entries \(q^{j-1}\), and \(\KK\)
+compact. The eigenvalue equation can be solved for all Taylor
+coefficients except one. This leaves a scalar equation whose
+solutions are the eigenvalues in a band around \(q^{m-1}\).
+\item \emph{The slit gives the residue.} The operator \(\KK\) has a
+square-root branch point at \(y=1\). The jump across the slit
+contributes Taylor coefficients of order \(j^{-3/2}\). This produces the
+law \(m^{-3/2}\) for the residues. The constant is \(W_*(0)\) times an
+explicit factor, and the exponent is fixed by \(W_*(0)\ne0\).
+\item \emph{A weighted contour estimate.} For \(m\ge16\) we estimate the
+inverse of the elimination operator by a weighted integral over a
+contour that includes the slit. The estimate is made before the solution
+is extended from a local disk, which makes it possible to
+control the solution on the whole contour at once.
+\item \emph{One fixed inverse and one count.} For
+\(6\le m\le15\) a single inverse of the first ten rows serves all ten
+bands. A comparison principle for the remaining rows, with an explicit
+majorant, gives the two scalar tests on a short real window. A
+winding-number argument on the circle \(|\lambda|=1.6a^{15}\) then shows
+that exactly sixteen eigenvalues lie outside this circle. Sixteen
+are exhibited, so the finite list is complete, and every one of
+them is simple.
+\item \emph{Singularities along rays.} For Theorem~\ref{th:independence}
+the Laplace-type integral that represents \(R\) near its poles has
+singularities at the points \(m\log(1/a)+n\pi i\).
+Their strengths distinguish arbitrary dilations, including derivatives.
+\end{enumerate}
+
+\subsection{Computer assistance}
+
+The proof uses the following computations.
+Each is described where it is used, with the inequalities checked and
+the margins.
+\begin{itemize}
+\item A rigorous enclosure of the fixed point, of the local inverse of
+\(g\), of the local solution, and of the shifted inverses used in the
+weighted estimate. Four small bordered systems also locate and test the
+two largest negative eigenvalues and the coordinate eigenvalues \(1\) and
+\(Q^2\) (Section~\ref{se:certificates}).
+\item An evaluation of the constants of Proposition~\ref{pr:numbers} from
+the enclosed polynomial, with exact rational interval arithmetic
+(Section~\ref{se:setting}).
+\item The fixed ten-row inverse and its two majorants, which settle the
+rows \(6\le m\le15\) (Section~\ref{se:finite}).
+\item A certificate for the geometry of the larger contour, which gives
+the slit envelope of \(W_*\), and a rational verification of the
+numerical matrices of the weighted estimate (Section~\ref{se:weighted}).
+\end{itemize}
+The scripts and their saved outputs are in the folder
+\texttt{paper-resolvent/anc} of
+\url{https://github.com/slitsey/catalan-irrationality-measure}.
+All computations use integer or rational arithmetic. The sections state which
+inequalities are verified. The sign of \(W_*(0)\) is read from the slit
+envelope of the geometry certificate (Section~\ref{su:W0}), and every other
+part of the proof is by hand.
+
+\subsection{Organization and notation}
+
+Section~\ref{se:setting} fixes the operator, recalls what we need from
+\cite{Hyper}, and shows how visibility and pole order are read from
+the spectral projections.
+Section~\ref{se:inverse} introduces the inverse coordinate.
+Section~\ref{se:elim} eliminates all Taylor coefficients but one and
+gives the amplitude formula.
+Section~\ref{se:asymptotic} treats large \(m\) and proves part (e).
+Sections~\ref{se:finite} and~\ref{se:weighted} give the two scalar
+tests for \(6\le m\le15\) and for \(m\ge16\).
+Section~\ref{se:census} counts the eigenvalues and proves
+Theorem~\ref{th:census}.
+Section~\ref{se:certificates} describes the remaining finite
+certificates, proves the sign of \(W_*(0)\), and compares with Varin.
+Section~\ref{se:visQ} proves by hand that the eigenvalue \(Q\) is visible.
+Section~\ref{se:dilations} proves Theorem~\ref{th:independence}.
+
+The following symbols keep one meaning.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\(q,\ a=-q,\ Q=q^2\) & scale, its modulus and its square\\
+\(\delta\) & expanding eigenvalue\\
+\(\beta=-h'(1),\ \psi=h(0)\) & values of the inverse\\
+\(A(t)=Qt,\ S(t)=f(Qt)^2\) & the two argument maps of \(T\)\\
+\(u=\sqrt h,\ \varrho=1/h'\) & inverse coordinate\\
+\(\DD,\KK,\EE\) & dilation, square-root and evaluation operators\\
+\([Y]_j\) & coefficient of \(y^j\)\\
+\(\lambda_m=q^{m-1}\zeta_m\) & eigenvalue in the band of index \(m\)\\
+\(P_m,\ p_j\) & multipliers of the elimination\\
+\(U,\ W,\ W_*\) & solutions of the elimination equations\\
+\(\kappa=9/5,\ M=1.77\) & radii of the disks used for \(h\) and for \(Y\)\\
+\end{tabular}
+\end{center}
+\section{The operator and its resolvent}\label{se:setting}
+
+This section fixes the operator \(T\), recalls the facts we take from the
+companion paper \cite{Hyper}, and records how the principal part of
+\(R\) at an eigenvalue is read from the spectral projection.
+It then treats the two poles that come from outside the band analysis,
+\(1/\delta\) and the pole at \(1\).
+
+\subsection{The fixed point}
+
+Let \(g,f,q,a,Q\) be as in \eqref{eq:feig}. We use the real analytic
+period-doubling fixed point of quadratic type, whose existence and
+hyperbolicity are due to Lyubich \cite[Theorem~6.6]{clLyubich}.
+Let \(h\) be the branch of \(f^{-1}\) with \(h(1)=0\), continued along
+\([0,1]\).
+It is decreasing on \([-a,1]\), with
+\[
+        h(1)=0,\qquad h(-a)=1,\qquad h'(-a)=-2a .
+\]
+By the Herglotz representation of Epstein and Lascoux
+\cite{EpsteinLascoux}, see \cite[Section~2]{Hyper}, there is a finite
+positive measure \(\nu\) on \([-a,Q]\) with
+\begin{equation}\label{eq:pick}
+        h(y)=h(0)-\int\frac{y}{1-\xi y}\,d\nu(\xi).
+\end{equation}
+Since \(h(1)=0\), the function \(h\) is also a positive mixture
+\begin{equation}\label{eq:mixture}
+ h(y)=\int\frac{1-y}{1-\xi y}\,d\mu(\xi),\qquad
+ d\mu=\frac{d\nu}{1-\xi},\qquad \mu([-a,Q])=h(0)=\psi .
+\end{equation}
+Indeed \(h(0)=\int(1-\xi)^{-1}d\nu\), and
+\((1-\xi)^{-1}-y(1-\xi y)^{-1}=(1-y)(1-\xi)^{-1}(1-\xi y)^{-1}\).
+We use no other property of \(h\) from \cite{Hyper}
+than the following. The function \(h\) is univalent on
+\(\C\setminus((-\infty,q^{-1}]\cup[q^{-2},\infty))\).
+The two cuts begin at \(-1/a\) and \(1/Q\).
+
+\begin{proposition}\label{pr:numbers}
+The following inequalities hold:
+\[
+ .3995<a<.3996,\quad .1596<Q<.1597,\quad
+ .69<\psi<.70,\quad .597<\beta<.70,\quad f(Q)>.75 .
+\]
+Hence \(S(1)=f(Q)^2>.56>a\).
+\end{proposition}
+
+\begin{proof}
+All the quantities are values of \(f\) or \(f'\) at real points,
+\(\psi\) being the zero of \(f\) and \(\beta=-1/f'(0)\). They are
+decided by the rigorous enclosure of \(f\) of
+Section~\ref{se:certificates}. The enclosure shows that
+\(f\) is within \(10^{-15}\) of an explicit polynomial on a disk
+containing the real points involved.
+The script \texttt{prop\_numbers.py} in the ancillary folder of the
+public repository named in Section~\ref{se:intro} evaluates the polynomial and its
+derivative with exact rational interval arithmetic, adds the error
+\(10^{-15}\) (and the derivative error of Cauchy's estimate), and prints
+enclosures of \(q\), \(a\), \(Q\), \(\psi\), \(\beta\), \(f(Q)\), \(S(1)\)
+and \(f'(0)\). All of them lie inside the stated brackets; for example
+\(a\in(.39953528,.39953529)\), \(\psi\in(.69283521,.69283522)\).
+\end{proof}
+
+Proposition~\ref{pr:numbers} is the only place where an enclosure is
+used for these constants. The bounds on \(a\) and \(\delta\) that we
+need are also proved without computation in \cite{Hyper}, namely
+\(a<11/25\) and \(1/a<\delta<1/Q\).
+
+\subsection{The operator}
+
+Let \(\Delta_0\) be a thin open neighborhood of \([0,1]\) of constant
+width. Both \(A\) and \(S\) carry \(\overline{\Delta_0}\) into
+\(\Delta_0\), because \(Q<|S'|<1\) on \([0,1]\) and \(|A'|=Q<1\)
+\cite[Lemma~2.1]{Hyper}. We can also assume that \(f'\) and \(S'\) do
+not vanish on \(\overline{\Delta_0}\).
+Let \(X\) be the space of continuous functions on
+\(\overline{\Delta_0}\) that are holomorphic in \(\Delta_0\), with the
+uniform norm. The two summands of \(T\) in \eqref{eq:T} are compact on
+\(X\), by Montel's theorem. Hence the resolvent \((I-zT)^{-1}\) is
+meromorphic in \(z\in\C\), and so is \(R\).
+The Taylor coefficients of \(R\) at zero are the numbers \(d_m\) of
+\eqref{eq:R}.
+
+The operator \(T\) is the derivative of the return at fixed scale in the
+coordinate in which a variation is divided by \(f'\). Let \(\mathcal L\)
+be the derivative of the profile return with \(q\) and \(Q\) held fixed,
+\(\mathcal Lw=q^{-1}w(S)+f'(t)w(Qt)/(Qf'(Qt))\). Then
+\(\mathcal L(f'v)=f'Tv\), because \(f'(S)S'=qf'\).
+The family \(cf(t/c^2)\) solves the fixed-point equation at fixed \(q\).
+Hence \(\mathcal L\omega=\omega\) for \(\omega=f-2tf'\), and
+\(T\) has the eigenfunction \(\omega/f'\) with eigenvalue \(1\).
+
+\begin{proposition}[{\cite[Proposition~2.2]{Hyper}}]\label{pr:spectral}
+The only eigenvalues of \(T\) of modulus at least one are \(\delta\) and
+\(1\). Both are simple. Moreover \(1/a<\delta<1/Q\).
+\end{proposition}
+
+This is where the hyperbolicity theorem of Lyubich enters.
+We recall the argument for the part we use below in the proof of
+Proposition~\ref{pr:expanding}.
+
+\subsection{The coordinate eigenfunctions}
+
+For a map \(B\) put \(B^*v=(v\circ B)/B'\), and let \(L(t)=f(t)^2\) and
+\(\mathcal M_0=L^*\). Since \(S=L\circ A\) we have
+\(T=A^*(I+\mathcal M_0)\).
+The fixed-point equation gives \(f\circ S=qf\), hence
+\(L\circ S=QL\) and \(L\circ L\circ A=A\circ L\).
+This implies \(\mathcal M_0A^*=A^*\mathcal M_0^2\), and therefore
+\[
+ T(I-\mathcal M_0)=A^*(I-\mathcal M_0^2)=(I-\mathcal M_0)A^* .
+\]
+These identities hold first for meromorphic functions.
+Apply the last one to \(t^{j+1}\). Since \(A^*t^{j+1}=Q^jt^{j+1}\),
+the function
+\begin{equation}\label{eq:modes}
+ V_j(t)=-2(I-\mathcal M_0)t^{j+1}=\frac{f(t)^{2j+1}}{f'(t)}-2t^{j+1}
+\end{equation}
+satisfies \(TV_j=Q^jV_j\). It is holomorphic near \([0,1]\).
+Differentiating \(f\circ S=qf\) at \(t=0\) gives \(2Qf'(1)=q\). Hence
+\begin{equation}\label{eq:modeval}
+ V_j(1)=2(Q^{j+1}-1).
+\end{equation}
+In the variable \(x\) with \(t=x^2\), the function \(f'V_j\) is
+Feigenbaum's \(g^m-x^mg'\) up to a factor, with \(m=2j+1\)
+\cite{clFeigenbaum79}.
+For \(j=0\) we recover \(V_0=\omega/f'\).
+
+\subsection{Principal parts}
+
+Let \(\lambda\ne0\) be an eigenvalue of \(T\), let \(\Pi_\lambda\) be its
+Riesz projection, and let \(N_\lambda=(T-\lambda I)\Pi_\lambda\).
+The operator \(N_\lambda\) is nilpotent. Let \(d_\lambda\) be its
+nilpotency index.
+
+\begin{lemma}\label{le:principal}
+The part of \((I-zT)^{-1}1\) that is singular at \(1/\lambda\) is
+\[
+\sum_{j=0}^{d_\lambda-1}\frac{z^jN_\lambda^j\Pi_\lambda1}{(1-\lambda z)^{j+1}}.
+\]
+Hence \(R\) has a pole at \(1/\lambda\) if and only if some
+\([N_\lambda^j\Pi_\lambda1](1)\) is nonzero. The order of the pole is then
+\(1+\max\{j:[N_\lambda^j\Pi_\lambda1](1)\ne0\}\).
+If \(\lambda\) is algebraically simple, the pole is simple exactly when
+\([\Pi_\lambda1](1)\ne0\), and \(\mathbf a=[\Pi_\lambda 1](1)\) is the
+coefficient of \((1-\lambda z)^{-1}\).
+\end{lemma}
+
+\begin{proof}
+On the range of \(\Pi_\lambda\) write \(T=\lambda+N_\lambda\).
+Then \((I-zT)^{-1}=\sum_j z^jN_\lambda^j(1-\lambda z)^{-j-1}\) there.
+The complement of the range is a spectral subspace on which
+\(I-zT\) is invertible near \(1/\lambda\). The highest term that
+remains has a numerator that does not vanish at \(1/\lambda\), which
+gives the order.
+\end{proof}
+
+We call \(\mathbf a\) the \emph{amplitude} at a simple pole.
+The residue in \(z\) is \(-\mathbf a/\lambda\).
+We shall also use the following reading of visibility.
+If \(\lambda\) is a simple eigenvalue with eigenfunction \(e\)
+and \(\ell\) is a functional with \(\ell(e)=1\) that vanishes on the
+other spectral subspaces, then \(\mathbf a=\ell(1)\,e(1)\).
+The amplitude vanishes exactly when \(e(1)=0\) or
+\(\ell(1)=0\).
+
+\subsection{The expanding pole}
+
+\begin{proposition}\label{pr:expanding}
+The point \(1/\delta\) is a simple pole of \(R\) with positive amplitude.
+It is the pole of smallest modulus.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal C\) be the cone of nonnegative nonincreasing real
+functions on \([0,1]\) that extend to \(X\), as in Eckmann and Epstein
+\cite{EckmannEpstein}. For \(w\in\mathcal C\) we have \(Tw\ge0\), since
+\(S(t)>Qt\) and \(|S'(t)|>Q\) \cite[Lemma~2.1]{Hyper}. Also
+\[
+ (Tw)'(t)=w'(Qt)+w'(S(t))-\frac{S''(t)w(S(t))}{S'(t)^2}\le0,
+\]
+because \(S''>0\). So \(T\mathcal C\subset\mathcal C\).
+At \(t=0\) we have \(S(0)=1\) and \(S'(0)=-2Q/\beta\). The values
+\(A(0)=0\) and \(S(0)=1\) give
+\[
+ (Tw)(0)=\frac{w(0)-(\beta/2)w(1)}{Q}\ge\frac{1-\beta/2}{Q}\,w(0).
+\]
+By Proposition~\ref{pr:numbers}, \((1-\beta/2)/Q>4\). Iterating on the
+constant function \(1\) gives \((T^j1)(0)\ge4^j\).
+By Proposition~\ref{pr:spectral} all other spectral points have modulus
+at most one and are simple or lie strictly inside the unit disk.
+So \(T^j1-\delta^j\Pi_\delta1\) is bounded in \(j\). It follows that
+\(\Pi_\delta1\ne0\). The function \(w_*=\Pi_\delta1=\lim\delta^{-j}T^j1\)
+belongs to \(\mathcal C\). If \(w_*(1)=0\), then
+\((Tw_*)(1)=0\), and the strict inequality \(|S'(1)|>Q\) forces
+\(w_*(Q)=0\). Since \(w_*\) is nonincreasing and nonnegative, it
+vanishes on \([Q,1]\), hence identically by analyticity.
+This is a contradiction, so \(w_*(1)>0\).
+By Lemma~\ref{le:principal} the amplitude at \(1/\delta\) is
+\(w_*(1)>0\).
+The pole of smallest modulus is \(1/\delta\) because \(\delta\) is the
+spectral radius of \(T\).
+\end{proof}
+
+The eigenvalue \(1\) is visible and simple by the bordered certificate
+of Section~\ref{se:certificates}, which gives amplitude
+in \((.3228,.3239)\).
+All other poles come from the inverse coordinate of the next section.
+\section{The inverse coordinate}\label{se:inverse}
+
+The argument map \(A\) is a dilation. The map \(S\) is the one that
+mixes scales. In the variable \(y=f(t)\) the roles are exchanged.
+One branch of \(T\) becomes the dilation \(y\mapsto qy\) and the other
+involves the square root \(u=\sqrt h\). This section sets up the
+coordinate and the analytic spaces. We keep \(h\) as in
+Section~\ref{se:setting}, and write
+\[
+ u(y)=\sqrt{h(y)},\qquad \varrho(y)=\frac1{h'(y)} .
+\]
+The root is positive on \([q,1)\). Univalence of \(h\) gives
+\(h'\ne0\) on the slit plane, so \(\varrho\) is holomorphic on
+\(|y|<1/a\).
+
+\subsection{The operator in the inverse coordinate}
+
+For a function \(v\) of \(t\) put \(Y(y)=\varrho(y)\,v(h(y))\).
+Define
+\begin{equation}\label{eq:inverse}
+ \DD Y(y)=\frac{Y(qy)}q,\qquad
+ \KK Y(y)=2u(y)\varrho(y)\,Y(u(y)),\qquad
+ \EE Y=\frac{Y(q)}{\varrho(q)} .
+\end{equation}
+
+\begin{lemma}\label{le:conj}
+Under \(v\mapsto Y\) the operator \(T\) becomes \(\DD(I+\KK)\).
+The input \(1\) becomes \(\varrho\), and evaluation at \(t=1\) becomes
+\(\EE\). Moreover, as germs at \(y=0\),
+\begin{equation}\label{eq:source}
+ \KK(Q\varrho)(y)=q\varrho(y/q).
+\end{equation}
+The eigenfunction \(V_j\) of \eqref{eq:modes} becomes
+\((I-\KK)y^{2j+1}\).
+\end{lemma}
+
+\begin{proof}
+Since \(f\circ S=qf\) we have \(S(h(y))=h(qy)\). Also
+\(A(h(y))=Qh(y)\), and \(h(u(qy))=Qh(y)\) by the definition of \(u\)
+and the fixed-point equation at \(qy\).
+Differentiating the first relation gives \(S'(h(y))=qh'(qy)/h'(y)\).
+Differentiating the second, \(h'(u(qy))=Qh'(y)/(qu'(qy))\).
+Hence
+\[
+ \varrho(y)\,(Tv)(h(y))
+ =\frac{\varrho(y)}{Q}\frac{Y(u(qy))}{\varrho(u(qy))}
+ +\varrho(y)\frac{Y(qy)}{\varrho(qy)S'(h(y))}
+ =\frac{Y(u(qy))}{qu'(qy)}+\frac{Y(qy)}{q}.
+\]
+Since \(u'=h'/(2u)\), the first term is
+\(q^{-1}\cdot2u(qy)\varrho(qy)Y(u(qy))=\DD\KK Y\).
+The input and the evaluation are immediate from
+\(f(1)=q\) and \(h'(q)=1/f'(1)\).
+For \eqref{eq:source}, differentiate \(h(u(y))=Qh(y/q)\) to get
+\(h'(u)u'(y)=Qh'(y/q)/q\). With \(1/u'=2u\varrho\) this reads
+\(2u\varrho(y)\varrho(u(y))=q\varrho(y/q)/Q\).
+Finally \(V_j\) has \(f^{2j+1}/f'=y^{2j+1}/\varrho\) at \(t=h(y)\),
+and \(\varrho h^{j+1}\cdot2=\KK y^{2j+1}\).
+\end{proof}
+
+On Taylor coefficients, \(\DD\) is diagonal:
+\([\DD Y]_j=q^{j-1}[Y]_j\). Here \([Y]_j\) is the coefficient of \(y^j\).
+For \(\lambda=q^{m-1}\zeta\) the equation \((T-\lambda)Y=\varrho\) becomes,
+after division of the coefficient of index \(j\) by \(q^{j-1}\) and
+use of \eqref{eq:source},
+\begin{equation}\label{eq:rows}
+ (1-\zeta q^{m-j})[Y]_j+[\KK Y]_j=[\KK(Q\varrho)]_j .
+\end{equation}
+We call \eqref{eq:rows} the \emph{row equations}. Row \(j\) is
+diagonally dominant for \(j\) far from \(m\).
+This is the mechanism that isolates one coefficient.
+
+\subsection{Bounds for \(h\)}
+
+Recall \(\kappa=9/5\).
+
+\begin{lemma}\label{le:hbounds}
+\begin{enumerate}
+\item[(i)] \(|h(y)|<3.045\) for \(|y|\le\kappa\).
+\item[(ii)] \(h(s)<0\) for \(s>1\), and \(-h(s)<.91\) for \(1\le s\le\kappa\).
+\item[(iii)] \(\operatorname{Re}h(y)>0\) for \(|y|<1\), so that \(u\)
+maps the open unit disk into the sector \(|\arg y|<\pi/4\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each fraction \((1-y)/(1-\xi y)\) in \eqref{eq:mixture} has squared
+modulus \((1-2x+\kappa^2)/(1-2\xi x+\xi^2\kappa^2)\) for \(y=x+iw\) on
+the circle \(|y|=\kappa\). The derivative in \(x\) has the sign of
+\(-2(1-\xi)(1-\xi\kappa^2)<0\), since \(\xi\le Q<1/\kappa^2\).
+So the modulus is largest at \(y=-\kappa\), and by the maximum
+principle \(|h|\le h(-\kappa)\) on \(|y|\le\kappa\).
+By Proposition~\ref{pr:numbers}, \(f(Q)>.75>a\kappa\), hence
+\(h(a\kappa)>Q\) and \(u(a\kappa)>a>.39\).
+The identity \(h(u(qy))=Qh(y)\), continued along \([-\kappa,0]\)
+since \(a\kappa<1\), gives \(Qh(-\kappa)=h(u(a\kappa))<h(.39)\).
+By \eqref{eq:mixture} and \(\xi\le Q\),
+\(h(.39)\le.61\psi/(1-.39Q)\), so
+\(h(-\kappa)<.61\cdot.715/(.937\cdot.1596)<3.045\).
+(ii) For \(s>1\) we have \(-h(s)=(s-1)\int d\mu/(1-\xi s)\), which
+increases in \(s\) because \((s-1)/(1-\xi s)\) has derivative
+\((1-\xi)/(1-\xi s)^2\). At \(s=\kappa\) it is at most
+\(.8\psi/(1-Q\kappa)<.81\).
+(iii) The real part of \((1-y)/(1-\xi y)\) is a positive multiple of
+\(1-(1+\xi)\operatorname{Re}y+\xi|y|^2\). For \(|y|<1\) and
+\(-a\le\xi\le Q\) this is at least \((1-|y|)(1-Q|y|)>0\).
+So \(\operatorname{Re}h>0\), and \(u\) is the root with positive real
+part.
+\end{proof}
+
+\subsection{The disk algebra and the spectra}
+
+Let \(M=1.77\) and let \(X_1\) be the disk algebra of radius \(M\).
+By Lemma~\ref{le:hbounds}\,(i), \(|u(y)|<\sqrt{3.045}<1.745<M\) for
+\(|y|\le\kappa\). Hence \(\KK Y\) is defined for \(Y\in X_1\) as a
+function holomorphic on \(|y|<\kappa\) slit along \([1,\kappa)\).
+Its Taylor series at zero has radius of convergence at least one.
+Since \(aM<1\), the series of \(\DD\KK Y\) has radius at least
+\(1/a>M\), and we shall see in Section~\ref{se:asymptotic} that its
+coefficients are bounded by \(\mathrm{const}\,a^j\|Y\|\).
+Thus \(\mathcal T=\DD(I+\KK)\) maps \(X_1\) compactly into itself.
+
+\begin{lemma}\label{le:spaces}
+The generating series \(\sum(\EE\mathcal T^m\varrho)z^m\) equals \(R\).
+Moreover the nonzero generalized eigenspaces of \(\mathcal T\) on
+\(X_1\) are the restrictions of those of \(T\) on \(X\), with the same
+dimensions.
+\end{lemma}
+
+\begin{proof}
+The first assertion holds because \(\mathcal T^m\varrho\) and
+\(T^m1\) correspond as germs at \(y=0\), which is the point
+\(t=\psi\) of the interval. Both sides are meromorphic and share the
+Taylor series at \(z=0\).
+
+Both maps \(y\mapsto qy\) and \(y\mapsto u(qy)\) carry the closed disk
+of radius \(M\) strictly into itself and preserve \([q,1]\). Their
+weights are holomorphic. After one step all images lie in a smaller
+concentric disk. By Schwarz's lemma in the disk metric,
+both maps are uniform contractions on that smaller disk. Comparison
+with the orbit of a real point shows that for each neighborhood of
+\([q,1]\) there is \(n\) such that every word of length \(n\) in the two
+maps carries the disk of radius \(M\) into that neighborhood.
+On a generalized eigenspace \(E\) of \(T\) for a nonzero eigenvalue,
+\(T^n\) is invertible. So each \(v\in E\) equals \(T^nw\) with \(w\in E\).
+The finite sum over words that defines \(T^nw\) extends to the disk,
+since \(w\) is defined on the image of every word. Thus \(v\) extends to
+an element of \(X_1\) which lies in the generalized eigenspace of
+\(\mathcal T\). Conversely restriction is injective by the identity
+theorem. The two operators are compact, so the dimensions agree.
+\end{proof}
+
+By Lemma~\ref{le:spaces} we may work on \(X_1\), or on the space of
+Taylor series with \(\sum|c_j|1.7^j<\infty\), which is the same by the
+nesting \(X_1\subset\ell^1(1.7)\) and the fact that \(\mathcal T\)
+maps \(\ell^1(1.7)\) into \(X_1\).
+We use the second space in Sections~\ref{se:finite}
+and~\ref{se:weighted}. On it the coefficients of \(\DD Y\) and
+\(\DD\KK Y\) are bounded by \(\mathrm{const}\,a^j\|Y\|\).
+Both operators are then compact, and a nonzero eigenvector or Jordan
+chain in the larger space lies in the smaller one.
+
+\subsection{An inner domain and the solution \(W_*\)}
+
+\begin{lemma}\label{le:inner}
+There is a connected open set \(V_*\) containing the segment
+\([-i\sqrt{.91},i\sqrt{.91}]\) and \([0,\sqrt\psi]\), with
+\(\overline{V_*}\subset\{|y|<1\}\) and \(u(\overline{V_*})\subset V_*\).
+The set can be taken star-shaped about zero. On the algebra of
+functions holomorphic in \(V_*\) and continuous on its closure, \(\KK\)
+is compact, and \(I+\KK\) is invertible.
+\end{lemma}
+
+\begin{proof}
+The images of \([1,\kappa]\) under the two roots of \(h\) lie on the
+imaginary segment. On it, \(|h(it)|\le.715\sqrt{1+.91}<1\).
+By Lemma~\ref{le:hbounds}\,(iii), \(u\) maps the unit disk into the
+sector \(|\arg y|<\pi/4\), and on that sector \(|1-y|\le1\) when
+\(|y|\le1\), so \(|h|\le\psi/(1-Q)<1\).
+Take a closed sector of this angle with radius less than one but
+larger than both bounds for \(|u|\). The union of the sector and the
+segment maps into the interior of the sector.
+A small open thickening gives \(V_*\).
+The map \(u\) has a fixed point \(p\in(0,\sqrt\psi)\) by monotonicity.
+Its multiplier \(\rho_0\) satisfies \(-1<\rho_0<0\), by strict
+containment and Schwarz's lemma. A solution of \(\KK Y=-Y\) of order
+\(j\) at \(p\) would satisfy \(\rho_0^{j-1}=-1\), which is impossible.
+Hence \(I+\KK\) is injective, and invertible by compactness.
+\end{proof}
+
+Put \(W_*=(I+\KK)^{-1}(-Q\varrho)\) on \(V_*\).
+It satisfies \eqref{eq:Wstar}, and is real on the real axis.
+Its germ at zero does not depend on the choice of \(V_*\).
+This is the function whose value at zero fixes the constant in
+Theorem~\ref{th:census}\,(e).
+\section{Elimination of all Taylor coefficients but one}\label{se:elim}
+
+Fix an integer \(m\ge1\). We write the eigenvalue parameter as
+\(\lambda=q^{m-1}\zeta\) and consider the band
+\begin{equation}\label{eq:band}
+ \tfrac58\le|\zeta|\le\tfrac85 .
+\end{equation}
+Consecutive bands overlap, since \((5/8)^2<a\).
+Let \(P=P_m\) be the diagonal operator on Taylor coefficients with
+multipliers
+\[
+ p_m=0,\qquad p_j=(1-\zeta q^{m-j})^{-1}\quad(j\ne m).
+\]
+Let \(P^0\) be the projection that keeps the coefficients \(j<m\) and
+kills the others. Thus \(P^0\) has \(p_j^0=1\) for \(j<m\) and \(0\)
+for \(j\ge m\).
+
+\begin{lemma}\label{le:mult}
+For \(l=|j-m|>0\) and \(\zeta\) in the band,
+\[
+ |p_j-p^0_j|\le d_l=\frac{1.6(.4)^l}{1-1.6(.4)^l}\le4.45(.4)^l .
+\]
+Also \(p_m-p^0_m=0\).
+\end{lemma}
+
+\begin{proof}
+For \(j<m\), \(p_j-1=\zeta q^{m-j}/(1-\zeta q^{m-j})\), and
+\(|\zeta q^{m-j}|\le1.6a^l<1.6(.4)^l\). For \(j>m\),
+\(p_j=-\zeta^{-1}q^{l}/(1-\zeta^{-1}q^{l})\), and
+\(|\zeta^{-1}|\le1.6\). The function \(x\mapsto x/(1-x)\) increases,
+and \(a<.4\). The maximum of \(d_l/(.4)^l\) is at \(l=1\).
+\end{proof}
+
+\subsection{The scalar equation}
+
+Put \(\JJ=\JJ_m=I+P\KK\), and, when it is invertible,
+\[
+ U=\JJ^{-1}y^m,\qquad W=\JJ^{-1}(-Q\varrho),\qquad
+ s(\zeta)=1-\zeta+[\KK U]_m,\qquad
+ d_m^*=[\KK W]_m .
+\]
+All depend holomorphically on \(\zeta\).
+Here \([U]_m=1\) since \((\JJ U)_m=[U]_m\) and \(p_m=0\). Similarly
+\([W]_m=-Q[\varrho]_m\).
+
+We shall prove, for every \(m\ge16\), that on the whole band
+\begin{equation}\tag{A}\label{eq:A}
+ \JJ_m\text{ is invertible},\qquad
+ |[\KK U]_m|<\min(.2,\,.90^m),
+\end{equation}
+and that at the zero \(\zeta_m\) of \(s\) the two numbers
+\begin{equation}\label{eq:scalar}
+ U(q)\ne0,\qquad d_m^*=[\KK W]_m\ne0 .
+\end{equation}
+We call \eqref{eq:scalar} the \emph{two scalar tests}.
+The first is visibility of the eigenfunction at the endpoint.
+The second is nonvanishing of the projection of the constant function.
+
+\begin{proposition}\label{pr:elim}
+Let \(m\ge1\) and suppose \eqref{eq:A} holds on the band. Then:
+\begin{enumerate}
+\item[(a)] The function \(s\) has exactly one zero \(\zeta_m\) in the band.
+It is simple and real, and \(|\zeta_m-1|<\min(.2,.90^m)\).
+\item[(b)] The number \(\lambda_m=q^{m-1}\zeta_m\) is the only
+eigenvalue of \(T\) in the annulus
+\((5/8)a^{m-1}\le|\lambda|\le(8/5)a^{m-1}\). It is real and
+algebraically simple, with eigenfunction \(U(\zeta_m)\) in the inverse
+coordinate. In particular \(|\lambda_m/q^{m-1}-1|<\min(.2,.90^m)\).
+\item[(c)] For \(\lambda=q^{m-1}\zeta\) in the band and
+\(z=1/\lambda\),
+\begin{equation}\label{eq:exact}
+ zR(z)=-\EE Y_m+d_m^*\,\frac{\EE U}{s(\zeta)},\qquad
+ Y_m=Q\varrho+W .
+\end{equation}
+\item[(d)] If \eqref{eq:scalar} holds, then \(\lambda_m\) is visible,
+\(\lambda_m\) is a simple pole of \(R\) and its amplitude is
+\begin{equation}\label{eq:amp}
+ \mathbf a_m=q^{m-1}\,\frac{d_m^*\,\EE U}{s'(\zeta_m)}\ne0 .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use the row equations \eqref{eq:rows}.
+
+\emph{Eigenvalues.} If \((T-\lambda)Y=0\), then rows \(j\ne m\) of the
+homogeneous version of \eqref{eq:rows} say that \((\JJ Y)_j=0\)
+for \(j\ne m\), while \((\JJ Y)_m=[Y]_m\). So \(\JJ Y=cy^m\)
+with \(c=[Y]_m\), and \(Y=cU\). Row \(m\) then reads \(cs(\zeta)=0\).
+Hence \(\lambda\) in the band is an eigenvalue exactly when
+\(s(\zeta)=0\).
+
+\emph{Zeros of \(s\).} On \(|\zeta-1|=.2\), \(|1-\zeta|=.2>|[\KK U]_m|\).
+By Rouch\'e, \(s\) has exactly one zero in \(|\zeta-1|<.2\).
+On the rest of the band \(|1-\zeta|\ge.2>|[\KK U]_m|\), so there is no zero.
+At the zero, \(|1-\zeta_m|=|[\KK U]_m|<\min(.2,.90^m)\).
+Because \(\KK\) and \(\varrho\) are real, \(s(\bar\zeta)=\overline{s(\zeta)}\).
+The zero is unique, hence real. It is simple by Rouch\'e.
+This proves (a) and the location in (b).
+
+\emph{The resolvent.} Let \(G\) be a right side. Row \(j\) of
+\((T-\lambda)Y=G\) is
+\((1-\zeta q^{m-j})[Y]_j+[\KK Y]_j=q^{1-j}[G]_j\).
+For \(j\ne m\) multiply by \(p_j\). The multipliers
+\(p_jq^{1-j}=1/(q^{j-1}-\zeta q^{m-1})\) tend to \(-1/\lambda\) as
+\(j\to\infty\), so \(G\mapsto(p_jq^{1-j}[G]_j)_j\) is bounded on
+our spaces for fixed \(m\). Thus rows \(j\ne m\) read
+\(\JJ Y=\tilde G+cy^m\) with \(c=[Y]_m\) a free scalar
+and \(\tilde G\) depending holomorphically and boundedly on \(G\) and
+\(\zeta\). So \(Y=\JJ^{-1}\tilde G+cU\), and row \(m\) is one scalar
+equation with the coefficient \(s(\zeta)\) in front of \(c\).
+Hence the resolvent of \(T\) has at most a simple pole of rank one
+at \(\zeta_m\), which proves algebraic simplicity.
+The eigenfunction is \(U(\zeta_m)\). The eigenvalue is real, and it
+is the only one in the annulus.
+
+\emph{The input.} Let \((T-\lambda)Y=\varrho\). By \eqref{eq:source},
+\(q^{1-j}[\varrho]_j=[\KK(Q\varrho)]_j\), so the rows are
+\((1-\zeta q^{m-j})[Y]_j+[\KK Y]_j=[\KK(Q\varrho)]_j\).
+Put \(Y=Q\varrho+\tilde Y\). Then
+\((1-\zeta q^{m-j})[\tilde Y]_j+[\KK\tilde Y]_j=-(1-\zeta q^{m-j})Q[\varrho]_j\).
+For \(j\ne m\), multiplication by \(p_j\) gives
+\([\tilde Y]_j+p_j[\KK\tilde Y]_j=-Q[\varrho]_j\), which says that
+\(\JJ\tilde Y\) and \(-Q\varrho\) agree in every coefficient but the
+\(m\)th. So \(\tilde Y=W+cU\) with \(c=[\tilde Y]_m-[W]_m\).
+Put \(Y_m=Q\varrho+W\). Then \([Y_m]_m=Q[\varrho]_m+[W]_m=0\) and
+\([Y]_m=c\). Row \(m\) becomes \((1-\zeta)c+[\KK Y_m]_m-[\KK(Q\varrho)]_m+c[\KK U]_m=0\),
+that is \(d_m^*+cs(\zeta)=0\), since \([\KK Y_m]_m=[\KK(Q\varrho)]_m+d_m^*\).
+Therefore \(Y=Y_m-d_m^*U/s\) and \(\EE Y=\EE Y_m-d_m^*\EE U/s\).
+Now \(v=-\lambda Y\) solves \((I-zT)v=1\), so
+\(zR(z)=z\EE v=-\EE Y\), which is \eqref{eq:exact}.
+
+\emph{The amplitude.} We have \(z=q^{1-m}/\zeta\) and
+\(1-\lambda_mz=(\zeta-\zeta_m)/\zeta\). Multiply \eqref{eq:exact} by
+\(1/z=q^{m-1}\zeta\) and by \((\zeta-\zeta_m)/\zeta\), and let
+\(\zeta\to\zeta_m\). This gives \eqref{eq:amp}. It is nonzero when both
+scalar tests hold, since \(\EE U=U(q)/\varrho(q)\).
+\end{proof}
+
+The proof used \(\KK(Q\varrho)\) only through \eqref{eq:source}.
+This is why the source term in \(W\) is \(-Q\varrho\).
+
+\subsection{What remains}
+
+Everything is reduced to \eqref{eq:A} and \eqref{eq:scalar}.
+In Section~\ref{se:weighted} we verify them for \(m\ge16\) by a weighted
+contour estimate. For \(6\le m\le15\) the complex band is not needed.
+In Section~\ref{se:finite} a single fixed inverse gives the real scalar
+\(s\) on a short real interval and the two scalar tests there.
+In Section~\ref{se:census} a count of eigenvalues above the radius
+\(1.6a^{15}\) shows that nothing else exists, and that the eigenvalues
+found are simple.
+Section~\ref{se:asymptotic} treats \(m\to\infty\) by a perturbation argument,
+which gives the asymptotics of \(\mathbf a_m\) and the regular part of
+\(R\) away from the poles.
+\section{Large \(m\): residues and the regular part}\label{se:asymptotic}
+
+In this section \(m\) is large. The argument is a perturbation of the
+limit \(m=\infty\), in which the elimination reduces to the single
+equation \((I+\KK)W_*=-Q\varrho\) on the inner domain \(V_*\).
+It gives the asymptotics of the amplitudes, which prove
+Theorem~\ref{th:census}\,(e) once the sign of \(W_*(0)\) is known.
+It also gives the full expression of \(R\) between the poles, which is
+what Theorem~\ref{th:independence} needs.
+The constants are not explicit. Explicit constants for the two scalar
+tests are the subject of Sections~\ref{se:finite} and~\ref{se:weighted}.
+
+\subsection{The slit}
+
+The function \(\KK Y\), for \(Y\in X_1\), is holomorphic on the disk
+\(|y|<\kappa\) slit along \([1,\kappa)\), and continuous on both banks.
+Cauchy's formula on the boundary of the slit disk gives
+\(\KK=\mathcal A+\mathcal B\) on Taylor coefficients, where \(\mathcal AY\)
+comes from the circle \(|y|=\kappa\) and \(\mathcal BY\) from the jump
+across the slit. On the upper bank put \(s=e^x\) and
+\(\varepsilon=\log\kappa\).
+There \(u(s)=-i\sqrt{-h(s)}\), and the lower bank has the opposite root.
+Define
+\begin{equation}\label{eq:jump}
+ J(x)=\frac{2u(e^x)\varrho(e^x)}{2\pi i}
+ \bigl(W_*(u(e^x))+W_*(-u(e^x))\bigr),\qquad
+ c_j=\int_0^\varepsilon e^{-jx}J(x)\,dx .
+\end{equation}
+Then \(c_j=[\mathcal BW_*]_j\) is the jump contribution for \(W_*\).
+Let \(\|\cdot\|_M\) and \(\|\cdot\|_*\) be the sup norms on the disk of
+radius \(M\) and on \(\overline{V_*}\).
+
+\begin{lemma}\label{le:slit}
+There is an absolute constant \(C\) with
+\[
+ |[\mathcal AY]_j|\le C\kappa^{-j}\|Y\|_M,\qquad
+ |[\mathcal BY]_j|\le C(j+1)^{-3/2}\|Y\|_* .
+\]
+\end{lemma}
+
+\begin{proof}
+The circle has \(|\KK Y|\le2\sqrt{3.045}\sup|\varrho|\,\|Y\|_M\) by
+Lemma~\ref{le:hbounds}. Cauchy's estimate gives the first bound.
+On the banks the two values \(\pm u(s)\) lie on the imaginary
+segment, hence in \(V_*\). Moreover \(|u|=\sqrt{-h(s)}=O(\sqrt{x})\)
+since \(h(1)=0\), \(h'(1)\ne0\).
+So the jump density is \(O(\sqrt x)\|Y\|_*\), and
+\(\int_0^\infty\sqrt x\,e^{-jx}dx=\Gamma(3/2)j^{-3/2}\).
+\end{proof}
+
+\subsection{The inverse of the elimination operator}
+
+Put \(\rho=\max_{\overline{V_*}}|y|<1\), and choose \(\theta\) with
+\(\max(aM,\,M/\kappa,\,\rho)<\theta<1\).
+All constants below depend on \(\theta\) only.
+
+\begin{lemma}\label{le:large}
+There is \(m_1\) such that for \(m\ge m_1\) and \(\zeta\) in the band
+\eqref{eq:band} the operator \(\JJ_m\) is invertible on \(X_1\), with
+inverse holomorphic in \(\zeta\). For \(U=\JJ_m^{-1}y^m\) and
+\(W=\JJ_m^{-1}(-Q\varrho)\),
+\begin{align*}
+ \|U\|_M+\|W\|_M&=O(M^m),\\
+ \|U\|_*+\|W-W_*\|_*&=O(\theta^m),
+\end{align*}
+and for all \(j\ge0\)
+\begin{equation}\label{eq:uniform}
+ |[\KK U]_j|+|[\KK W]_j-c_j|\ \ll\ M^m\kappa^{-j}+\theta^m(j+1)^{-3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The operator \(P_m\KK\) is compact on \(X_1\). Indeed \(\KK Y\) has
+radius at least one, and \(|p_j|\ll a^{j-m}\) above \(m\), so
+\(P_m\KK Y\) has radius at least \(1/a>M\), with norm bounds that are
+uniform on bounded sets. By Fredholm theory it suffices to prove
+injectivity with bounds.
+
+Let \(\JJ_mY=Y_1\). We first claim
+\begin{equation}\label{eq:outer}
+ \|Y\|_M\ll\|Y_1\|_M+M^m\|Y\|_* .
+\end{equation}
+Otherwise there are \(m\to\infty\) and \(Y\) with \(\|Y\|_M=1\) and
+\(\|Y_1\|_M+M^m\|Y\|_*\to0\).
+Write \(Y=Y_1-P\mathcal AY-P\mathcal BY\). Then
+\((P_m-I)\mathcal A\to0\) in operator norm on \(X_1\), because
+by Lemma~\ref{le:slit} and the multiplier bounds
+\(\sum_j|p_j-1|\kappa^{-j}M^j\ll m\max(a,M/\kappa)^m+(M/\kappa)^m\to0\).
+Also \(\|P_m\mathcal BY\|_M\ll M^m\|Y\|_*\to0\) by summing \(M^j\) for
+\(j\le m\) and \(M^m(aM)^{j-m}\) above. Hence
+\(Y=-\mathcal AY+o(1)\) in \(X_1\). Since \(\mathcal A\) is compact into
+\(X_1\), a subsequence converges to a limit \(Y_0\) of norm one. The limit
+vanishes on \(V_*\) because \(\|Y\|_*\to0\). By the identity theorem
+\(Y_0=0\), a contradiction.
+
+Next, on \(V_*\),
+\[
+ \|(P_m-I)\KK Y\|_*\ll\theta^m\bigl(M^{-m}\|Y\|_M+\|Y\|_*\bigr).
+\]
+Indeed below \(m\) sum \(a^{m-j}(\rho/\kappa)^j\) for \(\mathcal A\) and
+\(a^{m-j}\rho^j\) for \(\mathcal B\), and the other terms form
+geometric tails. The strict choice of \(\theta\) absorbs the
+factor \(m\).
+Write \(Y+\KK Y=Y_1-(P_m-I)\KK Y\) and apply \((I+\KK)^{-1}\)
+on \(V_*\) (Lemma~\ref{le:inner}). For large \(m\) the term
+\(\theta^m\|Y\|_*\) is absorbed, and \eqref{eq:outer} gives
+\begin{equation}\label{eq:inner-est}
+ \|Y\|_*\ll\|Y_1\|_*+\theta^mM^{-m}\|Y_1\|_M .
+\end{equation}
+So \(\JJ_m\) is injective, hence invertible. Holomorphy in \(\zeta\)
+follows from the local uniform convergence of the multipliers.
+Apply \eqref{eq:outer} and \eqref{eq:inner-est} to \(Y_1=y^m\) and
+\(Y_1=-Q\varrho\) to get the first two bounds.
+For \(W-W_*\), apply \((I+\KK)^{-1}\) on \(V_*\) to
+\(-(P_m-I)\KK W\), using the previous display.
+Finally \eqref{eq:uniform} follows from Lemma~\ref{le:slit}, since
+\(c_j=[\mathcal BW_*]_j\) and
+\([\mathcal B(W-W_*)]_j\ll(j+1)^{-3/2}\theta^m\).
+\end{proof}
+
+\begin{corollary}\label{co:large}
+For \(m\ge m_1\), \(s_m=1-\zeta+O(\theta^m)\), \(d_m^*=c_m+O(\theta^m)\)
+and \(s_m'=-1+O(\theta^m)\) on the band. The function \(s_m\) has a single
+zero \(\zeta_m=1+O(\theta^m)\), which is simple and real.
+Moreover, uniformly in \(\zeta\) in the band,
+\begin{align}
+ U(1)&=1+O(\theta^m), & \EE U&=-2+O(\theta^m),\notag\\
+ W(1)&=-Q\varrho(1)+\sum_{j\ge0}(1-p_j)c_j+O(\theta^m), &
+ \EE Y_m&=-2W(1)+O(\theta^m).\label{eq:read}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+The first bounds follow from \eqref{eq:uniform} with \(j=m\), since
+\(M\theta^{-1}\kappa^{-1}<1\). The derivative bound follows by
+Cauchy's estimate on a circle of radius \(1/10\).
+For \eqref{eq:read}, write
+\(U=y^m-\KK U-F\) with \(F=(P_m-I)\KK U\), and similarly for \(W\).
+We have \(\KK Z(1)=0\) because \(u(1)=0\), and \(\KK Z(q)=2\varrho(q)Z(1)\)
+because \(u(q)=1\). Evaluate at \(1\) and at \(q\).
+By \eqref{eq:uniform} the sums
+\(F(1)=\sum_j(p_j-1)[\KK U]_j\) and \(F(q)\) are \(O(\theta^m)\).
+For this use \(a|p_j-1|\le a^{m-j+1}\) for \(j<m\)
+and \(M\kappa^{-1}<\theta\).
+At \(q\) the entire difference is \(O(\theta^m)\) since
+\(a^j|p_j-1|\ll a^m\) and \(aM<1\).
+For \(W\) the same computation gives the sum \(\sum(1-p_j)c_j\), which
+converges absolutely because \(c_j=O(j^{-3/2})\).
+\end{proof}
+
+\subsection{The constant}
+
+\begin{lemma}\label{le:jump}
+Assume \(W_*(0)\ne0\). Then \(J(x)=\sqrt x\,j_0(x)\) with \(j_0\)
+holomorphic at \(x=0\) and
+\[
+ j_0(0)=\frac{2W_*(0)}{\pi\sqrt\beta}\ne0 .
+\]
+Consequently \(c_m=\tfrac12C_*m^{-3/2}(1+O(1/m))\) with
+\(C_*=2W_*(0)/\sqrt{\pi\beta}\).
+\end{lemma}
+
+\begin{proof}
+On the upper bank \(u(e^x)=-i\tau\) with \(\tau=\sqrt{-h(e^x)}\).
+Since \(h(1)=0\) and \(h'(1)=-\beta\), \(-h(e^x)=x\,g(x)\) with \(g\)
+holomorphic and \(g(0)=\beta\). So \(\tau=\sqrt x\,\sqrt{g(x)}\).
+The sum \(W_*(u)+W_*(-u)\) is an even holomorphic function of \(u\),
+hence a holomorphic function of \(u^2=h(e^x)\), hence of \(x\).
+Its value at \(x=0\) is \(2W_*(0)\).
+Therefore \(J(x)=-\frac2\pi\tau\varrho(e^x)W_e\), with
+\(W_e=\tfrac12(W_*(u)+W_*(-u))\), and at leading order
+\(J(x)\sim-\frac2\pi\sqrt{\beta x}\,(-1/\beta)W_*(0)\).
+This is the value of \(j_0(0)\).
+Watson's lemma gives \(c_m=\Gamma(3/2)j_0(0)m^{-3/2}(1+O(1/m))\),
+since the integral over \([\epsilon_0,\varepsilon]\) is exponentially
+small. And \(2\Gamma(3/2)j_0(0)=C_*\).
+\end{proof}
+
+\begin{proposition}\label{pr:amplitude}
+If \(W_*(0)\ne0\), then for all large \(m\) the amplitude defined by
+\eqref{eq:amp} satisfies
+\[
+ \mathbf a_m=C_*\,q^{m-1}m^{-3/2}\bigl(1+O(1/m)\bigr),
+\]
+for both parities of \(m\). In particular \(\mathbf a_m\ne0\).
+\end{proposition}
+
+\begin{proof}
+Insert Corollary~\ref{co:large} and Lemma~\ref{le:jump} in \eqref{eq:amp}:
+\(d_m^*\EE U/s'=(c_m+O(\theta^m))(-2+O(\theta^m))/(-1+O(\theta^m))
+=2c_m(1+O(1/m))\), because \(\theta^m=o(m^{-5/2})\).
+\end{proof}
+
+\subsection{The regular part}
+
+The locations of the poles alone do not suffice for independence.
+The function \(P_*(z)=\sum_{j\ge0}Q^j/(1-Q^jz)\) has simple poles at
+all \(Q^{-j}\) and satisfies \(P_*(z)-QP_*(Qz)=1/(1-z)\).
+We use the exact expression \eqref{eq:exact} away from the poles.
+Put \(B_*=2Q\varrho(1)\ne0\) and
+\[
+ \mathcal L(x,\zeta)=\sum_{j\in\mathbb Z}\frac{e^{-jx}}{1-q^j/\zeta},
+ \qquad 0<\operatorname{Re}x<\log(1/a).
+\]
+
+\begin{proposition}\label{pr:full}
+Put \(\mathcal F(z)=zR(z)\). On each compact subset of
+\(\{5/8<|\zeta|<8/5,\ \zeta\ne1\}\), uniformly as \(m\to\infty\),
+\begin{equation}\label{eq:Lap}
+ \mathcal F\bigl(q^{1-m}/\zeta\bigr)
+ =-B_*+2\int_0^\varepsilon e^{-mx}J(x)\,\mathcal L(x,\zeta)\,dx+O(\theta^m).
+\end{equation}
+The estimate holds after any fixed number of \(\zeta\)-derivatives.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:exact}, \eqref{eq:read} and Corollary~\ref{co:large},
+\[
+ \mathcal F=2W(1)-2\frac{c_m}{1-\zeta}+O(\theta^m)
+ =-B_*+2\sum_{j\ge0}(1-p_j)c_j-\frac{2c_m}{1-\zeta}+O(\theta^m),
+\]
+since \(\zeta\) stays at a positive distance from \(1\).
+For \(j\ne m\), \(1-p_j=1/(1-q^{j-m}/\zeta)\). At \(j=m\) we have
+\(1-p_m=1\), and \(1-1/(1-\zeta)=1/(1-1/\zeta)\).
+So the \(j=m\) term also has the form \(1/(1-q^{j-m}/\zeta)\).
+Insert \eqref{eq:jump} and shift the index by \(m\).
+The jump integrals have summable bounds \(O((j+1)^{-3/2})\).
+Adding the indices \(-i<-m\) to the shifted sum contributes
+\(O(\sum_{i>m}a^i\kappa^{i-m})=O(a^m)\). This is \eqref{eq:Lap}.
+Cauchy's formula on a slightly larger compact set gives the derivative
+bounds.
+\end{proof}
+\section{The rows \(6\le m\le15\) by one fixed inverse}\label{se:finite}
+
+The contour estimate of Section~\ref{se:weighted} starts at \(m=16\). For
+the ten rows \(6\le m\le15\) we do not verify \eqref{eq:A} on the complex
+band. We only produce a real eigenvalue \(\lambda_m\) near \(q^{m-1}\) with
+the two scalar tests. That the eigenvalue is the only one in the band, and that
+it is simple, is proved by counting in Section~\ref{se:census}.
+The point of this section is that a single matrix serves all ten rows.
+
+\subsection{A fixed inverse and a comparison principle}
+
+We work in the space of absolutely summable Taylor series of radius \(1.7\).
+Let \(\Pi\) be the projection onto the degrees below \(10\), and put
+\begin{equation}\label{eq:ZH}
+ Z=(I+\Pi\KK)^{-1},\qquad H=\KK Z,\qquad
+ \chi v=(Zv)(q),\qquad G=-Q\varrho,\qquad \Phi=HG .
+\end{equation}
+The matrix \(H\) is used coefficientwise before smoothing. The inverse
+\(Z\) exists, because the first ten pivots in Section~\ref{su:ca1} do not
+vanish. Neither \(Z\) nor \(H\) depends on \(m\) or on \(\zeta\).
+
+Put \(D'=P-\Pi\), a diagonal operator. Then
+\(\JJ=I+P\KK=(I+D'H)(I+\Pi\KK)\), because
+\(D'\KK Z(I+\Pi\KK)=D'\KK\). So for a vector \(v\),
+\begin{equation}\label{eq:Jinv}
+ \JJ^{-1}v=Z(v-b),\qquad b=D'H(v-b).
+\end{equation}
+The right side of the equation for \(b\) contains the perturbation \(D'\) once
+in the force term, and again in the operator. The first application can be
+bounded more sharply than the later ones.
+
+For a sequence \(v\) write \(\Psi(v)\in[0,\infty)^{53}\) for the vector with
+entries \(|v_i|\), \(0\le i<52\), and \(\Psi(v)_{52}=\sum_{i\ge52}1.7^{i-52}|v_i|\).
+This is the tail convention: the coordinates from \(52\) on are aggregated.
+The map \(v\mapsto\max_i\Psi(v)_i/w_i\), for a positive vector \(w\), is a norm
+equivalent to \(\sum_i1.7^i|v_i|\).
+
+\begin{lemma}\label{le:comparison}
+Let \(L_i\ge|D'_{ii}|\) be nonnegative numbers for \(i\ge0\), and let \(A\) be a
+nonnegative \(53\times53\) matrix such that \(\Psi(D'Hv)\le A\Psi(v)\)
+componentwise for every \(v\) with \(\sum_i1.7^i|v_i|<\infty\). Let \(x\) be a
+vector with \(\Psi(D'Hv_0)\le x\) for the data \(v_0\) under consideration, and
+suppose that a positive vector \(w\) satisfies \(x+Aw<w\). Then \(I+D'H\) is
+invertible, and the solution \(b\) of \eqref{eq:Jinv} for the data \(v_0\)
+satisfies \(\Psi(b)\le w\).
+\end{lemma}
+
+In Section~\ref{su:ca1} the matrix \(A\) is built from the entries of
+\(H\) as \(A_{ij}=L_i\bar H_{ij}\), where for \(i,j<52\) the number \(\bar H_{ij}\) bounds
+\(|H_{ij}|\), the column \(52\) bounds \(\sup_{j\ge52}1.7^{-(j-52)}|H_{ij}|\), and the
+row \(52\) is \(5L_{52}\) times a bound for \(\sup_{i\ge52}|H_{ij}|\). The last
+factor is justified by \(\sum_{i\ge52}1.7^{i-52}L_i\le5L_{52}\), which holds because
+\(L_{i+1}\le.41L_i\) for \(i\ge52\) and \(\sum(.41\cdot1.7)^k<3.31\).
+With these entries the hypothesis \(\Psi(D'Hv)\le A\Psi(v)\) is the triangle
+inequality.
+
+\begin{proof}
+Since \(Aw<w\) with \(w>0\), put \(\theta=\max_i(Aw)_i/w_i<1\). For
+\(\|v\|_w=\max_i\Psi(v)_i/w_i\) we have \(\Psi(v)\le\|v\|_ww\), so
+\(\Psi(D'Hv)\le A\Psi(v)\le\|v\|_wAw\le\theta\|v\|_ww\). Hence
+\(\|D'Hv\|_w\le\theta\|v\|_w\). The norm \(\|\cdot\|_w\) is equivalent to the one of
+the space, so \(I+D'H\) is invertible by the Neumann series.
+Next \(b=(I+D'H)^{-1}D'Hv_0\) satisfies \(b=D'Hv_0-D'Hb\). Thus
+\(\Psi(b)\le x+A\Psi(b)\), and by iteration
+\(\Psi(b)\le\sum_{k<N}A^kx+A^N\Psi(b)\). The spectral radius of \(A\) is at most
+\(\theta<1\), so \(A^N\Psi(b)\to0\) and \(\Psi(b)\le\sum_kA^kx\). Finally
+\(w\ge x+Aw\) gives \(w\ge\sum_{k<N}A^kx\) for every \(N\), by induction.
+\end{proof}
+
+\subsection{The two blocks}
+
+We use the lemma twice, with \(L_i\), \(A\), \(x\), \(w\) as in Section~\ref{su:ca1}. For the monomial data \(v=y^m\) we write \(u\) for the
+majorant and for the forcing data \(v=G\) we write \(w\). The multipliers
+\(p_i\) depend on the resonance \(m\). We bound \(|D'_{ii}|\) over all
+resonances in a block.
+
+\emph{The upper block, \(10\le m\le15\), with \(.98\le\zeta\le1.02\).} Put
+\[
+ L_i=\begin{cases}
+ 1.23(.4)^{10-i}&i<10,\\
+ 1.20&10\le i<15,\\
+ 1.23(.4)^{i-15}&i\ge15 .
+ \end{cases}
+\]
+Here \(D'_{ii}=p_i-\Pi_{ii}\), with \(\Pi_{ii}=1\) for \(i<10\). Put
+\(l=|i-m|\) and \(x=\zeta a^l\), so \(.98a^l\le x\le1.02a^l\). For \(i<10\) the
+difference \(p_i-1\) equals \(\zeta q^{m-i}/(1-\zeta q^{m-i})\). Since
+\(q<0\), the sign of \(\zeta q^{m-i}\) is \((-1)^{l}\). So the modulus is
+\(x/(1+x)\) for odd \(l\) and \(x/(1-x)\) for even \(l\). At \(l=1\) it is at most
+\(.30\), and at \(l=2\) it is at most \(.195\). Since \(l\ge10-i\) and \(a<.4\),
+both are below \(1.23(.4)^{10-i}\). For \(10\le i<15\) with \(i\ne m\) we
+have \(|p_i|\le1/(1-1.02Q)<1.20\) when \(i<m\), the worst case being \(l=2\), and
+\(|p_i|=x'/(1\pm x')\le.30\) with \(x'=a^l/\zeta\) when \(i>m\). For \(i\ge15\)
+the same bound with \(i>m\) gives \(1.23(.4)^{i-15}\). The resonant multiplier is
+zero. For \(x_i\) take the maximum over the columns \(10,\dots,15\) of
+\(L_i|H_{im}|\).
+
+\emph{The lower block, \(6\le m\le9\), with \(.96\le\zeta\le1.04\).} For
+a column \(j\) of the block put \(d_{jj}=1\). For \(i\ne j\) put
+\(b=1.05(.4)^{|i-j|}\) and \(\sigma=(-1)^{i-j}\), and
+\[
+ d_{ij}=\begin{cases}
+ 1/(1-b)&j<i<10,\ \sigma=1,\\
+ 1&j<i<10,\ \sigma=-1,\\
+ b/(1-\sigma b)&\text{otherwise}.
+ \end{cases}
+\]
+These bound \(|p_i-\Pi_{ii}|\) at the resonance \(j\), since
+\(1/.96<1.05\), by the same parity rule. Take \(L_i=\max_jd_{ij}\) and
+\(x_i=\max_jd_{ij}|H_{ij}|\).
+
+\begin{proposition}\label{pr:finite}
+Let \(6\le m\le15\) and let \(\zeta\) be real in the window of its block.
+Then \(\JJ_m\) is invertible, and
+\[
+ |[\KK U]_m|<.015\ (m\ge10),\qquad |[\KK U]_m|<.036\ (m\le9),
+\]
+and \(U(q)>0\) and \([\KK W]_m<0\). So the real function
+\(s(\zeta)=1-\zeta+[\KK U]_m\) is positive at the left end of its window and
+negative at the right end. It has a real zero \(\zeta_m\) in the window.
+At the zero, \(q^{m-1}\zeta_m\) is an eigenvalue of \(T\) with an
+eigenfunction \(U(\zeta_m)\) whose coefficient of \(y^m\) is one, and the two
+scalar tests \eqref{eq:scalar} hold.
+\end{proposition}
+
+\begin{proof}
+Let \(u\) and \(w\) be the majorants for the monomial and for the forcing data.
+They exist, by the computation of Section~\ref{su:ca1}, in the sense that
+\(x+Au<u\) and \(y+Aw<w\), where \(y_i=L_i|\Phi_i|\) is the first application
+for the forcing data. By Lemma~\ref{le:comparison},
+\(\JJ\) is invertible and the vectors \(b\) of \eqref{eq:Jinv} for \(v=y^m\)
+and for \(v=G\) are bounded by \(u\) and by \(w\). Write
+\(\sum\) for the row sum of absolute values. With \(v=y^m\),
+\(U=Z(y^m-b)\), so
+\[
+ [\KK U]_m=H_{mm}-(Hb)_m,\qquad U(q)=\chi_m-\chi b ,
+\]
+where \(\chi_m\) is the \(m\)th entry of \(\chi\). With \(v=G\) the same
+identity gives \([\KK W]_m=\Phi_m-(Hb')_m\). The computation of
+Section~\ref{su:ca1} provides the following numbers for each block.
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\hline
+block & \(|\chi|u<\) & \(\min\chi_i>\) & \(\max|H_{ii}|<\) &
+\(\max(|H|u)_i<\) & \(\max i^2(|H|w)_i<\) & \(\min-i^2\Phi_i>\)\\
+\hline
+\(10\le i\le15\) & \(1.94\) & \(2.06\) & \(.004\) & \(.011\) & \(.373\) & \(.605\)\\
+\(6\le i\le9\) & \(2.31\) & \(2.91\) & \(.003\) & \(.033\) & \(.644\) & \(.657\)\\
+\hline
+\end{tabular}
+\end{center}
+They give \(|[\KK U]_m|\le|H_{mm}|+(|H|u)_m<.004+.011\) and
+\(<.003+.033\) respectively, and \(U(q)\ge\min\chi_i-|\chi|u>0\). They give
+\([\KK W]_m\le\Phi_m+(|H|w)_m<(-.605+.373)/m^2<0\), and
+\((-.657+.644)/m^2<0\) in the lower block. At the left end of the window,
+\(1-\zeta=.02\) and \(.04\) exceed the bounds on \([\KK U]_m\). At the right end
+the sign is reversed. By continuity of \(s\), which follows from
+the invertibility of \(\JJ\), there is a real zero. The matrix \(\JJ\) is
+invertible there for every real \(\zeta\) in the window, since no other
+diagonal resonance occurs. At the zero, rows \(j\ne m\) of the eigenvalue
+equation say \(\JJ Y=cy^m\), so \(Y=cU\), and row \(m\) reads \(cs(\zeta)=0\).
+\end{proof}
+
+\subsection{Computer-assisted: the fixed inverse and the two majorants}\label{su:ca1}
+% CA-PART 1: fixed ten-mode inverse and the majorants.
+
+We describe what is checked and why it suffices. The program is
+\texttt{cones5.js}. It works with integers at scale \(10^{94}\) and with
+\(120\) Taylor coefficients. Every comparison is an integer comparison before
+any number is printed.
+
+\emph{The data.} The program starts from the polynomial \(P_f\) with \(54\)
+terms of Section~\ref{se:certificates}, which encloses \(f\) within \(10^{-15}\)
+by Proposition~\ref{pr:enclosure}. It computes the Taylor coefficients at
+\(y=0\) of \(h\), \(\varrho\) and \(u\), modulo \(y^{120}\), by Newton iteration
+from \(P_f\). These proposals are checked by residuals, so that their
+construction needs no accuracy assumption. In the norm
+\(\sum|c_j|(7/4)^j\) the checks give \(\|h\|<2.5\), \(\|h-1\|<2\) and
+\(\|1+.7\varrho\|<.6\), and the residual of \(P_f(h)=y\) is below \(10^{-35}\).
+The map \(h\mapsto h-.7(P_f(h)-y)\) has derivative of norm below \(.61\) on
+the ball of radius \(2\cdot10^{-15}\) about the proposal, in the weighted norm.
+This uses the derivative bound of Proposition~\ref{pr:enclosure} for the
+profile error and the bound \(10\) for the second derivative of \(P_f\) at
+\(2.5\). Hence it has a fixed point in that ball, which is the germ of the true
+inverse. In the unit-disk norm the derivative is below \(.31\), and the errors
+are \(1.1\cdot10^{-15}\) for \(h\), and \(10^{-14}\) for \(\varrho\) and
+\(u\). The last one uses the half-reciprocal iteration for the square root,
+with reciprocal norm below \(27\). We use the decreasing real branch of the
+inverse and the positive square root. The scale \(q\) is enclosed within
+\(2\cdot10^{-15}\).
+
+\emph{The matrix.} On \(|y|\le1\) the mixture representation
+\eqref{eq:mixture} and the checked norm of \(h\) give \(|u|<1.24\). Each
+coefficient of \(\KK y^j=2\varrho u^{j+1}\) is then at most \(6(1.24)^j\) in
+modulus. Expand the perturbed power of \(u\) by the binomial formula. The
+error of each retained entry is less than \(10^{-10}(1.24)^j\), including the
+error in \(\varrho\). For the forcing column the allowance is \(10^{-9}\). It
+comes from \(|G_j|\le.27\cdot2^{-j}\), before the column is shortened.
+The initial omitted forcing entries cost at most
+\(6\cdot.27/(1-.62)<5\).
+
+\emph{The retained block.} The program keeps \(52\) rows and columns, plus the
+endpoint functional \(\chi\) and the forcing column. Only the first ten pivots
+\(1+(H_n)_{nn}\) of the recursion
+\[
+ (H_{n+1})_{ij}=(H_n)_{ij}-\frac{(H_n)_{in}(H_n)_{nj}}{1+(H_n)_{nn}}
+\]
+are taken, with \(H_0=\KK\). This is the Sherman--Morrison formula for adding
+one row of \(\KK\) to \(\Pi\KK\). Nonzero pivots establish the inverse
+\eqref{eq:ZH}. All other entries measure the action of this single inverse.
+Their errors follow the rules for a rounded quotient and a rounded product:
+for a rounded quotient center \(b_0\) of a numerator \(x\) by a pivot \(p\),
+with errors \(e_x\) and \(e_p\), the radius in integer units at scale \(S\) is
+at most \(1+\lceil(Se_x+(|b_0|+1)e_p)/(|p|-e_p)\rceil\). The product update
+adds the two linear errors, the cross error and the rounding.
+
+\emph{The infinite indices.} One extra column bounds all inputs \(j\ge52\),
+after division by the weight \(1.7^{j-52}\). One extra row bounds all omitted
+output coefficients. The entries of both start at zero with radii
+\(6(1.24)^{\min(j,52)}\), including the corner. In the final extra row
+the program uses five times the multiplier bound at \(52\). Indeed
+\(\sum_{k\ge0}(.4\cdot1.7)^k=3.125\), and for the lower block even allowing the
+ratio \((1+b)/(1-b)\) at distance at least \(43\) costs less than five in total.
+This gives the finite domination of Lemma~\ref{le:comparison}.
+
+\emph{The majorants.} For each right side \(f=x\) and \(f=y\), start at
+\(f\), apply \(v\mapsto f+Av\) \(35\) times, multiply by \(1.001\) and add
+\(100\) units of the integer scale in every component. The program then checks
+\(x+Au<u\) directly with upward rounding, and the six comparisons of the table.
+The number \(35\) of iterations has no bearing on validity.
+The two blocks are checked separately. The program prints, in the order of the
+table, \(1.9241,\ 2.0608,\ .003429,\ .009988,\ .3721,\ .6059\) for the upper
+block and \(2.3081,\ 2.9183,\ .002586,\ .03219,\ .6429,\ .6576\) for the lower
+block. The tightest comparison is the second one of the upper block, with margin
+\(8\cdot10^{-4}\), and the last one of the lower block, with margin \(6\cdot10^{-4}\).
+The saved output is \texttt{cones5.out}.
+This ends the computer-assisted part of this section.
+\section{The scalar tests for \(m\ge16\)}\label{se:weighted}
+
+For large \(m\) the resolvent can be controlled by an estimate that treats all
+rows at once. The idea is to bound the part of the equation that the
+multipliers \(P\) cannot see, namely \((I-P)\KK Y\), by an integral of
+\(\KK Y\) over a contour. This is done \emph{before} the solution is extended
+from a local disk. The same integral then bounds the solution on the contour
+itself. The integral is split into three masses, and the three bounds are
+compared by a \(3\times3\) matrix inequality.
+
+\begin{proposition}\label{pr:weighted}
+For every \(m\ge16\) and every \(\zeta\) in the band, \(\JJ_m\) is
+invertible and \eqref{eq:A} holds. For the real zero \(\zeta_m\) of \(s\) the
+two scalar tests \eqref{eq:scalar} hold. In fact
+\(|[\KK U]_m|<.077\,(.9)^{m-16}\) on the band. Moreover
+\(\|U-y^m\|_M=O(M^m\,.94^m)\) with an absolute implied constant, where
+\(M=1.77\).
+\end{proposition}
+
+The proof uses numerical inequalities of two kinds. The first kind concern
+the geometry of \(h\), the local solution and the shifted inverses. The second
+kind are inequalities among rational numbers. Both are verified by computer in
+Sections~\ref{se:certificates} and~\ref{su:ca2}. We state them where they are
+used.
+
+\subsection{Three masses and the kernel}\label{su:masses}
+
+Let \(\Gamma\) consist of the circle \(|t|=2\) and the two banks of the slit
+\([1,2]\), traversed as the boundary of the slit disk. The function \(h\)
+continues to the slit disk by \eqref{eq:mixture}, since its singularities lie
+outside the disk of radius \(2\).
+Split the contour into three pieces: the slit \(1\le s\le1.3\), the rest of the
+slit \(1.3\le s\le2\), and the circle. Write \(n=(n_1,n_2,n_3)^t\) for the
+integrals
+\[
+ n_i=\int_{\Gamma_i}|\KK Y(t)|\,|t|^{-m}\frac{|dt|}{2\pi|t|},
+\]
+with the following convention on the slit. The two banks carry the same
+kernel below. So we subtract the values of \(\KK Y\) on the two banks before
+taking absolute values. The integrand there is the jump
+\(\KK Y(s+i0)-\KK Y(s-i0)=2\varrho(s)\,u\,(Y(u)+Y(-u))\) of \eqref{eq:jump}.
+Then \(|[\KK Y]_m|\le n_1+n_2+n_3\).
+
+Let \(\JJ Y=G_1\) with \(G_1=\alpha y^m-\beta Q\varrho\) and
+\(\alpha,\beta\in\{0,1\}\). Write \(F=(I-P)\KK Y\), so that
+\begin{equation}\label{eq:YF}
+ Y+\KK Y=G_1+F .
+\end{equation}
+Put \(b=.89\) and \(c=.94\). The multipliers satisfy
+\(|p_j-p_j^0|\le D_l\) with \(l=|j-m|\), where \(D_l=d_l\) of
+Lemma~\ref{le:mult} on the band, and at the real root, where
+\(.8<\zeta<1.2\),
+\[
+ D_l=\frac{1.25(.4)^l}{1-(-1)^l1.25(.4)^l}.
+\]
+Indeed the odd denominators add for both multipliers.
+
+\begin{lemma}\label{le:kernel}
+Let \(t_i=(1.3,2,2)\) and \(s_i=(1,1.3,2)\). For \(|y|=B<1\) we have
+\[
+ |\alpha y^m+F(y)|\le\varphi^{(B)}\cdot(\alpha,n_1,n_2,n_3)^t ,
+\]
+where \(\varphi^{(B)}_0=B^m\) and
+\[
+ \varphi^{(B)}_i=\sum_{l=1}^mD_lB^{m-l}t_i^{\,l}
+ +B^m\Bigl(\frac1{1-B/s_i}+\sum_{l\ge1}D_lB^l\Bigr).
+\]
+The right side is increasing in \(B\), so the bound also holds for \(|y|\le B\).
+Put
+\[
+ d=(6.13,\,19.5,\,19.5)\ \text{in the band},\qquad
+ d=(2.19,\,11.6,\,11.6)\ \text{at the root},
+\]
+\(f=d+(9.1,3.18,1.81)\) and \(g=d+(16.67,3.62,1.89)\). At \(B=b\) and at
+\(B=c\) the sums satisfy \(\varphi^{(B)}_i\le B^mf_i\), respectively
+\(\le B^mg_i\).
+\end{lemma}
+
+\begin{proof}
+The coefficient \([\KK Y]_j\) is the integral of \(\KK Y(t)\,t^{-j-1}dt/2\pi i\)
+over a small circle. Deform it to \(\Gamma\). Then
+\(F=\sum_j(1-p_j)[\KK Y]_jy^j\) equals
+\(\frac1{2\pi i}\int_\Gamma\KK Y(t)\,k(y/t)\,dt/t\), where with \(w=y/t\),
+\[
+ k(w)=\sum_{l=1}^m(1-p_{m-l})w^{m-l}
+ +w^m\Bigl(\frac1{1-w}-\sum_{l\ge1}p_{m+l}w^l\Bigr).
+\]
+This holds first for \(|y|<1\) and then by continuation across the slit.
+On the piece \(i\) we have \(s_i\le|t|\le t_i\) and \(|w|\le B/s_i\). The
+weight \(|t|^{-m}\) in the definition of \(n_i\) turns \(|w|^{m-l}\) into
+\(|y|^{m-l}|t|^l\le B^{m-l}t_i^l\). The first sum of \(k\) is then at most the
+first sum in \(\varphi_i\). The bracket gives \(B^m\sum D_lB^l\). The
+singular term \(1/|1-w|\) is at most \(1/(1-B/s_i)\). The remaining
+statements are numerical. At \(B=b\) and \(B=c\) one has
+\(t_i\cdot.4/B<1\), so the first sum converges with \(m\to\infty\) to
+\(B^m\sum D_l(t_i/B)^l\). The numbers \(d_i\) bound this sum and the sum of
+\(D_lB^l\). The numbers \(1/(1-B/s_i)\) are \(9.1,3.18,1.81\) at \(B=b\) and
+\(16.67,3.62,1.89\) at \(B=c\) after rounding up.
+\end{proof}
+
+For a smaller \(B\), such as \(.32\) or \(.8\) below, one must use the
+finite sum. The substitution \(B^{m-l}=B^m\cdot B^{-l}\) is an equality, but the
+factor \(\sum D_l(t_i/B)^l\) diverges with \(m\) if \(B\) is small. So the bound
+\(B^mf_i\) is not valid for those \(B\). The finite sum is at most
+\((1.61\,m+13)(.8)^m\) for \(B\le.8\) and \(t\le2\), since
+\(D_l\,2.5^l=1.6/(1-1.6(.4)^l)\le4.44\) and tends to \(1.6\).
+
+\subsection{The local bound}
+
+Let \(D_0=\{|y-.56|\le.33\}\) and let \(Z_0=(I+\KK)^{-1}\) on its coefficient
+algebra. By Section~\ref{su:ca4}, \(Z_0\) has norm below \(4\) there. We need a
+better bound for \(Z_0\) after multiplication by a high power. In the variable
+\(X=(y-.56)/.33\), multiplication by \(y/b=(56+33X)/89\) is a contraction.
+For \(h\ge0\) let \(L_h\) be the norm of \(Z_0\) after multiplication by
+\((y/b)^h\), restricted to elements of norm at most one. Section~\ref{su:ca4}
+verifies
+\[
+ L_h\le3.1,\ 1.62,\ 1.22,\ 1.06\quad\text{for } 0\le h<5,\ 5\le h<10,\
+ 10\le h<16,\ h\ge16 .
+\]
+
+\begin{lemma}\label{le:local}
+For \(m\ge16\), on \(D_0\) the coefficient norm of \(Y-\beta W_*\) is at
+most \(b^m\) times the row \((V_0,V_1,V_2,V_3)\) applied to
+\((\alpha,n_1,n_2,n_3)^t\), where \(V_0=1.06\) and
+\[
+ V_i=\frac{1.06}{1-b/s_i}+\sum_{l\ge1}D_l\Bigl[(t_i/b)^lL_{\max(16-l,0)}
+ +b^l\,1.06\Bigr]\le
+ \begin{cases}(16.844,\,36.243,\,34.791)&\text{in the band},\\
+ (12.254,\,24.769,\,23.317)&\text{at the root.}\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:YF} and the equation for \(W_*\) we have
+\(Y-\beta W_*=Z_0(\alpha y^m+F)\) on \(D_0\). Apply Lemma~\ref{le:kernel} term
+by term in the coefficient norm, with \(B=b\). The term \(y^m\) equals
+\(b^m(y/b)^m\) and contributes \(1.06\), since \(m\ge16\). The terms
+\(w^{m-l}\) with \(m-l\ge16-l\) contribute \((t_i/b)^lL_{\max(16-l,0)}\), and the
+powers \(w^{m+l}\) contribute \(b^l1.06\). The singular term is expanded in
+nonnegative powers. This proves the bound directly for every finite \(m\). The
+short sums are checked in Section~\ref{su:ca2}.
+\end{proof}
+
+\subsection{Geometry and propagation}
+
+Write \(\tau=\sqrt{-h(s)}\) for \(1\le s\le2\), so that \(u(s\pm i0)=\mp i\tau\).
+
+\begin{lemma}\label{le:geometry}
+\begin{enumerate}
+\item[(G1)] \(|\varrho|\le1/.599\) on \(|t|\le2\). On the slit
+\(.61<-h'<.66\) and \(\tau<.8\). Also \(-h(2)<.64\).
+\item[(G2)] At the points \(y=\pm i\tau\) the image \(u(y)\) has modulus
+below \(.94\). It belongs to \(D_0\) if \(\tau\le.32\), which holds if
+\(x=\log s\le.144\). Otherwise the second image \(u(u(y))\) belongs to
+\(D_0\), and has modulus below \(.55\).
+\item[(G3)] For \(|t|=2\), the disk of radius \(.004\) about \(u(t)\) has
+modulus below \(1.65\). From every point of this disk the next image has
+modulus below \(.94\), and at most two further images, each of modulus
+below \(.94\), reach \(D_0\).
+\item[(G4)] On the whole slit, with \(y=\pm i\tau\),
+\[
+ .105<-\operatorname{Re}W_*(y)<.12+1.7\tau^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+These are verified in Section~\ref{su:ca2}. Define, for the band and for the
+real root respectively,
+\[
+ P_{\rm e}=\varphi^{(.32)}+2.98\,b^mV,\qquad
+ L_{\rm l}=\varphi^{(.8)}+3.15\bigl(c^mg+1.85\,b^mV\bigr),
+\]
+where \(\varphi,g,V\) are the rows above, applied to
+\((\alpha,n_1,n_2,n_3)^t\). We write \(P_{\rm e}\) for the early bound and
+\(L_{\rm l}\) for the late bound. The row \(\varphi^{(B)}\) is the finite sum of
+Lemma~\ref{le:kernel} and not \(B^mf\).
+
+\begin{lemma}\label{le:propagate}
+On the part \(x\le.144\) of the slit,
+\(|Y(\pm i\tau)-\beta W_*(\pm i\tau)|\le P_{\rm e}\). On the rest of the slit it is at
+most \(L_{\rm l}\). The same bound \(L_{\rm l}\) holds for the first image of a point of
+the disk of (G3).
+\end{lemma}
+
+\begin{proof}
+At \(y=\pm i\tau\), the equation \eqref{eq:YF} gives
+\(Y(y)-\beta W_*(y)=\alpha y^m+F(y)-2u(y)\varrho(y)(Y-\beta W_*)(u(y))\).
+The first two terms are at most \(\varphi^{(.32)}\), respectively
+\(\varphi^{(.8)}\), applied to \((\alpha,n)\), by Lemma~\ref{le:kernel} and
+\(|y|=\tau\le.32\), respectively \(<.8\). By (G2), \(u(y)\in D_0\) for
+\(\tau\le.32\). The last term is then at most \(2\cdot.89/.599<2.98\) times the
+norm of Lemma~\ref{le:local}. On the rest of the slit one more substitution
+is needed. The first image has modulus below \(.94\), where
+Lemma~\ref{le:kernel} applies with \(B=c\), and the weight is
+\(2\cdot.94/.599<3.15\). The second image is in \(D_0\) with modulus below
+\(.55\), and the weight is \(2\cdot.55/.599<1.85\). The statement on the circle
+is the same computation.
+\end{proof}
+
+\subsection{The comparison}
+
+Put \(J_x=\dfrac{e^{-mx}}m\Bigl(\sqrt x+\dfrac1{2m\sqrt x}\Bigr)\). The density
+of the paired jump without the factor \(e^{-mx}\) costs at most \(1.02\sqrt x\)
+times the bound for \(Y-\beta W_*\), since \((e^x-1)/x\le1/\log2\) and
+\(-h'<.66\). Hence the slit masses of \(Y-\beta W_*\) are at most
+\[
+ A_1=1.02\bigl(.887\,m^{-3/2}P_{\rm e}+J_{.144}L_{\rm l}\bigr),\qquad
+ A_2=1.02\,J_{.262}\,L_{\rm l} .
+\]
+Here we used the tangent line to the square root, and \(\log1.3>.262\).
+Extending both bounds past their endpoints only increases them. At
+\(m=16\) one may use \(.10\) and \(.0152\) for the exponentials and
+\(.38+1.32/m\), \(.512+.98/m\) for the parentheses.
+
+On the circle, average \(Y\) over the disk of radius \(.004\) about \(u(t)\) as
+in (G3). Write \(B_t\) for the larger of \(1.1\) and the upper bound for the
+modulus in this disk. For the angular measure
+\(|2u(t)\varrho(t)|\,|dt|/(2\pi|t|)\), the integral of \((B_t/2)^m\) is at most
+\(I=.01571\) at \(m=16\). With the additional absolute singular kernel
+averaged over the disk, the corresponding bounds for the three source pieces
+are \(T=(.060,.521,.074)\), uniformly in the source point. All four numbers
+gain a factor \(.825^{m-16}\) afterward. From the disk, at most two further
+steps reach \(D_0\) within modulus \(.94\). So the circle row is
+\[
+ C=.825^{m-16}\bigl(I\,(1,\,r')+(0,\,T)\bigr)+
+ 5.52\cdot3.15\bigl\{(1+3.15)(.47)^mg+3.15^2(.445)^mV\bigr\},
+\]
+where \(r'=(7,9.4,9.4)\) in the band and \((2.75,4.1,4.1)\) at the root. These
+are upper bounds for the sums of Lemma~\ref{le:kernel} on \([1.1,1.65]\),
+obtained by convexity in \(\log B\) from the values at the endpoints. The
+number \(5.52\) bounds the outer weight. The singular term is locally
+integrable, so the mean and the absolute integrals can be interchanged.
+
+Stack \(A_1,A_2,C\) as \([p\mid M]\). With \(\beta=0\) we have
+\(n\le\alpha p+Mn\). With \(\beta=1\) the same right side bounds the three
+masses of the \emph{difference} from the propagated \(W_*\). Substitution at
+\(m=16\) gives
+\[
+ p\le\begin{pmatrix}.01328\\.00120\\.01656\end{pmatrix},\quad
+ M\le\begin{pmatrix}.235&.418&.398\\.0236&.0338&.0320\\.187&.693&.245\end{pmatrix},\quad
+ M_{\rm real}\le\begin{pmatrix}.179&.284&.264\\.0186&.0227&.0209\\.116&.602&.154\end{pmatrix}.
+\]
+Here \(M\) is for the band and \(M_{\rm real}\) is used at the real root. The
+entries do not increase with \(m\), and \(p\) decreases at least like
+\(.9^{m-16}\). Indeed \(V\), \(g\), \(r'\), \(I\) and \(T\) do not depend on
+\(m\). In \(P_{\rm e}\), \(L_{\rm l}\) and \(C\) the quantities that depend on \(m\)
+are \(m^{-3/2}\), \(J_x\), the powers \(b^m,c^m,.47^m,.445^m,.825^{m-16}\) and the
+finite sums \(\varphi^{(B)}_i\) for \(B=.32\) and \(B=.8\). All of them
+decrease, and every term of \(p\) is a decreasing factor times a power \(\rho^m\)
+with \(\rho\le.9\), since \(.94e^{-.144}<.9\). It remains to see that
+\(\varphi^{(B)}_i\) decreases. Write \(\varphi^{(B)}_i=S_m+B^m\kappa_i\) with
+\(S_m=\sum_{l=1}^mD_lB^{m-l}t_i^l\) and \(\kappa_i\ge0\) independent of \(m\).
+Then \(S_{m+1}=BS_m+D_{m+1}t_i^{m+1}\), so it is enough to show
+\(D_{m+1}t_i^{m+1}\le(1-B)S_m\). For \(l\ge10\) we have \(D_{l+1}/D_l\le.41\),
+and \(S_m\ge D_mt_i^m\sum_{k=0}^5(B/(.41t_i))^k\). The inequality
+\((1-B)\sum_{k\le5}(B/(.41t_i))^k\ge.41t_i\) holds in the four cases
+\(B\in\{.32,.8\}\), \(t_i\in\{1.3,2\}\), where the left sides are at least
+\(1.11,\,1.12,\,1.6,\,4.1\) against \(.82,\,.82,\,.54,\,.54\). So
+\(\varphi^{(B)}_i\) decreases for \(m\ge16\). Hence the displayed bounds at
+\(m=16\) hold for all \(m\ge16\). A floating-point program confirms the
+monotonicity for \(16\le m\le399\) and for \(m=500,800,1200\). It checks the
+argument and is not part of it. The comparison of the entries at
+\(m=16\) is done in rational arithmetic in
+Section~\ref{su:ca2}.
+
+\subsection{Proof of Proposition~\ref{pr:weighted}}
+
+\emph{Invertibility and the shift test.} For the band, the vector
+\(e=(2.1,3.85,2.63)\) satisfies \(eM+\mathbf1^t\le e\). The three sides are
+\(2.0762\), \(3.8305\), \(2.6034\) against \(2.1\), \(3.85\), \(2.63\). For zero
+data, \(n\le Mn\), so \(\mathbf1^tn\le0\) and \(n=0\). Then \(\KK Y=0\) as a
+germ, \(F=0\) and \(Y=0\) by \eqref{eq:YF}. Hence \(\JJ_m\) is injective, and
+invertible by the Fredholm alternative. The inverse is holomorphic in
+\(\zeta\). For \(U\), take \(\alpha=1\) and \(\beta=0\). Then
+\(n\le p+Mn\) gives \(\sum n_i\le e\cdot p<.077(.9)^{m-16}\), where the decay
+factor is read in \(p\). So
+\(|[\KK U]_m|<.077(.9)^{m-16}<\min(.2,.9^m)\). This proves \eqref{eq:A}.
+By Proposition~\ref{pr:elim} it gives the unique real simple zero \(\zeta_m\)
+of \(s\).
+
+\emph{The test \(U(q)\ne0\).} At the real root, \(M_{\rm real}\) applies, and
+the supersolution argument gives \(n(U)\le(.026,.0024,.026)^t\). At the point
+\(1\) the two regular sums in the kernel and the singular term on the circle
+cost \((1.93,5.55,7.55)\) times \(n\). On the banks use
+\(1/(1-e^{-x})\le1+1/x\), or \(8\) after \(x=.144\). So the remaining error is
+at most
+\[
+ 1.02\bigl\{(1.773/\sqrt m+.887\,m^{-3/2})P_{\rm e}+8J_{.144}L_{\rm l}\bigr\}.
+\]
+Altogether the row is below \((.28,5.36,11.88,13.49)\), and its product with
+\((1,.026,.0024,.026)\) is \(.7986<.8\). This gives \(|U(1)-1|<.8\), by radial
+convergence. At \(q\) the corresponding bound \(|F(q)|<.13\) holds, with
+\(\varphi\) at \(B=b\). Since \(\KK U(q)=2\varrho(q)U(1)\), we have
+\(U(q)=q^m+F(q)-2\varrho(q)U(1)\), and \(|\varrho(q)|>1/1.7\) by (G1) and the
+derivative majorant. So \(|U(q)|>2\cdot.2/1.7-.13-a^{16}>0\).
+
+\emph{The forcing test.} Take \(\alpha=0\), \(\beta=1\), and let
+\(b_{\rm vec}=(b_1,b_2,b_3)^t\) be the absolute masses of the baseline slit and
+circle contributions of \(W_*\). By (G4) the baseline jump has one sign. Its
+density is \(2\tau|\varrho|\,|\operatorname{Re}W_*|/\pi\), with
+\(\operatorname{Re}W_*<0\). Put \(B_*=b_1+b_2\). For the lower bound integrate
+\(.105(2/\pi)\sqrt{.61x}/.66\) against the exponential up to \(\log2\). The
+scaled integral of \(\sqrt x\) exceeds \(.885\) by the gamma integral and a
+tangent bound on the omitted tail. So \(B_*>.069\,m^{-3/2}\). For the upper
+bound on \(b_2\), use \(\tau^2\le.66(e^x-1)\le.66x/\log2\) and the upper line of
+the tangent at \(.262\). In units of \(m^{-3/2}\), \(b_2\) is at most
+\[
+ 1.02\sqrt m\,e^{-.262m}
+ \Bigl[.12(.512+.98/m)+1.122
+ \Bigl(e^{.262}\tfrac m{m-1}(.512+\tfrac{.98}{m-1})-(.512+\tfrac{.98}m)\Bigr)\Bigr].
+\]
+This is below \(.021\) at \(m=16\) and decreases, as one sees by expanding the
+difference in positive powers of \(1/(m-1)\). Hence \(b_2<.021m^{-3/2}\). For
+the circle, averaging the local continuation in the first-image disks gives
+\(b_3\le5.3\cdot2^{-m}<.076B_*\).
+
+Let \(v\) be the three absolute masses of the difference \(W-W_*\) on the same
+pieces. Then \(v\le M_{\rm real}(b_{\rm vec}+v)\). For
+\(e=(1.53,2.54,1.73)\) we have \(eM_{\rm real}+\mathbf1^t\le e\), with sides
+\(1.5218\), \(2.5336\), \(1.7234\) against \(1.53\), \(2.54\), \(1.73\). So
+\[
+ \sum v_i+b_3\le e\cdot b_{\rm vec}-B_*
+ <(.53+1.01\cdot.305+1.73\cdot.076)B_*<B_* .
+\]
+The baseline jump has one sign, so its absolute mass \(B_*\) is the available
+margin. Pairing the two banks is essential here. Therefore \([\KK W]_m\) has the
+sign of the baseline, and \([\KK W]_m<0\). This proves the second test of
+\eqref{eq:scalar}.
+
+\emph{The eigenfunction.} We have \(U-y^m=-P\KK U\). Summing the absolute
+multipliers with \(M^j|t|^{-j}\) costs at most \(10(m+1)\max(1,(M/|t|)^m)\) by
+the geometric upper tail. In units of \(M^m\) the circle costs
+\(O((m+1)(1.65/M)^m)\), since the circle terms are \(O(2^{-m}(1.65)^m)\) before
+scaling. On the slit use the pointwise bounds of Lemma~\ref{le:propagate}, with
+the factor \(\max(M^{-m},s^{-m})\). The early and late bank terms are
+\(O((m+1)(.89^m+(.94e^{-.144})^m))\). Since \(n(U)=O(.9^m)\), both are
+\(O(.94^m)\). \qed
+
+\subsection{Computer-assisted: geometry, shifted inverses and the numbers}\label{su:ca2}
+% CA-PART 2: geometry (G1)-(G4), shifted inverses, rational checks.
+
+We describe what is checked and why it suffices. Two programs are used, and a
+third is described in Section~\ref{su:ca4}. Together they check
+Lemma~\ref{le:geometry}, the shifted inverse norms \(L_h\), the numbers in
+Lemmas~\ref{le:kernel} and~\ref{le:local}, and the matrix inequalities of this
+section.
+
+\emph{The profile near the origin.} The program \texttt{cones5.js} of
+Section~\ref{su:ca1} writes the first \(100\) Taylor coefficients of \(h\) at
+scale \(10^{94}\) to a file that \texttt{geo4.js} reads. The program
+\texttt{low5.js} of Section~\ref{su:ca4} writes the polynomial of the local
+solution \(W_*\) to another file that \texttt{geo4.js} reads. The mixture gives
+\(|h_j|\le.7\,(1.4)(.4)^{j-1}\) for \(j\ge1\). So at radius \(2\) the tails
+beyond \(100\), with the coefficient errors of Section~\ref{su:ca1}, cost less
+than \(10^{-6}\), \(10^{-5}\) and \(.01\) for the orders \(0\), \(1\) and
+\(2\) of differentiation. In the norm \(\sum|c_j|(7/4)^j\) the errors are below
+\(2\cdot10^{-15}(8/7)^{99}\), and for the derivative of order \(j\) the factor
+is at most \(50^j\). Hence \(|h''|<2\) on \(|t|\le2\). The program checks that the
+coefficient norms of \(h'\) and \(h''\) at radius \(2\) are \(1.6098\) and \(1.6291\),
+below \(1.7\) and \(1.8\), and that the norm of the local solution is
+\(.7177<1\).
+
+\emph{The geometric grid.} The program \texttt{geo4.js} works with integers at
+scale \(10^{50}\). The real slope grid has spacing \(.001\). The slit is
+covered by centers \(j/1000\) on the imaginary axis, \(0\le j\le800\), with
+radius \(.000501\). The circle is covered by cells centered at
+\(v=(j+1/2)/4000\), \(0\le j<4000\), on each half of the upper semicircle,
+parametrized by \((\pm2(1-v^2),4v)/(1+v^2)\). Real symmetry reflects the signs.
+For a disk of radius \(b'\) about a point \(z\) the change of \(h\) is at most
+\((|h'_{\rm poly}(z)|+10^{-5}+b')b'\). For the image \(u\) of a cell, a proposed
+root in the reflected first quadrant is certified by adding the center residual
+and \(10^{-6}\), and dividing by a lower bound for its modulus. This works
+because the sum of the proposed and the true reflected roots has modulus at
+least that of the proposal. The derivative lower bound on each initial cell is
+the center modulus rounded down, minus twice the radius and \(10^{-5}\). Its
+minimum exceeds \(.599\), so the maximum principle for \(1/h'\) gives
+\(|\varrho|\le1/.599\) on the disk. The slope grid for real \(s\) uses the
+interval \((.612,.658)\) before the allowance for the mesh. Area averaging
+enlarges the first image on the circle by \(.004\).
+
+\emph{Results.} The grid verifies (G1)--(G3) with the printed maxima. On the
+circle the maximum modulus of the first image disk is \(1.6459\), against
+\(1.65\), and of the next three images it is \(.9396\), \(.9076\) and
+\(.5000\), against \(.94\), \(.94\) and \(.55\). For the point \(y=\pm i\tau\)
+with \(\tau\le.32\) the first image is in \(D_0\). Otherwise the second image
+has modulus below \(.55\). The enclosure of \(W_*\) at a reflected center uses
+the local polynomial on entry, with error \(10^{-9}\) plus its absolute
+derivative majorant times four radii. On unwinding, the product of the
+reflected image and its value is conjugated. The quotient by \(h'\) has radius
+\((e+|z|f)/\inf|h'|\) plus rounding, and the allowance \(10^{-5}\) for
+\(Q\approx.15963\) covers the error of the scale. This gives (G4). Along the
+slit the program prints the values of \(\operatorname{Re}W_*\), from
+\(-.1087\) at \(\tau=0\) to \(-.9669\) at \(\tau=.8\), with errors from
+\(.0023\) to \(.0115\). The extremes over the whole slit are \(-.9784\) and
+\(-.1064\). The total weight of the circle, for the integral of the continued
+solution, is \(5.25\), against the bound \(5.3\).
+
+\emph{The moments.} Over the circle the program accumulates the integrals that
+define \(I\) and \(T\), for \(m=10,\dots,20\). Each angular weight before the
+factor \(2|u\varrho|\) is at most \(200N/[314(N^2+j^2)]\) with \(N=4000\). The
+three source pieces use the distances
+\(1.3/\max(x-d'-1.3,y-d')\), \(\min(1000,2/(y-d'))\) and \(2/(2-B_t)\),
+where \(x+iy\) and \(d'\) are the center and the enlarged radius of the image,
+and \(B_t=\max(1.1,|x+iy|+d')\). At \(m=16\) the program prints \(.01571\),
+\(.5202\), \(.07351\) and \(.05966\), which are below \(.01571\), \(.521\),
+\(.074\) and \(.060\). All comparisons are integer comparisons.
+
+\emph{The rational checks.} The program \texttt{compare4\_audit2.py} verifies,
+in exact rational arithmetic, the sums of Lemma~\ref{le:kernel} against \(d_i\)
+and \(r'_i\) (by summing sixty terms and bounding the remainder by a geometric
+series), the numbers \(V\) of Lemma~\ref{le:local}, the entries of \(p\), \(M\)
+and \(M_{\rm real}\) from the formulas for \(P_{\rm e}\), \(L_{\rm l}\), \(A_1\),
+\(A_2\) and \(C\) at \(m=16\), the inequalities \(eM+\mathbf1^t\le e\), and the
+numerical consequences used in the proof: the supersolution
+\((.026,.0024,.026)\), the readout row \((.28,5.36,11.88,13.49)\) and the
+products \(.7986<.8\) and \(e\cdot p<.077\). It prints PASS for the band and for
+the real root. The floating-point program \texttt{monotone\_m.py} repeats the
+computation of the entries for the values of \(m\) named above. It is an extra
+check of the monotonicity argument and is not used in the proof.
+\section{Counting the eigenvalues}\label{se:census}
+
+Section~\ref{se:weighted} locates exactly one eigenvalue in each band with
+\(m\ge16\). Section~\ref{se:finite} produces a real candidate in each
+window with \(6\le m\le15\), and Section~\ref{se:certificates} treats the
+four largest ones. What remains is to show that nothing else exists, and that
+the eigenvalues found are simple. We do this by counting the eigenvalues
+outside the band \(m=16\). The count is by the winding number of a
+determinant on the circle \(|\lambda|=\tfrac85a^{15}\).
+
+\subsection{A winding number at \(m=16\)}
+
+Let \(T_n\) be the compression of \(\mathcal T=\DD(I+\KK)\) to the first
+\(n\) Taylor coefficients, in the space of
+Section~\ref{se:inverse}, and let \(\JJ_n\) and \(U_n=\JJ_n^{-1}y^m\)
+be the compressions of the operators of Section~\ref{se:elim}.
+
+\begin{lemma}\label{le:det}
+For \(\lambda=1/z=q^{m-1}\zeta\) with \(\zeta\ne1\),
+\[
+ \det(I-zT_n)=\prod_{j<n}(1-zq^{j-1})\;\det\JJ_n\;
+ \frac{1-\zeta+[\KK U_n]_m}{1-\zeta}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have \(I-zT_n=-z(T_n-\lambda)\) and, row by row,
+\([(T-\lambda)Y]_j=q^{j-1}[(\Lambda+K)Y]_j\), with
+\(\Lambda=\operatorname{diag}(1-\zeta q^{m-j})\).
+Since \(-zq^{j-1}(1-\lambda q^{1-j})=1-zq^{j-1}\),
+\(\det(I-zT_n)=\prod_j(1-zq^{j-1})\det(I+\Lambda^{-1}K_n)\).
+Here \(\Lambda^{-1}\) has entries \(p_j\) except in position \(m\),
+where it is \(\pi=1/(1-\zeta)\). So
+\(I+\Lambda^{-1}K_n=\JJ_n+\pi e_me_m^TK_n\), a rank-one perturbation of
+\(\JJ_n\). The matrix determinant lemma gives the factor
+\(1+\pi e_m^TK_n\JJ_n^{-1}e_m=1+\pi[\KK U_n]_m\).
+\end{proof}
+
+\begin{proposition}\label{pr:count}
+The operator \(T\) has exactly \(16\) eigenvalues, counted with algebraic
+multiplicity, in \(|\lambda|>\frac85a^{15}\). None lies on the circle.
+\end{proposition}
+
+\begin{proof}
+Let \(m=16\). Let \(z\) run once counterclockwise on
+\(|z|=\rho_*=1/(\tfrac85a^{15})\), so that \(|\zeta|=8/5\). We count the zeros
+of \(\det(I-zT_n)\) in \(|z|<\rho_*\) by the argument principle, for \(n\) large.
+
+The first factor vanishes at \(z=q^{1-j}\), which lies inside the circle
+exactly when \(1.6a^{16-j}<1\), that is for \(j\le15\). It
+contributes sixteen zeros, for \(n>16\).
+
+For the second factor, consider \(\JJ_n(t)=I+(P^0+t\Delta)K_n\),
+\(0\le t\le1\), with \(\Delta=P-P^0\), on the circle. The multipliers
+\(p^0_j+t\Delta_j\) differ from \(p^0_j\) by at most \(d_{|j-m|}\) in modulus, and
+they vanish at \(j=m\). The proof of Proposition~\ref{pr:weighted} uses
+the multipliers only through these bounds, in Lemma~\ref{le:kernel}. So it
+applies verbatim to \(P^0+t\Delta\). Hence \(\JJ(t)\) on the whole space is
+invertible for all \(t\in[0,1]\) and all \(\zeta\) on the circle.
+For \(t=0\) the matrix is constant in \(\zeta\), so its determinant has
+winding zero.
+The truncated operators converge to the full ones, uniformly on the
+compact set of \((t,\zeta)\), in the norm of the space with weight \(1.7^j\).
+Indeed \(\|\KK y^j\|\) on \(|y|\le1\) is at most \(6(1.24)^j\), and the
+coefficients of \(\KK Y\) are bounded for \(Y\) in the space, so the section
+omits input columns of operator norm \(O((1.24/1.7)^n)\) after smoothing.
+The omitted rows are \(\sum_{j\ge n}|p_j|1.7^j=O(.68^n)\) times a bound for the coefficients of
+\(\KK Y\). Hence \(\|\JJ(t,\zeta)-\JJ_n(t,\zeta)\|\to0\) uniformly. The inverses
+\(\JJ(t,\zeta)^{-1}\) are bounded uniformly on the compact set, because
+\(\JJ\) is continuous there and invertible at each point. So \(\JJ_n(t,\zeta)\)
+is invertible for large \(n\), with uniformly bounded inverse, and then the
+number \([\KK U_n]_m\) converges uniformly to \([\KK U]_m\). The determinant of
+\(\JJ_n(t,\cdot)\) does not vanish on the circle for any \(t\), so its winding
+number is independent of \(t\). It is zero at \(t=0\). Hence for all large \(n\)
+the determinant of \(\JJ_n\) has winding zero.
+
+The last factor has winding zero as well, because
+\(|1-\zeta|\ge.6\) on \(|\zeta|=8/5\) and \(|[\KK U_n]_m|<.08\) by
+Proposition~\ref{pr:weighted}, so it stays in the disk of radius \(1/7\)
+about \(1\). So \(\det(I-zT_n)\) has exactly sixteen zeros inside, for \(n\) large.
+
+Finally \(T_n\to T\) in operator norm by the same estimates, so the
+Riesz projections of \(T_n\) on \(|\lambda|>\frac85a^{15}\) converge to that
+of \(T\), and the ranks agree for large \(n\). The rank of the Riesz
+projection of \(T_n\) outside is the number of zeros of
+\(\det(I-zT_n)\) inside the \(z\)-circle.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:census}}
+
+\emph{Sixteen eigenvalues.} By Proposition~\ref{pr:count} there are exactly
+sixteen eigenvalues of modulus above \(1.6a^{15}\), counted with
+algebraic multiplicity. We exhibit sixteen distinct ones.
+They are \(\delta\), \(1\), \(Q\), \(Q^2\), a negative eigenvalue
+in each of the intervals \(I_2\), \(I_4\) of Table~\ref{ta:varin}
+(Proposition~\ref{pr:negative}), and for each \(6\le m\le15\) the real
+eigenvalue \(\lambda_m\) of Proposition~\ref{pr:finite}, with
+\(|\lambda_m/q^{m-1}-1|<.04\) for \(m\le9\) and \(<.02\) for \(m\ge10\).
+The numbers \(\delta\), \(1\), \(Q\) and \(Q^2\) are eigenvalues by
+Proposition~\ref{pr:spectral} and \eqref{eq:modes}. They are distinct from one another
+and from the others, because the moduli of the \(\lambda_m\) lie in the disjoint
+intervals \(a^{m-1}[.96,1.04]\) (consecutive ones differ by the factor
+\(a<.96/1.04\)), all below \(1.04a^5<.0106\), and
+\(|I_2|,|I_4|>.057\), \(Q^2>.0254\). The smallest modulus is
+\(|\lambda_{15}|>.98a^{14}>1.6a^{15}\), since \(1.6a<.98\).
+So these sixteen are all the eigenvalues of modulus above \(1.6a^{15}\), each
+is algebraically simple, and each is real. The moduli of \(Q^j\) for
+\(3\le j\le7\) are \(a^{2j}\), in the windows of \(m=2j+1\). So
+\(\lambda_m=Q^{(m-1)/2}\) for odd \(m\le15\), since \(Q^j\) is an eigenvalue by
+\eqref{eq:modes}. For even \(m\) in this range, \(q^{m-1}<0\), so
+\(\lambda_m<0\).
+
+\emph{The remaining spectrum.} Let \(m\ge16\). By Proposition~\ref{pr:weighted},
+\eqref{eq:A} and \eqref{eq:scalar} hold for every \(\zeta\) in the band of
+index \(m\). Proposition~\ref{pr:elim} shows that the annulus
+\((5/8)a^{m-1}\le|\lambda|\le(8/5)a^{m-1}\) contains exactly one eigenvalue
+\(\lambda_m\) of \(T\), real, algebraically simple, with
+\(|\lambda_m/q^{m-1}-1|<.077\,(.9)^{m-16}\) and amplitude \(\mathbf a_m\ne0\) by
+\eqref{eq:amp}. For \(6\le m\le15\) the annulus of index \(m\) is
+\([(5/8)a^{m-1},(8/5)a^{m-1}]\). It contains \(\lambda_m\) and no other
+eigenvalue. To see this, sort the other eigenvalues into four groups.
+The first group is \(\lambda_{m'}\) with \(m'>m\) and \(m'\le15\). Their moduli are at most
+\(1.04a^m<(5/8)a^{m-1}\), since \(1.04a<.42\). The second group is \(\lambda_{m'}\) with \(6\le m'<m\).
+Their moduli are at least \(.96a^{m-2}>1.6a^{m-1}\), since \(.96>1.6a\). The third group is
+\(\delta\), \(1\), \(Q\), \(Q^2\), \(\lambda_2\), \(\lambda_4\). Their moduli are at least
+\(Q^2>.0254\), which exceeds \(1.6a^{5}<.0164\). The fourth group is the
+eigenvalues \(\lambda_{m'}\) with \(m'\ge16\). Their moduli are at most
+\(1.08a^{15}<(5/8)a^{14}\), since \(1.08a<.44<5/8\).
+So for every \(m\ge6\) the closed annulus of index \(m\) contains exactly
+one eigenvalue, namely \(\lambda_m\).
+The annuli of consecutive indices overlap, since
+\((5/8)^2<a\). So the nonzero eigenvalues of modulus at most
+\(1.6a^{15}\) are exactly \(\{\lambda_m:m\ge16\}\), and all eigenvalues of
+\(T\) other than \(\delta\), \(1\), \(Q\), \(Q^2\), \(\lambda_2\) and
+\(\lambda_4\) are the \(\lambda_m\), \(m\ge6\). For odd \(m\) the
+eigenvalue \(\lambda_m\) equals \(Q^{(m-1)/2}\), by uniqueness in the annulus
+and \eqref{eq:modes}. For even \(m\) it is negative.
+This proves parts (a) apart from visibility, (b), and (c).
+
+\emph{The count above \(1.6a^9\).} Of the sixteen eigenvalues,
+exactly ten have modulus above \(1.6a^9\). They are \(\delta\), \(1\),
+\(Q\), \(Q^2\), \(\lambda_2\), \(\lambda_4\) and \(\lambda_6,\dots,\lambda_9\),
+since \(|\lambda_{10}|<1.02a^9\) and \(|\lambda_9|>.96a^8>1.6a^9\). Counting also
+\(\lambda_{10}\), eleven eigenvalues have modulus above \((5/8)a^9\).
+The extra one is \(\lambda_{10}\), because the annulus of index \(10\)
+contains no other.
+
+\emph{Visibility and the pole set.}
+The eigenvalue \(\delta\) is visible by Proposition~\ref{pr:expanding}, and
+\(Q\) by Proposition~\ref{pr:Qvisible}, since \(Q\) is algebraically simple by the count. The eigenvalues \(1\) and \(Q^2\) are visible by
+Proposition~\ref{pr:coordinate}, and \(\lambda_2\), \(\lambda_4\) by
+Proposition~\ref{pr:negative}, each being algebraically simple by the count.
+For \(m\ge16\) visibility is Proposition~\ref{pr:elim}\,(d). For
+\(6\le m\le15\), the matrix \(\JJ_m\) is invertible at the real \(\zeta_m\),
+hence in a complex neighborhood, in which also no multiplier \(p_j\) has a pole,
+since \(\zeta q^{m-j}=1\) forces \(|\zeta|=a^{j-m}\ne1\) for \(j\ne m\) near \(\zeta=1\).
+The third and fourth arguments in the proof of
+Proposition~\ref{pr:elim} use only this invertibility, and give
+\eqref{eq:exact} near \(\zeta_m\). Since \(\lambda_m\) is algebraically
+simple, the resolvent has at most a simple pole at \(\lambda_m\). The numerator
+\(d_m^*\EE U\) does not vanish by Proposition~\ref{pr:finite}, so \(s\) has a simple zero,
+and \eqref{eq:amp} shows that \(\lambda_m\) is visible.
+The poles of \(R\) are among the reciprocals of eigenvalues
+(Lemma~\ref{le:principal}), all poles are simple, and every nonzero
+eigenvalue is visible. This is \eqref{eq:poles} and part (a).
+
+\emph{The eigenfunctions and the amplitudes.}
+Part (d) is Proposition~\ref{pr:weighted} for \(m\ge16\), and for
+\(6\le m\le15\) the function \(U_m\) exists by Proposition~\ref{pr:finite}.
+No explicit constant is claimed for those finitely many \(m\).
+The physical form is \(U_m(f(t))/f'(t)\) by Lemma~\ref{le:conj}.
+Part (e): the sign and size of \(W_*(0)\) are proved in
+Proposition~\ref{pr:W0} and Section~\ref{su:ca2}, and
+Proposition~\ref{pr:amplitude} gives the asymptotics. The amplitude at
+\(1/\delta\) is positive by Proposition~\ref{pr:expanding}, and the amplitudes at \(1\) and at \(Q^{-2}\)
+are in Proposition~\ref{pr:coordinate}.
+\qed
+\section{Finite certificates and the comparison with numerics}\label{se:certificates}
+
+Three groups of facts used above are finite computations. They are the
+enclosure of the fixed point, the local inverse with the local solution
+\(W_*\) and the shifted inverses, and four bordered systems at the largest
+eigenvalues. Each is in its own subsection. All use exact integer
+arithmetic, and each comparison is an integer comparison before decimals are
+printed. The program for this section is \texttt{low5.js}. The programs for
+Sections~\ref{se:finite} and~\ref{se:weighted} are \texttt{cones5.js},
+\texttt{geo4.js} and \texttt{compare4\_audit2.py}.
+The sign of \(W_*(0)\), treated in Section~\ref{su:W0}, is read from the slit
+envelope that \texttt{geo4.js} certifies in Section~\ref{su:ca2}.
+
+\subsection{Computer-assisted: the fixed-point enclosure}\label{su:ca3}
+% CA-PART 3: rigorous enclosure of the fixed point.
+
+For a center \(c\) and radius \(r\) let \(\mathcal L(c,r)\) be the algebra
+of series \(v=\sum_iv_ix^i\), \(x=(t-c)/r\), with norm
+\(\|v\|_1=\sum_i|v_i|\). Composition by a map whose normalized argument
+has norm less than one acts on it. The profile return is
+\[
+ \mathcal R(F)(t)=\frac{F\bigl(F(F(1)^2t)^2\bigr)}{F(1)} .
+\]
+A fixed point with \(F(0)=1\) is a solution of the profile equation.
+Let \(P_f\) be the polynomial of degree \(53\) whose coefficients, decimals with
+\(36\) digits, are listed in the program.
+
+\begin{proposition}\label{pr:enclosure}
+In \(\mathcal L(1,2.5)\) there is exactly one fixed point \(F\) of
+\(\mathcal R\) with \(\|F-P_f\|_1\le10^{-15}\). It is real and equals \(f\).
+\end{proposition}
+
+The proof has five parts. Only the radius \(10^{-15}\) is used below.
+
+\emph{(1) Analytic estimates on a ball.} On the complex ball
+\(\|F-P_f\|_1\le.001\) the normalized norms of the two inner arguments
+are less than \(.497\) and \(.699\). The program uses the change in
+\(F(1)\) to enclose the first argument, then the derivative majorant for
+\(P\) and the radius of the input ball to enclose the second.
+On this ball \(|F(1)|>.398\), and the outer numerator has norm below \(3\).
+On the small ball, Cauchy's estimate on complex lines of radius \(.0005\)
+and polarization give \(\|D^2\mathcal R\|<1.3\cdot10^8\).
+
+\emph{(2) A contraction.} Let \(L_F\) be the finite approximate inverse of
+\(D\mathcal R(P_f)-I\) on the first \(32\) rows and columns, extended by the
+identity. The program verifies that the Newton update
+\(F\mapsto F-L_F(\mathcal R(F)-F)\) has displacement below
+\(2.62\cdot10^{-24}\) and derivative of norm below \(4\cdot10^{-7}\) on the
+ball of radius \(10^{-15}\). The derivative bound is the sum of three
+quantities that the program prints. They are \(1.5\cdot10^{-8}\) for the
+finite block, \(2.8\cdot10^{-9}\) for the omitted columns and
+\(2.7\cdot10^{-7}\) for the second derivative on the ball. For columns
+\(j\ge32\) the evaluation perturbation at \(1\) vanishes, and the two
+weighted powers of the normalized arguments bound the derivative tail. The
+identity defect on the first \(32\) columns is bounded column by column.
+So the update maps the ball into itself and is a contraction. The linear
+estimate also shows that \(D\mathcal R(P_f)-I\) is invertible, since its product
+with \(L_F\) is within \(1.5\cdot10^{-8}\) of the identity. The contraction
+gives a fixed point.
+
+\emph{(3) Rounding.} A polynomial ball stores \(145\) coefficients at
+integer scale \(10^{94}\), with one norm radius for the whole error.
+Products bound the discarded coefficients by their absolute sum and use the
+algebra inequality. When \(f'\) is used, the unknown tail on a disk where
+\(\|(t-1)/2.5\|_1\le s<1\) is bounded by \(10^{-15}/(2.5(1-s)^2)\). For each
+frozen operator column, a difference of composed powers is bounded by
+\(jb^{j-1}\) times the argument error, where \(b\) dominates both argument
+norms. All products with stored rational matrices, truncations, roundings,
+sums of columns and the final comparisons use integers.
+
+\emph{(4) The fixed point is real and normalized.} The fixed point is
+real by conjugation. Its derivative is negative on the real profile
+interval, bounded above by \(-1\) even on \([0,1.001]\). The identity
+\(\mathcal R(F)(0)=F(0)\) reads \(F(F(0)^2)=F(1)F(0)\). So \(x=F(0)\) is a
+root of \(F(x^2)-F(1)x\), whose derivative is negative near \(x=1\), and the
+ball places \(F(0)\) in that neighborhood. Hence \(F(0)=1\).
+
+\emph{(5) Identification with the Feigenbaum fixed point.}
+Put \(G(x)=F(x^2)\). It has a quadratic maximum at zero. For \(q=F(1)\) the
+program checks \(-.4<q<-.399\), and that \(G(q)>.7>|q|\), so the first
+image of \([-|q|,|q|]\) is disjoint from it. The normalized return of
+\(G\) on this interval is \(G\) itself. So \(G\) is infinitely
+renormalizable with period-doubling combinatorics. By the uniqueness of the
+real normalized period-doubling fixed point of quadratic type
+\cite[Theorem~6.6]{clLyubich}, \(F=f\).
+
+The saved output is the first line of \texttt{low5.out}. The margin in the
+contraction is the factor \(4\cdot10^{-7}\) against the bound \(1\). The
+displacement is \(2.6\cdot10^{-24}\) against the radius \(10^{-15}\).
+
+\subsection{Computer-assisted: the local inverse and \(W_*\)}\label{su:ca4}
+% CA-PART 4: local inverse of g and the local solution W_*.
+
+Let \(g(x)=f(x^2)\). Its inverse near \(y=.56\) is \(u\). On
+\(\mathcal L(.56,.33)\) the program solves \(g(U)=y\) by the update
+\(U\mapsto U-b(g(U)-y)\), where \(b\) is the reciprocal of the candidate for
+\(g'(.5)\). The center is obtained by keeping the polynomial coefficients after
+\(42\) updates. The program then tests the update with the exact \(f\)
+throughout the ball of radius \(10^{-13}\) about this center. The
+displacement is below \(8\cdot10^{-16}\) and the derivative norm is below
+\(.601\). The true inverse has \(\|(U-.56)/.33\|_1<.882\), so its weighted
+composition acts on the same algebra. The real value at \(y=.56\) is
+positive. The monotone inverse on \([0,1)\) and the identity theorem identify
+\(U\) with \(u\).
+
+On the same disk \(D_0=\{|y-.56|\le.33\}\) solve
+\[
+ (I+g'(u)C_u)W=-Qf'(u^2),\qquad C_uW=W\circ u .
+\]
+This is \((I+\KK)W=-Q\varrho\), because \(\varrho=f'(u^2)\) and
+\(2u\varrho=g'(u)\). The finite-column inverse test uses the first \(60\)
+Taylor rows and columns and the identity on the remaining ones.
+After applying the approximate inverse, the low-column and tail-column
+error norms are both below \(.0016\). The norm of the candidate divided
+by one minus the measured defect is less than \(4\), and the program prints
+\(3.07\). So \(I+\KK\) has an inverse on the coefficient algebra of \(D_0\)
+of norm less than \(4\), and the solution has error below
+\(1.7\cdot10^{-11}\) in this algebra. We call it \(W\).
+
+\emph{Identification with \(W_*\).} The solution agrees with \(W_*\)
+near the fixed point \(p\) of \(u\), in the overlap with the inner domain
+\(V_*\) of Section~\ref{se:inverse}. Indeed a nonzero difference would solve
+the homogeneous equation and have a finite order \(j\) at \(p\), requiring
+\(u'(p)^{j-1}=-1\), which is impossible for \(-1<u'(p)<0\). The point
+\(p\) is in the overlap. The map \(u\) sends the disk strictly into itself and
+interchanges the sides of its unique real fixed point, and this point belongs
+to \([0,\sqrt\psi]\). Both solutions are analytic along the common real
+subinterval up to \(u(0)\). So \(W_*=W\) on \(D_0\).
+
+\emph{Shifted inverses.} Let \(b=.89\). Multiplication by \(y/b\) in the
+variable \(X=(y-.56)/.33\) is multiplication by \((56+33X)/89\). It has norm one
+in the coefficient algebra. For \(h\ge0\) let \(L_h\) be the norm of
+\((I+\KK)^{-1}\) composed with multiplication by \((y/b)^h\), on elements
+of norm at most one. If \(h\ge h_0\), then \((y/b)^h=(y/b)^{h_0}(y/b)^{h-h_0}\),
+so \(L_h\le L_{h_0}\). The program applies the approximate inverse to the
+\(60\) shifted columns for \(h_0=5\), \(10\) and \(16\), with the same
+defect allowance \(.0016\). It prints \(1.6180\), \(1.2155\) and \(1.0502\). So
+\[
+ L_h\le3.1,\ 1.62,\ 1.22,\ 1.06\quad\text{for}\quad
+ 0\le h<5,\ 5\le h<10,\ 10\le h<16,\ h\ge16,
+\]
+where the first number is the bound \(3.07\) for the inverse itself.
+This is the input of Lemma~\ref{le:local}. The saved output is \texttt{low5.out}.
+
+
+\subsection{The sign of \(W_*(0)\)}\label{su:W0}
+
+The sign of \(W_*(0)\) fixes the sign of the residues, and
+\(W_*(0)\ne0\) is the reason for the exponent \(3/2\). It is part of the
+slit envelope (G4) of Lemma~\ref{le:geometry}, which is needed in any case for
+the weighted estimate and is certified by \texttt{geo4.js}.
+
+\begin{proposition}\label{pr:W0}
+\(-.12<W_*(0)<-.105\). In particular \(W_*(0)<0\).
+\end{proposition}
+
+\begin{proof}
+The point \(\tau=0\) belongs to the slit: it corresponds to \(s=1\), where
+\(h(1)=0\), and \(y=\pm i\tau=0\). It is the center \(j=0\) of the grid of
+Section~\ref{su:ca2}, with a disk of radius \(.000501\) about the origin. The
+function \(W_*\) is real on the real axis, so \(W_*(0)=\operatorname{Re}W_*(0)\).
+At this center the program \texttt{geo4.js} encloses \(\operatorname{Re}W_*\) by
+\(-.1087\) with error at most \(.0023\), so \(W_*(0)\) lies in
+\((-.1110,-.1064)\), and it checks, as an integer comparison at scale
+\(10^{50}\), the two inequalities of (G4) for the whole disk. Thus
+\(-W_*(0)>.105\) and \(-W_*(0)<.12\). The margin is \(.0014\) over the bound
+\(-.105\), and \(.1064\) over zero. \(\square\)
+\end{proof}
+
+\begin{remark}
+The sign has a structural explanation, which we do not use. Put \(g(x)=f(x^2)\).
+The equation for \(W_*\) at the points \(g(x)\) and \(x\) is a first order
+relation, with a coefficient of absolute value \(|g'(x)|\), along the orbit
+of the inverse branch \(u\) of \(g\) that starts at \(u(0)\). The orbit is
+attracted to the repelling fixed point \(p\) of \(g\), and \(W_*\) is determined
+there to first order. One replaces \(W_*\) by a cubic that has the same value
+and slope at \(p\). The cubic leaves a defect in the equation, which one expects, and
+can check numerically from the profile, to be nonnegative along the orbit. Since the
+relation propagates its sign from \(p\) back to \(u(0)\), the cubic bounds
+\(W_*\) from above at \(u(0)\). The cubic is negative there, and then the
+formula for \(W_*(0)\) in terms of \(W_*(u(0))\) gives a negative value.
+The comparison needs only the profile, but we have not carried it through
+as a proof.
+\end{remark}
+
+\subsection{Computer-assisted: the largest eigenvalues}\label{su:ca6}
+% CA-PART 6: small bordered systems.
+
+Let \(M\) be the operator \(\mathcal L\) of Section~\ref{se:setting} in the
+form
+\[
+ Mw=q^{-1}\{w(S)+2f(A)f'(S)w(A)\},\qquad M(f'v)=f'Tv .
+\]
+The two forms of \(\mathcal L\) agree. Indeed differentiating \(f(S)=qf\) gives
+\[
+ f'(t)=f'(S)\,\frac{2Qf(Qt)f'(Qt)}q .
+\]
+Both branch maps carry each disk used below strictly into itself, as
+checked by their normalized norms, and they preserve \([0,1]\).
+By Schwarz contraction in the disk metric every long enough word carries
+the disk into the analytic neighborhood of \([0,1]\) on which \(T\)
+is defined. The argument of Lemma~\ref{le:spaces}, with an inverse power
+on each nonzero generalized eigenspace, then identifies the spectra with
+algebraic multiplicities on the disk and on \(X\). The function \(1\) of
+\(T\) corresponds to \(f'\), and the evaluation at \(t=1\) of \(v\) to the
+evaluation of \(f'v\) divided by \(f'(1)\).
+
+\emph{Bordered systems.} Let \(\lambda\ne0\) and let \(e\) be a vector.
+Define on \(\mathcal L(c,r)\oplus\mathbb C\), with the sum norm,
+\[
+ \mathcal B_\lambda(w,s)=\bigl((I-\lambda^{-1}M)w+se,\ w(1)\bigr).
+\]
+The program checks that \(\|I-L\mathcal B_\lambda\|\le\kappa_0<1\), where
+\(L\) is the approximate inverse of the retained block and the identity on the
+omitted columns. The bound includes the omitted columns, which carry the
+factors \(|(1-c)/r|^n\) of the border row and the \(n\)th powers of the
+two normalized branch arguments. Then \(\mathcal B_\lambda\) is invertible.
+
+\begin{lemma}\label{le:border}
+Suppose that \(\mathcal B_\lambda\) is invertible, that \(\lambda\) is an
+algebraically simple eigenvalue of \(M\), and let \(e\) be the border vector. Let \((w,s)=\mathcal B_\lambda^{-1}(f',0)\). If \(s\ne0\), then
+\(f'\) is not in the range of \(I-\lambda^{-1}M\), and every eigenfunction
+\(w_0\) of \(\lambda\) has \(w_0(1)\ne0\). So the pole of \(R\) at
+\(1/\lambda\) is visible.
+\end{lemma}
+
+\begin{proof}
+Suppose \(f'=(I-\lambda^{-1}M)w_1\). Let \(w_0\) be an eigenvector of
+\(\lambda\). Then \(w_0(1)\ne0\), since \(\mathcal B_\lambda\) is injective.
+Adding a multiple of \(w_0\) to \(w_1\) we may take \(w_1(1)=0\). Now
+\((w_1,0)\) solves the system, so \(s=0\). Hence \(s\ne0\) implies that
+\(f'\) is not in the range. Since \(\lambda\) is algebraically simple, the
+space is the direct sum of the kernel of \(I-\lambda^{-1}M\), which is the
+range of the Riesz projection \(\Pi\), and the range of \(I-\lambda^{-1}M\),
+which is the kernel of \(\Pi\). So \(\Pi f'\ne0\), that is \(\Pi f'=cw_0\) with
+\(c\ne0\). By Lemma~\ref{le:principal}, applied to \(M\) and the
+function \(f'\) in place of \(T\) and \(1\), the coefficient of
+\((1-\lambda z)^{-1}\) in \(R\) is \(cw_0(1)/f'(1)\ne0\), since
+\(R(z)=[(I-zM)^{-1}f'](1)/f'(1)\). The argument does not use the border
+vector \(e\).
+\end{proof}
+
+\begin{proposition}\label{pr:coordinate}
+Let \(j\in\{0,2\}\). Suppose that \(Q^j\) is algebraically simple. Then its
+pole is visible, and the amplitude is positive for \(j=0\) and negative for
+\(j=2\).
+\end{proposition}
+
+\begin{proof}[Description of the certificate]
+For \(\lambda=Q^j\) take \(e=f'V_j\), which is an eigenvector by
+\eqref{eq:modes}, with \(e(1)\ne0\) by \eqref{eq:modeval}. The program uses
+the disk \((.65,1.45)\) and \(6\) and \(16\) Taylor rows for
+\(j=0\) and \(j=2\). It checks \(\kappa_0<.9\) in each case, and the
+printed values are \(.696\) and \(.664\). The inverse norms are \(2.78\) and
+\(33.8\). Then the scalar \(s\) of Lemma~\ref{le:border} is enclosed with its
+error, and its interval excludes zero. The amplitude is \(s\,e(1)/f'(1)\).
+Its centers are \(.32336\) with error \(4.7\cdot10^{-4}\) for \(j=0\) and
+\(-.0016503\) with error \(2.6\cdot10^{-9}\) for \(j=2\).
+Lemma~\ref{le:border} gives visibility once simplicity is known.
+Simplicity is proved in Section~\ref{se:census}.
+\end{proof}
+
+The saved output is \texttt{low5.out}. The visibility of \(Q\) is proved
+without a computer in Section~\ref{se:visQ}.
+
+\begin{proposition}\label{pr:negative}
+For \(m=2,4\) let \(I_m\) be the interval of Table~\ref{ta:varin}.
+For every \(\lambda\) in \(I_m\), \(\mathcal B_\lambda\) with \(e=1\) is
+invertible. The scalar \(s(\lambda)\) of the solution of
+\(\mathcal B_\lambda(w,s)=(0,1)\) has opposite signs at the two ends of
+\(I_m\). The scalar of the solution of \(\mathcal B_\lambda(w,s)=(f',0)\)
+excludes zero for every \(\lambda\) in \(I_m\). Consequently \(I_m\)
+contains an eigenvalue of \(T\), and if it is algebraically simple, its
+pole is visible.
+\end{proposition}
+
+\begin{proof}[Description of the certificate]
+The program uses the disk \((.65,1.45)\) with \(19\) and \(20\) Taylor
+rows for \(m=2,4\). The half-width of \(I_m\) is \(10^{-12}\). For the
+center \(\lambda_0\) the program encloses the bordered operator for all
+\(\lambda\) in \(I_m\) at once. It checks that
+\(\|I-L\mathcal B_\lambda\|<.95\) for one approximate inverse \(L\) at the
+center. The printed values of this bound are about \(.020\) and \(.014\).
+So \(\mathcal B_\lambda\) is invertible on the whole interval, and
+\((w(\lambda),s(\lambda))=\mathcal B_\lambda^{-1}(0,1)\) is
+continuous in \(\lambda\).
+
+The program solves the system at the two endpoints and verifies that \(s\)
+has opposite signs there, each beyond its error. The printed values are
+\(\mp3.114\cdot10^{-10}\) with error \(2.70\cdot10^{-10}\) for \(m=2\) and
+\(\mp4.768\cdot10^{-10}\) with error \(2.47\cdot10^{-10}\) for \(m=4\).
+At a zero of \(s\) the function \(w\) satisfies \(Mw=\lambda w\) and
+\(w(1)=1\). So \(\lambda\) is an eigenvalue. The program also solves
+\(\mathcal B_\lambda(w,s)=(f',0)\) over the whole interval and verifies that
+\(s\) excludes zero. The enclosures of this scalar are \(-.5435\) and
+\(-.5747\) for \(m=2,4\), with errors below \(4\cdot10^{-9}\).
+Lemma~\ref{le:border} gives the visibility.
+\end{proof}
+
+The saved output is \texttt{low5.out}.
+
+\subsection{Comparison with numerical tables}\label{su:varin}
+
+Varin \cite{Varin} computed numerically the spectrum of the derivative of
+the doubling operator on analytic functions in an ellipse. His entries in
+Table~1 are numbered by decreasing modulus. The entries
+\(\delta_2=4.669201609\) and \(\delta_5=0.159628440\) are \(\delta\) and
+\(Q\). The entry \(\delta_9=0.025481238\) is \(Q^2\). The three entries that
+are not related to powers of the scaling constant are
+\(\delta_6=-0.123652712\), \(\delta_8=-0.057307021\) and
+\(\delta_{11}=-0.010145805\). The first two agree to all the digits that Varin gives with the
+centers of the intervals \(I_2\) and \(I_4\) of Table~\ref{ta:varin}. The
+third lies in the interval \((-.01060,-.00976)\) that Theorem~\ref{th:census}\,(c)
+gives for \(\lambda_6\), and equals \(.9966\,q^5\). This agreement of decimals
+is a numerical check. We have not proved that the spectrum of his operator in
+his space equals the nonzero spectrum of \(T\).
+\section{The visibility of \texorpdfstring{\(Q\)}{Q}}\label{se:visQ}
+
+The eigenvalues \(1\) and \(Q^2\) are shown to be visible by bordered
+certificates in Section~\ref{su:ca6}. For the eigenvalue \(Q\) we give an
+argument on the real interval, with no computation beyond the numbers of
+Proposition~\ref{pr:numbers}. The inequalities on
+the fixed point that it needs are derived here from the representation of \(h\)
+in \eqref{eq:mixture} and the numbers of
+Proposition~\ref{pr:numbers}.
+
+\begin{proposition}\label{pr:Qvisible}
+Let \(v\in X\) be such that \((T-Q)v\) is a constant function. Then
+\(v\) is a multiple of \(V_1\). Consequently, if \(Q\) is an algebraically
+simple eigenvalue of \(T\), then \([\Pi_Q1](1)\ne0\), so \(Q^{-1}\) is a simple pole
+of \(R\).
+\end{proposition}
+
+\begin{proof}[Proof of the second sentence]
+Let \(Q\) be algebraically simple. Then \(X\) is the direct sum of
+\(\ker(T-Q)=\C V_1\) and the range of \(T-Q\), which is the kernel of
+\(\Pi_Q\). If \(\Pi_Q1=0\), then \(1=(T-Q)v\) for some \(v\in X\),
+and the first sentence gives \(v=cV_1\), so \((T-Q)v=0\ne1\). Hence
+\(\Pi_Q1=cV_1\) with \(c\ne0\), and \([\Pi_Q1](1)=2c(Q^2-1)\ne0\) by
+\eqref{eq:modeval}. By Lemma~\ref{le:principal} the pole at \(Q^{-1}\) is simple.
+\end{proof}
+
+The first sentence is proved in Section~\ref{su:constant}, after
+the preparations of the next three subsections.
+It is the real-variable argument that replaces a bordered certificate
+for \(j=1\). We note the form of \(T\) on \([0,1]\). Put \(s=S(t)\) and
+\(l(t)=-S'(t)\). Then
+\begin{equation}\label{eq:Treal}
+ (Tv)(t)=\frac{v(Qt)}Q-\frac{v(s)}{l(t)} .
+\end{equation}
+
+\subsection{The profile}\label{su:profile}
+
+Write \(\Upsilon=-1/f'\), so that \(\Upsilon>0\) on \([0,1]\), and put
+\[
+ \mathcal G=\Upsilon^2,\qquad
+ \Sigma=-\operatorname{Sch}f,\qquad
+ \gamma=\Upsilon'/\Upsilon,\qquad Z=\mathcal G\,\Sigma,
+\]
+where \(\operatorname{Sch}f=f'''/f'-\tfrac32(f''/f')^2\). Since \(h'(y)=1/f'(h(y))\),
+\begin{equation}\label{eq:Ups}
+ \Upsilon(h(y))=-h'(y),\qquad \Upsilon(0)=\beta,\qquad
+ \Upsilon(1)=-h'(-a)=2a .
+\end{equation}
+By Proposition~\ref{pr:numbers}, \(f(Q)>.75\), so \(S\) is decreasing on
+\([0,1]\) from \(S(0)=1\) to \(S(1)=f(Q)^2>.56\). Thus
+\(s=S(t)\in(.56,1]\) for \(0\le t\le1\).
+
+\begin{lemma}\label{le:chain}
+For \(0\le t\le1\),
+\begin{align}
+ l&=\frac{2Q\sqrt s}{\Upsilon(Qt)}, \qquad l^2\,\mathcal G(t)=Q\,\mathcal G(s),
+ \label{eq:l}\\
+ \Sigma(t)&=l^2\,\Sigma(s)+Q^2\Sigma(Qt)+\frac{3l^2}{8s^2},
+ \label{eq:Sigma}\\
+ 2s\theta&=1+\sqrt s\,\Upsilon'(Qt),\qquad \theta:=S''/l^2=(1/l)'.
+ \label{eq:theta}
+\end{align}
+Moreover
+\(\Upsilon''=\Sigma\,\Upsilon+(\Upsilon')^2/(2\Upsilon)\) and
+\(\gamma'=\Sigma-\gamma^2/2\), where \(\Upsilon'/\Upsilon=\gamma\).
+\end{lemma}
+
+\begin{proof}
+Since \(S(t)=f(Qt)^2\) and \(f(Qt)=\sqrt s>0\), we have
+\(S'=2Qf(Qt)f'(Qt)=-2Q\sqrt s/\Upsilon(Qt)\), which is the first formula
+in \eqref{eq:l}. Differentiating \(f(S)=qf\) gives
+\(f'(s)S'(t)=qf'(t)\), that is \(l/\Upsilon(s)=a/\Upsilon(t)\), and
+\(a^2=Q\) gives the second. For \eqref{eq:Sigma} apply the chain rule
+for the Schwarzian derivative to \(f\circ S=qf\):
+\(\operatorname{Sch}f(s)\,l^2+\operatorname{Sch}S(t)=\operatorname{Sch}f(t)\).
+Write \(S=\rho^2\) with \(\rho(t)=f(Qt)=\sqrt s\). The Schwarzian of
+\(x\mapsto x^2\) is \(-3/(2x^2)\), so
+\(\operatorname{Sch}S=-\tfrac32\rho'^2/\rho^2+Q^2\operatorname{Sch}f(Qt)\).
+Since \(l=-2\rho\rho'\) we have \(\rho'^2/\rho^2=l^2/(4s^2)\), and
+\eqref{eq:Sigma} follows. For \eqref{eq:theta}, \(S''=2Q^2(f'^2+ff'')(Qt)\) and
+\(l^2=4Q^2f^2f'^2(Qt)\), so \(\theta=(1+f\,\Upsilon')/(2f^2)\)
+at \(Qt\), with \(\Upsilon'=f''/f'^2\). Finally \(l'=-S''=-\theta l^2\), so
+\((1/l)'=\theta\). The two formulas for \(\Upsilon''\) and \(\gamma'\) follow by
+differentiating \(\Upsilon'=f''/f'^2\).
+\end{proof}
+
+We represent \(\Upsilon\) by moments. Put \(w=(y+a)/(1+a)\) for
+\(-a\le y\le1\), so that \(h(-a)=1\) is the value at \(w=0\) and \(h(1)=0\)
+the value at \(w=1\).
+
+\begin{lemma}\label{le:moment}
+There is a probability measure on a set of values of
+\(\Xi\in[d_-,d_+]\), where
+\[
+ d_-=\frac{1-Q}{1+a^3}>.78,\qquad d_+=\frac1{1-a}<1.67,
+\]
+such that, with \(\mathbb E\) the expectation and
+\(D=1-w+w\Xi\),
+\begin{equation}\label{eq:momentrep}
+ h(y)=(1-w)\,\Ex\frac1D,\qquad
+ -h'(y)=\Upsilon(h(y))=\frac1{1+a}\,\Ex\frac{\Xi}{D^2}.
+\end{equation}
+Moreover \(\Ex\Xi=2a(1+a)\) and \(\Ex\Xi^{-1}=(1+a)\beta\). On \([0,1]\)
+the function \(\Upsilon\) is convex, \(.6387<\Upsilon\le2a\), and
+\(\Sigma\ge0\). In particular \(\beta/(2a)>.799\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:mixture}, \(h(y)=\int\frac{1-y}{1-\xi y}\,d\mu(\xi)\), with
+\(\xi\) in \([-a,Q]\). At \(y=-a\) the integrand is
+\((1+a)/(1+a\xi)\), and \(h(-a)=1\). So
+\(d\pi=\frac{1+a}{1+a\xi}d\mu\) is a probability measure.
+Put \(\Xi=(1-\xi)/(1+a\xi)\). A direct computation, with
+\(1-y=(1+a)(1-w)\) and \(1-\xi y=(1+a\xi)(1-w+w\Xi)\), shows that
+the integrand divided by its value at \(-a\) is \((1-w)/D\). This
+gives the first formula of \eqref{eq:momentrep}. Since \(dw/dy=1/(1+a)\) and
+\(\frac{d}{dw}\big[(1-w)/D\big]=-\Xi/D^2\), the second follows.
+The function \(\xi\mapsto\Xi\) decreases, which gives the range of \(\Xi\).
+The values follow from \(a<.3996\) and \(Q<.1597\).
+
+At \(w=0\), \eqref{eq:momentrep} and \(h'(-a)=-2a\) give
+\(\Ex\Xi=2a(1+a)\). At \(w=1\) they give \(\Ex\Xi^{-1}=(1+a)\Upsilon(0)=(1+a)\beta\).
+Since \(\beta<.70\) and \(a<.3996\), we get \(\Ex\Xi^{-1}<.98<1<1.118<\Ex\Xi\).
+
+\emph{Convexity and the upper bound.} Each function \(y\mapsto\Xi/D^2\) is
+convex, since \(x\mapsto x^{-2}\) is convex and \(D\) is affine in \(y\).
+So \(\Upsilon\circ h\) is convex in \(y\) on \([-a,1]\),
+and bounded by the larger endpoint value, \(\max(2a,\beta)=2a\). Moreover \(\Sigma\ge0\), as follows.
+Write \(F=\Ex\,\Xi D^{-2}\), so that \(F'/F=-2\Ex_\nu X\) and
+\(F''/F=6\Ex_\nu X^2\) in the derivatives with respect to \(w\), where
+\(X=(\Xi-1)/D\) and \(\nu\) is the probability
+measure with density proportional to \(\Xi D^{-2}\) with respect to
+the measure of \(\Xi\). Since \(h'=-F/(1+a)\),
+\[
+ \operatorname{Sch}h=\frac{F''/F-\tfrac32(F'/F)^2}{(1+a)^2}
+ =\frac{6\operatorname{Var}_\nu X}{(1+a)^2}\ge0 .
+\]
+Because \(f=h^{-1}\), \(\operatorname{Sch}f(t)=-\operatorname{Sch}h(y)f'(t)^2\) at
+\(t=h(y)\). So \(\Sigma\ge0\). Since
+\(\Upsilon''=\Sigma\Upsilon+(\Upsilon')^2/(2\Upsilon)\ge0\) by
+Lemma~\ref{le:chain}, \(\Upsilon\) is convex in \(t\) as well.
+
+\emph{The lower bound.} By the Cauchy--Schwarz inequality,
+\[
+ \Ex\frac{\Xi}{D^2}\cdot\Ex\frac{D^2}{\Xi}\ge1,\qquad
+ \Ex\frac{D^2}\Xi=(1-w)^2\Ex\Xi^{-1}+2w(1-w)+w^2\Ex\Xi\le\Ex\Xi,
+\]
+because the three weights add to one and the three expectations are
+at most \(\Ex\Xi\). So \(\Upsilon\ge1/((1+a)\Ex\Xi)=1/(2a(1+a)^2)>.6387\).
+In particular \(\beta>.6387\), and \(\beta/(2a)>.6387/.7992>.799\).
+\end{proof}
+
+We now sharpen the bounds on \(\Upsilon\) and \(\Sigma\) using \eqref{eq:Sigma}.
+
+\begin{lemma}\label{le:shape}
+For \(0\le t\le1\) we have
+\begin{gather*}
+ .09<\Sigma(t)<.176+.066t,\qquad 0<\gamma'\le\Sigma,\qquad
+ .09<\gamma<.321,\\
+ \gamma(0)<.18,\qquad \gamma(Qt)<.211,\qquad
+ \Upsilon(Qt)<.725,\\
+ .42\sqrt s<l<.513\sqrt s,\qquad
+ 1-.2502\,t\le\sqrt s\le1-.21\,t,\qquad
+ .69<\psi<.70 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound for \(\Upsilon(Qt)\).} By convexity, for \(0\le x\le Q\),
+\(\Upsilon(x)\le(1-x)\beta+x\cdot2a\le.70+x(.7992-.70)<.72\).
+
+\emph{A first bound for \(\Sigma\).}
+Let \(t_*\) maximize \(\Sigma\) on \([0,1]\) and put \(\Sigma_+=\Sigma(t_*)\). By
+\eqref{eq:Sigma}, \((1-l^2-Q^2)\Sigma_+\le3l^2/(8s^2)\) at \(t_*\).
+By \eqref{eq:l} and Lemma~\ref{le:moment}, \(l^2=4Q^2s/\mathcal G(Qt)\le4Q^2s/.6387^2\).
+So \(1-l^2-Q^2\ge1-4Q^2s/.6387^2-Q^2>0\) and
+\[
+ \Sigma_+\le\frac{3l^2/(8s^2)}{1-l^2-Q^2}
+ \le\frac{1.5\,Q^2}{.6387^2\,s\,(1-Q^2)-4Q^2s^2}.
+\]
+The right side decreases in \(s\) on \(s\le1\), since the
+denominator has positive derivative there, and it increases in \(Q\).
+Using \(s>.56\) and \(Q<.1597\) it is at most \(.2008\).
+So \(\Sigma<.201\).
+
+\emph{A lower bound for \(\Sigma\).}
+Let \(t_*\) minimize \(\Sigma\), \(\Sigma_-=\Sigma(t_*)\). Dropping the
+term \(Q^2\Sigma(Qt)\ge0\) in \eqref{eq:Sigma} gives
+\((1-l^2)\Sigma_-\ge3l^2/(8s^2)\), that is
+\[
+ \Sigma_-\ge\frac{1.5\,Q^2}{s\,(\mathcal G(Qt)-4Q^2s)}
+ \ge\frac{1.5\,Q^2}{.725^2-4Q^2}>.0901,
+\]
+since the middle expression decreases in \(\mathcal G(Qt)<.72^2<.725^2\) and in \(s\le1\)
+(the derivative of \(s(\mathcal G-4Q^2s)\) is positive), and the last is increasing in \(Q\), with \(Q>.1596\).
+So \(\Sigma>.09\).
+
+\emph{The endpoint relation.} From \eqref{eq:Ups}, \(\Upsilon'(h(y))=-P'(y)/P(y)\) with
+\(P=-h'\). Put \(\varphi(y)=u(qy)\). The identity \(h(u(qy))=Qh(y)\)
+gives \(h(\varphi(y))=Qh(y)\), and \(\varphi(1)=1\),
+\(\varphi'(1)=Q\), \(\varphi''(1)=-Q\,P'(-a)/2-Q^2\)
+(use \(\varphi'=qh'(qy)/(2\varphi)\), \(h(-a)=1\), \(h'(-a)=-2a\)). Differentiating
+the identity twice at \(y=1\) gives
+\(P'(1)(Q-Q^2)=P(1)\varphi''(1)\). By \eqref{eq:Ups},
+\(P'(1)=-\gamma(0)\beta^2\) and \(P'(-a)=-4a^2\gamma(1)\), so that
+\(\varphi''(1)=2Q^2\gamma(1)-Q^2\) and the relation reads
+\((1-Q)\beta\,\gamma(0)=Q-2Q\gamma(1)\), that is
+\begin{equation}\label{eq:endpoint}
+ \gamma(1)+B\gamma(0)=\tfrac12,\qquad B=\frac{(1-Q)\beta}{2Q}.
+\end{equation}
+Here \(1.68<B<1.85\), by the bounds \(.6387<\beta<.70\) and
+\(.1596<Q<.1597\).
+
+\emph{Bounds for \(\gamma\).}
+Since \(\gamma'=\Sigma-\gamma^2/2\le\Sigma<.201\), we have
+\(\gamma(1)\le\gamma(0)+.201\), and \eqref{eq:endpoint} gives
+\(\gamma(1)\le(.5+.201B)/(1+B)<.32\). Suppose that \(\gamma\ge.4\) somewhere on
+\([0,1]\), and let \(t_2\) be the largest point with \(\gamma(t_2)=.4\).
+Then \(\gamma'(t_2)\le0\), whereas \(\gamma'=\Sigma-.08>.01\) there,
+a contradiction. So \(\gamma<.4\) and \(\gamma'>\Sigma-.08>0\)
+throughout. In particular \(\gamma(0)>0\) by \eqref{eq:endpoint}, and
+\(\gamma\) is increasing and positive, so
+\(\Upsilon\) is increasing.
+
+\emph{Bounds for \(l\) and \(s\).}
+Since \(\Upsilon\) is increasing, \(.6387<\beta\le\Upsilon(Qt)<.72\). By \eqref{eq:l},
+\(l/\sqrt s=2Q/\Upsilon(Qt)\in(2Q/.72,2Q/.6387)\subset(.44,.5002)\), which gives
+the bounds on \(l\). Also \((\sqrt s)'=Qf'(Qt)=-Q/\Upsilon(Qt)\in(-.2502,-.2216)\).
+With \(\sqrt s=1\) at \(t=0\) this gives \(1-.2502t\le\sqrt s\le1-.2216t\).
+The assertions on \(\psi\) are in Proposition~\ref{pr:numbers}.
+
+\emph{The linear bound for \(\Sigma\).}
+From the bounds just obtained, \(s\le(1-.2216t)^2\le1-.39t\) and
+\(1/s\le(1-.2502t)^{-2}\le1+.78t\) for \(0\le t\le1\), the second by convexity in \(t\).
+Also \(l^2\le4Q^2s/.6387^2\le.2502\,s\). By \eqref{eq:Sigma} and \(\Sigma<.201\),
+\[
+ \Sigma(t)\le.2502\Bigl[.201(1-.39t)+\tfrac38(1+.78t)\Bigr]+Q^2\cdot.201
+ <.1493+.0536\,t<.176+.066t .
+\]
+
+\emph{The remaining bounds.}
+We have \(\int_0^1\gamma'\le\int_0^1\Sigma<.176+.033=.209\).
+From \eqref{eq:endpoint}, \((1+B)\gamma(0)=.5-\int_0^1\gamma'>.291\), so
+\(\gamma(0)>.291/2.85>.1\). Hence \(\gamma>.09\) as \(\gamma\) is increasing, and the same
+relation gives \(\gamma(1)=.5-B\gamma(0)\le(.5+.209B)/(1+B)<.3177\) for
+\(B>1.68\), since the middle quantity decreases in \(B\). So
+\(\gamma<.321\). Next, \(\gamma'>\Sigma-\gamma^2/2>.09-.321^2/2>.038\), and
+\((1+B)\gamma(0)=.5-\int\gamma'<.462\) gives \(\gamma(0)<.462/2.68<.18\).
+Finally for \(0\le t\le1\), \(\gamma(Qt)\le\gamma(0)+\int_0^Q\Sigma<.18+.176Q+.033Q^2<.211\).
+\end{proof}
+
+\subsection{The differentiated equation}\label{su:diffeq}
+
+Let \(v\in X\) satisfy \((T-Q)v=\phi\) with \(\phi\) a constant, and put
+\[
+ w=-v',\qquad c_1=v(1),\qquad \varpi=\mathcal G\,w'',\qquad
+ \alpha_0(t)=\frac{Q\,\mathcal G(t)}{\mathcal G(Qt)}=\frac{\mathcal G(s)}{4s}.
+\]
+The last equality is \eqref{eq:l}. Let \(\theta\) be as in \eqref{eq:theta}.
+We use \(\theta'\), \(\theta''\) for derivatives in \(t\), and put
+\(E_0=\theta'(0)/l(0)\), \(\theta_0=\theta(0)\), \(\mathcal S_0=2l\theta'-\theta^2l^2=-2\operatorname{Sch}S\).
+
+\begin{lemma}\label{le:diffeq}
+For \(0\le t\le1\), with \(s=S(t)\),
+\begin{align}
+ Qw(t)&=w(Qt)+w(s)+\theta(t)v(s),\label{eq:der}\\
+ \varpi(t)&=\varpi(s)+\alpha_0(t)\,\varpi(Qt)+F_1(t)w(s)+F_2(t)v(s),
+ \label{eq:diff}\\
+ w'(1)&=\theta_0\,w(1)+E_0\,c_1,\qquad
+ (1-Q)\,w(0)=-w(1)-\theta_0c_1,\label{eq:data}
+\end{align}
+where \(F_1=\mathcal G\mathcal S_0/Q\) and \(F_2=\mathcal G\theta''/Q\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Treal}, \(\phi=(T-Q)v\) means
+\(\phi=v(Qt)/Q-v(s)/l-Qv(t)\). Differentiating, with
+\(s'=-l\), \((1/l)'=\theta\) and \(v'=-w\), gives
+\(0=v'(Qt)+v'(s)-\theta v(s)-Qv'(t)\), that is
+\(0=-w(Qt)-w(s)-\theta v(s)+Qw(t)\), which is \eqref{eq:der}. Differentiate \eqref{eq:der} twice. The terms in
+\(w'(s)\) are \((-l'-\theta l^2)w'(s)=0\), because \(l'=-S''=-\theta l^2\). We find
+\[
+ Qw''(t)=Q^2w''(Qt)+l^2w''(s)+\mathcal S_0\,w(s)+\theta''\,v(s),
+\]
+where the coefficient of \(w(s)\) is \(\theta'l+(\theta l)'=2\theta'l-\theta^2l^2\).
+Multiply by \(\mathcal G(t)/Q\) and use \(l^2\mathcal G(t)=Q\mathcal G(s)\)
+and \(Q\mathcal G(t)=\alpha_0\mathcal G(Qt)\) to get \eqref{eq:diff}.
+For \eqref{eq:data}, take \(t=0\) in \eqref{eq:der}, where \(s=1\) and
+\(w(Qt)=w(0)\): this gives \((1-Q)w(0)=-w(1)-\theta_0c_1\). Differentiate
+\eqref{eq:der} once and put \(t=0\): the terms \(Qw'(Qt)\) and \(Qw'(t)\) cancel, and
+\(0=-l(0)w'(1)+\theta'(0)c_1+\theta_0l(0)w(1)\).
+\end{proof}
+
+Next we express \(F_1\) and \(F_2\) through \(Z\). Put
+\(X=Z(Qt)\), regarded as a function of \(s\) (since \(s\) is a
+decreasing function of \(t\)).
+
+\begin{lemma}\label{le:FG}
+With \(\mathcal S_0\) as above,
+\begin{align}
+ \mathcal S_0&=\tfrac34(l/s)^2\bigl(1+\tfrac23sX\bigr),\label{eq:S0}\\
+ F_1&=s\Lambda_s,\qquad F_2=(1-\epsilon)\Lambda_s,
+ \qquad \Lambda_s=\frac{3\mathcal G(s)}{4s^3}\bigl(1+\tfrac23sX\bigr),
+ \label{eq:FG}\\
+ \epsilon&=s\,e_*,\qquad e_*=\frac{X+sX_s}{3+2sX},\qquad
+ E_0=\frac{\theta_0^2}2+\frac38+\frac{Z(0)}4,\notag
+\end{align}
+where \(X_s=dX/ds\).
+\end{lemma}
+
+\begin{proof}
+From \(\operatorname{Sch}S=-\tfrac32\rho'^2/\rho^2-Q^2\Sigma(Qt)\)
+(proof of Lemma~\ref{le:chain}) and \(\rho'^2/\rho^2=l^2/(4s^2)\),
+\(\mathcal S_0=\frac{3l^2}{4s^2}+2Q^2\Sigma(Qt)\). By \eqref{eq:l},
+\(Q^2/\mathcal G(Qt)=l^2/(4s)\), so \(2Q^2\Sigma(Qt)=2Q^2Z(Qt)/\mathcal G(Qt)=l^2X/(2s)\).
+This is \eqref{eq:S0}. Then
+\(F_1=\mathcal G(t)\mathcal S_0/Q=\mathcal G(s)\mathcal S_0/l^2=s\Lambda_s\).
+For \(F_2\), differentiating the definition of \(\mathcal S_0\) gives
+\(\mathcal S_0'=2l(\theta''-\theta\mathcal S_0)\), so
+\(\theta''=\mathcal S_0'/(2l)+\theta\mathcal S_0\). Since \(ds/dt=-l\)
+and \(d\ln l/ds=\theta\), \eqref{eq:S0} gives
+\[
+ \frac{\mathcal S_0'}{2l}=-\frac12\frac{d\mathcal S_0}{ds}
+ =-\mathcal S_0\Bigl[\theta-\frac1s+\frac{X+sX_s}{3+2sX}\Bigr].
+\]
+So \(\theta''=\frac{\mathcal S_0}{s}(1-s\,e_*)\), and
+\(F_2=\mathcal G(s)\theta''/l^2=(1-\epsilon)\Lambda_s\),
+because \(\mathcal G(s)\mathcal S_0/(sl^2)=\Lambda_s\).
+For \(E_0\): \(\theta'=(\mathcal S_0+\theta^2l^2)/(2l)\), so
+\(E_0=\theta'/l=\tfrac12(\mathcal S_0/l^2+\theta^2)\), and at \(t=0\), \(s=1\) and \(X=Z(0)\).
+\end{proof}
+
+\subsection{Distortion estimates}\label{su:dist}
+
+\begin{lemma}\label{le:dist}
+For \(0\le t\le1\), with \(X=Z(Qt)\) as a function of \(s\),
+\begin{gather*}
+ .035<Z<.161,\qquad 0<Z'<.182,\qquad |Z''|<.40,\\
+ X<.099,\qquad Z'(Qt)<.066,\qquad |Z''(Qt)|<.115,\\
+ 0<e_*<.033,\qquad -.033<e_*'<.0061,\qquad |\epsilon_s|<.041 .
+\end{gather*}
+The last two derivatives are with respect to \(s\).
+\end{lemma}
+
+\begin{proof}
+Put \(N_0=Q\alpha_0\) and \(\sigma_0=N_0'/N_0=2(\gamma(t)-Q\gamma(Qt))\).
+By Lemma~\ref{le:shape} (\(\gamma\) increasing, \(\gamma'\le\Sigma\)),
+\[
+ .15<\sigma_0<.642,\quad |\sigma_0'|<.49,\quad
+ Q\le\alpha_0<.264,\quad 0<\alpha_0'<.17,\quad N_0<.044 .
+\]
+Indeed \(\sigma_0\ge2(1-Q)\gamma(t)\), \(\alpha_0\ge Q\) since \(\Upsilon\) increases, and
+\(\alpha_0=Q\mathcal G(t)/\mathcal G(Qt)\le Q(2a/\beta)^2<Q/.799^2\).
+Moreover \(0<S''=\theta l^2=l^2(1+\sqrt s\,\Upsilon'(Qt))/(2s)<.153\), by
+\(l^2<.513^2s\) and \(\Upsilon'(Qt)=\gamma\Upsilon<.211\cdot.725\).
+Multiplying \eqref{eq:Sigma} by \(\mathcal G(t)\) and using \eqref{eq:l},
+\begin{equation}\label{eq:Z}
+ Z(t)=QZ(s)+N_0\bigl(Z(Qt)+1.5/s\bigr).
+\end{equation}
+Hence \(Z\ge1.5N_0\ge1.5Q^2>.035\).
+The upper bounds for \(Z\) and \(X\) follow by multiplying the
+bound on \(\Sigma\) by \(\mathcal G\le(2a)^2\) and \(\mathcal G(Qt)<.725^2\).
+Differentiation of \eqref{eq:Z} yields
+\[
+ \|Z'\|_\infty\le
+ \frac{.044[.642(.161+1.5/.553)+1.5\cdot.513/.553^{3/2}]}
+ {1-.166\cdot.513-.044\cdot.166}<.182 .
+\]
+It follows that
+\[
+ Z'\ge-.166\cdot.513\cdot.182+
+ .0254\,(.15\cdot1.5+1.5\cdot.42-.166\cdot.182)>0 .
+\]
+For \(0\le t\le Q\) we have \(s>.914\), \(\sigma_0<.422\),
+\(|\sigma_0'|<.394\), and \(N_0<.030\), the last because
+\(N_0=Q^2\mathcal G(t)/\mathcal G(Qt)\le Q^2e^{2\int_0^Q\gamma}\) and \(\int_0^Q\gamma<.211Q\).
+Using these bounds in the derivative of \eqref{eq:Z} gives \(Z'<.066\) there,
+and \(\alpha_0=Qe^{2\int_{Qt}^t\gamma}<.18\), \(\alpha_0'=\alpha_0\sigma_0<.076\) on this interval.
+
+Writing \(D_2=\|Z''\|_\infty\), differentiating \eqref{eq:Z} twice gives
+\begin{align*}
+ |Z''(t)|\le{}&.166(.153\cdot.182+.513^2D_2)\\
+ &+N_0\bigl[(\sigma_0^2+|\sigma_0'|)(.161+1.5/s)
+       +2\sigma_0(.166\cdot.182+1.5\cdot.513/s^{3/2})\\
+ &\hspace{39mm}+.166^2D_2+3\cdot.513^2/s^2+1.5\cdot.153/s^2\bigr].
+\end{align*}
+Taking the supremum gives \(D_2<.40\). Substitution of the bounds
+for \(t\le Q\) gives \(|Z''(Qt)|<.115\).
+
+Now \(X_s=-QZ'(Qt)/l\) and
+\(X_{ss}=Q^2Z''(Qt)/l^2-\theta X_s\).
+Thus \(|X_s|<.036\), \(s|X_s|<.027\) and
+\(sQ^2|Z''(Qt)|/l^2<.018\). In particular \(X+sX_s>0\), since \(X=Z(Qt)>.035>s|X_s|\).
+Differentiating the formula for \(e_*\) in \eqref{eq:FG}, we find
+\[
+ e_*'=\frac{(2-s\theta)X_s+sQ^2 Z''(Qt)/l^2}{3+2sX}
+       -2e_*^2 .
+\]
+Here \(X_s<0\) and \(0<s\theta<.58\), so \((2-s\theta)X_s\) lies in
+\((2X_s,0)\subset(-.072,0)\), and the second term of the numerator lies in
+\((-.018,.018)\). The numerator is therefore in \((-.090,.018)\), the
+denominator is at least \(3\), and \(2e_*^2<.0022\). This gives
+\(-.033<e_*'<.0061\). Finally \(\epsilon_s=e_*+se_*'\) lies in
+\((-.033,.0391)\).
+\end{proof}
+
+\subsection{The constant right side}\label{su:constant}
+
+We prove the first sentence of Proposition~\ref{pr:Qvisible}. Let
+\(v\in X\) with \((T-Q)v=\phi\) constant, and use the notation of
+Subsection~\ref{su:diffeq}. Put \(r_0=-w(1)\) and
+\(D_\star=1+1/(1-Q)-\theta_0\). Integrating \(xw''(x)\) over \([0,1]\) and using
+\eqref{eq:data} gives
+\begin{equation}\label{eq:constraint}
+ \int_0^1 x\,\varpi(x)\,\frac{dx}{\mathcal G(x)}
+     =D_\star r_0+\Bigl(E_0-\frac{\theta_0}{1-Q}\Bigr)c_1 .
+\end{equation}
+We use this constraint to eliminate both endpoint terms at once.
+
+Set \(\bar s=1-s\) and \(\Delta_\theta=\theta_0-E_0\).
+Expand \(w(s)\) and \(v(s)\) at \(1\) with the integral remainder in \(w''\):
+\(w(s)=w(1)-w'(1)\bar s+\int_s^1(x-s)w''(x)\,dx\), and, since \(v'=-w\),
+\(v(s)=c_1+w(1)\bar s-w'(1)\bar s^2/2+\int_s^1\frac{(x-s)^2}2w''(x)\,dx\).
+Substituting in \eqref{eq:diff}, with \(w(1)=-r_0\) and
+\(w'(1)=-\theta_0r_0+E_0c_1\), gives
+\begin{equation}\label{eq:upper}
+ \varpi(t)=\varpi(s)+\alpha_0(t)\varpi(Qt)+\mathcal I_t \varpi
+                  -P_0(t)\bigl(r_0-\varsigma(s)c_1\bigr),
+\end{equation}
+where
+\begin{align*}
+ \mathcal I_t \varpi&=\Lambda_s\int_s^1
+   \left(\frac{x^2-s^2}2-\epsilon\frac{(x-s)^2}2\right)
+   \varpi(x)\,\frac{dx}{\mathcal G(x)},\\
+ p_s&=1-\theta_0(1-s^2)/2-\epsilon(\bar s-\theta_0\bar s^2/2),
+   \qquad P_0(t)=\Lambda_s p_s,\\
+ \varsigma(s)&=1+\frac{\Delta_\theta(1-s^2)/2-\epsilon(s+\Delta_\theta\bar s^2/2)}{p_s}.
+\end{align*}
+Indeed, by \eqref{eq:FG} the kernel is
+\(F_1(x-s)+F_2(x-s)^2/2=\Lambda_s[(x^2-s^2)/2-\epsilon(x-s)^2/2]\), and a
+direct collection of terms gives the coefficients of \(r_0\) and \(c_1\)
+as \(-\Lambda_sp_s\) and \(\Lambda_sp_s\varsigma\).
+The integral involves only the interval \([S(1),1]\).
+
+Here are bounds for the coefficients of \eqref{eq:upper}.
+We have \(.054<\Upsilon'(0)=\gamma(0)\beta<.126\) by Lemma~\ref{le:shape}. By
+\eqref{eq:theta} at \(t=0\), \(\theta_0=(1+\Upsilon'(0))/2\), so
+\(.527<\theta_0<.563\) and \(1.618<D_\star<1.68\).
+Lemma~\ref{le:FG} gives \(E_0=\theta_0^2/2+3/8+Z(0)/4\), where
+\(Z(0)=\beta^2\Sigma(0)\in(.036,.087)\) by Lemmas~\ref{le:moment} and~\ref{le:shape}.
+Since \(\theta-\theta^2/2\) increases for \(\theta<1\), this gives \(|\Delta_\theta|<.022\).
+Using Lemma~\ref{le:dist} gives
+\[
+ p_s\ge1-.315(1-s^2)\ge s,\qquad
+ .527s-.019\le dp_s/ds\le .596s+.019 .
+\]
+For the lower bound use \(\epsilon\bar s\le .033s(1-s)\).
+The numerator of \(\varsigma-1\) has modulus at most
+\(.011(1-s^2)+.033s(s+.0023)\).
+Its derivative has modulus at most
+\(.022s+.041(s+.0023)+.033s(1+.022\bar s)\).
+Consequently
+\[
+ |\varsigma-1|<.034,\qquad |\varsigma'|<.121 .
+\]
+The logarithmic derivative of \(\Lambda_s\) is
+\(2\gamma(s)-3/s+2e_*\). Thus
+\begin{align*}
+ 0<P_0'(t)&\le .513\sqrt{s}\,(3/s-.18-.527s+.019) P_0(t),\\
+ P_0(t)&\le\frac{.75\cdot.663(1+.066s)e^{-.18\bar s}
+                          (1-.527(1-s^2)/2)}{s^3},\\
+ P_0(t)&\ge\frac{.75\cdot.614e^{-.642\bar s}(1-.315(1-s^2))}{s^3}.
+\end{align*}
+We used \(\mathcal G(1)=(2a)^2<.663\) and \(>.614\), and integrated \(2\gamma\).
+Both envelopes decrease with \(s\), as follows by logarithmic
+differentiation. Since \(f(S(\psi))=qf(\psi)=0\), we have \(S(\psi)=\psi\), and the lower envelope gives \(P_0(\psi)>.88\).
+The upper bounds give
+\[
+\begin{array}{c|ccc}
+ &s\ge .553&s\ge .682&s\ge .914\\ \hline
+ P_0(t)<&2.31&1.34&.66\\
+ P_0'(t)<&4.4&&.86
+\end{array}
+\]
+by substitution. For these comparisons one can use
+\(e^u\ge1+u+u^2/2\) for \(u\ge0\).
+For the lower bound on \(P_0(\psi)\), evaluate the lower envelope at
+\(s=.70>\psi\), which is allowed since it decreases. The exponent is
+\(.642(1-.70)<.2\), and the value is more than \(.92\).
+
+To prove the first sentence of Proposition~\ref{pr:Qvisible} it suffices to show that
+\(\varpi(\tau)=0\) forces \(v=0\), where \(\tau=S(Q\psi)\).
+Indeed the space of such \(v\) is then of dimension at most one, since
+\(v\mapsto\varpi(\tau)\) is linear, and \(V_1\) of \eqref{eq:modes} belongs to it
+with \((T-Q)V_1=0\).
+This choice of \(\tau\) removes the first term on the right of \eqref{eq:upper} at
+\(t=Q\psi\).
+Put
+\[
+ y_*=\sup_{[S(1),1]}|\varpi'|,\quad y_0=\sup_{[0,Q]}|\varpi'|,
+ \quad m_0=\sup_{[0,Q]}|\varpi|,\quad
+ \eta=|r_0-\varsigma(\psi)c_1|,\quad c_*=|c_1| .
+\]
+Since \(.104<Q\psi<.119\), Lemma~\ref{le:shape} gives \(.939<\tau<.958\), and
+we have \(|\varpi(x)|\le |x-\tau|y_*\) on \([S(1),1]\).
+Write \(\hat s=\max(1-s,.122)\).
+The integrals of \(|x-\tau|\) and \((x-s)|x-\tau|\)
+on \([s,1]\) are at most \(\hat s^2/2\) and \(\hat s^3/6\).
+Indeed enlarge to \([1-\hat s,1]\) and replace \(s\) by \(1-\hat s\).
+In the second integral the correction to \(\tau=1\) is
+\(-\iota\hat s^2/2+\hat s\iota^2-\iota^3/3\le0\) for
+\(\iota=1-\tau\le\hat s/2\).
+
+Use \(\mathcal G(s)\le \mathcal G(x)\) and write \(N_s=.75(1+.066s)/s^3\).
+Then
+\begin{align*}
+ |\mathcal I_t \varpi|&\le I_* y_*,\qquad I_*=N_s(1+s)\hat s^3/12,\\
+ |\partial_t\mathcal I_t \varpi|&\le
+ .513\sqrt{s}\bigl[(3/s-.18)I_*+N_s(s+.021\hat s^2)\hat s^2/2\bigr]y_* .
+\end{align*}
+Indeed the kernel vanishes at \(x=s\).
+Its derivative inside the integral is
+\(-s-\epsilon_s(x-s)^2/2+\epsilon(x-s)\) with respect to \(s\).
+Here \(|-s+\epsilon(x-s)|\le s\), since \(\epsilon(x-s)\le.033s\).
+The upper bounds decrease with \(s\).
+Their multipliers are at most \(.054,.21\) throughout
+and \(.001,.005\) for \(s\ge.914\).
+The first is at most \(.012\) for \(s\ge.682\).
+
+For \(0\le t\le Q\) we have \(s>.914\),
+\(|s-\tau|\le.061\) and \(|\varsigma(s)-\varsigma(\psi)|<.039\).
+Use \eqref{eq:upper} there and then at \(\psi\), substituting
+the same equation at \(Q\psi\) to bound \(\varpi(Q\psi)\).
+Since \(\alpha_0(\psi)/P_0(\psi)<.30\), this gives
+\begin{align*}
+ m_0&\le .062y_*+.18m_0+.66(\eta+.039c_*),\\
+ \eta&\le .30[.18m_0+.001y_*+.66(\eta+.039c_*)]+.014y_* .
+\end{align*}
+Differentiating on \([0,Q]\) gives
+\[
+ y_0\le.518y_*+.030y_0+.076m_0+
+ .86(\eta+.039c_*)+.66\cdot.513\cdot.121c_* .
+\]
+Solving these inequalities yields
+\[
+ m_0\le.096y_*+.042c_*,\quad \eta\le.025y_*+.013c_*,\quad
+ y_0\le.565y_*+.093c_* .
+\]
+For \(t\le.63\) we have \(s>.709\), so \(|s-\tau|<.26\).
+Thus
+\[
+ |\varpi(t)|\le.272y_*+.264m_0+1.34(\eta+.039c_*)
+            \le.331y_*+.082c_* .
+\]
+On \([S(1),1]\) we have \(|\varpi|\le.41y_*\).
+These intervals cover \([0,1]\) since \(S(1)\le.79^2\).
+After substituting \(r_0=\varsigma(\psi)c_1+(r_0-\varsigma(\psi)c_1)\)
+in \eqref{eq:constraint}, the coefficient of \(c_1\) has modulus at least
+\[
+ 1.618\cdot.966-.022-.563\cdot.166/.834>1.42 .
+\]
+As \(\int_0^1 x\,dx/\mathcal G(x)<1/(2\cdot.6387^2)<1.23<1.30\), we get
+\(1.42 c_*\le1.30(.41y_*+.082c_*)+1.68\eta\), hence \(c_*\le.46y_*\).
+
+Finally on \(t\ge S(1)\) we have \(l<.454\) and
+\(|\varsigma(s)-\varsigma(\psi)|\le.020\), since \(.553<s\le(1-.21\cdot.553)^2\).
+Differentiation of \eqref{eq:upper} now gives
+\begin{align*}
+ y_*&\le.454y_*+.044y_0+.17m_0+.21y_*\\
+  &\qquad+4.4(\eta+.020c_*)+2.31\cdot.454\cdot.121c_*
+  \le.95y_* .
+\end{align*}
+This forces \(y_*=0\), then \(c_1=r_0=\varpi=0\).
+The affine function \(w\) vanishes at both ends by \eqref{eq:data}, so \(v'=0\) and
+\(v=c_1=0\). This proves Proposition~\ref{pr:Qvisible}.
+\section{Differential independence at arbitrary dilations}\label{se:dilations}
+
+We prove Theorem~\ref{th:independence}. Proposition~\ref{pr:full} attaches
+to each dilate of \(\mathcal F(z)=zR(z)\) a formal asymptotic series.
+The first singularities of the Laplace integrals in \eqref{eq:Lap} along
+certain rays distinguish all these series, including their derivatives.
+We first explain how to use such singularities in a polynomial relation.
+
+\subsection{Products of Laplace integrals}
+
+Let \(\mathbf B(x)\) be a vector of \(d\) germs at \(x=0\) with convergent
+expansions in half-integral powers of \(x\), of orders at least \(-1/2\).
+Fix \(\sqrt x>0\) for \(x>0\). For \(\mathbf c\in\mathbb C^d\) form the
+vector of formal series
+\begin{equation}\label{eq:formal}
+ \widehat{\mathbf F}(t)=\mathbf c+
+ \sum_{\substack{\nu\in\frac12\mathbb Z\\ \nu\ge-1/2}}
+ \Gamma(\nu+1)[x^\nu]\mathbf B(x)\,t^{\nu+1}.
+\end{equation}
+It is the asymptotic series of \(\mathbf c+\int_0^\infty
+e^{-x/t}\mathbf B(x)\,dx\) as \(t\to0\), after the substitution of \(t=1/N\).
+
+\begin{lemma}\label{le:rank}
+Suppose that along certain straight segments from zero to
+\(\omega\ne0\) the germs continue holomorphically on the open segment,
+with the determination obtained by rotating near zero.
+Assume that at each endpoint they have convergent expansions in
+half-integral powers with
+\[
+ \mathbf B(x)=(x-\omega)^{-1/2}\mathbf v_\omega+O(1).
+\]
+If the vectors \(\mathbf v_\omega\) span \(\mathbb C^d\), then the entries
+of \(\widehat{\mathbf F}\) are algebraically independent over \(\mathbb C\).
+\end{lemma}
+
+\begin{proof}
+Take a nonzero polynomial \(P\) of least total degree with
+\(P(\widehat{\mathbf F})=0\). Expand it at \(\mathbf c\). Its constant
+term vanishes. Replace every product of positive degree by the convolution
+of the corresponding germs. The resulting sum is identically zero near the
+origin. Indeed convolution along a segment satisfies
+\[
+ (x^\nu*x^\mu)(x)=
+ \frac{\Gamma(\nu+1)\Gamma(\mu+1)}{\Gamma(\nu+\mu+2)}\,x^{\nu+\mu+1}.
+\]
+So it corresponds to multiplication in \eqref{eq:formal}. The convergent
+expansions can be integrated term by term. For a product of \(j\) factors,
+the integral over the simplex \(\sum s_i=1\), \(s_i\ge0\), uses the arguments
+\(s_ix\) and the factor \(x^{j-1}\). The bound by a constant times
+\(\prod s_i^{-1/2}\) is integrable, locally uniformly away from \(x=0\).
+This also continues the zero identity along every regular segment.
+
+Fix \(\omega=D_1e^{i\phi}\) with \(D_1>0\). Choose \(D_2>D_1\) close to
+\(D_1\) and a small \(\gamma>0\) with \(D_2\cos\gamma>D_1\). We may assume
+that the wedge of angles \(\phi\pm\gamma\) out to radius \(D_2\) is regular
+after a cut from \(\omega\) outward along the middle ray. To see this, use the
+two convergent expansions near the ends and a neighborhood of the compact
+segment between them. For \(u_1>0\) write
+\[
+ \mathbf F_\pm(u_1)=\mathbf c+
+ \int_0^{D_2e^{i(\phi\pm\gamma)}}e^{-u_1e^{-i\phi}x}\mathbf B(x)\,dx .
+\]
+We claim that \(P(\mathbf F_\pm(u_1))=O(\exp(-u_1D_2\cos\gamma))\) as
+\(u_1\to+\infty\). For each monomial, integrate over the cube of lengths from
+\(0\) to \(D_2\). On the part where their sum is at most \(D_2\), the
+addition of the monomials integrates the zero convolution identity on the
+corresponding ray. On the rest the exponential gives the bound, and the
+other factors are integrable.
+
+Deform both paths to the middle ray, on opposite sides of the cut. The
+small circles at zero and at \(\omega\) disappear by integrability. The
+outer arcs contribute \(O(\exp(-u_1D_2\cos\gamma))\). On the incoming
+segment the two integrals cancel. Beyond \(\omega\) the inverse square roots
+differ by a sign. Thus
+\[
+ \mathbf F_+(u_1)-\mathbf F_-(u_1)
+ =e^{-D_1u_1}u_1^{-1/2}\bigl(c_\omega\mathbf v_\omega+O(u_1^{-1})\bigr),
+ \qquad c_\omega=\pm2e^{i\phi/2}\Gamma(1/2).
+\]
+Indeed the integral powers have no jump, and the next possible jump has
+order \(1/2\). On each original ray we also have the full asymptotic
+expansion \eqref{eq:formal} with \(t=e^{i\phi}/u_1\). To see this, integrate
+any finite number of terms at zero. For \(x^\nu\) the phase
+\(e^{i(\phi\pm\gamma)(\nu+1)}\) is multiplied by \(e^{\mp i\gamma(\nu+1)}\)
+from the Laplace integral. The remainder on a small initial segment has the
+order of the next integrated power. The rest is exponentially small.
+
+By minimality of \(P\), the formal gradient \((\nabla P)(\widehat{\mathbf F})\)
+is nonzero. Indeed some partial derivative is nonzero and of smaller degree.
+Let \(\mathbf w\,t^\lambda\) be its first nonzero vector term. Choose
+\(\omega\) with \(\mathbf w\cdot\mathbf v_\omega\ne0\) for the bilinear
+pairing. Taylor expansion of \(P(\mathbf F_+)-P(\mathbf F_-)\) now gives a
+nonzero leading term of order \(e^{-D_1u_1}u_1^{-\lambda-1/2}\). The terms
+that are at least quadratic in the difference are \(O(e^{-2D_1u_1}/u_1)\).
+This contradicts the bound \(O(\exp(-u_1D_2\cos\gamma))\), because
+\(D_2\cos\gamma>D_1\).
+\end{proof}
+
+\subsection{The first singularities}
+
+Put \(\beta_0=\log(1/a)\). For each integer \(m\ge1\) choose
+\[
+ n_m=\begin{cases}
+  1&\text{if \(m\) is odd},\\
+  2&\text{if \(4\mid m\)},\\
+  4&\text{if \(m\equiv2\pmod4\)},
+ \end{cases}
+ \qquad \omega_m=m\beta_0+n_m\pi i .
+\]
+Then \(e^{\omega_m}=q^{-m}\). The odd indices already distinguish dilations
+with distinct squares. For opposite dilations we also need the even indices.
+The choice of \(n_m\) keeps the open segment free of unwanted critical values
+under the exponential.
+
+We use the domain \(\Omega\) of the fixed point and its properties from
+Section~3 of the companion paper \cite{Hyper}. We recall them. The function
+\(g\) extends to a simply connected proper subdomain \(\Omega\) of the plane,
+holomorphic and even, which contains the real axis.
+For each \(d\ge0\) there is a restriction of \(g^{\circ2^d}\) that is proper
+from a subdomain onto \(q^{-d}V\), where \(V\) is the slit plane on which
+\(h\) is univalent. These restrictions satisfy
+\(g^{\circ2^d}(u)=q^dg(q^{-d}u)\). The maps \(x\mapsto qx\) and
+\(G(x)=g(qx)\) preserve \(\Omega\), and \(g\circ G=qg\) on \(\Omega\).
+The sets \(q^{-d}V\) contain arbitrarily large disks.
+Finally \(g^{\circ2^d}(0)=q^d\), so the critical orbit never repeats, and an
+orbit inside a proper restriction visits zero at most once.
+
+\begin{lemma}\label{le:sites}
+For all sufficiently large \(m\), the function \(J\) of \eqref{eq:jump} and
+the function \(\mathcal L(\,\cdot\,,\zeta)\) continue along the open segment
+from zero to \(\omega_m\). At \(\omega_m\) the function \(J\) has a
+convergent expansion in powers of \((x-\omega_m)^{1/2}\) that starts with
+\(j_m(x-\omega_m)^{1/2}\), where \(j_m\ne0\). The function \(\mathcal L\)
+has a simple pole at \(\omega_m\) with residue \(\zeta^m\), for
+\(a<|\zeta|<1/a\) and \(\zeta\ne1\).
+\end{lemma}
+
+\begin{proof}
+\emph{The kernel.} Expand the positive and the negative indices in geometric
+series in the strip of \eqref{eq:Lap}. We find
+\begin{equation}\label{eq:kernel}
+ \mathcal L(x,\zeta)=\frac1{1-1/\zeta}+\frac1{e^x-1}
+ +\sum_{j\ge1}\zeta^{-j}\frac{q^je^{-x}}{1-q^je^{-x}}
+ -\sum_{j\ge1}\zeta^j\frac{q^je^x}{1-q^je^x}.
+\end{equation}
+Both sums converge normally away from the displayed poles. The residue at
+zero is \(1\). For positive real part the poles occur at \(e^x=q^{-j}\).
+The last sum gives the residue \(\zeta^m\) at \(\omega_m\).
+
+\emph{Continuation of \(W_*\) into the half-planes.}
+For the mixture \eqref{eq:mixture} one computes
+\(\operatorname{Im}h(y)=-(\operatorname{Im}y)\int(1-\xi)|1-\xi y|^{-2}d\mu(\xi)\).
+So \(h\) maps each open half-plane into the opposite one, and
+\(u=\sqrt h\), taken with positive real part, maps each open half-plane
+into the opposite one, and \(u^{\circ2}\) maps each into itself.
+By \cite[Section~3]{Hyper} the function \(h\) is bounded on each closed
+half-plane.
+The germ of \(u\) agrees with the real function \(u\) on \((0,1)\).
+It has the attracting real fixed point \(p\in V_*\) with \(-1<u'(p)<0\)
+(Section~\ref{su:ca4}).
+The map \(u^{\circ2}\) is a holomorphic self-map of the half-plane \(H\).
+It has no fixed point in \(H\), because the iterates converge to \(p\in\partial H\) near
+\(p\). By the Denjoy--Wolff theorem its iterates converge to \(p\), locally
+uniformly on \(H\). By continuity of \(u\) at \(p\), the odd iterates converge
+to \(u(p)=p\) as well. Hence every compact subset of an open half-plane enters
+\(V_*\) after finitely many steps, uniformly. Now use
+\[
+ W_*(y)=-Q\varrho(y)-2u(y)\varrho(y)W_*(u(y))
+\]
+backwards from \(V_*\). The equation on \(V_*\) and the invariance of \(V_*\)
+give consistency. So \(W_*\) continues holomorphically to both open
+half-planes, and
+\(E_*(v)=W_*(v)+W_*(-v)\) is holomorphic in the lower half-plane.
+The function \(E_*\) is also holomorphic near zero and \(E_*(0)=2W_*(0)\).
+By Proposition~\ref{pr:W0}, \(E_*(0)\ne0\), so \(E_*\) is not identically
+zero. This replaces any appeal to a separate nonvanishing lemma.
+
+\emph{The critical values.} Consider \(g\) on \(\Omega\). It is real and
+holomorphic near the whole real axis, since the rescaled domains
+contain every bounded real interval for large scale. By the proper
+restrictions, each critical value of \(g\) has the form \(q^{-d}c_i^*\),
+where \(c_i^*=g^{\circ i}(0)\) for \(i\ge1\). All critical points are
+simple, because the orbit segment in a proper restriction meets zero at most
+once. Pairing the iterates gives
+\[
+ c^*_{2i}=qc^*_i,\qquad
+ 1\ge c^*_{2i+1}=g(qc^*_i)\ge g(a)=\sqrt{S(1)}>\sqrt a .
+\]
+The last inequality is \(S(1)>a\) of Proposition~\ref{pr:numbers}. So every
+critical value is \(q^{-k}v\) with \(k\in\mathbb Z\) and \(\sqrt a<v\le1\).
+
+\emph{The path.} Write \(x=\tau\omega_m\) with \(0<\tau<1\). The real
+crossings of \(e^x\) occur at \(\tau=j/n_m\) for \(1\le j<n_m\). When
+\(n_m=2\), the exponent \(mj/n_m\) is even and the crossing is negative.
+When \(n_m=4\), the first and third exponents are half-odd integers, and the
+middle exponent is odd, so the crossing is positive. In the critical value
+formula, the logarithmic modulus divided by \(\beta_0\) lies in
+\((k-1/2,k]\) with sign \((-1)^k\). So every crossing avoids the critical
+values. It also avoids the poles of \eqref{eq:kernel}.
+
+Lift \(g(t_0)=e^x\) along the segment, starting at \(t_0=u(e^x)\) on the
+determination from the upper bank. Use one proper restriction whose target
+\(q^{-d}V\) contains the entire image path. The inverse continues by path
+lifting away from critical values. At the terminal value, properness traps
+the lift near one of finitely many preimages. A local power coordinate there
+gives the limiting preimage and the local expansion.
+
+Put \(t_j=G^{\circ j}(t_0)\). Then \(g(t_j)=q^je^x\). Since
+\(G([0,1])\subset[g(a),1]\), for \(j>0\) the lift starts at the positive
+inverse of \(q^j\). In particular \(t_m=u(q^me^x)\) along the open
+segment, because \(|q^me^x|<1\). At the endpoint \(t_m\to0\).
+Differentiating \(g\circ G^{\circ m}=q^mg\) at the limit \(T_m\) of \(t_0\)
+gives \(g'(T_m)=0\). This critical point is simple.
+
+\emph{Continuation of \(E_*\) on the same path.} On each open arc between
+real crossings, all \(t_j\) are nonreal by their images. On the first arc we
+have \(t_j=u(q^je^x)\) for \(0\le j\le4\) by the initial choices and the
+continuation in the half-planes. These five functions are bounded
+independently of \(m\), by the boundedness of \(h\) on both half-planes. At
+each crossing, including the endpoint, \(|q^je^x|\to\infty\) as
+\(m\to\infty\) for fixed \(j\). Hence a uniformly bounded family of these
+lifts stays uniformly away from the real axis there. Otherwise a subsequence
+would approach a finite real point, where \(g\) is holomorphic.
+
+To extend the bound over each successive arc, use
+\(t_j=a^{-1}u(t_{j+1})\). Indeed \(g(at_j)=t_{j+1}\) by evenness. At the
+start the positive determination gives this identity for \(j>0\). For
+\(j=0\) the initial \(t_0\) lies in the fourth quadrant, which again gives
+the root with positive real part. The identity continues as long as
+\(t_{j+1}\) stays in its original open half-plane. So after a crossing where
+the lifts through index \(i\) are bounded, the lifts through \(i-1\) are
+bounded on the next arc by \(a^{-1}\sup|u|\). There are at most three
+interior crossings. It follows that for all large \(m\), \(t_0\) stays in the
+lower half-plane, and the endpoints \(T_m\) lie in a common compact subset
+of it.
+
+The \(T_m\) are distinct, because \(g(T_m)=q^{-m}\). Hence
+\(E_*(T_m)\ne0\) for all large \(m\), by the identity theorem. Formula
+\eqref{eq:jump} continues as \(J(x)=g'(t_0)E_*(t_0)/(2\pi i)\), since
+\(g'(u(y))=2u(y)\varrho(y)\) at the start. The simple critical point \(T_m\)
+gives a nonzero leading term of order \(1/2\) in \(g'(t_0)\). This proves the
+lemma.
+\end{proof}
+
+\subsection{Separation of the derivatives}
+
+\begin{proof}[Proof of Theorem~\ref{th:independence}]
+Write \(\Theta=z\,d/dz\). For the distinct nonzero dilations \(b_i\) choose
+integers \(p_i\) with \(\sqrt a\le|q^{p_i}/b_i|\le1/\sqrt a\). This is
+possible by rounding on the logarithmic scale. Since \(\sqrt a>5/8\), the
+numbers \(\xi_i=q^{p_i}\zeta/b_i\) lie in the band of
+Proposition~\ref{pr:full} when \(|\zeta|=1\). Choose \(|\zeta|=1\) with
+\(\xi_i\ne1\) for every \(i\). Only finitely many choices are forbidden.
+At the sample points \(z_N=q^{1-N}/\zeta\) we have
+\[
+ b_iz_N=q^{1-(N-p_i)}/\xi_i .
+\]
+Apply \(\Theta^j\) to \(\mathcal F(b_iz)\) before evaluation. It acts on the
+right side of \eqref{eq:Lap} as \((-\xi\partial_\xi)^j\) at \(\xi=\xi_i\).
+So for \(0\le j\le\ell\) the evaluated functions have expansions
+\eqref{eq:formal} in \(t=1/N\), with constant entries \(-B_*\) for \(j=0\)
+and zero otherwise. The corresponding germs are
+\[
+ B_{i,j}(x)=2e^{p_ix}J(x)\Bigl[(-\xi\partial_\xi)^j\mathcal L(x,\xi)\Bigr]_{\xi=\xi_i}.
+\]
+Indeed \(\mathcal L\) has at most a simple pole at zero by
+\eqref{eq:kernel}, and \(J=O(\sqrt x)\). So \(B_{i,j}\) has order at least
+\(-1/2\) there. Integration of the expansion to any fixed order is justified
+as in Lemma~\ref{le:rank}. The remainder in \eqref{eq:Lap} is exponentially
+small.
+
+By Lemma~\ref{le:sites}, the leading singular vectors at the endpoints, up to
+the common factor \(2j_m\ne0\), are
+\[
+ \Bigl(e^{p_i\omega_m}(-m)^j\xi_i^m\Bigr)_{i,j}
+ =\Bigl((-m)^j(\zeta/b_i)^m\Bigr)_{i,j}.
+\]
+They span the full space. Indeed a linear functional that vanishes on them
+would give \(\sum_iP_i(m)(\zeta/b_i)^m=0\) for every large integer \(m\),
+with \(\deg P_i\le\ell\). For a chosen \(i\), apply the forward shift minus
+\(\zeta/b_h\), raised to the power \(\ell+1\), for every \(h\ne i\). These
+operators annihilate all other summands. They preserve the degree of any
+nonzero polynomial that multiplies \((\zeta/b_i)^m\). Thus \(P_i=0\) for
+every \(i\). Lemma~\ref{le:rank} proves the independence of the formal
+series.
+
+Suppose there were a polynomial relation over \(\mathbb C(z)\) among the
+Euler derivatives. After clearing denominators, collect it by powers of
+\(z\). The coefficient of its highest power is a nonzero polynomial in the
+derivatives with constant coefficients. All the entries are bounded at
+\(z_N\). Dividing by the highest power shows that the value of this
+coefficient is \(O(|z_N|^{-1})\), which is exponentially small in \(N\).
+So its full expansion vanishes, contrary to formal independence.
+
+Multiplication by \(b_iz\) and the conversion between Euler and ordinary
+derivatives are invertible triangular changes over \(\mathbb C(z)\). This
+proves the assertion for \(R\). For each \(i\) the identity
+\[
+ (b_iz)^2C(b_iz)=1-d_1b_iz-1/R(b_iz)
+\]
+is rationally invertible. Differentiating through order \(\ell\) gives
+equality of the fields generated by the two respective lists. We may
+therefore choose either function at each dilation. Taking both leaves the
+same transcendence degree.
+\end{proof}
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol and GPT-6.3 Astra from OpenAI in Codex.
+
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ADH}
+Boris Adamczewski, Thomas Dreyfus, and Charlotte Hardouin,
+  \emph{{Hypertranscendence and linear difference equations}}, J. Amer. Math.
+  Soc. \textbf{34} (2021), no.~2, 475--503, Numbering of arXiv:1910.01874v2.
+
+\bibitem{BeckerBergweiler}
+Paul-Georg Becker and Walter Bergweiler, \emph{{Hypertranscendency of
+  conjugacies in complex dynamics}}, Math. Ann. \textbf{301} (1995), 463--468.
+
+\bibitem{BGM}
+Maxime Breden, Jorge Gonzalez, and J.~D.~Mireles James, \emph{{Validated
+  enclosure of renormalization fixed points via Chebyshev series and the DFT}},
+  Found. Comput. Math., online first, 2026,
+  \url{https://doi.org/10.1007/s10208-026-09763-9}. Theorem numbers from
+  arXiv:2409.20457v2.
+
+\bibitem{Buff}
+Xavier Buff, \emph{{Geometry of the Feigenbaum map}}, Conform. Geom. Dyn.
+  \textbf{3} (1999), 79--101, Numbering of the author's version,
+  \url{https://www.math.univ-toulouse.fr/~buff/Preprints/Feigenbaum/Feigenbaum.pdf}.
+
+\bibitem{CFN}
+Guy Casale, James Freitag, and Joel Nagloo, \emph{{Ax--Lindemann--Weierstrass
+  with derivatives and the genus 0 Fuchsian groups}}, Ann. of Math. (2)
+  \textbf{192} (2020), no.~3, 721--765.
+
+\bibitem{CEL}
+P.~Collet, J.-P. Eckmann, and O.~E.~Lanford III, \emph{{Universal properties of
+  maps on an interval}}, Comm. Math. Phys. \textbf{76} (1980), no.~3, 211--254.
+
+\bibitem{clCoulletTresser}
+P.~Coullet and C.~Tresser, \emph{{It{\'e}rations d'endomorphismes et groupe de
+  renormalisation}}, J. Physique Colloques \textbf{39} (1978), no.~C5,
+  C5--25--C5--28.
+
+\bibitem{EatonSpectrum}
+Michael~R. Eaton, \emph{{A normalised period-doubling fixed point and its
+  spectrum in Lean}},
+  \url{https://github.com/michaelreaton/lean-proofs/tree/8d54df696e88ac859d821111e95122620ecef7fd/feigenbaum},
+  2026.
+
+\bibitem{EckmannEpstein}
+J.-P. Eckmann and H.~Epstein, \emph{{Bounds on the Unstable Eigenvalue for
+  Period Doubling}}, Comm. Math. Phys. \textbf{128} (1990), 427--435.
+
+\bibitem{clEpstein}
+H.~Epstein, \emph{{New proofs of the existence of the Feigenbaum functions}},
+  Comm. Math. Phys. \textbf{106} (1986), 395--426.
+
+\bibitem{EpsteinLascoux}
+H.~Epstein and J.~Lascoux, \emph{{Analyticity properties of the Feigenbaum
+  function}}, Comm. Math. Phys. \textbf{81} (1981), no.~3, 437--453.
+
+\bibitem{clFeigenbaum78}
+Mitchell~J. Feigenbaum, \emph{{Quantitative Universality for a Class of
+  Nonlinear Transformations}}, J. Statist. Phys. \textbf{19} (1978), no.~1,
+  25--52.
+
+\bibitem{clFeigenbaum79}
+\bysame, \emph{{The Universal Metric Properties of Nonlinear Transformations}},
+  J. Statist. Phys. \textbf{21} (1979), no.~6, 669--706.
+
+\bibitem{Helminen}
+Jouni Helminen, \emph{{Differential Transcendence After Factorial Division:
+  Countable Singular Sets, Exact Ranks and Independent Dilates}}, Hexagon
+  2612.04415, 2026.
+
+\bibitem{clLanford}
+Oscar~E. Lanford, III, \emph{{A Computer-Assisted Proof of the Feigenbaum
+  Conjectures}}, Bull. Amer. Math. Soc. (N.S.) \textbf{6} (1982), no.~3,
+  427--434.
+
+\bibitem{Hyper}
+S.~Litsey, \emph{{Hypertranscendence of the Feigenbaum fixed point}}, Hexagon
+  2612.04495, 2026.
+
+\bibitem{clLyubich}
+Mikhail Lyubich, \emph{{Feigenbaum-Coullet-Tresser universality and Milnor's
+  Hairiness Conjecture}}, Ann. of Math. (2) \textbf{149} (1999), no.~2,
+  319--420.
+
+\bibitem{clMcMullen}
+Curtis~T. McMullen, \emph{{Renormalization and 3-Manifolds which Fiber over the
+  Circle}}, Annals of Mathematics Studies, no. 142, Princeton University Press,
+  Princeton, NJ, 1996.
+
+\bibitem{RajuSethna}
+Archishman Raju and James~P. Sethna, \emph{{Reexamining the renormalization
+  group: Period doubling onset of chaos}}, arXiv:1807.09517, 2018.
+
+\bibitem{clSullivan}
+Dennis Sullivan, \emph{{Bounds, Quadratic Differentials, and Renormalization
+  Conjectures}}, {Mathematics into the Twenty-first Century} (Felix~E. Browder,
+  ed.), American Mathematical Society Centennial Publications, vol.~II,
+  American Mathematical Society, Providence, RI, 1992, pp.~417--466.
+
+\bibitem{Varin}
+V.~P. Varin, \emph{{Spectral properties of the period-doubling operator}},
+  arXiv:1202.4672v2, 2012.
+
+\end{thebibliography}
+\end{document}

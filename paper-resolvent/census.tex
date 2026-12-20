@@ -1,0 +1,177 @@
+\section{Counting the eigenvalues}\label{se:census}
+
+Section~\ref{se:weighted} locates exactly one eigenvalue in each band with
+\(m\ge16\). Section~\ref{se:finite} produces a real candidate in each
+window with \(6\le m\le15\), and Section~\ref{se:certificates} treats the
+four largest ones. What remains is to show that nothing else exists, and that
+the eigenvalues found are simple. We do this by counting the eigenvalues
+outside the band \(m=16\). The count is by the winding number of a
+determinant on the circle \(|\lambda|=\tfrac85a^{15}\).
+
+\subsection{A winding number at \(m=16\)}
+
+Let \(T_n\) be the compression of \(\mathcal T=\DD(I+\KK)\) to the first
+\(n\) Taylor coefficients, in the space of
+Section~\ref{se:inverse}, and let \(\JJ_n\) and \(U_n=\JJ_n^{-1}y^m\)
+be the compressions of the operators of Section~\ref{se:elim}.
+
+\begin{lemma}\label{le:det}
+For \(\lambda=1/z=q^{m-1}\zeta\) with \(\zeta\ne1\),
+\[
+ \det(I-zT_n)=\prod_{j<n}(1-zq^{j-1})\;\det\JJ_n\;
+ \frac{1-\zeta+[\KK U_n]_m}{1-\zeta}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have \(I-zT_n=-z(T_n-\lambda)\) and, row by row,
+\([(T-\lambda)Y]_j=q^{j-1}[(\Lambda+K)Y]_j\), with
+\(\Lambda=\operatorname{diag}(1-\zeta q^{m-j})\).
+Since \(-zq^{j-1}(1-\lambda q^{1-j})=1-zq^{j-1}\),
+\(\det(I-zT_n)=\prod_j(1-zq^{j-1})\det(I+\Lambda^{-1}K_n)\).
+Here \(\Lambda^{-1}\) has entries \(p_j\) except in position \(m\),
+where it is \(\pi=1/(1-\zeta)\). So
+\(I+\Lambda^{-1}K_n=\JJ_n+\pi e_me_m^TK_n\), a rank-one perturbation of
+\(\JJ_n\). The matrix determinant lemma gives the factor
+\(1+\pi e_m^TK_n\JJ_n^{-1}e_m=1+\pi[\KK U_n]_m\).
+\end{proof}
+
+\begin{proposition}\label{pr:count}
+The operator \(T\) has exactly \(16\) eigenvalues, counted with algebraic
+multiplicity, in \(|\lambda|>\frac85a^{15}\). None lies on the circle.
+\end{proposition}
+
+\begin{proof}
+Let \(m=16\). Let \(z\) run once counterclockwise on
+\(|z|=\rho_*=1/(\tfrac85a^{15})\), so that \(|\zeta|=8/5\). We count the zeros
+of \(\det(I-zT_n)\) in \(|z|<\rho_*\) by the argument principle, for \(n\) large.
+
+The first factor vanishes at \(z=q^{1-j}\), which lies inside the circle
+exactly when \(1.6a^{16-j}<1\), that is for \(j\le15\). It
+contributes sixteen zeros, for \(n>16\).
+
+For the second factor, consider \(\JJ_n(t)=I+(P^0+t\Delta)K_n\),
+\(0\le t\le1\), with \(\Delta=P-P^0\), on the circle. The multipliers
+\(p^0_j+t\Delta_j\) differ from \(p^0_j\) by at most \(d_{|j-m|}\) in modulus, and
+they vanish at \(j=m\). The proof of Proposition~\ref{pr:weighted} uses
+the multipliers only through these bounds, in Lemma~\ref{le:kernel}. So it
+applies verbatim to \(P^0+t\Delta\). Hence \(\JJ(t)\) on the whole space is
+invertible for all \(t\in[0,1]\) and all \(\zeta\) on the circle.
+For \(t=0\) the matrix is constant in \(\zeta\), so its determinant has
+winding zero.
+The truncated operators converge to the full ones, uniformly on the
+compact set of \((t,\zeta)\), in the norm of the space with weight \(1.7^j\).
+Indeed \(\|\KK y^j\|\) on \(|y|\le1\) is at most \(6(1.24)^j\), and the
+coefficients of \(\KK Y\) are bounded for \(Y\) in the space, so the section
+omits input columns of operator norm \(O((1.24/1.7)^n)\) after smoothing.
+The omitted rows are \(\sum_{j\ge n}|p_j|1.7^j=O(.68^n)\) times a bound for the coefficients of
+\(\KK Y\). Hence \(\|\JJ(t,\zeta)-\JJ_n(t,\zeta)\|\to0\) uniformly. The inverses
+\(\JJ(t,\zeta)^{-1}\) are bounded uniformly on the compact set, because
+\(\JJ\) is continuous there and invertible at each point. So \(\JJ_n(t,\zeta)\)
+is invertible for large \(n\), with uniformly bounded inverse, and then the
+number \([\KK U_n]_m\) converges uniformly to \([\KK U]_m\). The determinant of
+\(\JJ_n(t,\cdot)\) does not vanish on the circle for any \(t\), so its winding
+number is independent of \(t\). It is zero at \(t=0\). Hence for all large \(n\)
+the determinant of \(\JJ_n\) has winding zero.
+
+The last factor has winding zero as well, because
+\(|1-\zeta|\ge.6\) on \(|\zeta|=8/5\) and \(|[\KK U_n]_m|<.08\) by
+Proposition~\ref{pr:weighted}, so it stays in the disk of radius \(1/7\)
+about \(1\). So \(\det(I-zT_n)\) has exactly sixteen zeros inside, for \(n\) large.
+
+Finally \(T_n\to T\) in operator norm by the same estimates, so the
+Riesz projections of \(T_n\) on \(|\lambda|>\frac85a^{15}\) converge to that
+of \(T\), and the ranks agree for large \(n\). The rank of the Riesz
+projection of \(T_n\) outside is the number of zeros of
+\(\det(I-zT_n)\) inside the \(z\)-circle.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:census}}
+
+\emph{Sixteen eigenvalues.} By Proposition~\ref{pr:count} there are exactly
+sixteen eigenvalues of modulus above \(1.6a^{15}\), counted with
+algebraic multiplicity. We exhibit sixteen distinct ones.
+They are \(\delta\), \(1\), \(Q\), \(Q^2\), a negative eigenvalue
+in each of the intervals \(I_2\), \(I_4\) of Table~\ref{ta:varin}
+(Proposition~\ref{pr:negative}), and for each \(6\le m\le15\) the real
+eigenvalue \(\lambda_m\) of Proposition~\ref{pr:finite}, with
+\(|\lambda_m/q^{m-1}-1|<.04\) for \(m\le9\) and \(<.02\) for \(m\ge10\).
+The numbers \(\delta\), \(1\), \(Q\) and \(Q^2\) are eigenvalues by
+Proposition~\ref{pr:spectral} and \eqref{eq:modes}. They are distinct from one another
+and from the others, because the moduli of the \(\lambda_m\) lie in the disjoint
+intervals \(a^{m-1}[.96,1.04]\) (consecutive ones differ by the factor
+\(a<.96/1.04\)), all below \(1.04a^5<.0106\), and
+\(|I_2|,|I_4|>.057\), \(Q^2>.0254\). The smallest modulus is
+\(|\lambda_{15}|>.98a^{14}>1.6a^{15}\), since \(1.6a<.98\).
+So these sixteen are all the eigenvalues of modulus above \(1.6a^{15}\), each
+is algebraically simple, and each is real. The moduli of \(Q^j\) for
+\(3\le j\le7\) are \(a^{2j}\), in the windows of \(m=2j+1\). So
+\(\lambda_m=Q^{(m-1)/2}\) for odd \(m\le15\), since \(Q^j\) is an eigenvalue by
+\eqref{eq:modes}. For even \(m\) in this range, \(q^{m-1}<0\), so
+\(\lambda_m<0\).
+
+\emph{The remaining spectrum.} Let \(m\ge16\). By Proposition~\ref{pr:weighted},
+\eqref{eq:A} and \eqref{eq:scalar} hold for every \(\zeta\) in the band of
+index \(m\). Proposition~\ref{pr:elim} shows that the annulus
+\((5/8)a^{m-1}\le|\lambda|\le(8/5)a^{m-1}\) contains exactly one eigenvalue
+\(\lambda_m\) of \(T\), real, algebraically simple, with
+\(|\lambda_m/q^{m-1}-1|<.077\,(.9)^{m-16}\) and amplitude \(\mathbf a_m\ne0\) by
+\eqref{eq:amp}. For \(6\le m\le15\) the annulus of index \(m\) is
+\([(5/8)a^{m-1},(8/5)a^{m-1}]\). It contains \(\lambda_m\) and no other
+eigenvalue. To see this, sort the other eigenvalues into four groups.
+The first group is \(\lambda_{m'}\) with \(m'>m\) and \(m'\le15\). Their moduli are at most
+\(1.04a^m<(5/8)a^{m-1}\), since \(1.04a<.42\). The second group is \(\lambda_{m'}\) with \(6\le m'<m\).
+Their moduli are at least \(.96a^{m-2}>1.6a^{m-1}\), since \(.96>1.6a\). The third group is
+\(\delta\), \(1\), \(Q\), \(Q^2\), \(\lambda_2\), \(\lambda_4\). Their moduli are at least
+\(Q^2>.0254\), which exceeds \(1.6a^{5}<.0164\). The fourth group is the
+eigenvalues \(\lambda_{m'}\) with \(m'\ge16\). Their moduli are at most
+\(1.08a^{15}<(5/8)a^{14}\), since \(1.08a<.44<5/8\).
+So for every \(m\ge6\) the closed annulus of index \(m\) contains exactly
+one eigenvalue, namely \(\lambda_m\).
+The annuli of consecutive indices overlap, since
+\((5/8)^2<a\). So the nonzero eigenvalues of modulus at most
+\(1.6a^{15}\) are exactly \(\{\lambda_m:m\ge16\}\), and all eigenvalues of
+\(T\) other than \(\delta\), \(1\), \(Q\), \(Q^2\), \(\lambda_2\) and
+\(\lambda_4\) are the \(\lambda_m\), \(m\ge6\). For odd \(m\) the
+eigenvalue \(\lambda_m\) equals \(Q^{(m-1)/2}\), by uniqueness in the annulus
+and \eqref{eq:modes}. For even \(m\) it is negative.
+This proves parts (a) apart from visibility, (b), and (c).
+
+\emph{The count above \(1.6a^9\).} Of the sixteen eigenvalues,
+exactly ten have modulus above \(1.6a^9\). They are \(\delta\), \(1\),
+\(Q\), \(Q^2\), \(\lambda_2\), \(\lambda_4\) and \(\lambda_6,\dots,\lambda_9\),
+since \(|\lambda_{10}|<1.02a^9\) and \(|\lambda_9|>.96a^8>1.6a^9\). Counting also
+\(\lambda_{10}\), eleven eigenvalues have modulus above \((5/8)a^9\).
+The extra one is \(\lambda_{10}\), because the annulus of index \(10\)
+contains no other.
+
+\emph{Visibility and the pole set.}
+The eigenvalue \(\delta\) is visible by Proposition~\ref{pr:expanding}, and
+\(Q\) by Proposition~\ref{pr:Qvisible}, since \(Q\) is algebraically simple by the count. The eigenvalues \(1\) and \(Q^2\) are visible by
+Proposition~\ref{pr:coordinate}, and \(\lambda_2\), \(\lambda_4\) by
+Proposition~\ref{pr:negative}, each being algebraically simple by the count.
+For \(m\ge16\) visibility is Proposition~\ref{pr:elim}\,(d). For
+\(6\le m\le15\), the matrix \(\JJ_m\) is invertible at the real \(\zeta_m\),
+hence in a complex neighborhood, in which also no multiplier \(p_j\) has a pole,
+since \(\zeta q^{m-j}=1\) forces \(|\zeta|=a^{j-m}\ne1\) for \(j\ne m\) near \(\zeta=1\).
+The third and fourth arguments in the proof of
+Proposition~\ref{pr:elim} use only this invertibility, and give
+\eqref{eq:exact} near \(\zeta_m\). Since \(\lambda_m\) is algebraically
+simple, the resolvent has at most a simple pole at \(\lambda_m\). The numerator
+\(d_m^*\EE U\) does not vanish by Proposition~\ref{pr:finite}, so \(s\) has a simple zero,
+and \eqref{eq:amp} shows that \(\lambda_m\) is visible.
+The poles of \(R\) are among the reciprocals of eigenvalues
+(Lemma~\ref{le:principal}), all poles are simple, and every nonzero
+eigenvalue is visible. This is \eqref{eq:poles} and part (a).
+
+\emph{The eigenfunctions and the amplitudes.}
+Part (d) is Proposition~\ref{pr:weighted} for \(m\ge16\), and for
+\(6\le m\le15\) the function \(U_m\) exists by Proposition~\ref{pr:finite}.
+No explicit constant is claimed for those finitely many \(m\).
+The physical form is \(U_m(f(t))/f'(t)\) by Lemma~\ref{le:conj}.
+Part (e): the sign and size of \(W_*(0)\) are proved in
+Proposition~\ref{pr:W0} and Section~\ref{su:ca2}, and
+Proposition~\ref{pr:amplitude} gives the asymptotics. The amplitude at
+\(1/\delta\) is positive by Proposition~\ref{pr:expanding}, and the amplitudes at \(1\) and at \(Q^{-2}\)
+are in Proposition~\ref{pr:coordinate}.
+\qed

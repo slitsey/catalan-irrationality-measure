@@ -1,0 +1,316 @@
+\section{Finite certificates and the comparison with numerics}\label{se:certificates}
+
+Three groups of facts used above are finite computations. They are the
+enclosure of the fixed point, the local inverse with the local solution
+\(W_*\) and the shifted inverses, and four bordered systems at the largest
+eigenvalues. Each is in its own subsection. All use exact integer
+arithmetic, and each comparison is an integer comparison before decimals are
+printed. The program for this section is \texttt{low5.js}. The programs for
+Sections~\ref{se:finite} and~\ref{se:weighted} are \texttt{cones5.js},
+\texttt{geo4.js} and \texttt{compare4\_audit2.py}.
+The sign of \(W_*(0)\), treated in Section~\ref{su:W0}, is read from the slit
+envelope that \texttt{geo4.js} certifies in Section~\ref{su:ca2}.
+
+\subsection{Computer-assisted: the fixed-point enclosure}\label{su:ca3}
+% CA-PART 3: rigorous enclosure of the fixed point.
+
+For a center \(c\) and radius \(r\) let \(\mathcal L(c,r)\) be the algebra
+of series \(v=\sum_iv_ix^i\), \(x=(t-c)/r\), with norm
+\(\|v\|_1=\sum_i|v_i|\). Composition by a map whose normalized argument
+has norm less than one acts on it. The profile return is
+\[
+ \mathcal R(F)(t)=\frac{F\bigl(F(F(1)^2t)^2\bigr)}{F(1)} .
+\]
+A fixed point with \(F(0)=1\) is a solution of the profile equation.
+Let \(P_f\) be the polynomial of degree \(53\) whose coefficients, decimals with
+\(36\) digits, are listed in the program.
+
+\begin{proposition}\label{pr:enclosure}
+In \(\mathcal L(1,2.5)\) there is exactly one fixed point \(F\) of
+\(\mathcal R\) with \(\|F-P_f\|_1\le10^{-15}\). It is real and equals \(f\).
+\end{proposition}
+
+The proof has five parts. Only the radius \(10^{-15}\) is used below.
+
+\emph{(1) Analytic estimates on a ball.} On the complex ball
+\(\|F-P_f\|_1\le.001\) the normalized norms of the two inner arguments
+are less than \(.497\) and \(.699\). The program uses the change in
+\(F(1)\) to enclose the first argument, then the derivative majorant for
+\(P\) and the radius of the input ball to enclose the second.
+On this ball \(|F(1)|>.398\), and the outer numerator has norm below \(3\).
+On the small ball, Cauchy's estimate on complex lines of radius \(.0005\)
+and polarization give \(\|D^2\mathcal R\|<1.3\cdot10^8\).
+
+\emph{(2) A contraction.} Let \(L_F\) be the finite approximate inverse of
+\(D\mathcal R(P_f)-I\) on the first \(32\) rows and columns, extended by the
+identity. The program verifies that the Newton update
+\(F\mapsto F-L_F(\mathcal R(F)-F)\) has displacement below
+\(2.62\cdot10^{-24}\) and derivative of norm below \(4\cdot10^{-7}\) on the
+ball of radius \(10^{-15}\). The derivative bound is the sum of three
+quantities that the program prints. They are \(1.5\cdot10^{-8}\) for the
+finite block, \(2.8\cdot10^{-9}\) for the omitted columns and
+\(2.7\cdot10^{-7}\) for the second derivative on the ball. For columns
+\(j\ge32\) the evaluation perturbation at \(1\) vanishes, and the two
+weighted powers of the normalized arguments bound the derivative tail. The
+identity defect on the first \(32\) columns is bounded column by column.
+So the update maps the ball into itself and is a contraction. The linear
+estimate also shows that \(D\mathcal R(P_f)-I\) is invertible, since its product
+with \(L_F\) is within \(1.5\cdot10^{-8}\) of the identity. The contraction
+gives a fixed point.
+
+\emph{(3) Rounding.} A polynomial ball stores \(145\) coefficients at
+integer scale \(10^{94}\), with one norm radius for the whole error.
+Products bound the discarded coefficients by their absolute sum and use the
+algebra inequality. When \(f'\) is used, the unknown tail on a disk where
+\(\|(t-1)/2.5\|_1\le s<1\) is bounded by \(10^{-15}/(2.5(1-s)^2)\). For each
+frozen operator column, a difference of composed powers is bounded by
+\(jb^{j-1}\) times the argument error, where \(b\) dominates both argument
+norms. All products with stored rational matrices, truncations, roundings,
+sums of columns and the final comparisons use integers.
+
+\emph{(4) The fixed point is real and normalized.} The fixed point is
+real by conjugation. Its derivative is negative on the real profile
+interval, bounded above by \(-1\) even on \([0,1.001]\). The identity
+\(\mathcal R(F)(0)=F(0)\) reads \(F(F(0)^2)=F(1)F(0)\). So \(x=F(0)\) is a
+root of \(F(x^2)-F(1)x\), whose derivative is negative near \(x=1\), and the
+ball places \(F(0)\) in that neighborhood. Hence \(F(0)=1\).
+
+\emph{(5) Identification with the Feigenbaum fixed point.}
+Put \(G(x)=F(x^2)\). It has a quadratic maximum at zero. For \(q=F(1)\) the
+program checks \(-.4<q<-.399\), and that \(G(q)>.7>|q|\), so the first
+image of \([-|q|,|q|]\) is disjoint from it. The normalized return of
+\(G\) on this interval is \(G\) itself. So \(G\) is infinitely
+renormalizable with period-doubling combinatorics. By the uniqueness of the
+real normalized period-doubling fixed point of quadratic type
+\cite[Theorem~6.6]{clLyubich}, \(F=f\).
+
+The saved output is the first line of \texttt{low5.out}. The margin in the
+contraction is the factor \(4\cdot10^{-7}\) against the bound \(1\). The
+displacement is \(2.6\cdot10^{-24}\) against the radius \(10^{-15}\).
+
+\subsection{Computer-assisted: the local inverse and \(W_*\)}\label{su:ca4}
+% CA-PART 4: local inverse of g and the local solution W_*.
+
+Let \(g(x)=f(x^2)\). Its inverse near \(y=.56\) is \(u\). On
+\(\mathcal L(.56,.33)\) the program solves \(g(U)=y\) by the update
+\(U\mapsto U-b(g(U)-y)\), where \(b\) is the reciprocal of the candidate for
+\(g'(.5)\). The center is obtained by keeping the polynomial coefficients after
+\(42\) updates. The program then tests the update with the exact \(f\)
+throughout the ball of radius \(10^{-13}\) about this center. The
+displacement is below \(8\cdot10^{-16}\) and the derivative norm is below
+\(.601\). The true inverse has \(\|(U-.56)/.33\|_1<.882\), so its weighted
+composition acts on the same algebra. The real value at \(y=.56\) is
+positive. The monotone inverse on \([0,1)\) and the identity theorem identify
+\(U\) with \(u\).
+
+On the same disk \(D_0=\{|y-.56|\le.33\}\) solve
+\[
+ (I+g'(u)C_u)W=-Qf'(u^2),\qquad C_uW=W\circ u .
+\]
+This is \((I+\KK)W=-Q\varrho\), because \(\varrho=f'(u^2)\) and
+\(2u\varrho=g'(u)\). The finite-column inverse test uses the first \(60\)
+Taylor rows and columns and the identity on the remaining ones.
+After applying the approximate inverse, the low-column and tail-column
+error norms are both below \(.0016\). The norm of the candidate divided
+by one minus the measured defect is less than \(4\), and the program prints
+\(3.07\). So \(I+\KK\) has an inverse on the coefficient algebra of \(D_0\)
+of norm less than \(4\), and the solution has error below
+\(1.7\cdot10^{-11}\) in this algebra. We call it \(W\).
+
+\emph{Identification with \(W_*\).} The solution agrees with \(W_*\)
+near the fixed point \(p\) of \(u\), in the overlap with the inner domain
+\(V_*\) of Section~\ref{se:inverse}. Indeed a nonzero difference would solve
+the homogeneous equation and have a finite order \(j\) at \(p\), requiring
+\(u'(p)^{j-1}=-1\), which is impossible for \(-1<u'(p)<0\). The point
+\(p\) is in the overlap. The map \(u\) sends the disk strictly into itself and
+interchanges the sides of its unique real fixed point, and this point belongs
+to \([0,\sqrt\psi]\). Both solutions are analytic along the common real
+subinterval up to \(u(0)\). So \(W_*=W\) on \(D_0\).
+
+\emph{Shifted inverses.} Let \(b=.89\). Multiplication by \(y/b\) in the
+variable \(X=(y-.56)/.33\) is multiplication by \((56+33X)/89\). It has norm one
+in the coefficient algebra. For \(h\ge0\) let \(L_h\) be the norm of
+\((I+\KK)^{-1}\) composed with multiplication by \((y/b)^h\), on elements
+of norm at most one. If \(h\ge h_0\), then \((y/b)^h=(y/b)^{h_0}(y/b)^{h-h_0}\),
+so \(L_h\le L_{h_0}\). The program applies the approximate inverse to the
+\(60\) shifted columns for \(h_0=5\), \(10\) and \(16\), with the same
+defect allowance \(.0016\). It prints \(1.6180\), \(1.2155\) and \(1.0502\). So
+\[
+ L_h\le3.1,\ 1.62,\ 1.22,\ 1.06\quad\text{for}\quad
+ 0\le h<5,\ 5\le h<10,\ 10\le h<16,\ h\ge16,
+\]
+where the first number is the bound \(3.07\) for the inverse itself.
+This is the input of Lemma~\ref{le:local}. The saved output is \texttt{low5.out}.
+
+
+\subsection{The sign of \(W_*(0)\)}\label{su:W0}
+
+The sign of \(W_*(0)\) fixes the sign of the residues, and
+\(W_*(0)\ne0\) is the reason for the exponent \(3/2\). It is part of the
+slit envelope (G4) of Lemma~\ref{le:geometry}, which is needed in any case for
+the weighted estimate and is certified by \texttt{geo4.js}.
+
+\begin{proposition}\label{pr:W0}
+\(-.12<W_*(0)<-.105\). In particular \(W_*(0)<0\).
+\end{proposition}
+
+\begin{proof}
+The point \(\tau=0\) belongs to the slit: it corresponds to \(s=1\), where
+\(h(1)=0\), and \(y=\pm i\tau=0\). It is the center \(j=0\) of the grid of
+Section~\ref{su:ca2}, with a disk of radius \(.000501\) about the origin. The
+function \(W_*\) is real on the real axis, so \(W_*(0)=\operatorname{Re}W_*(0)\).
+At this center the program \texttt{geo4.js} encloses \(\operatorname{Re}W_*\) by
+\(-.1087\) with error at most \(.0023\), so \(W_*(0)\) lies in
+\((-.1110,-.1064)\), and it checks, as an integer comparison at scale
+\(10^{50}\), the two inequalities of (G4) for the whole disk. Thus
+\(-W_*(0)>.105\) and \(-W_*(0)<.12\). The margin is \(.0014\) over the bound
+\(-.105\), and \(.1064\) over zero. \(\square\)
+\end{proof}
+
+\begin{remark}
+The sign has a structural explanation, which we do not use. Put \(g(x)=f(x^2)\).
+The equation for \(W_*\) at the points \(g(x)\) and \(x\) is a first order
+relation, with a coefficient of absolute value \(|g'(x)|\), along the orbit
+of the inverse branch \(u\) of \(g\) that starts at \(u(0)\). The orbit is
+attracted to the repelling fixed point \(p\) of \(g\), and \(W_*\) is determined
+there to first order. One replaces \(W_*\) by a cubic that has the same value
+and slope at \(p\). The cubic leaves a defect in the equation, which one expects, and
+can check numerically from the profile, to be nonnegative along the orbit. Since the
+relation propagates its sign from \(p\) back to \(u(0)\), the cubic bounds
+\(W_*\) from above at \(u(0)\). The cubic is negative there, and then the
+formula for \(W_*(0)\) in terms of \(W_*(u(0))\) gives a negative value.
+The comparison needs only the profile, but we have not carried it through
+as a proof.
+\end{remark}
+
+\subsection{Computer-assisted: the largest eigenvalues}\label{su:ca6}
+% CA-PART 6: small bordered systems.
+
+Let \(M\) be the operator \(\mathcal L\) of Section~\ref{se:setting} in the
+form
+\[
+ Mw=q^{-1}\{w(S)+2f(A)f'(S)w(A)\},\qquad M(f'v)=f'Tv .
+\]
+The two forms of \(\mathcal L\) agree. Indeed differentiating \(f(S)=qf\) gives
+\[
+ f'(t)=f'(S)\,\frac{2Qf(Qt)f'(Qt)}q .
+\]
+Both branch maps carry each disk used below strictly into itself, as
+checked by their normalized norms, and they preserve \([0,1]\).
+By Schwarz contraction in the disk metric every long enough word carries
+the disk into the analytic neighborhood of \([0,1]\) on which \(T\)
+is defined. The argument of Lemma~\ref{le:spaces}, with an inverse power
+on each nonzero generalized eigenspace, then identifies the spectra with
+algebraic multiplicities on the disk and on \(X\). The function \(1\) of
+\(T\) corresponds to \(f'\), and the evaluation at \(t=1\) of \(v\) to the
+evaluation of \(f'v\) divided by \(f'(1)\).
+
+\emph{Bordered systems.} Let \(\lambda\ne0\) and let \(e\) be a vector.
+Define on \(\mathcal L(c,r)\oplus\mathbb C\), with the sum norm,
+\[
+ \mathcal B_\lambda(w,s)=\bigl((I-\lambda^{-1}M)w+se,\ w(1)\bigr).
+\]
+The program checks that \(\|I-L\mathcal B_\lambda\|\le\kappa_0<1\), where
+\(L\) is the approximate inverse of the retained block and the identity on the
+omitted columns. The bound includes the omitted columns, which carry the
+factors \(|(1-c)/r|^n\) of the border row and the \(n\)th powers of the
+two normalized branch arguments. Then \(\mathcal B_\lambda\) is invertible.
+
+\begin{lemma}\label{le:border}
+Suppose that \(\mathcal B_\lambda\) is invertible, that \(\lambda\) is an
+algebraically simple eigenvalue of \(M\), and let \(e\) be the border vector. Let \((w,s)=\mathcal B_\lambda^{-1}(f',0)\). If \(s\ne0\), then
+\(f'\) is not in the range of \(I-\lambda^{-1}M\), and every eigenfunction
+\(w_0\) of \(\lambda\) has \(w_0(1)\ne0\). So the pole of \(R\) at
+\(1/\lambda\) is visible.
+\end{lemma}
+
+\begin{proof}
+Suppose \(f'=(I-\lambda^{-1}M)w_1\). Let \(w_0\) be an eigenvector of
+\(\lambda\). Then \(w_0(1)\ne0\), since \(\mathcal B_\lambda\) is injective.
+Adding a multiple of \(w_0\) to \(w_1\) we may take \(w_1(1)=0\). Now
+\((w_1,0)\) solves the system, so \(s=0\). Hence \(s\ne0\) implies that
+\(f'\) is not in the range. Since \(\lambda\) is algebraically simple, the
+space is the direct sum of the kernel of \(I-\lambda^{-1}M\), which is the
+range of the Riesz projection \(\Pi\), and the range of \(I-\lambda^{-1}M\),
+which is the kernel of \(\Pi\). So \(\Pi f'\ne0\), that is \(\Pi f'=cw_0\) with
+\(c\ne0\). By Lemma~\ref{le:principal}, applied to \(M\) and the
+function \(f'\) in place of \(T\) and \(1\), the coefficient of
+\((1-\lambda z)^{-1}\) in \(R\) is \(cw_0(1)/f'(1)\ne0\), since
+\(R(z)=[(I-zM)^{-1}f'](1)/f'(1)\). The argument does not use the border
+vector \(e\).
+\end{proof}
+
+\begin{proposition}\label{pr:coordinate}
+Let \(j\in\{0,2\}\). Suppose that \(Q^j\) is algebraically simple. Then its
+pole is visible, and the amplitude is positive for \(j=0\) and negative for
+\(j=2\).
+\end{proposition}
+
+\begin{proof}[Description of the certificate]
+For \(\lambda=Q^j\) take \(e=f'V_j\), which is an eigenvector by
+\eqref{eq:modes}, with \(e(1)\ne0\) by \eqref{eq:modeval}. The program uses
+the disk \((.65,1.45)\) and \(6\) and \(16\) Taylor rows for
+\(j=0\) and \(j=2\). It checks \(\kappa_0<.9\) in each case, and the
+printed values are \(.696\) and \(.664\). The inverse norms are \(2.78\) and
+\(33.8\). Then the scalar \(s\) of Lemma~\ref{le:border} is enclosed with its
+error, and its interval excludes zero. The amplitude is \(s\,e(1)/f'(1)\).
+Its centers are \(.32336\) with error \(4.7\cdot10^{-4}\) for \(j=0\) and
+\(-.0016503\) with error \(2.6\cdot10^{-9}\) for \(j=2\).
+Lemma~\ref{le:border} gives visibility once simplicity is known.
+Simplicity is proved in Section~\ref{se:census}.
+\end{proof}
+
+The saved output is \texttt{low5.out}. The visibility of \(Q\) is proved
+without a computer in Section~\ref{se:visQ}.
+
+\begin{proposition}\label{pr:negative}
+For \(m=2,4\) let \(I_m\) be the interval of Table~\ref{ta:varin}.
+For every \(\lambda\) in \(I_m\), \(\mathcal B_\lambda\) with \(e=1\) is
+invertible. The scalar \(s(\lambda)\) of the solution of
+\(\mathcal B_\lambda(w,s)=(0,1)\) has opposite signs at the two ends of
+\(I_m\). The scalar of the solution of \(\mathcal B_\lambda(w,s)=(f',0)\)
+excludes zero for every \(\lambda\) in \(I_m\). Consequently \(I_m\)
+contains an eigenvalue of \(T\), and if it is algebraically simple, its
+pole is visible.
+\end{proposition}
+
+\begin{proof}[Description of the certificate]
+The program uses the disk \((.65,1.45)\) with \(19\) and \(20\) Taylor
+rows for \(m=2,4\). The half-width of \(I_m\) is \(10^{-12}\). For the
+center \(\lambda_0\) the program encloses the bordered operator for all
+\(\lambda\) in \(I_m\) at once. It checks that
+\(\|I-L\mathcal B_\lambda\|<.95\) for one approximate inverse \(L\) at the
+center. The printed values of this bound are about \(.020\) and \(.014\).
+So \(\mathcal B_\lambda\) is invertible on the whole interval, and
+\((w(\lambda),s(\lambda))=\mathcal B_\lambda^{-1}(0,1)\) is
+continuous in \(\lambda\).
+
+The program solves the system at the two endpoints and verifies that \(s\)
+has opposite signs there, each beyond its error. The printed values are
+\(\mp3.114\cdot10^{-10}\) with error \(2.70\cdot10^{-10}\) for \(m=2\) and
+\(\mp4.768\cdot10^{-10}\) with error \(2.47\cdot10^{-10}\) for \(m=4\).
+At a zero of \(s\) the function \(w\) satisfies \(Mw=\lambda w\) and
+\(w(1)=1\). So \(\lambda\) is an eigenvalue. The program also solves
+\(\mathcal B_\lambda(w,s)=(f',0)\) over the whole interval and verifies that
+\(s\) excludes zero. The enclosures of this scalar are \(-.5435\) and
+\(-.5747\) for \(m=2,4\), with errors below \(4\cdot10^{-9}\).
+Lemma~\ref{le:border} gives the visibility.
+\end{proof}
+
+The saved output is \texttt{low5.out}.
+
+\subsection{Comparison with numerical tables}\label{su:varin}
+
+Varin \cite{Varin} computed numerically the spectrum of the derivative of
+the doubling operator on analytic functions in an ellipse. His entries in
+Table~1 are numbered by decreasing modulus. The entries
+\(\delta_2=4.669201609\) and \(\delta_5=0.159628440\) are \(\delta\) and
+\(Q\). The entry \(\delta_9=0.025481238\) is \(Q^2\). The three entries that
+are not related to powers of the scaling constant are
+\(\delta_6=-0.123652712\), \(\delta_8=-0.057307021\) and
+\(\delta_{11}=-0.010145805\). The first two agree to all the digits that Varin gives with the
+centers of the intervals \(I_2\) and \(I_4\) of Table~\ref{ta:varin}. The
+third lies in the interval \((-.01060,-.00976)\) that Theorem~\ref{th:census}\,(c)
+gives for \(\lambda_6\), and equals \(.9966\,q^5\). This agreement of decimals
+is a numerical check. We have not proved that the spectrum of his operator in
+his space equals the nonzero spectrum of \(T\).

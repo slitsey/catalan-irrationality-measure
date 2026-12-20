@@ -1,8 +1,8 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Fourteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 14 concern
-polynomial dynamics: the Feigenbaum fixed point, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
+Fifteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 15 concern
+polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 14 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 15 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,20 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 15. The spectrum of period-doubling renormalization
+
+S. Litsey, *The poles of the resolvent of the Feigenbaum linearization* (2026): LaTeX source and PDF in
+[`paper-resolvent/`](paper-resolvent/) (`resolvent-poles-hexagon.tex` is the single-file version). This paper has no
+Lean proof. Let `T` be the derivative of the period-doubling renormalization operator at the quadratic Feigenbaum
+fixed point, acting on even functions, and let `R(z) = [(I − zT)^(−1) 1](1)`, the generating function of the numbers
+`d_m = (T^m 1)(1)`. The paper determines every pole of `R`: all are simple, and they are the reciprocals of the
+expanding eigenvalue `δ`, of the powers `Q^j` of the coordinate eigenvalue, and of one negative eigenvalue `λ_(2l)` for
+each `l ≥ 1`. Every nonzero eigenvalue of `T` is real, algebraically simple and visible in `R`; `λ_m` lies close to
+`q^(m−1)` with explicit relative error, and the residues obey an explicit asymptotic law. The paper also proves that
+`R` is differentially independent at distinct dilations. Parts of the proof are computer-assisted, with integer and
+rational arithmetic only: the standalone scripts in [`paper-resolvent/anc/`](paper-resolvent/anc/) reproduce every
+certified inequality, and `anc/README.md` maps each inequality to its output line.
 
 ### 14. Units from postcritically finite parameters
 

@@ -1,0 +1,207 @@
+\section{The operator and its resolvent}\label{se:setting}
+
+This section fixes the operator \(T\), recalls the facts we take from the
+companion paper \cite{Hyper}, and records how the principal part of
+\(R\) at an eigenvalue is read from the spectral projection.
+It then treats the two poles that come from outside the band analysis,
+\(1/\delta\) and the pole at \(1\).
+
+\subsection{The fixed point}
+
+Let \(g,f,q,a,Q\) be as in \eqref{eq:feig}. We use the real analytic
+period-doubling fixed point of quadratic type, whose existence and
+hyperbolicity are due to Lyubich \cite[Theorem~6.6]{clLyubich}.
+Let \(h\) be the branch of \(f^{-1}\) with \(h(1)=0\), continued along
+\([0,1]\).
+It is decreasing on \([-a,1]\), with
+\[
+        h(1)=0,\qquad h(-a)=1,\qquad h'(-a)=-2a .
+\]
+By the Herglotz representation of Epstein and Lascoux
+\cite{EpsteinLascoux}, see \cite[Section~2]{Hyper}, there is a finite
+positive measure \(\nu\) on \([-a,Q]\) with
+\begin{equation}\label{eq:pick}
+        h(y)=h(0)-\int\frac{y}{1-\xi y}\,d\nu(\xi).
+\end{equation}
+Since \(h(1)=0\), the function \(h\) is also a positive mixture
+\begin{equation}\label{eq:mixture}
+ h(y)=\int\frac{1-y}{1-\xi y}\,d\mu(\xi),\qquad
+ d\mu=\frac{d\nu}{1-\xi},\qquad \mu([-a,Q])=h(0)=\psi .
+\end{equation}
+Indeed \(h(0)=\int(1-\xi)^{-1}d\nu\), and
+\((1-\xi)^{-1}-y(1-\xi y)^{-1}=(1-y)(1-\xi)^{-1}(1-\xi y)^{-1}\).
+We use no other property of \(h\) from \cite{Hyper}
+than the following. The function \(h\) is univalent on
+\(\C\setminus((-\infty,q^{-1}]\cup[q^{-2},\infty))\).
+The two cuts begin at \(-1/a\) and \(1/Q\).
+
+\begin{proposition}\label{pr:numbers}
+The following inequalities hold:
+\[
+ .3995<a<.3996,\quad .1596<Q<.1597,\quad
+ .69<\psi<.70,\quad .597<\beta<.70,\quad f(Q)>.75 .
+\]
+Hence \(S(1)=f(Q)^2>.56>a\).
+\end{proposition}
+
+\begin{proof}
+All the quantities are values of \(f\) or \(f'\) at real points,
+\(\psi\) being the zero of \(f\) and \(\beta=-1/f'(0)\). They are
+decided by the rigorous enclosure of \(f\) of
+Section~\ref{se:certificates}. The enclosure shows that
+\(f\) is within \(10^{-15}\) of an explicit polynomial on a disk
+containing the real points involved.
+The script \texttt{prop\_numbers.py} in the ancillary folder of the
+public repository named in Section~\ref{se:intro} evaluates the polynomial and its
+derivative with exact rational interval arithmetic, adds the error
+\(10^{-15}\) (and the derivative error of Cauchy's estimate), and prints
+enclosures of \(q\), \(a\), \(Q\), \(\psi\), \(\beta\), \(f(Q)\), \(S(1)\)
+and \(f'(0)\). All of them lie inside the stated brackets; for example
+\(a\in(.39953528,.39953529)\), \(\psi\in(.69283521,.69283522)\).
+\end{proof}
+
+Proposition~\ref{pr:numbers} is the only place where an enclosure is
+used for these constants. The bounds on \(a\) and \(\delta\) that we
+need are also proved without computation in \cite{Hyper}, namely
+\(a<11/25\) and \(1/a<\delta<1/Q\).
+
+\subsection{The operator}
+
+Let \(\Delta_0\) be a thin open neighborhood of \([0,1]\) of constant
+width. Both \(A\) and \(S\) carry \(\overline{\Delta_0}\) into
+\(\Delta_0\), because \(Q<|S'|<1\) on \([0,1]\) and \(|A'|=Q<1\)
+\cite[Lemma~2.1]{Hyper}. We can also assume that \(f'\) and \(S'\) do
+not vanish on \(\overline{\Delta_0}\).
+Let \(X\) be the space of continuous functions on
+\(\overline{\Delta_0}\) that are holomorphic in \(\Delta_0\), with the
+uniform norm. The two summands of \(T\) in \eqref{eq:T} are compact on
+\(X\), by Montel's theorem. Hence the resolvent \((I-zT)^{-1}\) is
+meromorphic in \(z\in\C\), and so is \(R\).
+The Taylor coefficients of \(R\) at zero are the numbers \(d_m\) of
+\eqref{eq:R}.
+
+The operator \(T\) is the derivative of the return at fixed scale in the
+coordinate in which a variation is divided by \(f'\). Let \(\mathcal L\)
+be the derivative of the profile return with \(q\) and \(Q\) held fixed,
+\(\mathcal Lw=q^{-1}w(S)+f'(t)w(Qt)/(Qf'(Qt))\). Then
+\(\mathcal L(f'v)=f'Tv\), because \(f'(S)S'=qf'\).
+The family \(cf(t/c^2)\) solves the fixed-point equation at fixed \(q\).
+Hence \(\mathcal L\omega=\omega\) for \(\omega=f-2tf'\), and
+\(T\) has the eigenfunction \(\omega/f'\) with eigenvalue \(1\).
+
+\begin{proposition}[{\cite[Proposition~2.2]{Hyper}}]\label{pr:spectral}
+The only eigenvalues of \(T\) of modulus at least one are \(\delta\) and
+\(1\). Both are simple. Moreover \(1/a<\delta<1/Q\).
+\end{proposition}
+
+This is where the hyperbolicity theorem of Lyubich enters.
+We recall the argument for the part we use below in the proof of
+Proposition~\ref{pr:expanding}.
+
+\subsection{The coordinate eigenfunctions}
+
+For a map \(B\) put \(B^*v=(v\circ B)/B'\), and let \(L(t)=f(t)^2\) and
+\(\mathcal M_0=L^*\). Since \(S=L\circ A\) we have
+\(T=A^*(I+\mathcal M_0)\).
+The fixed-point equation gives \(f\circ S=qf\), hence
+\(L\circ S=QL\) and \(L\circ L\circ A=A\circ L\).
+This implies \(\mathcal M_0A^*=A^*\mathcal M_0^2\), and therefore
+\[
+ T(I-\mathcal M_0)=A^*(I-\mathcal M_0^2)=(I-\mathcal M_0)A^* .
+\]
+These identities hold first for meromorphic functions.
+Apply the last one to \(t^{j+1}\). Since \(A^*t^{j+1}=Q^jt^{j+1}\),
+the function
+\begin{equation}\label{eq:modes}
+ V_j(t)=-2(I-\mathcal M_0)t^{j+1}=\frac{f(t)^{2j+1}}{f'(t)}-2t^{j+1}
+\end{equation}
+satisfies \(TV_j=Q^jV_j\). It is holomorphic near \([0,1]\).
+Differentiating \(f\circ S=qf\) at \(t=0\) gives \(2Qf'(1)=q\). Hence
+\begin{equation}\label{eq:modeval}
+ V_j(1)=2(Q^{j+1}-1).
+\end{equation}
+In the variable \(x\) with \(t=x^2\), the function \(f'V_j\) is
+Feigenbaum's \(g^m-x^mg'\) up to a factor, with \(m=2j+1\)
+\cite{clFeigenbaum79}.
+For \(j=0\) we recover \(V_0=\omega/f'\).
+
+\subsection{Principal parts}
+
+Let \(\lambda\ne0\) be an eigenvalue of \(T\), let \(\Pi_\lambda\) be its
+Riesz projection, and let \(N_\lambda=(T-\lambda I)\Pi_\lambda\).
+The operator \(N_\lambda\) is nilpotent. Let \(d_\lambda\) be its
+nilpotency index.
+
+\begin{lemma}\label{le:principal}
+The part of \((I-zT)^{-1}1\) that is singular at \(1/\lambda\) is
+\[
+\sum_{j=0}^{d_\lambda-1}\frac{z^jN_\lambda^j\Pi_\lambda1}{(1-\lambda z)^{j+1}}.
+\]
+Hence \(R\) has a pole at \(1/\lambda\) if and only if some
+\([N_\lambda^j\Pi_\lambda1](1)\) is nonzero. The order of the pole is then
+\(1+\max\{j:[N_\lambda^j\Pi_\lambda1](1)\ne0\}\).
+If \(\lambda\) is algebraically simple, the pole is simple exactly when
+\([\Pi_\lambda1](1)\ne0\), and \(\mathbf a=[\Pi_\lambda 1](1)\) is the
+coefficient of \((1-\lambda z)^{-1}\).
+\end{lemma}
+
+\begin{proof}
+On the range of \(\Pi_\lambda\) write \(T=\lambda+N_\lambda\).
+Then \((I-zT)^{-1}=\sum_j z^jN_\lambda^j(1-\lambda z)^{-j-1}\) there.
+The complement of the range is a spectral subspace on which
+\(I-zT\) is invertible near \(1/\lambda\). The highest term that
+remains has a numerator that does not vanish at \(1/\lambda\), which
+gives the order.
+\end{proof}
+
+We call \(\mathbf a\) the \emph{amplitude} at a simple pole.
+The residue in \(z\) is \(-\mathbf a/\lambda\).
+We shall also use the following reading of visibility.
+If \(\lambda\) is a simple eigenvalue with eigenfunction \(e\)
+and \(\ell\) is a functional with \(\ell(e)=1\) that vanishes on the
+other spectral subspaces, then \(\mathbf a=\ell(1)\,e(1)\).
+The amplitude vanishes exactly when \(e(1)=0\) or
+\(\ell(1)=0\).
+
+\subsection{The expanding pole}
+
+\begin{proposition}\label{pr:expanding}
+The point \(1/\delta\) is a simple pole of \(R\) with positive amplitude.
+It is the pole of smallest modulus.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal C\) be the cone of nonnegative nonincreasing real
+functions on \([0,1]\) that extend to \(X\), as in Eckmann and Epstein
+\cite{EckmannEpstein}. For \(w\in\mathcal C\) we have \(Tw\ge0\), since
+\(S(t)>Qt\) and \(|S'(t)|>Q\) \cite[Lemma~2.1]{Hyper}. Also
+\[
+ (Tw)'(t)=w'(Qt)+w'(S(t))-\frac{S''(t)w(S(t))}{S'(t)^2}\le0,
+\]
+because \(S''>0\). So \(T\mathcal C\subset\mathcal C\).
+At \(t=0\) we have \(S(0)=1\) and \(S'(0)=-2Q/\beta\). The values
+\(A(0)=0\) and \(S(0)=1\) give
+\[
+ (Tw)(0)=\frac{w(0)-(\beta/2)w(1)}{Q}\ge\frac{1-\beta/2}{Q}\,w(0).
+\]
+By Proposition~\ref{pr:numbers}, \((1-\beta/2)/Q>4\). Iterating on the
+constant function \(1\) gives \((T^j1)(0)\ge4^j\).
+By Proposition~\ref{pr:spectral} all other spectral points have modulus
+at most one and are simple or lie strictly inside the unit disk.
+So \(T^j1-\delta^j\Pi_\delta1\) is bounded in \(j\). It follows that
+\(\Pi_\delta1\ne0\). The function \(w_*=\Pi_\delta1=\lim\delta^{-j}T^j1\)
+belongs to \(\mathcal C\). If \(w_*(1)=0\), then
+\((Tw_*)(1)=0\), and the strict inequality \(|S'(1)|>Q\) forces
+\(w_*(Q)=0\). Since \(w_*\) is nonincreasing and nonnegative, it
+vanishes on \([Q,1]\), hence identically by analyticity.
+This is a contradiction, so \(w_*(1)>0\).
+By Lemma~\ref{le:principal} the amplitude at \(1/\delta\) is
+\(w_*(1)>0\).
+The pole of smallest modulus is \(1/\delta\) because \(\delta\) is the
+spectral radius of \(T\).
+\end{proof}
+
+The eigenvalue \(1\) is visible and simple by the bordered certificate
+of Section~\ref{se:certificates}, which gives amplitude
+in \((.3228,.3239)\).
+All other poles come from the inverse coordinate of the next section.

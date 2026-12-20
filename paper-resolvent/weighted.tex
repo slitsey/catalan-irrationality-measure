@@ -1,0 +1,420 @@
+\section{The scalar tests for \(m\ge16\)}\label{se:weighted}
+
+For large \(m\) the resolvent can be controlled by an estimate that treats all
+rows at once. The idea is to bound the part of the equation that the
+multipliers \(P\) cannot see, namely \((I-P)\KK Y\), by an integral of
+\(\KK Y\) over a contour. This is done \emph{before} the solution is extended
+from a local disk. The same integral then bounds the solution on the contour
+itself. The integral is split into three masses, and the three bounds are
+compared by a \(3\times3\) matrix inequality.
+
+\begin{proposition}\label{pr:weighted}
+For every \(m\ge16\) and every \(\zeta\) in the band, \(\JJ_m\) is
+invertible and \eqref{eq:A} holds. For the real zero \(\zeta_m\) of \(s\) the
+two scalar tests \eqref{eq:scalar} hold. In fact
+\(|[\KK U]_m|<.077\,(.9)^{m-16}\) on the band. Moreover
+\(\|U-y^m\|_M=O(M^m\,.94^m)\) with an absolute implied constant, where
+\(M=1.77\).
+\end{proposition}
+
+The proof uses numerical inequalities of two kinds. The first kind concern
+the geometry of \(h\), the local solution and the shifted inverses. The second
+kind are inequalities among rational numbers. Both are verified by computer in
+Sections~\ref{se:certificates} and~\ref{su:ca2}. We state them where they are
+used.
+
+\subsection{Three masses and the kernel}\label{su:masses}
+
+Let \(\Gamma\) consist of the circle \(|t|=2\) and the two banks of the slit
+\([1,2]\), traversed as the boundary of the slit disk. The function \(h\)
+continues to the slit disk by \eqref{eq:mixture}, since its singularities lie
+outside the disk of radius \(2\).
+Split the contour into three pieces: the slit \(1\le s\le1.3\), the rest of the
+slit \(1.3\le s\le2\), and the circle. Write \(n=(n_1,n_2,n_3)^t\) for the
+integrals
+\[
+ n_i=\int_{\Gamma_i}|\KK Y(t)|\,|t|^{-m}\frac{|dt|}{2\pi|t|},
+\]
+with the following convention on the slit. The two banks carry the same
+kernel below. So we subtract the values of \(\KK Y\) on the two banks before
+taking absolute values. The integrand there is the jump
+\(\KK Y(s+i0)-\KK Y(s-i0)=2\varrho(s)\,u\,(Y(u)+Y(-u))\) of \eqref{eq:jump}.
+Then \(|[\KK Y]_m|\le n_1+n_2+n_3\).
+
+Let \(\JJ Y=G_1\) with \(G_1=\alpha y^m-\beta Q\varrho\) and
+\(\alpha,\beta\in\{0,1\}\). Write \(F=(I-P)\KK Y\), so that
+\begin{equation}\label{eq:YF}
+ Y+\KK Y=G_1+F .
+\end{equation}
+Put \(b=.89\) and \(c=.94\). The multipliers satisfy
+\(|p_j-p_j^0|\le D_l\) with \(l=|j-m|\), where \(D_l=d_l\) of
+Lemma~\ref{le:mult} on the band, and at the real root, where
+\(.8<\zeta<1.2\),
+\[
+ D_l=\frac{1.25(.4)^l}{1-(-1)^l1.25(.4)^l}.
+\]
+Indeed the odd denominators add for both multipliers.
+
+\begin{lemma}\label{le:kernel}
+Let \(t_i=(1.3,2,2)\) and \(s_i=(1,1.3,2)\). For \(|y|=B<1\) we have
+\[
+ |\alpha y^m+F(y)|\le\varphi^{(B)}\cdot(\alpha,n_1,n_2,n_3)^t ,
+\]
+where \(\varphi^{(B)}_0=B^m\) and
+\[
+ \varphi^{(B)}_i=\sum_{l=1}^mD_lB^{m-l}t_i^{\,l}
+ +B^m\Bigl(\frac1{1-B/s_i}+\sum_{l\ge1}D_lB^l\Bigr).
+\]
+The right side is increasing in \(B\), so the bound also holds for \(|y|\le B\).
+Put
+\[
+ d=(6.13,\,19.5,\,19.5)\ \text{in the band},\qquad
+ d=(2.19,\,11.6,\,11.6)\ \text{at the root},
+\]
+\(f=d+(9.1,3.18,1.81)\) and \(g=d+(16.67,3.62,1.89)\). At \(B=b\) and at
+\(B=c\) the sums satisfy \(\varphi^{(B)}_i\le B^mf_i\), respectively
+\(\le B^mg_i\).
+\end{lemma}
+
+\begin{proof}
+The coefficient \([\KK Y]_j\) is the integral of \(\KK Y(t)\,t^{-j-1}dt/2\pi i\)
+over a small circle. Deform it to \(\Gamma\). Then
+\(F=\sum_j(1-p_j)[\KK Y]_jy^j\) equals
+\(\frac1{2\pi i}\int_\Gamma\KK Y(t)\,k(y/t)\,dt/t\), where with \(w=y/t\),
+\[
+ k(w)=\sum_{l=1}^m(1-p_{m-l})w^{m-l}
+ +w^m\Bigl(\frac1{1-w}-\sum_{l\ge1}p_{m+l}w^l\Bigr).
+\]
+This holds first for \(|y|<1\) and then by continuation across the slit.
+On the piece \(i\) we have \(s_i\le|t|\le t_i\) and \(|w|\le B/s_i\). The
+weight \(|t|^{-m}\) in the definition of \(n_i\) turns \(|w|^{m-l}\) into
+\(|y|^{m-l}|t|^l\le B^{m-l}t_i^l\). The first sum of \(k\) is then at most the
+first sum in \(\varphi_i\). The bracket gives \(B^m\sum D_lB^l\). The
+singular term \(1/|1-w|\) is at most \(1/(1-B/s_i)\). The remaining
+statements are numerical. At \(B=b\) and \(B=c\) one has
+\(t_i\cdot.4/B<1\), so the first sum converges with \(m\to\infty\) to
+\(B^m\sum D_l(t_i/B)^l\). The numbers \(d_i\) bound this sum and the sum of
+\(D_lB^l\). The numbers \(1/(1-B/s_i)\) are \(9.1,3.18,1.81\) at \(B=b\) and
+\(16.67,3.62,1.89\) at \(B=c\) after rounding up.
+\end{proof}
+
+For a smaller \(B\), such as \(.32\) or \(.8\) below, one must use the
+finite sum. The substitution \(B^{m-l}=B^m\cdot B^{-l}\) is an equality, but the
+factor \(\sum D_l(t_i/B)^l\) diverges with \(m\) if \(B\) is small. So the bound
+\(B^mf_i\) is not valid for those \(B\). The finite sum is at most
+\((1.61\,m+13)(.8)^m\) for \(B\le.8\) and \(t\le2\), since
+\(D_l\,2.5^l=1.6/(1-1.6(.4)^l)\le4.44\) and tends to \(1.6\).
+
+\subsection{The local bound}
+
+Let \(D_0=\{|y-.56|\le.33\}\) and let \(Z_0=(I+\KK)^{-1}\) on its coefficient
+algebra. By Section~\ref{su:ca4}, \(Z_0\) has norm below \(4\) there. We need a
+better bound for \(Z_0\) after multiplication by a high power. In the variable
+\(X=(y-.56)/.33\), multiplication by \(y/b=(56+33X)/89\) is a contraction.
+For \(h\ge0\) let \(L_h\) be the norm of \(Z_0\) after multiplication by
+\((y/b)^h\), restricted to elements of norm at most one. Section~\ref{su:ca4}
+verifies
+\[
+ L_h\le3.1,\ 1.62,\ 1.22,\ 1.06\quad\text{for } 0\le h<5,\ 5\le h<10,\
+ 10\le h<16,\ h\ge16 .
+\]
+
+\begin{lemma}\label{le:local}
+For \(m\ge16\), on \(D_0\) the coefficient norm of \(Y-\beta W_*\) is at
+most \(b^m\) times the row \((V_0,V_1,V_2,V_3)\) applied to
+\((\alpha,n_1,n_2,n_3)^t\), where \(V_0=1.06\) and
+\[
+ V_i=\frac{1.06}{1-b/s_i}+\sum_{l\ge1}D_l\Bigl[(t_i/b)^lL_{\max(16-l,0)}
+ +b^l\,1.06\Bigr]\le
+ \begin{cases}(16.844,\,36.243,\,34.791)&\text{in the band},\\
+ (12.254,\,24.769,\,23.317)&\text{at the root.}\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:YF} and the equation for \(W_*\) we have
+\(Y-\beta W_*=Z_0(\alpha y^m+F)\) on \(D_0\). Apply Lemma~\ref{le:kernel} term
+by term in the coefficient norm, with \(B=b\). The term \(y^m\) equals
+\(b^m(y/b)^m\) and contributes \(1.06\), since \(m\ge16\). The terms
+\(w^{m-l}\) with \(m-l\ge16-l\) contribute \((t_i/b)^lL_{\max(16-l,0)}\), and the
+powers \(w^{m+l}\) contribute \(b^l1.06\). The singular term is expanded in
+nonnegative powers. This proves the bound directly for every finite \(m\). The
+short sums are checked in Section~\ref{su:ca2}.
+\end{proof}
+
+\subsection{Geometry and propagation}
+
+Write \(\tau=\sqrt{-h(s)}\) for \(1\le s\le2\), so that \(u(s\pm i0)=\mp i\tau\).
+
+\begin{lemma}\label{le:geometry}
+\begin{enumerate}
+\item[(G1)] \(|\varrho|\le1/.599\) on \(|t|\le2\). On the slit
+\(.61<-h'<.66\) and \(\tau<.8\). Also \(-h(2)<.64\).
+\item[(G2)] At the points \(y=\pm i\tau\) the image \(u(y)\) has modulus
+below \(.94\). It belongs to \(D_0\) if \(\tau\le.32\), which holds if
+\(x=\log s\le.144\). Otherwise the second image \(u(u(y))\) belongs to
+\(D_0\), and has modulus below \(.55\).
+\item[(G3)] For \(|t|=2\), the disk of radius \(.004\) about \(u(t)\) has
+modulus below \(1.65\). From every point of this disk the next image has
+modulus below \(.94\), and at most two further images, each of modulus
+below \(.94\), reach \(D_0\).
+\item[(G4)] On the whole slit, with \(y=\pm i\tau\),
+\[
+ .105<-\operatorname{Re}W_*(y)<.12+1.7\tau^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+These are verified in Section~\ref{su:ca2}. Define, for the band and for the
+real root respectively,
+\[
+ P_{\rm e}=\varphi^{(.32)}+2.98\,b^mV,\qquad
+ L_{\rm l}=\varphi^{(.8)}+3.15\bigl(c^mg+1.85\,b^mV\bigr),
+\]
+where \(\varphi,g,V\) are the rows above, applied to
+\((\alpha,n_1,n_2,n_3)^t\). We write \(P_{\rm e}\) for the early bound and
+\(L_{\rm l}\) for the late bound. The row \(\varphi^{(B)}\) is the finite sum of
+Lemma~\ref{le:kernel} and not \(B^mf\).
+
+\begin{lemma}\label{le:propagate}
+On the part \(x\le.144\) of the slit,
+\(|Y(\pm i\tau)-\beta W_*(\pm i\tau)|\le P_{\rm e}\). On the rest of the slit it is at
+most \(L_{\rm l}\). The same bound \(L_{\rm l}\) holds for the first image of a point of
+the disk of (G3).
+\end{lemma}
+
+\begin{proof}
+At \(y=\pm i\tau\), the equation \eqref{eq:YF} gives
+\(Y(y)-\beta W_*(y)=\alpha y^m+F(y)-2u(y)\varrho(y)(Y-\beta W_*)(u(y))\).
+The first two terms are at most \(\varphi^{(.32)}\), respectively
+\(\varphi^{(.8)}\), applied to \((\alpha,n)\), by Lemma~\ref{le:kernel} and
+\(|y|=\tau\le.32\), respectively \(<.8\). By (G2), \(u(y)\in D_0\) for
+\(\tau\le.32\). The last term is then at most \(2\cdot.89/.599<2.98\) times the
+norm of Lemma~\ref{le:local}. On the rest of the slit one more substitution
+is needed. The first image has modulus below \(.94\), where
+Lemma~\ref{le:kernel} applies with \(B=c\), and the weight is
+\(2\cdot.94/.599<3.15\). The second image is in \(D_0\) with modulus below
+\(.55\), and the weight is \(2\cdot.55/.599<1.85\). The statement on the circle
+is the same computation.
+\end{proof}
+
+\subsection{The comparison}
+
+Put \(J_x=\dfrac{e^{-mx}}m\Bigl(\sqrt x+\dfrac1{2m\sqrt x}\Bigr)\). The density
+of the paired jump without the factor \(e^{-mx}\) costs at most \(1.02\sqrt x\)
+times the bound for \(Y-\beta W_*\), since \((e^x-1)/x\le1/\log2\) and
+\(-h'<.66\). Hence the slit masses of \(Y-\beta W_*\) are at most
+\[
+ A_1=1.02\bigl(.887\,m^{-3/2}P_{\rm e}+J_{.144}L_{\rm l}\bigr),\qquad
+ A_2=1.02\,J_{.262}\,L_{\rm l} .
+\]
+Here we used the tangent line to the square root, and \(\log1.3>.262\).
+Extending both bounds past their endpoints only increases them. At
+\(m=16\) one may use \(.10\) and \(.0152\) for the exponentials and
+\(.38+1.32/m\), \(.512+.98/m\) for the parentheses.
+
+On the circle, average \(Y\) over the disk of radius \(.004\) about \(u(t)\) as
+in (G3). Write \(B_t\) for the larger of \(1.1\) and the upper bound for the
+modulus in this disk. For the angular measure
+\(|2u(t)\varrho(t)|\,|dt|/(2\pi|t|)\), the integral of \((B_t/2)^m\) is at most
+\(I=.01571\) at \(m=16\). With the additional absolute singular kernel
+averaged over the disk, the corresponding bounds for the three source pieces
+are \(T=(.060,.521,.074)\), uniformly in the source point. All four numbers
+gain a factor \(.825^{m-16}\) afterward. From the disk, at most two further
+steps reach \(D_0\) within modulus \(.94\). So the circle row is
+\[
+ C=.825^{m-16}\bigl(I\,(1,\,r')+(0,\,T)\bigr)+
+ 5.52\cdot3.15\bigl\{(1+3.15)(.47)^mg+3.15^2(.445)^mV\bigr\},
+\]
+where \(r'=(7,9.4,9.4)\) in the band and \((2.75,4.1,4.1)\) at the root. These
+are upper bounds for the sums of Lemma~\ref{le:kernel} on \([1.1,1.65]\),
+obtained by convexity in \(\log B\) from the values at the endpoints. The
+number \(5.52\) bounds the outer weight. The singular term is locally
+integrable, so the mean and the absolute integrals can be interchanged.
+
+Stack \(A_1,A_2,C\) as \([p\mid M]\). With \(\beta=0\) we have
+\(n\le\alpha p+Mn\). With \(\beta=1\) the same right side bounds the three
+masses of the \emph{difference} from the propagated \(W_*\). Substitution at
+\(m=16\) gives
+\[
+ p\le\begin{pmatrix}.01328\\.00120\\.01656\end{pmatrix},\quad
+ M\le\begin{pmatrix}.235&.418&.398\\.0236&.0338&.0320\\.187&.693&.245\end{pmatrix},\quad
+ M_{\rm real}\le\begin{pmatrix}.179&.284&.264\\.0186&.0227&.0209\\.116&.602&.154\end{pmatrix}.
+\]
+Here \(M\) is for the band and \(M_{\rm real}\) is used at the real root. The
+entries do not increase with \(m\), and \(p\) decreases at least like
+\(.9^{m-16}\). Indeed \(V\), \(g\), \(r'\), \(I\) and \(T\) do not depend on
+\(m\). In \(P_{\rm e}\), \(L_{\rm l}\) and \(C\) the quantities that depend on \(m\)
+are \(m^{-3/2}\), \(J_x\), the powers \(b^m,c^m,.47^m,.445^m,.825^{m-16}\) and the
+finite sums \(\varphi^{(B)}_i\) for \(B=.32\) and \(B=.8\). All of them
+decrease, and every term of \(p\) is a decreasing factor times a power \(\rho^m\)
+with \(\rho\le.9\), since \(.94e^{-.144}<.9\). It remains to see that
+\(\varphi^{(B)}_i\) decreases. Write \(\varphi^{(B)}_i=S_m+B^m\kappa_i\) with
+\(S_m=\sum_{l=1}^mD_lB^{m-l}t_i^l\) and \(\kappa_i\ge0\) independent of \(m\).
+Then \(S_{m+1}=BS_m+D_{m+1}t_i^{m+1}\), so it is enough to show
+\(D_{m+1}t_i^{m+1}\le(1-B)S_m\). For \(l\ge10\) we have \(D_{l+1}/D_l\le.41\),
+and \(S_m\ge D_mt_i^m\sum_{k=0}^5(B/(.41t_i))^k\). The inequality
+\((1-B)\sum_{k\le5}(B/(.41t_i))^k\ge.41t_i\) holds in the four cases
+\(B\in\{.32,.8\}\), \(t_i\in\{1.3,2\}\), where the left sides are at least
+\(1.11,\,1.12,\,1.6,\,4.1\) against \(.82,\,.82,\,.54,\,.54\). So
+\(\varphi^{(B)}_i\) decreases for \(m\ge16\). Hence the displayed bounds at
+\(m=16\) hold for all \(m\ge16\). A floating-point program confirms the
+monotonicity for \(16\le m\le399\) and for \(m=500,800,1200\). It checks the
+argument and is not part of it. The comparison of the entries at
+\(m=16\) is done in rational arithmetic in
+Section~\ref{su:ca2}.
+
+\subsection{Proof of Proposition~\ref{pr:weighted}}
+
+\emph{Invertibility and the shift test.} For the band, the vector
+\(e=(2.1,3.85,2.63)\) satisfies \(eM+\mathbf1^t\le e\). The three sides are
+\(2.0762\), \(3.8305\), \(2.6034\) against \(2.1\), \(3.85\), \(2.63\). For zero
+data, \(n\le Mn\), so \(\mathbf1^tn\le0\) and \(n=0\). Then \(\KK Y=0\) as a
+germ, \(F=0\) and \(Y=0\) by \eqref{eq:YF}. Hence \(\JJ_m\) is injective, and
+invertible by the Fredholm alternative. The inverse is holomorphic in
+\(\zeta\). For \(U\), take \(\alpha=1\) and \(\beta=0\). Then
+\(n\le p+Mn\) gives \(\sum n_i\le e\cdot p<.077(.9)^{m-16}\), where the decay
+factor is read in \(p\). So
+\(|[\KK U]_m|<.077(.9)^{m-16}<\min(.2,.9^m)\). This proves \eqref{eq:A}.
+By Proposition~\ref{pr:elim} it gives the unique real simple zero \(\zeta_m\)
+of \(s\).
+
+\emph{The test \(U(q)\ne0\).} At the real root, \(M_{\rm real}\) applies, and
+the supersolution argument gives \(n(U)\le(.026,.0024,.026)^t\). At the point
+\(1\) the two regular sums in the kernel and the singular term on the circle
+cost \((1.93,5.55,7.55)\) times \(n\). On the banks use
+\(1/(1-e^{-x})\le1+1/x\), or \(8\) after \(x=.144\). So the remaining error is
+at most
+\[
+ 1.02\bigl\{(1.773/\sqrt m+.887\,m^{-3/2})P_{\rm e}+8J_{.144}L_{\rm l}\bigr\}.
+\]
+Altogether the row is below \((.28,5.36,11.88,13.49)\), and its product with
+\((1,.026,.0024,.026)\) is \(.7986<.8\). This gives \(|U(1)-1|<.8\), by radial
+convergence. At \(q\) the corresponding bound \(|F(q)|<.13\) holds, with
+\(\varphi\) at \(B=b\). Since \(\KK U(q)=2\varrho(q)U(1)\), we have
+\(U(q)=q^m+F(q)-2\varrho(q)U(1)\), and \(|\varrho(q)|>1/1.7\) by (G1) and the
+derivative majorant. So \(|U(q)|>2\cdot.2/1.7-.13-a^{16}>0\).
+
+\emph{The forcing test.} Take \(\alpha=0\), \(\beta=1\), and let
+\(b_{\rm vec}=(b_1,b_2,b_3)^t\) be the absolute masses of the baseline slit and
+circle contributions of \(W_*\). By (G4) the baseline jump has one sign. Its
+density is \(2\tau|\varrho|\,|\operatorname{Re}W_*|/\pi\), with
+\(\operatorname{Re}W_*<0\). Put \(B_*=b_1+b_2\). For the lower bound integrate
+\(.105(2/\pi)\sqrt{.61x}/.66\) against the exponential up to \(\log2\). The
+scaled integral of \(\sqrt x\) exceeds \(.885\) by the gamma integral and a
+tangent bound on the omitted tail. So \(B_*>.069\,m^{-3/2}\). For the upper
+bound on \(b_2\), use \(\tau^2\le.66(e^x-1)\le.66x/\log2\) and the upper line of
+the tangent at \(.262\). In units of \(m^{-3/2}\), \(b_2\) is at most
+\[
+ 1.02\sqrt m\,e^{-.262m}
+ \Bigl[.12(.512+.98/m)+1.122
+ \Bigl(e^{.262}\tfrac m{m-1}(.512+\tfrac{.98}{m-1})-(.512+\tfrac{.98}m)\Bigr)\Bigr].
+\]
+This is below \(.021\) at \(m=16\) and decreases, as one sees by expanding the
+difference in positive powers of \(1/(m-1)\). Hence \(b_2<.021m^{-3/2}\). For
+the circle, averaging the local continuation in the first-image disks gives
+\(b_3\le5.3\cdot2^{-m}<.076B_*\).
+
+Let \(v\) be the three absolute masses of the difference \(W-W_*\) on the same
+pieces. Then \(v\le M_{\rm real}(b_{\rm vec}+v)\). For
+\(e=(1.53,2.54,1.73)\) we have \(eM_{\rm real}+\mathbf1^t\le e\), with sides
+\(1.5218\), \(2.5336\), \(1.7234\) against \(1.53\), \(2.54\), \(1.73\). So
+\[
+ \sum v_i+b_3\le e\cdot b_{\rm vec}-B_*
+ <(.53+1.01\cdot.305+1.73\cdot.076)B_*<B_* .
+\]
+The baseline jump has one sign, so its absolute mass \(B_*\) is the available
+margin. Pairing the two banks is essential here. Therefore \([\KK W]_m\) has the
+sign of the baseline, and \([\KK W]_m<0\). This proves the second test of
+\eqref{eq:scalar}.
+
+\emph{The eigenfunction.} We have \(U-y^m=-P\KK U\). Summing the absolute
+multipliers with \(M^j|t|^{-j}\) costs at most \(10(m+1)\max(1,(M/|t|)^m)\) by
+the geometric upper tail. In units of \(M^m\) the circle costs
+\(O((m+1)(1.65/M)^m)\), since the circle terms are \(O(2^{-m}(1.65)^m)\) before
+scaling. On the slit use the pointwise bounds of Lemma~\ref{le:propagate}, with
+the factor \(\max(M^{-m},s^{-m})\). The early and late bank terms are
+\(O((m+1)(.89^m+(.94e^{-.144})^m))\). Since \(n(U)=O(.9^m)\), both are
+\(O(.94^m)\). \qed
+
+\subsection{Computer-assisted: geometry, shifted inverses and the numbers}\label{su:ca2}
+% CA-PART 2: geometry (G1)-(G4), shifted inverses, rational checks.
+
+We describe what is checked and why it suffices. Two programs are used, and a
+third is described in Section~\ref{su:ca4}. Together they check
+Lemma~\ref{le:geometry}, the shifted inverse norms \(L_h\), the numbers in
+Lemmas~\ref{le:kernel} and~\ref{le:local}, and the matrix inequalities of this
+section.
+
+\emph{The profile near the origin.} The program \texttt{cones5.js} of
+Section~\ref{su:ca1} writes the first \(100\) Taylor coefficients of \(h\) at
+scale \(10^{94}\) to a file that \texttt{geo4.js} reads. The program
+\texttt{low5.js} of Section~\ref{su:ca4} writes the polynomial of the local
+solution \(W_*\) to another file that \texttt{geo4.js} reads. The mixture gives
+\(|h_j|\le.7\,(1.4)(.4)^{j-1}\) for \(j\ge1\). So at radius \(2\) the tails
+beyond \(100\), with the coefficient errors of Section~\ref{su:ca1}, cost less
+than \(10^{-6}\), \(10^{-5}\) and \(.01\) for the orders \(0\), \(1\) and
+\(2\) of differentiation. In the norm \(\sum|c_j|(7/4)^j\) the errors are below
+\(2\cdot10^{-15}(8/7)^{99}\), and for the derivative of order \(j\) the factor
+is at most \(50^j\). Hence \(|h''|<2\) on \(|t|\le2\). The program checks that the
+coefficient norms of \(h'\) and \(h''\) at radius \(2\) are \(1.6098\) and \(1.6291\),
+below \(1.7\) and \(1.8\), and that the norm of the local solution is
+\(.7177<1\).
+
+\emph{The geometric grid.} The program \texttt{geo4.js} works with integers at
+scale \(10^{50}\). The real slope grid has spacing \(.001\). The slit is
+covered by centers \(j/1000\) on the imaginary axis, \(0\le j\le800\), with
+radius \(.000501\). The circle is covered by cells centered at
+\(v=(j+1/2)/4000\), \(0\le j<4000\), on each half of the upper semicircle,
+parametrized by \((\pm2(1-v^2),4v)/(1+v^2)\). Real symmetry reflects the signs.
+For a disk of radius \(b'\) about a point \(z\) the change of \(h\) is at most
+\((|h'_{\rm poly}(z)|+10^{-5}+b')b'\). For the image \(u\) of a cell, a proposed
+root in the reflected first quadrant is certified by adding the center residual
+and \(10^{-6}\), and dividing by a lower bound for its modulus. This works
+because the sum of the proposed and the true reflected roots has modulus at
+least that of the proposal. The derivative lower bound on each initial cell is
+the center modulus rounded down, minus twice the radius and \(10^{-5}\). Its
+minimum exceeds \(.599\), so the maximum principle for \(1/h'\) gives
+\(|\varrho|\le1/.599\) on the disk. The slope grid for real \(s\) uses the
+interval \((.612,.658)\) before the allowance for the mesh. Area averaging
+enlarges the first image on the circle by \(.004\).
+
+\emph{Results.} The grid verifies (G1)--(G3) with the printed maxima. On the
+circle the maximum modulus of the first image disk is \(1.6459\), against
+\(1.65\), and of the next three images it is \(.9396\), \(.9076\) and
+\(.5000\), against \(.94\), \(.94\) and \(.55\). For the point \(y=\pm i\tau\)
+with \(\tau\le.32\) the first image is in \(D_0\). Otherwise the second image
+has modulus below \(.55\). The enclosure of \(W_*\) at a reflected center uses
+the local polynomial on entry, with error \(10^{-9}\) plus its absolute
+derivative majorant times four radii. On unwinding, the product of the
+reflected image and its value is conjugated. The quotient by \(h'\) has radius
+\((e+|z|f)/\inf|h'|\) plus rounding, and the allowance \(10^{-5}\) for
+\(Q\approx.15963\) covers the error of the scale. This gives (G4). Along the
+slit the program prints the values of \(\operatorname{Re}W_*\), from
+\(-.1087\) at \(\tau=0\) to \(-.9669\) at \(\tau=.8\), with errors from
+\(.0023\) to \(.0115\). The extremes over the whole slit are \(-.9784\) and
+\(-.1064\). The total weight of the circle, for the integral of the continued
+solution, is \(5.25\), against the bound \(5.3\).
+
+\emph{The moments.} Over the circle the program accumulates the integrals that
+define \(I\) and \(T\), for \(m=10,\dots,20\). Each angular weight before the
+factor \(2|u\varrho|\) is at most \(200N/[314(N^2+j^2)]\) with \(N=4000\). The
+three source pieces use the distances
+\(1.3/\max(x-d'-1.3,y-d')\), \(\min(1000,2/(y-d'))\) and \(2/(2-B_t)\),
+where \(x+iy\) and \(d'\) are the center and the enlarged radius of the image,
+and \(B_t=\max(1.1,|x+iy|+d')\). At \(m=16\) the program prints \(.01571\),
+\(.5202\), \(.07351\) and \(.05966\), which are below \(.01571\), \(.521\),
+\(.074\) and \(.060\). All comparisons are integer comparisons.
+
+\emph{The rational checks.} The program \texttt{compare4\_audit2.py} verifies,
+in exact rational arithmetic, the sums of Lemma~\ref{le:kernel} against \(d_i\)
+and \(r'_i\) (by summing sixty terms and bounding the remainder by a geometric
+series), the numbers \(V\) of Lemma~\ref{le:local}, the entries of \(p\), \(M\)
+and \(M_{\rm real}\) from the formulas for \(P_{\rm e}\), \(L_{\rm l}\), \(A_1\),
+\(A_2\) and \(C\) at \(m=16\), the inequalities \(eM+\mathbf1^t\le e\), and the
+numerical consequences used in the proof: the supersolution
+\((.026,.0024,.026)\), the readout row \((.28,5.36,11.88,13.49)\) and the
+products \(.7986<.8\) and \(e\cdot p<.077\). It prints PASS for the band and for
+the real root. The floating-point program \texttt{monotone\_m.py} repeats the
+computation of the entries for the values of \(m\) named above. It is an extra
+check of the monotonicity argument and is not used in the proof.
