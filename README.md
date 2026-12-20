@@ -89,7 +89,10 @@ fixed point, acting on even functions, and let `R(z) = [(I − zT)^(−1) 1](1)`
 expanding eigenvalue `δ`, of the powers `Q^j` of the coordinate eigenvalue, and of one negative eigenvalue `λ_(2l)` for
 each `l ≥ 1`. Every nonzero eigenvalue of `T` is real, algebraically simple and visible in `R`; `λ_m` lies close to
 `q^(m−1)` with explicit relative error, and the amplitudes at these poles obey an explicit asymptotic law. The paper also proves that
-`R` is differentially independent at distinct dilations. Parts of the proof are computer-assisted, with integer and
+`R` is differentially independent at distinct dilations, and more generally at any meromorphic inputs on a Riemann
+surface that each have a pole there: the derivatives of `R` at `s` distinct such inputs have the maximal
+transcendence degree. For the inverse `h` of the fixed point, the derivatives of `h` at the distinct coordinates of
+any algebraic curve in `ℂ^n` are algebraically independent over the function field of the curve. Parts of the proof are computer-assisted, with integer and
 rational arithmetic only: the standalone scripts in [`paper-resolvent/anc/`](paper-resolvent/anc/) reproduce every
 certified inequality, and `anc/README.md` maps each inequality to its output line.
 
