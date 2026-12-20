@@ -1,7 +1,7 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Sixteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 16 concern
+Seventeen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 17 concern
 polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 16 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 17 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,19 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 17. How many renormalization levels determine the Feigenbaum fixed point
+
+S. Litsey, *How many renormalization levels determine the Feigenbaum fixed point* (2026), Hexagon preprint
+[`hexagon:2612.05045`](https://hexagonmath.org/2612.05045): LaTeX source and PDF in [`paper-inverse/`](paper-inverse/)
+(`feigenbaum-levels-hexagon.tex` is the single-file version). This paper has no Lean proof. The inverse of the
+period-doubling fixed point continues to a slit plane with square-root singularities at the powers `q^(−i)` of the
+spatial scale. The paper proves that a real profile whose inverse has the same continuation and singularities at
+`N` levels determines the profile, the scale and Feigenbaum's `δ` to within `exp(−Θ(F(N)))`, with sharp `F(N)` under
+each size bound on the defect of the fixed-point equation, and shows that a size bound is necessary. The same laws
+hold at exact positions for every even critical order and every periodic point of the renormalization horseshoe. For
+defects with prescribed Taylor supports it determines how many powers are needed. Parts of the proof are
+computer-assisted: the scripts in [`paper-inverse/anc/`](paper-inverse/anc/) reproduce every certified inequality.
 
 ### 16. Ax–Schanuel for inverse Böttcher coordinates
 

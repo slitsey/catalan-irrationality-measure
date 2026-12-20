@@ -1,0 +1,403 @@
+\section{Finite certified computations}\label{ap:computations}
+
+This appendix states the finite certified computations used in the proofs, with the rules by which they are checked.
+Each is carried out from Lanford's table, as described in Section~\ref{su:lanford}, by an ancillary script.
+A second script, written separately, reruns it (Section~\ref{su:computer}).
+The subsections follow the order in which the computations are used in the body.
+Section~\ref{su:Acovering} gives the covering for the reflection lemma of Section~\ref{su:everydisk}.
+Section~\ref{su:Gphys} collects the facts about the first three sites used in Sections~\ref{se:small} and~\ref{se:general}.
+Section~\ref{su:Acensus} gives the two finite computations in the proof of Theorem~\ref{th:three}.
+Section~\ref{su:Hinputs} encloses all the physical centers and derives the facts about their radii, phases and angles used in Section~\ref{se:general}.
+It also contains the short analytic estimates that extend the finite data to all levels: the bounds \eqref{eq:N3} for \(j\ge25\), the tail estimate \eqref{eq:N4}, the separation bounds \eqref{eq:N3b} and the denominator bound.
+Sections~\ref{su:Afour} and~\ref{su:Arays} give the finite computations in the proofs of Theorems~\ref{th:sixfour} and~\ref{th:translate}.
+The center disks of Section~\ref{su:Hinputs} are constructed independently of the earlier subsections, and Sections~\ref{su:Gphys} and~\ref{su:Acensus} use them.
+
+\subsection{The reflection covering}\label{su:Acovering}
+
+This section completes the proof of Lemma~\ref{le:reflection}.
+We use the notation of Step~2 of the proof of Proposition~\ref{pr:disk}: \(w=Q_*t\), \(\beta=Qb_*\), \(\widehat S(w)=Qf_*(w)^2\), \(\widehat\Psi(w)=h_*(\sqrt{\overline w/Q})\), \(\Phi(w)=Q\phi_*(w/Q)\) and the phase \(\sigma\).
+All points are in the \(w\)-plane.
+We also use the segment \(L_0\) from \(Q\beta\) to \(\widehat\Psi(Q\beta)\), the path \(\gamma\) from \(Q\beta\) to \(\beta\) and its image \(\gamma_0=\gamma/Q\) from \(\beta\) to \(b_*\), as in Lemma~\ref{le:reflection}.
+The checks use the polynomial \(p\) and the errors of Section~\ref{su:lanford}, with disk arithmetic.
+A disk is given by a center and a radius.
+The product of the disks \((z,r)\) and \((u,s)\) is enclosed by the disk of radius \(|z|s+|u|r+rs\) about \(zu\).
+For division by \(Q\) use the center \(z/Q_c\) and the radius \((r+6\cdot10^{-9}|z/Q_c|)/(Q_c-6\cdot10^{-9})\).
+Use the square-root derivative bound \(1/(2\sqrt{|z|-r})\) off the cut.
+At the negative real second center use the upper imaginary root, as in Section~\ref{su:physproof}.
+
+The following statements are a finite certified computation, carried out in this disk arithmetic with outward rounding at \(112\) bits by the ancillary script \texttt{reflection.py}.
+They were rerun twice, with Lanford's table through degree \(24\) or \(25\) in place of \(p\).
+The first rerun, \texttt{reflection\_mp75.py}, used \(75\)-digit disk arithmetic without directed rounding and covered all \(997\) disks of both phases.
+It gave largest output modulus below \(1.705006\) and largest output imaginary part below \(-0.4752760\).
+The second rerun, \texttt{reflection\_directed.py}, was directed.
+It used \(256\)-bit circular disks with dyadic centers, in which every non-dyadic center operation was recentered with its ball enclosure error added to the outward radius.
+The \(100\) initial pieces each entered the terminal disk after at most \(10\) steps.
+The resulting \(997\) test disks, including the terminal disk, passed for each of the two phases.
+The largest certified output modulus was below \(1.705006\) and the largest upper bound on the output imaginary part was below \(-0.4752760\).
+The phase and endpoint enclosures printed below also passed.
+Both reruns use the covering, branch and inverse-comparison rules stated here.
+\begin{enumerate}
+\item The point \(\beta\) lies in the disk about \(\beta_0=-0.613897-1.568683i\) of radius \(3\cdot10^{-6}\).
+The residual of \(Q_cp^2-\bar w\) at the center, plus \(10^{-6}\), plus \(2.5\) times the squared radius, is below \(0.95\) times the radius.
+The linear term \(2Q_cpp'\) has modulus above \(1.95\) there.
+The contraction of Section~\ref{su:physproof} therefore has its fixed point in this disk.
+Also \(QY_1=0.69283522\) up to \(10^{-6}\).
+\item For a disk \((z,r)\) inside \(|w|<1.8\) the value \(f_*\) is enclosed by \((p(z),\,6\cdot10^{-7}+|p'(z)|r+0.33r^2)\).
+To enclose \(h_*(y)\) for \(y\) in a disk \((y_0,e)\) take six Newton steps on \(p(z)-y_0\) from \((y_0-1)/p'(0)\), for the center only.
+With \(\Delta_y=|p(z)-y_0|+e+6\cdot10^{-7}\), take \(1.0001\) times the smaller root of \(0.33r^2-|p'(z)|r+\Delta_y=0\).
+Check \(|z|+r<1.7\) and the strict negative sign of the quadratic at this radius.
+Rouch\'e's theorem and the half-disk identification of Section~\ref{su:physproof} give the claimed inverse.
+A real diameter is used only in the gap.
+For \(\widehat\Psi(x)\) use this rule directly when it passes for \(|x|<1.78\).
+Otherwise apply \eqref{eq:hfix} twice, which gives
+\[
+ \widehat\Psi(x)=Q^{-1}h_*\Big(\sqrt{Q^{-1}h_*\big(\sqrt{h_*(a_*\sqrt{\bar x})}\big)}\Big).
+\]
+\item For a disk within distance \(l<1.56\) of \(\beta\), replace \(\Phi(w)\) by \(w-\beta\) with added radius \(e(l)=l\big((1-l/1.56)^{-2}-1\big)\).
+This is the Bieberbach--de Branges bound of Section~\ref{su:physproof}.
+Use the direct inverse recursions for \(QY_j\) through \(j=11\).
+For \(\Phi(QY_j)\) in a disk \((z,r)\), the disk about \(z/\bar z\) of radius \(2r/(|z|-r)\) contains \(\sigma\).
+The two phase disks for the two parities lie inside \((0.0671-0.9978i,\,0.031)\) and \((0.7882-0.6155i,\,0.017)\).
+\item Divide \(L_0\) into \(100\) equal pieces.
+At each midpoint add to the half length of the piece the larger endpoint error.
+The endpoint disks are contained in \((-0.097995-0.250406i,\,2\cdot10^{-6})\) and \((0.138316-0.710127i,\,3\cdot10^{-6})\).
+Check the initial segment inequalities.
+Apply \(\widehat\Psi\) to each piece disk successively until it lies within distance \(0.005\) of \(\beta\).
+This takes fewer than \(16\) steps.
+The last disk is invariant by the linear comparison at \(\beta\), since \(1.9\cdot0.005-2.5(0.005)^2>0.005\).
+These disks cover \(\gamma\).
+Before each step divide the current disk by \(Q\) and apply item~5 to the result.
+Apply item~5 also to the terminal disk about \(\beta_0\) of radius \(0.005+3\cdot10^{-6}\), divided by \(Q\).
+The divided disks cover \(\gamma_0\) and a neighborhood of \(b_*\).
+\item For each divided disk \(w\) of item~4 take eight steps of \(\widehat\Psi\) on \(w\) and bound \(\sigma\overline{\Phi(\widehat\Psi^8w)}\) by the preceding rules.
+For each resulting disk \((z,r)\), put \(t=|z|+r<0.04\) and \(s=1.06t\).
+Then \(s>t+e(s)\), so Rouch\'e's theorem gives the local inverse under \(\Phi\) in \((\beta_0+z,\,r+3\cdot10^{-6}+e(s))\).
+Apply \(u\mapsto\overline{\widehat S(u)}\) eight times.
+All inputs have modulus below \(1.8\), and the outputs at step eight lie strictly below the real line with modulus below \(1.79\).
+\end{enumerate}
+
+\subsection{The first three sites}\label{su:Gphys}
+
+The following inequalities are finite certified computations from the enclosure of Section~\ref{su:lanford}, with the table truncated at degree \(24\), and from the center disks of Section~\ref{su:Hinputs}.
+We write \(u=Y_1\), \(v=Y_2\), \(z=Y_3\) and \(R=|z|\).
+The bounds \eqref{eq:G4} are checked in \(128\)-bit ball arithmetic with outward rounding by the ancillary script \texttt{sites\_census.py}.
+They were rerun in \(224\)-bit ball arithmetic, with centers computed afresh, by \texttt{sites\_rerun.py}.
+The first three centers of \(Q_*f_*^2\), that is \(Q_*u,Q_*v,Q_*z\), are
+\[
+ 0.69283521707339,\qquad -0.68321842108057,\qquad 0.47896955197994-1.42598281635614i,
+\]
+rounded to \(10^{-14}\), with the disks of Section~\ref{su:Hinputs} around them.
+We obtain
+\begin{equation}\label{eq:G4}
+\begin{gathered}
+ 4.33<u<4.35,\quad 4.27<|v|<4.29,\quad 0.985<|v|/u<0.987,\\
+ 9<R<10,\quad 2.16<R/u<2.18,\quad -1.1<S_*'(v)<-1.06,\\
+ |\Im(zS_*'(z))|>4,\quad |zS_*'(z)|<11,\quad 0.03<|h_1|<1,\quad 0.06<|h_2| .
+\end{gathered}
+\end{equation}
+Here \(h_i\) is the matched second derivative of \eqref{eq:C1b}, and \(h_1=2f_*'(0)Q_*^2f_*'(Q_*u)^2\), \(h_2=h_1S_*'(v)^2/q_*\).
+
+We also need a bound for the inverse of the differential of the fixed-point equation.
+Let \(\mathcal A\) be the Banach algebra of power series in \(x=t-\tfrac12\) with the norm \(\|\sum a_ix^i\|=\sum|a_i|\).
+On normalized variations the differential of the matching equation is
+\[
+ \mathcal Dw=w\circ S_*+2f_*'(S_*)f_*(Q_*t)\,w(Q_*t)-q_*w-\pi_*\,w(1),\qquad\pi_*=f_*-2tf_*' .
+\]
+Its value at \(t=0\) is \((1/q_*-q_*)w(0)\), so a solution of \(\mathcal Dw=P\) with \(P(0)=0\) is automatically normalized.
+The following is a finite certified computation:
+\begin{equation}\label{eq:Dinv}
+ \|\mathcal D^{-1}\|_{\mathcal A\to\mathcal A}<10 .
+\end{equation}
+It is checked as follows.
+Use here the degree-nine polynomial \(p_9\) displayed in Section~\ref{su:lanford} and \(q_0=p_9(1)\).
+With \(x=t-\tfrac12\) put \(A_0=q_0^2t\), \(S_0=p_9(A_0)^2\), \(c_0=2p_9'(S_0)p_9(A_0)\) and \(\pi_0=p_9-2tp_9'\).
+Their needed coefficient norms satisfy \(\|S_0-\tfrac12\|<0.761\), \(\|A_0-\tfrac12\|<0.58\), \(\|c_0\|<2.861\) and \(\|\pi_0\|<3.385\).
+Form \(C_i=(S_0-\tfrac12)^i+c_0(A_0-\tfrac12)^i-2^{-i}\pi_0\).
+The low block has entries \([x^j]C_i-q_0\delta_{ij}\) for \(0\le i,j<14\), truncated toward zero to multiples of \(10^{-9}\).
+Exact rational elimination gives inverse norm below \(6.758\) for this block, and the tail block \(-q_0I\) has inverse norm below \(3\).
+The ancillary script \texttt{sites\_rational.py} carries out this elimination and the norms above in exact rational arithmetic.
+The script \texttt{sites\_rerun.py} repeats them separately and prints the inverse norm \(6.7575\ldots\).
+So the block matrix completed by \(-q_0I\) on the higher monomials has inverse of norm below \(7\).
+The omitted coefficients in any low column have norm below \(0.001\).
+For any high column the difference from \(-q_0x^i\) has norm at most \(0.761^i+2.861\cdot0.58^i+3.385\cdot2^{-i}<0.024\).
+Hence the truncation and matrix rounding cost less than \(0.024+14\cdot10^{-9}\).
+Replacing \(p_9,q_0\) by \(f_*,q_*\) costs less than \(0.01\).
+Indeed the Cauchy coefficient majorants on arguments of norm at most \(1.5\) give substitution errors at most \(3.6\cdot10^{-6}\) for \(f_*\) and \(1.2\cdot10^{-5}\) for \(f_*'\).
+The argument \(Q_*t\) differs from \(A_0\) by less than \(10^{-8}\), so the errors for \(S_*\), the composition weight and \(\pi_*\) are below \(2\cdot10^{-5}\), \(0.0003\) and \(0.00005\), respectively.
+For each centered argument the error in its \(i\)-th power is at most twenty times the argument error, uniformly in \(i\), by the differentiated geometric series at \(0.762\).
+Together the total operator error is below \(0.035\).
+The Neumann series yields \(\|\mathcal D^{-1}\|\le7/(1-7\cdot0.035)<10\).
+The closed disk \(|t-\tfrac12|\le1\) lies in \(\V_*\), so this inverse is the variation of the profile used by the charts.
+
+We also need the sharp first-site bounds on the motion of the baseline under a perturbation \(E=\epsilon P\).
+Put \(L_P=\sum_l|c_l|2^{e_l}\) for \(P=\sum_lc_lt^{e_l}\).
+The first variations satisfy
+\begin{equation}\label{eq:C6}
+ |\dot u_1|\le10^4L_P,\qquad|\dot S(Y_i)|\le10^4L_P\quad(i=2,3).
+\end{equation}
+Here \(\dot S\) differentiates at fixed argument.
+By \eqref{eq:Dinv}, \(w=\dot f\) has norm at most \(10L_P\) and \(|\dot q|\le10L_P\).
+At \(t=Q_*Y_i\) both arguments \(Q_*t\) and \(S_*(t)\) lie in the centered unit disk, by substitution.
+Indeed \(|S_0(t)-\tfrac12|<0.9\) at the second and third centers, with room for the disk errors, and at the first center one may use \(t\in J\).
+At this point \(|2f_*'(S_*(t))f_*(Q_*t)|<8\) and \(|\pi_*(t)|<15\).
+Solving the continued equation \(\mathcal Dw=P\) therefore gives \(|\dot f(t)|\le700L_P\).
+This is the continuation used by the charts.
+Finally differentiate \(f(Q_*u_1)=0\) and \(S(t)=f(Q_*t)^2\) at fixed \(Y_2,Y_3\), using \(|f_*(t)|<2.2\), \(|f_*'(t)|<2.27\), \(|\dot q|\le10L_P\) and the lower bound on \(|f_*'(Q_*u)|\).
+The substitutions in this paragraph are checked by \texttt{sites\_census.py} and rerun by \texttt{sites\_rerun.py}.
+This gives \eqref{eq:C6}.
+
+By the period facts \eqref{eq:periods}, \(-\arg z/\pi\) lies within \(8.3\cdot10^{-12}\) of \(43903/110628\), and therefore
+\begin{equation}\label{eq:C5}
+ \frac{252}{635}<\frac{|\arg z|}{\pi}<\frac{227}{572}.
+\end{equation}
+The script \texttt{sites\_rational.py} checks \eqref{eq:C5} directly in exact rational arithmetic, and \texttt{sites\_rerun.py} checks it in \(224\)-bit ball arithmetic.
+The endpoints \(252/635\) and \(227/572\) have cross determinant one.
+Hence every reduced fraction strictly between them has denominator at least \(635+572=1207\).
+From \eqref{eq:C5}, \(|\sin\arg z|\) and \(|\sin(3\arg z)|\) exceed \(0.5\), and \(|\sin(5\arg z)|>0.049\).
+A further certified computation from the same enclosure gives
+\begin{equation}\label{eq:sine1000}
+ |\sin(l\arg z)|>10^{-5}\qquad(1\le l<1000).
+\end{equation}
+It evaluates \(\sin(l\arg z)\) on the interval for \(\arg z\) multiplied by \(l\).
+This is done by \texttt{sites\_census.py} and rerun by \texttt{sites\_rerun.py}, which gives the minimum \(0.0011359\ldots\).
+
+\subsection{The census and the logarithmic baseline at three levels}\label{su:Acensus}
+
+This section gives the two finite computations in the proof of Theorem~\ref{th:three}.
+We use the notation of that proof.
+
+\emph{The census \eqref{eq:census}.}
+It covers \(24{,}650\) pairs \((k,\varpi)\) with \(1\le k\le25\) and \(k<\varpi<1000\), and for each pair every \(h\ge1\).
+The infinitely many \(h\) are handled as follows, separately for each parity of \(h\).
+Since \(|\tau|<1\), the term \(d\tau^h\) is monotone in \(h\) on each parity, and \(|\Im((y\bar\zeta)^he)|\le|y|^h|e|\).
+On an interval \([a,b]\) of one parity, if \(c+d\tau^a\) and \(c+d\tau^b\) are both above \(|y|^a|e|\), or both below \(-|y|^a|e|\), then \eqref{eq:census} holds on the whole interval.
+For the infinite tails \(h\ge2999\) and \(h\ge3000\) this test passes, with \(\tau^\infty=0\) at the right end.
+On the finite ranges from \(1\) to \(2999\) and from \(2\) to \(3000\) one bisects at the middle whenever the test fails.
+Every singleton interval at which the test still fails has \(h\le80\).
+There the displayed number is evaluated directly and has strictly positive absolute value.
+The computation uses only the three center disks, with outward rounding at \(128\) bits, and is carried out by \texttt{sites\_census.py}.
+The script \texttt{sites\_rerun.py} reruns the census \eqref{eq:census} and the sine bound \eqref{eq:sine1000} in \(224\)-bit ball arithmetic with both infinite tails.
+In that rerun the singleton intervals all have \(h\le8\).
+
+\emph{The logarithmic baseline \eqref{eq:J1}.}
+The ancillary script \texttt{sites\_census.py} carries it out in \(128\)-bit ball arithmetic.
+It encloses the Taylor series of the baseline by composing \(Q_*f_*^2\) at \(Q_*z\), \(Q_*v\), \(Q_*u\) on the increment \(Q_*ze^w-Q_*z\) through degree eight.
+To the Taylor coefficient of order \(l\) at a center \(c\) it adds the Cauchy error \(7\cdot10^{-13}/(1.8-|c|)^l\).
+It then normalizes by the quadratic coefficient and takes the series logarithm.
+The coefficients of orders \(1\) to \(6\) lie within \(0.002\) of the six values displayed after \eqref{eq:J1}.
+A separate enclosure in \(224\)-bit ball arithmetic by \texttt{sites\_rerun.py} gives all six coefficients again and \(|\Im[w]\ell|\) within \(4\cdot10^{-9}\) of \(1.52446210\).
+
+\subsection{The physical centers}\label{su:Hinputs}
+
+This section collects the finite numerical facts about all the centers used in Sections~\ref{se:small} and~\ref{se:general}.
+Each is a finite certified computation from the table of Section~\ref{su:lanford}.
+We state each one as an explicit inequality, together with the rule by which it is checked.
+Every inequality was evaluated in \(160\)-bit ball arithmetic with outward rounding by the ancillary script \texttt{centers.py}.
+All of them were rerun in \(256\)-bit ball arithmetic by \texttt{centers\_rerun.py}, from the table coefficients and centers computed afresh by Newton's method.
+The infinite statements are then derived from them by the analytic estimates written out below.
+
+\emph{Center disks.}
+Let \(w_j=Q_*Y_j\) and \(\beta=Q_*b_*\).
+Let \(p\) be the table truncated at degree \(24\), with error below \(7\cdot10^{-13}\) on \(|t|\le1.8\), and put \(Q_c=p(1)^2\).
+Start at \(w_0=0\).
+For \(j\ge1\) take the root of \(p(w)=\sqrt{\overline{w_{j-1}}/Q_c}\) on the side prescribed by Section~\ref{su:physproof}.
+This square-root equation is a recipe for trial points only, and the certified statements below concern the rounded centers.
+Take nine Newton steps from the linear approximation, using at level \(3\) the positive imaginary square root on the right side, and round to \(10^{-14}\).
+For the tail use the limit point \(-0.61389734557342-1.56868279301835i\), which is its own predecessor.
+The certified computation gives the following inequalities at these rounded centers, for \(1\le j\le24\) and at the limit.
+\begin{enumerate}
+\item The residuals of \(p\) at the first center and of \(Q_cp^2\) against the conjugate predecessor at every later center, including the limit, are below \(10^{-13}\).
+\item The derivative moduli of these same expressions exceed \(1.2\), \(1.03\) and \(1.03\) for \(j=1,2,3\), and \(1.7\) afterwards.
+\item All arguments have modulus below \(1.69\).
+The table values have modulus below \(2.2\) for \(j\le3\) and below \(3.3\) afterwards.
+\end{enumerate}
+Hence the error of the comparison with the exact map is below \(5\cdot10^{-12}\) for \(j\le3\) and below \(8\cdot10^{-12}\) afterwards.
+The linear boundary comparison of Section~\ref{su:physproof} then places the true centers in disks of radii \(10^{-12}\), \(10^{-11}\) and \(2\cdot10^{-11}\) for \(j=1,2,3\), and \(2\cdot10^{-11}\) afterwards and at the limit.
+From these disks the certified computation gives
+\begin{equation}\label{eq:N3}
+\begin{gathered}
+ 4<r_2<r_1<4.4,\qquad 8<r_j<11\ (j\ge3),\qquad 1<|S_*'(Y_j)|<3\ (j\ge2),\\
+ |\sin\arg(h_jY_j^2)|>\tfrac12\ (j\ge3),
+\end{gathered}
+\end{equation}
+where the bounds for \(j\ge25\) come from the tail estimate \eqref{eq:N4} below.
+The phase bound is proved below.
+
+\emph{Tail.}
+Write \(s_j=\log(w_j/\beta)\) and \(\mu=1/\kappa\).
+By substitution \(3.8717<\kappa<3.8719\).
+For \(j\ge19\),
+\begin{equation}\label{eq:N4}
+ |s_{j+2k}/\mu^k-s_j|\le3.5|s_j|^2\qquad(k\ge0).
+\end{equation}
+To see this, put \(G(s)=\Phi(\beta e^s)/\beta\).
+By the schlicht estimate of Section~\ref{su:physproof} with disk radius \(1.56\), and the exponential remainder, \(|G(s)-s|\le2.7|s|^2\) for \(|s|\le10^{-4}\).
+The two inputs at levels \(19\) and \(20\) have modulus below \(1.6\cdot10^{-5}\).
+Inverting on the small disk by the linear boundary comparison gives \(|s_{j+2k}|\le1.001\mu^k|s_j|\), and this is the actual inverse by univalence of \(\Phi\).
+The two errors in \(G(s_{j+2k})=\mu^kG(s_j)\) cost at most \(2.7(1+1.001^2\mu^k)|s_j|^2\) after division, which is below the stated bound for \(k\ge1\).
+
+\emph{Phases.}
+Put \(H_1=1\) and \(H_j=\overline{H_{j-1}}\,\widehat S'(w_j)^2\).
+The quotient \(h_j/H_j\) is real and nonzero, by \eqref{eq:hrec}.
+Multiplication through level \(20\) gives \(|\Im(H_jw_j^2)|>0.64|H_jw_j^2|\) for \(j\ge3\), using the center disks and the Cauchy error \(7\cdot10^{-12}\) for \(p'\).
+In the tail \(\sum_{j\ge19}|w_j-\beta|<10^{-4}\) by \eqref{eq:N4}.
+Replace the derivatives after the seed \(19\) or \(20\) by \(\widehat S'(\beta)\) in the two-step products.
+The new factors are positive, and the relative error of all replacements is below \(0.002\), since \(|\widehat S''|<5\) and \(|\widehat S'(\beta)|>1.9\).
+Replacing the seed square by the limit square costs less than \(0.001\).
+This gives the phase bound in \eqref{eq:N3}.
+
+\emph{Periods.}
+The center arguments, with errors \(r/(|z|-r)\) for a disk of radius \(r\) at \(z\), give the following certified inequalities:
+\begin{equation}\label{eq:periods}
+ \Big|-\frac{\theta_3}\pi-\frac{43903}{110628}\Big|<8.3\cdot10^{-12},\qquad
+ \operatorname{dist}\Big(\frac{110628\,k\,\theta_4}{\pi},\mathbb Z\Big)>0.001\quad(1\le k\le9).
+\end{equation}
+Suppose \(d\le10^6\) and \(d\theta_3\in\pi\mathbb Z\).
+Since \(43903\) and \(110628\) are coprime, the first inequality forces \(110628\mid d\).
+Otherwise the distance from \(d\cdot43903/110628\) to an integer is at least \(1/110628\), whereas the first inequality bounds that distance by \(d\cdot8.3\cdot10^{-12}\le8.3\cdot10^{-6}<1/110628\).
+The second excludes all these multiples of \(110628\) up to \(9\cdot110628\), and \(10^6<10\cdot110628\).
+Hence \(d>10^6\) whenever \(d\theta_3\in\pi\mathbb Z\) and \(d\theta_4\in\pi\mathbb Z\).
+
+\emph{Separation.}
+Put \(p_j=-\Re s_j=\log(|\beta|/|w_j|)\), using the same formula at the two real centers.
+Thus \(|p_i-p_j|=|\log(r_i/r_j)|\).
+The following finite facts are certified from the center disks.
+The minimum separation of the \(p_j\) through level \(15\) exceeds \(2.1\cdot10^{-5}\).
+For \(16\le j\le19\) the distance of \(p_j\) from every preceding entry exceeds \(0.02\sigma_j\), with \(\sigma_j=|\theta_j-\theta_{j-1}|\) decreasing.
+Among the first \(18\) entries \(2.30<10^6p_{17}<2.32\), and all others exceed \(8.8\) in these units.
+By \eqref{eq:N4}, in units of \(10^{-6}\mu^k\),
+\[
+\begin{array}{c|rr}
+ j & p_j&\Im s_j\\\hline
+ 19+2k&0.597\pm0.003&15.197\pm0.003\\
+ 20+2k&2.827\pm0.002&-7.194\pm0.002 .
+\end{array}
+\]
+So \(\sigma_j\) keeps decreasing.
+At \(20+2k\) the nearest candidates of the preceding odd family are bounded above by \(0.600\) and \(0.600\kappa\), and all earlier members of that family are at least \(0.594\kappa^2\).
+The initial entry \(17\) at \(k=0\) is covered by its own bound, and the earlier even family is separated by the factor \(\kappa\).
+Hence the gap in these units is at least \(0.49\).
+At \(21+2k\) the gap is at least \(0.594-0.600/\kappa>0.43\).
+Both exceed \(0.02\sigma_j\) in the same units.
+
+For \(j\ge16\) the pair \((\sigma_{j-1}/\sigma_j,\sigma_{j-2}/\sigma_j)\) lies in the open rectangle of its parity in
+\begin{equation}\label{eq:N5}
+\begin{array}{c|cc}
+ j\ \text{even}&(1.9224,1.9229)&(3.87146,3.87208)\\
+ j\ \text{odd}&(2.01358,2.01394)&(3.87147,3.87206).
+\end{array}
+\end{equation}
+This is a certified computation from \(\log(z_j/z_\infty)\) of the rounded centers with error \(3\cdot10^{-11}\) through level \(4\) and \(2.5\cdot10^{-11}\) afterwards, taking successive absolute differences of imaginary parts for rows \(16\) to \(24\).
+In the last two rows each input imaginary interval is first enlarged by \(3.5|s_l|^2\) at its own index \(l\).
+By \eqref{eq:N4} the common factor \(\mu^k\) cancels, so all translates are covered.
+Neither rectangle contains a point \((a/m',b/m')\) with integers \(a,b\) and \(1\le m'\le200\).
+The test is as follows.
+Multiply each interval endpoint by \(10^5\) to get \(L,U\).
+For each \(m'\le200\) and each row, at least one of the two intervals satisfies \(\lfloor(m'L+99999)/10^5\rfloor>\lfloor m'U/10^5\rfloor\).
+
+Now suppose \(d\theta_j\in\pi\mathbb Z\) for \(3\le j\le N\).
+The periods give \(d>10^6\).
+If \(N\le15\), the separation \(2.1\cdot10^{-5}\) then gives \(d|\log(r_j/r_i)|>21\) for all \(i<j\le N\).
+Let \(16\le j\le N\).
+The numbers \(d\sigma_j/\pi\), \(d\sigma_{j-1}/\pi\) and \(d\sigma_{j-2}/\pi\) are positive integers.
+So the pair of ratios in \eqref{eq:N5} has the form \((a/m',b/m')\) with \(m'=d\sigma_j/\pi\), and the rectangle test forces \(m'>200\).
+Hence \(1/d<\sigma_j/(200\pi)\).
+The separation of \(p_j\) from all earlier entries exceeds \(0.02\sigma_j>4\pi/d>12/d\).
+This gives
+\begin{equation}\label{eq:N3b}
+ d>10^6,\qquad d>1000N,\qquad d\,|\log(r_j/r_i)|>12\quad(1\le i<j\le N).
+\end{equation}
+For \(N\le20\) the middle inequality follows from \(d>10^6\).
+For larger \(N\) it follows from \(d>200\pi/\sigma_N\), since each further pair of levels multiplies the upper bound for \(\sigma_N\) by \(\mu<0.26\).
+Only the hypothesis \(d\theta_j\in\pi\mathbb Z\) is used.
+
+\emph{Denominators.}
+For every \(j\ge3\), if \(\theta_j/\pi\) is rational its reduced denominator exceeds \(10^5\).
+Extend the scaled center disks through level \(40\) with radius \(2\cdot10^{-11}\), residual below \(10^{-13}\), derivative modulus above \(1.7\) and table modulus below \(3.3\).
+For each level \(3\le j\le40\) take the interval for \(-\theta_j/\pi\) given by the center argument and its error.
+Also take the limit interval with an extra \(6\cdot10^{-12}\) on either side.
+It covers the remaining levels by \eqref{eq:N4}, because \(15.21\cdot10^{-6}(0.259)^{11}<6\cdot10^{-12}\).
+Begin with \(0/1,1/1\).
+While the sum of denominators is at most \(10^5\), replace the endpoint on the side of the mediant by that mediant.
+This is a Stern--Brocot descent.
+The certified computation shows that in each of the \(39\) tests the interval lies strictly on one side of the mediant at every step.
+Both \texttt{centers.py} and \texttt{centers\_rerun.py} run this descent.
+The two endpoints always have cross determinant one.
+So every fraction strictly between them has denominator at least the sum of their denominators, which exceeds \(10^5\) when the descent stops.
+Hence no fraction with denominator at most \(10^5\) lies in the interval.
+This is the denominator assertion.
+
+\subsection{Four levels}\label{su:Afour}
+
+This section gives the finite computations in the proof of Theorem~\ref{th:sixfour}.
+We use the notation of that proof.
+Each was carried out in \(160\)-bit ball arithmetic with outward rounding by the ancillary script \texttt{fourlevels.py}.
+Each was rerun in \(192\)-bit ball arithmetic by \texttt{rays\_fourlevels\_rerun.py}, from the table coefficients and centers computed afresh.
+
+\emph{The inequalities \eqref{eq:R1} and \eqref{eq:R1b}.}
+They follow from the enclosure of Section~\ref{su:lanford} and the center disks of Section~\ref{su:Hinputs}.
+The comparison for \(C_*\) uses \(\widehat S'(Q_*y)\) and gives \(C_*\) within \(0.001\) of \(0.58961-0.14619i\).
+The sine bounds follow from the argument of the center with the disk error, multiplied by \(j\).
+
+\emph{The bound \eqref{eq:R3} for \(1\le k<40\).}
+For \(1\le h\le200\) substitute in \eqref{eq:R2} and bound the derivative by the sum of the moduli of the two corrections weighted by \(k\) and \(k+h\).
+For \(h>200\) drop the last correction, which has size below \(10^{-50}\) also in the derivative.
+In the middle term enclose \(\tau^h\) by successive intervals of length \(0.01\) in \([-0.1,0.1]\).
+The resulting modulus lies between \(0.26\) and \(39\), with derivative ratio below \(15\).
+This gives \eqref{eq:R3}.
+
+\emph{The raw minors \eqref{eq:Rraw}.}
+The computation runs over all \(79{,}401\) pairs \((l,\varpi)\) with \(1\le l<200\) and \(l<\varpi<500\), in both scripts.
+Both scripts give the minimum \(0.0011882\ldots\) over these pairs.
+
+\emph{The corrected minors for \(1\le k<40\).}
+A lower bound for \(|G_u-\tau^hG_v|\) is
+\[
+ \max\big\{|G_u|-0.987|G_v|,\ |[G_u,G_v]|/|G_v|\big\}.
+\]
+The first entry uses \(|\tau|^h\le|\tau|<0.987\), and the second is the distance from \(G_u\) to the real line through \(G_v\).
+The second entry is omitted if its denominator is not separated from zero.
+In the computation, powers of unit phases are taken by multiplying the angle before exponentiating.
+For all \(1\le l<200\), \(l<\varpi<500\) and \(1\le k\le39\) the lower bound above exceeds \(\epsilon_{100}\).
+Since \(\epsilon_h\le\epsilon_{100}\) for \(h\ge100\), this settles every \(h\ge100\) by \eqref{eq:R5}.
+For \(h=1,\ldots,99\) the computation checks \(|G_u-\tau^hG_v|>\epsilon_h\), or else evaluates \(G(V_0,V_l,V_\varpi)\) directly from \eqref{eq:R2}.
+Each direct evaluation gives \(|G|>0\), and a direct evaluation is needed only for \(h\le14\).
+Both scripts make the same \(2{,}229{,}930\) direct evaluations, and in the rerun the smallest of them exceeds \(0.00021774\).
+
+\subsection{The radial continuation for translated supports}\label{su:Arays}
+
+This section gives the finite part of the proof of Lemma~\ref{le:Qfacts}\,(i).
+We use the scaled variable \(z=Q_*t\), the map \(\widehat S(z)=Q_*f_*(z)^2\), the centers \(w_j=Q_*Y_j\) and \(\beta=Q_*b_*\).
+The inequalities in this section are finite certified computations in \(160\)-bit ball arithmetic with outward rounding, carried out by the ancillary script \texttt{rays.py}.
+They were rerun in \(192\)-bit ball arithmetic by \texttt{rays\_fourlevels\_rerun.py}, from the table coefficients and centers computed afresh.
+
+\emph{The invariant disk and the regular sector.}
+Let \(p\) be the degree-\(24\) table and \(Q_c=p(1)^2\).
+On the disks used below \(p\) approximates \(f_*\) within \(7\cdot10^{-13}\), and \(p'\) approximates \(f_*'\) within \(7\cdot10^{-12}\) by Cauchy's estimate.
+Then \(\sum_{i\ge1}i|p_i|(0.22)^{i-1}+7\cdot10^{-12}\) bounds \(|f_*'|\) on \(|z|\le0.22\).
+Call it \(d\) and put \(a=|p(0.12)|+7\cdot10^{-13}\).
+Then
+\[
+ |Q_cp(0.12)^2-0.12|+10^{-11}+(Q_c+6\cdot10^{-13})\,0.1d\,(2a+0.1d)<0.1 .
+\]
+This proves invariance of \(\mathbb D(0.12,0.1)\).
+On the real segment \([0,1.69]\), monotonicity and \(|f_*(1.69)|<1.21\) give \(0\le\widehat S<0.24\), and then \(0.057<\widehat S^2<0.16\) because \(0.6<f_*(0.24)<0.65\).
+The bound \(|\widehat S'|<4\) on \(|z|\le1.7\) allows a change below \(0.00017\) in the initial argument.
+This proves that the germ at zero is regular on the sector \(|\arg t|<0.0001\), \(|Q_*t|<1.69\).
+
+\emph{The covering of the radii.}
+Let \(z_j\) be the rounded centers of Section~\ref{su:Hinputs}, including the rounded limit.
+For \(s=0.95^l\) start at the center \(x=z_j(1-s)\) with radius \(r=0.1|z_j|s+3\cdot10^{-11}\).
+Use \(0\le l<500\) at the odd indices \(3\) through \(19\), adding there the disk centered at \(z_j\) of radius \(1.1|z_j|(0.95)^{500}+3\cdot10^{-11}\).
+At the limit use \(0\le l<150\).
+Until \(|x-0.12|+r<0.1\), check \(|x|+r<1.7\) and replace simultaneously
+\[
+ x\longleftarrow Q_cp(x)^2,\qquad r\longleftarrow(|2Q_cp(x)p'(x)|+0.00002+2.5r)r+10^{-11}.
+\]
+This update follows from the table errors and \(|\widehat S''|<5\).
+The certified computation shows that this loop terminates for every starting disk, with all intermediate disks of modulus below \(1.69\).
+The rerun gives the largest modulus \(1.68453\ldots\).
+The maximal step counts, in the order of the indices \(3,5,\ldots,19\), are \(4,6,8,10,12,14,16,18,20\), and \(15\) at the limit.
+The resulting disks cover \(w_j(1-\delta)\) whenever \(|\delta|\le1\) and \(|\delta-|\delta||\le0.045|\delta|\), at the finite indices of the test.
+At the limit they cover \(\beta(1-\delta)\) under the same conditions with \(|\delta|\ge0.0005\).
+Indeed choose \(s\ge|\delta|\ge0.95s\), so \(|s-\delta|\le0.095s\), and use the extra terminal disk at very small sizes.

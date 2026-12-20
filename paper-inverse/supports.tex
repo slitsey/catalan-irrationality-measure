@@ -1,0 +1,617 @@
+\section{Literal Taylor supports: the moving equations, the criterion and detection}\label{se:supports}
+
+Observing \(M\) levels is a different experiment from requiring the defect to have only \(b\) Taylor powers.
+In this section and the next two the profile is quadratic and the first \(N\) marks are exact.
+A literal support \(A\) requires every term of the defect to be a monomial \(t^e\) with \(e\in A\).
+Since \(E(0)=0\), the exponents are positive integers.
+For a finite set \(A\) of integers write \(\operatorname{wd}A=\max A-\min A\) for its width.
+
+This section sets up the equations for a fixed support and proves the results that hold for every \(N\).
+Section~\ref{su:moving} writes the exact marks as \(2N-2\) real analytic equations in the coefficients.
+Section~\ref{su:criterion} proves an exact criterion for local scale interior in terms of jets of these equations.
+Sections~\ref{su:Azeros} to~\ref{su:detect} show that the defect must vanish once \(N\ge Cb\).
+Section~\ref{se:small} determines \(b_{\min}(N)\) for \(N\le3\), and Section~\ref{se:general} treats \(N\ge4\).
+
+\subsection{The moving equations}\label{su:moving}
+
+Recall the reflection \(F^{\rm ref}(t)=\overline{F(\bar t)}\) of Section~\ref{su:geometry}.
+Put \(F_0=f\) near zero, and for \(i\ge1\) define the oriented direct chart near \(Y_i\) by
+\[
+ H_i=F_{i-1}^{\rm ref}\circ S,\qquad F_i=q^{-1}(H_i-E).
+\]
+This is the continuation \eqref{eq:ext}.
+The function \(F_0\) has a simple critical point \(\hat Y_0=0\) with critical value \(\xi_0=1\).
+For \(i\ge1\) let \(\hat Y_i\) be the critical point of \(F_i\) near \(Y_i\), and \(\xi_i=F_i(\hat Y_i)\).
+These exist and are simple for small \(E\), because they are simple at \(E=0\).
+
+The function \(H_1=f\circ S\) has a simple critical point at \(u_1=Z_1\), because \(S\) has a double zero there and \(f'(0)\ne0\).
+For \(i\ge2\) the function \(H_i\) has a simple critical point \(u_i\) with \(S(u_i)=\overline{\hat Y_{i-1}}\), because \(S'(Y_i)=S_*'(Y_i)\ne0\).
+We have \(H_i(u_i)=\overline{\xi_{i-1}}\).
+So \(H_i-\overline{\xi_{i-1}}\) has a double zero at \(u_i\), and \(H_i-E-q\xi_i=qF_i-q\xi_i\) has a double zero at \(\hat Y_i\).
+Choose holomorphic functions \(C_i,\tilde C_i\) near \(Y_i\) with
+\[
+ C_i^2=H_i-\overline{\xi_{i-1}},\qquad \tilde C_i^2=H_i-E-q\xi_i .
+\]
+They have simple zeros.
+At \(E=0\) the two radicands coincide, because \(\overline{\xi_{i-1}}=q\xi_i\).
+We choose the signs so that \(C_i=\tilde C_i\) at \(E=0\).
+Then \(C_i+\tilde C_i=2C_i\) has a simple zero at \(Y_i\) when \(E=0\).
+By the implicit function theorem, for small \(E\) there is a unique zero \(\tilde Y_i\) of \(C_i+\tilde C_i\) near \(Y_i\).
+We call \(\tilde Y_i\) the \emph{moving node} at level \(i\).
+
+The defect is \(E(t)=\sum_{e\in A}x_et^e\) with real coefficients \(x=(x_e)\), and \(|x|\) is small.
+By \eqref{eq:coord} and equivalence of norms on the finite-dimensional space \(\mathcal P_A=\mathrm{span}\{t^e:e\in A\}\), a small coefficient vector corresponds to a profile in a small neighborhood of \(f_*\), and conversely.
+The node \(\tilde Y_i\) depends analytically on \(x\).
+
+\begin{lemma}\label{le:moving}
+For all small \(x\) and \(1\le i\le N\),
+\begin{equation}\label{eq:C1}
+ \overline{\xi_{i-1}}-q\xi_i=E(\tilde Y_i),\qquad \tilde Y_i(0)=Y_i .
+\end{equation}
+For a variation \(E=\varepsilon P\) with \(P\in\mathcal P_A\), the derivatives at \(\varepsilon=0\) satisfy
+\begin{equation}\label{eq:C1b}
+ \dot{\tilde Y}_i[P]=\dot u_i[P]+\frac{P'(Y_i)}{2h_i},\qquad h_i=H_i''(Y_i)\big|_{E=0},\qquad \dot{\hat Y}_i[P]=\dot u_i[P]+\frac{P'(Y_i)}{h_i}.
+\end{equation}
+The marks at the levels \(1,\ldots,N\) are exact if and only if \(E(\tilde Y_i)=0\) for \(1\le i\le N\).
+\end{lemma}
+
+\begin{proof}
+At \(\tilde Y_i\) we have \(C_i=-\tilde C_i\), so \(C_i^2=\tilde C_i^2\), that is \(H_i-\overline{\xi_{i-1}}=H_i-E-q\xi_i\).
+This gives \eqref{eq:C1}.
+Near \(Y_i\) write \(C_i=c(t-u_i)+\ldots\) and \(\tilde C_i=c(t-\hat Y_i)+\ldots\) with the same constant \(c\ne0\) at \(E=0\).
+The zero of \(C_i+\tilde C_i\) moves with the mean \((\dot u_i+\dot{\hat Y}_i)/2\) of the velocities of the two zeros.
+Stationarity of \(F_i\) at \(\hat Y_i\) gives \(H_i'(\hat Y_i)=E'(\hat Y_i)\), hence \(H_i''(u_i)(\hat Y_i-u_i)\) equals \(E'(u_i)\) to first order.
+This gives \(\dot{\hat Y}_i=\dot u_i+P'(Y_i)/h_i\), and so the formula for \(\dot{\tilde Y}_i\).
+
+By \eqref{eq:C1}, \(\xi_i=q^{-1}(\overline{\xi_{i-1}}-E(\tilde Y_i))\).
+Since \(\xi_0=1\), induction shows that \(\xi_i=q^{-i}\) for \(i\le N\) if and only if \(E(\tilde Y_i)=0\) for \(i\le N\).
+It remains to show that the marks at the levels \(1,\ldots,N\) are exact if and only if \(\xi_i=q^{-i}\) for \(i\le N\).
+Suppose \(\xi_i=q^{-i}\) for all \(i\le N\).
+Then every chart has a simple critical point with the real critical value \(q^{-i}\).
+By the remark after the proof of Proposition~\ref{pr:suff}, that proof gives one inverse on \(\{\Im z>0,\ |z|<ca^{-N}\}\) with genuine square roots at \(q^{-1},\ldots,q^{-N}\).
+Conversely suppose the marks are exact.
+The necessity argument of Proposition~\ref{pr:forced}, applied to the finitely many charts of the levels \(\le N\), shows that the critical value of the chart of level \(i\) is the observed position \(q^{-i}\).
+\end{proof}
+
+The moving nodes \(\tilde Y_i\) cannot in general be frozen at the physical points.
+At the real sites \(i=1,2\) the points \(\tilde Y_i\) are real and the equations are real.
+At each site \(j\ge3\) they are complex, and we split them into two real equations.
+Let \(M_A(x)\) denote the vector of these \(2N-2\) real equations for \(N\ge2\), or the single real equation for \(N=1\).
+Let \(L_A(x)=(a-a_*,\delta-\delta_*)\).
+Both maps are real analytic on a small ball, by \eqref{eq:coord} and the analytic dependence of the simple eigenvalue.
+Write \(\theta_j=\arg Y_j\).
+Since \(\tilde Y_i(0)=Y_i\), the linear part of \(M_A\) at \(x=0\) is the real evaluation of \(P\in\mathcal P_A\) at the physical points \(Y_1,\ldots,Y_N\), split into real and imaginary parts.
+Call it the \emph{observation differential}.
+
+Let \(\mathcal Q_\rho=\{x:|x|\le\rho,\ M_A(x)=0\}\).
+By Lemma~\ref{le:moving} the pairs attained by profiles with support \(A\), exact prefix marks and defect coefficients of norm at most \(\rho\) form the set \(L_A(\mathcal Q_\rho)\), up to the equivalence of neighborhoods stated above.
+So \(A\) has local scale interior at \(N\) levels exactly when \(L_A(\mathcal Q_\rho)\) has nonempty interior for every \(\rho>0\).
+
+\subsection{An exact criterion on each support}\label{su:criterion}
+
+Whether \(L_A(\mathcal Q_\rho)\) has interior is a question about the real analytic germ of \((M_A,L_A)\) at zero.
+We express it through finite jets.
+Fix a finite support \(A\).
+Let \(r\ge2\) be an integer.
+Take a vector \(v\) of \(|A|\) real polynomials without constant term in two variables \(s,t\) of total degree at most \(r\), with indeterminate coefficients.
+Substitute \(x=v\) into the Taylor coefficients of \(M_A\) and \(L_A\) at \(x=0\).
+Consider the conditions
+\begin{equation}\label{eq:L1}
+ [s^it^j]\,M_A(v)=0\ \ (i+j\le r),\qquad [s^it^j]\det\partial_{s,t}\big(L_A(v)\big)\ne0\ \text{for some }i+j\le d .
+\end{equation}
+Let \(d_A(r)\) be the least \(0\le d<r\) for which \eqref{eq:L1} is feasible, and \(r\) if there is none.
+These Taylor coefficients involve only the physical jets and the specified monomials.
+
+\begin{theorem}\label{th:criterion}
+The supports with local scale interior are exactly those with
+\(\sup_{r\ge2}d_A(r)<\infty\), and also exactly those with \(\liminf_{r\to\infty}d_A(r)/r=0\).
+On every other support \(d_A(r)\ge c_Ar-1\) with \(c_A>0\).
+Consequently the Boolean test \(d_A(r)\le\lfloor\sqrt r\rfloor\) eventually gives the correct truth value.
+\end{theorem}
+
+No uniform or effective stopping index is claimed.
+The criterion involves exact real coefficients.
+Three examples show the range of behavior.
+The regular \(2N\)-column construction of Proposition~\ref{pr:upper} below has \(d_A(r)=0\) for every \(r\).
+For an abstract map with free coordinates \(s,t\) and readouts \(s^3,t^3\), the Jacobian first appears at order four, and the bounded-order alternative still detects interior.
+For a real fiber \(\sum x_i^2=0\), every input component of a feasible jet has order above \(r/2\), which gives linear growth even with a zero observation differential.
+
+\begin{proof}[Proof of Theorem~\ref{th:criterion}]
+All maps are taken on a small ball depending on \(A\) and \(N\).
+Let \(\operatorname{ord}\) denote the order of vanishing at \(0\) of a germ of an analytic function of \((s,t)\), with \(\operatorname{ord}0=\infty\).
+It satisfies \(\operatorname{ord}(fg)=\operatorname{ord}f+\operatorname{ord}g\).
+We use the facts of Bierstone and Milman \cite[Theorems 0.1, 6.1 and 6.4]{BM}.
+They are the following.
+A real analytic set is the image of a proper real analytic map from a real analytic manifold.
+The image of a compact semianalytic set under a proper analytic map is subanalytic.
+A subanalytic subset of the plane is semianalytic.
+
+\emph{Interior implies bounded order.}
+Assume that \(L_A(\mathcal Q_\rho)\) has interior for every \(\rho\).
+Fix \(\rho\) small and a proper real analytic map \(\pi\) from a manifold \(\mathcal M\) onto \(\mathcal Q_\rho\).
+Put \(F=L_A\circ\pi\).
+Since \(|L_A(x)|\le C|x|\), the interior of \(L_A(Z_{\rho'})\) lies in a ball of radius \(C\rho'\) for each \(\rho'\le\rho\).
+By Sard's theorem there is a point \(p_{\rho'}\) with \(\pi(p_{\rho'})\in Z_{\rho'}\), \(F(p_{\rho'})\ne0\) and \(\operatorname{rank}dF=2\) at \(p_{\rho'}\).
+Otherwise the image of this interior would have measure zero.
+Since \(\pi\) is proper and \(|\pi(p_{\rho'})|\le\rho'\), a subsequence converges to a point \(p_0\) with \(\pi(p_0)=0\).
+Use analytic coordinates centered at \(p_0\), so that \(F(0)=0\).
+The set of rank-two points is open and dense near \(0\), since it is nonempty arbitrarily close to \(0\) and defined by the analytic minors.
+If \(dF_{sp}(p)=0\) for all \(s\in[0,1]\), then \(F(p)=\int_0^1dF_{sp}(p)\,ds=0\).
+So for a point \(p\) near \(0\) with \(F(p)\ne0\) there is \(s\) with \(dF_{sp}(p)\ne0\).
+Replacing \(p\) by a nearby rank-two point, we obtain \(p\) with \(\operatorname{rank}dF_p=2\) and \(dF_p(p)\ne0\).
+Choose \(v_0\) with \(dF_p(v_0)\) independent of \(dF_p(p)\).
+On the plane \(\Pi=\operatorname{span}(p,v_0)\) the Jacobian determinant of \(F|_\Pi\) is not zero at \(p\).
+Hence it is a nonzero analytic germ at \(0\), of some finite order \(d_0\).
+
+Identify \(\Pi\) with the \((s,t)\)-plane and let \(v_r\) be the Taylor polynomial of degree \(r\) of \(\pi|_\Pi\) at \(0\).
+It has no constant term, since \(\pi(0)=0\).
+Because \(M_A(\pi)=0\), we have \([s^it^j]M_A(v_r)=0\) for \(i+j\le r\).
+The germs \(L_A(v_r)\) and \(F|_\Pi\) agree through order \(r\).
+Hence the Jacobian determinants agree through order \(r-1\).
+For \(r\ge d_0+2\) the second condition of \eqref{eq:L1} holds with \(d=d_0\).
+So \(d_A(r)\le d_0\) for these \(r\), and \(\sup_rd_A(r)<\infty\).
+Then \(\liminf d_A(r)/r=0\).
+
+\emph{No interior implies linear growth.}
+Assume that \(L_A(\mathcal Q_\rho)\) has empty interior for some \(\rho\), hence for every smaller \(\rho\).
+The set \(L_A(\mathcal Q_\rho)\) is compact and subanalytic, hence semianalytic.
+Near \(0\) it is a finite union of sets \(\{f_1=\cdots=f_k=0,\ g_1>0,\ldots,g_l>0\}\) with analytic germs \(f_a,g_b\).
+If every \(f_a\) were identically zero on such a piece, the piece would be open.
+So each piece has some \(f_a\not\equiv0\) vanishing on it.
+The product \(g_A\) of these germs is a nonzero analytic germ vanishing on \(L_A(\mathcal Q_\rho)\).
+Let \(\nu=\operatorname{ord}g_A\).
+Since \(\{M_A=0\}\cap\{|x|\le\rho\}\subset\{g_A\circ L_A=0\}\), the \L ojasiewicz inequality gives \(\lambda>0\) and \(C\) with
+\[
+ |g_A(L_A(x))|^\lambda\le C\|M_A(x)\|
+\]
+for small \(x\).
+
+Let \(r\ge2\) and suppose \(v\) is a feasible vector for \eqref{eq:L1} with the least \(d<r\), so \(d=d_A(r)\).
+Put \(F=L_A(v)\), a polynomial map of \((s,t)\) into the plane with \(F(0)=0\).
+Since \(M_A(v)\) vanishes through order \(r\), \(\|M_A(v(s,t))\|\le C|(s,t)|^{r+1}\).
+So \(\operatorname{ord}g_A(F)\ge(r+1)/\lambda\).
+Let \(d'\le d\) be the actual order of \(\det DF\).
+For any analytic \(\psi\), \(D(\psi\circ F)=DF^{T}(\nabla\psi)(F)\).
+Multiplying by the adjugate of \(DF^{T}\) gives
+\begin{equation}\label{eq:adjugate}
+ \det(DF)\,(\nabla\psi)(F)=\operatorname{adj}(DF^T)\,\nabla(\psi\circ F).
+\end{equation}
+The right side has order at least \(\operatorname{ord}(\psi\circ F)-1\).
+So \(\operatorname{ord}(\partial_k\psi)(F)\ge\operatorname{ord}(\psi\circ F)-1-d'\) for each \(k\).
+This also holds when \(\psi\circ F\equiv0\).
+Apply this \(\nu\) times, starting from \(\psi=g_A\) and ending at a derivative \(\partial^\alpha g_A\) with \(|\alpha|=\nu\) and \(\partial^\alpha g_A(0)\ne0\).
+The final order is \(0\), because \(F(0)=0\).
+Hence \(\nu(1+d')\ge(r+1)/\lambda\), and so \(1+d_A(r)\ge(r+1)/(\lambda\nu)\).
+If no feasible system exists, \(d_A(r)=r\) and the same inequality holds with \(c_A=\min(1,1/(\lambda\nu))\).
+This gives \(d_A(r)\ge c_Ar-1\).
+
+\emph{Conclusion.}
+We have shown that interior implies \(\sup_rd_A(r)<\infty\), that bounded \(d_A\) implies \(\liminf d_A(r)/r=0\), and that absence of interior implies \(d_A(r)\ge c_Ar-1\).
+So the three conditions are equivalent, and the dichotomy holds.
+If \(A\) has interior, \(d_A(r)\le K\le\sqrt r\) for \(r\ge K^2\).
+Otherwise \(d_A(r)\ge c_Ar-1>\sqrt r\) for large \(r\).
+So the test \(d_A(r)\le\lfloor\sqrt r\rfloor\) is eventually correct.
+\end{proof}
+
+The criterion has no stopping index, but the adjugate argument also gives a finite sufficient test for the absence of interior.
+It cuts the equations by one linear form and measures the length of what remains.
+Proposition~\ref{pr:section} and Lemma~\ref{le:products} are used in Lemma~\ref{le:fullrank} and throughout Section~\ref{su:partial}, where they give the exclusions for \(N\ge4\).
+
+\begin{proposition}\label{pr:section}
+Let \(\lambda\) be a real linear form in the coefficients.
+Let \(I_\lambda\) be the ideal of \(\C[[x]]\) generated by the complexified components of \(M_A\) and \(\lambda\), and \(\mathrm{in}(I_\lambda)\) the ideal of its initial forms.
+Suppose that for all \(\lambda\) in a nonempty open set the quotient \(\C[x]/\mathrm{in}(I_\lambda)\) has finite dimension at most \(\ell_0\).
+Then \(1+d_A(r)\ge(r+1)/\ell_0\) for all \(r\), and \(A\) has no local scale interior.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal U\) be the nonempty open set of forms \(\lambda\) in the hypothesis.
+Let \(I_M\subset\C[[x]]\) be the ideal generated by the complexified components of \(M_A\), and \(R=\C[[x]]/I_M\).
+For \(\lambda\in\mathcal U\) the quotient \(R/\lambda R=\C[[x]]/I_\lambda\) has dimension \(\dim\C[x]/\mathrm{in}(I_\lambda)\le\ell_0\).
+Indeed for an ideal \(I\) of a power series ring the associated graded ring of the quotient is \(\C[x]/\mathrm{in}(I)\), and it has the same length.
+
+\emph{A finite module over one variable.}
+Since \(R/\lambda R\) has finite length, a power of the maximal ideal of \(R\) lies in \(\lambda R\).
+So the \(\lambda\)-adic and maximal-ideal topologies of \(R\) agree, and \(R\) is complete for both.
+By Nakayama's lemma \(R\) is a finitely generated module over \(\C[[\lambda]]\), generated by at most \(\ell_0\) elements.
+
+\emph{A monic relation.}
+Fix a coordinate \(x_l\).
+Multiplication by \(x_l\) is an endomorphism of \(R\) over \(\C[[\lambda]]\).
+Present \(R\) as a quotient of \(\C[[\lambda]]^{\ell'}\) with \(\ell'\le\ell_0\).
+The endomorphism lifts to a matrix over \(\C[[\lambda]]\), whose characteristic polynomial \(\chi(\lambda,X)\in\C[[\lambda]][X]\) is monic of degree \(\ell'\) in \(X\).
+By the Cayley--Hamilton theorem \(\chi(\lambda,x_l)\) annihilates the generators, hence \(R\).
+Applying it to \(1\) shows that \(\Pi_l(\lambda,x_l):=\chi(\lambda,x_l)\in I_M\).
+Its order, as a series in the two variables, is at most \(\ell'\le\ell_0\), since it contains the monomial \(X^{\ell'}\).
+Write \(\Pi_l=\sum_ka_kM_{A,k}\) with \(a_k\in\C[[x]]\).
+
+\emph{The order bound.}
+\begingroup\sloppy
+Let \(v\) be a feasible vector for \eqref{eq:L1}.
+Then \(\Pi_l(\lambda(v),v_l)=\sum_ka_k(v)M_{A,k}(v)\) vanishes through order \(r\).
+Let \(\Phi=(\lambda(v),v_l)\) and \(d_\Phi=\operatorname{ord}\det D\Phi\).
+The argument after \eqref{eq:adjugate} uses only the adjugate identity, so it holds for formal series.
+It gives \(\nu(1+d_\Phi)\ge r+1\) with \(\nu=\operatorname{ord}\Pi_l\le\ell_0\).
+Thus \(\operatorname{ord}\det D\Phi\ge(r+1)/\ell_0-1\).
+
+\endgroup
+
+\emph{All minors.}
+The determinant \(\det D(\lambda(v),v_l)=\sum_k\lambda_k\Delta_{kl}\), where \(\Delta_{kl}=\det D(v_k,v_l)\).
+Choose a basis \(\lambda^{(1)},\ldots,\lambda^{(n)}\) of the dual space inside the open set \(\mathcal U\).
+Each combination \(\sum_k\lambda^{(m)}_k\Delta_{kl}\) has order at least \((r+1)/\ell_0-1\).
+Inverting the invertible matrix \((\lambda^{(m)}_k)\) shows that every \(\Delta_{kl}\) has order at least \((r+1)/\ell_0-1\).
+By the Cauchy--Binet formula,
+\[
+ \det D\big(L_A(v)\big)=\sum_{k<l}\frac{\partial(L_{A,1},L_{A,2})}{\partial(x_k,x_l)}(v)\,\Delta_{kl},
+\]
+so it has order at least \((r+1)/\ell_0-1\).
+If the second condition of \eqref{eq:L1} holds with some \(d\), then \(d\) is at least this order.
+So \(1+d_A(r)\ge(r+1)/\ell_0\), and the fallback value \(r\) satisfies the same inequality.
+Thus \(\liminf d_A(r)/r\ge1/\ell_0>0\), and Theorem~\ref{th:criterion} shows that \(A\) has no local scale interior.
+\end{proof}
+
+The bound \(\ell_0\) is often computed by the following lemma.
+Suppose \(\mathrm{in}(I_\lambda)\) contains a set of linear forms and \(p\) products \(fg\) of two linear forms.
+Suppose also that every choice of one factor from each product, together with the linear forms, spans the dual space.
+Then \(\C[x]/\mathrm{in}(I_\lambda)\) is a quotient of the ring of Lemma~\ref{le:products}, so \(\ell_0\le2^p\).
+
+\begin{lemma}\label{le:products}
+Let \(f_1g_1,\ldots,f_pg_p\) be products of pairs of linear forms in the polynomial ring \(\C[x]\), and let \(\Lambda\) be a set of linear forms.
+Suppose that for every choice of one factor from each product, the chosen factors together with \(\Lambda\) span the dual space.
+Then the quotient of \(\C[x]\) by the ideal generated by \(\Lambda\) and the products has dimension at most \(2^p\).
+\end{lemma}
+
+\begin{proof}
+Let \(J'\) be an ideal and \(f,g\) linear forms.
+The quotient \(\C[x]/(J'+(fg))\) maps onto \(\C[x]/(J'+(f))\).
+The kernel is \((J'+(f))/(J'+(fg))\), generated by the class of \(f\).
+The map \(\C[x]/(J'+(g))\to(J'+(f))/(J'+(fg))\) sending \(1\) to the class of \(f\) is well defined and surjective, because \(fg\in(J'+(fg))\).
+Hence \(\dim\C[x]/(J'+(fg))\le\dim\C[x]/(J'+(f))+\dim\C[x]/(J'+(g))\).
+Applying this to the products one at a time, with \(J'\) generated by \(\Lambda\) and the remaining products, bounds the dimension by the sum over all \(2^p\) choices.
+For each choice the quotient by \(\Lambda\) and the chosen forms is \(\C\), of dimension one.
+\end{proof}
+
+\subsection{Zeros of the defect at consecutive exact levels}\label{su:Azeros}
+
+The remaining results of this section rest on one fact.
+If the first \(N\) marks are exact, the defect vanishes at a sequence of moving points that converge geometrically to \(b_f\).
+A literal support with \(b\) powers then gives \(b\) linear conditions on the coefficients at these points.
+We use the seed index \(m\) and the normalized Koenigs coordinate \(\hat\phi\) of Section~\ref{su:maskconstruction}.
+Thus \(\hat\phi(t)=\phi(t)/\phi(Z_m)\), \(\rho=\sqrt\mu\), and the antiholomorphic map \(t\mapsto\Ps(\bar t)\) is \(z\mapsto\rho e^{i\theta}\bar z\) in this coordinate.
+
+\begin{lemma}\label{le:zeros}
+Fix \(\epsilon>0\) and let the neighborhood of \(f_*\) be small enough.
+For every \(1\le j\le N-m\) there is a point \(w_j\) with \(E(w_j)=0\) such that \(\overline{w_j}\) or \(w_j\), according to the parity of \(j\), lies in the disk \(W_+\) and satisfies
+\begin{equation}\label{eq:zerosize}
+ (1-\epsilon)\rho^j\le|\hat\phi(w_j)|\le(1+\epsilon)\rho^j .
+\end{equation}
+Here \(w_j=\Ps^j(t_j)\) with \(t_j\) in an arbitrarily small fixed neighborhood of the seed point \(Z_m\), uniformly in \(j\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:cont} the direct chart at the level \(m+j\) is \(F_{m+j}=q^{-j}\mathcal F_j\circ\Ps^{-j}\) near \(\Ps^j(Z_m)\).
+Its critical value is \(q^{-j}c_j\), and the oriented chart of the previous level, pulled back by \(S\), is \(H_{m+j}\).
+Since \(\Ps\) commutes with reflection, \(H_{m+j}(\Ps^js)=q^{-(j-1)}\mathcal F_{j-1}^\#(s)\) with \(\mathcal F^\#(s)=\overline{\mathcal F(\bar s)}\).
+The relation \(F_{m+j}=q^{-1}(H_{m+j}-E)\) becomes
+\begin{equation}\label{eq:Pdiff}
+ \mathcal F_j(s)=\mathcal F_{j-1}^\#(s)-q^{j-1}E(\Ps^js).
+\end{equation}
+The marks at levels \(m+j-1\) and \(m+j\) are exact.
+By Proposition~\ref{pr:forced} the critical values of \(\mathcal F_{j-1}^\#\) and \(\mathcal F_j\) are both \(q^{-m}\).
+Put \(C(s)^2=\mathcal F_{j-1}^\#(s)-q^{-m}\) and \(\tilde C(s)^2=\mathcal F_j(s)-q^{-m}\).
+Both functions have a simple zero near \(Z_m\), uniformly in \(j\), by Section~\ref{su:forced}.
+So \(C\) and \(\tilde C\) are holomorphic near \(Z_m\) after a common choice of sign.
+They agree at \(E=0\), and the sum \(C+\tilde C\) has a nonvanishing derivative there.
+Since \(\tilde C^2-C^2=-q^{j-1}E\circ\Ps^j\) is bounded by \(C'|q|^{j-1}\|E\|\), the equation \(C+\tilde C=0\) has a unique solution \(t_j\) in a small disk about \(Z_m\), by the inverse function theorem.
+It lies within \(C''\|E\|\) of the critical point.
+At \(t_j\) we have \(\tilde C^2=C^2\), so \eqref{eq:Pdiff} gives \(E(\Ps^jt_j)=0\).
+Put \(w_j=\Ps^j(t_j)\).
+
+For even \(j\), \(\phi(\Ps^jt)=\mu^{j/2}\phi(t)\), so \(\hat\phi(w_j)=\rho^j\hat\phi(t_j)\).
+For odd \(j\), \(\overline{w_j}=\Ps^j(\overline{t_j})\) lies in \(W_+\) and equals the \(j\)-th iterate of the antiholomorphic map applied to \(t_j\).
+So \(|\hat\phi(\overline{w_j})|=\rho^j|\hat\phi(t_j)|\).
+Since \(t_j\) is within a small fixed distance of \(Z_m\) and \(\hat\phi(Z_m)=1\), we have \(|\hat\phi(t_j)|\in[1-\epsilon,1+\epsilon]\).
+This proves \eqref{eq:zerosize}.
+\end{proof}
+
+Since \(E\) is real, \(E(\overline{w_j})=0\) as well.
+We replace \(w_j\) by \(\overline{w_j}\) when \(j\) is odd, so that all the points lie near \(b_f\) in \(W_+\).
+Choose \(\epsilon\) with \((1+\epsilon)\rho_+<1-\epsilon\).
+Then the \(w_j\) are distinct, \(|w_j-b_f|\le C\rho_+^j\), and any two with indices at most \(N\) are separated by at least \(c\rho_-^N\).
+This uses the bounds on \(\hat\phi\) and \(\phi^{-1}\) of Section~\ref{su:continuation}.
+The lemma uses only consecutive exact marks.
+It charges no extra zero to an arbitrary observation.
+
+\subsection{The cost of a support}\label{su:cost}
+
+The zeros of Lemma~\ref{le:zeros} cluster at \(b_f\).
+A short support must therefore make an alternant nearly singular, and this costs width.
+
+\begin{proposition}\label{pr:cost}
+Let \(b\) be the number of allowed powers of a support \(A\).
+There are \(c,C,\kappa>0\) such that for \(b\le N-m\) a nonzero competitor requires \(1+\operatorname{wd}A\ge ce^{\kappa(N-b)}/b\).
+With a fixed common bound on the defect on a fixed domain, and irrespective of the exponents, the errors in \eqref{eq:coord} and on any fixed interior compact set are at most \(C\exp(CN^3-ce^{\kappa(N-b)}/b)\).
+A displacement of size at least \(\exp(-N^K)\) for fixed \(K>0\) requires \(b\ge N-O_K(\log(2+N))\).
+Conversely \(O(N)\) powers give the full balls of Theorem~\ref{th:laws}.
+\end{proposition}
+
+The proof rests on a lower bound for alternants at nearby points.
+
+\begin{lemma}\label{le:schur}
+Let \(x_1,\ldots,x_b\) be complex numbers with \(\eta=\max|x_i-1|\) and \(0\le e_1<\cdots<e_b\) integers with \(b\,(e_b-e_1)\,\eta\le1/4\).
+Then
+\[
+ \big|\det(x_i^{e_j})\big|\ge\tfrac12\prod_{i<j}|x_i-x_j|\prod_i|x_i|^{e_1} .
+\]
+\end{lemma}
+
+\begin{proof}
+After removing the factor \(\prod_ix_i^{e_1}\) we may take \(e_1=0\).
+The alternant \(\det(x_i^{e_j})\) is the product of the Vandermonde determinant \(\prod_{i<j}(x_j-x_i)\) and a Schur polynomial \(s_\lambda\).
+Here \(\lambda_{b+1-j}=e_j-(j-1)\).
+The polynomial \(s_\lambda\) has nonnegative integer coefficients, degree \(\sum_je_j-b(b-1)/2\le be_b\), and \(K=s_\lambda(1,\ldots,1)\) is the number of semistandard tableaux of shape \(\lambda\).
+So \(K\ge1\).
+Write \(s_\lambda=\sum_Tx^T\), a sum of \(K\) monomials counted with multiplicity.
+Each monomial has degree at most \(be_b\), so \(|x^T-1|\le e^{be_b\eta}-1<1/2\).
+Hence \(|s_\lambda(x)-K|\le K/2\), and \(|s_\lambda(x)|\ge K/2\ge1/2\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:cost}]
+Let the support have \(b\) exponents \(e_1<\cdots<e_b\), so that \(\operatorname{wd}A=e_b-e_1\).
+Write \(E(t)=\sum_jc_jt^{e_j}\).
+
+\emph{The width.}
+Suppose \(E\ne0\) and \(b\le N-m\).
+Take the last \(b\) of the points of Lemma~\ref{le:zeros}, and put \(x_i=w_{j_i}/b_f\).
+By \eqref{eq:zerosize} and the bounds on \(\phi\), \(|x_i-1|\le Ce^{-\kappa(N-b)}\), with \(\kappa=|\log\rho_+|\).
+Also \(|x_i-x_j|\ge e^{-CN}\) for \(i\ne j\).
+The vector \((c_jb_f^{e_j})_j\) is a nonzero solution of \(\sum_jc_jb_f^{e_j}x_i^{e_j}=0\).
+So the determinant \(\det(x_i^{e_j})\) vanishes.
+By Lemma~\ref{le:schur} this is impossible when \(b\operatorname{wd}A\max|x_i-1|\le1/4\).
+Therefore \(b\operatorname{wd}A\,Ce^{-\kappa(N-b)}>1/4\), that is \(1+\operatorname{wd}A\ge ce^{\kappa(N-b)}/b\).
+This is the first assertion.
+
+\emph{The error bound.}
+Now let \(E\) be bounded by \(A_0\) on the fixed domain.
+Fix a circular arc of radius \(R_b>|b_*|\) in this domain, with \(|w_j|\), \(|b_f|\) and \(\sup_J|t|\) smaller than \(R_b\) by a fixed positive factor.
+Such an arc exists by taking it just outside \(b_*\) and thinning the neighborhood of \(f_*\).
+Sample \(E\) at \(b\) equally spaced angles with step \(h\in[\alpha/(2b),\alpha/b]\) on a subarc of length \(\alpha\).
+The values are \(\sum_jc_jR_b^{e_j}e^{ie_jkh}\).
+For each nonzero integer gap \(g\) between exponents, the set of \(h\) with \(|e^{igh}-1|<\delta\) has length at most \(C\delta(\alpha/b+1/|g|)\), by counting periods.
+The union over pairs misses some step when \(\delta=c_2b^{-3}\) with \(c_2\) small.
+For such a step the Vandermonde matrix of the unit phases has inverse entries at most \(2^{b-1}\delta^{1-b}\), by the coefficients of the Lagrange polynomials.
+Hence
+\begin{equation}\label{eq:coefbound}
+ |c_j|R_b^{e_j}\le A_0e^{Cb\log(2+b)} .
+\end{equation}
+
+Retain the exponents with \(e_j\le d'=\lfloor c_1e^{\kappa(N-b)}/b\rfloor\) and call the remaining ones high.
+We may assume \(N-b\) exceeds a fixed constant, since otherwise the bound to be proved exceeds the local bound.
+At a selected zero \(w\) the high terms satisfy, by \eqref{eq:coefbound},
+\[
+ \Big|\sum_{e_j>d'}c_jw^{e_j}\Big|\le bA_0e^{Cb\log(2+b)}e^{-c\,d'}\le C\exp\big(Cb\log(2+b)-c_3d'\big).
+\]
+Let \(l\le b\) be the number of low exponents.
+Evaluate the low terms at the last \(l\) zeros.
+In the unknowns \(u_j=c_jb_f^{e_j}\) the matrix has entries \(x_i^{e_j}\) of modulus at most \(2\), and by Lemma~\ref{le:schur} its determinant has modulus at least \(\tfrac12\prod_{i<j}|x_i-x_j|\ge e^{-CN^3}\).
+The right side is minus the high tail.
+By Cramer's rule \(|u_j|\le C\exp(CN^3-c_3d')\).
+Since \(\sup_J|t|<|b_f|\), the whole defect satisfies \(\|E\|_J\le C\exp(CN^3-c_3d')\).
+With \(d'\ge ce^{\kappa(N-b)}/b\) this gives the bound of the proposition on \(J\).
+Equation \eqref{eq:coord} and propagation on the connected domain give the same bound for the profile, the scales and any fixed interior compact set.
+
+\emph{The displacement.}
+If the displacement is at least \(\exp(-N^K)\), the bound just proved gives \(CN^3-ce^{\kappa(N-b)}/b\ge-N^K\).
+Hence \(e^{\kappa(N-b)}\le Cb\,N^{K+3}\), that is \(N-b\le O_K(\log(2+N))\).
+For the converse, \(O(N)\) powers give the balls of Theorem~\ref{th:laws} by Section~\ref{su:polydefect}.
+For a fixed support without a common bound, norm equivalence on its polynomial space shrinks the neighborhood.
+\end{proof}
+
+The proposition says that saving any positive fraction of \(N\) costs at least doubly exponential smallness.
+It does not say that no such support has an open image.
+The image could be open but tiny.
+
+\subsection{Detection length}\label{su:detect}
+
+\begin{theorem}\label{th:detect}
+There is a constant \(C\) such that \(N\ge Cb\) forces \(E=0\) on every literal support of \(b\) powers.
+This holds in one common neighborhood under a fixed common bound on the defect on a fixed domain, and as a germ on each support without a common bound.
+In this range \(d_A(r)=r\) for every \(r\ge2\), with \(d_A\) defined in Section~\ref{su:criterion}.
+In particular \(cN\le b_{\min}(N)\le2N\) for \(N\ge2\).
+\end{theorem}
+
+The proof is a sampling lemma for complex exponentials.
+Zero counts for exponential sums in a sector depend on the spread of the frequencies.
+Here the frequencies are the exponents of the support, and their gaps can be arbitrary.
+The lemma uses instead the geometric decay of the sample points.
+Write \(0\le\alpha<\pi/2\) and \(0<\tau<1\).
+Suppose nonzero points \(z\), in their given order, satisfy \(|\arg z|\le\alpha\) and \(|z_{\rm next}|\le\tau|z|\).
+
+\begin{lemma}\label{le:sampling}
+For any real \(a_1<\cdots<a_b\), the matrix with rows \((e^{-a_jz})_{j=1}^b\) has column rank \(b\) over \(\C\) on the first \(C_{\alpha,\tau}b\) points.
+No lower ratio condition on the gaps \(a_{j+1}-a_j\) is needed.
+\end{lemma}
+
+\begin{proof}
+Constants depend only on \(\alpha\) and \(\tau\).
+We select \(b\) rows by a greedy rule, change to a basis of divided differences, and show that the selected square matrix is diagonally dominant after scaling.
+
+\emph{Choosing rows.}
+Fix a small \(\epsilon>0\) and a large \(H\ge2\), both depending only on \(\alpha\).
+Thin the sequence by a fixed stride so that each modulus is at most \(1/(2H)\) times the previous one.
+At a trial for the \(i\)-th retained row put \(t=|z|\) and \(d_l=a_l-a_i\) for \(l\ge i\).
+Start at \(i=n=1\).
+At each trial proceed as follows.
+Set \(R=n/t\).
+If more than \(n\) of the distances \(d_l\) are at most \(R\), raise \(n\) to their count and repeat with the same point.
+Stop when the count equals \(n\).
+Reject the point if
+\begin{equation}\label{eq:reject}
+ \sum_{l>i}\min(d_l/R,\,R/d_l)>\epsilon .
+\end{equation}
+Then keep \(i\) and \(n\).
+On acceptance retain \(z_i=z\), \(t_i=t\), \(R_i=R\), \(n_i=n\), increase \(i\) by one, and replace \(n\) by \(\max(1,n-1)\).
+In either case pass to the next point, and stop after \(b\) acceptances.
+The count never falls below its starting value, since after an acceptance at least \(n-1\) close columns remain and the next radius is larger.
+So each count loop terminates.
+The radii of successive trials grow by at least \(H\).
+For a fixed column \(l\), the ratios \(d_l/R\) at the trials with \(i<l\) therefore decrease geometrically.
+Their total contribution to \eqref{eq:reject} over all trials is at most \(2/(1-H^{-1})\), by summing the terms on either side of \(1\).
+Hence at most \(4b/\epsilon\) rejections occur, and the first \(Cb\) points suffice.
+
+\emph{A basis.}
+Replace column \(j\) by
+\[
+ U_j(z)=\sum_{l=j}^b\frac{e^{-a_lz}}{\prod_{h\ge j,\,h\ne l}(a_h-a_l)} .
+\]
+This change of columns is triangular and invertible.
+It is the residue sum of \(e^{vz}/\prod_{l=j}^b(v+a_l)\).
+In one selected row drop the subscript \(i\) on \(t,R,n,z\), so that \(Rt=n\).
+Put \(S=\{i,\ldots,i+n-1\}\), \(F=\{i+n,\ldots,b\}\), \(\Delta_F=\prod_{l\in F}d_l^{-1}\) and \(T=t^{n-1}/(n-1)!\).
+An empty product is \(1\).
+Acceptance gives
+\begin{equation}\label{eq:accept}
+ \sum_Sd_l/R+\sum_FR/d_l\le\epsilon .
+\end{equation}
+Choose \(\pi/2+\alpha<\vartheta<\pi\).
+In the variable \(p=v+a_i+\sigma\) take the contour that comes from infinity along \(\arg p=-\vartheta\) to radius \(R\), follows the arc from \(-\vartheta\) to \(\vartheta\) at radius \(R\), and returns to infinity along \(\arg p=\vartheta\).
+Throughout we require \(d_l-\sigma\ge0\) for the indices involved, extending the definition of \(d_l\) to earlier indices.
+Closing on the left encloses all the poles.
+The closing integral tends to zero, because \(\Re(pz)\le-c|p|t\) on the contour.
+Hence the integral divided by \(2\pi i\), times \(e^{-(a_i+\sigma)z}\), equals \(U_j(z)\).
+
+Put \(u=|p|/R\).
+On this contour, for \(x\ge0\),
+\[
+ |p+x|\ge c(|p|+x),\qquad \Big|\frac p{p+x}\Big|\le e^{Cx/|p|},\qquad \Big|\frac x{p+x}\Big|\le e^{C|p|/x}\ (x>0).
+\]
+The first inequality holds with \(\cos(\vartheta/2)\), and the others follow by subtracting \(1\).
+Constants depend only on the chosen angles.
+For every fixed \(C_0\), every small enough \(\epsilon\) and \(0\le k\le n\),
+\begin{equation}\label{eq:M3}
+ \int|e^{pz}p^{-n}|\,u^k(1+u)e^{C_0\epsilon(1+u)}\,|dp|\le CT .
+\end{equation}
+On the arc the integral is at most \(CR^{1-n}e^n/\sqrt n\).
+This follows by integrating \(\exp(n\cos(\theta+\arg z))\) over at most a full turn and using the quadratic bound for the cosine about its maximum.
+On the rays \(u^{k-n}\le1\), and the exponential is bounded by \(C\exp(-cnu/2)\) after including the perturbation.
+By Stirling's formula \(R^{1-n}e^n/\sqrt n\asymp T\), also for \(n=1\).
+
+For \(j=i\) and \(\sigma=0\), the rational part divided by \(\Delta_Fp^{-n}\) is
+\[
+ \prod_S\frac p{p+d_l}\prod_F\frac{d_l}{p+d_l} .
+\]
+By \eqref{eq:accept} the sum of the absolute differences of the factors from \(1\) is at most \(C\epsilon(1+u)\).
+So the product differs from \(1\) by at most \(C\epsilon(1+u)e^{C\epsilon(1+u)}\).
+The integral with only \(p^{-n}\) equals \(z^{n-1}/(n-1)!\) after division by \(2\pi i\).
+By \eqref{eq:M3},
+\begin{equation}\label{eq:M4}
+ U_i(z)=e^{-a_iz}\Delta_F\Big(\frac{z^{n-1}}{(n-1)!}+O(\epsilon T)\Big).
+\end{equation}
+We fix \(\epsilon\) so that the error in the parentheses is at most \(T/2\), and decrease it further below.
+
+\emph{Off-diagonal bounds.}
+Let \(j<i\) and put \(h=i-j\), \(d=a_i-a_j\), \(\sigma=-d\).
+The additional \(h\) reciprocal factors cost at most \((C/R)^h\).
+For \(l\in S\) compare with \(p^{-1}\) using \(x=d_l+d\).
+Their combined ratio costs at most \(\exp(C\epsilon+Cnd/R)\).
+For \(l\in F\) compare with \(1/(d_l+d)\le1/d_l\), at a cost of at most \(\exp(C\epsilon u)\).
+By \eqref{eq:M3}, \eqref{eq:M4} and \(n/R=t\),
+\begin{equation}\label{eq:M5}
+ |U_j(z)/U_i(z)|\le C^{h+1}R^{-h}e^{Ctd}.
+\end{equation}
+Let \(j>i\) and put \(h=j-i\), \(d=a_j-a_i\), \(\sigma=d/2\).
+The retained slow factors have \(0\le d_l-\sigma\le d_l\).
+The \(k=\min(h,n)\) missing slow factors cost \((Ru)^k\) relative to \(p^{-n}\).
+On the retained fast factors \(d_l-\sigma\ge d_l/2\).
+So the cost against the corresponding part of \(\Delta_F\) is at most
+\[
+ \exp\Big(C(uR+d)\sum_{l\in F}1/d_l\Big)\le\exp\big(C\epsilon(u+d/R)\big).
+\]
+Each missing fast factor costs at most \(d\).
+Moreover \(|e^{-\sigma z}|\le e^{-td\cos(\alpha)/2}\) and \(d/R\le td\).
+By \eqref{eq:M3} and \eqref{eq:M4},
+\begin{equation}\label{eq:M6}
+ |U_j(z)/U_i(z)|\le CR^h(1+d/R)^he^{-ctd}\le C^{h+1}(1+h)^hR^he^{-c'td}.
+\end{equation}
+Here \(\epsilon\) is small compared with \(\cos\alpha\), and the second inequality follows by maximizing \((1+x)^he^{-cx/2}\) over \(x\ge0\).
+
+\emph{Scaling.}
+Multiply column \(l\) by a positive weight \(w_l\), where \(w_1=1\) and
+\[
+ \frac{w_{l+1}}{w_l}=(R_lR_{l+1})^{-1/2}\exp\big(\gamma t_l(a_{l+1}-a_l)\big),\qquad0<\gamma<c'.
+\]
+Divide row \(i\) by its weighted diagonal entry.
+In \eqref{eq:M6} the extra exponent is at most \(\gamma t_id\).
+In \eqref{eq:M5} it is at most \(-\gamma t_{i-1}d\le-2H\gamma t_id\), which absorbs \(Ct_id\) for \(H\) large.
+The radius factors on the two sides cost at most \(H^{-h^2/2}\), by summing \(1/2,3/2,\ldots,h-1/2\) in the logarithms.
+So the sum of the moduli of the off-diagonal entries in each row is at most
+\[
+ 2\sum_{h\ge1}C^{h+1}(1+h)^hH^{-h^2/2}<1
+\]
+for a fixed large \(H\).
+Strict diagonal dominance proves that the matrix is invertible.
+Since the change of columns is invertible, the original matrix has column rank \(b\) on the first \(Cb\) points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:detect}]
+We apply Lemma~\ref{le:sampling} to the zeros of Lemma~\ref{le:zeros} on the even subsequence, where the displacement from \(b_*\) is nontangential.
+
+\emph{A nontangential sequence.}
+We use the numerical facts of Section~\ref{su:physproof}, where the scaled centers \(Q_*Y_j\) and \(Q_*b_*\) are compared with the rational points \(z_j\) and \(z_\infty\) of Table~\ref{ta:centers}.
+There \(Q_*Y_8\in\mathbb D(z_8,2\cdot10^{-4})\) and \(Q_*b_*\in\mathbb D(z_\infty,2\cdot10^{-4})\).
+The vector \(z_8-z_\infty=-0.031515+0.030233i\) has scalar product \(-0.02808\) with \(Q_*b_*\), up to the disk errors.
+So the vector \(Q_*Y_8-Q_*b_*\) has scalar product with \(Q_*b_*\) below \(-0.026\), and the product of the lengths is below \(0.076\).
+These two bounds are checked in exact rational arithmetic by the ancillary script \texttt{sec2\_rational.py} and rerun in \(160\)-bit ball arithmetic by \texttt{sec2\_arb.py}.
+The cosine of the angle is therefore below \(-0.34\).
+The Bieberbach--de Branges bound of Section~\ref{su:physproof} shows that the passage to the scaled Koenigs function \(\Phi\) changes the vector by at most \(((1-0.03)^{-2}-1)|Q_*Y_8-Q_*b_*|<0.064|Q_*Y_8-Q_*b_*|\).
+Hence
+\begin{equation}\label{eq:nontan}
+ \Re\big(\phi(Y_8)/b_*\big)<-0.2\,|\phi(Y_8)/b_*|.
+\end{equation}
+The positive two-step dilation \(\mu\) preserves this angle.
+
+Take the seed \(m\) even and large.
+For even offsets \(j\) the points \(w_j\) of Lemma~\ref{le:zeros} satisfy \(\phi(w_j)=\mu^{j/2}\phi(t_j)\) with \(t_j\) uniformly close to the seed.
+Put \(x_j=w_j/b_f\), \(s_j=-\log|x_j|\).
+Using \(\phi^{-1}(\zeta)=b_f+\zeta+O(|\zeta|^2)\) uniformly, \(\log(1+\zeta)=\zeta+O(|\zeta|^2)\) and \eqref{eq:nontan}, we get
+\begin{equation}\label{eq:C8}
+ s_j>0,\qquad|x_j-1|\le C_0s_j,\qquad c\rho^j\le s_j\le C\rho^j .
+\end{equation}
+The ratio \(\phi(t_j)/b_f\) stays in the same strict left cone with a slightly smaller constant.
+Discard a fixed initial segment and take a fixed even stride, so that \(0<\sigma_-\le s_{i+1}/s_i\le\sigma_+<1\).
+Write \(x_j=e^{-\zeta_j}\).
+Then \(\Re\zeta_j=s_j\) and \(|\zeta_j|\le C_0's_j\), so \(|\arg\zeta_j|\le\alpha<\pi/2\) and \(|\zeta_{j+1}|\le\tau|\zeta_j|\) for fixed \(\alpha,\tau\).
+The points \(\zeta_j\) play the role of the points \(z\) of Lemma~\ref{le:sampling}.
+A further fixed stride gives the modulus ratios required in Lemma~\ref{le:sampling}.
+
+\emph{Matching.}
+Let \(E=\sum_{l=1}^bc_lt^{e_l}\) with real exponents \(e_1<\cdots<e_b\) and put \(a_l=e_l\).
+At the selected zeros \(E(w_j)=0\) reads
+\[
+ \sum_lc_lb_f^{a_l}e^{-a_l\zeta_j}=0 .
+\]
+By Lemma~\ref{le:sampling} the matrix \((e^{-a_l\zeta_j})\) has column rank \(b\) on the first \(C_{\alpha,\tau}b\) selected points.
+The number of available points is at least \((N-m)/(2\cdot\mbox{stride})\).
+So \(N\ge Cb\) gives \(c_lb_f^{a_l}=0\) for all \(l\), hence \(E=0\).
+Equation \eqref{eq:coord} gives the profile and both scales.
+The neighborhood and the constants depend only on the geometry and on \(\alpha,\tau\), so the conclusion holds in one common neighborhood under a fixed bound on the defect.
+For a fixed support we shrink the neighborhood by norm equivalence, and no common bound is needed.
+
+\emph{The value \(d_A(r)=r\).}
+At matching \(E=0\), and the points of Lemma~\ref{le:zeros} are the physical centers \(Y_{m+j}\).
+The same selection applies to them.
+By Lemma~\ref{le:moving} the linear part of \(M_A\) at \(x=0\) is the evaluation of \(P\in\mathcal P_A\) at \(Y_1,\ldots,Y_N\), and by the sampling argument this evaluation is injective on \(\mathcal P_A\) when \(N\ge Cb\).
+Let \(r\ge2\) and let \(v\) be a vector of real polynomials in \(s,t\) of total degree at most \(r\) without constant term, satisfying the first condition of \eqref{eq:L1}.
+If \(v\ne0\), let \(k\le r\) be the least degree of a nonzero homogeneous part \(v_k\).
+The degree-\(k\) part of \(M_A(v)\) is \(DM_A(0)v_k\), because the higher Taylor terms of \(M_A\) applied to \(v\) have degree at least \(2k>k\).
+This is nonzero by injectivity, which contradicts \([s^it^j]M_A(v)=0\) for \(i+j\le r\).
+Hence \(v=0\).
+Then \(\det\partial_{s,t}L_A(v)=0\), so the second condition of \eqref{eq:L1} fails for every \(d<r\).
+Thus \(d_A(r)=r\).
+
+\emph{The bounds on \(b_{\min}\).}
+The inequality \(cN\le b_{\min}(N)\) follows from the first assertion of the theorem.
+Indeed a support with local scale interior at \(N\) levels cannot force \(E=0\), so \(N<Cb\).
+The upper bound \(b_{\min}(N)\le2N\) is Proposition~\ref{pr:upper} below.
+\end{proof}

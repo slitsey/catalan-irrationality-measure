@@ -1,0 +1,346 @@
+\begin{document}
+\begin{abstract}
+Let \(g_*\) be the period-doubling fixed point with a quadratic critical point.
+Its inverse near the critical value continues to a slit plane and has square-root
+singularities at the points \(q_*^{-i}\), where \(q_*\) is the spatial scale.
+Take a real profile near \(g_*\) whose inverse has the same continuation up to radius
+\(c|q|^{-N}\) and singularities at \(N\) levels, up to small fixed relative windows.
+We prove that the profile, the spatial scale and Feigenbaum's constant \(\delta\) are then
+determined up to \(\exp(-\Theta(F(N)))\).
+Here \(F(N)=N\) if the defect of the fixed-point equation is bounded on a fixed domain,
+\(F(N)=N(1+\log(R/R_0))\) if it is bounded on a disk of radius \(R\ge2R_0\),
+and \(F(N)=N\log N\) for a fixed finite-order entire envelope.
+Only the number \(M\) of observed levels matters.
+The full rate holds exactly when \(\liminf M/N>0\), even if the last gap is infinite.
+The same laws hold at exact positions for every fixed even critical order and every periodic point
+of the renormalization horseshoe, but no absolute law is common to all of them.
+Without a size bound on the defect a ball of scale pairs stays undetermined for every \(N\).
+For defects with a prescribed finite set of Taylor powers, six powers are necessary and sufficient
+at three levels, the defect is forced to vanish once \(N\ge Cb\) for \(b\) powers, and the least number of powers
+that can give an open set of scale pairs lies between \(\max\{7,cN\}\) and \(2N\) for \(N\ge4\).
+The proof uses Lanford's computer-assisted enclosure of the fixed point and finite certified computations derived from it.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{se:intro}
+
+\subsection{The problem and the results}\label{su:results}
+
+Let \(g_*\) be the real analytic solution of the Cvitanovi\'c--Feigenbaum equation
+\begin{equation}\label{eq:feig}
+ g(0)=1,\qquad -1<q=g(1)<0,\qquad g(g(qx))=qg(x),
+\end{equation}
+with a quadratic critical point at zero.
+Write \(g_*(x)=f_*(x^2)\), \(q_*=g_*(1)=-a_*\) and \(Q_*=q_*^2\).
+In the variable \(t=x^2\) the equation reads \(f(S(t))=qf(t)\) with \(S(t)=f(Qt)^2\).
+The derivative of renormalization at \(g_*\) has one expanding eigenvalue \(\delta_*=4.669\ldots\)
+Thus the fixed point carries two scales, the spatial scale \(a_*\) and the eigenvalue \(\delta_*\).
+
+The germ \(h_*=f_*^{-1}\) with \(h_*(1)=0\) extends to a slit plane.
+The slit plane is
+\(\Pi_*=\C\setminus((-\infty,q_*^{-1}]\cup[Q_*^{-1},\infty))\).
+Moreover \(h_*\) has a square-root singularity at each real point \(q_*^{-i}\) with \(i\ge1\).
+These points are the levels of the renormalization tower seen from the critical value.
+We ask how much of the fixed point is determined if a profile \(f\) near \(f_*\) has an
+inverse with the same kind of singularities at \(N\) levels.
+
+Fix a thin closed stadium \(J\) about \([0,1]\) and the sup norm on \(J\).
+Take real profiles \(f\) holomorphic inside \(J\), continuous on \(J\), with \(f(0)=1\).
+Write \(q=f(1)=-a\) and \(Q=q^2\), and define
+\begin{equation}\label{eq:defect}
+ S(t)=f(Qt)^2,\qquad E=f\circ S-qf.
+\end{equation}
+The function \(E\) is the defect of the fixed-point equation.
+Let \(\delta\) be the simple eigenvalue of
+\(T_fv(t)=v(Qt)/Q+v(S(t))/S'(t)\)
+that continues the expanding eigenvalue of \(T_{f_*}\).
+Section~\ref{se:profiles} explains this operator.
+
+\begin{definition}\label{de:adm}
+Fix \(1<c<1/a_*\) and \(\omega\ge0\).
+Let \(\mathcal I\subset\{1,\ldots,N\}\) be a set of levels.
+A profile \(f\) is \emph{admissible} for \(\mathcal I\) if the germ \(h=f^{-1}\) with \(h(1)=0\)
+has one holomorphic continuation to \(\{\Im z>0,\ |z|<ca^{-N}\}\)
+and, for every \(i\in\mathcal I\), there is a real \(y_i\) with \(|q^iy_i-1|\le\omega\)
+through which this continuation does not extend holomorphically.
+The marks are \emph{exact} if \(\omega=0\).
+A \emph{prefix} is the set \(\mathcal I=\{1,\ldots,N\}\).
+\end{definition}
+
+The continuation of the germ \(h=f^{-1}\) in Definition~\ref{de:adm} is called the \emph{upper inverse} of \(f\).
+The same name is used for a holomorphic continuation of this germ to a larger part of the upper half-plane.
+
+All positions are measured with the scale \(q\) of the tested profile.
+The windows are relative.
+Admissibility asks for no common radius of the continuation of a singular germ.
+
+A bound on the defect is needed.
+We use three priors, each on the holomorphic continuation of the same defect.
+\begin{enumerate}
+\item[(B)] A fixed bounded connected open set \(O\supset\overline{\V_*}\) and \(\|E\|_O\le A\).
+Here \(\V_*=h_*(\Pi_*)\).
+\item[(D)] \(\|E\|_{\mathbb D_R}\le A\), where \(\mathbb D_s=\{|t|<s\}\) and \(R\ge2R_0\).
+Put \(s=1+\log(R/R_0)\).
+\item[(E)] \(E\) is entire and \(|E(t)|\le A\exp(\tau|t|^p)\).
+\end{enumerate}
+In (D) and (E) fix \(1<r<R_0\) with \(\overline{\V_*}\cup J\Subset\mathbb D_r\).
+The numbers \(A,\tau,p>0\) are fixed.
+Let \(K\Subset O\) or \(K\Subset\mathbb D_r\) be a fixed compact set containing \(J\) in its interior.
+
+For a prior, let \(I\) be the supremum of the radii of Euclidean balls about \((a_*,\delta_*)\)
+that lie in the set of pairs \((a,\delta)\) attained by admissible profiles in a fixed neighborhood of \(f_*\).
+We call \(I\) the \emph{centered inradius}.
+Let \(H\) be the supremum of \(\|f-f_*\|_J\) over these profiles.
+Let \(U\) be the supremum of
+\(\|f-f_*\|_J+|a-a_*|+|\delta-\delta_*|+\|E\|_K\).
+Since \(a=-f(1)\), we have \(I\le H\le U\).
+The number \(I\) measures what the data cannot exclude.
+The number \(U\) measures what they force.
+
+\begin{theorem}\label{th:laws}
+Choose a sufficiently small fixed neighborhood of \(f_*\) and a sufficiently small \(\omega_0>0\).
+Take any one of the priors (B), (D), (E) and put
+\(F(m)=m\) for (B), \(F(m)=ms\) for (D), and \(F(m)=m\log(2+m)\) for (E).
+There are constants \(C,\eta>0\), independent of \(N\), \(\omega\le\omega_0\) and \(R\), such that
+for all large \(N\) and the prefix
+\begin{equation}\label{eq:sandwich}
+ e^{-CF(N)}\le I\le H\le U\le Ce^{-\eta F(N)}.
+\end{equation}
+The lower bound holds for exact marks and polynomial defects of degree \(O(N)\).
+It holds for every \(R\ge2R_0\).
+The upper bound holds for real windows \(0\le\omega\le\omega_0\) and for every \(R\ge2R_0\).
+\end{theorem}
+
+Thus \(N\) levels determine both Feigenbaum scales, and the fixed point itself on \(J\),
+to accuracy \(e^{-\Theta(N)}\) if the defect is bounded on a fixed domain.
+The exponent is the same as for exact positions.
+In particular the least prefix length that guarantees worst error \(\epsilon\) has order
+\(\log(1/\epsilon)\) in case (B) and \(\log(1/\epsilon)/\log\log(1/\epsilon)\) in case (E).
+The comparison is in the exponent.
+It does not assert a common exponential base or a common leading constant.
+
+The next theorem says that only the number of observed levels matters.
+
+\begin{theorem}\label{th:masks}
+Let \(\mathcal I\subset\{1,\ldots,N\}\) be any set of \(M\) levels.
+Under the hypotheses of Theorem~\ref{th:laws} the upper bound
+\(U\le Ce^{-\eta F(M)}\) holds for large \(M\), and the lower bound
+\(I\ge e^{-CF(M)}\) holds with exact marks and defects of degree \(O(1+M)\).
+For bounded \(M\) the lower bound holds with \(M+1\) in place of \(M\).
+The witnesses can have one upper inverse on the whole upper half-plane, and the gaps may be
+arbitrarily large, including an infinite last gap.
+Consequently the prefix rate in \eqref{eq:sandwich} holds for \(\mathcal I\) exactly when
+\(\liminf M/N>0\).
+For the priors (B) and (E) the data force convergence to \((a_*,\delta_*)\) exactly when \(M\to\infty\).
+\end{theorem}
+
+At exact positions the laws are not special to the quadratic case or to doubling.
+
+\begin{theorem}\label{th:universal}
+Fix an even integer \(d\ge2\) and a real periodic point of the unimodal renormalization horseshoe.
+Observe at the exact positions \(q^{-i}\) of the full return of that periodic point.
+Then the three prefix laws \eqref{eq:sandwich} hold with constants that depend on \(d\) and on the return.
+For period doubling of every even order they hold for arbitrary masks as in Theorem~\ref{th:masks}.
+There is no positive lower bound for the centered inradius that is uniform over all stationary
+quadratic types, at any fixed \(N\).
+The infimum is also zero over periodic orbits of unbounded least period on a fixed two-symbol horseshoe.
+\end{theorem}
+
+Theorem~\ref{th:universal} is stated precisely in Section~\ref{se:universal}.
+The size bound on the defect cannot be dropped.
+
+\begin{theorem}\label{th:ambiguity}
+In every sufficiently small fixed neighborhood of \(f_*\) there is \(\rho_0>0\) with the following property.
+For every \(N\) and every pair \((a,\delta)\) with \(|(a,\delta)-(a_*,\delta_*)|\le\rho_0\)
+there is a real polynomial profile with these scales, with exact marks at all levels \(1,\ldots,N\)
+and with one upper inverse on \(\{\Im z>0,\ |z|<ca^{-N}\}\).
+Its defect is a polynomial, hence entire.
+\end{theorem}
+
+So the inradius \(I\) is bounded below by \(\rho_0\) for the exact prefix when no common size bound is imposed.
+The proof uses a quasiconformal change of variable and Runge approximation.
+
+Finally we ask how many Taylor powers of the defect are needed.
+This is the sparse analogue of asking how many parameters the data determine, since a defect with \(b\) prescribed powers has \(b\) real parameters and the first \(N\ge2\) levels impose \(2N-2\) real conditions.
+It is also where the arithmetic of the physical angles first enters, because whether a few monomials can be real or proportional at the critical points of the direct branches depends on the arguments of these points.
+A \emph{literal support} is a finite set \(A\) of positive integers.
+A profile has support \(A\) if its defect is a real polynomial with exponents in \(A\).
+Say that \(A\) has \emph{local scale interior} at \(N\) levels if, for every sufficiently small neighborhood of \(f_*\),
+the pairs \((a,\delta)\) attained by profiles with exact prefix marks \(1,\ldots,N\) and support \(A\)
+have nonempty interior in the plane.
+Let \(b_{\min}(N)\) be the least \(|A|\) with this property.
+
+\begin{theorem}\label{th:bmin}
+The values \(b_{\min}(1)=3\), \(b_{\min}(2)=4\) and \(b_{\min}(3)=6\) hold.
+For \(N\ge4\) there is \(c>0\) with
+\[
+ \max\{7,cN\}\le b_{\min}(N)\le2N .
+\]
+In particular six powers are necessary and sufficient at three levels, and six powers are never enough at four levels.
+Moreover there is \(C\) with the following property.
+If \(N\ge Cb\) and the defect is bounded by a fixed constant on a fixed domain, then every profile with exact prefix marks
+and a support of \(b\) powers has \(E=0\).
+\end{theorem}
+
+The value of \(b_{\min}(N)\) for \(N\ge4\) is not determined here.
+Sections~\ref{se:supports} to~\ref{se:general} prove Theorem~\ref{th:bmin}, an exact criterion for an individual support, and several
+exclusions of supports with fewer than \(2N\) powers.
+What is settled and what is open for \(N\ge4\) is stated in full at the start of Section~\ref{se:general}.
+
+\subsection{Earlier work}\label{su:history}
+
+Feigenbaum \cite{F78,F79} and, independently, Coullet and Tresser \cite{CT} conjectured universality
+for period doubling.
+Lanford \cite{Lanford} gave a computer-assisted proof of the existence and hyperbolicity of the fixed point.
+Epstein and Lascoux \cite{EpsteinLascoux} and Epstein \cite{Epstein} studied its analyticity and its inverse.
+Eckmann and Epstein \cite{EckmannEpstein} bounded the unstable eigenvalue.
+Sullivan \cite{Sullivan} and McMullen \cite{McMullen} proved the convergence of renormalization for real
+quadratic-like germs of bounded type.
+Lyubich \cite{Lyubich} proved hyperbolicity of renormalization with a one-dimensional unstable direction and universality.
+Smania \cite{Smania} gave another proof of hyperbolicity.
+Avila and Lyubich \cite{AL11} treated all fixed even degrees and proved exponential contraction along hybrid classes.
+Gorbovickis and Yampolsky \cite{GY} and Levin and \'Swi\k{a}tek \cite{LS} studied non-integer and infinite critical orders.
+
+The geometry of the inverse is due to Buff \cite{Buff}, building on Epstein and Lascoux.
+He showed that the inverse of the fixed point extends injectively to the finite closed upper side of the slit plane,
+has simple square-root singularities at \(q_*^{-j}\), and has a bounded image with a nonreal limit at infinity.
+We use these facts throughout.
+Validated numerical enclosures of the fixed point have been computed by Breden, Gonzalez and Mireles James \cite{BGM}.
+
+Stability of analytic continuation from finite data has a long history.
+The basic tool is Hadamard's three circles theorem.
+Grabovsky and Hovsepyan \cite{GH,GH2} determine exact power laws for continuation under global bounds,
+and Hovsepyan \cite{Hov} treats optimal continuation from discrete data in a Hilbert space.
+These results concern linear samples of a fixed function.
+Here the data are the singularities of the moving inverse of the tested profile.
+
+We state plainly what is new and what is expected.
+That a profile with many correct levels is close to the fixed point is qualitatively expected.
+It follows the pattern of hyperbolicity of renormalization \cite{Lyubich,McMullen} combined with three-circles stability of continuation.
+The closest earlier work is Lyubich \cite{Lyubich}, McMullen \cite{McMullen} and Buff \cite{Buff}.
+We know no earlier statement of the sharp orders, of the mask law, of the necessity of the uniform defect bound,
+or of the universality statements above.
+
+\subsection{What is needed beyond the existing methods}\label{su:needed}
+
+Hyperbolicity and rigidity theorems control orbits of renormalization.
+They need a profile that lies on such an orbit or in a hybrid class.
+The data here do not say this.
+They say only that the inverse of one profile has a prescribed continuation and prescribed singularities.
+The defect \(E\) measures failure of a single equation, and the tested profile appears inside its own observation.
+The positions \(q^{-i}\) move with the profile.
+Three difficulties follow.
+\begin{enumerate}
+\item A singularity at a prescribed point must be turned into an analytic condition on the defect in a chart that does not move.
+\item A real window gives only an inequality, and the condition obtained is one on the imaginary part of a stationary value.
+\item A sharp lower bound needs profiles that meet all prescribed singularities exactly, with a polynomial defect of controlled degree, while the unobserved levels remain harmless.
+\end{enumerate}
+Three-circles stability alone gives a rate, but a rate with the wrong exponent and no matching construction.
+
+\subsection{The new ideas}\label{su:ideas}
+
+\begin{enumerate}
+\item \emph{A stationary-value identity.}
+The inverse of the physical profile has a boundary two-cycle \(b_*,\overline{b_*}\).
+Near it the return map linearizes in a fixed Koenigs chart.
+A singularity of the tested inverse at level \(m+2n\) forces a critical value of a direct chart to be real.
+This critical value is the stationary value of \(\mathcal C(u)+Q^nD(\mu^ne^u)\), where \(\mathcal C\) is the chart in a logarithmic Koenigs coordinate and \(D\) is a power series built from the defect.
+The defect enters linearly, through exponentials \(\mu^{kn}\) with separated rates.
+\item \emph{Dominance counting.}
+For exponentials with separated rates, at most \(O(l)\) integers \(n\) have a cancellation.
+This gives a relative estimate \(\|E\|\le CLe^{-\eta M}\) for exact marks.
+For real windows the physical quadratic coefficient of the chart is nonreal, so the imaginary part of the stationary value
+carries the leading term, and the remaining alternative is a tiny defect.
+\item \emph{Moving double zeros.}
+The lower bounds use real polynomial defects with a double zero at each moving center.
+The centers are fixed points of a contraction, and a Brouwer argument closes the two scale equations.
+\item \emph{Masks and phases.}
+A polynomial with controlled phase at every unobserved level pushes the critical values there to the safe side.
+One inverse then exists on the whole upper half-plane, whatever the gaps.
+\item \emph{A multiple-root estimate for every even order.}
+For critical order \(d\ge4\) the critical point of the perturbed chart may split.
+A necessary multiple root at the prescribed value gives a bound that does not depend on the splitting.
+\item \emph{Surgery and approximation.}
+A quasiconformal change of variable adjusts both scales exactly.
+Runge approximation then gives polynomial profiles, which proves that the uniform bound is necessary.
+\item \emph{Sampling and jet orders for literal supports.}
+A sampling lemma for complex exponentials with arbitrary gaps gives \(N\ge Cb\).
+An exact criterion on each support uses the orders of the jets of the two scale readouts on the moving equations.
+Finite-rank results on unit equations, and a pointwise angular argument at four levels,
+exclude short supports.
+\end{enumerate}
+
+\subsection{Computer assistance}\label{su:computer}
+
+The only external computer-assisted input is Lanford's work \cite{Lanford}.
+It supplies the existence of the quadratic fixed point and a numerical enclosure of it.
+The spectral facts used in Section~\ref{su:coordinate} are not taken from Lanford.
+They are Proposition~2.2 of the author's paper \cite{Hyper}, which rests on Lyubich's hyperbolicity theorem \cite[Section~5.3, Theorems~6.3 and~6.6]{Lyubich}.
+Section~\ref{se:physical} takes from Lanford's enclosure a quantitative description of the physical solution, and Section~\ref{su:lanford} states exactly which numbers are used.
+All other numerical facts are finite certified computations derived locally from these numbers, in exact rational or outward-rounded interval arithmetic.
+Each is stated as an explicit inequality where it is used.
+They occur in Section~\ref{se:physical}, in the proofs of Proposition~\ref{pr:disk} and Theorems~\ref{th:detect}, \ref{th:three}, \ref{th:rankloss}, \ref{th:translate} and~\ref{th:sixfour}, and in the inputs of Sections~\ref{se:small} and~\ref{se:general}.
+The rule by which each is checked is given at the same place or in Appendix~\ref{ap:computations}.
+The scripts that carry them out, together with their saved outputs, are deposited with the paper as ancillary files.
+They are in the folder \texttt{paper-inverse/anc} of
+\url{https://github.com/slitsey/catalan-irrationality-measure}.
+Each computation has a producing script and a second script, written separately, that recomputes it from Lanford's table.
+The producing scripts use exact rational arithmetic or ball arithmetic with outward rounding at \(112\) to \(160\) bits.
+The second scripts use exact rational arithmetic or ball arithmetic with outward rounding at \(160\) to \(256\) bits.
+The covering of Appendix~\ref{su:Acovering} has a further rerun in \(75\)-digit disk arithmetic without directed rounding.
+Where a computation is used we name both scripts.
+The file \texttt{README.md} in that folder gives the command, the arithmetic, the expected output and the running time of each script.
+
+\subsection{Organization and notation}\label{su:org}
+
+Section~\ref{se:physical} describes the physical solution.
+Section~\ref{se:profiles} sets up profiles, the local coordinate and the continuation of the defect.
+Section~\ref{se:stationary} turns an observed level into a stationary equation.
+Section~\ref{se:relative} proves the relative estimates.
+Section~\ref{se:laws} proves the upper bounds of Theorems~\ref{th:laws} and~\ref{th:masks}.
+Section~\ref{se:construction} proves the lower bounds.
+Section~\ref{se:universal} treats other orders and returns.
+Section~\ref{se:ambiguity} proves Theorem~\ref{th:ambiguity}.
+Section~\ref{se:supports} sets up literal supports and proves the exact criterion and the detection length.
+Section~\ref{se:small} treats one, two and three levels.
+Section~\ref{se:general} proves that six powers never suffice at four levels and collects the partial exclusions for \(N\ge4\).
+Section~\ref{se:open} lists what remains open.
+Each result is proved where it is stated.
+Appendix~\ref{ap:computations} gives the checking rules of the finite certified computations.
+It also contains the short analytic estimates that extend the finite data on the centers to all levels, namely the bounds \eqref{eq:N3} for large \(j\), the tail estimate \eqref{eq:N4}, the separation bounds \eqref{eq:N3b} and the bound on the denominators of the physical angles.
+
+A star marks the physical solution.
+We write \(\mathbb D_s=\{|t|<s\}\), \(\mathbb D(z,\rho)=\{|t-z|<\rho\}\) and \(\overline z\) for complex conjugation.
+Constants \(C,c,\eta\) depend only on the fixed data and may change from line to line.
+We say that a profile is at \emph{matching}, or that data \emph{force matching}, when its defect vanishes, \(E=0\).
+By \eqref{eq:coord} this means \(f=f_*\) in the fixed neighborhood, so that ``at matching'' means at the physical solution.
+In Section~\ref{se:universal} the physical solution is the fixed point of the chosen return.
+Table~\ref{ta:notation} lists the recurring symbols.
+
+\begin{table}[ht]
+\centering
+\caption{Recurring notation.}\label{ta:notation}
+\small
+\begin{tabular}{>{\raggedright}p{3.1cm}>{\raggedright}p{8.1cm}l}
+\hline
+Symbol & Meaning & Where\tabularnewline
+\hline
+\(f_*,\ q_*,\ a_*,\ Q_*,\ \delta_*\) & physical profile, \(q_*=f_*(1)=-a_*\), \(Q_*=q_*^2\), Feigenbaum's constant & \S\ref{su:results}\tabularnewline
+\(E,\ S\) & defect \(E=f\circ S-qf\) of a profile \(f\), with \(S(t)=f(Qt)^2\) & \eqref{eq:defect}\tabularnewline
+\(I\) & centered inradius of the attained scale pairs & \S\ref{su:results}\tabularnewline
+\(h_*,\ \Pi_*,\ \V_*\) & inverse of \(f_*\), its slit plane, its image & \S\ref{su:results}, \S\ref{su:geometry}\tabularnewline
+\(Y_j\) & critical point of the direct branch of \(f_*\) at the site \(q_*^{-j}\) & \S\ref{su:geometry}\tabularnewline
+\(b_*\) & limit of \(Y_j\), point of the boundary two-cycle \(b_*,\overline{b_*}\) & \S\ref{su:geometry}\tabularnewline
+\(\Ps,\ \phi,\ \mu\) & inverse of \(S\) near \(b_*\), its Koenigs function, the multiplier of \(\Ps^2\) & \S\ref{su:geometry}, \S\ref{su:continuation}\tabularnewline
+\(W_\pm,\ b_f\) & small disks about \(b_*,\overline{b_*}\), fixed point of \(\Ps^2\) in \(W_+\) for the profile \(f\) & \S\ref{su:continuation}\tabularnewline
+\(L,\ X\) & \(L=\|E\|_\Omega\) on a larger domain, \(X=\|E\|_K\) on a fixed compact set & \S\ref{su:propagation}, \S\ref{se:relative}\tabularnewline
+\(M\) & number of observed levels & Theorem~\ref{th:masks}\tabularnewline
+\(m\) & seed index, the level of the chart at which observations are read & \S\ref{su:forced}\tabularnewline
+\(\mathcal F_j,\ c_j\) & corrected charts and their critical values & \eqref{eq:sums}, \S\ref{su:forced}\tabularnewline
+\(\mathcal C,\ D\) & chart and defect series in the logarithmic coordinate & \S\ref{su:single}\tabularnewline
+\(Z_j\) & moving centers of a perturbed profile & \eqref{eq:centers}\tabularnewline
+\(\tilde Y_i\) & moving nodes of a literal support & \S\ref{su:moving}\tabularnewline
+\hline
+\end{tabular}
+\end{table}
