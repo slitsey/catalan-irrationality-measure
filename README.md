@@ -1,7 +1,7 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Fifteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 15 concern
+Sixteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 16 concern
 polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 15 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 16 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,19 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 16. Ax–Schanuel for inverse Böttcher coordinates
+
+S. Litsey, *Ax–Schanuel for inverse Böttcher coordinates: pairs, curves and inputs that leave the disk* (2026), Hexagon
+preprint [`hexagon:2612.05010`](https://hexagonmath.org/2612.05010): LaTeX source and PDF in
+[`paper-ax-schanuel/`](paper-ax-schanuel/) (`ax-schanuel-bottcher-hexagon.tex` is the single-file version). This paper has no
+Lean proof. Let `f` be a polynomial not conjugate to a power map or a Chebyshev polynomial, with inverse Böttcher
+coordinate `Ψ`. The paper proves Saleh's Ax–Schanuel inequality for `Ψ` for every pair of inputs and every Julia set,
+hence his conjecture in full for two inputs, and an exact transcendence-degree identity for inputs meromorphic on a
+common Riemann surface that leave the unit disk. For algebraic input curves it proves Saleh's Ax–Lindemann conjecture
+and his classification of bialgebraic curves without a locally connected hypothesis. As an application, a rational map
+with the basin of infinity of `f` as a periodic Fatou component is a polynomial with the same Julia set; this corrects
+the conclusion of a corollary of Saleh. The case of inputs that stay in the disk is open and is stated precisely.
 
 ### 15. The spectrum of period-doubling renormalization
 
