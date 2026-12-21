@@ -7,9 +7,12 @@ This section treats these weaker forms.
 
 Theorem~\ref{th:F} proves Lubinsky's conjecture for every germ analytic at zero, with a geometric error threshold.
 Theorem~\ref{th:F2} gives the full diagonal in capacity when the constants that couple consecutive entries are very small.
-Theorem~\ref{th:G} shows that each point of a small universal disk has its own convergent subsequence.
+Theorem~\ref{th:G} shows that each point of the disk of radius $1/44$ has its own convergent subsequence, and Theorem~\ref{th:Gopen} gives two fixed subsequences on a dense open part of that disk.
+Theorem~\ref{th:hankel} gives convergence in capacity on the whole disk under a condition on Hankel matrices.
 For functions meromorphic in the plane, Theorem~\ref{th:G1} gives one sequence of consecutive pairs whose smaller error tends to zero locally uniformly.
 Theorem~\ref{th:H} shows that the counterexample of Theorem~\ref{th:C} passes the local tests with two subsequences.
+Theorems~\ref{th:cesaro} and~\ref{th:dyadic} give uniform convergence near zero under a bound on the average number of poles and for a class of lacunary series.
+Theorem~\ref{th:finite} shows that no finite list of subsequences suffices in general, which disproves Lubinsky's Conjecture~3.9 in~\cite{Lubinsky18}.
 For capacity on one disk we do not have a complete answer.
 This stronger form is the second part of Lubinsky's Problem 8.2(I) in~\cite{Lubinsky03}.
 Theorems~\ref{th:J} and~\ref{th:K} give a necessary condition for failure and sufficient conditions for success, and Theorem~\ref{th:K1} gives an unconditional bound when the radius may vary.
@@ -36,7 +39,7 @@ This is how the theorems below pass from the homogeneous indexing to entries wit
 \emph{Normalization.}
 Replacing $f(z)$ by $f(\rho z)$ replaces $[n/n]_f(z)$ by $[n/n]_f(\rho z)$.
 It multiplies areas by $\rho^{-2}$ and capacities by $\rho^{-1}$.
-In the proofs we therefore assume that $f$ is analytic on a neighborhood of the closed unit disk.
+When a proof needs analyticity on a neighborhood of the closed unit disk, we choose the dilation accordingly. The meromorphic results below clear the poles separately.
 We write $\|\cdot\|$ for the supremum norm on $|z|\le1$ and $\|\cdot\|_\rho$ for the supremum on $|z|\le\rho$.
 At each index we fix a homogeneous solution $(P_n,Q_n)$ with $\|Q_n\|=1$.
 We call these \emph{unit representatives}.
@@ -76,7 +79,7 @@ Since $\deg P_i\le i$ and $Q_if-P_i=O(z^{2i+1})$, the polynomial $P_i$ is the Ta
 By Cauchy's estimate each of its $i+1$ coefficients is at most $\|Q_if\|\le\|f\|$.
 So $\|Q_if-P_i\|\le(i+2)\|f\|$.
 On $|z|=1$ division by $z^{2i+1}$ does not change the modulus, and the maximum principle gives (1).
-The numerator of $W_{ij}$ equals $Q_i(Q_jf-P_j)-Q_j(Q_if-P_i)$.
+The numerator of $W_{ij}$ equals $Q_j(Q_if-P_i)-Q_i(Q_jf-P_j)$.
 It has degree at most $i+j$ and vanishes to order at least $2i+1$.
 So $W_{ij}$ is a polynomial of degree at most $j-i-1$, or zero, and the second expression in~\eqref{k:eq-HW} follows by expanding.
 For (3), multiply out both sides of~\eqref{k:eq-three} by $z^{2i+1}$.
@@ -92,30 +95,34 @@ For a polynomial $V=c\prod(z-u)$ Jensen's formula gives $M_\rho\log|V|=\log|c|+\
 \begin{lemma}\label{k:le-poly}
 Let $U,V$ be nonzero polynomials.
 \begin{enumerate}
-\item If $\deg U\le N$ and $\deg V\le h$ with $1\le h\le N$, then
+\item If $\deg U\le N$ and $\deg V\le h$ with $h\ge1$, then $\|UV\|\ge\|U\|\|V\|\bigl(h/(2e(N+h))\bigr)^h$.
+In particular, if $1\le h\le N$,
 \begin{equation}\label{k:eq-product}
 \|UV\|\ge\|U\|\|V\|\exp\bigl[-h\bigl(1+\log(6N/h)\bigr)\bigr].
 \end{equation}
 Also $\|UV\|\ge2^{-\deg U-\deg V}\|U\|\|V\|$.
 \item If $\|U\|=1$, $0<\rho<1$ and $|U(w)|\ge e^{-D}$ at some $|w|\le\rho/2$, then $M_\rho\log|U|\ge-3D$.
 \item If $0<\rho\le1$ and $\deg V\le d$, then $M_\rho\log|V|\ge\log\|V\|+d\log(\rho/2)$.
+\item If $\|U\|=1$, $\deg U\le N$ and $0\le v<1$, then $\|g\|_v\le(2/(1-v))^N\|gU\|$ for every function $g$ analytic on a neighborhood of $|z|\le1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Write $V=c\prod(z-u)$, so that $\|V\|\le|c|\prod(1+|u|)$.
 
-(1) Put $\delta=h/(2N)\le1/2$.
+(1) If $N=0$, then $U$ is constant and the first bound is immediate.
+Put $\delta=h/(N+h)$.
 The function $U(z)/z^N$ is analytic outside $|z|=1-\delta$ and bounded at infinity.
 By the maximum principle its modulus on $|z|=1$ is at most $\max_{|z|=1-\delta}|U|/(1-\delta)^N$.
 Choose $w$ with $|w|=1-\delta$ and $|U(w)|=\max_{|z|=1-\delta}|U|$.
-Since $-\log(1-\delta)\le2\delta$ for $\delta\le1/2$, we get $|U(w)|\ge e^{-2\delta N}\|U\|=e^{-h}\|U\|$.
+Since $(1-\delta)^N=(1+h/N)^{-N}\ge e^{-h}$, we get $|U(w)|\ge e^{-h}\|U\|$.
 The circle of radius $\delta$ about $w$ lies in the closed unit disk.
 On it the mean of $\log|U|$ is at least $\log|U(w)|$.
 The mean of $\log|z-u|$ is $\log\max(\delta,|w-u|)$.
-If $|u|\le2$ this is at least $\log\delta\ge\log(\delta(1+|u|)/3)$.
-If $|u|>2$ then $|w-u|\ge|u|-1\ge(1+|u|)/3$.
-Adding the means gives $\log\|UV\|\ge\log\|U\|-h+\log\|V\|-h\log(3/\delta)$, which is~\eqref{k:eq-product}.
+If $|u|\le1$ this is at least $\log\delta\ge\log(\delta(1+|u|)/2)$.
+If $|u|>1$ then $|w-u|\ge|u|-1+\delta\ge\delta(1+|u|)/2$.
+Adding the means gives $\log\|UV\|\ge\log\|U\|-h+\log\|V\|+h\log(\delta/2)$, which is the first bound.
+For $h\le N$ we have $2e(N+h)/h\le6eN/h$, which gives~\eqref{k:eq-product}.
 For the cruder bound use the mean on $|z|=1$ and $\max(1,|u|)\ge(1+|u|)/2$.
 
 (2) The function $\log|U|$ is subharmonic and at most zero on the unit disk.
@@ -123,6 +130,12 @@ The Poisson kernel of the disk $|z|<\rho$ at $w$ is at least $(\rho-|w|)/(\rho+|
 Hence $-D\le\log|U(w)|\le\frac13M_\rho\log|U|$.
 
 (3) By Jensen's formula and $\max(\rho,|u|)\ge(\rho/2)(1+|u|)$, valid for $\rho\le1$, we get $M_\rho\log|V|\ge\log|c|+\sum\log(1+|u|)+d\log(\rho/2)\ge\log\|V\|+d\log(\rho/2)$.
+
+(4) Write $U=c\prod(z-u)$, so that $|c|\prod(1+|u|)\ge1$, and let $|w|\le v$.
+The Poisson integral at $w$ of $\log|e^{i\theta}-u|$ is $\log|1-\bar uw|$ if $|u|\le1$ and $\log|u-w|$ if $|u|>1$.
+Both are at least $\log((1-|w|)(1+|u|)/2)$.
+So the Poisson integral of $\log|U|$ at $w$ is at least $N\log((1-v)/2)$.
+Since $\log|g|$ is subharmonic, $\log|g(w)|$ is at most the Poisson integral of $\log|gU|-\log|U|$, which is at most $\log\|gU\|+N\log(2/(1-v))$.
 \end{proof}
 
 \subsection{A disk of convergence in measure}\label{k:su-F}
@@ -374,25 +387,96 @@ This example tests the overlap inference only.
 It makes no claim that these polynomials occur in one Pad\'e table.
 \end{remark}
 
+For capacity, a single fixed error threshold already suffices.
+The next proposition upgrades it to a geometric threshold on a smaller disk about zero, along the same indices.
+
+\begin{proposition}\label{k:pr-cutoff}
+Let $f$ be analytic at zero and let $S$ be an infinite set of indices.
+Suppose that for some closed disk $|z|\le s_1$ inside the disk of analyticity of $f$ at zero and some $\epsilon_0>0$, the capacity of $E_n(s_1,\epsilon_0)$ tends to zero as $n\to\infty$ in $S$.
+Then for every $p>0$ there is $s>0$ such that the capacity of $E_n(s,e^{-pn})$ tends to zero as $n\to\infty$ in $S$.
+\end{proposition}
+
+With $p=1$ the capacity of $B_n(s)$ tends to zero along $S$.
+So the ordinary and moving-threshold formulations of Problem~\ref{op:capdisk} in Section~\ref{se:open} below have the same answer, and both reduce to one disk, one subsequence and one fixed threshold.
+The disks are centered at the expansion point, since translating them would change the diagonal under study.
+
+\begin{proof}
+By the normalization we may assume that $f$ is analytic on a neighborhood of $|z|\le1$ and that $s_1<1$.
+Let $R_n=P/Q$ be reduced, with coefficient norm $\|Q\|_1=1$, and let $d_Q=\deg Q$.
+By Lemma~\ref{le:reduced}(b), $Qf-P$ vanishes to order at least $n+1+d_Q$, and $P$ is the Taylor polynomial of degree $n$ of $Qf$.
+As in Lemma~\ref{k:le-cross}(1), $|Qf-P|\le(n+2)\|f\|\,|z|^{n+1+d_Q}$ on $|z|\le1$.
+
+\emph{A good circle.}
+Let $0<u\le1/8$.
+We claim that some $\rho\in[u,2u]$ satisfies $\min_{|z|=\rho}|Q|\ge(ue^{-5})^{d_Q}$.
+Write $Q=c\prod(z-w)$, so $|c|\prod(1+|w|)\ge\|Q\|_1=1$ and $\log|Q(z)|\ge-\sum_w\log((1+|w|)/|\rho-|w||)$ on $|z|=\rho$.
+For $|w|\le4u$ the average over $\rho\in[u,2u]$ of the summand is at most $\log2+\log(1/u)+\int_{-1/2}^{1/2}\log(1/|x|)\,dx\le\log(1/u)+5$.
+For $|w|>4u$ the summand is at most $\log(2(1+|w|)/|w|)\le\log(1/u)$.
+Since there are $d_Q$ roots, some $\rho$ gives the claim.
+On that circle
+\[
+|f-R_n|\le(n+2)\|f\|(2u)^{n+1+d_Q}(ue^{-5})^{-d_Q}\le(n+2)\|f\|(2u)^{n+1}(2e^5)^n .
+\]
+Fix $u$ with $2u\le s_1$ and $4e^5u<e^{-4p}$.
+Then the error is at most $e^{-4pn}$ on the circle $|z|=\rho$ for all large $n$.
+
+\emph{A potential comparison.}
+Write $e_n=f-R_n$ and fix $M>\max(\epsilon_0,1)$.
+Let $E$ be the set of $|z|\le\rho$ where $R_n$ has a pole or $|e_n|\ge M$.
+It is compact, contained in $E_n(s_1,\epsilon_0)$, and disjoint from the circle $|z|=\rho$ for large $n$.
+If $E$ is empty, $e_n$ is analytic on $|z|\le\rho$, and the maximum principle gives $|e_n|\le e^{-4pn}$ on $|z|\le u$.
+Otherwise $E$ contains a nonempty open set, by the open mapping theorem, so $\capa E>0$.
+Use the kernel $\log(2/|z-w|)$, nonnegative on the disk.
+Let $U_E$ be the potential of the equilibrium measure of $E$ and $I_E=\log(2/\capa E)$.
+By Frostman's theorem, $U_E\le I_E$ everywhere and $U_E=I_E$ on $E$ outside a polar set.
+On $\Omega=\{|z|<\rho\}\setminus E$ the function
+\[
+\log|e_n|+4pn-(4pn+\log M)\,U_E/I_E
+\]
+is subharmonic and bounded above.
+Its upper limits are at most zero on the circle, since $U_E\ge0$, and at every point of $\partial E$ outside a polar set, since $U_E$ is lower semicontinuous.
+By the extended maximum principle it is at most zero on $\Omega$.
+
+Let $F$ be the set of $|z|\le u$ where $R_n$ has a pole or $|e_n|\ge e^{-pn}$.
+At points of $F\setminus E$ the inequality just proved gives $U_E/I_E\ge3pn/(4pn+\log M)\ge1/2$ for large $n$.
+On $F\cap E$ we have $U_E=I_E$ outside a polar set.
+If $\capa F>0$, its equilibrium measure $\mu_F$ charges no polar set, so $\int U_E\,d\mu_F\ge I_E/2$.
+By reciprocity and Frostman's bound $U_F\le\log(2/\capa F)$,
+\[
+\tfrac12\log\frac2{\capa E}\le\int U_E\,d\mu_F=\int U_F\,d\mu_E\le\log\frac2{\capa F}.
+\]
+Hence $\capa F\le(2\capa E)^{1/2}$, which tends to zero along $S$.
+So the proposition holds with $s=u$, and undoing the normalization multiplies capacities by a fixed factor.
+\end{proof}
+
 \subsection{Pointwise selection near the origin}\label{k:su-G}
 
 We now let each point choose its own subsequence.
 Write $R_n=[n/n]_f$, and use the chordal metric $\chi$ and Lemma~\ref{le:chordal}.
 
 \begin{theorem}\label{th:G}
-Let $f$ be meromorphic on a neighborhood of $|z|\le R$ and regular at zero, and let $p\ge1$.
-There are infinitely many $n$ such that
+Let $f$ be meromorphic on a neighborhood of $|z|\le R$ and regular at zero.
+\begin{enumerate}
+\item[(a)] There are infinitely many $n$ such that
+\begin{equation}\label{k:eq-G44}
+\sup_{|z|\le R/44}\ \min_{j\in\{n,n+1\}}\chi\bigl(f(z),R_j(z)\bigr)\le(19/20)^n.
+\end{equation}
+\item[(b)] For every $p\ge1$ there are infinitely many $n$ such that
 \begin{equation}\label{k:eq-G}
 \sup_{|z|\le Re^{-100p}}\ \min_{j\in\{n,n+1\}}\chi\bigl(f(z),R_j(z)\bigr)\le e^{-pn}.
 \end{equation}
-For every compact set $K$ of regular points of $f$ in $|z|\le Re^{-100p}$ there are infinitely many $n$ with $\sup_K\min_{j\in\{n,n+1\}}|f-R_j|\le e^{-pn}$.
-In particular, if $f$ is meromorphic in $\DD$ and regular at zero, every point of $|z|<e^{-100}$ has its own subsequence of entries with normalized full contact converging to $f$ there, chordally at poles of $f$.
+\item[(c)] For every compact set $K$ of regular points of $f$ in $|z|\le R/44$, respectively in $|z|\le Re^{-100p}$, there are infinitely many $n$ with $\sup_K\min_{j\in\{n,n+1\}}|f-R_j|\le(19/20)^n$, respectively $\le e^{-pn}$.
+\end{enumerate}
+In particular, if $f$ is meromorphic in $\DD$ and regular at zero, every point of $|z|<1/44$ has its own subsequence of entries with normalized full contact converging to $f$ there, chordally at poles of $f$.
 \end{theorem}
 
 The pairs here use the homogeneous indexing.
 A point may choose a different member of each pair.
+Part (a) gives the largest disk, at a fixed geometric rate.
+Part (b) lets the rate grow as the disk shrinks, which Theorem~\ref{th:G1} below needs.
 
 \begin{proof}
+We first prove (b).
 Replace $f(z)$ by $f(Re^{-100p}z)$.
 The tested disk becomes $|z|\le1$, and $f$ is meromorphic on a neighborhood of $|z|\le L$ with $L=e^{100p}$.
 If $f$ is rational, then $R_j=f$ for large $j$ by Lemma~\ref{le:reduced}(b), and there is nothing to prove.
@@ -475,10 +559,281 @@ For the absolute version on $K$, let $M=\max_K|f|$.
 Suppose $|f-R_j|>e^{-pn}$ at a point of $K$ for $j=n,n+1$, where a pole of $R_j$ counts as infinite error.
 By Lemma~\ref{le:chordal}(c), $\chi(f,R_j)>c_Me^{-pn}$ there.
 The proof above goes through with $C_0$ replaced by $C_0/c_M$.
-For the last assertion take $R<1$ with $|z|<Re^{-100}$ and $p=1$.
-Choose disjoint pairs satisfying~\eqref{k:eq-G} and take from each pair the member with the smaller chordal error at $z$.
+
+The same argument proves more when the remainders decay faster than every geometric rate.
+Suppose that $f$ is meromorphic on a neighborhood of $|z|\le L_1$ for some $L_1>4$, and that, with $a$, $b$ and $E_i$ as above for the tested disk $|z|\le1$, the numbers $T_N=\sup_{i\ge N}\|E_i\|^{1/i}$ tend to zero.
+We claim that~\eqref{k:eq-G} with $R=e^{100p}$, that is on $|z|\le1$, holds for infinitely many $n$, for every $p\ge1$.
+Indeed, Steps~2 and~3 use only $T<1$, and give $\|W_{n,2n}\|\le C_0^2e^{(25+4p)n}T_N^{2n}$ for $n\ge N$ if~\eqref{k:eq-G} fails for all $n\ge N$.
+In Step~4 apply the three circles theorem on $|z|\le L_1$ with $\theta=\log2/\log L_1<1/2$, together with $\|E_{2n}\|_{L_1}\le C_1^n$ from Step~1.
+This gives $\|E_{2n}\|_2\le C_1^nT_N^{2n(1-\theta)}$.
+Step~5 then gives $\|E_n\|\le C_2^nT_N^{2n(1-\theta)}$ for all $n\ge N$, with $C_2$ independent of $N$, hence $T_N\le C_2T_N^{2(1-\theta)}$.
+Since $2(1-\theta)>1$ and $T_N>0$, this fails for large $N$.
+
+\medskip
+\emph{Proof of (a).}
+Replace $f(z)$ by $f(Rz/36)$.
+Then $f$ is meromorphic on a neighborhood of $|z|\le36$, and the disk of~\eqref{k:eq-G44} becomes $|z|\le9/11$.
+Assume that $f$ is not rational.
+Choose $L'>36$ such that $f$ is meromorphic on a neighborhood of $|z|\le L'$ with no poles on $|z|=L'$, let $b$ be the polynomial with $b(0)=1$ whose zeros are the poles of $f$ in $|z|<L'$, and put $a=bf$.
+Take unit representatives $(P_i,Q_i)$.
+The functions $bH_i=(aQ_i-bP_i)/z^{2i+1}$ are analytic on $|z|\le L'$ and not identically zero.
+As in Step~1, for $i\ge\deg b$,
+\begin{equation}\label{k:eq-Ga}
+\|bH_i\|_{36}\le(i+\deg b+2)\,\|a\|_{36}\,36^{-i-1}.
+\end{equation}
+Multiplying~\eqref{k:eq-HW} by $b$ gives, for $i<j$,
+\begin{equation}\label{k:eq-Gb}
+bW_{ij}=bH_iQ_j-z^{2(j-i)}bH_jQ_i .
+\end{equation}
+Put $\rho=36^{-2/5}$, so that $\rho<1/4$, and
+\[
+T=\limsup_{i\to\infty}\|bH_i\|_\rho^{1/i},\qquad d=\limsup_{i\to\infty}|W_{i,i+1}|^{1/i}.
+\]
+By~\eqref{k:eq-Ga} and the maximum principle, $T\le1/36$.
+
+\emph{Step A. We have $T\le48d$.}
+This is clear if $d\ge1/1152$.
+Otherwise fix $q$ with $d<q<1/1152$, so that $|W_{v,v+1}|\le q^v$ for all large $v$.
+Let $m=\lceil7n/5\rceil$.
+We first show that $\limsup_n\|W_{n,m}\|^{1/n}\le12q$.
+For $i<l<j$ in $[n,m]$, identity~\eqref{k:eq-three} and $\|Q_i\|=\|Q_j\|=1$ give $\|W_{ij}Q_l\|\le\|W_{il}\|+\|W_{lj}\|$.
+Lemma~\ref{k:le-poly}(1) with $U=Q_l$, of degree at most $m$, and $V=W_{ij}$, of degree less than $h=j-i$, gives
+\[
+\|W_{ij}\|\le2\Bigl(\frac{2e(m+h)}h\Bigr)^h\max\bigl(\|W_{il}\|,\|W_{lj}\|\bigr).
+\]
+Split $[n,m]$ at $l=n+\lfloor(m-n)/3\rfloor$, split each of the two children in the same way, and then bisect every interval at an integer midpoint until the intervals have length one.
+Following the larger child at every node, $\|W_{n,m}\|$ is at most the product of the factors along some path from the root to a leaf $[v,v+1]$, times $|W_{v,v+1}|$.
+In units of $n/45$, and up to $O(1)$, the lengths at the first three levels of the path are $18$, $6i$ and $2ij$, where $i=2$ if the path enters the longer child at the root and $i=1$ otherwise, and $j$ records the second level in the same way.
+The first two moves advance the left end by $\ell n/45-O(1)$ with $\ell=6(i-1)+2i(j-1)$.
+So the leaf contributes at most $q^v\le q^nq^{\ell n/45-O(1)}$.
+Put $D(y)=2e(7/5+y)/y$.
+A node of length $yn+O(1)$ costs $yn\log D(y)+O(\log n)$ in the logarithm, since $m+h\le(7/5+y)n+O(1)$.
+Below a node of length $yn$ the bisection has lengths $yn2^{-b'}+O(1)$ at depth $b'$, so it costs at most
+\[
+\sum_{b'\ge0}\frac{yn}{2^{b'}}\log\bigl(2^{b'}D(y)\bigr)+O(\log^2n)=2yn\log\bigl(2D(y)\bigr)+O(\log^2n),
+\]
+by $\sum_{b'}2^{-b'}=\sum_{b'}b'2^{-b'}=2$.
+The rounding to integers changes each term by $O(\log n)$, over $O(\log n)$ levels.
+Write $D_c=D(c/45)=2e(63+c)/c$.
+The total cost along the path is therefore at most $\exp(O(\log^2n))$ times $\bigl(D_{18}^{18}D_{6i}^{6i}(2D_{2ij})^{4ij}\bigr)^{n/45}$.
+With $e<68/25$, clearing denominators verifies
+\[
+D_{18}^{18}D_{6i}^{6i}(2D_{2ij})^{4ij}<12^{45}\cdot1152^{6(i-1)+2i(j-1)}\qquad(i,j\in\{1,2\}).
+\]
+Since $q<1/1152$, every path gives at most $\exp(O(\log^2n))(12q)^n$, which proves the bound for $\|W_{n,m}\|$.
+
+Now~\eqref{k:eq-Gb} with $(i,j)=(n,m)$ gives $\|bH_nQ_m\|\le\|b\|\|W_{n,m}\|+\|bH_m\|$.
+Lemma~\ref{k:le-poly}(4) with $U=Q_m$ and $v=\rho$ gives $\|bH_n\|_\rho\le(2/(1-\rho))^m\|bH_nQ_m\|$.
+Since $\rho<1/4$ and $(8/3)^7<4^5$, the $n$-th root of $(2/(1-\rho))^m$ has upper limit less than $4$.
+By the three circles theorem on the radii $\rho<1<36$, with exponent $\log(1/\rho)/\log(36/\rho)=2/7$, and by~\eqref{k:eq-Ga}, $\limsup\|bH_m\|^{1/n}\le(T^{5/7}36^{-2/7})^{7/5}=\rho T$.
+Hence $T\le4\max(12q,\rho T)$.
+As $4\rho<1$, this gives $T\le48q$, and letting $q$ decrease to $d$ proves Step~A.
+
+\emph{Step B. A bound along subsequences.}
+Let $S$ be an infinite set of indices with $d_S=\liminf_{n\in S}|W_{n,n+1}|^{1/n}>0$.
+We claim that
+\begin{equation}\label{k:eq-Gc}
+\limsup_{n\in S}\ \sup_{|z|\le9/11}\Bigl(\frac{|z|^{2n+3}|bH_n(z)\,bH_{n+1}(z)|}{|W_{n,n+1}|}\Bigr)^{1/n}\le\frac{108}{121}\cdot\frac d{d_S}.
+\end{equation}
+By the three circles theorem on the radii $\rho<9/11<36$, $\limsup\|bH_i\|_{9/11}^{1/i}\le T^{1-\lambda}36^{-\lambda}$ with $\lambda=\log(9/(11\rho))/\log(36/\rho)$.
+Since $(9/11)^2<36\rho$, we have $\lambda<1/2$.
+So the upper limit in~\eqref{k:eq-Gc} is at most $(9/11)^2T^{2-2\lambda}36^{-2\lambda}/d_S\le(81/121)\,T/(36d_S)$, using $T\le1/36$.
+Step~A gives~\eqref{k:eq-Gc}, since $81\cdot48/(121\cdot36)=108/121$.
+
+\emph{Step C. Conclusion.}
+Suppose first $T>0$.
+Then $d>0$ by Step~A, and we choose $S$ with $|W_{n,n+1}|^{1/n}\to d$ along $S$.
+Let $0<|z|\le9/11$ and suppose $\chi(f,R_j)>\eta$ at $z$ for $j=n,n+1$.
+As in Step~2, $|(P_j,Q_j)(z)|\le C_0\eta^{-1}|z|^{2j+1}|bH_j(z)|$ with $C_0=1/\min_{|z|\le9/11}|(a,b)|$, and $|z|^{2n+1}|W_{n,n+1}|\le|(P_n,Q_n)(z)||(P_{n+1},Q_{n+1})(z)|$.
+Hence $\eta^2\le C_0^2|z|^{2n+3}|bH_n(z)bH_{n+1}(z)|/|W_{n,n+1}|$.
+Both errors vanish at $z=0$.
+By~\eqref{k:eq-Gc} with $d_S=d$, the $n$-th root of the supremum in~\eqref{k:eq-G44} has upper limit at most $(108/121)^{1/2}<19/20$ along $S$.
+
+Suppose next $T=0$.
+By the three circles theorem and~\eqref{k:eq-Ga}, $\|bH_i\|_{9/11}^{1/i}\to0$.
+Replace $f(z)$ by $f(9z/11)$, so that $f$ is meromorphic on a neighborhood of $|z|\le44$.
+Unit representatives for the new disk differ from the old ones by factors between $1$ and $(11/9)^i$, and $E_i=z^{2i+1}bH_i$.
+So the numbers $T_N$ defined above for the new unit disk tend to zero, and the claim proved after part (b), with $L_1=44$, gives~\eqref{k:eq-G} on $|z|\le1$ for every $p$.
+With $e^{-p}\le19/20$ this proves~\eqref{k:eq-G44}.
+
+\medskip
+In both cases the rate obtained is strictly less than $19/20$, or arbitrarily small.
+So the absolute version of (c) for the disk $|z|\le R/44$ follows from Lemma~\ref{le:chordal}(c) as for (b).
+For the last assertion take $R<1$ with $|z|<R/44$.
+Choose disjoint pairs satisfying~\eqref{k:eq-G44} and take from each pair the member with the smaller chordal error at $z$.
 At a regular point Lemma~\ref{le:chordal}(b) turns chordal into absolute convergence.
 Lemma~\ref{le:reduced}(b) passes to entries with normalized full contact.
+\end{proof}
+
+The proof of Theorem~\ref{th:G}(a) also produces two fixed subsequences that work on a dense open part of the disk of radius $1/44$.
+We say that $f$, analytic at zero, has \emph{zero rate} if, for homogeneous solutions with $\|Q_i\|=1$, $\|Q_if-P_i\|_r^{1/i}\to0$ for some $r>0$ less than the radius of analyticity at zero.
+Changing the radius on which $Q_i$ is normalized multiplies $Q_i$ by at most an exponential factor in $i$.
+By the three circles theorem applied to $b(Q_if-P_i)$, with the growth bound of Step~1 in the proof of Theorem~\ref{th:G}, the property then holds for every such $r$, and for $f$ meromorphic in a disk it holds for $b(Q_if-P_i)$ on every smaller closed disk.
+In the proof of Theorem~\ref{th:G}(a), $T=0$ exactly when $f$ has zero rate.
+
+\begin{theorem}\label{th:Gopen}
+Let $f$ be meromorphic in $\DD$ and regular at zero, and let $\Omega$ be the set of regular points of $f$ in $|z|<1/44$.
+There are open sets $U,V\subset\Omega$ with $U\cup V$ dense in $\Omega$ and strictly increasing indices $n_\nu$ such that $[n_\nu/n_\nu]_f\to f$ in area on every compact subset of $U$ and $[n_\nu+1/n_\nu+1]_f\to f$ uniformly on every compact subset of $V$.
+If $f$ has zero rate, the full diagonal converges to $f$ in capacity on every compact subset of $\DD$.
+\end{theorem}
+
+So every point of $U\cup V$ has a neighborhood and one subsequence that converges there, in area or uniformly.
+The two subsequences are fixed in advance.
+The proof does not decide the common boundary of the two open sets.
+
+\begin{proof}
+\emph{Zero rate.}
+This case includes rational $f$.
+Fix $0<u<u'<1$ with no pole of $f$ on $|z|=u'$, let $b$ be the polynomial with $b(0)=1$ whose zeros are the poles of $f$ in $|z|<u'$, and put $a=bf$.
+Take unit representatives.
+For $i\ge\deg b$ the polynomial $bP_i$ is the Taylor polynomial of degree $i+\deg b$ of $aQ_i$, so $\|aQ_i-bP_i\|_{u'}\le(i+\deg b+2)\|a\|_{u'}$ by Cauchy's estimates.
+Zero rate and the three circles theorem give $\epsilon_i^{1/i}\to0$ for $\epsilon_i=\|aQ_i-bP_i\|_u$.
+For $\epsilon>0$ the set of $|z|\le u$ where $f$ or $[i/i]_f$ has a pole or $|[i/i]_f-f|\ge\epsilon$ lies in $\{|z|\le u:\ |bQ_i(z)|\le\epsilon_i/\epsilon\}$.
+By Lemma~\ref{k:le-poly}(1), $\|bQ_i\|\ge2^{-\deg b-i}\|b\|$.
+Lemma~\ref{le:cap}(c) shows that the capacity of this set tends to zero.
+As $u$ is arbitrary, the full diagonal converges in capacity on every compact subset of $\DD$, hence in area by Lemma~\ref{le:cap}(a).
+Take $U=\Omega$, $V=\emptyset$ and $n_\nu=\nu$.
+
+\emph{Two functions independent of all normalizations.}
+Suppose now that $f$ does not have zero rate, so that $f$ is not rational.
+Fix homogeneous solutions $(P_i,Q_i)$ of $f$.
+For an index $n$ with $\Delta_n=Q_nP_{n+1}-P_nQ_{n+1}\ne0$, which is a constant multiple of $z^{2n+1}$ by Lemma~\ref{k:le-cross}(2), put
+\[
+\gamma_n=\frac{(fQ_{n+1}-P_{n+1})Q_n}{\Delta_n},\qquad j_n=\frac{(fQ_n-P_n)(fQ_{n+1}-P_{n+1})}{\Delta_n}.
+\]
+These functions do not change when the solutions are multiplied by constants, and for $f(cz)$ they are $\gamma_n(cz)$ and $j_n(cz)$.
+They are analytic at every regular point of $f$, including $0$ by the orders of contact, and $\gamma_n\ne0$ since $f$ is not rational.
+Expanding gives
+\begin{equation}\label{k:eq-gamma}
+(f-R_n)\gamma_n=j_n,\qquad(f-R_{n+1})(1+\gamma_n)=j_n .
+\end{equation}
+
+\emph{One subsequence for all dilations.}
+For $\tau\in[\tau_0,1)$, with $\tau_0=999/1000$, apply the proof of Theorem~\ref{th:G}(a) with $R=\tau$, in the variable $\zeta=36z/\tau$.
+Write $T(\tau)$, $d(\tau)$, $b_\tau$ and $W^\tau_{n,n+1}$ for the quantities of that proof.
+Since $f$ does not have zero rate, $T(\tau)>0$, so $d(\tau)>0$ by Step~A.
+In the variable $\zeta$, with the unit representatives of that proof,
+\[
+b_\tau^2j_n=\frac{\zeta^{2n+3}(b_\tau H_n)(b_\tau H_{n+1})}{W^\tau_{n,n+1}},\qquad b_\tau\gamma_n=\frac{\zeta^2(b_\tau H_{n+1})Q_n}{W^\tau_{n,n+1}} .
+\]
+Put $M_i(\tau)=\|Q_i\|_{\tau/36}$ and write $\Delta_n=c_nz^{2n+1}$.
+For $\tau$ the unit representatives are $Q_i(\tau\zeta/36)/M_i(\tau)$, so
+\[
+W^\tau_{n,n+1}=\frac{c_n(\tau/36)^{2n+1}}{M_n(\tau)M_{n+1}(\tau)} .
+\]
+For $\tau_0\le\tau<1$ we have $M_i(\tau_0)\le M_i(\tau)\le(\tau/\tau_0)^iM_i(\tau_0)$.
+Hence $1\le|W^\tau_{n,n+1}/W^{\tau_0}_{n,n+1}|\le\tau_0^{-2n-1}$.
+Consequently $d(\tau)\le\tau_0^{-2}d(\tau_0)$.
+Choose an infinite set $S$ with $|W^{\tau_0}_{n,n+1}|^{1/n}\to d(\tau_0)$ along $S$.
+Then $\liminf_{n\in S}|W^\tau_{n,n+1}|^{1/n}\ge d(\tau_0)\ge\tau_0^2d(\tau)$ for every $\tau\in[\tau_0,1)$.
+By~\eqref{k:eq-Gc}, $\limsup_{n\in S}\sup_{|z|\le\tau/44}|b_\tau^2j_n|^{1/n}\le(108/121)\tau_0^{-2}<9/10$.
+By~\eqref{k:eq-Ga}, $\sup_{|z|\le\tau/44}n^{-1}\log|b_\tau\gamma_n|$ is bounded for large $n\in S$.
+Let $K\subset\Omega$ be compact, and take $\tau\in[\tau_0,1)$ with $K\subset\{|z|\le\tau/44\}$.
+Since $b_\tau$ has no zero on $K$, for large $n\in S$,
+\begin{equation}\label{k:eq-jn}
+\sup_K|j_n|\le(9/10)^n,\qquad\sup_Ku_n\le C_K,\qquad u_n=\tfrac1n\log|\gamma_n| .
+\end{equation}
+
+\emph{Extraction.}
+The functions $u_n$ are subharmonic on the connected open set $\Omega$ and, by~\eqref{k:eq-jn}, locally uniformly bounded above along $S$.
+By the compactness theorem for such sequences~\cite[Theorem~4.1.9(a)]{Hormander}, after passing to a subsequence of $S$ either $u_n\to-\infty$ uniformly on compact subsets of $\Omega$, or $u_n\to u$ in $L^1_{\mathrm{loc}}(\Omega)$ for a subharmonic function $u$.
+In the first case $\gamma_n\to0$ locally uniformly, and~\eqref{k:eq-gamma} and~\eqref{k:eq-jn} give $R_{n+1}\to f$ uniformly on compact subsets of $\Omega$.
+Take $V=\Omega$ and $U=\emptyset$.
+In the second case put
+\[
+V=\{z\in\Omega:\ u(z)<-1/40\},\qquad U=\operatorname{int}\{z\in\Omega:\ u(z)\ge-1/40\}.
+\]
+Both are open, since $u$ is upper semicontinuous.
+The complement of $U\cup V$ in $\Omega$ is the boundary of the relatively closed set $\{u\ge-1/40\}$, which has empty interior.
+So $U\cup V$ is dense in $\Omega$.
+
+Let $K\subset V$ be compact.
+Choose $\delta>0$ such that the closed $2\delta$-neighborhood $K_{2\delta}$ of $K$ lies in $V$.
+Then $\max_{K_{2\delta}}u=-1/40-\eta$ for some $\eta>0$.
+For $z\in K$ the submean inequality gives
+\[
+u_n(z)\le\frac1{\pi\delta^2}\int_{|w-z|<\delta}u_n\,dA\le-\frac1{40}-\eta+\frac1{\pi\delta^2}\int_{K_{2\delta}}|u_n-u|\,dA .
+\]
+So $\sup_Ku_n\le-1/40$ for large $n$, and $|\gamma_n|\le e^{-n/40}$ on $K$.
+By~\eqref{k:eq-gamma} and~\eqref{k:eq-jn}, $R_{n+1}$ has no pole on $K$ for large $n$ and $R_{n+1}\to f$ uniformly on $K$.
+
+Let $K\subset U$ be compact.
+Since $u\ge-1/40$ on $U$, the area of $\{z\in K:\ u_n(z)<-1/20\}$ is at most $40\int_K|u_n-u|\,dA$, which tends to zero.
+Off this set $|\gamma_n|\ge e^{-n/20}$, and~\eqref{k:eq-gamma} and~\eqref{k:eq-jn} give $|f-R_n|\le((9/10)e^{1/20})^n$, which tends to zero.
+The poles of $R_n$ on $K$ are zeros of $\gamma_n$ and lie in the small set.
+So $R_n\to f$ in area on $K$.
+\end{proof}
+
+The next theorem gives convergence in capacity on the whole disk under a condition on the Hankel matrices of the Taylor coefficients.
+Let $f(z)=\sum_kc_kz^k$ near zero and $\mathcal H_n=(c_{1+i+k})_{0\le i,k<n}$, the Hankel matrix of order $n$ of the functional of Lemma~\ref{le:hankel} at shift one.
+We write $\|\cdot\|_{\mathrm{op}}$ for the Euclidean operator norm.
+
+\begin{theorem}\label{th:hankel}
+Let $f$ be meromorphic in $\DD$ and regular at zero.
+Suppose that for an infinite set $\mathcal N$ of indices the matrices $\mathcal H_n$ are invertible and
+\[
+\limsup_{\mathcal N\ni n\to\infty}\|\mathcal H_n^{-1}\|_{\mathrm{op}}^{1/n}\le1 .
+\]
+Then $[n/n]_f\to f$ in capacity on every compact subset of $\DD$ as $n\to\infty$ in $\mathcal N$.
+For every $0<r<1$,
+\begin{equation}\label{k:eq-hpair}
+\limsup_{\mathcal N\ni n\to\infty}\Bigl(\sup_{|z|\le r}\ \min_{j\in\{n-1,n\}}\chi\bigl(f(z),R_j(z)\bigr)\Bigr)^{1/n}\le r .
+\end{equation}
+In particular every regular point of $\DD$ has its own subsequence converging to $f$ there.
+\end{theorem}
+
+Solving the Hankel system and passing from few denominator zeros to capacity are standard steps.
+The new points are a comparison that clears the poles while keeping the original matrices, and a second solution, at index $n-1$, built from the same inverse.
+
+\begin{proof}
+Let $\Lambda(x^k)=c_{k+1}$ and fix $n\in\mathcal N$.
+By Lemma~\ref{le:hankel}(a) the normalized pair $(P_n,Q_n)$ exists, with $Q_n(z)=z^nq_n(1/z)$ for the monic polynomial $q_n$ of degree $n$ with $\Lambda(x^iq_n)=0$ for $i<n$.
+Let $\tilde q$ be the polynomial of degree less than $n$ whose coefficient vector, in ascending powers, is $\mathcal H_n^{-1}e_n$, with $e_n$ the last unit vector.
+Then $\Lambda(x^i\tilde q)=0$ for $i<n-1$ and $\Lambda(x^{n-1}\tilde q)=1$.
+Put $Q_{n-1}(z)=z^{n-1}\tilde q(1/z)$ and let $P_{n-1}$ be the Taylor polynomial of degree $n-1$ of $Q_{n-1}f$.
+By the remark before Lemma~\ref{le:hankel}, the coefficient of $z^{n+i}$ in $Q_{n-1}f$ is $\Lambda(x^i\tilde q)$.
+So $Q_{n-1}f-P_{n-1}=z^{2n-1}+O(z^{2n})$, and $(P_{n-1},Q_{n-1})$ is a homogeneous solution at $n-1$.
+The polynomial $Q_{n-1}P_n-P_{n-1}Q_n=Q_n(Q_{n-1}f-P_{n-1})-Q_{n-1}(Q_nf-P_n)$ has degree at most $2n-1$ and equals $z^{2n-1}+O(z^{2n})$, since $Q_n(0)=1$.
+Hence
+\begin{equation}\label{k:eq-hcross}
+Q_{n-1}P_n-P_{n-1}Q_n=z^{2n-1}.
+\end{equation}
+
+\emph{The denominators.}
+The coefficients of $Q_{n-1}$ have Euclidean norm at most $\|\mathcal H_n^{-1}\|_{\mathrm{op}}$, so $\|Q_{n-1}\|\le\sqrt n\,\|\mathcal H_n^{-1}\|_{\mathrm{op}}$.
+Fix $0<\rho<1$ with no pole of $f$ on $|z|=\rho$.
+Let $b_\rho$ be the polynomial with $b_\rho(0)=1$ whose zeros are the poles of $f$ in $|z|<\rho$, and put $a_\rho=b_\rho f$.
+For $n\ge\deg b_\rho$ the polynomial $q^0(x)=x^nb_\rho(1/x)$ is monic of degree $n$, and $\Lambda(x^iq^0)$ is the coefficient of $z^{n+1+i}$ in $a_\rho$, of modulus at most $\|a_\rho\|_\rho\rho^{-2n}$ for $i<n$.
+The coefficient vector of $q_n-q^0$, of degree less than $n$, is $-\mathcal H_n^{-1}(\Lambda(x^iq^0))_{i<n}$.
+Hence $\|Q_n\|\le\|b_\rho\|+n\|\mathcal H_n^{-1}\|_{\mathrm{op}}\|a_\rho\|_\rho\rho^{-2n}$.
+As $\rho$ can be taken close to one, $\limsup_{n\in\mathcal N}\|Q_j\|^{1/n}\le1$ for $j=n-1,n$.
+
+\emph{The errors.}
+Put $E_j=a_\rho Q_j-b_\rho P_j$.
+For $j\ge\deg b_\rho$ the polynomial $b_\rho P_j$ is the Taylor polynomial of degree $j+\deg b_\rho$ of $a_\rho Q_j$.
+Cauchy's estimates and the maximum principle for $E_j/z^{2j+1}$ give
+\begin{equation}\label{k:eq-hE}
+|E_j(z)|\le(j+\deg b_\rho+2)\|a_\rho\|_\rho\|Q_j\|\,(|z|/\rho)^{2j+1}\qquad(|z|\le\rho).
+\end{equation}
+
+\emph{Pairs.}
+Let $0<|z|\le r<\rho$ and suppose that both chordal errors at $z$ exceed $\eta$.
+As in Step~2 of the proof of Theorem~\ref{th:G}, $|(P_j,Q_j)(z)|\le C_\rho\eta^{-1}|E_j(z)|$ with $C_\rho=1/\min_{|z|\le\rho}|(a_\rho,b_\rho)|$.
+By~\eqref{k:eq-hcross}, $|z|^{2n-1}\le|(P_{n-1},Q_{n-1})(z)||(P_n,Q_n)(z)|$.
+With~\eqref{k:eq-hE} this gives $\eta^2\le e^{o(n)}C_\rho^2r^{2n+1}\rho^{-4n}$.
+Both errors vanish at $z=0$.
+Letting $\rho$ tend to one proves~\eqref{k:eq-hpair}.
+
+\emph{Capacity.}
+Fix $0<r<r'<\rho<1$.
+By Jensen's formula on the unit circle and $Q_n(0)=1$, the number $m_n$ of zeros of $Q_n$ in $|z|\le r'$ satisfies $m_n\log(1/r')\le\log\|Q_n\|=o(n)$.
+Divide $Q_n$ by the Blaschke product of these zeros to obtain $\mathcal U_n$, analytic on a neighborhood of $|z|\le1$, zero-free on $|z|\le r'$, with $|\mathcal U_n|=|Q_n|$ on $|z|=1$ and $|\mathcal U_n(0)|\ge1$.
+Harnack's inequality for the nonnegative harmonic function $\log(\|\mathcal U_n\|/|\mathcal U_n|)$ on $|z|<r'$ gives $|\mathcal U_n|\ge e^{-o(n)}$ on $|z|\le r$.
+Each Blaschke factor has modulus at least $|z-u|/2$ there.
+So $|b_\rho Q_n|\ge e^{-o(n)}|\Pi_n|$ on $|z|\le r$, where $\Pi_n=b_\rho\prod(z-u)$ over the zeros $u$ of $Q_n$ in $|z|\le r'$.
+The polynomial $\Pi_n$ has degree $o(n)$ and the leading coefficient of $b_\rho$.
+By~\eqref{k:eq-hE}, for $\epsilon>0$ the set of $|z|\le r$ where $f$ or $R_n$ has a pole or $|f-R_n|\ge\epsilon$ lies in $\{|\Pi_n|\le\epsilon^{-1}e^{o(n)}(r/\rho)^{2n}\}$.
+If this set had capacity at least $\beta>0$ for infinitely many $n\in\mathcal N$, Lemma~\ref{le:cap}(c) and $\|\Pi_n\|\ge|\mathrm{lead}(b_\rho)|$ would give $\epsilon^{-1}e^{o(n)}(r/\rho)^{2n}\ge e^{-o(n)}|\mathrm{lead}(b_\rho)|$, which is false.
 \end{proof}
 
 \begin{theorem}\label{th:G1}
@@ -504,6 +859,88 @@ He remarked there that he believed the result holds for all entire functions.
 Theorem~\ref{th:G1} proves this, and extends it to functions meromorphic in the plane in the chordal metric.
 As Lubinsky also remarks, a uniform minimum over pairs does not imply that either fixed sequence of members converges.
 Theorem~\ref{th:G1} concerns neither the finite list of fixed subsequences in Lubinsky's Conjecture 3.9 nor the single locally uniform subsequence in his Conjecture 3.11~\cite{Lubinsky18}.
+The finite list fails by Theorem~\ref{th:finite} below.
+For the single subsequence we prove a reduction and a growth condition.
+
+\begin{proposition}\label{k:pr-plane}
+Let $f$ be meromorphic in $\C$ and regular at zero.
+\begin{enumerate}
+\item[(a)] A diagonal subsequence converges to $f$ locally uniformly on $\C$ off the poles of $f$ if and only if, for every compact set $K$ of regular points of $f$, infinitely many entries $[n/n]_f$ have no pole in $K$.
+The convergence is then faster than every geometric rate on every such $K$.
+\item[(b)] Suppose that $f$ has finitely many poles, let $b$ be a polynomial with $b(0)=1$ whose zeros are these poles with their multiplicities, and put $a=bf$.
+If
+\[
+\liminf_{Y\to\infty}Y^{-3}\log^+\max_{|z|=e^Y}|a(z)|=0,
+\]
+then the condition of (a) holds.
+\end{enumerate}
+\end{proposition}
+
+Lubinsky proved that a subsequence converges uniformly on compact subsets of the plane off the poles if the errors $E_{nn}$ of best rational approximation of type $(n,n)$ on a disk about zero satisfy $\limsup E_{nn}^{1/n^2}<1$~\cite{Lubinsky96,LubinskyBGW}.
+For entire $f$ this holds if $\limsup|a_n|^{1/n^2}<1$ for the Taylor coefficients $a_n$.
+That coefficient condition gives $\log\max_{|z|=e^Y}|f|=O(Y^2)$, so it is covered by (b).
+Part (b) also covers, for instance, $a_n=e^{-n^{7/4}}$, for which $\log\max_{|z|=e^Y}|f|=O(Y^{7/3})$ while $|a_n|^{1/n^2}\to1$.
+We do not know whether (b) contains his condition on $E_{nn}$.
+The proof of (b) uses the angular estimate~\eqref{k:eq-kernel} of Subsection~\ref{k:su-K} below on expanding circles, and no normality.
+
+\begin{proof}
+(a) If a subsequence converges locally uniformly off the poles, then on each compact set $K$ of regular points its entries are eventually bounded, so they have no pole in $K$.
+Conversely, let $K_1\subset K_2\subset\cdots$ be compact sets of regular points, each in the interior of the next, whose union is the set of regular points.
+Choose increasing indices $n_\nu$ such that $[n_\nu/n_\nu]_f$ has no pole in $K_{\nu+1}$.
+Fix $K=K_\mu$, and let $\delta>0$ be the distance from $K_\mu$ to the complement of $K_{\mu+1}$.
+For $\nu\ge\mu$ every pole of $[n_\nu/n_\nu]_f$ has distance at least $\delta$ from $K$.
+Choose $x>0$ with $K\subset\{|z|<e^x\}$, and $Y>x$ with no pole of $f$ on $|z|=e^Y$.
+Let $b_Y$ be the polynomial with $b_Y(0)=1$ whose zeros are the poles of $f$ in $|z|<e^Y$, and $a_Y=b_Yf$.
+Let $(\tilde P,\tilde Q)$ be the reduced pair at index $i=n_\nu$, of type $d$, with $\|\tilde Q\|_1=1$.
+By Lemma~\ref{le:reduced}(b) the contact is at least $i+d+1$, so for $i\ge\deg b_Y$ the polynomial $b_Y\tilde P$ is the Taylor polynomial of degree $i+d$ of $a_Y\tilde Q$.
+On $|z|=e^Y$ we have $|\tilde Q|\le e^{dY}$.
+Cauchy's estimates and the maximum principle for $(a_Y\tilde Q-b_Y\tilde P)/z^{i+d+1}$ give, on $|z|\le e^x$,
+\[
+|a_Y\tilde Q-b_Y\tilde P|\le(i+d+2)\|a_Y\|_{e^Y}e^{-(i+1)Y+(i+d+1)x}.
+\]
+Writing $\tilde Q=c\prod(z-w)$ with $|c|\prod(1+|w|)\ge1$, we get $|\tilde Q|\ge\kappa^d$ on $K$, where $\kappa>0$ is the infimum of $|z-w|/(1+|w|)$ over $z\in K$ and $\operatorname{dist}(w,K)\ge\delta$.
+Since $d\le i$, on $K$
+\[
+|f-[i/i]_f|\le\frac{(2i+2)\|a_Y\|_{e^Y}}{\min_K|b_Y|}\exp\bigl(-(i+1)(Y-2x-\log(1/\kappa))\bigr).
+\]
+As $Y$ is arbitrary, the convergence on $K$ is faster than every geometric rate.
+
+(b) We may assume $f$ not rational.
+Suppose the condition of (a) fails.
+Then there are a compact set $K$ of regular points and $i_0\ge m=\deg b$ such that $[i/i]_f$ has a pole in $K$ for every $i>i_0$.
+Take homogeneous solutions $(P_i,Q_i)$ with $\|Q_i\|_1=1$ and put $E_i=aQ_i-bP_i$.
+For $i\ge m$, $bP_i$ is the degree-$2i$ Taylor truncation of $aQ_i$, and has degree at most $i+m$, so $E_i\ne0$ vanishes to order at least $2i+1$, and for $0\le x<Y$
+\begin{equation}\label{k:eq-planeE}
+\log\|E_i\|_{e^x}\le\log\|a\|_{e^Y}+iY+(2i+1)(x-Y)+\log(2i+2).
+\end{equation}
+Fix $x_0\ge1$ with $K\subset\{|z|<e^{x_0}\}$, let $x\ge x_0$ and $R=e^x$.
+Put $M_i=M_R\log|Q_i|$, $S_i=\log\|E_iQ_i\|_R-2M_i$ and $u_i=\sup_{|z|=R}|\log|Q_i(z)|-M_i|$, for each $i$ and $R$ off the finitely many radii of zeros of $Q_i$.
+Expanding gives $E_iQ_{i+1}-E_{i+1}Q_i=bz^{2i+1}W_{i,i+1}$.
+Let $w\in K$ be a pole of $[i+1/i+1]_f$, so $Q_{i+1}(w)=0$ and $w\ne0$.
+Since $E_{i+1}Q_i$ vanishes to order at least $2i+3$, $|E_{i+1}Q_i(w)|\le(|w|/R)^{2i+3}\|E_{i+1}Q_i\|_R$, and evaluating the identity at $w$ bounds $|W_{i,i+1}|$.
+This gives $\|E_iQ_{i+1}\|_R\le(1+\|b\|_R/\min_K|b|)\|E_{i+1}Q_i\|_R$.
+Using $\max_{|z|=R}|Q_i/Q_{i+1}|$ twice, first to compare $\|E_iQ_i\|_R$ with $\|E_iQ_{i+1}\|_R$ and then to compare $\|E_{i+1}Q_i\|_R$ with $\|E_{i+1}Q_{i+1}\|_R$, and subtracting the logarithmic means, we get
+\[
+S_i-S_{i+1}\le C+mx+2(u_i+u_{i+1}),
+\]
+with $C$ independent of $i$ and $x$.
+By~\eqref{k:eq-kernel} below, each nonzero root of $Q_i$ contributes to $u_i$ an amount whose integral over $x\in\R$ is at most $\pi^2/3$, so $\int_\R u_i\,dx\le\pi^2i/3$.
+At the first endpoint, a nonzero Taylor coefficient of $E_{i_0}Q_{i_0}$ and $M_{i_0}\le i_0x$ give $S_{i_0}\ge-C(1+x)$.
+At the last endpoint, Jensen's formula gives $M_N\ge-N\log2$, and $\|Q_N\|_R\le e^{Nx}$, so~\eqref{k:eq-planeE} gives $S_N\le\log\|a\|_{e^Y}-NY+(3N+1)x+O(N)$ for $x<Y$.
+Summing from $i_0$ to $N$,
+\[
+NY\le\log\|a\|_{e^Y}+(3N+1)x+N(C+mx)+C(1+x)+O(N)+4\sum_{i\le N}u_i .
+\]
+Fix $c>0$ with $(m+4)c<1/4$ and average over $x\in[cY/2,cY]$.
+For large $N$ and $Y$ this gives
+\[
+NY/2\le\log\|a\|_{e^Y}+O(N+Y)+O_c(N^2/Y).
+\]
+Let $Y\to\infty$ along values with $A_Y=1+\log^+\|a\|_{e^Y}/Y=o(Y^2)$, and put $N=\lceil Y\sqrt{A_Y}\rceil$.
+Then $A_Y=o(N)$, $N=o(Y^2)$ and $N\to\infty$, so the right side is $o(NY)$, a contradiction.
+\end{proof}
+
+Part (a) isolates what remains of Lubinsky's Conjecture~3.11: to exclude, or to construct, a compact set of regular points that contains a pole of every late entry.
 
 \subsection{Two subsequences for the counterexample}\label{k:su-H}
 
@@ -583,6 +1020,457 @@ The odd case is the same.
 By contrast, one fixed subsequence cannot work pointwise on all of $\DD$, nor even almost everywhere.
 If $[n_\nu/n_\nu]_f\to f$ almost everywhere on the compact set $K$ of Theorem~\ref{th:C}, then the indicator functions of the sets where the error exceeds one tend to zero almost everywhere on $K$.
 By dominated convergence these sets would have area tending to zero, contrary to Theorem~\ref{th:C}.
+
+\subsection{Uniform convergence near the origin}\label{k:su-unif}
+
+Lubinsky's Problem~8.1(I) asks whether every function analytic in $\DD$ has one diagonal subsequence that converges uniformly on some neighborhood of zero, and whether the radius can be chosen independently of the function~\cite{Lubinsky03}.
+We give two sufficient conditions.
+The first bounds the number of poles near zero on average over the indices.
+The second is a class of lacunary series, for which the radius is also universal.
+
+The first condition rests on an estimate for meromorphic functions on an annulus that omit three values often.
+We write $\operatorname{osc}$ for the supremum minus the infimum of a real function on a circle.
+Constants $C$ and $c$ in the next proof are absolute and may change at each occurrence.
+
+\begin{lemma}\label{k:le-annulus}
+Let $F$ be nonconstant and meromorphic on $1/4<|z|<8$, with at most $m$ preimages of $0$, $1$ and $\infty$ there in total, counted with multiplicity.
+Suppose that on every circle $|z|=r$, $1\le r\le2$, that avoids these preimages, $\min|F|\le2$ and $\max|F|\ge1/2$.
+Then
+\begin{equation}\label{k:eq-annulus}
+\int_1^2\sup_{|z|=r}\bigl|\log|F(z)|\bigr|\,dr\le C(1+m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+\lambda(w)=\frac{(1+|w|^{1/2})^{1/4}(1+|w-1|^{1/2})^{1/4}}{|w|^{3/4}|w-1|^{3/4}} .
+\]
+Off $0$ and $1$ we have $\Delta\log(1+|w|^{1/2})=|w|^{-3/2}/(4(1+|w|^{1/2})^2)$, and the same for $w-1$, while $\log|w|$ and $\log|w-1|$ are harmonic.
+Near $0$ and $1$ both $\Delta\log\lambda$ and $\lambda^2$ have the order of the distance to the power $-3/2$, and at infinity both have order $|w|^{-5/2}$.
+By positivity and compactness elsewhere, $\Delta\log\lambda\ge c\lambda^2$ and $\lambda(w)\ge c/(1+|w|^2)$.
+
+Put $\phi=\log(\lambda(F)|F'|)$, computed in the reciprocal chart at poles, where the density becomes $\lambda(1/w)/|w|^2$, of order $|w|^{-3/4}$ at $w=0$.
+Away from critical points and preimages of $0,1,\infty$ we get $\Delta\phi\ge ce^{2\phi}$.
+At a preimage of local degree $d$ of one of the three values, $\phi=(d/4-1)\log|z-z_0|+O(1)$.
+At other critical points the coefficient of $\log|z-z_0|$ is positive.
+So $v=\max(\phi,0)$ satisfies, in the sense of distributions,
+\[
+\Delta v\ge c\,\mathbf1_{\{\phi>0\}}e^{2\phi}-2\pi\sum_{F(z)\in\{0,1,\infty\}}\delta_z ,
+\]
+with one atom of mass at most $2\pi$ at each such point.
+Indeed, at a point with negative coefficient $v=\phi$ nearby and the atom is $2\pi(d/4-1)\ge-2\pi$, at a positive coefficient $v=0$ nearby, and at coefficient zero $v$ is bounded and has no negative atom.
+The local powers show that $e^{2\phi}$ is integrable.
+
+Let $0\le\psi\le1$ be a smooth function supported in $1/4<|z|<8$ and equal to one on $1/2\le|z|\le4$, so that $|\Delta\psi^4|\le C\psi^2$.
+Testing against $\psi^4$ and using $v\le e^\phi$ where $\phi>0$,
+\[
+c\int_{\{\phi>0\}}\psi^4e^{2\phi}-2\pi m\le\int v\,\Delta\psi^4\le C\int_{\{\phi>0\}}\psi^2e^\phi\le\frac c2\int_{\{\phi>0\}}\psi^4e^{2\phi}+C.
+\]
+We have $e^{\phi}\le1$ elsewhere and $e^\phi\ge cF^\#$, with $F^\#=|F'|/(1+|F|^2)$.
+So the integral of $(F^\#)^2$ over $1/2<|z|<4$ is at most $C(1+m)$.
+
+Let $D=\{1/2<|z|<4\}$ and $U=\frac12\log(1+|F|^2)$.
+Then $\Delta U/(2\pi)=\alpha-\beta$ on $D$, where $\alpha=(F^\#)^2dA/\pi$ and $\beta$ is the divisor of poles.
+For a positive measure $\gamma$ on $D$ put $p_\gamma(z)=\int_D\log(8/|z-w|)\,d\gamma(w)$, which is nonnegative on $D$.
+The function $h=U+p_\alpha-p_\beta$ is harmonic on $D$.
+Since $U,p_\alpha\ge0$ and $\beta(D)\le m$, the mean value property on disks of radius $1/4$ gives $h\ge-Cm$ on $3/4<|z|<3$.
+For $1\le r\le2$ we have $\sup_{|z|=r}p_\gamma\le\int_D\log(8/|r-|w||)\,d\gamma(w)$, so $\int_1^2\sup_{|z|=r}p_\gamma\,dr\le C\gamma(D)$.
+Choose an admissible radius on which $\sup p_\alpha\le C(1+m)$, and on it a point with $|F|\le2$.
+There $h\le U+p_\alpha\le C(1+m)$.
+Harnack's inequality for $h+Cm+1>0$ along a fixed chain of disks in $3/4<|z|<3$ gives $h\le C(1+m)$ on $1\le|z|\le2$.
+As $\log^+|F|\le U\le h+p_\beta$, the integral of $\sup_{|z|=r}\log^+|F|$ over $[1,2]$ is at most $C(1+m)$.
+The same argument for $1/F$, which has the same spherical derivative and satisfies $\min|1/F|\le2$ on the admissible circles, completes the proof.
+\end{proof}
+
+\begin{theorem}\label{th:cesaro}
+Let $f$ be analytic at zero.
+For a fixed closed disk about zero of positive radius, let $p_i$ be the number of poles of $[i/i]_f$ in it, counted with multiplicity.
+If
+\begin{equation}\label{k:eq-cesaro}
+\liminf_{N\to\infty}\frac1N\sum_{i=1}^Np_i<\infty,
+\end{equation}
+then a subsequence of entries with normalized full contact converges to $f$ uniformly on some disk about zero.
+\end{theorem}
+
+So a function with no uniformly convergent subsequence near zero must have Ces\`aro means of its pole counts tending to infinity in every disk about zero.
+The proof shows that it must also have a pole in every disk about zero at every late index.
+Gonchar's theorem~\cite{Gonchar82} and Proposition~\ref{k:pr-I} start from the absence or the scarcity of poles.
+Here the poles may be present at every index, and the gaps between distinct entries are not restricted.
+
+\begin{proof}
+By the normalization $f$ is analytic on a neighborhood of $|z|\le1$, and the counting disk is $|z|\le s_0$ with $s_0\le1/2$, since shrinking the disk only lowers the counts.
+If $f$ is rational, Lemma~\ref{le:reduced}(b) gives the conclusion.
+Otherwise list the distinct entries by increasing reduced degree $d$, and write each in lowest terms as $P_d/Q_d$ with $Q_d(0)=1$.
+
+\emph{Step 1. Consecutive entries.}
+Let $d<e$ be consecutive degrees in the list.
+An entry of degree $d$ and exact order of contact $k$ is, by Lemma~\ref{le:reduced}(b), the diagonal entry exactly at the indices $d\le i\le k-d-1$.
+These blocks of indices partition the indices, so $e=k-d$.
+Hence
+\begin{equation}\label{k:eq-cons}
+Q_df-P_d=z^{d+e}H_d,\quad H_d(0)\ne0,\qquad Q_dP_e-P_dQ_e=c_{de}z^{d+e},\quad c_{de}=H_d(0),
+\end{equation}
+since the cross-difference has degree at most $d+e$ and vanishes to order $d+e$ with that leading coefficient.
+As in Lemma~\ref{k:le-cross}(1), $\|H_d\|\le(d+2)\|f\|\|Q_d\|$.
+If $k$ is the successor of $e$, then~\eqref{k:eq-cons} gives
+\begin{equation}\label{k:eq-consid}
+H_dQ_e-z^{k-d}H_eQ_d=c_{de}.
+\end{equation}
+The entry of degree $d$ is the entry at every index of its block, so $p_d$ is the number of zeros of $Q_d$ in $|z|\le s_0$.
+
+\emph{Step 2. Angular comparison.}
+Fix $0<s<\min(1/4,s_0/8)$.
+We show that for every listed degree $D$,
+\begin{equation}\label{k:eq-angsum}
+\sum_{d<e\le D}\int_1^2\operatorname{osc}_{|z|=rs}\log|Q_d/Q_e|\,dr\le C\Bigl(D+\sum_{i\le D}p_i\Bigr),
+\end{equation}
+the sum running over consecutive listed degrees.
+For one root $\xi$ the oscillation of $\log|z-\xi|$ on $|z|=rs$ is $\log((r+v)/|r-v|)$ with $v=|\xi|/s$, whose integral over $r\in[1,2]$ is bounded by an absolute constant.
+Let $d<e$ be consecutive and put $M=1+\max(p_d,p_e)$.
+If $d<2M$, summing over the at most $d+e<4M+(e-d)$ roots of $Q_dQ_e$ bounds the term of $d$ by $C(M+e-d)$.
+
+Let $d\ge2M$.
+Choose $u$ in $I_d=[d-2M+1,d-M]\cap\mathbb Z$ with $p_u$ minimal, let $l$ be the reduced degree of the entry at index $u$, and $l'$ the next listed degree.
+Then $l\le u<l'\le d$, $p_l=p_u$, $d-l\ge M$ and $d-l'<2M$.
+For $j\in\{d,e\}$ the polynomial $W_{lj}=(Q_lP_j-P_lQ_j)/z^{l+l'}$ is nonzero of degree at most $j-l'$, by~\eqref{k:eq-cons}.
+Put $A=W_{ld}Q_e$ and $B=W_{le}Q_d$.
+Multiplying out,
+\[
+B-A=c_{de}\,z^{d+e-l-l'}Q_l .
+\]
+In $|z|\le s_0$ the polynomial $A$ has at most $d-l'+p_e$ zeros and $B$ at most $e-l'+p_d$, while $B-A$ has at least $d+e-l-l'$, which is larger than both since $d-l\ge M>\max(p_d,p_e)$.
+By Rouch\'e's theorem neither $|A|>|B|$ nor $|B|>|A|$ holds on a whole circle $|z|=rs$, $1\le r\le2$, that avoids their zeros.
+The ratio $A/B$ is not constant, since otherwise $B-A$ would have as many zeros as $A$ or $B$.
+On $s/4<|z|<8s$ its preimages of $0$, $\infty$ and $1$ are among the zeros of $A$, of $B$ and of $Q_l$, at most $(d-l')+(e-l')+p_d+p_e+p_u$ in total, since the power of $z$ lies outside the annulus.
+Lemma~\ref{k:le-annulus} applied to $A(sz)/B(sz)$, and the root bound for the $(d-l')+(e-l')$ roots of $W_{ld}W_{le}$, bound the term of $d$ by $C(M+e-d+\min_{I_d}p_i)$.
+
+The gaps $e-d$ add up to at most $D$, and the numbers $M$ add up to at most $D+2\sum_{i\le D}p_i$.
+For an integer $a\ge1$ decompose $\{i\le D:\ p_i\ge a\}$ into maximal intervals of integers.
+If $\min_{I_d}p_i\ge a$, then $I_d$ lies in one of them, say $[b',c']$, so $M\le c'-b'+1$ and $b'\le d\le c'+(c'-b'+1)$.
+So each interval serves at most twice its length of degrees $d$.
+Summing over the intervals and over $a$ bounds the sum of the minima by $2\sum_{i\le D}p_i$, which proves~\eqref{k:eq-angsum}.
+
+\emph{Step 3. A pole in every small disk.}
+Suppose that no diagonal subsequence converges uniformly on a disk about zero.
+If infinitely many listed $Q_d$ had no zero in $|z|\le u$, with $0<u<1$, then on $|z|\le v<u/2$ each root $\xi$ would satisfy $|z-\xi|\ge(1+|\xi|)u/(2+2u)$.
+With $\|Q_d\|\le\prod(1+|\xi|)$ this gives $|f-P_d/Q_d|\le(d+2)\|f\|v^{d+e}((2+2u)/u)^d$, which tends to zero for small fixed $v$.
+So for every $u>0$, every late listed $Q_e$ has a zero in $|z|<u$.
+
+\emph{Step 4. Telescoping.}
+For $R=rs$ with $1\le r\le2$ put $m_d=M_R\log|Q_d|$ and $S_d=\log\|H_dQ_d\|_R-2m_d$.
+Let $d<e<k$ be consecutive and late.
+At a zero $\xi$ of $Q_e$ with $|\xi|<s$, identity~\eqref{k:eq-consid} gives $|c_{de}|\le|\xi|^{k-d}|H_eQ_d(\xi)|\le R^{k-d}\|H_eQ_d\|_R$.
+Hence $\|H_dQ_e\|_R\le2R^{k-d}\|H_eQ_d\|_R$.
+Multiplying twice by $\max_{|z|=R}|Q_d/Q_e|$ and subtracting the means gives, for almost every $r$,
+\begin{equation}\label{k:eq-telescope}
+S_d-S_e+(k-d)\log(1/R)\le\log2+2\operatorname{osc}_{|z|=R}\log|Q_d/Q_e| .
+\end{equation}
+For any listed $D$, Jensen's formula gives $\log\|Q_D\|_R-m_D\le D\log2$ and $\log\|Q_D\|-m_D\le D\log(2/R)$, so $S_D\le D\log(4/R)+\log((D+2)\|f\|)$.
+
+By~\eqref{k:eq-cesaro} there are $C_0$ and arbitrarily large $N$ with $\sum_{i\le N}p_i\le C_0N$.
+Let $D$ be the reduced degree of the entry at index $N$ and $D'$ the next listed degree, so $D\le N<D'$.
+Fix a late listed degree $d_0$ with successor $d_1$ and sum~\eqref{k:eq-telescope} over consecutive triples from $d_0$ to $D'$.
+The numbers $k-d$ add up to $D+D'-d_0-d_1$.
+Integrating over $r\in[1,2]$ and using~\eqref{k:eq-angsum},
+\[
+(D+D'-d_0-d_1)\log\frac1{2s}\le D\log\frac4s+C(D+C_0N)+O_{s,d_0,f}(\log N).
+\]
+Since $D'>N$ and $D\le N$, dividing by $N$ and letting $N\to\infty$ gives $\log(1/(2s))\le\log8+C(1+C_0)$.
+This fails for small $s$.
+By Lemma~\ref{le:reduced}(b) the subsequence may consist of entries with normalized full contact.
+\end{proof}
+
+The second condition is a class of lacunary series.
+Write $\mathcal L$ for the set of functions $f(z)=\alpha+\sum_{j\ge0}a_jz^{2^j}$ with complex coefficients, analytic in $\DD$, and $c_i=[z^i]f$.
+The proof rests on an exact identity that reflects a fixed Pad\'e pair across a gap of the series.
+
+\begin{theorem}\label{th:dyadic}
+Let $f\in\mathcal L$.
+\begin{enumerate}
+\item[(a)] There are two diagonal subsequences and two open sets covering $\DD$ such that each subsequence converges to $f$ locally uniformly on its open set.
+\item[(b)] For every $s<1/2$ one diagonal subsequence converges to $f$ uniformly on $|z|\le s$.
+\end{enumerate}
+\end{theorem}
+
+By scaling, for such a series analytic in $|z|<\varrho$ part (b) holds for every $s<\varrho/2$.
+So in the class $\mathcal L$ both parts of Lubinsky's Problem~8.1(I) have positive answers, with the radius $s$ independent of the function.
+No restriction is placed on the size of the coefficients.
+
+\begin{proof}
+Adding a constant replaces each pair $(P,Q)$ by $(P+\alpha Q,Q)$ and changes no error, so we take $\alpha=0$.
+If $f$ is rational, Lemma~\ref{le:reduced}(b) gives both assertions.
+Assume that $f$ is not rational.
+
+\emph{The reflection.}
+Let $(P,Q)$ be a homogeneous solution at a fixed index $k$.
+Let $L=2^j>2k+1$, let $g$ be the sum of the terms of $f$ of degree less than $L$, and put $u=a_jz^L$.
+Then $\deg g\le L/2$ and $f-g-u=O(z^{2L})$.
+Define polynomials $P^*,Q^*$ by
+\[
+z^{2k+1}Q^*=(g-u)Q-P,\qquad z^{2k+1}P^*=g^2Q-(g+u)P .
+\]
+The right sides vanish to order $2k+1$, because $Qf-P=O(z^{2k+1})$, $g(f-g)=O(z^{L+1})$ and $L\ge2k+2$.
+They have degree at most $L+k$, so $P^*$ and $Q^*$ have degree at most $n=L-k-1$.
+Multiplying out,
+\[
+z^{2k+1}(fQ^*-P^*)=-u^2Q+(f-g-u)\bigl((g-u)Q-P\bigr)=O(z^{2L}),
+\]
+and $2L-2k-1=2n+1$.
+So $(P^*,Q^*)$ is a homogeneous solution at $n$ whenever it is not zero.
+As $j\to\infty$ we have $g\to f$ and $u\to0$ locally uniformly on $\DD$.
+Dividing by $z^{2k+1}$ with the maximum principle on slightly larger circles, $Q^*\to V$ and $P^*\to fV$ locally uniformly, where $V=(fQ-P)/z^{2k+1}$ is analytic on $\DD$ and not identically zero.
+Hence the entries $[n/n]_f=P^*/Q^*$ at $n=2^j-k-1$ converge to $f$ locally uniformly on $\{V\ne0\}$.
+
+(a) Let $b$ be the first exponent with $c_b=[z^b]f\ne0$, a power of two, and $c_{2b}=[z^{2b}]f$.
+The pair $(0,z^{b-1})$ at index $b-1$ has $V_1=f/z^b$, which is nonzero at $0$ and at every point where $f\ne0$.
+The pair $(c_bz^b,1-(c_{2b}/c_b)z^b)$ at index $b$ is a homogeneous solution, since the exponents of $f$ up to $3b$ are $b$ and $2b$.
+At a zero $w\ne0$ of $f$ its function $V_2$ satisfies $w^{2b+1}V_2(w)=-c_bw^b\ne0$.
+So $\{V_1\ne0\}$ and $\{V_2\ne0\}$ cover $\DD$.
+
+(b) Fix $s<1/2$ and $2s<\varrho<1$.
+Since $|c_i|\varrho^i\to0$, there is a power of two $h$ maximizing $|c_h|\varrho^h$.
+Let $g=\sum_{i<h}c_iz^i$, $u=c_hz^h$ and $T=(f-g-u)/z^{2h}$.
+The pair $Q=(g-u)/z$, $P=g^2/z$ at index $h-1$ satisfies
+\[
+\frac{fQ-P}{z^{2h-1}}=V=-c_h^2+T(g-u),
+\]
+by multiplication.
+Put $x=s/\varrho<1/2$.
+The exponents in $T$ are multiples of $2h$, so $|T|\le|c_h|\varrho^{-h}/(1-x^{2h})$ on $|z|\le s$, and $|g-u|\le|c_h|\varrho^h\sum_{i=1}^hx^i$.
+Hence
+\[
+|T(g-u)|\le|c_h|^2\frac{x}{(1-x)(1+x^h)}<|c_h|^2,
+\]
+so $V$ has no zero on $|z|\le s$.
+The reflection with this fixed pair gives uniform convergence on $|z|\le s$.
+\end{proof}
+
+\subsection{No finite list of subsequences}\label{k:su-finite}
+
+After his observation recalled before Theorem~\ref{th:H}, Baker conjectured that finitely many subsequences always suffice~\cite{Baker05}.
+His formulation, as reproduced in~\cite{LubinskyPatchwork}, concerns functions analytic on the closed unit disk except for finitely many poles in its interior, with chordal convergence at every point of the closed disk.
+Lubinsky's Conjecture~3.9 in~\cite{Lubinsky18} states it on the open disk: if $f$ is analytic in $\DD$ except for finitely many poles, none at zero, then there are finitely many subsequences of the diagonal such that at every regular point of $\DD$ one of them converges to $f$.
+The next theorem shows that this open-disk form fails, already for functions analytic in $\DD$.
+It does not address Baker's closed-disk form.
+
+\begin{theorem}\label{th:finite}
+For every $p\in\{0,1,2,\dots\}\cup\{\infty\}$ there are a function $f_p$, meromorphic in $\DD$ and regular at zero, with exactly $p$ poles in $\DD$, all simple, and distinct regular points $z_1,z_2,\ldots$ of $\DD$ with the following property.
+For every integer $K\ge10$ and every sufficiently large $n$, at most one of the points $z_K,\dots,z_{2K}$ satisfies $|[n/n]_{f_p}(z_k)-f_p(z_k)|\le1$.
+Every index has normalized full contact.
+\end{theorem}
+
+\begin{corollary}\label{k:co-finite}
+For every finite list of subsequences of the diagonal Pad\'e approximants of $f_p$ there is a regular point of $\DD$ at which no member of the list converges to $f_p$.
+In particular Lubinsky's Conjecture~3.9 in~\cite{Lubinsky18} is false, also for functions analytic in $\DD$, and no bound on the length of the list in terms of the number of poles holds.
+\end{corollary}
+
+\begin{proof}
+Given a list of $d$ subsequences take $K\ge\max(10,d)$.
+A subsequence that converges at two of the points $z_K,\dots,z_{2K}$ would eventually have error at most one at both, which Theorem~\ref{th:finite} excludes.
+So each member of the list converges at no more than one of these $K+1>d$ points.
+\end{proof}
+
+The points $z_k$ tend to the unit circle, so there is no conflict with Theorems~\ref{th:F} and~\ref{th:G}.
+The construction gives no single point at which every subsequence fails, so it does not decide Problem~\ref{op:pointwise} of Section~\ref{se:open} below.
+
+The construction places a sequence of sites near the unit circle.
+At each site, blocks of the kind used in Theorem~\ref{th:C} are renewed on a dyadic schedule, so that among any $K+1$ fixed sites all but one carry, at each large degree, a block that the Taylor table sees only as a pole of high order.
+At such a site the Pad\'e value is computed exactly from the moments, and the pole jet is removed by a polynomial filter that is small on the rest of the support.
+The filter is controlled through the inverse moment kernel, which a random choice of small background masses keeps polynomially bounded at every degree and every site.
+The notation of this subsection is local to it.
+Integrals and transposes are bilinear, with no complex conjugation.
+
+\subsubsection*{The function}
+Work in $t=1/z$.
+A mass at $x$ means a term $1/(t-x)$ times that mass.
+For $k\ge1$ put
+\[
+\lambda_k=2^{k+12},\qquad h_k=2^{-\lambda_k},\qquad M_k=2^{2^k},\qquad r_k=\frac{h_k}{16M_k},\qquad\zeta_k=\frac{1+i2^{-k}}{1-i2^{-k}},
+\]
+\[
+b_k=(1-h_k)\zeta_k,\qquad a_k=(1+3r_k)\zeta_k,\qquad t_k=(1+r_k)\zeta_k,\qquad z_k=1/t_k .
+\]
+Let $\mathcal D_k=\{|x-b_k|\le h_k\}$, $\mathcal E_k=\{|x-b_k|\le h_k/4\}$ and $\mathcal E_0=\{|x|\le2^{-12}\}$.
+The $\mathcal D_k$ lie in the closed unit disk, and the points $t_k$ are distinct, outside it and not real.
+
+For each integer $s\ge1$ let $k=1+v_2(s)$, where $v_2(s)$ is the exponent of $2$ in $s$, and call $s$ an occurrence of the site $k$.
+Put $m=2^s$ and $L=2^{s+2^k}=M_km$, and define
+\begin{equation}\label{k:eq-fblock}
+\Phi_s(t)=(4r_k\zeta_k)^m\sum_{\ell=m}^L\binom{\ell-1}{m-1}\frac{(a_k-b_k)^{\ell-m}}{(t-b_k)^\ell},\qquad\Psi_s(t)=\Bigl(\frac{4r_k\zeta_k}{t-a_k}\Bigr)^m .
+\end{equation}
+The occurrences of the site $k$ are the integers congruent to $2^{k-1}$ modulo $2^k$, and the next one after $s$ is $s+2^k$, where the new $m$ equals the present $L$.
+As in Lemma~\ref{q:le-C-block}(b), $\Phi_s=O(t^{-m})$ and $\Phi_s-\Psi_s=O(t^{-L-1})$ at infinity, and $\Psi_s(t_k)=(-2)^m$.
+Since $|a_k-b_k|=h_k+3r_k$ and $4r_k/h_k=1/(4M_k)$, the argument of Lemma~\ref{q:le-C-block}(a) gives, for $|t-b_k|\ge h_k$,
+\begin{equation}\label{k:eq-fbound}
+(4r_k)^m\sum_{\ell=m}^L\binom{\ell-1}{m-1}\frac{|a_k-b_k|^{\ell-m}}{|t-b_k|^\ell}\le\theta^m,\qquad\theta=e^{19/16}/4<1 .
+\end{equation}
+On $|t-b_k|=h_k/4$ the same sum is at most $4^L\theta^m$.
+On either positively oriented circle about $b_k$ the measure $\Phi_s(x)\,dx/(2\pi i)$ has Cauchy transform $\Phi_s(t)$ outside the circle, by residues, and total variation at most the radius times the bound for $|\Phi_s|$ there.
+Unless said otherwise we use the circle of radius $h_k$.
+
+For the poles add the masses $2^{-j}$ at $u_j=1+2^{-j}$ for $1\le j\le p$, and for all $j\ge1$ if $p=\infty$.
+For the background, for integers $\ell\ge1$ and $j\ge0$ let $\xi_{\ell,j,d}$, $0\le d<\ell$, be the $\ell$ equally spaced points on $\partial\mathcal E_j$ starting in the positive real direction from its center.
+Put the mass $\beta_{\ell,j}y_{\ell,j,d}$ at $\xi_{\ell,j,d}$, with
+\[
+\beta_{\ell,j}=2^{-j-1}\ell^{-4},\qquad y_{\ell,j,d}\in[-1,1],
+\]
+counting coincident points as separate summands.
+The real numbers $y_{\ell,j,d}$ are chosen below.
+Let $\mu$ be the sum of the block measures, the pole masses and the background, and put
+\[
+f_p(z)=\int\frac{z\,d\mu(x)}{1-xz},\qquad f_p(1/t)=\int\frac{d\mu(x)}{t-x}.
+\]
+The total variation of $\mu$ is finite by~\eqref{k:eq-fbound} and $\sum_{\ell,j}\ell\beta_{\ell,j}<\infty$.
+The part of $\mu$ in $|x|\le1$ gives a function analytic in $\DD$.
+The pole masses give simple poles at $1/u_j$ with nonzero residues, and their sum converges locally uniformly off these poles in $\DD$, since $u_j\to1$.
+So $f_p$ has the asserted poles for every choice of the $y_{\ell,j,d}$, and $f_p(0)=0$.
+The points $t_k$ have positive distance from the support of $\mu$, so the $z_k$ are regular points.
+
+\subsubsection*{An exact formula for the approximant}
+For $n\ge1$ let $v(x)=(1,x,\dots,x^{n-1})^T$ and
+\[
+\mathbf G=\int vv^T\,d\mu,\qquad\mathbf H(t)=\int(t-x)vv^T\,d\mu,\qquad\mathbf c=\int v\,d\mu,
+\]
+and $\mathcal K_t(x,y)=v(x)^T\mathbf H(t)^{-1}v(y)$.
+We shall have $\det\mathbf G\ne0$ and $\det\mathbf H(t_k)\ne0$ for all $n$ and $k$.
+Then
+\begin{equation}\label{k:eq-fexact}
+[n/n]_{f_p}(1/t)=\mathbf c^T\mathbf H(t)^{-1}\mathbf c .
+\end{equation}
+Indeed, for a polynomial $\mathcal Q=v^T\mathbf d$ of degree less than $n$ put $\mathcal S(x)=1-(t-x)\mathcal Q(x)$ and $\mathbf w=\mathbf c-\mathbf H(t)\mathbf d=\int v\mathcal S\,d\mu$.
+Expanding both sides,
+\begin{equation}\label{k:eq-fresid}
+\int\frac{d\mu(x)}{t-x}-\mathbf c^T\mathbf H(t)^{-1}\mathbf c=\int\frac{\mathcal S(x)^2}{t-x}\,d\mu(x)-\mathbf w^T\mathbf H(t)^{-1}\mathbf w .
+\end{equation}
+With $\mathcal Q=\sum_{j<n}x^j/t^{j+1}$ we have $\mathcal S=(x/t)^n$, $\mathbf w=O(t^{-n})$ and $\mathbf H(t)^{-1}=O(t^{-1})$, so the left side is $O(t^{-2n-1})$.
+The denominator $\det\mathbf H(t)$ has leading term $t^n\det\mathbf G$, and the numerator $\mathbf c^T\operatorname{adj}\mathbf H(t)\,\mathbf c$ has degree at most $n-1$.
+After $t=1/z$ this is a normalized pair of type $(n,n)$ with contact of order $2n+1$, which proves~\eqref{k:eq-fexact} and normalized full contact.
+The identity~\eqref{k:eq-fresid} is algebraic.
+It uses only the values of $\mu$ on polynomials of degree at most $2n-1$ and on $1/(t-x)$ and $\mathcal S^2/(t-x)$.
+So it holds for every linear functional that agrees with $\mu$ on polynomials of degree at most $2n-1$, with its own value on $1/(t-x)$ on the left.
+Also $\mathcal S$ may be any polynomial of degree at most $n$ with $\mathcal S(t)=1$, since $\mathcal Q=(1-\mathcal S)/(t-x)$ is then a polynomial of degree less than $n$.
+
+\subsubsection*{The inverse kernel}
+We choose the $y_{\ell,j,d}$ so that $\det\mathbf G\ne0$, $\det\mathbf H(t_k)\ne0$, and for every $k\ge1$ and $n\ge1$
+\begin{equation}\label{k:eq-fkernel}
+|\mathcal K_{t_k}(x,y)|\le C_k(n+1)^{12}\omega_{n,k}(x)\omega_{n,k}(y)\qquad(|x|,|y|\le2),
+\end{equation}
+where $\omega_{n,k}=1$ on $\mathcal E_0\cup\mathcal E_k$ and $\omega_{n,k}=2^{13n}$ elsewhere, and $C_k$ does not depend on $n$.
+
+Let the $y_{\ell,j,d}$ be independent and uniformly distributed on $[-1,1]$.
+For $n\ge1$ let $\Xi=\det\mathbf G$ when $k=0$, and $\Xi=\det\mathbf H(t_k)$ when $k\ge1$.
+Select the $n$ variables $y_{n,0,d}$ and, if $k\ge1$, also the $n$ variables $y_{n,k,d}$, numbering the first group first.
+A selected variable at the node $\xi_i$ enters $\mathbf H(t_k)$ as $y_i\gamma_iv(\xi_i)v(\xi_i)^T$ with $\gamma_i=\beta_{n,j}(t_k-\xi_i)$, and $\mathbf G$ with $\gamma_i=\beta_{n,0}$.
+So $\Xi$ is affine in each selected variable.
+Write $\Xi_I$ for its mixed derivative in the distinct selected variables of $I$.
+The coefficient of the product of the first $n$ variables is $\det(\mathcal V)^2\prod_i\gamma_i\ne0$, where $\mathcal V$ is the Vandermonde matrix of the nodes on $\partial\mathcal E_0$, whatever the other variables are.
+Put $A=2^{k+10}(n+1)^6$ and require
+\begin{equation}\label{k:eq-fineq}
+|\Xi_i|\le A|\Xi|,\qquad|\Xi_{ij}|\le A|\Xi_i|,\qquad|\Xi_{\{1,\dots,l\}}|\le A|\Xi_{\{1,\dots,l-1\}}|\quad(1\le l\le n)
+\end{equation}
+for all distinct selected $i$, $j$.
+Each inequality compares an affine function $\alpha y+\beta$ of one selected variable with its slope, conditionally on all other variables.
+If $\alpha\ne0$, the set of $y\in[-1,1]$ with $|\alpha y+\beta|<|\alpha|/A$ has length at most $2/A$, and if $\alpha=0$ it is empty.
+So each inequality fails with probability at most $1/A$.
+There are at most $4n^2+3n$ inequalities for each $n$ and $k$, and
+\[
+\sum_{k\ge0}\sum_{n\ge1}\frac{4n^2+3n}{2^{k+10}(n+1)^6}<1 .
+\]
+Hence some choice satisfies all the inequalities~\eqref{k:eq-fineq} for all $n$ and $k$, and we fix it.
+The last group of inequalities and $\Xi_{\{1,\dots,n\}}\ne0$ give $\Xi\ne0$.
+
+To prove~\eqref{k:eq-fkernel}, let $k\ge1$ and $K_{ij}=\mathcal K_{t_k}(\xi_i,\xi_j)$ for selected nodes.
+Factoring out $\mathbf H(t_k)$ and using $\det(I+\mathcal U\mathcal W)=\det(I+\mathcal W\mathcal U)$ for one or two columns,
+\[
+\Xi_i/\Xi=\gamma_iK_{ii},\qquad\Xi_{ij}/\Xi=\gamma_i\gamma_j(K_{ii}K_{jj}-K_{ij}^2)\quad(i\ne j),
+\]
+where $\mathbf H(t_k)^{-1}$ is symmetric.
+By~\eqref{k:eq-fineq}, $|K_{ii}|\le A/|\gamma_i|$ and $|K_{ij}|^2\le2A^2/|\gamma_i\gamma_j|$.
+Since $|t_k-\xi_i|\ge|t_k|-1=r_k$, we have $|\gamma_i|\ge2^{-k-1}n^{-4}r_k$, so $|K_{ij}|\le C_k(n+1)^{10}$ for all selected $i,j$.
+In each variable $\mathcal K_{t_k}$ is a polynomial of degree less than $n$.
+On the scaled grid $\{\omega^d\}$ of $n$-th roots of unity the Lagrange polynomial at $\omega^d$ is $n^{-1}\sum_{l<n}(w/\omega^d)^l$, so the sum of the moduli of the basis polynomials is at most $n$ for $|w|\le1$ and at most $n2^{13n}$ for $|w|\le2^{13}$.
+Use the grid on $\partial\mathcal E_k$ for points of $\mathcal E_k$ and the grid on $\partial\mathcal E_0$ for all other points of $|x|\le2$, since $2/2^{-12}=2^{13}$.
+Interpolating in each variable gives~\eqref{k:eq-fkernel}.
+
+\subsubsection*{A filter at one site}
+Fix $k\ge1$ and write $t=t_k$, $\lambda=\lambda_k$, $h=h_k$.
+Let $1\le m\le n/(100\lambda^2)$.
+We claim that for all large $n$, depending on $k$, there is a polynomial $\mathcal S$ of degree at most $n$ with $\mathcal S(t)=1$ and a zero of order at least $m$ at $a_k$ such that, with $\log$ to base two,
+\begin{equation}\label{k:eq-ffilter}
+\begin{split}
+&\log|\mathcal S|\le-n/\lambda\ \text{on }\mathcal E_k,\qquad\log|\mathcal S|\le-n\ \text{on }\mathcal E_0,\\
+&\log|\mathcal S|\le-32n\ \text{on }\textstyle\bigcup_{j\ge1,\,j\ne k}\mathcal D_j\cup\{u_j:j\ge1\}.
+\end{split}
+\end{equation}
+For a point $c'$ put $L_{c'}(x)=(x-c')/(t-c')$, let $J=1024(k+3)$, and take
+\[
+\mathcal S=L_{a_k}^m\,L_0^{\lfloor n/2\rfloor}\,L_{b_k}^{\lfloor n/\lambda\rfloor}\,L_1^{\lfloor n/(16(k+3))\rfloor}\prod_{1\le j\le J,\,j\ne k}L_{b_j}^{\lfloor64n/\lambda_j\rfloor}\prod_{j=1}^JL_{u_j}.
+\]
+Its degree is at most $n(1/(100\lambda^2)+1/2+1/\lambda+1/16+1/64)+J<n$ for large $n$, since $\sum_{j\ge1}64/\lambda_j=1/64$.
+For $j\ne k$ and $d=\min(j,k)$,
+\[
+|\zeta_j-\zeta_k|=\frac{2|2^{-j}-2^{-k}|}{\sqrt{1+2^{-2j}}\sqrt{1+2^{-2k}}}\ge\frac45\,2^{-d},
+\]
+hence $|t-b_j|\ge2^{-d-1}$.
+Since $\Im t>2^{-k}$, we have $|t-u|\ge2^{-k}$ for real $u$, in particular for $u=1$ and $u=u_j$.
+Also $|t-b_k|=h+r_k$ and $|t-a_k|=2r_k$.
+
+For $|x|\le2$ the factor $L_{a_k}^m$ contributes at most $m(\lambda+2^k+5)\le2\lambda m$ to $\log|\mathcal S|$, the factor $L_{b_k}^{\lfloor n/\lambda\rfloor}$ at most $n(\lambda+2)/\lambda$, the factor $L_1$ at most $n(k+2)/(16(k+3))$, the factors $L_{b_j}$, $j\ne k$, together at most $n\sum_{j\ge1}64(j+3)/\lambda_j=5n/64$, and the last product at most $J(k+2)$.
+So, for large $n$, any subset of these factors contributes at most $2n$, and $L_0^{\lfloor n/2\rfloor}$ contributes at most $n/2$ on $|x|\le2$ and at most $-12\lfloor n/2\rfloor$ on $\mathcal E_0$.
+This gives the bound on $\mathcal E_0$.
+For $j\le J$, $j\ne k$, and $x\in\mathcal D_j$, the factor $L_{b_j}$ contributes at most $-(\lambda_j-j-1)\lfloor64n/\lambda_j\rfloor\le-60n+O_k(1)$.
+For $j>J$ and $x\in\mathcal D_j$ or $x=u_j$ we have $|x-1|\le2^{2-j}$, and $L_1$ contributes at most $-(J-k-2)\lfloor n/(16(k+3))\rfloor\le-60n+O_k(1)$.
+The points $u_j$, $j\le J$, are zeros of $\mathcal S$.
+The other factors contribute at most $5n/2$, which gives the third bound.
+For $x\in\mathcal E_k$ we have $|x-t|\le2h$, and every center other than $a_k,b_k$ has distance at least $2^{-k-1}$ from $t$.
+Those factors together contribute at most $n\log(1+2^{k+2}h)\le n/(8\lambda)$, the factor $L_{a_k}^m$ at most $2\lambda m\le n/(50\lambda)$, and $L_{b_k}^{\lfloor n/\lambda\rfloor}$ at most $-2\lfloor n/\lambda\rfloor$.
+The sum is at most $-n/\lambda$ for large $n$.
+
+\subsubsection*{The error at a site of sufficient age}
+Let $s=\lfloor\log_2(2n)\rfloor$.
+For fixed $k$ and large $n$ let $s'\le s$ be the last occurrence of the site $k$ and $m=2^{s'}$, and suppose
+\begin{equation}\label{k:eq-fage}
+s-s'\ge4k+50 .
+\end{equation}
+Then $m/n\le2^{1-(s-s')}\le1/(100\lambda_k^2)$.
+The present block at the site $k$ has $L=2^{s'+2^k}\ge2^{s+1}>2n$.
+Later blocks at this site start at order $L$ or later, and earlier ones end at order at most $m$.
+
+Let $\sigma$ be the measure obtained from $\mu$ by deleting $\Phi_{s'}$ and the later blocks at the site $k$, and moving the earlier blocks at the site $k$ to the circle $|x-b_k|=h_k/4$.
+Let $\Lambda(g)=(4r_k\zeta_k)^mg^{(m-1)}(a_k)/(m-1)!$, with the derivative in $x$, so that $\Lambda(1/(t-x))=\Psi_{s'}(t)$.
+Since $\Phi_{s'}-\Psi_{s'}=O(t^{-L-1})$ and the later blocks are $O(t^{-L})$, the functional $\sigma+\Lambda$ agrees with $\mu$ on polynomials of degree at most $2n-1$.
+By the bound after~\eqref{k:eq-fbound}, $\|\sigma\|\le C4^m$.
+At $t=t_k$ every measure is evaluated outside its circle, so
+\[
+\int\frac{d\sigma(x)}{t_k-x}+\Lambda\Bigl(\frac1{t_k-x}\Bigr)=f_p(z_k)+(-2)^m-\sum_{l\ge s'}\Phi_l(t_k)=f_p(z_k)+(-2)^m+o(1),
+\]
+the sum running over the occurrences of the site $k$, by~\eqref{k:eq-fbound}, since $s'\ge s-2^k+1\to\infty$.
+
+Apply~\eqref{k:eq-fresid} to the functional $\sigma+\Lambda$ at $t=t_k$, with the filter $\mathcal S$ of~\eqref{k:eq-ffilter}.
+Since $\mathcal S$ vanishes to order at least $m$ at $a_k\ne t_k$, the terms of $\Lambda$ on the right vanish.
+The support of $\sigma$ has positive distance from $t_k$, depending on $k$, and on it $|\mathcal S|\omega_{n,k}\le2^{-n/\lambda_k}$ by~\eqref{k:eq-ffilter}.
+By~\eqref{k:eq-fkernel}, with the double integral for the quadratic term, the right side of~\eqref{k:eq-fresid} has modulus at most
+\[
+C_k2^{-2n/\lambda_k}\bigl(\|\sigma\|+(n+1)^{12}\|\sigma\|^2\bigr)\le C_k'(n+1)^{12}2^{-2n/\lambda_k+4m}=o(1),
+\]
+since $4m\le n/(25\lambda_k^2)$.
+With~\eqref{k:eq-fexact} this gives
+\begin{equation}\label{k:eq-ferr}
+[n/n]_{f_p}(z_k)-f_p(z_k)=(-2)^{2^{s'}}+o(1)
+\end{equation}
+under~\eqref{k:eq-fage}, for fixed $k$.
+This is the value of the reduced rational function itself.
+
+\subsubsection*{Counting}
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Let $K\ge10$ and $K\le k\le2K$.
+Every occurrence of such a site is a multiple of $2^{K-1}$, and different sites never occur at the same integer.
+Since $8K+51<2^{K-1}$, at most one of these sites has an occurrence in $[s-8K-50,s]$.
+For large $n$ every site in this finite set has occurred, and all but at most one satisfy~\eqref{k:eq-fage}.
+By~\eqref{k:eq-ferr}, applied with the largest of the finitely many thresholds, the errors at the other points exceed one.
+The normalized full contact was shown after~\eqref{k:eq-fexact}.
+\end{proof}
 
 \subsection{Necessary conditions for failure on a small disk}\label{k:su-J}
 
@@ -713,6 +1601,15 @@ But $t>R/4$, so $A$ has more than $\deg W$ zeros there.
 This contradiction shows $\frac13M_Rv\le\log\sqrt2+c_R''\log(2d)+2(\log2+12)(Z_R(A)+\deg W)$.
 Since $6(\log2+12)<100$ and $M_R\log|A/B|\le M_Rv$, the lemma follows.
 \end{proof}
+
+\begin{remark}\label{k:re-sameradius}
+The hypothesis $Z_{R/4}(A)>\deg W$ cannot be replaced by $Z_R(A)>\deg W$, even at the price of any bound linear in $Z_R(A)+\deg W$ plus a multiple of $\log(2d)$.
+Let $x=z/R$, $d\ge1$, $B=-(1+\varepsilon)x^2((1+x)/2)^d$, $A=1+B$ and $W=1$.
+For $\varepsilon=0$ the term $x^2((1+x)/2)^d$ has modulus less than one on $|x|\le1$ except at $x=1$, where it equals one with nonzero derivative.
+For small $\varepsilon>0$ the polynomial $A$ therefore has exactly one zero in $|x|\le1$, a simple real zero in $(0,1)$, so $Z_R(A)=1>\deg W$.
+But Jensen's formula gives $M_R\log|A|\ge0$ and $M_R\log|B|=\log(1+\varepsilon)-d\log2$, so $M_R\log|A/B|\ge d\log2-\log(1+\varepsilon)$.
+This is why the proof of Theorem~\ref{th:J} below counts zeros on two circles.
+\end{remark}
 
 We now fix the setting of the next two theorems.
 Let $f$ be analytic on a neighborhood of the closed unit disk, with unit representatives.
@@ -984,15 +1881,17 @@ One subsequence in area on all compact subsets of $\DD$&False, by Theorem~\ref{t
 One subsequence in capacity on all compact subsets of $\DD$&False, by Theorem~\ref{th:C}, since area bounded below gives capacity bounded below.\\
 One subsequence converging pointwise at all regular points, or almost everywhere in $\DD$&False, by Theorem~\ref{th:C} and dominated convergence. Two fixed subsequences suffice for the unperturbed example of Theorem~\ref{th:C} (Theorem~\ref{th:H}).\\
 One subsequence in planar measure on one disk about zero&True, by Theorem~\ref{th:F}. This proves Lubinsky's Conjecture 3.10, which asks for measure or capacity.\\
-One subsequence in capacity on one disk about zero&Open in general, Problem~\ref{op:capdisk} of Section~\ref{se:open}.\\
+One subsequence in capacity on all compact subsets of $\DD$, under the Hankel condition of Theorem~\ref{th:hankel} or for zero rate&True, by Theorems~\ref{th:hankel} and~\ref{th:Gopen}.\\
+Subseries of the counterexample, weighted blocks: one subsequence, or the full diagonal, in capacity on all compact subsets of $\DD$&Decided by the support of the weights (Theorem~\ref{th:Dw}). For computable germs the existence question is $\Pi^0_2$-complete (Proposition~\ref{pr:Pi2}).\\
+One subsequence in capacity on one disk about zero&Open in general, Problem~\ref{op:capdisk} of Section~\ref{se:open}. Equivalent to the form with threshold $e^{-n}$ (Proposition~\ref{k:pr-cutoff}).\\
 Small capacity of the exceptional set on varying disks about zero&True: for each large $X$, infinitely many indices satisfy~\eqref{k:eq-K6} (Theorem~\ref{th:K1}).\\
-One subsequence converging uniformly on a neighborhood of zero&Open, Problem~\ref{op:unif}.\\
-At each regular point, a neighborhood and a subsequence converging there in measure, in capacity or uniformly&Open in general, Problem~\ref{op:regular}.\\
-At each regular point, a subsequence converging at that point&True for $|z|<e^{-100}$, by Theorem~\ref{th:G}. Open throughout $\DD$, Problem~\ref{op:pointwise}.\\
-A finite list of fixed subsequences that converge pointwise at every regular point&Open in general, Problem~\ref{op:finite}. Two suffice for the unperturbed example of Theorem~\ref{th:C} (Theorem~\ref{th:H}).\\
+One subsequence converging uniformly on a neighborhood of zero&Open, Problem~\ref{op:unif}. True under~\eqref{k:eq-cesaro} (Theorem~\ref{th:cesaro}) and in the class $\mathcal L$, with every radius below $1/2$ (Theorem~\ref{th:dyadic}).\\
+At each regular point, a neighborhood and a subsequence converging there in measure, in capacity or uniformly&Open in general, Problem~\ref{op:regular}. True on a dense open subset of $|z|<1/44$ (Theorem~\ref{th:Gopen}).\\
+At each regular point, a subsequence converging at that point&True for $|z|<1/44$, by Theorem~\ref{th:G}, and throughout $\DD$ under the Hankel condition (Theorem~\ref{th:hankel}). Open throughout $\DD$, Problem~\ref{op:pointwise}.\\
+A finite list of fixed subsequences that converge pointwise at every regular point&False, also for functions analytic in $\DD$ (Theorem~\ref{th:finite}). Two suffice for the unperturbed example of Theorem~\ref{th:C} (Theorem~\ref{th:H}) and in the class $\mathcal L$ (Theorem~\ref{th:dyadic}).\\
 Functions meromorphic in $\C$: one sequence of consecutive pairs whose smaller error tends to zero locally uniformly&True, by Theorem~\ref{th:G1}, in the chordal error, with absolute error on compact sets of regular points.\\
-Functions meromorphic in $\C$ or entire: one locally uniformly convergent subsequence&Open, Problem~\ref{op:entire}.\\
+Functions meromorphic in $\C$ or entire: one locally uniformly convergent subsequence&Open, Problem~\ref{op:entire}. True under the growth condition of Proposition~\ref{k:pr-plane}(b).\\
 A residual set of functions: one subsequence converging locally uniformly in the chordal metric&True, by Theorem~\ref{th:cat}.
 \end{tabular}
 \end{center}
-The conjecture named in the table is Conjecture~3.10 of~\cite{Lubinsky18}.
+The conjectures named in the table are Conjectures~3.9 and~3.10 of~\cite{Lubinsky18}.

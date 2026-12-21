@@ -1,0 +1,173 @@
+\subsection{The ordinary table of \texorpdfstring{$\zeta_q(2)$}{zeta\_q(2)}}\label{q:su:qzeta}
+
+We now replace the harmonic moments by squared ones.
+Keep the integer $a\ge2$ and $q=1/a$, and put
+\[
+m_j=\frac{a^j}{(a^j-1)^2}=\sum_{i\ge1}ia^{-ij}\quad(j\ge1),\qquad Z_k=\sum_{j=1}^km_j,\quad Z_0=0,\qquad Z=\sum_{j\ge1}m_j .
+\]
+Then $Z=\sum_ii/(a^i-1)=\zeta_q(2)$.
+The series $F_2(z)=\sum_{k\ge0}m_{k+1}z^k=\sum_{i\ge1}ia^{-i}/(1-za^{-i})$ has the nodes $a^{-i}$ and the weights $ia^{-i}$, and Proposition~\ref{h:pr:markov} applies with $c=1/a$.
+For $1\le r\le N$ put $n=N-r$ and $K=(N+1)(r+1)$, let $\mathcal A_{N,r}=u/v$ be the value at $1$ of $[N-1/r]_{F_2}$ in lowest terms with $v>0$, and put $\mathcal E_{N,r}=vZ-u$.
+A denominator $\sum_ib_iz^i$ of type $[N-1/r]_{F_2}$ satisfies
+\begin{equation}\label{q:eq:qsystem}
+\sum_{i=0}^rb_im_{N+t-i}=0\quad(1\le t\le r),\qquad\Bigl(\sum_ib_i\Bigr)\mathcal A_{N,r}=\sum_{i=0}^rb_iZ_{N-i},
+\end{equation}
+where the second identity is the value at $1$ of the truncation of $(\sum_ib_iz^i)F_2$ below degree $N$.
+The partial fractions of Lemma~\ref{q:le:pair} apply to~\eqref{q:eq:qsystem} entrywise, through an identity of Borchardt.
+
+Write $C_{ti}=1/(a^{N+t-i}-1)$ for $1\le t\le r$ and $0\le i\le r$, let $C_{\hat\imath}$ be the square matrix obtained by deleting the column $i$, and let $\operatorname{per}$ denote the permanent.
+With the integers $c_i$ of~\eqref{q:eq:ci} put
+\[
+\beta_i=c_i\,a^i\operatorname{per}C_{\hat\imath},\qquad\beta=\sum_{i=0}^r\beta_i,\qquad
+\Pi_{N,r}=\prod_{t=1}^r\frac{G_{N+t}}{G_{N+t-r-1}\,G_t\,G_{t-1}}.
+\]
+Let $z\in\R^r$ and the $r\times r$ matrix $H$ have the entries $z_i=m_{n+i+1}$ and $H_{ij}=m_{n+i+j+1}-m_{n+i+j+2}$, $0\le i,j<r$.
+
+\begin{theorem}[The reduced values of the $\zeta_q(2)$ table]\label{q:th:qzeta}
+Let $1\le r\le N$.
+\begin{enumerate}
+\item[(a)] The denominator of $[N-1/r]_{F_2}$ is proportional to $\sum_i\beta_iz^i$, with $\beta_0>0$ and $\beta>0$, and
+\begin{equation}\label{q:eq:qvalue}
+\mathcal A_{N,r}=\frac1\beta\sum_{i=0}^r\beta_iZ_{N-i} .
+\end{equation}
+\item[(b)] $\Pi_{N,r}$ is a positive integer, the numbers $B_i=\Pi_{N,r}\beta_i$ are integers, and $B_*=\sum_iB_i$ satisfies
+\[
+B_*\asymp_ar!\,\Pi_{N,r},\qquad\log_a\Pi_{N,r}=r(r+1)\Bigl(N-\frac{r-1}3\Bigr)+O_a(r).
+\]
+\item[(c)] $Z-\mathcal A_{N,r}=Z-Z_n-z^{\mathsf T}H^{-1}z>0$, and $Z-\mathcal A_{N,r}\asymp_a(r+1)a^{-K}$ uniformly on the triangle.
+\item[(d)] Put $D_N=\prod_{d\le N}\Phi_d(a)$, $U=\sum_iB_iD_N^2Z_{N-i}$, $W=D_N^2B_*$ and $g=\gcd(U,W)$.
+Then $U$ and $W$ are integers, $u=U/g$, $v=W/g$, and
+\begin{gather*}
+\log_av=2\log_aD_N+\log_a\Pi_{N,r}+\log_a(r!)-\log_ag+O_a(1),\\
+\log_a\mathcal E_{N,r}=\log_av-K+\log_a(r+1)+O_a(1).
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+So every reduced value is explicit up to the single integer $g$, the scalar greatest common divisor of the evaluated pair.
+
+\begin{lemma}[Borchardt's identity]\label{q:le:borchardt}
+Let $X_1,\dots,X_s,Y_1,\dots,Y_s$ be distinct and $M=(1/(X_i-Y_j))_{i,j\le s}$.
+Then the matrix $M^{\circ2}$ of squared entries satisfies $\det M^{\circ2}=\det M\cdot\operatorname{per}M$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $s$, and the case $s=1$ is clear.
+Regard $f=\det M^{\circ2}/\det M$ as a rational function of $X_s$.
+By the Cauchy determinant formula, $\det M$ has simple zeros at $X_s=X_i$, $i<s$, simple poles at the $Y_j$, and order exactly $X_s^{-1}$ at infinity.
+At $X_s=X_i$ the matrix $M^{\circ2}$ has two equal rows, so $f$ is regular there.
+At $X_s=Y_j$ the numerator has at most a double pole, so $f$ has at most a simple pole, and expanding both determinants along the last row gives the residue $\det M^{\circ2}_{\hat s\hat\jmath}/\det M_{\hat s\hat\jmath}=\operatorname{per}M_{\hat s\hat\jmath}$, by induction.
+At infinity $\det M^{\circ2}=O(X_s^{-2})$, so $f\to0$.
+Hence $f=\sum_j\operatorname{per}M_{\hat s\hat\jmath}/(X_s-Y_j)$, which is the expansion of $\operatorname{per}M$ along the last row.
+\end{proof}
+
+\begin{lemma}[Gram form of the error]\label{q:le:gram}
+Let $1\le r\le N$, $\mu(f)=\sum_iiq^{(n+1)i}f(q^i)$ and $\nu(f)=\mu(f/(1-X))$.
+Then $\mathcal A_{N,r}=Z_n+z^{\mathsf T}H^{-1}z$, and $Z-\mathcal A_{N,r}$ is the least value of $\nu(f^2)$ over the real polynomials $f$ of degree at most $r$ with $f(1)=1$.
+\end{lemma}
+
+\begin{proof}
+We have $\mu(X^k)=m_{n+k+1}$.
+The Gram matrix of $\nu$ on $e_0=1$ and $e_{j+1}=(1-X)X^j$, $0\le j<r$, has the entries $\nu(1)=\sum_{k>n}m_k=Z-Z_n$, $\nu(e_0e_{j+1})=z_j$ and $\nu(e_{i+1}e_{j+1})=H_{ij}$.
+The span of the $e_{j+1}$ consists of the polynomials of degree at most $r$ that vanish at $1$.
+So the residual $\mathcal R=e_0-\sum_jy_je_{j+1}$ of $e_0$ after orthogonal projection on this span minimizes $\nu(f^2)$ over the $f$ of degree at most $r$ with $f(1)=1$, and it satisfies $\mathcal R(1)=1$ and $\mu(X^j\mathcal R)=0$ for $j<r$.
+So $\mathcal R=p/p(1)$, where $p$ is the monic reversed denominator of $[N-1/r]_{F_2}$, and $p(1)>0$ by Proposition~\ref{h:pr:markov}.
+Hence $\nu(\mathcal R^2)=\mu(p^2/(1-X))/p(1)^2=Z-\mathcal A_{N,r}$, by~\eqref{h:eq:markov} at $z=1$.
+This is the Schur complement $Z-Z_n-z^{\mathsf T}H^{-1}z$ of $H$, which gives the first formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{q:th:qzeta}]
+(a) The matrix of~\eqref{q:eq:qsystem} has the entries $m_{N+t-i}=a^{N+t}C_{ti}^2a^{-i}$.
+By Lemma~\ref{q:le:pair}(a),(b), $\sum_ic_iC_{ti}=0$ for $1\le t\le r$, and $C$ has rank $r$ since its square minors are Cauchy determinants of distinct nodes.
+So the signed maximal minors $(-1)^i\det C_{\hat\imath}$ are a common multiple of the $c_i$.
+By Lemma~\ref{q:le:borchardt}, the signed maximal minors of $(C_{ti}^2)$ are $(-1)^i\det C_{\hat\imath}\operatorname{per}C_{\hat\imath}$, and they are not all zero.
+Restoring the row factors $a^{N+t}$ and the column factors $a^{-i}$, the signed maximal minors of the matrix of~\eqref{q:eq:qsystem} are a common multiple of the $\beta_i$.
+So $(\beta_i)$ spans its kernel, and~\eqref{q:eq:qvalue} follows from~\eqref{q:eq:qsystem}.
+Here $\beta_0=c_0\operatorname{per}C_{\hat0}>0$, and $\beta/\beta_0=\prod_j(1-\xi_j)>0$, where $\xi_j\in(0,1/a)$ are the zeros of the reversed denominator, by Proposition~\ref{h:pr:markov}.
+
+(b) We show that $\Pi_{N,r}$ times every term of every permanent $\operatorname{per}C_{\hat\imath}$ is an integer.
+Treat the base as an indeterminate $\xi$, fix $d\ge1$, and write $r=ud+s$ with $0\le s<d$.
+In the residue classes modulo $d$ the column labels $0,\dots,r$ occur with multiplicities $C_j=u+\mathbf 1_{j\in J}$, $J=\{0,\dots,s\}$, and the row labels $N+1,\dots,N+r$ with multiplicities $R_j=u+\mathbf 1_{j\in I}$, where $I$ consists of the classes of $N+1,\dots,N+s$.
+The factor $\xi^{N+t-i}-1$ is divisible by $\Phi_d$ exactly when $N+t\equiv i\pmod d$.
+A term of a permanent uses an injective assignment of columns to the $r$ rows, so it has at most $\sum_j\min(R_j,C_j)=ud+|I\cap J|$ factors divisible by $\Phi_d$.
+In the numerator $\prod_{t,i}(\xi^{N+t-i}-1)$ of $\Pi_{N,r}$ the multiplicity of $\Phi_d$ is $\sum_jR_jC_j=du^2+u(2s+1)+|I\cap J|$.
+In its denominator $\prod_{j\le r}(\xi^j-1)^{2(r-j)+1}$ it is $\sum_{k=1}^u(2(r-kd)+1)=du(u-1)+u(2s+1)$.
+The difference is $ud+|I\cap J|\ge0$, so $\Pi_{N,r}$ and $\Pi_{N,r}$ times each term of each permanent are products of cyclotomic polynomials, and the $B_i$ are integers.
+
+For the size, the exponents $N+t-j$ in a term of $\operatorname{per}C_{\hat\imath}$ add up to $Nr+i$.
+So $a^i\operatorname{per}C_{\hat\imath}=a^{-Nr}\operatorname{per}\bigl((1-a^{-(N+t-j)})^{-1}\bigr)_{\hat\imath}$, whose $r!$ terms lie in $[1,L^{-1}]$, since $N+t-j\ge t$.
+With $a^{Nr}\le c_0\le L^{-1}a^{Nr}$ from Lemma~\ref{q:le:pair}(d), this gives $r!\le\beta_0\le L^{-2}r!$.
+Next list the zeros $\xi_j$ in decreasing order.
+Multiplication by $X$, compressed to the polynomials of degree less than $r$ with the inner product $\mu(fg)$ of Lemma~\ref{q:le:gram}, is self-adjoint, and $p/(X-\xi_j)$ is an eigenvector with eigenvalue $\xi_j$.
+The span of the eigenvectors for $\xi_1,\dots,\xi_j$ contains a nonzero $f$ vanishing at $q,\dots,q^{j-1}$.
+Its Rayleigh quotient $\mu(Xf^2)/\mu(f^2)$ is at least $\xi_j$ and at most $q^j$, since $f^2\mu$ lives on the nodes $q^i$ with $i\ge j$.
+So $\xi_j\le a^{-j}$, $L\le\beta/\beta_0\le1$, and $B_*=\Pi_{N,r}\beta\asymp_ar!\,\Pi_{N,r}$.
+Finally $\log_a(a^k-1)=k+O(a^{-k})$, the numerator of $\Pi_{N,r}$ has total degree $r(r+1)(N+\frac12)$ with a bounded total error, and the denominator has total degree $r(r+1)(2r+1)/6$ with error $O_a(r)$.
+
+(c) The identity is Lemma~\ref{q:le:gram}.
+For the upper bound take $f=\prod_{k\le r}(X-q^k)/(1-q^k)$, so that $f(1)=1$ and $f(q^i)=0$ for $i\le r$.
+For $i>r$, $|f(q^i)|\le\prod_{k\le r}q^k/(1-q^k)\le L^{-1}q^{r(r+1)/2}$, so
+\[
+\nu(f^2)\le\frac{q^{r(r+1)}}{L^2(1-q)}\sum_{i>r}iq^{(n+1)i}\le C_a(r+1)q^{(n+1)(r+1)+r(r+1)}=C_a(r+1)a^{-K}.
+\]
+For the lower bound, Proposition~\ref{h:pr:markov} at $z=1$ and its proof give $Z-\mathcal A_{N,r}\ge\mu(p^2)$, where $p$ is the monic reversed denominator.
+Put $x_k=q^k$ and $\pi_k=\prod_{j\le r+1,\,j\ne k}(x_k-x_j)$.
+The divided difference of order $r$ of the monic polynomial $p$ at $x_1,\dots,x_{r+1}$ gives $1=\sum_{k\le r+1}p(x_k)/\pi_k$.
+By the Cauchy--Schwarz inequality, $1\le\mu(p^2)\sum_{k\le r+1}\bigl(kq^{(n+1)k}\pi_k^2\bigr)^{-1}$.
+Since $|x_k-x_j|=q^{\min(j,k)}(1-q^{|j-k|})$ and each gap occurs at most twice, $kq^{(n+1)k}\pi_k^2\ge L^4kq^{\phi(k)}$ with $\phi(k)=(n+1)k+k(2r+1-k)$.
+Here $\phi(r+1)=K$ and $\phi(r+1)-\phi(k)=(r+1-k)(n+1+r-k)\ge r+1-k$.
+So the last sum is at most $L^{-4}a^K\sum_{k\le r+1}q^{r+1-k}/k\le C_aa^K/(r+1)$, splitting the sum at $k=(r+1)/2$, and $\mu(p^2)\ge(r+1)a^{-K}/C_a$.
+
+(d) Every $a^j-1$ with $j\le N$ divides $D_N$, so $D_N^2Z_{N-i}$ is an integer, and $U/W=\mathcal A_{N,r}$ by~\eqref{q:eq:qvalue}.
+So $u=U/g$ and $v=W/g$, and the formula for $\log_av$ follows from~(b).
+Finally $\mathcal E_{N,r}=v(Z-\mathcal A_{N,r})$, and~(c) gives the last formula.
+\end{proof}
+
+For small orders the reduced denominator is governed by the squared form of Theorem~\ref{l:th:signed}.
+
+\begin{lemma}[Squared Lambert sums]\label{q:le:sqlambert}
+Uniformly for $k\ge1$, $\log_a\operatorname{den}Z_k=2\log_aD_k+O_a(k\log(2k))=6k^2/\pi^2+O_a(k\log(2k))$.
+\end{lemma}
+
+\begin{proof}
+Let $k\ge2$, so that $\operatorname{den}Z_k\mid D_k^2$.
+By the proof of Theorem~\ref{l:th:signed}, $\log_aD_k=W(k)+O_a(k)$, and $W(k)=3k^2/\pi^2+O(k\log(2k))$ by the proof of Corollary~\ref{l:co:random}.
+For the lower bound sort the primes as in the proof of Theorem~\ref{l:th:signed}.
+The orders $d\le\sqrt k$ cost $O_a(k)$, and the primes not of the order of their cyclotomic factor cost $O_a(k\log(2k))$, now counted twice.
+Let $p$ be an odd prime with $\operatorname{ord}_p(a)=d$, $\sqrt k<d\le k$, and put $z=a^d-1$, $e=v_p(z)$ and $M=\lfloor k/d\rfloor<p$.
+By Lemma~\ref{l:le:alloc}, $v_p(D_k^2)=2e$.
+For $d\nmid j$ the moment $m_j$ is $p$-integral, so $z^2m_j\equiv0\pmod{p^{2e}}$.
+For $j=ld$ with $l\le M$,
+\[
+z^2m_{ld}=\frac{z^2(1+z)^l}{((1+z)^l-1)^2}=\frac{(1+z)^l}{l^2(1+\frac{l-1}2z+O(z^2))^2}=\frac{1+z}{l^2}+O(z^2),
+\]
+with a $p$-integral remainder, since $l$ is a unit.
+So $z^2Z_k\equiv(1+z)H^{(2)}_M\pmod{p^{2e}}$, where $H^{(2)}_M=\sum_{l\le M}l^{-2}$ has a denominator prime to $p$.
+As in the proof of Theorem~\ref{l:th:signed}, the loss at $p$ is $\min(2e,v_p(H^{(2)}_M))$.
+The primes $p$ with $\operatorname{ord}_p(a)=d$ together lose at most $\log|\operatorname{num}H^{(2)}_M|\le\log(2L_M^2)\le8M\log2+\log2$, by Lemma~\ref{l:le:lcm}.
+Summing over $d\le k$ gives $O(k\log(2k))$.
+\end{proof}
+
+\begin{theorem}[Sizes on the triangle]\label{q:th:qsize}
+For $1\le r\le N$,
+\[
+\Bigl|\log_av-\frac{6N^2}{\pi^2}\Bigr|\le r(r+1)\Bigl(N-\frac{r-1}3\Bigr)+2Nr+O_a(N\log(2N)).
+\]
+In particular $\log_av$ and $\log_a\mathcal E_{N,r}$ are $(6/\pi^2+o(1))N^2$ when $r=o(\sqrt N)$, and $\mathcal E_{N,r}\ge a^{cN^2}$ for some $c>0$ along every sequence with $\limsup r/\sqrt N<\sqrt6/\pi$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from Theorem~\ref{q:th:qzeta}(b),(d) with $g\ge1$, and Lemma~\ref{q:le:sqlambert}, since $\log_a(r!)=O(N\log(2N))$.
+For the lower bound, \eqref{q:eq:qvalue} gives $\mathcal A_{N,r}-Z_N=-\sum_iB_i(Z_N-Z_{N-i})/B_*$, whose denominator divides $B_*\prod_{N-r<j\le N}(a^j-1)^2$.
+Since $\operatorname{den}x\mid\operatorname{den}(x+y)\operatorname{den}y$, applied with $x=Z_N$ and $y=\mathcal A_{N,r}-Z_N$,
+\[
+\log_av\ge\log_a\operatorname{den}Z_N-\log_aB_*-2\sum_{N-r<j\le N}j,
+\]
+and Lemma~\ref{q:le:sqlambert} with Theorem~\ref{q:th:qzeta}(b) gives the lower bound.
+For the consequences, $\log_a\mathcal E_{N,r}=\log_av-K+O(\log N)$, and if $r=o(\sqrt N)$ the right side of the display and $K$ are $o(N^2)$.
+If $r^2\le(6/\pi^2-\epsilon)N$, then $\log_a\mathcal E_{N,r}\ge6N^2/\pi^2-r^2N(1+o(1))-O(N^{3/2})\ge\epsilon N^2/2$ for large $N$.
+\end{proof}
+
+For larger $r$ the factor $\Pi_{N,r}$ has $\log_a\Pi_{N,r}=r(r+1)(N-(r-1)/3)+O_a(r)$, and the only unknown is the cancellation $g$ of Theorem~\ref{q:th:qzeta}(d), which can be genuine.
+At $(a,N,r)=(2,4,4)$ the coefficients $B_i$ have the common factor $4$ and $g=252$, and at $(a,N,r)=(22,15,4)$ both $\gcd_iB_i$ and $g$ equal $328=8\cdot41$, where $41$ divides neither $a$ nor any $a^j-1$ with $j\le N+r$, since $22$ has order $40$ modulo $41$.
+These values come from exact rational computation, and they are finite controls only.

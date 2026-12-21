@@ -1,238 +1,388 @@
-\section{The rows \(6\le m\le15\) by one fixed inverse}\label{se:finite}
+\section{The modes \(2\le m\le15\) by opposite triangular sweeps}\label{se:finite}
 
-The contour estimate of Section~\ref{se:weighted} starts at \(m=16\). For
-the ten rows \(6\le m\le15\) we do not verify \eqref{eq:A} on the complex
-band. We only produce a real eigenvalue \(\lambda_m\) near \(q^{m-1}\) with
-the two scalar tests. That the eigenvalue is the only one in the band, and that
-it is simple, is proved by counting in Section~\ref{se:census}.
-The point of this section is that a single matrix serves all ten rows.
+The contour estimate of Section~\ref{se:weighted} starts at \(m=16\). This
+section treats the fourteen modes \(2\le m\le15\) together. For each of them
+we find a real, algebraically simple eigenvalue in a short window and
+determine the sign of its amplitude. That nothing else lies outside the
+circle \(|\lambda|=1.6a^{15}\) is proved by counting in
+Section~\ref{se:census}.
 
-\subsection{A fixed inverse and a comparison principle}
+The idea is a choice of coordinate. Centered at the zero \(\psi\) of \(f\),
+the two branches of \(T\) act on Taylor coefficients by triangular matrices
+that point in opposite directions. One sweep in each direction gives an
+approximate inverse of \(T-\lambda\) on the complement of one coordinate.
+We then solve for a right and a left eigenvector with that coordinate fixed,
+and read off three signs from the same pair of vectors.
 
-We work in the space of absolutely summable Taylor series of radius \(1.7\).
-Let \(\Pi\) be the projection onto the degrees below \(10\), and put
-\begin{equation}\label{eq:ZH}
- Z=(I+\Pi\KK)^{-1},\qquad H=\KK Z,\qquad
- \chi v=(Zv)(q),\qquad G=-Q\varrho,\qquad \Phi=HG .
+\subsection{A coordinate in which the branches are triangular}
+
+Put
+\[
+ x=\frac{\psi-t}{1.4},\qquad
+ a(x)=\frac{(1-Q)\psi}{1.4}+Qx,\qquad
+ b(x)=\frac{\psi-f(Q(\psi-1.4x))^2}{1.4} .
+\]
+These are the maps \(A\) and \(S\) of \eqref{eq:T} in the variable \(x\).
+Since \(f(\psi)=0\) and \(f\circ S=qf\), the point \(\psi\) is fixed by
+\(S\), so \(b(0)=0\). The two changes of sign cancel in the derivative, and
+\(b'(x)=S'(t)\). Hence, for a function \(v\) of \(x\),
+\begin{equation}\label{eq:Tx}
+ (Tv)(x)=\frac{v(a(x))}{Q}+\frac{v(b(x))}{b'(x)} .
 \end{equation}
-The matrix \(H\) is used coefficientwise before smoothing. The inverse
-\(Z\) exists, because the first ten pivots in Section~\ref{su:ca1} do not
-vanish. Neither \(Z\) nor \(H\) depends on \(m\) or on \(\zeta\).
+The first summand maps \(x^j\) to a polynomial of degree \(j\), and the
+second maps it to a series that starts at \(x^j\). In the monomial basis the
+first summand is upper triangular and the second lower triangular. The input
+\(1\) is the first basis vector \(e_0\), and evaluation at \(t=1\) is the row
+\(h_e\) with entries \(((\psi-1)/1.4)^j\). By Proposition~\ref{pr:numbers},
+\(|(\psi-1)/1.4|<.22\).
 
-Put \(D'=P-\Pi\), a diagonal operator. Then
-\(\JJ=I+P\KK=(I+D'H)(I+\Pi\KK)\), because
-\(D'\KK Z(I+\Pi\KK)=D'\KK\). So for a vector \(v\),
-\begin{equation}\label{eq:Jinv}
- \JJ^{-1}v=Z(v-b),\qquad b=D'H(v-b).
-\end{equation}
-The right side of the equation for \(b\) contains the perturbation \(D'\) once
-in the force term, and again in the operator. The first application can be
-bounded more sharply than the later ones.
+Let \(\mathcal A\) be the algebra of series \(v=\sum_jv_jx^j\) with
+\(\|v\|=\sum_j|v_j|<\infty\). It consists of functions of \(t\) on the disk
+\(|t-\psi|\le1.4\), which contains \([0,1]\) in its interior. Operators on
+\(\mathcal A\) are measured by the largest column sum, rows by the largest
+entry. We shall see in Section~\ref{su:sweepdata} that the coefficient sums of
+\(a\) and \(b\) are below \(.577\).
 
-For a sequence \(v\) write \(\Psi(v)\in[0,\infty)^{53}\) for the vector with
-entries \(|v_i|\), \(0\le i<52\), and \(\Psi(v)_{52}=\sum_{i\ge52}1.7^{i-52}|v_i|\).
-This is the tail convention: the coordinates from \(52\) on are aggregated.
-The map \(v\mapsto\max_i\Psi(v)_i/w_i\), for a positive vector \(w\), is a norm
-equivalent to \(\sum_i1.7^i|v_i|\).
-
-\begin{lemma}\label{le:comparison}
-Let \(L_i\ge|D'_{ii}|\) be nonnegative numbers for \(i\ge0\), and let \(A\) be a
-nonnegative \(53\times53\) matrix such that \(\Psi(D'Hv)\le A\Psi(v)\)
-componentwise for every \(v\) with \(\sum_i1.7^i|v_i|<\infty\). Let \(x\) be a
-vector with \(\Psi(D'Hv_0)\le x\) for the data \(v_0\) under consideration, and
-suppose that a positive vector \(w\) satisfies \(x+Aw<w\). Then \(I+D'H\) is
-invertible, and the solution \(b\) of \eqref{eq:Jinv} for the data \(v_0\)
-satisfies \(\Psi(b)\le w\).
+\begin{lemma}\label{le:triangular}
+The operator \eqref{eq:Tx} is compact on \(\mathcal A\). Restriction to
+the smaller domain of \(X\) identifies the nonzero generalized eigenspaces of
+\(T\) on \(\mathcal A\) with those of \(T\) on \(X\), and \(R(z)=h_e(I-zT)^{-1}e_0\).
 \end{lemma}
 
-In Section~\ref{su:ca1} the matrix \(A\) is built from the entries of
-\(H\) as \(A_{ij}=L_i\bar H_{ij}\), where for \(i,j<52\) the number \(\bar H_{ij}\) bounds
-\(|H_{ij}|\), the column \(52\) bounds \(\sup_{j\ge52}1.7^{-(j-52)}|H_{ij}|\), and the
-row \(52\) is \(5L_{52}\) times a bound for \(\sup_{i\ge52}|H_{ij}|\). The last
-factor is justified by \(\sum_{i\ge52}1.7^{i-52}L_i\le5L_{52}\), which holds because
-\(L_{i+1}\le.41L_i\) for \(i\ge52\) and \(\sum(.41\cdot1.7)^k<3.31\).
-With these entries the hypothesis \(\Psi(D'Hv)\le A\Psi(v)\) is the triangle
-inequality.
-
 \begin{proof}
-Since \(Aw<w\) with \(w>0\), put \(\theta=\max_i(Aw)_i/w_i<1\). For
-\(\|v\|_w=\max_i\Psi(v)_i/w_i\) we have \(\Psi(v)\le\|v\|_ww\), so
-\(\Psi(D'Hv)\le A\Psi(v)\le\|v\|_wAw\le\theta\|v\|_ww\). Hence
-\(\|D'Hv\|_w\le\theta\|v\|_w\). The norm \(\|\cdot\|_w\) is equivalent to the one of
-the space, so \(I+D'H\) is invertible by the Neumann series.
-Next \(b=(I+D'H)^{-1}D'Hv_0\) satisfies \(b=D'Hv_0-D'Hb\). Thus
-\(\Psi(b)\le x+A\Psi(b)\), and by iteration
-\(\Psi(b)\le\sum_{k<N}A^kx+A^N\Psi(b)\). The spectral radius of \(A\) is at most
-\(\theta<1\), so \(A^N\Psi(b)\to0\) and \(\Psi(b)\le\sum_kA^kx\). Finally
-\(w\ge x+Aw\) gives \(w\ge\sum_{k<N}A^kx\) for every \(N\), by induction.
+Both \(a\) and \(b\) map the closed unit disk in \(x\) into the disk of
+radius \(.577\). So the \(j\)th column of each summand has coefficient sum
+at most a constant times \(.577^j\), and truncation after finitely many
+columns converges in operator norm. This gives compactness. Both maps
+preserve the real interval corresponding to \([0,1]\), since \(A\) and \(S\)
+preserve \([0,1]\). By Schwarz's lemma in the hyperbolic metric of the unit
+disk both maps are uniform contractions. As in the proof of
+Lemma~\ref{le:spaces}, every word of length \(n\) in the two maps carries the
+disk into a given neighborhood of \([0,1]\) once \(n\) is large. The argument
+of that proof, with the invertible power \(T^n\) on each nonzero generalized
+eigenspace, extends the generalized eigenvectors of \(T\) on \(X\) to
+\(\mathcal A\). Restriction is injective by the identity theorem, and both
+operators are compact, so the dimensions agree. Finally \(T^m1\) is the same
+function in both spaces, so the two generating series of the values at
+\(t=1\) agree near \(z=0\). Both sides are meromorphic in \(z\).
 \end{proof}
 
-\subsection{The two blocks}
+\subsection{Polynomial approximations}\label{su:sweepdata}
 
-We use the lemma twice, with \(L_i\), \(A\), \(x\), \(w\) as in Section~\ref{su:ca1}. For the monomial data \(v=y^m\) we write \(u\) for the
-majorant and for the forcing data \(v=G\) we write \(w\). The multipliers
-\(p_i\) depend on the resonance \(m\). We bound \(|D'_{ii}|\) over all
-resonances in a block.
-
-\emph{The upper block, \(10\le m\le15\), with \(.98\le\zeta\le1.02\).} Put
+The rest of the section works with explicit polynomials. Let \(P_f\) be the
+profile polynomial of Proposition~\ref{pr:enclosure}. The contraction in the
+proof of that proposition moves \(P_f\) by less than \(2.62\cdot10^{-24}\)
+and has Lipschitz constant below \(4\cdot10^{-7}\). Since \(f\) is its fixed
+point,
 \[
- L_i=\begin{cases}
- 1.23(.4)^{10-i}&i<10,\\
- 1.20&10\le i<15,\\
- 1.23(.4)^{i-15}&i\ge15 .
- \end{cases}
+ \|f-P_f\|_{\mathcal L(1,2.5)}<\frac{2.62\cdot10^{-24}}{1-4\cdot10^{-7}}<3\cdot10^{-24}.
 \]
-Here \(D'_{ii}=p_i-\Pi_{ii}\), with \(\Pi_{ii}=1\) for \(i<10\). Put
-\(l=|i-m|\) and \(x=\zeta a^l\), so \(.98a^l\le x\le1.02a^l\). For \(i<10\) the
-difference \(p_i-1\) equals \(\zeta q^{m-i}/(1-\zeta q^{m-i})\). Since
-\(q<0\), the sign of \(\zeta q^{m-i}\) is \((-1)^{l}\). So the modulus is
-\(x/(1+x)\) for odd \(l\) and \(x/(1-x)\) for even \(l\). At \(l=1\) it is at most
-\(.30\), and at \(l=2\) it is at most \(.195\). Since \(l\ge10-i\) and \(a<.4\),
-both are below \(1.23(.4)^{10-i}\). For \(10\le i<15\) with \(i\ne m\) we
-have \(|p_i|\le1/(1-1.02Q)<1.20\) when \(i<m\), the worst case being \(l=2\), and
-\(|p_i|=x'/(1\pm x')\le.30\) with \(x'=a^l/\zeta\) when \(i>m\). For \(i\ge15\)
-the same bound with \(i>m\) gives \(1.23(.4)^{i-15}\). The resonant multiplier is
-zero. For \(x_i\) take the maximum over the columns \(10,\dots,15\) of
-\(L_i|H_{im}|\).
-
-\emph{The lower block, \(6\le m\le9\), with \(.96\le\zeta\le1.04\).} For
-a column \(j\) of the block put \(d_{jj}=1\). For \(i\ne j\) put
-\(b=1.05(.4)^{|i-j|}\) and \(\sigma=(-1)^{i-j}\), and
+Let \(q_0\) be \(P_f(1)\) rounded to \(30\) decimal places, put
+\(Q_0=q_0^2\), and let
 \[
- d_{ij}=\begin{cases}
- 1/(1-b)&j<i<10,\ \sigma=1,\\
- 1&j<i<10,\ \sigma=-1,\\
- b/(1-\sigma b)&\text{otherwise}.
- \end{cases}
+ c=.69283521707339115733368 .
 \]
-These bound \(|p_i-\Pi_{ii}|\) at the resonance \(j\), since
-\(1/.96<1.05\), by the same parity rule. Take \(L_i=\max_jd_{ij}\) and
-\(x_i=\max_jd_{ij}|H_{ij}|\).
+Direct substitution
+gives \(|P_f(c)|<10^{-21}\). Since \(f'<-1\) on \([0,1]\), this gives
+\(|\psi-c|<2\cdot10^{-21}\). Also \(|q-q_0|<4\cdot10^{-24}\).
+
+All coefficients below are integers in units of \(10^{-38}\). Let \(a_0\) be
+the polynomial \(a\) with \(c,Q_0\) in place of \(\psi,Q\). Let \(b_0\) be
+\(-1/1.4\) times the square of \(P_f(Q_0(c-1.4x))\), with its constant term
+removed, the inner and final coefficients being rounded. Put \(d_0=b_0'\),
+and let \(M_0\) be the polynomial of degree \(95\) obtained by formal division
+of \(1\) by \(d_0\). The computation of Section~\ref{su:ca1} checks
+\begin{equation}\label{eq:branchdata}
+ \|a_0\|<.576,\qquad \|b_0\|<.49,\qquad \|M_0\|<4.31,\qquad \|M_0d_0-1\|<10^{-34}.
+\end{equation}
+
+These polynomials are close to the true functions. The argument of \(f\) in
+\(b\) has norm \(Q(\psi+1.4)<.34\), and its distance from \(Q_0(c-1.4x)\) is
+below \(4\cdot10^{-22}\). The absolute coefficient sums of
+\(P_f,P_f',P_f''\) at radius \(.34\) are below \(2,2,1\). The normalized
+argument \((Q(\psi-1.4x)-1)/2.5\) of the profile error has norm below
+\(.54\), so the derivative of the error contributes less than
+\(3\cdot10^{-24}/(2.5\cdot.46^2)\). Hence \(f\) and \(f'\) composed with the
+argument differ from their polynomial substitutes by less than \(10^{-21}\).
+Squaring, and differentiating with \(b'=2Qf(Qt)f'(Qt)\), gives errors below
+\(10^{-20}\) in \(a\), \(b\) and \(b'\). The true \(b\) has constant term zero,
+so removing the constant term costs no more. Rounding costs less than
+\(10^{-32}\). Since \(\|M_0b'-1\|<10^{-34}+4.31\cdot10^{-20}\), geometric
+inversion gives \(\|1/b'-M_0\|<3\cdot10^{-19}\).
+
+Let \(T_0\) be the matrix of the first \(96\) rows and columns of the
+polynomial pullbacks \(Q_0^{-1}a_0^j\) and \(M_0b_0^j\), extended by zero. The
+computation floors each coefficient after each multiplication in the quotient
+by \(x^{96}\). Each column error from this flooring is below \(10^{-34}\). The
+omitted high columns, and the omitted parts of the low columns, cost less than
+\(10^{-22}\) per branch. For the low columns the computation compares the
+total mass of the product of the absolute polynomials with the retained mass.
+A difference of composed powers costs at most \(j(.577)^{j-1}\le1/(1-.577)\)
+times the argument error. So
+\begin{equation}\label{eq:TT0}
+ \|T-T_0\|<10^{-17}.
+\end{equation}
+
+For the normalization of Theorem~\ref{th:census}\,(d) we also need the row
+\(\chi_m\) that sends \(v\) to the coefficient of \(y^m\) in
+\(\varrho(y)\,v((\psi-h(y))/1.4)\). By Lemma~\ref{le:conj} this is the
+coefficient of \(y^m\) of \(v\) in the inverse coordinate. The row has
+entries only in the columns \(j\le m\). It is computed from the first \(16\)
+coefficients of the saved inverse proposal \(\hat h\) of
+Section~\ref{su:ca1}. There the saved derivative has constant term exceeding
+the sum of its other coefficients by more than \(.5\), and the normalized
+argument with constant term removed has norm below \(.61\). The coefficient
+error \(1.1\cdot10^{-15}\) of \(\hat h\) gives a derivative error below
+\(16\cdot1.1\cdot10^{-15}\), and the formal reciprocal has residual below
+\(10^{-34}\). By geometric division and differencing of powers, the entries of
+the computed row differ from those of \(\chi_m\) by less than \(10^{-12}\).
+The computed readout row agrees with \(h_e\) in its first \(96\) entries to
+within \(10^{-19}\), by the bound on \(\psi-c\), and is zero beyond.
+
+\subsection{The two-sided comparison}
+
+Fix \(2\le m\le15\). Let \(t_0\) be the center of Table~\ref{ta:varin} for
+\(m=2,4\), and \(q_0^{m-1}\) for the other \(m\), rounded to units of
+\(10^{-38}\). Let \(\Pi^\perp\) delete the coordinate \(m\), and use it also
+as the projection onto the other coordinates. Put \(\mathsf L=T_0-t_0\) and
+\(\mathsf D=\Pi^\perp\mathsf L\Pi^\perp\) on the complement. On its finite
+block write \(\mathsf D=\mathsf A+\mathsf B-\mathsf D_d\), with \(\mathsf A\)
+lower triangular, \(\mathsf B\) upper triangular, and \(\mathsf D_d\) their
+common diagonal. One sweep in each direction gives the trial inverse
+\[
+ \mathsf Z_0=\mathsf A^{-1}\mathsf D_d\mathsf B^{-1},\qquad
+ \mathsf Z_{k+1}=\mathsf Z_k(2I-\mathsf D\mathsf Z_k).
+\]
+The defect of \(\mathsf Z_0\) is the cross term, because
+\(\mathsf B\mathsf D_d^{-1}\mathsf A-\mathsf D=(\mathsf B-\mathsf D_d)\mathsf D_d^{-1}(\mathsf A-\mathsf D_d)\),
+and each further step squares the defect. The computation takes eight steps
+and floors the coefficients. Only the final tests below matter. On the tail
+the complement of \(\mathsf L\) is \(-t_0I\), and we extend the trial inverse
+\(\mathsf Z\) by \(-1/t_0\) there and by zero in row and column \(m\). Put
+\(\mathsf P=t_0\mathsf Z\).
+
+Let \(\mathbf v\) be the column with \(\mathbf v_m=1\) and
+\(\Pi^\perp\mathbf v=-\mathsf Z\Pi^\perp T_0e_m\), and let \(\mathbf u\) be
+the row with \(\mathbf u_m=1\) and \(\mathbf u\Pi^\perp=-e_m^tT_0\Pi^\perp\mathsf Z\),
+both floored to the same units. Write \(\mathbf u_0\) for the first entry of
+\(\mathbf u\) and \(f_0=(\mathsf L\mathbf v)_m\). The computation of
+Section~\ref{su:ca1} checks the following comparisons, with the computed rows
+in place of \(\chi_m\) and \(h_e\):
+\begin{equation}\label{eq:sweepchecks}
+\begin{gathered}
+ |t_0|>10^{-6},\qquad
+ \max(\|\mathsf D\mathsf Z-I\|,\|\mathsf Z\mathsf D-I\|)<10^{-18},\qquad
+ \|\mathsf P\|<14,\\
+ \|\Pi^\perp\mathsf L\mathbf v\|,\ \|\mathbf u\mathsf L\Pi^\perp\|<10^{-24},\qquad
+ \|\mathbf v\|<6,\quad\|\mathbf u\|<3,\quad \mathbf u\mathbf v>.88,\\
+ (-1)^m\mathbf u_0>7\cdot10^{-5},\qquad h_e\mathbf v>.00019,\qquad
+ \|\mathsf Pe_0\|<14|\mathbf u_0|,\\
+ \chi_m\mathbf v<-.00009,\qquad \|\chi_m\|<2.2|\chi_m\mathbf v| .
+\end{gathered}
+\end{equation}
+For \(m\le5\) also \(|f_0|<10^{-14}\). For \(m\ge6\),
+\begin{equation}\label{eq:sweepchecks2}
+ |f_0/t_0|<.0034,\quad \mathbf u\mathbf v>.989,\quad
+ \|\mathsf P\Pi^\perp\mathbf v\|<8,\quad
+ \|\mathbf u\Pi^\perp\mathsf P\|<1.31,\quad
+ \|h_e\Pi^\perp\mathsf P\|<2h_e\mathbf v .
+\end{equation}
+No proximity of a true eigenvalue to \(t_0\) is assumed in these tests.
 
 \begin{proposition}\label{pr:finite}
-Let \(6\le m\le15\) and let \(\zeta\) be real in the window of its block.
-Then \(\JJ_m\) is invertible, and
-\[
- |[\KK U]_m|<.015\ (m\ge10),\qquad |[\KK U]_m|<.036\ (m\le9),
-\]
-and \(U(q)>0\) and \([\KK W]_m<0\). So the real function
-\(s(\zeta)=1-\zeta+[\KK U]_m\) is positive at the left end of its window and
-negative at the right end. It has a real zero \(\zeta_m\) in the window.
-At the zero, \(q^{m-1}\zeta_m\) is an eigenvalue of \(T\) with an
-eigenfunction \(U(\zeta_m)\) whose coefficient of \(y^m\) is one, and the two
-scalar tests \eqref{eq:scalar} hold.
+Let \(2\le m\le15\). Let \(I_m\) be the real interval
+\(|\lambda-t_0|\le10^{-12}\) for \(m\le5\), and
+\(|\lambda-t_0|\le.004|t_0|\) for \(m\ge6\). Then \(I_m\) contains an
+eigenvalue \(\lambda_m\) of \(T\). It is algebraically simple, and its
+amplitude \(\mathbf a_m=[\Pi_{\lambda_m}1](1)\) is nonzero with the sign of
+\((-1)^m\). For odd \(m\) the interval contains \(Q^{(m-1)/2}\). The
+eigenfunction in the inverse coordinate can be normalized so that its
+coefficient of \(y^m\) is one. The fourteen intervals are disjoint, and they
+lie outside the circle \(|\lambda|=1.6a^{15}\).
 \end{proposition}
 
 \begin{proof}
-Let \(u\) and \(w\) be the majorants for the monomial and for the forcing data.
-They exist, by the computation of Section~\ref{su:ca1}, in the sense that
-\(x+Au<u\) and \(y+Aw<w\), where \(y_i=L_i|\Phi_i|\) is the first application
-for the forcing data. By Lemma~\ref{le:comparison},
-\(\JJ\) is invertible and the vectors \(b\) of \eqref{eq:Jinv} for \(v=y^m\)
-and for \(v=G\) are bounded by \(u\) and by \(w\). Write
-\(\sum\) for the row sum of absolute values. With \(v=y^m\),
-\(U=Z(y^m-b)\), so
+Let \(\lambda\in I_m\). Put \(\alpha=(\lambda-t_0)/t_0\), \(\mathsf E=(T-T_0)/t_0\) and
+\(\mathsf\Delta=\mathsf E-\alpha I\). By \eqref{eq:TT0} and
+\(|t_0|>10^{-6}\), \(\|\mathsf E\|<10^{-11}\). For \(m\le5\) we have
+\(|t_0|>.025\), so \(\|\mathsf E\|<4\cdot10^{-16}\) and
+\(|\alpha|<4\cdot10^{-11}\).
+
+\emph{The complement.} On the complement,
+\(\Pi^\perp(T-\lambda)\Pi^\perp/t_0=\mathsf D/t_0+\Pi^\perp\mathsf\Delta\Pi^\perp\).
+Both defects of \(\mathsf P\) against this operator are at most
+\(10^{-18}+14\|\mathsf\Delta\|<.057\). So the compression is invertible, and
+its inverse is \((I+\mathsf K_1)^{-1}\mathsf P\) or
+\(\mathsf P(I+\mathsf K_2)^{-1}\) with \(\|\mathsf K_i\|<.057\). Solve for a
+column \(\mathbf v+\delta\mathbf v\) and a row \(\mathbf u+\delta\mathbf u\),
+with \(\delta\mathbf v\) and \(\delta\mathbf u\) zero in the coordinate \(m\),
+such that \(\Pi^\perp(T-\lambda)(\mathbf v+\delta\mathbf v)=0\) and
+\((\mathbf u+\delta\mathbf u)(T-\lambda)\Pi^\perp=0\). With
+\(\mathbf r=\Pi^\perp\mathsf L\mathbf v/t_0\) and
+\(\mathbf s=\mathbf u\mathsf L\Pi^\perp/t_0\) this means
 \[
- [\KK U]_m=H_{mm}-(Hb)_m,\qquad U(q)=\chi_m-\chi b ,
+ \frac{\Pi^\perp(T-\lambda)\Pi^\perp}{t_0}\,\delta\mathbf v=-\mathbf r-\Pi^\perp\mathsf\Delta\mathbf v,\qquad
+ \delta\mathbf u\,\frac{\Pi^\perp(T-\lambda)\Pi^\perp}{t_0}=-\mathbf s-\mathbf u\mathsf\Delta\Pi^\perp .
 \]
-where \(\chi_m\) is the \(m\)th entry of \(\chi\). With \(v=G\) the same
-identity gives \([\KK W]_m=\Phi_m-(Hb')_m\). The computation of
-Section~\ref{su:ca1} provides the following numbers for each block.
-\begin{center}
-\small
-\begin{tabular}{lcccccc}
-\hline
-block & \(|\chi|u<\) & \(\min\chi_i>\) & \(\max|H_{ii}|<\) &
-\(\max(|H|u)_i<\) & \(\max i^2(|H|w)_i<\) & \(\min-i^2\Phi_i>\)\\
-\hline
-\(10\le i\le15\) & \(1.94\) & \(2.06\) & \(.004\) & \(.011\) & \(.373\) & \(.605\)\\
-\(6\le i\le9\) & \(2.31\) & \(2.91\) & \(.003\) & \(.033\) & \(.644\) & \(.657\)\\
-\hline
-\end{tabular}
-\end{center}
-They give \(|[\KK U]_m|\le|H_{mm}|+(|H|u)_m<.004+.011\) and
-\(<.003+.033\) respectively, and \(U(q)\ge\min\chi_i-|\chi|u>0\). They give
-\([\KK W]_m\le\Phi_m+(|H|w)_m<(-.605+.373)/m^2<0\), and
-\((-.657+.644)/m^2<0\) in the lower block. At the left end of the window,
-\(1-\zeta=.02\) and \(.04\) exceed the bounds on \([\KK U]_m\). At the right end
-the sign is reversed. By continuity of \(s\), which follows from
-the invertibility of \(\JJ\), there is a real zero. The matrix \(\JJ\) is
-invertible there for every real \(\zeta\) in the window, since no other
-diagonal resonance occurs. At the zero, rows \(j\ne m\) of the eigenvalue
-equation say \(\JJ Y=cy^m\), so \(Y=cU\), and row \(m\) reads \(cs(\zeta)=0\).
+Both are real for real \(\lambda\) and depend continuously on \(\lambda\).
+By \eqref{eq:sweepchecks}, \(\|\mathbf r\|,\|\mathbf s\|<10^{-18}\). For
+\(m\ge6\), splitting \(\mathsf\Delta=\mathsf E-\alpha I\) before applying
+\(\mathsf P\), and using \eqref{eq:sweepchecks2},
+\begin{gather*}
+ \|\delta\mathbf v\|<\frac{.004\cdot8+14(10^{-18}+6\cdot10^{-11})}{.943}<.034,\\
+ \|\delta\mathbf u\|<\frac{.004\cdot1.31+14(10^{-18}+3\cdot10^{-11})}{.943}<.0056 .
+\end{gather*}
+For \(m\le5\) the same inequalities with \(|\alpha|<4\cdot10^{-11}\) give
+\(\|\delta\mathbf v\|,\|\delta\mathbf u\|<10^{-8}\). In both groups
+\[
+ (\mathbf u+\delta\mathbf u)(\mathbf v+\delta\mathbf v)\ge
+ \mathbf u\mathbf v-3\|\delta\mathbf v\|-\|\delta\mathbf u\|(6+\|\delta\mathbf v\|)>.85 .
+\]
+
+\emph{Three signs.} Take \(m\ge6\). With the inverse in the order
+\((I+\mathsf K_1)^{-1}\mathsf P\),
+\[
+ |\delta\mathbf u\,e_0|\le\frac{(\|\mathbf s\|+\|\mathbf u\|\|\mathsf\Delta\|)\|\mathsf Pe_0\|}{.943}
+ <.18\,|\mathbf u_0| .
+\]
+With the inverse in the other order,
+\(|h_e\delta\mathbf v|\le2h_e\mathbf v\cdot(10^{-18}+6\cdot.00400000001)/.943<.052\,h_e\mathbf v\).
+The true readout row differs from the computed one by less than \(10^{-19}\)
+in each entry, which is negligible against \(h_e\mathbf v>.00019\). Also
+\(|\chi_m\delta\mathbf v|\le2.2\cdot.034\,|\chi_m\mathbf v|\), and the error of
+the computed row costs at most \(10^{-12}\cdot6.034\), against
+\(|\chi_m\mathbf v|>.00009\). For \(m\le5\) the corrections are below
+\(10^{-8}\) and the same conclusions hold with room to spare. Hence, for
+every \(\lambda\in I_m\),
+\[
+ (-1)^m(\mathbf u+\delta\mathbf u)e_0>0,\qquad
+ h_e(\mathbf v+\delta\mathbf v)>0,\qquad
+ \chi_m(\mathbf v+\delta\mathbf v)<0 .
+\]
+
+\emph{The eigenvalue.} Since \(\Pi^\perp(T-\lambda)(\mathbf v+\delta\mathbf v)=0\),
+we have \((T-\lambda)(\mathbf v+\delta\mathbf v)=g\,e_m\) with
+\[
+ g=\mathbf u(T-\lambda)(\mathbf v+\delta\mathbf v)
+ =f_0+\mathbf u\Pi^\perp\mathsf L\mathbf v+\mathbf u\mathsf L\Pi^\perp\delta\mathbf v
+ +t_0\mathbf u\mathsf\Delta(\mathbf v+\delta\mathbf v).
+\]
+Let \(\lambda\) be an endpoint of \(I_m\). For \(m\ge6\) we have
+\(\alpha=\pm.004\), and the term
+\(-t_0\alpha\,\mathbf u(\mathbf v+\delta\mathbf v)\) has modulus above
+\(.004(.989-3\cdot.034)|t_0|>.00354|t_0|\). The other terms, divided by
+\(|t_0|\), total less than \(.0034+3\cdot10^{-18}+10^{-18}+3\cdot10^{-11}\cdot6.034<.003401\).
+For \(m\le5\) the main term has modulus above \(.87\cdot10^{-12}\), and the
+others total less than \(1.1\cdot10^{-14}\). So \(g\) is real on \(I_m\) and
+changes sign between its endpoints. At a zero \(\lambda_m\) of \(g\), the
+vector \(\mathbf v+\delta\mathbf v\) is an eigenvector. The row
+\((\mathbf u+\delta\mathbf u)(T-\lambda_m)\) vanishes off the coordinate
+\(m\), and its value there is zero, by testing against
+\(\mathbf v+\delta\mathbf v\), whose coordinate \(m\) is one. So
+\(\mathbf u+\delta\mathbf u\) is a left eigenvector.
+
+\emph{Simplicity and the amplitude.} An eigenvector is determined by its
+coordinate \(m\), since the compression to the complement is invertible. So
+the kernel has dimension one. If \((T-\lambda_m)y=\mathbf v+\delta\mathbf v\),
+then \((\mathbf u+\delta\mathbf u)(\mathbf v+\delta\mathbf v)=0\), which is
+false. So there is no Jordan chain, and \(\lambda_m\) is algebraically simple
+on \(\mathcal A\), hence on \(X\) by Lemma~\ref{le:triangular}. The Riesz
+projection is the rank-one operator built from the two eigenvectors, and
+the input is \(e_0\). By Lemma~\ref{le:principal} and
+Lemma~\ref{le:triangular},
+\[
+ \mathbf a_m=\frac{(\mathbf u+\delta\mathbf u)e_0\cdot h_e(\mathbf v+\delta\mathbf v)}
+ {(\mathbf u+\delta\mathbf u)(\mathbf v+\delta\mathbf v)} ,
+\]
+which has the sign of \((-1)^m\). The eigenfunction in the inverse coordinate
+has coefficient \(\chi_m(\mathbf v+\delta\mathbf v)\ne0\) at \(y^m\), and we
+divide by it.
+
+\emph{The intervals.} For odd \(m\), \(Q^{(m-1)/2}\) lies in \(I_m\), because
+\(|q-q_0|<4\cdot10^{-24}\). The intervals are disjoint, and the smallest
+modulus is above \(.995a^{14}>1.6a^{15}\), by \(.3995<a<.3996\), the two
+centers of Table~\ref{ta:varin}, and \(1.004a<.996\).
 \end{proof}
 
-\subsection{Computer-assisted: the fixed inverse and the two majorants}\label{su:ca1}
-% CA-PART 1: fixed ten-mode inverse and the majorants.
+The proof gives a uniform sign rule for the fourteen modes, and it does not
+search for zeros of a projection. It still uses a finite spectral computation:
+the two trial inverses, the two vectors and their pairings are checked on a
+Taylor section of size \(96\). Neither the diagonal entries nor an abstract
+invertibility statement controls these pairings, because the two triangular
+flags point in opposite directions.
 
-We describe what is checked and why it suffices. The program is
-\texttt{cones5.js}. It works with integers at scale \(10^{94}\) and with
-\(120\) Taylor coefficients. Every comparison is an integer comparison before
-any number is printed.
+\subsection{Computer-assisted: the inverse of the profile and the sweeps}\label{su:ca1}
+% CA-PART 1: inverse of the profile; opposite triangular sweeps.
 
-\emph{The data.} The program starts from the polynomial \(P_f\) with \(54\)
-terms of Section~\ref{se:certificates}, which encloses \(f\) within \(10^{-15}\)
-by Proposition~\ref{pr:enclosure}. It computes the Taylor coefficients at
-\(y=0\) of \(h\), \(\varrho\) and \(u\), modulo \(y^{120}\), by Newton iteration
-from \(P_f\). These proposals are checked by residuals, so that their
-construction needs no accuracy assumption. In the norm
-\(\sum|c_j|(7/4)^j\) the checks give \(\|h\|<2.5\), \(\|h-1\|<2\) and
-\(\|1+.7\varrho\|<.6\), and the residual of \(P_f(h)=y\) is below \(10^{-35}\).
-The map \(h\mapsto h-.7(P_f(h)-y)\) has derivative of norm below \(.61\) on
-the ball of radius \(2\cdot10^{-15}\) about the proposal, in the weighted norm.
-This uses the derivative bound of Proposition~\ref{pr:enclosure} for the
-profile error and the bound \(10\) for the second derivative of \(P_f\) at
-\(2.5\). Hence it has a fixed point in that ball, which is the germ of the true
-inverse. In the unit-disk norm the derivative is below \(.31\), and the errors
-are \(1.1\cdot10^{-15}\) for \(h\), and \(10^{-14}\) for \(\varrho\) and
-\(u\). The last one uses the half-reciprocal iteration for the square root,
-with reciprocal norm below \(27\). We use the decreasing real branch of the
-inverse and the positive square root. The scale \(q\) is enclosed within
-\(2\cdot10^{-15}\).
+We describe what is checked and why it suffices. Two programs are used. The
+program \texttt{cones5.js} computes the Taylor coefficients of the inverse
+\(h\), of the slope \(\varrho\) and of the root \(u\), and writes the inverse
+proposal \(\hat h\) to the file \texttt{tmp120.json} at scale \(10^{94}\). The
+other numerical statements of Sections~\ref{se:finite} and~\ref{se:weighted}
+read this file. The program \texttt{sweeps.py} checks
+\eqref{eq:branchdata}, the polynomial column-tail bounds used in \eqref{eq:TT0}, and the tests \eqref{eq:sweepchecks},
+\eqref{eq:sweepchecks2} for \(m=2,\dots,15\), with integers in units of
+\(10^{-38}\) and exact fractions.
 
-\emph{The matrix.} On \(|y|\le1\) the mixture representation
-\eqref{eq:mixture} and the checked norm of \(h\) give \(|u|<1.24\). Each
-coefficient of \(\KK y^j=2\varrho u^{j+1}\) is then at most \(6(1.24)^j\) in
-modulus. Expand the perturbed power of \(u\) by the binomial formula. The
-error of each retained entry is less than \(10^{-10}(1.24)^j\), including the
-error in \(\varrho\). For the forcing column the allowance is \(10^{-9}\). It
-comes from \(|G_j|\le.27\cdot2^{-j}\), before the column is shortened.
-The initial omitted forcing entries cost at most
-\(6\cdot.27/(1-.62)<5\).
+\emph{The inverse of the profile.} Let \(P_f\) be the 54-term profile
+polynomial in Proposition~\ref{pr:enclosure}, and let
+\(\hat h,\hat\varrho,\hat u\) be the inverse, slope and square-root proposals
+obtained from it by the finite Newton calculations. Work in
+\(A_r=\C[y]/(y^{120})\) with \(\|\sum c_jy^j\|_r=\sum_{j=0}^{119}|c_j|r^j\),
+for \(r=1,7/4\). The checked bounds for \(\|\hat h\|_r\) are \(1.52,2.5\) and
+for \(\|\hat h-1\|_r\) are \(1.2,2\), respectively. The residual
+\(\|P_f(\hat h)-y\|_r\) is below \(10^{-50},10^{-35}\), respectively, and
+\(\|1+.7P_f'(\hat h)\|_r\) is below \(.3,.6\).
 
-\emph{The retained block.} The program keeps \(52\) rows and columns, plus the
-endpoint functional \(\chi\) and the forcing column. Only the first ten pivots
-\(1+(H_n)_{nn}\) of the recursion
-\[
- (H_{n+1})_{ij}=(H_n)_{ij}-\frac{(H_n)_{in}(H_n)_{nj}}{1+(H_n)_{nn}}
-\]
-are taken, with \(H_0=\KK\). This is the Sherman--Morrison formula for adding
-one row of \(\KK\) to \(\Pi\KK\). Nonzero pivots establish the inverse
-\eqref{eq:ZH}. All other entries measure the action of this single inverse.
-Their errors follow the rules for a rounded quotient and a rounded product:
-for a rounded quotient center \(b_0\) of a numerator \(x\) by a pivot \(p\),
-with errors \(e_x\) and \(e_p\), the radius in integer units at scale \(S\) is
-at most \(1+\lceil(Se_x+(|b_0|+1)e_p)/(|p|-e_p)\rceil\). The product update
-adds the two linear errors, the cross error and the rounding.
+Put \(\varepsilon=10^{-15}\) and take balls about \(\hat h\) of radii
+\(\delta_1=1.1\cdot10^{-15}\) and \(\delta_{7/4}=2\cdot10^{-15}\). The
+normalized argument \((Z-1)/2.5\) has norm below \(.81\) on both balls. The
+profile coefficient bound gives \(\|(f-P_f)(Z)\|_r\le\varepsilon\) and
+\(\|(f'-P_f')(Z)\|_r<4\varepsilon\), using \(j(.81)^{j-1}\le1/(1-.81)\). The
+absolute-coefficient majorant of \(P_f''\) is below \(3\) at \(1.52+\delta_1\)
+and below \(10\) at \(2.5+\delta_{7/4}\). Therefore the map
+\(Z\mapsto Z+.7(f(Z)-y)\) has derivative norm below \(.31,.61\) on the
+respective balls. Its displacement of \(\hat h\) is bounded by
+\(.7(\varepsilon+\|P_f(\hat h)-y\|_r)\), which is below \((1-.31)\delta_1\) or
+\((1-.61)\delta_{7/4}\), respectively. The fixed point is real by conjugation
+and uniqueness, and its constant coefficient is the real zero \(\psi\). Formal
+inversion at \(f'(\psi)\ne0\) identifies its coefficients through degree
+\(119\) with those of \(h\). Thus the two inverse errors are at most
+\(\delta_1,\delta_{7/4}\) in their respective quotient norms.
 
-\emph{The infinite indices.} One extra column bounds all inputs \(j\ge52\),
-after division by the weight \(1.7^{j-52}\). One extra row bounds all omitted
-output coefficients. The entries of both start at zero with radii
-\(6(1.24)^{\min(j,52)}\), including the corner. In the final extra row
-the program uses five times the multiplier bound at \(52\). Indeed
-\(\sum_{k\ge0}(.4\cdot1.7)^k=3.125\), and for the lower block even allowing the
-ratio \((1+b)/(1-b)\) at distance at least \(43\) costs less than five in total.
-This gives the finite domination of Lemma~\ref{le:comparison}.
+In the unit quotient \(\|\hat\varrho-P_f'(\hat h)\|_1<10^{-50}\), so the error
+for \(\varrho=f'(h)\) is at most \(10^{-50}+3\delta_1+4\varepsilon<10^{-14}\).
+The proposal \(\hat u\) has constant term above \(.83\),
+\(\|\hat u^{-1}\|_1<16\) and \(\|\hat u^2-\hat h\|_1<10^{-50}\). On the ball
+\(\|\mathsf w\|_1\le10^{-14}\), the correction map
+\(\mathsf w\mapsto(2\hat u)^{-1}(h-\hat u^2-\mathsf w^2)\) maps the ball into
+itself and has Lipschitz constant at most \(16\cdot10^{-14}\). The corrected
+square root is real with positive constant coefficient, so the error for
+\(u\) through degree \(119\) is at most \(10^{-14}\). The signed scale
+\(q=f(1)\) differs from the computed center \(P_f(1)\) by at most
+\(2\cdot10^{-15}\). Finally \(\|\hat h\|_1<1.517\), and the mixture gives the
+full unit coefficient norm of \(h\) at most
+\(1.517+\delta_1+.98(.4)^{119}/(1-.4)<1.52\).
 
-\emph{The majorants.} For each right side \(f=x\) and \(f=y\), start at
-\(f\), apply \(v\mapsto f+Av\) \(35\) times, multiply by \(1.001\) and add
-\(100\) units of the integer scale in every component. The program then checks
-\(x+Au<u\) directly with upward rounding, and the six comparisons of the table.
-The number \(35\) of iterations has no bearing on validity.
-The two blocks are checked separately. The program prints, in the order of the
-table, \(1.9241,\ 2.0608,\ .003429,\ .009988,\ .3721,\ .6059\) for the upper
-block and \(2.3081,\ 2.9183,\ .002586,\ .03219,\ .6429,\ .6576\) for the lower
-block. The tightest comparison is the second one of the upper block, with margin
-\(8\cdot10^{-4}\), and the last one of the lower block, with margin \(6\cdot10^{-4}\).
-The saved output is \texttt{cones5.out}.
+For the coefficients from degree \(120\) on we use the mixture
+\eqref{eq:mixture}. For \(n\ge1\) it gives
+\(h_n=\int(\xi-1)\xi^{n-1}\,d\mu\), and since the support lies in
+\((-.4,.4)\) and \(\mu\) has mass \(\psi<.7\),
+\begin{equation}\label{eq:htail}
+ |h_n|\le.98\,(.4)^{n-1}\qquad(n\ge1).
+\end{equation}
+On \(|y|\le1\) the full norm bound gives \(|u|<\sqrt{1.52}<1.24\).
+
+\emph{The sweeps.} The program \texttt{sweeps.py} reads \(P_f\) from
+\texttt{low5.js} and \(\hat h\) from \texttt{tmp120.json}. It forms
+\(a_0,b_0,M_0\) and the columns of \(T_0\) in integer arithmetic, with the
+tail masses of the columns computed by comparing the total and retained
+absolute masses. It then forms the two triangular sweeps and the eight
+squaring steps for each \(m\). The floating notation of the printed lines is
+diagnostic. Every inequality of \eqref{eq:branchdata},
+\eqref{eq:sweepchecks} and \eqref{eq:sweepchecks2} is an assertion on
+integers. Among the printed values, the sign margin of \(\mathbf u_0\) is
+smallest at \(m=15\), where \(|\mathbf u_0|\approx7.25\cdot10^{-5}\) against
+the threshold \(7\cdot10^{-5}\). The saved output is
+\texttt{sweeps.out}.
 This ends the computer-assisted part of this section.

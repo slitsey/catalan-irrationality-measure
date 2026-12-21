@@ -1,7 +1,7 @@
 # Ancillary files
 
 Scripts and saved outputs for the computer-assisted steps of the paper
-"Diagonal Padé approximants of functions whose poles accumulate".
+"Convergent subsequences of diagonal Padé approximants in the unit disk".
 The scripts and saved outputs accompany the manuscript in `anc/`. From that
 directory run `python -I <script>.py` and compare stdout with the
 corresponding `.out` file.

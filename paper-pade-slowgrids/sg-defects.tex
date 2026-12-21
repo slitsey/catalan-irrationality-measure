@@ -1,0 +1,1078 @@
+\section{Which defects the poles detect}\label{se:defects}
+
+We now change the weights in a window of the Airy scale and ask which changes the poles see.
+Two observables are compared on the same data.
+The first is the set of empty cells of the actual Pad\'e denominator.
+The second is the set of holes of the orthogonal polynomial ensemble built on the same masses.
+Both limits are expressed through one deformed Airy operator.
+The empty cells see the change only through a deformed Airy function, and they miss every change concentrated on zeros of $\Ai$.
+The holes see every change.
+
+\subsection{Setting and results}\label{su:defsetting}
+
+Let the data be analytic, and keep the background interpolants, physical coordinates, edge, slope and normalization of Sections~\ref{se:equilibrium}--\ref{se:phase} for the unmodified data, which we call the background.
+These background quantities are frozen: they do not change when the weights are changed below.
+Put
+\[
+\hbar=\lambda_NN^{-1/3},\qquad \lambda_z=\lambda_NU_N'(\mathcal A_N),\qquad \xi_j=-\lambda_zN^{2/3}(z_j-\mathcal A_N).
+\]
+Since $u_j-a_N=(j-C_N)/N$ and $\lambda_zZ_N'(a_N)=\lambda_N$, Taylor's formula gives, for $\xi_j$ in a fixed compact set,
+\begin{equation}\label{eq:mesh}
+\xi_j=-\hbar(j-C_N)+O(N^{-2/3}),\qquad \xi_j-\xi_{j+1}=\hbar\bigl(1+O(N^{-2/3})\bigr).
+\end{equation}
+So $\hbar$ times counting measure on the points $\xi_j$ converges to Lebesgue measure on compact sets.
+The Airy variable of Theorem~\ref{th:envelope} satisfies $\zeta=\xi+O(N^{-2/3})$ there, and the filled side is $\xi>0$.
+
+Fix a compact interval $J\subset\R$ of positive length.
+For each $N$ let $r_j>0$, with $r_j=1$ whenever $\xi_j\notin J$, and let $E=E_N$ be the finite set of $j$ with $\xi_j\in J$.
+The \emph{modified data} have weights $r_jw_j$, hence masses $r_jm_j$, at the same nodes.
+Put
+\[
+\mu_N=\hbar\sum_{j\in E}r_j^{-1}\delta_{\xi_j},\qquad \omega_N=\hbar\sum_jr_j^{-1}\delta_{\xi_j}.
+\]
+Thus $\mu_N$ is the restriction of $\omega_N$ to $J$, and $\omega_N$ is $\hbar$ times counting measure off $J$.
+We call $\mu_N$ the \emph{inverse mass measure} of the change.
+No smoothness and no pointwise bound on the $r_j$ is assumed.
+
+Let $K(x,y)=\int_0^\infty\Ai(x+s)\Ai(y+s)\,ds$ be the Airy kernel.
+For a finite signed measure $\nu$ on $J$ write $K_\nu v(x)=\int_JK(x,y)v(y)\,d\nu(y)$.
+For a positive finite measure $\mu$ on $J$ put $\nu=\mu-\mathbf 1_J\,dx$ and $\omega=dx+\nu$.
+By Lemma~\ref{le:deformed} below there are unique continuous solutions on $\R$ of
+\begin{equation}\label{eq:deformed}
+\Ai_\mu+K_\nu\Ai_\mu=\Ai,\qquad K_\mu(\cdot,y)+K_\nu K_\mu(\cdot,y)=K(\cdot,y).
+\end{equation}
+For $\mu=\mathbf 1_J\,dx$ they are $\Ai$ and $K$.
+
+\emph{Observables.}
+Let $\tilde p_N$ be the monic orthogonal polynomial of degree $N$ for the modified masses, so that its zeros are the reciprocal poles of the modified approximant $[n+N-1/N]$.
+We call the cell $(x_{j+1},x_j]$ \emph{empty} if it contains no zero of $\tilde p_N$, and we place a mark at $\xi_j$ for each empty cell.
+On the retained window and for large $N$, in the site coordinate of the background this cell is $[j,j+1)$.
+The \emph{ensemble} with the modified masses is the probability measure on $N$-element sets $S$ of indices proportional to $\prod_{i<k\in S}(z_i-z_k)^2\prod_{i\in S}r_im_i$.
+Its \emph{holes} are the indices not in $S$, forming the set $\mathcal H$, and we place a point at $\xi_j$ for each hole $j$.
+At each fixed degree the grid accumulates at $z_\infty$, where infinitely many cells are empty and infinitely many indices are holes.
+We therefore keep only the indices with $|u_j-a_N|\le\epsilon$, for a fixed small $\epsilon>0$.
+This retains every fixed compact set of the $\xi$-line for large $N$ and does not change the polynomial or the ensemble.
+
+\begin{theorem}[Empty cells]\label{th:cells}
+Let $\mu_N\to\mu$ weakly on $J$.
+The marks converge vaguely on $\R$ to the sum of unit atoms at the real zeros of $\Ai_\mu$, and every real zero of $\Ai_\mu$ is simple.
+The limit equals the unperturbed limit $\sum_{h\ge1}\delta_{-\alpha_h}$ if and only if $\Ai\cdot\nu=0$ as a measure, that is, if and only if $\mu$ is Lebesgue measure on $J$ plus nonnegative atoms at zeros of $\Ai$ in $J$.
+\end{theorem}
+
+\begin{remark}
+The converse in the second statement of Theorem~\ref{th:cells} uses observations arbitrarily far along the negative axis, each within a fixed compact window.
+\end{remark}
+
+\begin{theorem}[Holes]\label{th:holes}
+Let $\mu_N\to\mu$ weakly on $J$.
+The holes converge in law to the determinantal point process with kernel $K_\mu$ with respect to the reference measure $\omega$.
+The holes at the indices in $E$ converge in law to a point process on $J$, and this limit equals the restriction to $J$ of the Airy process, the case $\mu=\mathbf 1_J\,dx$, if and only if $\nu=0$.
+\end{theorem}
+
+\begin{corollary}\label{co:bounded}
+Assume only $\sup_N\mu_N(J)<\infty$.
+The marks converge vaguely to $\sum_{h\ge1}\delta_{-\alpha_h}$ if and only if $\Ai\cdot(\mu_N-\mathbf 1_J\,dx)\to0$ weakly.
+The holes at the indices in $E$ converge to the restriction of the Airy process if and only if $\mu_N\to\mathbf 1_J\,dx$ weakly.
+\end{corollary}
+
+The two converses are of different kinds.
+The empty cells give one deterministic configuration, and the theorem identifies exactly the changes that leave it invariant.
+The holes give a law, and the restriction of the law to the window determines $\mu$.
+
+\begin{proof}[Proof of Corollary~\ref{co:bounded}]
+Bounded positive measures on $J$ are weakly sequentially relatively compact, and multiplication by $\Ai$ is weakly continuous.
+If the criterion holds, every subsequence has a further subsequence along which $\mu_N\to\mu$ with $\Ai\cdot\nu=0$, respectively $\nu=0$, and Theorems~\ref{th:cells} and~\ref{th:holes} give the unperturbed limit along it.
+If the criterion fails, a continuous test separates a subsequence from the criterion, and a further subsequence converges to some $\mu$ that violates it.
+The theorems then give a different limit along that subsequence.
+\end{proof}
+
+The proofs occupy the rest of this section.
+Subsection~\ref{su:projection} computes the complementary projection at the edge.
+Subsection~\ref{su:change} records exact identities for the change of measure.
+Subsection~\ref{su:stability} solves the deformed equations and proves that the finite problems converge.
+Subsections~\ref{su:holesproof}--\ref{su:converse} prove the two theorems.
+Subsection~\ref{su:extreme} gives the law of the largest hole, Subsection~\ref{su:centered} characterizes the changes that leave the centered cells invariant, and Subsection~\ref{su:nodes} treats changes of the nodes.
+
+\subsection{The complementary projection}\label{su:projection}
+
+Let $\cP$ be the orthogonal projection in the counting space $\ell^2(\mathbb N)$ onto the vectors $(\sqrt{m_j}\,P(x_j))_j$ with $\deg P<N$, for the background masses.
+It is the projection $\cP_N$ of Subsection~\ref{su:positive} conjugated by the unitary map $\phi\mapsto(\sqrt{m_j}\phi(x_j))_j$.
+Let $\mathsf G$ be the diagonal matrix with entries $(-1)^j$, and put
+\[
+H=\mathsf G(I-\cP)\mathsf G,\qquad L=H/\hbar .
+\]
+Let $\gamma_N$ be the real constant
+\[
+\gamma_N=\frac{(-1)^N(-A_N)^N\,e^{-N(\varkappa_N+\ell_N)/2}\sqrt{U_N'(\mathcal A_N)}}{N^{1/6}\,\Re\mathsf U_N(\mathcal A_N)}
+\]
+with $\mathsf U_N$ from Subsection~\ref{a:su:edge}, and define the \emph{gauged samples} $f_j=\gamma_N(-1)^j\sqrt{m_j}\,p_N(x_j)$.
+
+\begin{proposition}\label{pr:projection}
+Uniformly for $\xi_i,\xi_j$ in each compact set, including $i=j$ and adjacent indices,
+\begin{equation}\label{eq:Lkernel}
+L_{ij}=K(\xi_i,\xi_j)+O(N^{-1/3}),\qquad f_j=\Ai(\xi_j)+O(N^{-1/3}).
+\end{equation}
+Moreover $Hf=f$.
+\end{proposition}
+
+\begin{proof}
+\emph{The Christoffel--Darboux form.}
+Use the masses $W_j$ and the matrix $Y$ of Subsection~\ref{a:su:rhp}.
+A common factor of the masses does not change $\cP$.
+With $s_l=\sum_jW_jq_l(z_j)^2$, the projection has entries $\sqrt{W_iW_j}\sum_{l<N}q_l(z_i)q_l(z_j)/s_l$.
+Multiplication by $z$ in the monic basis has upper coefficient one and lower coefficient $s_l/s_{l-1}$, so telescoping gives the Christoffel--Darboux formula $\sum_{l<N}q_l(z)q_l(w)/s_l=(q_N(z)q_{N-1}(w)-q_{N-1}(z)q_N(w))/(s_{N-1}(z-w))$.
+Since $Y_1=(q_N,-2\pi iNq_{N-1}/s_{N-1})^t$,
+\[
+\cP_{ij}=\frac{\det[\mathbf y(z_i),\mathbf y(z_j)]}{-2\pi iN(z_i-z_j)},\qquad\mathbf y(z)=e^{-N\ell\sigma_3/2}\sqrt{W(z)}\,Y_1(z),
+\]
+where $W(z)=e^{-N\mathcal V(z)}$, so that $W(z_j)=W_j$ near the edge, and the left factor has determinant one.
+On the diagonal $\cP_{ii}=\det[\mathbf y'(z_i),\mathbf y(z_i)]/(-2\pi iN)$, because the derivative of the scalar $\sqrt W$ contributes a determinant of two proportional columns.
+
+\emph{The column at the edge.}
+In the proof of Proposition~\ref{a:pr:edge} we found
+\[
+\mathbf T_1=U'^{-1/2}e^{-N\phi_A}M(\mathbf c_--d_+\mathbf c_+),\qquad \mathbf c_--d_+\mathbf c_+=-ie^{i\pi NU}\bigl(\cos(\pi t)\mathbf a-\sin(\pi t)\mathbf b\bigr)
+\]
+on the upper side of the real diameter near $A$, where $M=\mathbf R\mathbf E_A$ and $t=NU+\frac12$.
+Since $e^{-N\ell\sigma_3/2}Y_1=\mathbf T_1e^{N(g_+-\ell/2)}$ and $g_+-\phi_A+i\pi U=(\mathcal V+\ell)/2+i\pi$,
+\begin{equation}\label{eq:column}
+\mathbf y(z)=(-1)^N(-i)\,U'(z)^{-1/2}M(z)\bigl[\cos(\pi t)\mathbf a(\zeta)-\sin(\pi t)\mathbf b(\zeta)\bigr],\qquad\zeta=N^{2/3}f_A(z).
+\end{equation}
+Here $\det M=\det\mathbf E_A=-2\pi/i=2\pi i$, since $\det\mathbf R=1$.
+By Lemmas~\ref{a:le:local} and~\ref{a:le:error}, $M=M_0N^{\sigma_3/6}$ on a smaller disk, with $M_0$, $M_0^{-1}$ and $M_0'$ bounded uniformly.
+Hence
+\begin{equation}\label{eq:Mvar}
+\|M(z)^{-1}M(w)-I\|\le CN^{1/3}|z-w| .
+\end{equation}
+
+\emph{Off the diagonal.}
+At a node $t=j$, so $\cos(\pi t)=(-1)^j$ and $\sin(\pi t)=0$.
+Factoring $M(z_i)$ out of the determinant,
+\[
+(\mathsf G\cP\mathsf G)_{ij}=\frac{\det[\mathbf a(\zeta_i),\mathbf a(\zeta_j)]+\det[\mathbf a(\zeta_i),(M(z_i)^{-1}M(z_j)-I)\mathbf a(\zeta_j)]}{N\sqrt{U'(z_i)U'(z_j)}\,(z_i-z_j)} .
+\]
+The Airy vectors are bounded on the window, so by~\eqref{eq:Mvar} the second term contributes $O(N^{-2/3})$, uniformly down to adjacent indices.
+The Airy equation gives $\frac{d}{ds}\det[\mathbf a(x+s),\mathbf a(y+s)]=(y-x)\Ai(x+s)\Ai(y+s)$, and the determinant vanishes at $s=+\infty$, so
+\begin{equation}\label{eq:airyCD}
+\det[\mathbf a(x),\mathbf a(y)]=(x-y)K(x,y).
+\end{equation}
+Since $f_A'=-\lambda_z+O(N^{-2/3})$ on the window, $(\zeta_i-\zeta_j)/(z_i-z_j)=-\lambda_zN^{2/3}(1+O(N^{-2/3}))$.
+Also $U'(z)=U'(A)+O(N^{-2/3})$, $\lambda_z/U'(A)=\lambda_N$, $\zeta=\xi+O(N^{-2/3})$, and $K$ has bounded derivatives.
+So $(\mathsf G\cP\mathsf G)_{ij}=-\hbar K(\xi_i,\xi_j)+O(N^{-2/3})$, and $L_{ij}=K(\xi_i,\xi_j)+O(N^{-1/3})$ for $i\ne j$.
+
+\emph{On the diagonal.}
+Differentiating~\eqref{eq:column} at $z_i$, the derivative of $U'^{-1/2}$ gives a multiple of $\mathbf y$ and drops out.
+The derivative of $M$ costs $O(N^{-2/3})$ after division by $N$, by~\eqref{eq:Mvar}.
+The derivative of the bracket at $t=i$ is $(-1)^i\bigl(-\pi NU'\mathbf b(\zeta_i)+\zeta'\mathbf a'(\zeta_i)\bigr)$.
+Since $\det[\mathbf b,\mathbf a]=-1/\pi$, the first part contributes
+\[
+\frac{(-1)\,U'^{-1}\det M\,\det[-\pi NU'\mathbf b,\mathbf a]}{-2\pi iN}=\frac{-U'^{-1}\cdot2\pi i\cdot NU'}{-2\pi iN}=1
+\]
+to $\cP_{ii}$.
+The second part contributes $U'^{-1}\zeta'\det[\mathbf a',\mathbf a]/N$, and $\det[\mathbf a'(x),\mathbf a(x)]=\Ai'(x)^2-x\Ai(x)^2=K(x,x)$.
+As before this is $-\hbar K(\xi_i,\xi_i)+O(N^{-1})$.
+So $\cP_{ii}=1-\hbar K(\xi_i,\xi_i)+O(N^{-2/3})$, and $H_{ii}=1-\cP_{ii}$ gives the diagonal case.
+The identity part cancels exactly before the division by $\hbar$.
+
+\emph{The samples.}
+Taking real parts as in Proposition~\ref{a:pr:edge}, the first component of~\eqref{eq:column} at $z_j$ is
+\[
+e^{-N\ell/2}\sqrt{W_j}q_N(z_j)=(-1)^{N+j}U'(z_j)^{-1/2}N^{1/6}\bigl(\Re\mathsf U_N\Ai(\zeta_j)+N^{-1/3}\Re\mathsf V_N\Ai'(\zeta_j)\bigr).
+\]
+With $\sqrt{W_j}=e^{-N\varkappa_N/2}\sqrt{m_j}$ and~\eqref{eq:qN} this gives
+\[
+f_j=\Bigl(\frac{U'(A)}{U'(z_j)}\Bigr)^{1/2}\frac{\Re\mathsf U_N(z_j)}{\Re\mathsf U_N(A)}\bigl(\Ai(\zeta_j)+O(N^{-1/3})\bigr)=\Ai(\xi_j)+O(N^{-1/3}),
+\]
+since $\Re\mathsf U_N$ is bounded below with bounded derivative and $|z_j-A|=O(N^{-2/3})$.
+Finally the vector $(\sqrt{m_j}p_N(x_j))_j$ is orthogonal to the range of $\cP$, so $(I-\cP)$ fixes it, and conjugation by $\mathsf G$ gives $Hf=f$.
+\end{proof}
+
+\subsection{The exact change of measure}\label{su:change}
+
+Let $D_r$ be the diagonal matrix with entries $r_j^{-1}-1$, supported on $E$, and $B=\hbar D_r$.
+Define the gauged samples of the modified data with the same constant and the background masses, $\tilde f_j=\gamma_N(-1)^j\sqrt{m_j}\,\tilde p_N(x_j)$, and the \emph{paid samples} $g_N=r\tilde f$.
+
+\begin{lemma}\label{le:change}
+\begin{enumerate}
+\item $(I+HD_r)g_N=f$, and $\tilde f_j=g_N(j)/r_j$ has the sign of $(-1)^j\gamma_N\tilde p_N(x_j)$.
+\item The number $\det(I+HD_r)$, computed on any finite set containing $E$, is positive.
+For a finitely supported function $v>-1$ on the indices, the expectation of $\prod_{j\in\mathcal H}(1+v_j)$ in the modified ensemble is
+\begin{equation}\label{eq:genfun}
+\det\bigl(I+R_N\operatorname{diag}(\hbar v/r)\bigr),\qquad R_N=(I+HD_r)^{-1}L=(I+LB)^{-1}L,
+\end{equation}
+computed on any finite set containing $E$ and the support of $v$.
+\item On such a set $R_N$ is symmetric and positive semidefinite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The difference $\tilde p_N-p_N$ has degree less than $N$, so $\tilde f-f$ lies in $\mathsf G$ times the range of $\cP$, and $H(\tilde f-f)=0$.
+With $Hf=f$ this gives $H\tilde f=f$.
+Orthogonality for the modified masses says that $(r_j\sqrt{m_j}\tilde p_N(x_j))_j$ is orthogonal to the range of $\cP$, so $Hg_N=g_N$.
+Substituting $\tilde f=g_N+D_rg_N$ into $H\tilde f=f$ gives the identity.
+The sign statement holds because $r_j>0$.
+
+(2) Choose an orthonormal basis of the range of $\cP$ and let $V$ be the matrix with these $N$ columns, so $\cP=VV^t$.
+By the Vandermonde formula the squared $N\times N$ minors $\det(V_S)^2$ are proportional to $\prod_{i<k\in S}(z_i-z_k)^2\prod_{i\in S}m_i$, and by the Cauchy--Binet formula they sum to $\det(V^tV)=1$.
+So the background ensemble is $\mathbb P_1(S)=\det(V_S)^2$.
+For finitely supported $v$, Cauchy--Binet gives $\mathbb E_1\prod_{i\in S}(1+v_i)=\det(V^t\operatorname{diag}(1+v)V)=\det(I+\operatorname{diag}(v)\cP)$, a determinant on the support of $v$.
+For $v>-1$, writing $\prod_{i\notin S}(1+v_i)=\prod_{\supp v}(1+v_i)\prod_{i\in S}(1+v_i)^{-1}$ gives $\mathbb E_1\prod_{i\notin S}(1+v_i)=\det(I+\operatorname{diag}(v)(I-\cP))=\det(I+H\operatorname{diag}(v))$.
+This is a polynomial identity in $v$, and the conjugation by $\mathsf G$ does not change the determinant.
+Since $r=1$ off $E$, $\prod_{i\in S}r_i=\prod_Er_i\cdot\prod_{i\in E\setminus S}r_i^{-1}$.
+So the modified ensemble has density $\prod_{i\in\mathcal H}r_i^{-1}$ relative to $\mathbb P_1$, up to normalization.
+Its normalizer is $\mathbb E_1\prod_{i\in\mathcal H}r_i^{-1}=\det(I+HD_r)>0$, and
+\[
+\mathbb E_r\prod_{i\in\mathcal H}(1+v_i)=\frac{\det\bigl(I+H\operatorname{diag}(r^{-1}(1+v)-1)\bigr)}{\det(I+HD_r)}=\det\bigl(I+(I+HD_r)^{-1}H\operatorname{diag}(v/r)\bigr),
+\]
+which is~\eqref{eq:genfun}.
+On a finite set $\mathcal F$ containing $E$, the block structure of $I+HD_r$ shows that the $\mathcal F\times\mathcal F$ block of $(I+HD_r)^{-1}H$ is $(I+H_{\mathcal F}D_r)^{-1}H_{\mathcal F}$, where $H_{\mathcal F}$ is the compression.
+
+(3) On $\mathcal F$ we have $0\le H_{\mathcal F}\le I$, and with $m_r=\min(1,\min_Er_j^{-1})>0$ we have $D_r\ge(m_r-1)I$.
+So $I+H_{\mathcal F}^{1/2}D_rH_{\mathcal F}^{1/2}\ge m_rI$, and
+\[
+\hbar R_N=(I+H_{\mathcal F}D_r)^{-1}H_{\mathcal F}=H_{\mathcal F}^{1/2}\bigl(I+H_{\mathcal F}^{1/2}D_rH_{\mathcal F}^{1/2}\bigr)^{-1}H_{\mathcal F}^{1/2},
+\]
+which is symmetric and positive semidefinite.
+\end{proof}
+
+\subsection{The deformed Airy operators}\label{su:stability}
+
+Let $\varphi_x(s)=\Ai(x+s)$ for $s\ge0$.
+For $x$ in a compact subset of $\C$ the function $\varphi_x$ decays like $e^{-cs^{3/2}}$, so the map $x\mapsto\varphi_x$ is holomorphic into the complexified $L^2(0,\infty)$.
+For holomorphic continuation use the complex bilinear extension of the real inner product.
+We have $K(x,y)=\langle\varphi_x,\varphi_y\rangle$.
+Let $F:L^2(0,\infty)\to L^2(J)$ be the operator $(Fv)(x)=\langle\varphi_x,v\rangle$, so that $FF^*$ is the integral operator $K_J$ with kernel $K$ on $L^2(J,dx)$ and $F^*F=\int_J\varphi_y\otimes\varphi_y\,dy$.
+
+\begin{lemma}\label{le:deformed}
+\begin{enumerate}
+\item $\|FF^*\|<1$.
+\item For a positive finite measure $\mu$ on $J$ and $\nu=\mu-\mathbf 1_J\,dx$, the operator $T=I+\int_J\varphi_y\otimes\varphi_y\,d\nu(y)$ on $L^2(0,\infty)$ satisfies $T\ge(1-\|FF^*\|)I$.
+\item For every continuous $b$ on $\R$ the equation $u+K_\nu u=b$ has a unique continuous solution, given by $u(x)=b(x)-\langle\varphi_x,T^{-1}\int_J\varphi_yb(y)\,d\nu(y)\rangle$.
+In particular $K_\mu(x,y)=\langle\varphi_x,T^{-1}\varphi_y\rangle$, which is symmetric and positive semidefinite with $K_\mu(x,x)\ge K(x,x)/\|T\|>0$.
+Both $\Ai_\mu$ and $K_\mu$ extend analytically in each variable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The Airy transform $\mathcal Av(x)=\int_\R\Ai(x+s)v(s)\,ds$ is unitary on $L^2(\R)$.
+Indeed, by the integral representation of $\Ai$~\cite[(9.5.1)]{DLMF}, for Schwartz functions the Fourier transform with kernel $e^{-ikx}$ gives $\widehat{\mathcal Av}(k)=e^{ik^3/3}\hat v(-k)$, and Plancherel extends the isometry.
+Applying the formula twice shows $\mathcal A^2=I$, so $\mathcal A$ is unitary.
+Extending $v\in L^2(0,\infty)$ by zero, $Fv$ is the restriction of $\mathcal Av$ to $J$, so $\|F\|\le1$.
+The operator $FF^*$ is compact, since $\int_JK(x,x)\,dx<\infty$.
+If $\|FF^*\|=1$ there is $w\in L^2(J)$ of norm one with $FF^*w=w$, so $\|F^*w\|=1$.
+Now $F^*w$ is the restriction to $(0,\infty)$ of $\mathcal A(w\mathbf 1_J)$, which has norm one on all of $\R$.
+So $\mathcal A(w\mathbf 1_J)$ vanishes on $(-\infty,0)$.
+It is an entire function of its argument, since $J$ is compact, so it vanishes identically, and $w=0$ by unitarity, a contradiction.
+
+(2) $T=I-F^*F+\int_J\varphi_y\otimes\varphi_y\,d\mu(y)\ge I-F^*F\ge(1-\|FF^*\|)I$, the integral converging in operator norm since $y\mapsto\varphi_y$ is continuous.
+
+(3) With $w=T^{-1}\int_J\varphi_yb(y)\,d\nu(y)$ and $u$ as stated, $\int_J\varphi_yu(y)\,d\nu(y)=\int_J\varphi_yb\,d\nu-(T-I)w=w$, so $K_\nu u(x)=\langle\varphi_x,w\rangle=b(x)-u(x)$.
+If $u+K_\nu u=0$, then $w'=\int_J\varphi_yu\,d\nu$ satisfies $u(x)=-\langle\varphi_x,w'\rangle$, hence $w'=-(T-I)w'$, so $Tw'=0$, $w'=0$ and $u=0$.
+For $b=K(\cdot,y)=\langle\varphi_\cdot,\varphi_y\rangle$ the formula gives $K(x,y)-\langle\varphi_x,T^{-1}(T-I)\varphi_y\rangle=\langle\varphi_x,T^{-1}\varphi_y\rangle$.
+The lower bound follows from $\langle\varphi_x,T^{-1}\varphi_x\rangle\ge\|\varphi_x\|^2/\|T\|$, and $\|\varphi_x\|^2=K(x,x)>0$ because $\Ai$ does not vanish on any half-line.
+\end{proof}
+
+The discrete problems converge to these equations.
+Put $\nu_N=\sum_{j\in E}\hbar(r_j^{-1}-1)\delta_{\xi_j}$, so that $\nu_N\to\nu$ weakly and $\|\nu_N\|\le\mu_N(J)+\hbar\#E\le C$.
+In this notation $(I+HD_r)u(i)=u(i)+\int L(i,\cdot)u\,d\nu_N$, with mesh values under the integral.
+
+\begin{lemma}\label{le:stability}
+\begin{enumerate}
+\item For large $N$ the matrix $(I+HD_r)$ restricted to $E$ has an inverse bounded on $\ell^\infty(E)$ uniformly in $N$.
+\item Let $b_N$ be vectors with $b_N(i)\to b(\xi_i)$ uniformly on mesh points in compact sets, with $b$ continuous, and let $u_N=(I+HD_r)^{-1}b_N$.
+Then $u_N(i)\to u(\xi_i)$ uniformly on mesh points in compact sets, where $u+K_\nu u=b$.
+\item Consequently $g_N(i)=\Ai_\mu(\xi_i)+o(1)$ and $R_N(i,j)=K_\mu(\xi_i,\xi_j)+o(1)$, uniformly on compact sets.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Otherwise, along a subsequence, there are $u_N$ on $E$ with $\|u_N\|_\infty=1$ and residual $(I+HD_r)u_N\to0$ in maximum norm.
+By~\eqref{eq:Lkernel},
+\[
+u_N(i)=v_N(\xi_i)+o(1),\qquad v_N(x)=-\int K(x,y)u_N\,d\nu_N(y),
+\]
+the error being bounded by the residual plus $\sup|L-K|\cdot\|\nu_N\|$.
+The functions $v_N$ and their derivatives on $J$ are bounded by the variation bound times the suprema of $K$ and $\partial_xK$.
+So a subsequence converges uniformly on $J$ to a continuous $v$, and $\|v\|_\infty=1$ because the mesh becomes dense.
+Replacing $u_N$ by the values of $v$ costs $o(1)$, and weak convergence $\nu_N\to\nu$, uniform over the compact family $\{K(x,\cdot)v:x\in J\}$, gives $v=-K_\nu v$.
+This contradicts Lemma~\ref{le:deformed}(3).
+
+(2) Substitute the values of $u$ into the discrete equations on $E$.
+The residual is bounded by the input error, by $\sup|L-K|\cdot\|u\|_\infty\|\nu_N\|$, and by the weak error on the compact family $\{K(x,\cdot)u:x\in J\}$.
+All tend to zero, so (1) gives convergence on $E$.
+At mesh points in a larger compact set the equation expresses $u_N(i)$ through $b_N(i)$ and the values on $E$, which adds at most $\sup|L|\cdot\|\nu_N\|$ times the error already controlled, together with the input error and the uniform weak-measure and kernel errors on the larger compact, estimated as in the preceding sentence.
+
+(3) For $g_N$ use $b_N=f$ and Proposition~\ref{pr:projection}.
+For the columns of $R_N$ use $b_N=L(\cdot,j)$, which tends to $K(\cdot,y)$ when $\xi_j\to y$, uniformly in $y$ on compact sets by continuity.
+\end{proof}
+
+\subsection{The holes}\label{su:holesproof}
+
+\begin{proof}[Proof of Theorem~\ref{th:holes}]
+The measures $\omega_N$ converge vaguely to $\omega$, by~\eqref{eq:mesh} off $J$ and by the hypothesis on $J$, with uniformly bounded mass on compact sets.
+Let $\psi\ge0$ be continuous with compact support, and let $I$ be a compact interval containing $J$ and the support of $\psi$ in its interior.
+Take $v=e^{-\psi}-1$ in~\eqref{eq:genfun}.
+Expanding the finite determinant, the Laplace functional of the holes is
+\[
+\mathbb E_r\exp\Bigl(-\sum_{j\in\mathcal H}\psi(\xi_j)\Bigr)=\sum_{k\ge0}\frac1{k!}\int_{I^k}\det\bigl[R_N(i_p,i_q)\bigr]_{p,q\le k}\prod_{p=1}^kv(\xi_{i_p})\,d\omega_N^{\otimes k},
+\]
+where the integration variables run over the mesh points $\xi_{i_p}$ and repeated indices give zero.
+By Lemma~\ref{le:change}(3) and Hadamard's inequality the determinant is at most $\prod_pR_N(i_p,i_p)\le C^k$, so the $k$-th term is at most $(C\|v\|_\infty\omega_N(I))^k/k!$.
+By Lemma~\ref{le:stability}(3) and weak convergence of $\omega_N^{\otimes k}$, each term converges to the corresponding integral with $K_\mu$ and $\omega$.
+This includes collisions of mesh points at atoms of $\omega$.
+The limit is the Fredholm expansion of $\det(I+K_\mu v)$ on $L^2(\omega)$.
+
+The expected number of holes in $I$ is $\int_IR_N(i,i)\,d\omega_N\le C\omega_N(I)$, so the hole processes are tight, and every subsequential limit has the Laplace functional just computed.
+So they converge in law.
+The same series bound for positive constant multiples of $v$ gives uniform exponential moments, and expanding in the test parameters identifies the factorial moment measures with $\det[K_\mu(x_p,x_q)]\,d\omega^{\otimes k}$.
+These densities vanish when two arguments coincide, so the limit is simple even at atoms of $\omega$.
+Hence the limit is the determinantal process with kernel $K_\mu$ and reference measure $\omega$.
+
+For the restriction to $J$ use the indices in $E$, whose reference measure is exactly $\mu_N$, and the generating functionals of Subsection~\ref{su:converse}.
+If $\nu=0$, then $K_\mu=K$ and $\omega=dx$, which is the Airy process.
+The converse is proved in Subsection~\ref{su:converse}.
+\end{proof}
+
+\subsection{The empty cells}\label{su:cellsproof}
+
+\begin{lemma}\label{le:wedge}
+Let $\mathcal F$ be a finite set of indices containing $E$ and an index $k$ with $|\xi_k|\le\hbar$, and let $X_d=\operatorname{diag}(\xi_i)_{i\in \mathcal F}$.
+There is a vector $d$ on $\mathcal F$ with $d_k=0$ such that, on $\mathcal F$,
+\begin{equation}\label{eq:wedge}
+[X_d,L]=fd^t-df^t,\qquad (\xi_i-\xi_j)R_N(i,j)=g_N(i)e_N(j)-e_N(i)g_N(j),
+\end{equation}
+where $e_N=(I+LB)^{-1}d$.
+As $N\to\infty$, $d_i\to d_0(\xi_i)$ uniformly on compact sets, with $d_0(x)=\Ai'(x)-\Ai'(0)\Ai(x)/\Ai(0)$, and $e_N(i)\to e(\xi_i)$ with $e+K_\nu e=d_0$.
+\end{lemma}
+
+\begin{proof}
+By the Christoffel--Darboux form, for $i\ne j$ the entry $(\xi_i-\xi_j)L_{ij}$ is a constant multiple of $(-1)^{i+j}\sqrt{W_iW_j}\,(q_N(z_i)q_{N-1}(z_j)-q_{N-1}(z_i)q_N(z_j))$, because $\xi_i-\xi_j$ is a constant multiple of $z_i-z_j$ and the identity part of $H$ is diagonal.
+This is a wedge of the vectors $((-1)^i\sqrt{W_i}q_N(z_i))_i$, a multiple of $f$, and $((-1)^i\sqrt{W_i}q_{N-1}(z_i))_i$.
+Both sides vanish on the diagonal.
+Since $f_k\to\Ai(0)>0$, we may subtract a multiple of $f$ from the second vector to make it vanish at $k$, and then the $(i,k)$ entry gives $d_i=-(\xi_i-\xi_k)L_{ik}/f_k$.
+By~\eqref{eq:Lkernel} and~\eqref{eq:airyCD}, $d_i\to-xK(x,0)/\Ai(0)=d_0(x)$ for $\xi_i\to x$.
+
+Since $B$ and $X_d$ are diagonal, they commute, and
+\[
+(I+LB)[X_d,R_N](I+BL)=(I+LB)X_dL-LX_d(I+BL)=[X_d,L]+L(BX_d-X_dB)L,
+\]
+and the last term vanishes.
+Here $R_N=(I+LB)^{-1}L=L(I+BL)^{-1}$, and the $\mathcal F\times\mathcal F$ blocks are computed as in Lemma~\ref{le:change}.
+Since $L$ and $B$ are symmetric, $d^t(I+BL)^{-1}=((I+LB)^{-1}d)^t$, and $(I+LB)^{-1}f=g_N$ by Lemma~\ref{le:change}(1).
+This gives the second identity.
+The convergence of $e_N$ is Lemma~\ref{le:stability}(2).
+\end{proof}
+
+\begin{lemma}\label{le:counting}
+Let $\tilde p_N$ be as above.
+Each closed interval $[x_{j+1},x_j]$ contains at most one zero of $\tilde p_N$, and two zeros of $\tilde p_N$ never lie at adjacent nodes.
+If $g_N(j)$ and $g_N(j+1)$ are nonzero, the cell $(x_{j+1},x_j]$ is empty if and only if they have opposite signs.
+If $g_N(j)=0$, then $g_N(j\pm1)\ne0$, the cell $(x_{j+1},x_j]$ is occupied, the cell $(x_j,x_{j-1}]$ is empty, and $g_N(j-1)$ and $g_N(j+1)$ have opposite signs.
+\end{lemma}
+
+\begin{proof}
+The zeros of $\tilde p_N$ are real and simple by Proposition~\ref{s:pr:positive}(2) applied to the modified data.
+Let $y<y'$ be consecutive zeros and suppose no node lies strictly between them.
+Set $q(x)=\tilde p_N(x)/((x-y)(x-y'))$, a polynomial.
+Orthogonality of $\tilde p_N$ to $q$ gives
+\[
+0=\sum_ir_im_i(x_i-y)(x_i-y')q(x_i)^2.
+\]
+Every term is nonnegative, and infinitely many are positive, a contradiction.
+So a node lies strictly between any two consecutive zeros, which gives the first two claims.
+For nonzero $g_N(j)$ and $g_N(j+1)$ the cell contains zero or one zeros, and one exactly when $\tilde p_N(x_j)\tilde p_N(x_{j+1})<0$.
+By Lemma~\ref{le:change}(1) and the factor $(-1)^j$, this means that $g_N(j)$ and $g_N(j+1)$ have the same sign.
+If $\tilde p_N(x_j)=0$, the zero $x_j$ lies in $(x_{j+1},x_j]$, and by the first claim the open intervals $(x_{j+1},x_j)$ and $(x_j,x_{j-1})$ contain no zero and $x_{j\pm1}$ are not zeros.
+So $(x_j,x_{j-1}]$ is empty, and $\tilde p_N$ changes sign exactly once between $x_{j+1}$ and $x_{j-1}$.
+With the factor $(-1)^j$ this means that $g_N(j-1)$ and $g_N(j+1)$ have opposite signs.
+\end{proof}
+
+So the marks are in one-to-one correspondence with the sign reversals of the sequence $g_N$ after its zero entries are deleted.
+A reversal between consecutive nonzero entries $j,j+1$ marks $\xi_j$, and a zero entry at $j$ gives one reversal between $j-1$ and $j+1$ and marks $\xi_{j-1}$.
+
+\begin{proof}[Proof of Theorem~\ref{th:cells}, first part]
+Apply Lemma~\ref{le:wedge} on finite sets $\mathcal F$ exhausting the retained compact windows.
+Along mesh pairs the second identity in~\eqref{eq:wedge} converges to $(x-y)K_\mu(x,y)=\Ai_\mu(x)e(y)-e(x)\Ai_\mu(y)$.
+Both sides are analytic, so the identity holds for all real $x,y$, and differentiating in $x$ at $y=x$ gives
+\begin{equation}\label{eq:wronskmu}
+\Ai_\mu'(x)e(x)-e'(x)\Ai_\mu(x)=K_\mu(x,x)>0 .
+\end{equation}
+Hence $\Ai_\mu$ is not identically zero, its real zeros are isolated and simple, and $e\ne0$ at each of them.
+
+Let $[\alpha,\beta]$ be a compact interval with $\Ai_\mu(\alpha)\Ai_\mu(\beta)\ne0$.
+Around each zero $x_0$ of $\Ai_\mu$ in $(\alpha,\beta)$ choose a closed interval $I_0$ on which $e$ has constant nonzero sign, $K_\mu>0$ on $I_0\times I_0$, and $\Ai_\mu$ has opposite nonzero signs at the two ends and no other zero.
+On the mesh points of $I_0$ the values $e_N$ have the sign of $e$ and $R_N>0$ for large $N$, by Lemma~\ref{le:stability}.
+By~\eqref{eq:wedge} the divided difference of $g_N/e_N$ between two mesh points of $I_0$ is $R_N(i,j)/(e_N(i)e_N(j))>0$.
+So $g_N/e_N$ is strictly monotone in $\xi$ on $I_0$, with endpoint values of opposite signs.
+Hence $g_N$ has exactly one sign reversal on $I_0$, possibly through one exact zero.
+On the closure of the complement of these intervals in $[\alpha,\beta]$, $|\Ai_\mu|$ is bounded below, so $g_N$ has no sign reversal there for large $N$.
+Overlapping the intervals slightly at their ends covers all pairs of consecutive mesh points.
+By Lemma~\ref{le:counting} the marks in $[\alpha,\beta]$ are exactly one in each $I_0$.
+Shrinking the intervals $I_0$ proves vague convergence.
+\end{proof}
+
+\subsection{The converses}\label{su:converse}
+
+\begin{proof}[Proof of Theorem~\ref{th:cells}, second part]
+Suppose the marks converge to $\sum_h\delta_{-\alpha_h}$.
+Then the real zeros of $\Ai_\mu$ are exactly the zeros $-\alpha_h$ of $\Ai$.
+For each zero $\alpha=-\alpha_h$ outside $J$, the equation~\eqref{eq:deformed} at $\alpha$ and~\eqref{eq:airyCD}, which gives $K(\alpha,y)=-\Ai'(\alpha)\Ai(y)/(\alpha-y)$, yield
+\[
+\int_J\frac{\Ai(y)\Ai_\mu(y)}{\alpha-y}\,d\nu(y)=0,
+\]
+since $\Ai'(\alpha)\ne0$.
+There are infinitely many such $\alpha$, tending to $-\infty$.
+The function $\mathsf m(s)=\int_J\Ai(y)\Ai_\mu(y)(1-sy)^{-1}\,d\nu(y)$ is analytic for $|s|<(1+\max_J|y|)^{-1}$ and vanishes at $s=1/\alpha$ for all these $\alpha$.
+So $\mathsf m=0$, all moments of the measure $\Ai\cdot\Ai_\mu\cdot\nu$ vanish, and this measure is zero since polynomials are dense in $C(J)$.
+Off the common zero set of $\Ai$ and $\Ai_\mu$ the factor $\Ai_\mu$ is nonzero, so $\Ai\cdot\nu=0$ there, and on the zero set it holds trivially.
+Hence $\nu$ is supported on the finitely many zeros of $\Ai$ in $J$, and its atoms are nonnegative because $\mu\ge0$ and $dx$ has no atoms.
+Conversely, if $\Ai\cdot\nu=0$ then $K_\nu\Ai=0$, so $\Ai_\mu=\Ai$ by uniqueness, and the first part gives the unperturbed limit.
+\end{proof}
+
+For the holes on $J$ we use the odds kernel
+\[
+\mathcal K(x,y)=\langle\varphi_x,(I-F^*F)^{-1}\varphi_y\rangle,\qquad x,y\in J,
+\]
+which is the continuous kernel of $K_J(I-K_J)^{-1}=\sum_{n\ge1}K_J^n=F(I-F^*F)^{-1}F^*$, and satisfies $\mathcal K(x,x)\ge K(x,x)>0$.
+
+\begin{lemma}\label{le:odds}
+For every continuous $s\ge0$ on $J$, the expectation of $\prod s(\xi_j)$ over the holes $j\in E$ in the modified ensemble converges to
+\[
+\frac{\sum_k\frac1{k!}\int_{J^k}\det[\mathcal K(x_p,x_q)]\prod_ps(x_p)\,d\mu^{\otimes k}}{\sum_k\frac1{k!}\int_{J^k}\det[\mathcal K(x_p,x_q)]\,d\mu^{\otimes k}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H_E$ be the compression of $H$ to $E$.
+The matrix $I-H_E$ is $I+HD$ restricted to $E$ for $D=-1$ on $E$, which corresponds to the inverse mass measure zero and $\nu=-\mathbf 1_J\,dx$.
+Lemma~\ref{le:stability} applies, since its proof uses only the uniqueness in Lemma~\ref{le:deformed}(3), and $T=I-F^*F$ is invertible.
+So $I-H_E$ is invertible for large $N$, and $\mathcal K_N=(I-H_E)^{-1}H_E/\hbar$ converges uniformly to $\mathcal K$, since $(I-F^*F)^{-1}$ gives the solution of the corresponding column equations.
+The matrices $\mathcal K_N$ are positive semidefinite by spectral calculus, since $0\le H_E\le I$.
+By the proof of Lemma~\ref{le:change}(2) with $v=s-1$ on $E$, the expectation equals
+\[
+\frac{\det(I-H_E+H_E\operatorname{diag}(s/r))}{\det(I-H_E+H_E\operatorname{diag}(1/r))}=\frac{\det(I+\mathcal K_N\operatorname{diag}(\hbar s/r))}{\det(I+\mathcal K_N\operatorname{diag}(\hbar/r))}.
+\]
+The reference measure of $\operatorname{diag}(\hbar/r)$ on $E$ is $\mu_N$.
+The Hadamard bound and the convergence $\mu_N\to\mu$, including atoms, give convergence of both series, and the denominator is at least one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:holes}, restriction to $J$]
+By Lemma~\ref{le:odds} the holes at indices in $E$ converge in law, and the limit has empty probability $1/Z$ and exactly-one-point distribution $\mathcal K(x,x)\mu(dx)/Z$, where $Z$ is the denominator in Lemma~\ref{le:odds}.
+Their ratio $\mathcal K(x,x)\mu(dx)$ determines $\mu$, because $\mathcal K(x,x)$ is continuous and positive.
+For $\mu=\mathbf 1_J\,dx$ the limit is the restriction of the Airy process.
+So the restricted limit equals the restricted Airy process exactly when $\mu=\mathbf 1_J\,dx$, that is when $\nu=0$.
+\end{proof}
+
+\begin{remark}\label{re:conditioning}
+If $\mu=0$, the limiting holes avoid $J$ almost surely, and on the whole line the limit is the Airy process conditioned to have no point in $J$.
+Indeed the generating determinant with factors zero on $E$ and $e^{-\psi}$ elsewhere factors as in~\eqref{eq:genfun} with $D_r=-1$ on $E$.
+The empty probability of $J$ for the Airy process is positive, by the odds formula of Lemma~\ref{le:odds} at $\mu=dx$.
+For example $r_j^{-1}=\hbar$ on $E$ gives $\mu_N(J)=\hbar^2\#E\to0$.
+\end{remark}
+
+\subsection{The largest hole}\label{su:extreme}
+
+Theorem~\ref{th:holes} describes the holes on compact windows of the Airy scale.
+The hole of smallest index has the largest Airy coordinate, and its law needs control of the filled side outside every compact window.
+Put
+\[
+M_N=\max\{\xi_j:j\in\mathcal H\},
+\]
+the maximum over all holes of the infinite grid.
+It is attained at the least hole index, because the set of hole indices is nonempty and the Airy coordinates decrease strictly with the index.
+
+\begin{theorem}\label{th:extreme}
+Let $\mu_N\to\mu$ weakly on $J$.
+Then $M_N$ converges in law to a finite random variable $M$ with
+\[
+\mathbb P(M\le t)=\det(I-K_\mu)_{L^2((t,\infty),\omega)}\qquad(t\in\R),
+\]
+and $\mathbb P(M_N\le t)$ converges to this value at every $t$ that is not an atom of $\nu$.
+For $\mu=\mathbf 1_J\,dx$ the limit is the Tracy--Widom distribution $F_2(t)=\det(I-K)_{L^2(t,\infty)}$ of~\cite{TracyWidom}.
+\end{theorem}
+
+The restriction of $K_\mu$ to $(t,\infty)$ is a continuous positive semidefinite kernel with integrable diagonal, shown in the proof, so the Fredholm determinant is defined.
+The proof rests on an estimate of the background complementary projection deep in the filled region.
+
+\begin{lemma}\label{le:deephead}
+For each $\epsilon>0$ there is $c>0$ with $H_{jj}\le e^{-cN}$ for all $j\le(a-\epsilon)N$ and all large $N$.
+\end{lemma}
+
+\begin{proof}
+The diagonal entry $H_{jj}=1-\cP_{jj}$ is the squared distance from the $j$-th coordinate vector to the range of $\cP$.
+Let $S$ be a maximizing set as in Lemma~\ref{s:le:exchange}, so that $[1,(a-\epsilon/2)N]\subset S$ for large $N$, and let $l_j$ be the cardinal polynomial of degree $N-1$ on the nodes of $S$.
+The vector $(\sqrt{m_k/m_j}\,l_j(x_k))_k$ lies in the range of $\cP$, has entry one at $j$ and vanishes on $S\setminus\{j\}$.
+By~\eqref{s:eq:T12},
+\[
+H_{jj}\le\sum_{k\notin S}\frac{m_k}{m_j}|l_j(x_k)|^2=\sum_{k\notin S}\frac{e^{N(H_S(k)-H_S(j))}}{|z_k-z_j|^2}.
+\]
+Every $k\notin S$ exceeds $j$, so $|z_k-z_j|\ge c_1/N$ by~\eqref{s:eq:spacing} and the monotonicity of the $z_k$.
+By Lemma~\ref{s:le:exchange}(1) and~(2) and the strict inequality $H>\ell$ on $(0,a)$, there is $\kappa>0$ with $H_S(j)\ge\ell+2\kappa$ for $j\le(a-\epsilon)N$ and large $N$.
+For $u_k\le K$ Lemma~\ref{s:le:exchange}(4) gives $H_S(k)\le\ell+o(1)$, so these at most $KN$ terms contribute $O(N^3e^{-(2\kappa-o(1))N})$.
+For $u_k>K$ part~(3) gives $H_S(k)\le C-cu_k$, and the terms form a geometric series bounded by $e^{N(C-cK-\ell)}$, which is smaller than $e^{-\kappa N}$ once $K$ is large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:extreme}]
+\emph{The filled side of the background.}
+We first show
+\begin{equation}\label{eq:filledtail}
+\lim_{T\to\infty}\limsup_{N\to\infty}\sum_{j:\,\xi_j>T}H_{jj}=0 .
+\end{equation}
+Take the disk about $\mathcal A_N$ on which~\eqref{eq:column} and~\eqref{eq:Mvar} hold, and choose $\epsilon>0$ so small that $z_j$ lies in a smaller concentric disk whenever $|u_j-a_N|\le2\epsilon$.
+By Lemma~\ref{le:deephead} the indices $j\le(a-\epsilon)N$ contribute at most $Ne^{-cN}$.
+For the remaining indices of the filled side we compute $\cP_{jj}$ from~\eqref{eq:column}, as in the proof of Proposition~\ref{pr:projection}, but now without restricting $\zeta_j=N^{2/3}f_A(z_j)$ to a compact set.
+Write $\mathbf y=(-1)^N(-i)U'^{-1/2}M\mathbf v$ with $\mathbf v=\cos(\pi t)\mathbf a(\zeta)-\sin(\pi t)\mathbf b(\zeta)$.
+The derivative of the scalar factor drops out of $\det[\mathbf y',\mathbf y]$, and $\det M=2\pi i$, so
+\[
+\cP_{jj}=\frac{\det[\mathbf y'(z_j),\mathbf y(z_j)]}{-2\pi iN}=\frac{\det[\mathbf v',\mathbf v]+\det[M^{-1}M'\mathbf v,\mathbf v]}{NU'}\Big|_{z=z_j}.
+\]
+At a node $\mathbf v=(-1)^j\mathbf a(\zeta_j)$ and $\mathbf v'=(-1)^j\bigl(-\pi NU'\mathbf b(\zeta_j)+\zeta'\mathbf a'(\zeta_j)\bigr)$.
+With $\det[\mathbf b,\mathbf a]=-1/\pi$ and $\det[\mathbf a',\mathbf a]=K(\zeta,\zeta)$ this gives
+\[
+H_{jj}=1-\cP_{jj}=-\frac{\zeta'K(\zeta_j,\zeta_j)+\det[M^{-1}M'\mathbf a(\zeta_j),\mathbf a(\zeta_j)]}{NU'(z_j)} .
+\]
+Here $U'$ is bounded below, $|\zeta'|\le CN^{2/3}$ and $\|M^{-1}M'\|\le CN^{1/3}$ by~\eqref{eq:Mvar}, so
+\[
+H_{jj}\le CN^{-1/3}K(\zeta_j,\zeta_j)+CN^{-2/3}\|\mathbf a(\zeta_j)\|^2 .
+\]
+On the filled side $\zeta_j\ge0$, and $\zeta_j$ is comparable to $\xi_j$, because $f_A(z)/(\mathcal A_N-z)$ is bounded above and below on the real diameter.
+The expansions of $\Ai$ and $\Ai'$ on $[0,\infty)$ bound both $K(\zeta,\zeta)$ and $\|\mathbf a(\zeta)\|^2$ by $C(1+\zeta)^{1/2}e^{-\frac43\zeta^{3/2}}$.
+Hence $H_{jj}\le C\hbar e^{-c\xi_j^{3/2}}$ for these indices.
+The spacing of the points $\xi_j$ in the disk is comparable to $\hbar$, so the sum over $\xi_j>T$ is at most a constant times $\int_{T-1}^\infty e^{-cx^{3/2}}\,dx$.
+This proves~\eqref{eq:filledtail}.
+
+\emph{The modified data.}
+Let $j\notin E$ and $\mathcal F=E\cup\{j\}$.
+By~\eqref{eq:genfun} the probability that $j$ is a hole is $\hbar R_N(j,j)$, and by Lemma~\ref{le:change}(3)
+\[
+\hbar R_N=H_{\mathcal F}^{1/2}\bigl(I+H_{\mathcal F}^{1/2}D_rH_{\mathcal F}^{1/2}\bigr)^{-1}H_{\mathcal F}^{1/2}\quad\text{on }\mathcal F.
+\]
+Since $D_r\ge-\mathbf 1_E$, the middle matrix is at least $I-H_{\mathcal F}^{1/2}\mathbf 1_EH_{\mathcal F}^{1/2}$, and the norm of the subtracted matrix is $\|H_E\|$.
+So the probability that $j$ is a hole is at most $H_{jj}/(1-\|H_E\|)$.
+Let $I_i$ be the interval between the midpoints of $\xi_{i-1},\xi_i$ and of $\xi_i,\xi_{i+1}$.
+The matrix $H_E$ is unitarily equivalent, up to a relative error $O(N^{-2/3})$ in its entries, to the integral operator with the step kernel $L_{ik}$ on $I_i\times I_k$.
+By~\eqref{eq:Lkernel} this kernel converges in $L^2(\R^2)$ to the zero extension of $K\,\mathbf 1_{J\times J}$, so $\|H_E\|\to\|K_J\|<1$ by Lemma~\ref{le:deformed}(1).
+With~\eqref{eq:filledtail}, and since $E$ lies in the compact window, the expected number of holes of the modified data with $\xi_j>T$ satisfies
+\begin{equation}\label{eq:filledtail2}
+\lim_{T\to\infty}\limsup_{N\to\infty}\mathbb E_r\#\{j\in\mathcal H:\xi_j>T\}=0 .
+\end{equation}
+No bound on the individual ratios $r_j$ is needed for this.
+
+\emph{The limit process.}
+By Lemma~\ref{le:deformed}(3), $K_\mu(x,x)\le\|T^{-1}\|K(x,x)$, and $K(x,x)$ decays like $e^{-cx^{3/2}}$ as $x\to+\infty$.
+Since $\nu$ has compact support, $\int_t^\infty K_\mu(x,x)\,d\omega(x)<\infty$ for every $t$.
+In the other direction $K_\mu(x,x)\ge K(x,x)/\|T\|$, and $K(-s,-s)\sim\sqrt s/\pi$ as $s\to\infty$ by the oscillatory expansions of $\Ai$ and $\Ai'$~\cite[(9.7.9), (9.7.10)]{DLMF}.
+So the expected number of points in $(-s,t)$ tends to infinity with $s$.
+For a bounded set $B$ the two-point correlation gives $\operatorname{Var}\#B=\int_BK_\mu\,d\omega-\iint_{B\times B}K_\mu^2\,d\omega\,d\omega\le\mathbb E\#B$.
+By Chebyshev's inequality the probability of no point in $(-s,t)$ is at most $1/\mathbb E\#(-s,t)\to0$.
+Hence the limit process has almost surely a point, finitely many points in $(t,\infty)$, and a finite largest point $M$.
+The event $\{M\le t\}$ is the event of no point in $(t,\infty)$.
+Exhausting $(t,\infty)$ by bounded intervals, the gap probabilities are Fredholm series whose terms are dominated by Hadamard's inequality through the integrable diagonal.
+Dominated convergence gives $\mathbb P(M\le t)=\det(I-K_\mu)_{L^2((t,\infty),\omega)}$.
+
+\emph{Convergence.}
+Let $t<T$ be points that are not atoms of $\nu$.
+The limiting intensity vanishes at $t$ and $T$, so Theorem~\ref{th:holes} gives convergence of the probability of no hole in $(t,T]$ to $\det(I-K_\mu)_{L^2((t,T],\omega)}$.
+By~\eqref{eq:filledtail2} the probability of a hole with $\xi_j>T$ is small uniformly in large $N$ when $T$ is large, and the limiting determinants converge as $T\to\infty$.
+Hence $\mathbb P(M_N\le t)\to\mathbb P(M\le t)$ at every such $t$.
+The atoms of $\nu$ form a countable set, so this convergence on a dense set gives convergence in law.
+At an atom of $\nu$ a limiting point may approach $t$ from either side, which is why such $t$ are excluded.
+For $\mu=\mathbf 1_J\,dx$ we have $\nu=0$, $K_\mu=K$ and $\omega=dx$.
+\end{proof}
+
+\subsection{Centered cells}\label{su:centered}
+
+For the background, Theorem~\ref{th:moving}(ii) treats every cell convention, and the cells $[j-\frac12,j+\frac12)$ centered at the sites see the zeros $-\alpha'_h$ of $\Bi$.
+Theorem~\ref{th:cells} uses the signs of the paid samples at the nodes, and so it treats only the cells $[j,j+1)$.
+We now ask which changes of the weights leave the centered cells invariant.
+The answer differs from Theorem~\ref{th:cells}: the weak limit $\mu$ does not decide it.
+
+Let $t$ be the site coordinate of the background, as in Section~\ref{se:edge}, and call $[j-\frac12,j+\frac12)$ the \emph{centered cell} of $j$.
+In the physical coordinate it is $(X(j+\frac12),X(j-\frac12)]$, so a zero at an end belongs to the cell that it opens, as in Theorem~\ref{th:moving}(ii).
+We place a \emph{centered mark} at $\xi_j$ for each centered cell that contains no zero of $\tilde p_N$.
+For real $t$ let $\mathsf s(t)\in\{\pm1\}$ be the sign of $\tilde p_N(X(t))$, and if $\tilde p_N(X(t))=0$ the sign of $\tilde p_N(X(t'))$ for $t'<t$ close to $t$.
+This is well defined because the zeros are simple.
+Let $\cP_N(y,x)$ be the reproducing kernel of $\Pi_N$ in $\ell^2(m)$.
+Reproducing $\tilde p_N-p_N\in\Pi_N$ and using the orthogonality of $\tilde p_N$ for the masses $r_km_k$ gives the exact formula
+\begin{equation}\label{eq:evaluation}
+\begin{split}
+\tilde p_N(y)&=p_N(y)+\sum_{k\in E}(1-r_k)\,m_k\,\tilde p_N(x_k)\,\cP_N(y,x_k)\\
+&=p_N(y)+\sum_{k\in E}\frac{(r_k^{-1}-1)(-1)^k\sqrt{m_k}\,g_N(k)}{\gamma_N}\,\cP_N(y,x_k).
+\end{split}
+\end{equation}
+So $\mathsf s(t)$ is computed from the background and the paid samples, without locating a zero.
+
+\begin{theorem}\label{th:centered}
+Let $\sup_N\mu_N(J)<\infty$.
+The centered marks converge vaguely to $\sum_{h\ge1}\delta_{-\alpha'_h}$ if and only if both of the following hold.
+\begin{enumerate}
+\item $\Ai\cdot(\mu_N-\mathbf 1_J\,dx)\to0$ weakly.
+\item For every compact set of the $\xi$-line, for large $N$ there is no index $j$ with $\xi_j$ in that set and
+\[
+\mathsf s(j-\tfrac12)\ne\mathsf s(j)\quad\text{and}\quad\mathsf s(j)\ne\mathsf s(j+\tfrac12).
+\]
+\end{enumerate}
+Condition~(2) says that no centered cell contains two zeros, and it suffices to impose it on one fixed compact neighborhood of $J$.
+\end{theorem}
+
+Condition~(1) is the criterion of Corollary~\ref{co:bounded} for the cells $[j,j+1)$.
+Condition~(2) is a local test on three values of~\eqref{eq:evaluation} per site.
+Proposition~\ref{pr:centeredcounter} below shows that it cannot be dropped, and that no condition on the weak limit of $\mu_N$ alone decides the centered cells.
+
+Put $\xi(t)=-\lambda_zN^{2/3}(Z_N(\frac{t-1/2}N)-\mathcal A_N)$, so that $\xi(j)=\xi_j$, and $\xi^*_j=\xi(j+\frac12)$.
+With the interpolated mass $m(t)=w(t)X(t)^n$ define the \emph{half-site samples}
+\[
+f^*_j=-(-1)^j\gamma_N\sqrt{m(j+\tfrac12)}\;\tilde p_N\bigl(X(j+\tfrac12)\bigr).
+\]
+
+\begin{lemma}\label{le:halfsite}
+There are real functions $\mathsf D_N$ with $\mathsf D_N\to\mathsf D$ in $C^2$ on compact subsets of $\R^2$, where $\mathsf D(x,y)=\det[\mathbf b(x),\mathbf a(y)]$, such that, uniformly for $\xi^*_j$ in compact sets,
+\begin{equation}\label{eq:halfsite}
+f^*_j=\Bi(\xi^*_j)+O(N^{-1/3})-\sum_{k\in E}\frac{\mathsf D_N(\xi^*_j,\xi_k)}{\xi^*_j-\xi_k}\,g_N(k)\,\nu_N\{\xi_k\}.
+\end{equation}
+In particular $\mathsf D(x,x)=-1/\pi$.
+\end{lemma}
+
+\begin{proof}
+Multiply~\eqref{eq:evaluation} at $y=X(j+\frac12)$ by $-(-1)^j\gamma_N\sqrt{m(j+\frac12)}$.
+For the first term use~\eqref{a:eq:exact} at $t=j+\frac12$, where $\cos(\pi t)=0$ and $\sin(\pi t)=(-1)^j$.
+With~\eqref{eq:qN} and the definition of $\gamma_N$ it gives $(U'(\mathcal A_N)/U'(z))^{1/2}(\Re\mathsf U_N(z)/\Re\mathsf U_N(\mathcal A_N))(\Bi(\zeta)+\eta_N\Bi'(\zeta))$, which is $\Bi(\xi^*_j)+O(N^{-1/3})$ exactly as for the samples in Proposition~\ref{pr:projection}.
+For the sum, the Christoffel--Darboux form in the proof of Proposition~\ref{pr:projection} holds at every point $z$, not only at nodes:
+\[
+\sqrt{m(t)m_k}\,\cP_N(X(t),x_k)=\frac{\det[\mathbf y(z),\mathbf y(z_k)]}{-2\pi iN(z-z_k)},\qquad z=Z_N\bigl(\tfrac{t-1/2}N\bigr).
+\]
+Insert~\eqref{eq:column}, where the bracket is $-(-1)^j\mathbf b(\zeta)$ at $t=j+\frac12$ and $(-1)^k\mathbf a(\zeta_k)$ at $z_k$.
+Factoring $M(z)$ out of the determinant and using $\det M=2\pi i$ leaves
+\[
+-(-1)^{j+k}\,\frac{\det[\mathbf b(\zeta),M(z)^{-1}M(z_k)\mathbf a(\zeta_k)]}{N\sqrt{U'(z)U'(z_k)}\,(z-z_k)} .
+\]
+Since $1/(N(z-z_k))=-\hbar U'(\mathcal A_N)/(\xi(t)-\xi_k)$, this is $(-1)^{j+k}\hbar\,\mathsf D_N(\xi(t),\xi_k)/(\xi(t)-\xi_k)$ with
+\[
+\mathsf D_N(x,y)=\frac{U'(\mathcal A_N)}{\sqrt{U'(z)U'(w)}}\det\bigl[\mathbf b(\zeta_x),M(z)^{-1}M(w)\mathbf a(\zeta_y)\bigr],
+\]
+where $z,w$ are the points with Airy coordinates $x,y$, and $\zeta_x=N^{2/3}f_A(z)$.
+This function is real for real arguments, since the left side is.
+By~\eqref{eq:Mvar} on smaller complex disks and Cauchy estimates in the scaled variables, $\mathsf D_N\to\mathsf D$ in $C^2$.
+Collecting the factors, $(r_k^{-1}-1)\hbar=\nu_N\{\xi_k\}$ and the signs give~\eqref{eq:halfsite}.
+Finally $\mathsf D(x,x)=\Bi\Ai'-\Bi'\Ai=-1/\pi$ by the Wronskian.
+\end{proof}
+
+The half-site sample $\xi^*_j$ is never a node, so no denominator in~\eqref{eq:halfsite} vanishes.
+Each half $[j-\frac12,j)$ and $[j,j+\frac12)$ of a centered cell contains at most one zero, because two zeros need a node strictly between them by Lemma~\ref{le:counting}.
+So a centered cell contains at most two zeros, and the sign convention gives the following rules.
+The cell of $j$ contains two zeros exactly when $\mathsf s(j-\frac12)\ne\mathsf s(j)$ and $\mathsf s(j)\ne\mathsf s(j+\frac12)$.
+Its number of zeros is odd exactly when $f^*_{j-1}$ and $f^*_j$ have the same sign in the convention of $\mathsf s$, because $\mathsf s(j+\frac12)\mathsf s(j-\frac12)$ is minus the product of these two signs.
+
+\begin{proof}[Proof of Theorem~\ref{th:centered}]
+\emph{Necessity of~(1).}
+Suppose the centered marks converge to $\sum_h\delta_{-\alpha'_h}$, and pass to a subsequence along which $\mu_N\to\mu$.
+By Lemma~\ref{le:stability}(3), $g_N\to\Ai_\mu$ uniformly on the mesh points of $J$, and $\nu_N\to\nu$ weakly with bounded variation.
+For $x$ in a compact set disjoint from $J$ the kernels in~\eqref{eq:halfsite} converge uniformly, so $f^*_j=v(\xi^*_j)+o(1)$ uniformly there, with
+\[
+v(x)=\Bi(x)-\int_J\frac{\mathsf D(x,y)\,\Ai_\mu(y)}{x-y}\,d\nu(y).
+\]
+If $v(x_0)\ne0$ at some $x_0\notin J$, the half-site samples near $x_0$ eventually have the sign of $v(x_0)$, every centered cell there contains exactly one zero, and there is no centered mark near $x_0$.
+So $v$ vanishes at every zero $b$ of $\Bi$ outside $J$.
+There $\mathsf D(b,y)=-\Bi'(b)\Ai(y)$ with $\Bi'(b)\ne0$, so
+\[
+\int_J\frac{\Ai(y)\Ai_\mu(y)}{b-y}\,d\nu(y)=0
+\]
+for infinitely many $b\to-\infty$.
+As in the proof of the second part of Theorem~\ref{th:cells}, this gives $\Ai\cdot\Ai_\mu\cdot\nu=0$.
+So $\Ai_\mu\nu$ is carried by the zeros $a_1,\dots,a_q$ of $\Ai$ in $J$, where $\nu$ has atoms $c_i=\mu\{a_i\}\ge0$.
+Evaluating $\Ai_\mu+K_\nu\Ai_\mu=\Ai$ at these points gives $(I+[K(a_i,a_l)]\operatorname{diag}(c))(\Ai_\mu(a_l))_l=0$.
+Multiplying by $\operatorname{diag}(\sqrt c)$ turns the matrix into the identity plus a positive semidefinite matrix, so $c_i\Ai_\mu(a_i)=0$ for all $i$.
+Hence $\Ai_\mu\nu=0$, so $K_\nu\Ai_\mu=0$, $\Ai_\mu=\Ai$, and $\Ai^2\nu=0$, that is $\Ai\cdot\nu=0$.
+Since this holds on every convergent subsequence, (1) follows by compactness.
+
+\emph{Consequences of~(1).}
+Assume~(1).
+Along every subsequence with $\mu_N\to\mu$ we have $\Ai\cdot\nu=0$, hence $\Ai_\mu=\Ai$, so $g_N\to\Ai$ uniformly on compact mesh sets and $g_N\nu_N\to\Ai\cdot\nu=0$ weakly, with bounded variation.
+We claim that for every smooth compactly supported $\chi$,
+\begin{equation}\label{eq:halfmeasure}
+\hbar\sum_j\chi(\xi^*_j)f^*_j\longrightarrow\int\chi(x)\Bi(x)\,dx .
+\end{equation}
+The first term of~\eqref{eq:halfsite} gives a Riemann sum.
+For the sum over $k$ it suffices to show that $S_N(y)=\hbar\sum_j\chi(\xi^*_j)\mathsf D_N(\xi^*_j,y)/(\xi^*_j-y)$, at $y=\xi_k$, converges uniformly in $k\in E$ to the continuous function $S(y)=\mathrm{PV}\int\chi(x)\mathsf D(x,y)(x-y)^{-1}\,dx$.
+Then the pairing of $S_N$ with $g_N\nu_N$ tends to zero.
+Use the uniform coordinate $s=-\hbar(t-C_N)$ and write $\xi(t)=\phi_N(s)$, so that $\phi_N(s)=s+O(N^{-2/3})$ in $C^3$ on compact sets by~\eqref{eq:mesh}.
+In this coordinate the points $\xi^*_j$ and $\xi_k$ come from the lattices $s^*_j=-\hbar(j+\frac12-C_N)$ and $s_k=-\hbar(k-C_N)$.
+Absorb the factor $(s-s_k)/(\phi_N(s)-\phi_N(s_k))$ into the numerator $n_N(s;s_k)=\chi(\phi_N(s))\mathsf D_N(\phi_N(s),\phi_N(s_k))(s-s_k)/(\phi_N(s)-\phi_N(s_k))$, which converges in $C^2$ uniformly in $s_k$.
+Fix an even smooth cutoff $\theta$ equal to one near zero and subtract $n_N(s_k;s_k)\theta(s-s_k)$ from the numerator.
+The subtracted lattice sum $\hbar\sum_j\theta(s^*_j-s_k)/(s^*_j-s_k)$ vanishes, because the points $s^*_j-s_k=-\hbar(j-k+\frac12)$ come in opposite pairs, and its principal value integral vanishes as well.
+The remaining quotients are equicontinuous and converge uniformly on a common compact set, so their Riemann sums converge uniformly.
+This proves~\eqref{eq:halfmeasure}.
+Testing with nonnegative bumps, on every open interval where $\Bi$ has a strict sign there is, for large $N$, a half-site sample of that sign.
+
+On a compact interval $I$ disjoint from $J$ more is true.
+By~\eqref{eq:evaluation}, \eqref{a:eq:exact} and~\eqref{eq:column} at a general real $t$ with $\xi(t)\in I$,
+\[
+\gamma_N\sqrt{m(t)}\,\tilde p_N(X(t))=\cos(\pi t)\,\alpha_N(\xi(t))-\sin(\pi t)\,\beta_N(\xi(t)),
+\]
+where $\alpha_N$ and $\beta_N$ collect the two braces of~\eqref{a:eq:exact} and the corresponding parts of the sum.
+The kernels of these parts are smooth on $I\times J$, so their pairings with $g_N\nu_N$ tend to zero in $C^1(I)$.
+Hence $\alpha_N\to\Ai$ and $\beta_N\to\Bi$ in $C^1(I)$, and the proof of Theorem~\ref{th:moving}(i)--(ii) applies on $I$.
+On $I$ each unit cell of every convention contains at most one zero, and the centered marks converge to the zeros of $\Bi$ in $I$.
+
+\emph{Counting.}
+Fix cut indices $l<r$ with $\xi_l$ and $\xi_r$ in compact intervals disjoint from $J$ on its two sides, converging to points that are zeros of neither $\Ai$ nor $\Bi$.
+Let $n_j$, $n^{\rm al}_j$ and $n^+_j$ be the numbers of zeros of $\tilde p_N$ in $[j-\frac12,j+\frac12)$, in $[j,j+1)$ and in $[j+\frac12,j+1)$, in the site coordinate.
+Then $n_j=n^+_{j-1}+n^{\rm al}_j-n^+_j$, and summing,
+\begin{equation}\label{eq:centeredcount}
+\#\{l\le j\le r:n_j=0\}-\#\{l\le j\le r:n_j=2\}=\sum_{j=l}^r(1-n^{\rm al}_j)+n^+_r-n^+_{l-1}.
+\end{equation}
+The two boundary terms eventually agree with those of the background, by the phase description on the separated intervals and the choice of the cuts.
+The aligned cells contain at most one zero each, and under~(1) Corollary~\ref{co:bounded} shows that the sum eventually equals its background value.
+Hence the right side of~\eqref{eq:centeredcount} eventually equals its background value.
+The background has no centered cell with two zeros, so this value is the number of zeros of $\Bi$ between the limits of $\xi_r$ and $\xi_l$.
+
+\emph{Necessity of~(2).}
+If the centered marks converge to $\sum_h\delta_{-\alpha'_h}$, then~(1) holds, and the number of empty centered cells between the cuts eventually equals the number of zeros of $\Bi$ there.
+By~\eqref{eq:centeredcount} there is eventually no centered cell with two zeros between the cuts.
+The cuts are arbitrary, so~(2) holds.
+
+\emph{Sufficiency.}
+Assume~(1), and~(2) on a fixed compact neighborhood of $J$.
+Outside that neighborhood the separated description excludes cells with two zeros, so none occur between the cuts.
+Let $b$ be a zero of $\Bi$ between the limits of the cuts and $\eta>0$ small.
+Since the zero is simple, \eqref{eq:halfmeasure} gives half-site samples of opposite strict signs in $(b-\eta,b)$ and in $(b,b+\eta)$ for large $N$.
+Between them two consecutive half-site samples have opposite signs, so some centered cell with mark within $\eta+\hbar$ of $b$ contains an even number of zeros, that is none.
+By~\eqref{eq:centeredcount} the number of empty centered cells between the cuts equals the number of zeros of $\Bi$ there.
+So there is exactly one centered mark near each such zero and none elsewhere between the cuts.
+Exhausting the line by cuts proves vague convergence.
+\end{proof}
+
+\begin{proposition}\label{pr:centeredcounter}
+Let $0$ be an interior point of $J$, let $k$ be an index with $\xi_k\to0$, and put $r_k^{-1}=5$ and $r_j=1$ for $j\ne k$.
+Then $\mu_N\to\mathbf 1_J\,dx$, the limit of the unchanged data, and condition~(1) of Theorem~\ref{th:centered} holds.
+For large $N$ the centered cell of $k$ is empty and the centered cell of $k+1$ contains two zeros.
+So the centered marks acquire an additional limiting point at $0$, where $\Bi$ does not vanish.
+\end{proposition}
+
+\begin{proof}
+Here $\nu_N=4\hbar\,\delta_{\xi_k}\to0$, so $\mu_N\to\mathbf 1_J\,dx$, $\Ai_\mu=\Ai$, and $g_N(j)\to\Ai(0)>0$ for every fixed offset $j-k$ by Lemma~\ref{le:stability}.
+For fixed $m$ we have $\xi^*_{k+m}-\xi_k=-\hbar(m+\frac12)(1+o(1))$ and $\mathsf D_N\to-1/\pi$ near the origin, so~\eqref{eq:halfsite} gives
+\[
+f^*_{k+m}\to\Bi(0)-\frac{4\Ai(0)}{\pi(m+\frac12)}=\Ai(0)\Bigl(\sqrt3-\frac8{\pi(2m+1)}\Bigr),
+\]
+using $\Bi(0)=\sqrt3\Ai(0)$.
+The value is positive for $m=-1$ and for $m=1$, since $\pi>3$, and negative for $m=0$, since $8/\pi>2>\sqrt3$.
+Let $\varsigma$ be the sign of $\gamma_N$.
+By Lemma~\ref{le:change}(1) the node values have $\mathsf s(j)=(-1)^j\varsigma$ for $j=k,k+1$, and by definition $\mathsf s(j+\frac12)=-(-1)^j\varsigma\operatorname{sign}f^*_j$.
+So $\mathsf s(k-\frac12)=\mathsf s(k)=\mathsf s(k+\frac12)=(-1)^k\varsigma$, and the centered cell of $k$ is empty.
+For the cell of $k+1$ the three signs are $(-1)^k\varsigma$, $-(-1)^k\varsigma$ and $(-1)^k\varsigma$, so it contains two zeros.
+\end{proof}
+
+A single site whose weight is divided by five is invisible to the inverse mass measure and to the cells $[j,j+1)$, yet it moves a centered vacancy to a point where the background has none.
+
+The bounded class covers changes whose inverse mass measures have weak limits.
+For arbitrary positive changes the weak limits may not exist, and we use a finite criterion instead.
+It rests on an inertia count for finite rank changes of the measure, which we also use for moving nodes in Subsection~\ref{su:nodes}.
+Let $\mathbf q(z)\in\R^N$ be the column of values at $z$ of an orthonormal basis of the polynomials of degree less than $N$ in $z$ for the background masses, let $a_i=\sqrt{m_i}\,\mathbf q(z_i)$, and put $\mathcal Z=\sum_im_iz_i\mathbf q(z_i)\mathbf q(z_i)^t$.
+So $a_i$ is the $i$-th row of the isometry $V$ of Lemma~\ref{le:change}, and $\mathcal Z$ is the compression of multiplication by $z$.
+For a symmetric matrix write $\operatorname{ind}_-$ for its number of negative eigenvalues.
+
+\begin{lemma}\label{le:inertia}
+Let positive masses $\hat m_i$ at strictly increasing nodes $\hat z_i$ agree with the background outside a finite set of indices, and let $\hat q_N$ be their monic orthogonal polynomial of degree $N$ in $z$.
+Suppose that for real $t$
+\[
+\sum_i\hat m_i(\hat z_i-t)\,\mathbf q(\hat z_i)\mathbf q(\hat z_i)^t=\mathcal Z-tI+\mathcal U\mathcal S_t\,\mathcal U^t
+\]
+with a real matrix $\mathcal U$ and an invertible diagonal matrix $\mathcal S_t$.
+If $\mathcal Z-tI$ is invertible, the number of zeros of $\hat q_N$ below $t$ is
+\[
+\operatorname{ind}_-(\mathcal Z-tI)+\operatorname{ind}_-\bigl(-\mathcal S_t^{-1}-\mathcal U^t(\mathcal Z-tI)^{-1}\mathcal U\bigr)-\operatorname{ind}_-\bigl(-\mathcal S_t^{-1}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{s:pr:positive}(2) in the coordinate $z$, the zeros of $\hat q_N$ are the eigenvalues of the compression of multiplication by $z$ to the polynomials of degree less than $N$ in $\ell^2(\hat m)$.
+In the basis $\mathbf q$ this compression has the Gram matrix $\mathcal G=\sum_i\hat m_i\mathbf q(\hat z_i)\mathbf q(\hat z_i)^t$, which is positive definite because no nonzero polynomial vanishes at the infinitely many unchanged nodes.
+The form of $z-t$ is the left side of the hypothesis.
+By Sylvester's law of inertia, conjugation by $\mathcal G^{-1/2}$ shows that its negative index is the number of eigenvalues below $t$.
+The symmetric block matrix with diagonal blocks $\mathcal Z-tI$ and $-\mathcal S_t^{-1}$ and off-diagonal blocks $\mathcal U$ and $\mathcal U^t$ has, by Haynsworth's inertia additivity~\cite{Haynsworth}, negative index $\operatorname{ind}_-(-\mathcal S_t^{-1})+\operatorname{ind}_-(\mathcal Z-tI+\mathcal U\mathcal S_t\mathcal U^t)$ when the second block is eliminated, and $\operatorname{ind}_-(\mathcal Z-tI)+\operatorname{ind}_-(-\mathcal S_t^{-1}-\mathcal U^t(\mathcal Z-tI)^{-1}\mathcal U)$ when the first is.
+\end{proof}
+
+For a change of the weights, $\hat z_i=z_i$ and $\hat m_i=r_im_i$, take for $\mathcal U$ the columns $a_i$ with $r_i\ne1$ and $\mathcal S_t=\operatorname{diag}((r_i-1)(z_i-t))$.
+Fix $c\in\R$ and the cells $[j+c,j+1+c)$ of the background site coordinate.
+Let $\mathsf z_j$ be the point $Z_N((j+c-\frac12)/N)$, the opening end of the cell of $j$ in the coordinate $z$.
+Define $S_j$ as the left limit at $\mathsf z_j$ of the difference of the last two indices in Lemma~\ref{le:inertia}, and put
+\[
+M^0_j=j-\operatorname{ind}_-(\mathcal Z-(\mathsf z_j-0)I),\qquad D_j=M^0_j-S_j .
+\]
+The left limits exist because the indices are piecewise constant with finitely many jumps near $\mathsf z_j$.
+
+\begin{proposition}\label{pr:anypositive}
+Let $r_j>0$ be arbitrary on $E$, with $r_j=1$ off $E$.
+Take a countable dense set of cut points on the $\xi$-line, none of them a zero of $\Ai\cos(\pi c)-\Bi\sin(\pi c)$, and for two cuts let $l<r$ be the indices of the first sites with $\xi_j$ at most the larger and the smaller cut.
+The marks of the empty cells $[j+c,j+1+c)$ converge vaguely to the zeros of $\Ai\cos(\pi c)-\Bi\sin(\pi c)$ if and only if, for each pair of cuts, eventually
+\begin{equation}\label{eq:anypositive}
+\frac12\Bigl(D_r-D_l+\sum_{j=l}^{r-1}|D_{j+1}-D_j|\Bigr)=M^0_r-M^0_l .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{le:inertia} the number of zeros of $\tilde p_N$, in the coordinate $z$, below $\mathsf z_j$ is $\operatorname{ind}_-(\mathcal Z-(\mathsf z_j-0)I)+S_j$, so $D_j$ is $j$ minus this number.
+Hence $D_{j+1}-D_j$ is one minus the number of zeros in the cell of $j$.
+The cell contains at most two zeros, since two zeros need a node strictly between them, so the positive part of $D_{j+1}-D_j$ is one for an empty cell and zero otherwise.
+The left side of~\eqref{eq:anypositive} is the sum of these positive parts, the number of empty cells with index in $[l,r)$.
+For the background, Theorem~\ref{th:moving}(i) shows that each cell on a fixed window contains at most one zero, so $M^0_r-M^0_l$ is the number of empty background cells there.
+By Theorem~\ref{th:moving}(ii) the background marks converge to the zeros of $\Ai\cos(\pi c)-\Bi\sin(\pi c)$, the points where the limiting phase equals $c$ modulo one.
+Integer counts on intervals whose ends are not limit points converge exactly when they are eventually equal, and counts on a dense family of such intervals determine vague convergence.
+\end{proof}
+
+In the bounded class Theorem~\ref{th:centered} replaces the variation test~\eqref{eq:anypositive} for $c=-\frac12$ by a weak limit condition and a local prohibition.
+
+\subsection{Moving the nodes}\label{su:nodes}
+
+Theorems~\ref{th:cells} and~\ref{th:holes} change the weights at fixed nodes.
+We now move the nodes in the window and keep the weights.
+For $i\in E$ replace $z_i$ by $\hat z_i$, so that the whole sequence of nodes stays strictly increasing, keep $w_i$, and use the mass $\hat m_i=w_i\hat x_i^n$ at the corresponding physical node $\hat x_i$.
+Outside $E$ nothing changes, and the edge, the scale $\hbar$ and the Airy map of the background stay frozen.
+No bound on the sizes or the separations of the motions is assumed.
+Let $\hat q_N$ be the new monic orthogonal polynomial in $z$.
+A cell is now an interval $[\hat z_j,\hat z_{j+1})$ between consecutive nodes, and it is empty if it contains no zero of $\hat q_N$.
+The holes are those of the ensemble with the new nodes and masses.
+We use one of two conventions for the marks throughout: the \emph{physical marks} $\hat\xi_j=-\lambda_zN^{2/3}(\hat z_j-\mathcal A_N)$, or the \emph{label marks} $\xi_j$.
+They differ by at most the largest Airy displacement of a node.
+A motion is \emph{invisible to the cells} if the marks of the empty cells converge vaguely to $\sum_h\delta_{-\alpha_h}$, and \emph{invisible to the holes} if the hole marks converge in law to the Airy process.
+
+Let $\mathbf q$, $a_i$ and $\mathcal Z$ be as before Lemma~\ref{le:inertia}, and put $\hat a_i=\sqrt{\hat m_i}\,\mathbf q(\hat z_i)$, so that $\hat a_i=a_i$ for every unchanged index.
+Let $\mathcal U$ be the matrix whose columns are $a_i$ and $\hat a_i$ for the moved indices $i$, and let $\mathcal S$ and $\mathcal S_t$ be the diagonal matrices with the corresponding entries $-1,+1$ and $-(z_i-t),\hat z_i-t$.
+The new Gram matrix of the basis $\mathbf q$ is $I+\mathcal U\mathcal S\mathcal U^t$, and the form of $z-t$ is $\mathcal Z-tI+\mathcal U\mathcal S_t\mathcal U^t$.
+So Lemma~\ref{le:inertia} applies.
+Let $\hat n(t)$ be the expression of that lemma, extended to all $t$ by left limits, and $n^0(t)=\operatorname{ind}_-(\mathcal Z-(t-0)I)$.
+
+For a real cut $s$ let $k=k_N(s)$ be the first index whose mark is at most $s$, and $k^0=k^0_N(s)$ the first index with $\xi_{k^0}\le s$.
+Put
+\begin{equation}\label{eq:nodecells}
+\mathsf n_N(s)=k-k^0-\bigl(\hat n(\hat z_k)-n^0(z_{k^0})\bigr).
+\end{equation}
+For the holes let $\hat H$ be the complementary projection of the new data in the counting space,
+\[
+\hat H_{ij}=\delta_{ij}-\hat a_i^t\hat a_j+\hat a_i^t\,\mathcal U(\mathcal S^{-1}+\mathcal U^t\mathcal U)^{-1}\mathcal U^t\hat a_j ,
+\]
+by the inversion formula for $I+\mathcal U\mathcal S\mathcal U^t$.
+The inverse exists, since $\det(I+\mathcal U\mathcal S\mathcal U^t)=\det\mathcal S\det(\mathcal S^{-1}+\mathcal U^t\mathcal U)$ and the left side is positive.
+Put $\mathsf p_i=\hat H_{ii}$, which is positive because no polynomial of degree less than $N$ is supported at one node, and $\mathsf r_{ij}=\hat H_{ij}/\sqrt{\mathsf p_i\mathsf p_j}$.
+For the Airy kernel put $\mathsf p(x)=K(x,x)$ and $\mathsf r(x,y)=K(x,y)/\sqrt{\mathsf p(x)\mathsf p(y)}$.
+For a closed bounded interval $I$ of positive length let $\mathsf P_N=\sum\mathsf p_i\delta_{\eta_i}$ over the indices whose marks $\eta_i$ (either $\hat\xi_i$ or $\xi_i$, using the selected convention throughout) lie in $I$, and $\mathsf P=\mathsf p(x)\,dx$ on $I$.
+
+\begin{theorem}\label{th:nodes}
+\begin{enumerate}
+\item The motion is invisible to the cells if and only if, for a countable dense set of cuts avoiding the zeros of $\Ai$ and some fixed cut $s_0$ in it, $\mathsf n_N(s)=\mathsf n_N(s_0)$ for all large $N$, for each cut $s$.
+\item The motion is invisible to the holes if and only if, for every such interval $I$, $\mathsf P_N\to\mathsf P$ weakly and
+\begin{equation}\label{eq:nodeholes}
+\min_{\varsigma_i=\pm1}\ \sum_{i,j}\mathsf p_i\mathsf p_j\bigl|\varsigma_i\varsigma_j\mathsf r_{ij}-\mathsf r(\eta_i,\eta_j)\bigr|^2\longrightarrow0,
+\end{equation}
+the sum over the indices with marks in $I$.
+In the presence of $\mathsf P_N\to\mathsf P$, condition~\eqref{eq:nodeholes} is equivalent to the weak convergence of the two sign-free measures
+\begin{equation}\label{eq:nodeholes2}
+\mathsf r_{ij}^2\,d\mathsf P_N^{\otimes2}\to\mathsf r(x,y)^2\,d\mathsf P^{\otimes2},\qquad \mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}\,d\mathsf P_N^{\otimes3}\to\mathsf r(x,y)\mathsf r(y,z)\mathsf r(z,x)\,d\mathsf P^{\otimes3}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The tests use the old orthonormal basis, the new nodes and matrices of order at most twice the number of moved nodes.
+Test~(1) asks for the constancy of an integer function, without evaluating $\hat q_N$ or locating a zero.
+Test~(2) involves correlations of order at most three, however many nodes move.
+For the restricted question, the same hole criterion applies with sums over the indices in $E$ and target measure $K(x,x)\,dx|_J$.
+In the physical convention use all marks of those indices, including any that approach an endpoint of $J$ from outside.
+
+\begin{proof}
+(1) By Lemma~\ref{le:inertia}, $\hat n(\hat z_k)$ is the number of zeros of $\hat q_N$ below $\hat z_k$.
+All zeros lie above $\hat z_1$ by Proposition~\ref{s:pr:positive}(2), and each cell contains at most one zero, by the argument of Lemma~\ref{le:counting}.
+So the cells of index less than $k$ contain $\hat n(\hat z_k)$ zeros, and $k-1-\hat n(\hat z_k)$ of them are empty.
+The same holds for the background, so $\mathsf n_N(s)$ is the number of empty cells of index less than $k_N(s)$ minus the corresponding background number.
+For cuts $s<s'$ the difference $\mathsf n_N(s)-\mathsf n_N(s')$ is therefore the number of marks in $(s,s']$ minus the number of background marks there.
+The background marks converge to the zeros of $\Ai$, by Theorem~\ref{th:cells} with $\mu=\mathbf 1_J\,dx$.
+Integer counts on intervals with ends off the limit set converge exactly when they are eventually equal, and a dense family of such intervals determines vague convergence.
+
+(2) The new ensemble has, by the proof of Lemma~\ref{le:change}(2) applied to the new data, the hole generating function $\det(I+\hat H\operatorname{diag}(v))$ for finitely supported $v>-1$.
+The matrix $\hat H$ is the orthogonal projection onto the complement of the range of the new isometry, so $\mathsf r_{ij}$ is the scalar product of the unit vectors $\hat He_i/\sqrt{\mathsf p_i}$ and $\hat He_j/\sqrt{\mathsf p_j}$.
+Likewise $\mathsf r(x,y)$ is the scalar product of the unit vectors $\varphi_x/\|\varphi_x\|$ and $\varphi_y/\|\varphi_y\|$ of Subsection~\ref{su:stability}.
+
+\emph{Necessity.}
+Suppose the holes converge to the Airy process and fix $I$.
+The counts $\#I$ of holes with marks in $I$ are tight.
+Their variance $\sum\mathsf p_i-\sum\hat H_{ij}^2$ is at most their mean $\mathsf P_N(I)$, so by Chebyshev's inequality the means are bounded.
+For $\theta>0$ the generating function gives $\mathbb Ee^{\theta\#I}=\det(I+(e^\theta-1)\hat H_I)\le\exp((e^\theta-1)\mathsf P_N(I))$, since $0\le\hat H_I\le I$.
+These exponential moments make the factorial moment measures of orders one to three uniformly integrable, and the Airy limit has no point at the ends of $I$, so they converge weakly to $\det[K(x_p,x_q)]\,dx^{\otimes k}$.
+The factorial moment measure of order $k$ is the sum over all index tuples of $\det[\hat H_{i_pi_q}]_{p,q\le k}$ times the point mass at the marks, since the terms with a repeated index vanish.
+Expanding the determinants of orders one, two and three in the variables $\mathsf p$ and $\mathsf r$ gives $\mathsf P_N\to\mathsf P$ and~\eqref{eq:nodeholes2}.
+
+\emph{From~\eqref{eq:nodeholes2} to~\eqref{eq:nodeholes}.}
+Assume $\mathsf P_N\to\mathsf P$ and~\eqref{eq:nodeholes2}, and write $v_i$ for the unit vector of index $i$.
+We first show
+\begin{equation}\label{eq:absrr}
+\sum_{i,j}\mathsf p_i\mathsf p_j\bigl(|\mathsf r_{ij}|-|\mathsf r(\eta_i,\eta_j)|\bigr)^2\to0 .
+\end{equation}
+Partition $I$ into finitely many intervals of length at most $\delta$, each of positive $\mathsf P$-measure, and put $\omega(\delta)=\sup_{|x-y|\le\delta}(1-\mathsf r(x,y)^2)$, which tends to zero with $\delta$.
+In a bin $I_\alpha$ the $\mathsf p$-weighted mean of $1-\mathsf r_{ij}^2$ over pairs tends to the corresponding mean of $1-\mathsf r^2$, which is at most $\omega(\delta)$.
+So some index $a$ of the bin has $\mathsf p$-weighted mean of $1-\mathsf r_{ia}^2$ over $i$ in the bin at most $\omega(\delta)+o(1)$.
+With the sign $\varsigma_i$ of $\mathsf r_{ia}$ we have $\|\varsigma_iv_i-v_a\|^2=2(1-|\mathsf r_{ia}|)\le2(1-\mathsf r_{ia}^2)$.
+For bins $I_\alpha,I_\beta$ with chosen indices $a,b$, the triangle inequality for scalar products bounds $\bigl||\mathsf r_{ij}|-|\mathsf r_{ab}|\bigr|$ by $\|\varsigma_iv_i-v_a\|+\|\varsigma_jv_j-v_b\|$.
+So in weighted root mean square over the bin pair, $|\mathsf r_{ij}|$ is within $2\sqrt{2\omega(\delta)}+o(1)$ of the constant $|\mathsf r_{ab}|$.
+By~\eqref{eq:nodeholes2} the weighted root mean square of $|\mathsf r_{ij}|$ over the bin pair converges to that of $|\mathsf r|$, which differs from each value of $|\mathsf r|$ on the bin pair by at most its oscillation there.
+Hence $|\mathsf r_{ab}|$ is within $O(\sqrt{\omega(\delta)})+\mathrm{osc}+o(1)$ of every $|\mathsf r(\eta_i,\eta_j)|$ on the bin pair.
+Summing over bin pairs with their bounded masses, letting $N\to\infty$ and then $\delta\to0$, proves~\eqref{eq:absrr}.
+
+Write $\varsigma_{ij}=\operatorname{sign}(\mathsf r_{ij}\mathsf r(\eta_i,\eta_j))$, with sign $+1$ at zero, and $T(x,y,z)=\mathsf r(x,y)\mathsf r(y,z)\mathsf r(z,x)$.
+By~\eqref{eq:absrr} and $|\mathsf r_{ij}|\le1$, the absolute triangle products $|\mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}|$ differ from $|T(\eta_i,\eta_j,\eta_k)|$ in $L^1(\mathsf P_N^{\otimes3})$ by $o(1)$.
+Testing the second measure of~\eqref{eq:nodeholes2} against the continuous function $T$ gives $\int\mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}T\,d\mathsf P_N^{\otimes3}\to\int T^2\,d\mathsf P^{\otimes3}$, while $\int|\mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}||T|\,d\mathsf P_N^{\otimes3}$ has the same limit.
+Where $T\ne0$ the product $\mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}T$ equals $\varsigma_{ij}\varsigma_{jk}\varsigma_{ki}|\mathsf r_{ij}\mathsf r_{jk}\mathsf r_{ki}||T|$.
+Hence $\int(1-\varsigma_{ij}\varsigma_{jk}\varsigma_{ki})T^2\,d\mathsf P_N^{\otimes3}\to0$.
+The zero set of $T$ is $\mathsf P^{\otimes3}$-null, because the analytic kernel $K$ is positive on the diagonal and so has isolated zeros in each variable.
+For $\epsilon>0$ the closed set $\{T^2\le\epsilon\}$ has $\mathsf P^{\otimes3}$-measure tending to zero with $\epsilon$, and weak convergence bounds the $\limsup$ of its $\mathsf P_N^{\otimes3}$-measure by that measure.
+So $\int(1-\varsigma_{ij}\varsigma_{jk}\varsigma_{ki})\,d\mathsf P_N^{\otimes3}\to0$.
+Averaging over $k$, some index $k$ has $\sum_{i,j}\mathsf p_i\mathsf p_j(1-\varsigma_{ij}\varsigma_{jk}\varsigma_{ki})=o(1)$.
+With $\varsigma_i=\varsigma_{ik}$ the pairs with $\varsigma_i\varsigma_j\ne\varsigma_{ij}$ have total weight $o(1)$.
+On the other pairs $|\varsigma_i\varsigma_j\mathsf r_{ij}-\mathsf r(\eta_i,\eta_j)|=\bigl||\mathsf r_{ij}|-|\mathsf r(\eta_i,\eta_j)|\bigr|$, so~\eqref{eq:absrr} gives~\eqref{eq:nodeholes}.
+
+\emph{Sufficiency.}
+Assume $\mathsf P_N\to\mathsf P$ and~\eqref{eq:nodeholes}, and let $\psi\ge0$ be continuous with support in the interior of $I$.
+With $v=e^{-\psi}-1$ the Laplace functional of the holes is
+\[
+\sum_{k\ge0}\frac1{k!}\int\det\bigl[\varsigma_{i_p}\varsigma_{i_q}\mathsf r_{i_pi_q}\bigr]_{p,q\le k}\prod_{p=1}^kv(\eta_{i_p})\,d\mathsf P_N^{\otimes k},
+\]
+since the signs cancel from principal minors.
+Expand both this determinant and $\det[\mathsf r(\eta_{i_p},\eta_{i_q})]$ by permutations and telescope the products, using that all entries are at most one in modulus and that the diagonal entries are one.
+By Cauchy--Schwarz, \eqref{eq:nodeholes} and the bounded mass of $\mathsf P_N$, the integrated difference of the two determinants tends to zero for each $k$.
+Both determinants are Gram determinants of unit vectors, hence at most one in modulus, so the series are dominated by the exponential series in $\|v\|_\infty\mathsf P_N(I)$.
+By $\mathsf P_N\to\mathsf P$ and continuity of $\mathsf r$, the Laplace functional converges to $\det(I+Kv)_{L^2(I)}$, the Laplace functional of the Airy process.
+The means $\mathsf P_N(I)$ are bounded, which gives tightness, so the holes converge in law on each $I$, hence on the line.
+Since necessity gives~\eqref{eq:nodeholes2}, the two forms of the test are equivalent.
+\end{proof}
+
+The criteria become explicit for one moving node.
+Move only the node $k$, with $\xi_k\to y$ in the interior of $J$, to the point of background site coordinate $k+\delta_N$, where $-1<\delta_N<1$, and keep the weight $w_k$.
+Put
+\[
+\mathsf k_N=\frac{1-|\delta_N|}{\sqrt\hbar}.
+\]
+
+\begin{proposition}\label{pr:onenode}
+The motion is invisible to the holes if and only if $\mathsf k_N\to\infty$.
+It is invisible to the cells if and only if $\mathsf k_N\to\infty$ or $\Ai(y)=0$.
+\end{proposition}
+
+So the distance from the moved node to its neighbor matters on the scale $\sqrt\hbar$ of the site spacing.
+If $k$ is nearest the first zero of $\Ai$ and $\delta_N=1-\sqrt\hbar$, the motion is invisible to the cells and visible to the holes.
+At $y=0$ the same motion is visible to both, and a fixed motion by half a site is invisible to both.
+
+\begin{proof}
+Write $t=k+\delta_N$, let $b=\sqrt{m(t)}\,\mathbf q(Z_N(\frac{t-1/2}N))$ be the evaluation column with the background mass at the new point, and $\varpi=w_k/w(t)$, so that $\hat a_k=\sqrt\varpi\,b$.
+Multiply $a_k$ and $b$ by $(-1)^k$ and each unchanged column $a_i$ by $(-1)^i$, which does not affect the projections, and write $a=a_k$.
+Take $\mathcal U=[a,b]$ and $\mathcal S=\operatorname{diag}(-1,\varpi)$, and put
+\[
+\mathsf h=1-a^ta,\qquad\mathsf s=a^tb,\qquad\mathsf d=\varpi^{-1}+b^tb,\qquad
+(\mathcal S^{-1}+\mathcal U^t\mathcal U)^{-1}=\frac1{\mathsf h\mathsf d+\mathsf s^2}\begin{pmatrix}-\mathsf d&\mathsf s\\\mathsf s&\mathsf h\end{pmatrix}.
+\]
+By Definition~\ref{de:H} and Cauchy estimates, $\varpi\to e^{\beta\delta}$ along $\delta_N\to\delta$.
+By Proposition~\ref{pr:projection}, $\mathsf h=H_{kk}=\hbar(K(y,y)+o(1))$.
+
+\emph{Products of columns.}
+The Christoffel--Darboux form of Lemma~\ref{le:halfsite} with~\eqref{eq:column} at the points $t$ and $k$ gives $b^tb=1+O(\hbar)$ and
+\[
+\mathsf s=\frac{\sin(\pi\delta_N)}{\pi\delta_N}+O(\hbar).
+\]
+Indeed, freezing the Airy argument and the matrix $M$ at $z_k$, the constant Wronskian gives the determinant $\sin(\pi\delta_N)/\pi$, and $N(z(t)-z_k)\sqrt{U'(z(t))U'(z_k)}=\delta_N(1+O(N^{-1}))$.
+The Airy argument moves by $O(\hbar|\delta_N|)$ and $M^{-1}(z_k)M(z(t))-I=O(N^{-2/3}|\delta_N|)$ by~\eqref{eq:Mvar}, and the division by a quantity comparable to $|\delta_N|$ leaves $O(\hbar)$.
+At $\delta_N=0$ the same holds by continuity.
+For an unchanged index $i$ with $\xi_i$ in a fixed compact set, the same freezing gives $|a_i^tb|\le C(\hbar+\min(1,|i-k|^{-1}))$, and $a_i^tb=O(\hbar)$ when $\xi_i$ stays at positive distance from $y$.
+Proposition~\ref{pr:projection} gives $a_i^ta=-\hbar(K(\xi_i,y)+o(1))$.
+
+\emph{Holes.}
+By the inversion formula, first removing $a$ and then adding $\varpi bb^t$, the probability that $k$ is a hole is
+\[
+\frac{1}{1+\varpi(b^tb+\mathsf s^2/\mathsf h)}=\frac{\varpi^{-1}\mathsf h}{\mathsf h\mathsf d+\mathsf s^2} .
+\]
+If $\mathsf k_N$ is bounded along a subsequence, then $\mathsf s^2=O(\hbar)$, since $\sin(\pi\delta)/(\pi\delta)=(1-|\delta|)(1+o(1))$ as $|\delta|\to1$, and this probability is bounded below.
+The mark of $k$ tends to $y$, so the holes put mass bounded below into every fixed closed neighborhood of $y$, which is impossible for the diffuse Airy limit as the neighborhood shrinks.
+If $\mathsf k_N\to\infty$, then $\mathsf s^2/\hbar\to\infty$ and the probability tends to zero.
+On a compact window $W$ of unchanged indices the new complementary projection differs from the old one by $[c_1,c_2](\mathcal S^{-1}+\mathcal U^t\mathcal U)^{-1}[c_1,c_2]^t$ with $c_1=(a_i^ta)_{i\in W}$ and $c_2=(a_i^tb)_{i\in W}$.
+Here $\|c_1\|=O(\sqrt\hbar)$ and $\|c_2\|=O(1)$, so the trace norm of the difference is
+\[
+O\Bigl(\frac{\hbar+|\mathsf s|\sqrt\hbar}{\hbar+\mathsf s^2}\Bigr)=o(1).
+\]
+For $0\le A,B\le I$ we have $|\det(I-A)-\det(I-B)|\le\|A-B\|_1$, by ordering the eigenvalues.
+Applied to the compressions sandwiched by $\operatorname{diag}(\sqrt{1-e^{-\psi}})$, this shows that the Laplace functionals of the holes on $W$ converge to those of the background, hence to those of the Airy process.
+Together with the vanishing hole probability at $k$ this proves the first assertion.
+
+\emph{Cells.}
+Let $f_a=f_k$ and $f_b=(-1)^k\gamma_N\sqrt{m(t)}\,p_N(X(t))$ be the background samples, so $f_a\to\Ai(y)$ and $f_b=O(1)$.
+Solving the new orthogonality for the correction of degree less than $N$, exactly as for~\eqref{eq:evaluation}, the new gauged sample at an unchanged index is
+\[
+f_i-(a_i^ta,\,a_i^tb)(\mathcal S^{-1}+\mathcal U^t\mathcal U)^{-1}(f_a,f_b)^t .
+\]
+Along $\mathsf k_N\to\mathsf k\in[0,\infty]$ and $\delta_N\to\delta$, on compact sets at positive distance from $y$ it converges uniformly to
+\begin{equation}\label{eq:onenodelimit}
+\Ai(x)-\frac{\mathsf d_\infty\Ai(y)K(x,y)}{\mathsf d_\infty K(y,y)+\mathsf k^2},\qquad\mathsf d_\infty=1+e^{-\beta\delta},
+\end{equation}
+with the correction read as zero for $\mathsf k=\infty$.
+Indeed $\mathsf s^2/\hbar\to\mathsf k^2$, and the terms containing $a_i^tb$ are $O(\hbar|\mathsf s|/(\hbar+\mathsf s^2))+O(\hbar^2/(\hbar+\mathsf s^2))=O(\sqrt\hbar)$.
+If $\Ai(y)\ne0$ and $\mathsf k<\infty$, the limit~\eqref{eq:onenodelimit} equals $-\mathsf d_\infty\Ai(y)K(x_0,y)/(\mathsf d_\infty K(y,y)+\mathsf k^2)\ne0$ at every zero $x_0\ne y$ of $\Ai$, by~\eqref{eq:airyCD}.
+Near such $x_0$ the gauged samples have no sign reversal, so there is no empty cell, and the motion is visible.
+If $\Ai(y)=0$ or $\mathsf k_N\to\infty$, move the node continuously from $k$ to $k+\delta_N$.
+Every intermediate position is at least as far from the neighbors as the final one, so the limit~\eqref{eq:onenodelimit} is $\Ai$ along every sequence of intermediate positions.
+At cut nodes tending to fixed points away from $y$ and from the zeros of $\Ai$, the samples therefore stay away from zero during the whole motion.
+The zeros depend continuously on the motion, since the Gram matrix does, so the number of zeros between two cut nodes is constant, and so is the number of nodes.
+Since each cell contains at most one zero, the number of empty cells between the cuts keeps its background value.
+These cuts are dense, which proves invisibility.
+\end{proof}
+
+Small motions of every site are invisible, with no rate relative to $\hbar$.
+
+\begin{corollary}\label{co:smallmotion}
+Let every $j\in E$ move to the point of background site coordinate $j+\delta_j$, with $\epsilon_N=\max_E|\delta_j|\to0$.
+Then the motion is invisible to the cells and to the holes, for both conventions of marks.
+\end{corollary}
+
+\begin{proof}
+Interpolate the motion by $s\in[0,1]$, moving $j$ to $j+s\delta_j$.
+Let $V_s$ be the matrix whose rows are the new columns $\hat a_j(s)^t$, without parity factors, so that $V_0=V$.
+
+\emph{The rows.}
+Let $b(t)=\sqrt{m(t)}\,\mathbf q(Z_N(\frac{t-1/2}N))$.
+By~\eqref{eq:column}, freezing as in the proof of Proposition~\ref{pr:onenode}, uniformly on the window and on fixed small complex disks about real points,
+\begin{equation}\label{eq:sinckernel}
+b(t)^tb(t')=\frac{\sin\pi(t-t')}{\pi(t-t')}+O(\hbar).
+\end{equation}
+The error has a factor $t-t'$ before division, so it holds on the diagonal as well, and Cauchy estimates allow one derivative in each variable with the same error.
+The matrix of the errors on $E$ has norm $O(\hbar\#E)=O(1)$.
+The leading kernel is the Gram matrix of the functions $e^{i\theta(j+s\delta_j)}$ in $L^2([-\pi,\pi],d\theta/2\pi)$.
+Expanding $e^{i\theta s\delta_j}$ in powers and applying Parseval to each power bounds the synthesis operator by $\sum_k(\pi\epsilon_N)^k/k!$, and by $\pi$ times this for the derivatives.
+The actual rows carry the factor $\sqrt{w_j/w(j+s\delta_j)}=1+O(\epsilon_N)$, whose $s$-derivative is $O(\epsilon_N)$ by Definition~\ref{de:H}.
+So $\|\partial_sV_s\|\le C\epsilon_N$ in operator norm.
+
+\emph{Holes.}
+Put $\Delta_s=V_s-V$, supported in the rows of $E$, with $\|\Delta_s\|=O(\epsilon_N)$, and $H_0=I-VV^t$.
+The range of $V_s$ is $T_s$ applied to the range of $V$, with $T_s=I+\Delta_sV^t$, and its orthogonal complement is $T_s^{-t}$ applied to the range of $H_0$.
+Since $\|\mathbf 1_EH_0\|_{\mathrm{HS}}^2=\sum_{j\in E}H_{jj}=O(1)$,
+\[
+\|(T_s^{-t}-I)H_0\|_{\mathrm{HS}}=\|T_s^{-t}V\Delta_s^t\mathbf 1_EH_0\|_{\mathrm{HS}}=O(\epsilon_N).
+\]
+Let $H_s$ be the projection onto the complement.
+Then $\|(I-H_s)H_0\|_{\mathrm{HS}}$ is at most the displayed norm, and $\|H_s(I-H_0)\|_{\mathrm{HS}}=\|(I-H_s)H_0\|_{\mathrm{HS}}$ because $I-H_s$ and $I-H_0$ have the same finite rank $N$.
+So $\|H_s-H_0\|_{\mathrm{HS}}=O(\epsilon_N)$.
+On a compact window $I$ the factorization $\mathbf 1_IH_s\mathbf 1_I=(\mathbf 1_IH_s)(\mathbf 1_IH_s)^t$ gives trace-norm convergence of the compressions, and the determinant bound in the proof of Proposition~\ref{pr:onenode} gives the hole assertion.
+The physical marks differ from the label marks by $O(\hbar\epsilon_N)$, which affects no limit.
+
+\emph{Cells.}
+Let $f_s$ be the vector of values of the old monic $p_N$ at the moved nodes, multiplied by $\gamma_N$ and by the new square roots of the masses, without parity factors.
+Theorem~\ref{th:envelope} with its first-row factor gives $\|\mathbf 1_Ef_s\|_2=O(\hbar^{-1/2})$ and $\|\partial_sf_s\|_2=O(\epsilon_N\hbar^{-1/2})$, since in the site variable the amplitude and its derivative are bounded and only the entries in $E$ change.
+The corresponding vector of the new monic is
+\[
+\hat f_s=f_s-V_s(V_s^tV_s)^{-1}V_s^tf_s ,
+\]
+where $(V_s^tV_s)^{-1}$ is bounded with derivative $O(\epsilon_N)$.
+Since $V^tf_0=0$ and $\partial_sV_s$ is supported in the rows of $E$, both $V_s^tf_s$ and its derivative have norm $O(\epsilon_N\hbar^{-1/2})$, and so does $\partial_s\hat f_s$.
+Hence
+\[
+\sum_i\sup_{0\le s\le1}|\hat f_s(i)-\hat f_0(i)|^2\le\int_0^1\|\partial_s\hat f_s\|^2\,ds=O(\epsilon_N^2/\hbar).
+\]
+In a fixed interval of positive length away from the zeros of $\Ai$ the background values $|\hat f_0(i)|$ are bounded below at a number of indices comparable to $1/\hbar$, by Proposition~\ref{pr:projection}.
+So at least one of these indices keeps a strict sign during the whole motion.
+Taking such indices as cuts in small neighborhoods of any finite set of points away from the zeros of $\Ai$, no zero crosses a cut, the numbers of nodes between cuts are fixed, and Lemma~\ref{le:counting} keeps the numbers of empty cells.
+Squeezing with cuts on both sides of each point proves invisibility.
+\end{proof}

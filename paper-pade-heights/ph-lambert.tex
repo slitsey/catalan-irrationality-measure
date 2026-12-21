@@ -1,0 +1,189 @@
+\section{Reduced denominators of signed Lambert sums}\label{se:lambert}
+
+This section is purely arithmetic.
+It determines, up to a small error, the reduced denominator of a finite signed Lambert sum $\sum_jb_j/(a^j-1)$.
+The answer is needed in Section~\ref{se:qharm}, where the value of an ordinary Pad\'e approximant at $1$ turns out to contain two such sums.
+It also gives the size of the reduced denominator of an arbitrary finite sum of reciprocal Mersenne numbers.
+
+Throughout, $a\ge2$ is an integer, $\Phi_d$ is the $d$-th cyclotomic polynomial, $\varphi$ is Euler's function, and $\mu_{\rm M}$ is the M\"obius function.
+For a prime $p$, $v_p$ is the $p$-adic valuation, with $v_p(0)=+\infty$.
+We write $L_M=\operatorname{lcm}(1,\dots,M)$ and $W(x)=\sum_{1\le d\le x}\varphi(d)$, with $W(x)=0$ for $x<1$.
+
+\begin{theorem}[Signed Lambert sums]\label{l:th:signed}
+Fix $a\ge2$ and $C\ge0$.
+Let $N\ge1$ and let $b_1,\dots,b_N$ be integers with $|b_j|\le N^C$.
+Put
+\[
+T(X)=\sum_{j=1}^N\frac{b_j}{X^j-1},\qquad h_d=\sum_{1\le k\le N/d}\frac{b_{kd}}k,
+\]
+and let $I=\{1\le d\le N:h_d\ne0\}$ and $D(X)=\prod_{d\in I}\Phi_d(X)$.
+Then $D$ is the monic denominator of $T$ in lowest terms over $\mathbb Q$, the number $\operatorname{den}T(a)$ divides $D(a)$, and, uniformly over all such rows,
+\begin{gather}
+0\le\log D(a)-\log\operatorname{den}T(a)\ll_{a,C}N\log(2N),\label{l:eq:signed}\\
+\log_a\operatorname{den}T(a)=\sum_{d\in I}\varphi(d)+O_{a,C}(N\log(2N)).\notag
+\end{gather}
+\end{theorem}
+
+The symbolic statement and the divisor-union form of the main term are elementary.
+The point of the theorem is the first estimate in~\eqref{l:eq:signed}: specialization at $X=a$ loses at most $O_{a,C}(N\log(2N))$ of the cyclotomic denominator, uniformly over signed rows, including prime powers.
+A first-order argument modulo $p$ would only show that a prime survives, and it would leave possible large prime powers unpaid.
+The loss is controlled at full multiplicity by the numerators of the harmonic sums $h_d$.
+
+\begin{lemma}\label{l:le:alloc}
+Let $p\nmid a$ be a prime, $f$ the multiplicative order of $a$ modulo $p$, and $e=v_p(a^f-1)$.
+If $p$ is odd, then $v_p(\Phi_d(a))$ is $e$ for $d=f$, $1$ for $d=fp^j$ with $j\ge1$, and $0$ otherwise.
+If $p=2$, then $a$ is odd, and $v_2(\Phi_d(a))$ is $v_2(a-1)$ for $d=1$, $v_2(a+1)$ for $d=2$, $1$ for $d=2^j$ with $j\ge2$, and $0$ otherwise.
+No prime dividing $a$ divides any $\Phi_d(a)$.
+\end{lemma}
+
+\begin{proof}
+The last statement holds since $\Phi_d(a)$ divides $a^d-1$.
+Let $p$ be odd.
+Then $v_p(a^m-1)=0$ unless $f\mid m$.
+If $x=1+p^su$ with $s\ge1$ and $p\nmid u$, then $x^k\equiv1+kp^su\pmod{p^{2s}}$, so $v_p(x^k-1)=s$ for $p\nmid k$.
+Also $x^p-1=p^{s+1}u+\sum_{i\ge2}\binom pip^{is}u^i$, where the terms with $2\le i<p$ have valuation at least $1+2s$ and the last at least $ps>s+1$, so $v_p(x^p-1)=s+1$.
+Hence $v_p(a^m-1)=e+v_p(m/f)$ when $f\mid m$.
+Since $a^m-1=\prod_{d\mid m}\Phi_d(a)$, the numbers $v_p(\Phi_d(a))$ are determined recursively by their divisor sums, and the stated values have the right divisor sums.
+For $p=2$ and odd $a$, odd powers preserve $v_2(x-1)$, the first squaring gives $v_2(a^2-1)=v_2(a-1)+v_2(a+1)$, and every later squaring adds one, since an odd square is $1$ modulo $8$.
+Divisor summation again gives the stated values.
+\end{proof}
+
+\begin{lemma}\label{l:le:lcm}
+For $M\ge1$, $\log L_M\le4M\log2$.
+For every nonzero $h_d$ in Theorem~\ref{l:th:signed} with $M=\lfloor N/d\rfloor$, the reduced numerator satisfies $\log|\operatorname{num}h_d|\le4M\log2+C\log N+\log(1+\log M)$.
+\end{lemma}
+
+\begin{proof}
+For a prime $p$ the exponent $v_p(L_{2m})-v_p(L_m)$ is the number of powers $p^k$ in $(m,2m]$, and each such $k$ contributes $\lfloor2m/p^k\rfloor-2\lfloor m/p^k\rfloor=1$ to $v_p\binom{2m}m$, while all other contributions are nonnegative.
+So $L_{2m}/L_m$ divides $\binom{2m}m\le4^m$.
+Summing over $m=2^i$ up to the least power $2^K\ge M$ gives $\log L_M\le\log L_{2^K}\le\sum_{i<K}2^{i+1}\log2\le2^{K+1}\log2\le4M\log2$.
+For the second statement, $L_Mh_d$ is an integer of modulus at most $L_MN^C\sum_{k\le M}1/k$, and it is a multiple of $\operatorname{num}h_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{l:th:signed}]
+\emph{Symbolic reduction.}
+All poles of $T$ are simple and lie at roots of unity of order at most $N$.
+At a primitive $d$-th root of unity $\zeta$ the summand $b_j/(X^j-1)$ has a pole only if $d\mid j$, and then its residue is $b_j\zeta/j$, since the derivative of $X^j-1$ at $\zeta$ is $j/\zeta$.
+So the residue of $T$ at $\zeta$ is $\zeta h_d/d$, and $T$ has a pole at $\zeta$ exactly when $d\in I$.
+The polynomial $\prod_{d\le N}\Phi_d$ is a common denominator with integral numerator, by the factorization of $X^j-1$.
+Each $\Phi_d$ with $d\notin I$ divides the numerator, since $\Phi_d$ is irreducible and $T$ has no pole at its roots.
+Division by these monic factors keeps the numerator integral.
+So $T=U/D$ with $U\in\mathbb Z[X]$ and $\gcd(U,D)=1$, and specialization gives $\operatorname{den}T(a)\mid D(a)$.
+This includes the case $T(a)=0$, where $\operatorname{den}T(a)=1$.
+
+\emph{Sorting primes.}
+By Lemma~\ref{l:le:alloc},
+\[
+\log D(a)-\log\operatorname{den}T(a)=\sum_{p\nmid a}\bigl(v_p(D(a))-v_p(\operatorname{den}T(a))\bigr)\log p,
+\]
+a sum of nonnegative terms.
+Call $p$ \emph{retained} if its order $f$ satisfies $f>\sqrt N$ and $f\in I$.
+For a retained prime, $fp\ge f(f+1)>N$, so $\Phi_f$ is the only factor of $D$ that $p$ divides, and $v_p(D(a))=e$ with $e=v_p(a^f-1)$.
+Every other prime contributes to $\log D(a)$ only through factors $\Phi_d(a)$ with $d\le\sqrt N$, or through factors $\Phi_d(a)$ with $d>\sqrt N$ in which it is not of order $d$.
+The first kind costs at most $\sum_{d\le\sqrt N}\log\Phi_d(a)\le\sum_{d\le\sqrt N}d\log a=O_a(N)$, since $1\le\Phi_d(a)\le a^d-1$.
+In a factor of the second kind, Lemma~\ref{l:le:alloc} shows that the prime divides $d$ and occurs to the first power, except for the factor $\Phi_2(a)$ when $2>\sqrt N$.
+This occurs only for $N\le3$.
+So the second kind costs at most $\sum_{d\le N}\log d+O_a(1)\le N\log N+O_a(1)$.
+
+\emph{Retained primes.}
+Let $p$ be retained, of order $d$, and put $M=\lfloor N/d\rfloor$.
+Then $M<\sqrt N<d\le p-1$, since $d$ divides $p-1$.
+We work in $\mathbb Z_{(p)}$.
+For $d\nmid j$ the number $a^j-1$ is a $p$-adic unit, so $b_j(a^d-1)/(a^j-1)\equiv0\pmod{p^e}$.
+For $j=kd$ we have $(a^{kd}-1)/(a^d-1)=\sum_{l<k}a^{ld}\equiv k\pmod{p^e}$, and $k\le M<p$ is a unit.
+Hence
+\[
+(a^d-1)T(a)\equiv\sum_{k\le M}\frac{b_{kd}}k=h_d\pmod{p^e},
+\]
+where $h_d$ has a $p$-unit denominator since its denominator divides $L_M$.
+If $v_p(h_d)\ge e$, then $v_p(T(a))\ge0$ and $p\nmid\operatorname{den}T(a)$.
+If $v_p(h_d)<e$, then $v_p(T(a))=v_p(h_d)-e$.
+In both cases $v_p(\operatorname{den}T(a))=e-\min(e,v_p(h_d))$, so the loss at $p$ is $\min(e,v_p(h_d))\log p\le v_p(h_d)\log p$.
+The retained primes of order $d$ therefore cost at most $\log|\operatorname{num}h_d|$ together, and by Lemma~\ref{l:le:lcm} the total over $d\le N$ is at most
+\[
+\sum_{d\le N}\Bigl(4\frac Nd\log2+C\log N+\log(1+\log N)\Bigr)=O_C(N\log(2N)).
+\]
+Since every prime is retained at most once, and the losses at the other primes were bounded by their full contributions, this proves the first estimate in~\eqref{l:eq:signed}.
+
+\emph{The main term.}
+M\"obius inversion of $a^m-1=\prod_{d\mid m}\Phi_d(a)$ and $\sum_{m\mid d}\mu_{\rm M}(d/m)m=\varphi(d)$ give
+\[
+\log_a\Phi_d(a)=\varphi(d)+\sum_{m\mid d}\mu_{\rm M}(d/m)\log_a(1-a^{-m}),
+\]
+and the correction is at most $\sum_{m\ge1}a^{-m}/((1-a^{-1})\log a)$ in modulus.
+Summing over $d\in I$ gives $\log_aD(a)=\sum_{d\in I}\varphi(d)+O_a(N)$, and the first estimate gives the second.
+\end{proof}
+
+\begin{example}\label{l:ex:controls}
+Cancellation can occur symbolically: $1/(X-1)-2/(X^2-1)=1/(X+1)$, where $h_1=0$.
+It can also occur only after specialization: at $a=2$, $\sum_{j\le4}1/(2^j-1)+1=267/105=89/35$, although every $h_d$ is positive.
+The theorem bounds the size of such losses, not their occurrence.
+\end{example}
+
+For a subset $J\subseteq\{1,\dots,N\}$ put $T_J(a)=\sum_{j\in J}1/(a^j-1)$ and $M_J=\operatorname{lcm}_{j\in J}(a^j-1)$, with $M_\emptyset=1$.
+
+\begin{corollary}[Finite subsums]\label{l:co:subsets}
+Fix $a\ge2$.
+Uniformly over $N\ge1$ and all subsets $J\subseteq\{1,\dots,N\}$,
+\[
+0\le\log M_J-\log\operatorname{den}T_J(a)\ll_aN\log(2N),\qquad
+\log_aM_J=\sum_{d\in I_J}\varphi(d)+O_a(N\log(2N)),
+\]
+where $I_J$ is the set of divisors of the elements of $J$.
+If $|J|\ge\eta N$ with $0<\eta\le1$, then $\sum_{d\in I_J}\varphi(d)\ge c\,\eta^3N^2$ with an absolute constant $c>0$.
+\end{corollary}
+
+So the reduced denominator of a finite sum of reciprocal Mersenne numbers has the size of the least common multiple of its denominators, up to $O_a(N\log(2N))$ in the logarithm, simultaneously for all subsets of $\{1,\dots,N\}$.
+The error is additive, and it may exceed the main term for sparse sets.
+For example a singleton $\{1\}$ gives the denominator $a-1$ for every $N$.
+
+\begin{proof}
+Take $b_j=\mathbf 1_{j\in J}$ and $C=0$ in Theorem~\ref{l:th:signed}.
+Then $h_d>0$ exactly when some multiple of $d$ lies in $J$, so $I=I_J$.
+The number $M_J$ is a common denominator of the summands, so $\operatorname{den}T_J(a)\mid M_J$.
+Also $v_p(a^j-1)=\sum_{d\mid j}v_p(\Phi_d(a))\le v_p(D(a))$ for $j\in J$, so $M_J\mid D(a)$.
+The first two statements follow from~\eqref{l:eq:signed}.
+For the last, expanding $j/\varphi(j)=\prod_{p\mid j}(1-1/p)^{-1}=\sum_{d\mid j}\mu_{\rm M}(d)^2/\varphi(d)$ gives
+\[
+\sum_{j\le N}\frac j{\varphi(j)}=\sum_{d\le N}\frac{\mu_{\rm M}(d)^2}{\varphi(d)}\Bigl\lfloor\frac Nd\Bigr\rfloor\le N\sum_d\frac{\mu_{\rm M}(d)^2}{d\varphi(d)}=N\prod_p\Bigl(1+\frac1{p(p-1)}\Bigr)=:C_0N .
+\]
+At least $\eta N/2$ elements of $J$ exceed $\eta N/2$, and on them $\sum1/\varphi(j)\le(2/(\eta N))\sum j/\varphi(j)\le2C_0/\eta$.
+Cauchy--Schwarz gives $\sum_{j\in J}\varphi(j)\ge(\eta N/2)^2\eta/(2C_0)$, and $I_J\supseteq J$.
+\end{proof}
+
+\begin{corollary}[Random subsums]\label{l:co:random}
+Fix $a\ge2$ and $0<\delta<1$.
+For each $N$ let $J_N$ contain each $j\le N$ independently with probability $\delta$, with arbitrary dependence between different $N$.
+Then almost surely
+\[
+\lim_{N\to\infty}\frac{\log_a\operatorname{den}T_{J_N}(a)}{N^2}=\lim_{N\to\infty}\frac{\log_aM_{J_N}}{N^2}=\frac3{\pi^2}\,\frac{\delta\operatorname{Li}_2(1-\delta)}{1-\delta}.
+\]
+\end{corollary}
+
+The limit for the least common multiple, in probability, is due to Sanna~\cite{SannaBinary,SannaQint}, after the normalizations noted in the proof.
+The new content is the almost sure form for the reduced denominator, which uses Theorem~\ref{l:th:signed}.
+
+\begin{proof}
+First, $W(x)=\frac12\sum_{k\le x}\mu_{\rm M}(k)\lfloor x/k\rfloor(\lfloor x/k\rfloor+1)$ by M\"obius inversion of $\sum_{d\mid m}\varphi(d)=m$.
+Replacing the floor product by $(x/k)^2$ costs $O(x/k)$ per term, and extending the sum to all $k$ costs $O(x)$, so $W(x)=3x^2/\pi^2+O(x\log(2x))$ by $\sum_k\mu_{\rm M}(k)k^{-2}=6/\pi^2$.
+
+Let $Y_N=\sum_{d\in I_{J_N}}\varphi(d)$.
+The index $d$ lies in $I_{J_N}$ exactly when one of the $\lfloor N/d\rfloor$ multiples of $d$ up to $N$ is chosen, so
+\[
+\frac{\mathbb EY_N}{N^2}=\sum_{k=1}^N\bigl(1-(1-\delta)^k\bigr)\frac{W(N/k)-W(N/(k+1))}{N^2}.
+\]
+For fixed $k$ the fraction tends to $\frac3{\pi^2}(k^{-2}-(k+1)^{-2})$, and the terms with $k>K_0$ contribute at most $W(N/(K_0+1))/N^2\le(K_0+1)^{-2}$, since $W(x)\le x^2$.
+So $\mathbb EY_N/N^2\to\frac3{\pi^2}\sum_{k\ge1}(1-(1-\delta)^k)(k^{-2}-(k+1)^{-2})$.
+Summation by parts turns the sum into $\sum_{k\ge1}\delta(1-\delta)^{k-1}k^{-2}=\delta\operatorname{Li}_2(1-\delta)/(1-\delta)$.
+
+Changing the choice of one index $j$ changes $Y_N$ by at most $\sum_{d\mid j}\varphi(d)=j$.
+By the bounded differences inequality~\cite{McDiarmid},
+\[
+\mathbb P\bigl(|Y_N-\mathbb EY_N|\ge\epsilon N^2\bigr)\le2\exp\Bigl(-\frac{2\epsilon^2N^4}{\sum_{j\le N}j^2}\Bigr)\le2e^{-2\epsilon^2N},
+\]
+which is summable in $N$ for each $\epsilon>0$.
+Borel--Cantelli for $\epsilon=1/m$, $m=1,2,\dots$, gives $Y_N/N^2\to$ the limit almost surely, and Corollary~\ref{l:co:subsets} transfers it to both quantities.
+Sanna's statistics concern $\operatorname{lcm}(U_j)$ for $U_j=(a^j-1)/(a-1)$, which differs from $M_J$ by a factor dividing $a-1$ for nonempty $J$.
+They also concern the degree of the least common multiple of the polynomials $1+X+\dots+X^{j-1}$, which omits the index $d=1$.
+Neither difference changes the limit.
+\end{proof}

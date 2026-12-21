@@ -1,0 +1,592 @@
+\section{The denominator at the moving edge}\label{se:edge}
+
+This section proves an exact local formula for the Pad\'e denominator near the moving edge $C_N=Na_N+\frac12$.
+The formula expresses a nonvanishing multiple of the denominator through the two Airy functions and the lattice phase.
+The proof is a steepest descent analysis of an interpolation problem for the orthogonal polynomial $p_N$ of Proposition~\ref{s:pr:positive}(2), in the spirit of Baik, Kriecherbauer, McLaughlin and Miller~\cite{BKMMbook} and Bleher and Liechty~\cite{BleherLiechty}.
+The new difficulty is that the nodes are not a lattice and accumulate at a finite point.
+We keep the lattice structure only in the site variable $u$, on a fixed regular interval, and remove the head and the tail of the grid by two exact transformations across vertical lines.
+
+\subsection{Statement}
+
+Let the data be analytic, and let $\mathcal A_N,\mathcal D_N,a_N,b_N,\lambda_N,\mu^{\mathrm{eq}}_N,g_N,\ell_N$ be as in Proposition~\ref{pr:moving}.
+For a real number $t$ near $C_N=Na_N+\tfrac12$ write
+\[
+u=\frac{t-\frac12}N,\qquad X(t)=-\frac{Z_N(u)+B_N}{A_N},
+\]
+so that $X$ is the interpolant of Definition~\ref{de:H}, decreasing on the relevant range, and $X(j)=x_j$.
+We call $t$ the \emph{site coordinate} of the point $y=X(t)$.
+A reciprocal pole $y$ near $x_j$ thus has a site coordinate $t$ near $j$, and $Q(1/X(t))=0$ exactly when $X(t)$ is a reciprocal pole.
+
+\begin{theorem}[Envelope formula]\label{th:envelope}
+Let the data be analytic.
+There are real analytic functions $F_N$ and $d_N$ on a fixed complex disk about $a$, bounded uniformly in $N$, with
+\[
+F_N(a_N)=0,\qquad F_N'(a_N)=-\lambda_N,
+\]
+and a real analytic function $\Omega_N$ without zeros for $|t-C_N|<\epsilon N$ for some fixed $\epsilon>0$, such that with $\zeta=N^{2/3}F_N(u)$
+\begin{equation}\label{eq:envelope}
+\begin{split}
+\Omega_N(t)\,Q\bigl(1/X(t)\bigr)&=\cos(\pi t)\bigl\{\Ai(\zeta)+N^{-1/3}d_N(u)\Ai'(\zeta)\bigr\}\\
+&\quad-\sin(\pi t)\bigl\{\Bi(\zeta)+N^{-1/3}d_N(u)\Bi'(\zeta)\bigr\}.
+\end{split}
+\end{equation}
+Moreover, with $r(x)=\sqrt{(x-\mathcal A_N)(\mathcal D_N-x)}$,
+\begin{equation}\label{eq:DN}
+\begin{gathered}
+d_N(a_N)=\frac{1+(\mathcal D_N-\mathcal A_N)\theta_N}{\sqrt{(\mathcal D_N-\mathcal A_N)\lambda_N/Z_N'(a_N)}}+O(N^{-1}),\\
+\theta_N=-\frac1{2\pi}\int_{\mathcal A_N}^{\mathcal D_N}\frac{\log U_N'(x)-\log U_N'(\mathcal A_N)}{(x-\mathcal A_N)\,r(x)}\,dx .
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+Equation~\eqref{eq:DN} computes the correction from the data up to $O(N^{-1})$, without locating a pole.
+The term $\log U_N'$ is the Jacobian of the site variable, and keeping it is what makes~\eqref{eq:DN} accurate to a fraction of a site.
+
+Throughout this section $N$ is large and fixed, and we suppress the index $N$ on $A,D,U,\mathcal V,g,\ell$ and $Z$ when no confusion arises.
+The letter $z$ denotes the increasing coordinate, and the nodes are $z_j=-A_Nx_j-B_N$.
+They increase to the accumulation point $z_\infty=-B_N$.
+We write $\sigma_3=\operatorname{diag}(1,-1)$, $\mathsf U(v)=\bigl(\begin{smallmatrix}1&v\\0&1\end{smallmatrix}\bigr)$ and $\mathsf L(v)=\bigl(\begin{smallmatrix}1&0\\v&1\end{smallmatrix}\bigr)$.
+
+\subsection{The interpolation problem}\label{a:su:rhp}
+
+Put $W_j=e^{-N\varkappa_N}m_j$ with the constant $\varkappa_N$ of~\eqref{eq:ZV}.
+Then $W_j=e^{-NV_N(u_j)}=e^{-N\mathcal V(z_j)}$ whenever $z_j=Z_N(u_j)$, that is for all large $j$.
+The monic orthogonal polynomial of degree $N$ for the masses $W_j$ at the nodes $z_j$ is
+\begin{equation}\label{eq:qN}
+q_N(z)=(-A_N)^Np_N\Bigl(-\frac{z+B_N}{A_N}\Bigr),
+\end{equation}
+since $z\mapsto-(z+B_N)/A_N$ is affine and sends $z_j$ to $x_j$.
+Let $q_{N-1}$ be the monic orthogonal polynomial of degree $N-1$ and $s_{N-1}=\sum_jW_jq_{N-1}(z_j)^2>0$.
+Let $Y_1=(q_N,\,c\,q_{N-1})^t$ with $c=-2\pi iN/s_{N-1}$, and put
+\begin{equation}\label{a:eq:Y}
+Y_2(z)=-\frac1{2\pi iN}\sum_{j\ge1}\frac{W_jY_1(z_j)}{z-z_j},\qquad Y=(Y_1,Y_2).
+\end{equation}
+The sum converges for $z$ off the closure of the nodes, since the nodes are bounded and the weights summable.
+
+\begin{lemma}\label{a:le:Y}
+The matrix $Y$ is analytic off $\{z_j\}\cup\{z_\infty\}$, with simple poles at the nodes, where
+$\operatorname{res}_{z_j}Y_2=-(2\pi iN)^{-1}W_jY_1(z_j)$.
+Its determinant is $1$.
+As $z\to\infty$, $Y(z)z^{-N\sigma_3}=I+O(1/z)$.
+\end{lemma}
+
+\begin{proof}
+The residues are read off from~\eqref{a:eq:Y}.
+For $|z|$ larger than twice the bound of the nodes, expand $1/(z-z_j)$ in powers of $z_j/z$.
+Orthogonality kills the first $N$ terms for $q_N$ and the first $N-1$ terms for $q_{N-1}$.
+The choice of $c$ makes the coefficient of $z^{-N}$ in $Y_{22}$ equal to one.
+This gives the behavior at infinity.
+The determinant equals $-(2\pi iN)^{-1}\sum_jW_j\,c\,[q_N(z)q_{N-1}(z_j)-q_{N-1}(z)q_N(z_j)]/(z-z_j)$.
+Each quotient is a polynomial of degree at most $N-1$ whose coefficients are bounded uniformly in $j$, since the nodes are bounded.
+The weights are summable, so the determinant is a polynomial.
+It tends to one at infinity, so it is identically one.
+\end{proof}
+
+Define
+\begin{equation}\label{a:eq:T}
+\mathbf T=e^{-N\ell\sigma_3/2}\,Y\,e^{-N(g-\ell/2)\sigma_3}.
+\end{equation}
+Since $\mu^{\mathrm{eq}}_N$ is a compactly supported probability measure, $e^{Ng}=z^N(1+O(1/z))$ and $\mathbf T=I+O(1/z)$ at infinity.
+For real $x$ off the nodes and off the support of $\mu^{\mathrm{eq}}_N$, $\mathbf T_+=\mathbf T_-\operatorname{diag}(\tau,\tau^{-1})$ with $\tau=e^{-N(g_+-g_-)}$ and $g_+-g_-=2\pi i\mu^{\mathrm{eq}}_N((x,\infty))$.
+In the head and to the right of $D$ the mass $N\mu^{\mathrm{eq}}_N((x,\infty))$ is an integer, so $\mathbf T$ has no jump there.
+On the continuous fill $\mu^{\mathrm{eq}}_N((x,\infty))=1-U(x)$, because $\mu^{\mathrm{eq}}_N((-\infty,x])=m/N+U(x)-c_N$.
+So $\tau=e^{2\pi iNU(x)}$ there.
+
+In a fixed complex neighborhood of the regular interval $Z([c/2,2b])$, where $U$ is defined, put for a sign $\nu=\pm1$
+\begin{equation}\label{a:eq:kappa}
+\kappa_\nu=U'\,e^{N(2g-\mathcal V-\ell)},\qquad d_\nu=-e^{2\pi i\nu NU},\qquad D_\nu=1-d_\nu,
+\end{equation}
+where $g$ is taken from the half-plane $\nu=\operatorname{sign}\Im z$ and continued analytically across the real axis.
+The zeros of $D_\nu$ are the points with $NU\in\Z+\frac12$, that is the nodes $z_j=Z(u_j)$.
+At such a node $D_\nu'=-2\pi i\nu NU'(z_j)$, so
+\begin{equation}\label{a:eq:res}
+\operatorname{res}\frac1{D_\nu}=\operatorname{res}\frac{d_\nu}{D_\nu}=-\frac{\nu}{2\pi iNU'(z_j)},\qquad d_\nu(z_j)=1.
+\end{equation}
+Continue $\mathbf T$ from the half-plane $\nu$ to a neighborhood of a node.
+Its second column has a simple pole with residue $-\kappa_\nu(z_j)/(2\pi iNU'(z_j))$ times the first column.
+Indeed the left factor in~\eqref{a:eq:T} does not affect relations between columns, and the residue relation of Lemma~\ref{a:le:Y} is multiplied by $e^{2N(g-\ell/2)}W_j=e^{N(2g-\mathcal V-\ell)}$.
+
+Near the ends we use the phase functions
+\begin{equation}\label{a:eq:phi}
+\phi_D=\frac{\mathcal V+\ell}2-g,\qquad \phi_A=g-\frac{\mathcal V+\ell}2+i\pi\nu(U-1).
+\end{equation}
+On the continuous fill $\phi_A$ has no jump, because $g_+-g_-=2\pi i(1-U)$ there, and $2\phi_A=g_++g_--\mathcal V-\ell$.
+On the upper side of the band, $\mu^{\mathrm{eq}}_N((-\infty,x])=U(A)+\int_A^x\psi_N$ gives
+\begin{equation}\label{eq:phiband}
+\phi_{A,+}(x)=i\pi\int_{a_N}^{U(x)}(1-\rho_N),\qquad \phi_{D,+}(x)=-i\pi\int_{U(x)}^{b_N}\rho_N,
+\end{equation}
+and the lower values are the negatives.
+By Proposition~\ref{pr:moving}(2), $\int_{a_N}^u(1-\rho_N)=\frac23r_{a,N}(a_N)(u-a_N)^{3/2}(1+O(u-a_N))$, and similarly at $b_N$.
+Hence there are conformal maps $f_A$ and $f_D$ on fixed disks about $A$ and $D$ with
+\begin{equation}\label{a:eq:fe}
+\phi_e=\tfrac23f_e^{3/2},\qquad f_A'(A)=-\lambda_N U'(A),\qquad f_D'(D)>0,
+\end{equation}
+where $f_e$ is positive on the side off the band and the powers are principal.
+The map $f_A$ sends the upper half of its disk to the lower half-plane, and $f_D$ sends its upper half-disk to the upper half-plane.
+The maps converge with $N$, by Lemma~\ref{le:ends}.
+We put $F_N=f_A\circ Z_N$, so that $F_N(a_N)=0$ and $F_N'(a_N)=-\lambda_N$.
+Finally $\kappa_\nu=U'e^{-2N\phi_D}$, and from $e^{2\pi i\nu N(U-1)}=e^{2\pi i\nu NU}$ we get $\kappa_\nu d_\nu=-U'e^{2N\phi_A}$.
+
+\subsection{Removing the mesh}\label{a:su:lens}
+
+The poles of $\mathbf T$ sit on the real axis, where we also need to factor the jump.
+Both tasks are done by one change of the unknown in thin strips about the regular interval.
+Fix numbers $c<d<l<a$ and $e>b$, and replace $d,l,e$ by $\lfloor Nd\rfloor/N$, $\lfloor Nl\rfloor/N$ and $\lfloor Ne\rfloor/N$, without changing the notation.
+Put $z_L=Z(d)$ and $z_R=Z(e)$.
+Between the vertical lines $\Re z=z_L$ and $\Re z=z_R$, in a thin upper and lower strip about the real axis, multiply $\mathbf T$ on the right by the following matrices.
+Between the lines and outside the strips leave $\mathbf T$ unchanged.
+\begin{equation}\label{a:eq:lens}
+\begin{aligned}
+&\mathbf X_\nu=\mathsf U\Bigl(-\nu\frac{\kappa_\nu d_\nu}{D_\nu}\Bigr)&&\text{(void)},\\
+&\mathbf K_\nu=\begin{pmatrix}1/D_\nu&0\\-\nu/\kappa_\nu&D_\nu\end{pmatrix}&&\text{(fill)},\\
+&\mathbf M_\nu=\begin{pmatrix}1/D_\nu&-\nu\kappa_\nu d_\nu/D_\nu\\-\nu/\kappa_\nu&1\end{pmatrix}&&\text{(band)}.
+\end{aligned}
+\end{equation}
+Here void, fill and band refer to regions above and below $(D,z_R)$, $(z_L,A)$ and $(A,D)$, separated as described below.
+Call the result $\mathbf S$.
+A direct multiplication, using $1+d_\nu/D_\nu=1/D_\nu$ and $d_\nu+D_\nu=1$, gives
+\begin{equation}\label{a:eq:fact}
+\mathbf M_\nu=\mathbf X_\nu\mathsf L(-\nu/\kappa_\nu)=\mathbf K_\nu\mathsf U(-\nu\kappa_\nu d_\nu).
+\end{equation}
+
+\begin{lemma}\label{a:le:nopoles}
+$\mathbf S$ has no poles at the nodes between the two lines.
+\end{lemma}
+
+\begin{proof}
+Write $\mathbf T=(\mathbf T_1,\mathbf T_2)$ near a node, continued from one half-plane.
+For $\mathbf X_\nu$ the first column is unchanged and the second becomes $\mathbf T_2-\nu\kappa_\nu(d_\nu/D_\nu)\mathbf T_1$.
+By~\eqref{a:eq:res} its residue is $-\frac{\kappa_\nu}{2\pi iNU'}\mathbf T_1+\frac{\nu^2\kappa_\nu}{2\pi iNU'}\mathbf T_1=0$.
+For $\mathbf K_\nu$ the second column is $D_\nu\mathbf T_2$, regular since $D_\nu$ vanishes at the node.
+The first column is $\mathbf T_1/D_\nu-(\nu/\kappa_\nu)\mathbf T_2$, with residue $-\frac{\nu}{2\pi iNU'}\mathbf T_1+\frac{\nu}{2\pi iNU'}\mathbf T_1=0$.
+For $\mathbf M_\nu$ use~\eqref{a:eq:fact}, since $\mathsf L(-\nu/\kappa_\nu)$ and $\mathsf U(-\nu\kappa_\nu d_\nu)$ are regular.
+If $A$ or $D$ is itself a node, the same computation applies to bounded sector limits, because $g$ has bounded one-sided derivatives there by~\eqref{a:eq:fe}.
+\end{proof}
+
+We now compute the jumps of $\mathbf S$ on the real axis between the lines, oriented from left to right with the upper side as the $+$ side.
+
+\begin{lemma}\label{a:le:realjumps}
+On the fill, band and void parts of the real axis between the lines, $\mathbf S_+=\mathbf S_-J$ with
+\begin{equation}\label{a:eq:realjumps}
+J=\mathsf L\bigl(-U'^{-1}e^{-2N\phi_A}\bigr),\qquad
+J=J_{U'}:=\begin{pmatrix}0&U'\\-1/U'&0\end{pmatrix},\qquad
+J=\mathsf U\bigl(U'e^{-2N\phi_D}\bigr),
+\end{equation}
+respectively.
+\end{lemma}
+
+\begin{proof}
+On the real line $d_-=1/d_+$, so $D_-^{-1}+D_+^{-1}=1$ and $d_-/D_-=-1/D_+$.
+On the fill $\tau=e^{2\pi iNU}=-d_+$, so $D_+=1+\tau$ and $D_-=(1+\tau)/\tau$.
+Moreover $\kappa_+/\kappa_-=e^{2N(g_+-g_-)}=\tau^{-2}$.
+Multiplying out $\mathbf K_-^{-1}\operatorname{diag}(\tau,\tau^{-1})\mathbf K_+$ gives diagonal entries $\tau D_-/D_+=1$ and $D_+/(\tau D_-)=1$, upper entry zero, and lower entry
+\[
+-\frac\tau{\kappa_-D_+}-\frac1{\tau D_-\kappa_+}=-\frac{\tau+\tau^2}{\kappa_-(1+\tau)}=-\frac\tau{\kappa_-}.
+\]
+Since $e^{2Ng_-}=e^{N(g_++g_-)}\tau$, we have $\tau/\kappa_-=U'^{-1}e^{-N(g_++g_--\mathcal V-\ell)}=U'^{-1}e^{-2N\phi_A}$.
+
+On the band $2\Re g_\pm-\mathcal V-\ell=0$, hence $\kappa_\pm=U'\tau^{\mp1}$.
+With $\mathbf X_\pm=\mathsf U(x_\pm)$, $x_+=-\kappa_+d_+/D_+$ and $x_-=\kappa_-d_-/D_-$, we get
+$\mathbf X_-^{-1}\operatorname{diag}(\tau,\tau^{-1})\mathbf X_+=\mathsf U(-x_-)\operatorname{diag}(\tau,\tau^{-1})\mathsf U(x_+)$, whose upper entry is
+$\tau x_+-x_-/\tau=-U'd_+/D_+-U'd_-/D_-=U'(1-d_+)/D_+=U'$.
+By~\eqref{a:eq:fact} the band jump is
+$\mathsf L(-1/\kappa_-)\bigl(\begin{smallmatrix}\tau&U'\\0&\tau^{-1}\end{smallmatrix}\bigr)\mathsf L(-1/\kappa_+)$.
+With $1/\kappa_+=\tau/U'$ and $1/\kappa_-=1/(U'\tau)$ a direct multiplication gives $J_{U'}$.
+On the void $\tau=1$ and $\kappa_+=\kappa_-=U'e^{-2N\phi_D}$, and the same computation of the upper entry gives $\kappa_+(1-d_+)/D_+=U'e^{-2N\phi_D}$.
+\end{proof}
+
+The boundaries between the regions are chosen as follows.
+In fixed small disks about $A$ and $D$ the boundary between the $\mathbf K$ and $\mathbf M$ regions, respectively between the $\mathbf X$ and $\mathbf M$ regions, is the preimage under $f_e$ of the rays $\arg f_e=\pm2\pi/3$.
+These curves start at $e$ and run into the band side, where $\Re\phi_e<0$ off $e$.
+By~\eqref{a:eq:fact} the jumps across them are
+\begin{equation}\label{a:eq:lensjumps}
+\mathbf K_\nu^{-1}\mathbf M_\nu=\mathsf U(-\nu\kappa_\nu d_\nu)=\mathsf U(\nu U'e^{2N\phi_A}),\qquad
+\mathbf X_\nu^{-1}\mathbf M_\nu=\mathsf L(-\nu/\kappa_\nu)=\mathsf L(-\nu U'^{-1}e^{2N\phi_D}).
+\end{equation}
+Outside the endpoint disks these lens boundaries continue to the edges of the strips.
+
+The strips have piecewise smooth edges independent of $N$ up to the convergence of the conformal maps.
+On each edge the multiplier in~\eqref{a:eq:lens} must be exponentially close to the identity.
+Write $P_0=\Re(2g-\mathcal V-\ell)$ and $Y_0=2\pi|\Im U|$, so that $|d_\nu|=e^{-NY_0}$.
+The edge of a $\mathbf K$ region needs $P_0>0$, that of an $\mathbf X$ region needs $P_0-Y_0<0$, and that of an $\mathbf M$ region needs both.
+Over compact parts of the open band, the vertical derivatives at the real axis give
+\[
+P_0=2\pi U'(x)\rho_N(U(x))|\Im z|+O(|\Im z|^2),\qquad Y_0=2\pi U'(x)|\Im z|+O(|\Im z|^2),
+\]
+and $0<\rho_N<1$ there, so thin horizontal edges satisfy both inequalities.
+Over compact parts of the fill and the void between the lines and the endpoint disks, the strict inequalities of Proposition~\ref{pr:moving}(3) and continuity give the required signs on thin edges.
+Near $A$, $P_0=2\Re\phi_A+Y_0$, and near $D$, $P_0-Y_0=-2\Re\phi_D-Y_0$.
+In the disk about $e\in\{A,D\}$ use an arc $|f_e|=2r_0$, with $r_0$ small and fixed, on which the absolute value of $\arg f_e$ runs from a small $\alpha>0$ to $\pi-\alpha$.
+Up to the lens ray, $2\Re\phi_e=\frac43|f_e|^{3/2}\cos(\frac32\arg f_e)$ is favorable for $|\arg f_e|<\pi/3$.
+For $\pi/3\le|\arg f_e|\le2\pi/3$ the term $Y_0$, which is at least a constant times $r_0$ there, dominates the term of order $r_0^{3/2}$.
+From the ray toward $\pi-\alpha$ the cosine is negative, which gives the second sign, and its modulus divided by $|\sin\arg f_e|$ stays bounded, while $Y_0\ge cr_0|\sin\arg f_e|$ by conformality.
+So both signs hold on the band part of the arc.
+Choosing $\alpha$ small, short segments in the same open sign regions join the arcs to the horizontal edges.
+On the lens rays outside the endpoint disks, where $|f_e|$ is bounded below on the lens rays, $2\Re\phi_e=-\frac43|f_e|^{3/2}$, so the jumps~\eqref{a:eq:lensjumps} are exponentially small there.
+All edges stay a positive distance from the real axis, where $D_\nu=1+O(e^{-cN})$.
+Consequently the multipliers~\eqref{a:eq:lens} differ from the identity by $O(e^{-cN})$ on all strip edges, and the same holds for the lens jumps outside the disks and for the real jumps~\eqref{a:eq:realjumps} on the fill and the void outside the disks.
+
+\subsection{The head and the tail}\label{a:su:zero}
+
+To the left of $\Re z=z_L$ the nodes include the discrete head, where no interpolation is available.
+To the right of $\Re z=z_R$ they accumulate at $z_\infty$.
+We remove both by exact transformations that keep the actual polynomial $q_N$.
+
+\emph{The left half-plane.}
+Let $k=Nl$, $P(z)=\prod_{j\le k}(z-z_j)$,
+\[
+g_L(z)=\frac1N\sum_{j\le m}\log(z-z_j)+\int_{c_N}^{l}\log\bigl(z-Z(v)\bigr)\,dv,\qquad g_R=g-g_L,\qquad \Psi=Pe^{-Ng_L}.
+\]
+The function $g_R$ is the logarithmic potential of the part of $\mu^{\mathrm{eq}}_N$ beyond $Z(l)$, of mass $1-l$.
+On $\Re z<z_L$ we have
+\[
+\mathbf T\Psi^{-\sigma_3}=e^{-N\ell\sigma_3/2}\,Y\operatorname{diag}\bigl(P^{-1}e^{-N(g_R-\ell/2)},\,Pe^{N(g_R-\ell/2)}\bigr).
+\]
+The exponentials are single valued there, because $N(1-l)$ is an integer.
+The second column is regular, since $P$ vanishes at every node in the half-plane.
+At a node $z_j$ with $j\le Nd$ the first column has a simple pole, and its residue equals $c_j$ times the value of the second column, where
+\begin{equation}\label{eq:cj}
+c_j=\frac{-2\pi iN\,e^{-2N(g_R(z_j)-\ell/2)}}{W_j\,P'(z_j)^2}.
+\end{equation}
+This follows by taking the residue of $Y_2$ before multiplying by $P$.
+On $\Re z<z_L$ we set
+\begin{equation}\label{a:eq:Szero}
+\mathbf S=\mathbf T\,\Psi^{-\sigma_3}\,\mathsf L\Bigl(-\sum_{j\le Nd}\frac{c_j}{z-z_j}\Bigr),
+\end{equation}
+which removes every pole, those of the discrete head included.
+So $\mathbf S$ is analytic on $\Re z<z_L$.
+
+\emph{The right half-plane.}
+On $\Re z>z_R$ put
+\[
+\mathbf S=\mathbf T\,\mathsf U\Bigl(-\sum_{j>Ne}\frac{b_j}{z-z_j}\Bigr),\qquad b_j=-\frac{W_j\,e^{N(2g(z_j)-\ell)}}{2\pi iN}.
+\]
+These $b_j$ are exactly the residues of the second column of $\mathbf T$ relative to the first, so the poles cancel.
+With $E=e^{N(g-\ell/2)}$ the corrected second column is, up to the constant left factor,
+\[
+-\frac{E(z)}{2\pi iN}\Bigl[\sum_{j\le Ne}\frac{W_jY_1(z_j)}{z-z_j}+\sum_{j>Ne}W_j\frac{Y_1(z_j)-E(z_j)^2Y_1(z)/E(z)^2}{z-z_j}\Bigr].
+\]
+The tail nodes and their limit $z_\infty$ lie in a compact subset of $\{\Re z>z_R\}$, and $E$ is analytic and nonzero there.
+The terms of the second sum are divided differences of the analytic function $Y_1/E^2$, bounded uniformly on a neighborhood of $z_\infty$, and the weights are summable.
+So the series converges normally, and $\mathbf S$ is analytic on $\Re z>z_R$, including at $z_\infty$.
+Since $\mathbf T$ has no real jump to the right of $D$, $\mathbf S$ has no jump in this half-plane.
+
+\begin{lemma}\label{a:le:zero}
+On the two vertical lines the jump of $\mathbf S$ is $I+\Delta$ with
+\[
+|\Delta(z)|\le\frac{C}{N(1+|\Im z|)}\ \text{on }\Re z=z_L,\qquad |\Delta(z)|\le\frac{Ce^{-cN}}{1+|\Im z|}\ \text{on }\Re z=z_R,
+\]
+for constants $C,c>0$ independent of $N$.
+\end{lemma}
+
+\begin{proof}
+\emph{The residues on the left.}
+Let $L_j=\frac1N\sum_{i\le k,i\ne j}\log|z_j-z_i|+\Re g_R(z_j)$, so that $\log|c_j|=\log(2\pi N)-N\bigl(2L_j+N^{-1}\log W_j-\ell\bigr)$.
+We claim that $2L_j+N^{-1}\log W_j-\ell\ge\eta>0$ for all $j\le Nd$ and large $N$.
+If $j/N\to v\in(0,d]$ along a subsequence, then $L_j\to\int\log|f(v)-f(s)|\rho(s)\,ds$ and $N^{-1}\log W_j\to-\beta v$, so the expression tends to $H(v)-\ell>0$ by Theorem~\ref{th:T}.
+For the convergence of $L_j$, the discrete terms with $0<|i-j|\le\delta N$ are bounded below by $\frac1N\sum_{0<|i-j|\le\delta N}\log(c_K|i-j|/N)$, by~\eqref{s:eq:spacing}, which is $-O(\delta(1+|\log\delta|))-O(\log N/N)$.
+The continuous counterpart is $O(\delta(1+|\log\delta|))$, and the remaining terms converge by the midpoint rule.
+If $j/N\to0$, then $z_j\to-\infty$.
+The nodes with $u_i\in[d,l]$ and the measure defining $g_R$ lie in a fixed bounded set, so they contribute at least $(l-d)\log|z_j|-C\to+\infty$.
+The negative parts of all other logarithms are bounded by the same spacing sum, uniformly in $j$, and $N^{-1}\log W_j\ge-C$ since $\log w_j=-\beta j+o(j)$ and $\varkappa_N=o(1)$.
+So the expression tends to $+\infty$, and the claim follows by a subsequence argument.
+Hence $|c_j|\le2\pi Ne^{-\eta N}$.
+The line $\Re z=z_L$ has distance at least $c_1/N$ from every node, because $Nd$ is an integer while the nodes sit at the midpoints $u_j$.
+So the lower factor in~\eqref{a:eq:Szero} is $I+O(N^3e^{-\eta N}/(1+|\Im z|))$ on the line.
+
+\emph{The factor $\Psi$ on the left.}
+The head factors cancel, and
+\[
+\Psi=\prod_{m<j\le k}(z-z_j)\exp\Bigl\{-N\int_{c_N}^l\log\bigl(z-Z(v)\bigr)\,dv\Bigr\}.
+\]
+For $z$ in the strip near the line put $w=NU(z)$ and split $z-Z(v)=(U(z)-v)\,\mathcal D(z,v)$, with the divided difference $\mathcal D(z,v)=(Z(U(z))-Z(v))/(U(z)-v)$.
+It is an average of $Z'$, so it has positive real part on a thin convex neighborhood, and its logarithm has bounded second derivatives in $v$.
+The midpoint rule for $\log\mathcal D$ over the cells $[(j-1)/N,j/N]$, $m<j\le k$, has error $O(N^{-1})$.
+For the first factor, with $\gamma_*(s)=\Gamma(s+\frac12)e^s/(\sqrt{2\pi}\,s^s)$ and principal powers,
+\begin{equation}\label{a:eq:gamma}
+\prod_{m<j\le k}(w-j+\tfrac12)\exp\Bigl\{-\int_m^k\log(w-s)\,ds\Bigr\}=D_\nu\,\gamma_*(w-m)\,\gamma_*(k-w).
+\end{equation}
+Indeed the product is $\Gamma(w-m+\frac12)/\Gamma(w-k+\frac12)$.
+The reflection formula $\Gamma(\frac12+s)\Gamma(\frac12-s)=\pi/\cos(\pi s)$ with $s=w-k$ turns it into $\pi^{-1}\cos(\pi(w-k))\Gamma(w-m+\frac12)\Gamma(k-w+\frac12)$.
+Next $\int_m^k\log(w-s)\,ds=(w-m)\log(w-m)-(w-k)\log(w-k)-(k-m)$, and $\log(w-k)=\log(k-w)+i\pi\nu$.
+Inserting $\Gamma(s+\frac12)=\sqrt{2\pi}s^se^{-s}\gamma_*(s)$ for $s=w-m$ and $s=k-w$, the powers cancel.
+The remaining factor is $2\cos(\pi(w-k))e^{i\pi\nu(w-k)}=1+e^{2\pi i\nu(w-k)}=D_\nu$, since $k$ is an integer.
+So $\Psi=D_\nu\gamma_*(N(U-c_N))\gamma_*(N(l-U))(1+O(N^{-1}))$.
+Stirling's formula gives $\gamma_*(s)=1+O(1/|s|)$ in the closed right half-plane, and both arguments have real part of order $N$ near the line.
+Thus $\Psi/D_\nu=1+O(N^{-1})$.
+Moreover $|D_\nu|$ is bounded below on the line.
+If $N|\Im z|<1$, then $\Re(NU)=Nd+O(N^{-1})$ is within $O(N^{-1})$ of an integer, so $|D_\nu|\ge1/2$.
+If $N|\Im z|\ge1$, then $|d_\nu|\le e^{-2\pi c_2}$ with $c_2>0$ from $|\Im U|\ge c_2|\Im z|$.
+Inside the strip, $\mathbf S=\mathbf T\mathbf K_\nu$ to the right of the line, and $\Psi^{\sigma_3}\mathbf K_\nu$ has diagonal entries $\Psi/D_\nu$ and $D_\nu/\Psi$ and lower entry $-\nu/(\Psi\kappa_\nu)$.
+The lower entry is exponentially small by Proposition~\ref{pr:moving}(3).
+Outside the strip $\mathbf S=\mathbf T$ to the right of the line.
+There the second derivative of $\log(z-Z(v))$ in $v$ is $-Z''/(z-Z)-(Z')^2/(z-Z)^2=O((1+|\Im z|)^{-1})$, so the midpoint rule gives $\Psi=1+O(1/(N(1+|\Im z|)))$.
+This proves the bound on the left line.
+
+\emph{The right line.}
+For $e\le j/N\le K$ the void margin of Proposition~\ref{pr:moving}(3), applied with $K$ in place of $e$, gives $|b_j|\le Ce^{-\eta N}/N$.
+For $j/N>K$, \eqref{s:eq:T7} and the bounded averaged logarithmic moment of $\mu^{\mathrm{eq}}_N$ give
+\[
+2\Re g(z_j)-\ell\le2\log(1+|z_j|)+2\int\log(1+|x|)\,d\mu^{\mathrm{eq}}_N(x)+|\ell|\le C(1+\log(j/N)).
+\]
+Choose $K$ so large that this is at most $\beta j/(4N)$, and $N$ so large that $\log W_j\le-3\beta j/4$ for $j>KN$.
+Then $\sum_{j>KN}|b_j|\le Ce^{-\beta KN/2}/N$.
+The line has distance at least $c/N$ from every node, so the sum in the definition of $\mathbf S$ is $O(Ne^{-\eta'N}/(1+|\Im z|))$ there.
+In the strip $\mathbf X_\nu-I$ is exponentially small by the void margin, with $|D_\nu|$ bounded below as on the left.
+\end{proof}
+
+\subsection{Parametrices}\label{a:su:param}
+
+Away from the ends, $\mathbf S$ is approximated by the solution of a problem with the single jump $J_{U'}$ on the band.
+Let
+\begin{equation}\label{a:eq:outer}
+\Theta(z)=\exp\Bigl\{\frac{\Upsilon(z)}{2\pi i}\int_A^D\frac{\log U'(v)}{\Upsilon_+(v)(v-z)}\,dv\Bigr\},\qquad
+\mathbf O(z)=\Theta(\infty)^{\sigma_3}\begin{pmatrix}\mathsf c&\mathsf d\\-\mathsf d&\mathsf c\end{pmatrix}\Theta(z)^{-\sigma_3},
+\end{equation}
+where $\mathsf c=(v+v^{-1})/2$, $\mathsf d=(v-v^{-1})/(2i)$, and $v(z)=((z-D)/(z-A))^{1/4}$ with $v(\infty)=1$.
+
+\begin{lemma}\label{a:le:outer}
+$\mathbf O$ is analytic off $[A,D]$, $\mathbf O(\infty)=I$, $\det\mathbf O=1$ and $\mathbf O_+=\mathbf O_-J_{U'}$ on $(A,D)$.
+Near each end $\log\Theta-\frac12\log U'=\Upsilon\,\theta_0$ with $\theta_0$ analytic and bounded uniformly in $N$, and
+$\theta_0(A)=\theta_N$ with $\theta_N$ as in~\eqref{eq:DN}.
+The entries of $\mathbf O$ and $\mathbf O^{-1}$ are $O(|z-e|^{-1/4})$ near $e=A,D$ and bounded away from the ends, uniformly in $N$.
+The number $\Theta(\infty)$ is positive and bounded above and below.
+\end{lemma}
+
+\begin{proof}
+On the band $\Upsilon_+=ir=-\Upsilon_-$, and the Plemelj formula gives $\log\Theta_++\log\Theta_-=\log U'$.
+So $\Theta_+\Theta_-=U'$.
+On the band $v_+=iv_-$, which gives $\mathsf c_+=-\mathsf d_-$ and $\mathsf d_+=\mathsf c_-$, so that the middle matrix has jump $J_1=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$.
+Conjugation gives $\Theta_-^{\sigma_3}J_1\Theta_+^{-\sigma_3}=J_{U'}$.
+The determinant of the middle matrix is $\mathsf c^2+\mathsf d^2=1$.
+From the arcsine identity one gets $\int_A^Ddv/(\Upsilon_+(v)(v-z))=i\pi/\Upsilon(z)$.
+Writing $\log U'(v)=\log U'(z)+(\log U'(v)-\log U'(z))$ therefore gives $\log\Theta(z)=\frac12\log U'(z)+\Upsilon(z)\theta_0(z)$ with
+\[
+\theta_0(z)=\frac1{2\pi i}\int_A^D\frac{\log U'(v)-\log U'(z)}{\Upsilon_+(v)(v-z)}\,dv ,
+\]
+which is analytic near the ends.
+At $z=A$ it equals $\theta_N$.
+The bounds on $\mathbf O$ follow because $v^{\pm1}=O(|z-e|^{-1/4})$ and $\Theta^{\pm1}$ is bounded near the ends.
+Finally $1/(2\pi i\,\Upsilon_+)$ is real on the band, so $\log\Theta(\infty)$ is real and bounded.
+\end{proof}
+
+At the ends we use the Airy model problem.
+For $\mathrm F\in\{\Ai,\Bi\}$ write $\mathbf F=(\mathrm F,\mathrm F')^t$, and abbreviate the two vectors by $\mathbf a$ and $\mathbf b$.
+Put $\mathbf c_\pm=(i\mathbf b\pm\mathbf a)/2$, so that $\mathbf c_+-\mathbf c_-=\mathbf a$ and $\mathbf c_++\mathbf c_-=i\mathbf b$, and
+\[
+\mathbf H=\frac1{2\sqrt\pi}\begin{pmatrix}1&i\\-1&i\end{pmatrix},\qquad
+\Pi=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+In the $\zeta$-plane let $\epsilon=\operatorname{sign}\Im\zeta$ and define
+\begin{equation}\label{a:eq:airymodel}
+\mathbf A(\zeta)=[\mathbf a,\mathbf c_\epsilon]\times\begin{cases}I,&|\arg\zeta|<2\pi/3,\\ \mathsf L(-\epsilon),&2\pi/3<|\arg\zeta|<\pi.\end{cases}
+\end{equation}
+
+\begin{lemma}\label{a:le:airy}
+$\det\mathbf A=i/(2\pi)$.
+The jumps $\mathbf A_{\mathrm{below}}^{-1}\mathbf A_{\mathrm{above}}$ are $\mathsf U(1)$ on the positive axis and $J_1$ on the negative axis, and across the rays $\arg\zeta=\pm2\pi/3$ the matrix is multiplied on the right by $\mathsf L(\mp1)$.
+Uniformly in the closed sectors, with the boundary values on their edges,
+\begin{equation}\label{a:eq:airyasym}
+\mathbf A(\zeta)=\zeta^{-\sigma_3/4}\bigl(\mathbf H+O(|\zeta|^{-3/2})\bigr)e^{-\frac23\zeta^{3/2}\sigma_3}\qquad(\zeta\to\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The determinant is $\frac i2(\Ai\Bi'-\Ai'\Bi)=i/(2\pi)$ by the Wronskian $\mathcal W\{\Ai,\Bi\}=1/\pi$ \cite[(9.2.7)]{DLMF}.
+On the positive axis $[\mathbf a,\mathbf c_+]=[\mathbf a,\mathbf c_-]\mathsf U(1)$.
+On the negative axis the jump is $\mathsf L(1)^{-1}\mathsf U(1)\mathsf L(-1)=\mathsf L(-1)\mathsf U(1)\mathsf L(-1)=J_1$.
+The ray jumps are read off from~\eqref{a:eq:airymodel}.
+For the asymptotics, the connection formula \cite[(9.2.11)]{DLMF} gives, with $\omega=e^{2\pi i/3}$,
+\[
+\tfrac12(\Ai(\zeta)+i\Bi(\zeta))=-\omega^2\Ai(\omega^2\zeta),\qquad
+\tfrac12(i\Bi(\zeta)-\Ai(\zeta))=\omega\Ai(\omega\zeta).
+\]
+So the first entries of $\mathbf c_+$ and $\mathbf c_-$ are $-\omega^2\Ai(\omega^2\zeta)$ and $\omega\Ai(\omega\zeta)$, and the second entries are their derivatives.
+In the two sectors next to the negative axis the first column becomes $\mathbf a\mp\mathbf c_\pm$, that is $-\mathbf c_-$ above and $\mathbf c_+$ below.
+Thus every Airy function in $\mathbf A$ is evaluated at an argument with $|\arg|\le2\pi/3$, where
+$\Ai(z)=\frac{z^{-1/4}}{2\sqrt\pi}e^{-\frac23z^{3/2}}(1+O(|z|^{-3/2}))$ and $\Ai'(z)=-\frac{z^{1/4}}{2\sqrt\pi}e^{-\frac23z^{3/2}}(1+O(|z|^{-3/2}))$ \cite[\S9.7]{DLMF}.
+Substitution gives~\eqref{a:eq:airyasym}.
+For instance in $0<\arg\zeta<2\pi/3$ one has $(\omega^2\zeta)^{3/2}=-\zeta^{3/2}$ and $(\omega^2\zeta)^{-1/4}=e^{i\pi/6}\zeta^{-1/4}$, so the first entry of $\mathbf c_+$ is $\frac{i}{2\sqrt\pi}\zeta^{-1/4}e^{\frac23\zeta^{3/2}}(1+O(|\zeta|^{-3/2}))$.
+\end{proof}
+
+For $e\in\{A,D\}$ put $P_D=I$, $P_A=\Pi$ and $\zeta_e=N^{2/3}f_e(z)$, so that $\frac23\zeta_e^{3/2}=N\phi_e$.
+Use the positive square root of $U'$ on the real axis.
+In the endpoint disks define
+\begin{equation}\label{a:eq:localparam}
+\mathbf E_e=\mathbf O\,U'^{\sigma_3/2}P_e\mathbf H^{-1}\zeta_e^{\sigma_3/4},\qquad
+\mathbf P_e=\mathbf E_e\,\mathbf A(\zeta_e)\,e^{N\phi_e\sigma_3}P_eU'^{-\sigma_3/2}.
+\end{equation}
+
+\begin{lemma}\label{a:le:local}
+$\mathbf E_e$ is analytic in the endpoint disk, with constant determinant $\det(P_e)\cdot2\pi/i$.
+The matrices $\mathbf E_eN^{-\sigma_3/6}$ and their inverses are bounded uniformly in $N$, with all fixed derivatives, on smaller concentric disks.
+The matrix $\mathbf P_e$ has determinant one and the same jumps as $\mathbf S$ in the endpoint disk, and on its boundary circle
+\begin{equation}\label{a:eq:match}
+\mathbf P_e\mathbf O^{-1}=I+O(N^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the band $(\mathbf OU'^{\sigma_3/2})_+=(\mathbf OU'^{\sigma_3/2})_-J_1$, since $U'^{-\sigma_3/2}J_{U'}U'^{\sigma_3/2}=J_1$.
+The matrix $\mathbf M(\zeta)=\zeta^{-\sigma_3/4}\mathbf H$ satisfies $\mathbf M_+=\mathbf M_-J_1$ on the negative $\zeta$-axis.
+At $D$ the band is mapped to the negative axis with orientation preserved, so $\mathbf M^{-1}$ has the jump $J_1^{-1}$ from the left and $\mathbf E_D$ has no jump.
+At $A$ the upper side of the band corresponds to the lower side of the negative axis.
+Then $\mathbf M_{+}=\mathbf M_{-}J_1^{-1}$ in the $z$ orientation, and $\mathbf E_{A,+}=(\mathbf OU'^{\sigma_3/2})_-J_1\Pi J_1\mathbf M_-^{-1}=\mathbf E_{A,-}$, because $\Pi J_1\Pi=J_1^{-1}$.
+The isolated singularity at $e$ is at most of order $|z-e|^{-1/2}$, so it is removable.
+The determinant is $\det(P_e)\det\mathbf H^{-1}=\det(P_e)\cdot2\pi/i$, and $\det P_A=-1$.
+With the second factor $P_e$ and $\det\mathbf A=i/(2\pi)$ the determinant of $\mathbf P_e$ is one.
+On the boundary circle $\mathbf E_eN^{-\sigma_3/6}=\mathbf OU'^{\sigma_3/2}P_e\mathbf H^{-1}f_e^{\sigma_3/4}$ is bounded with its inverse uniformly in $N$, so the maximum principle gives the bounds inside, and Cauchy estimates give the derivatives.
+
+The jumps of $\mathbf P_e$ are $U'^{\sigma_3/2}P_e\,e^{-N\phi_{e,-}\sigma_3}J_{\mathrm A}\,e^{N\phi_{e,+}\sigma_3}P_eU'^{-\sigma_3/2}$, where $J_{\mathrm A}$ is the jump of $\mathbf A$ in the $z$ orientation.
+At $D$, on the void $e^{-N\phi\sigma_3}\mathsf U(1)e^{N\phi\sigma_3}=\mathsf U(e^{-2N\phi_D})$, which conjugates to $\mathsf U(U'e^{-2N\phi_D})$.
+On the band $\phi_{D,+}=-\phi_{D,-}$ and $e^{N\phi_+\sigma_3}J_1e^{N\phi_+\sigma_3}=J_1$, which conjugates to $J_{U'}$.
+On the lens boundaries the multiplier $\mathsf L(-\epsilon)$ becomes $\mathsf L(-\epsilon U'^{-1}e^{2N\phi_D})$, which is~\eqref{a:eq:lensjumps} with $\epsilon=\nu$.
+At $A$ the orientation is reversed, so the fill jump is the inverse of $\mathsf U(1)$, conjugated by $\Pi$.
+This gives $\Pi\mathsf U(-e^{-2N\phi_A})\Pi=\mathsf L(-e^{-2N\phi_A})$ before conjugation by $U'^{\sigma_3/2}$, and $\mathsf L(-U'^{-1}e^{-2N\phi_A})$ after it.
+The band jump is again $J_{U'}$, and the lens multipliers give $\mathsf U(\nu U'e^{2N\phi_A})$ with $\epsilon=-\nu$.
+These agree with Lemma~\ref{a:le:realjumps} and~\eqref{a:eq:lensjumps}.
+On the boundary circle $|\zeta_e|\asymp N^{2/3}$, and~\eqref{a:eq:airyasym} gives
+\[
+\mathbf P_e\mathbf O^{-1}=\mathbf OU'^{\sigma_3/2}P_e\bigl(I+\mathbf H^{-1}O(N^{-1})\bigr)P_eU'^{-\sigma_3/2}\mathbf O^{-1}=I+O(N^{-1}),
+\]
+since the powers of $\zeta_e$ cancel before the bounded conjugation.
+\end{proof}
+
+\subsection{The error}\label{a:su:error}
+
+Let $\mathbf R=\mathbf S\mathbf P_e^{-1}$ in the two endpoint disks and $\mathbf R=\mathbf S\mathbf O^{-1}$ elsewhere.
+Let $\Sigma$ be the contour formed by the two vertical lines, the strip edges and lens boundaries between them outside the endpoint disks, the real fill and void intervals between the lines outside the disks, and the two circles.
+The band jump has been canceled by $\mathbf O$ and by $\mathbf P_e$.
+
+\begin{lemma}\label{a:le:error}
+$\mathbf R$ is analytic off $\Sigma$, with jumps $I+\Delta$ on $\Sigma$, where
+\begin{equation}\label{a:eq:Delta}
+\|\Delta\|_{L^2(\Sigma)}+\|\Delta\|_{L^\infty(\Sigma)}=O(N^{-1}).
+\end{equation}
+Moreover $\mathbf R(z)=I+O_N(1/z)$ as $z\to\infty$, and $\mathbf R=I+O(N^{-1})$ uniformly on compact sets at positive distance from $\Sigma$, with all derivatives, and on the smaller endpoint disks.
+\end{lemma}
+
+\begin{proof}
+The bound~\eqref{a:eq:Delta} collects Lemma~\ref{a:le:zero}, \eqref{a:eq:match}, and the exponential estimates at the end of Subsection~\ref{a:su:lens}.
+On the lines and the real intervals the jumps are conjugated by the bounded matrix $\mathbf O$, which does not affect these bounds.
+At infinity, $\mathbf T=I+O(1/z)$, $\Psi=1+O(1/z)$, and the two triangular factors of Subsection~\ref{a:su:zero} are $I+O_N(1/z)$, so $\mathbf R=I+O_N(1/z)$.
+For each fixed $N$ the matrix $\mathbf R$ has bounded sector limits at the finitely many junctions, and with the decay on the straight ends this gives $\mathbf R_--I\in L^2(\Sigma)$.
+
+The Cauchy operator $\mathcal C_-$ on $\Sigma$ is bounded on $L^2(\Sigma)$ uniformly in $N$.
+On a uniformly $C^2$ arc parametrized by arclength, subtracting the Hilbert kernel leaves a bounded kernel.
+Where two arcs meet transversally, the cross kernel is at most $C/(x+y)$ in the distances $x,y$ to the meeting point, which is bounded on $L^2$ by the Schur test with $\int_0^\infty y^{-1/2}(x+y)^{-1}\,dy=\pi x^{-1/2}$.
+On the two parallel lines use the Cauchy transform on a line, a Fourier multiplier of modulus at most one.
+Compact pieces against the distant lines have square integrable kernels.
+These bounds are uniform under the convergence of the conformal maps.
+
+Cauchy's formula on the complement of small circles about the junctions and a large circle, followed by shrinking and expanding them, gives
+\[
+\mathbf R-I=\mathcal C(\mathbf R_-\Delta),\qquad
+\|\mathbf R_--I\|_{L^2}\le C\bigl(\|\Delta\|_{L^2}+\|\Delta\|_{L^\infty}\|\mathbf R_--I\|_{L^2}\bigr).
+\]
+For large $N$ the second term is absorbed, so $\|\mathbf R_--I\|_{L^2}=O(N^{-1})$.
+Inserting this into the Cauchy integral, every differentiated Cauchy kernel at positive distance from $\Sigma$ has bounded $L^2(\Sigma)$ norm, since its tails decay at least like the inverse of the integration variable.
+Cauchy--Schwarz gives $\mathbf R=I+O(N^{-1})$ with derivatives there.
+The estimates apply on each smaller concentric disk, whose distance from $\Sigma$ is bounded below.
+\end{proof}
+
+\subsection{The formula at the edge}\label{a:su:edge}
+
+In a smaller disk about $A$ put
+\[
+(\mathsf u_N,\mathsf v_N)=(1,0)\,\mathbf R\,\mathbf E_A,\qquad
+\mathsf U_N=-iN^{-1/6}\mathsf u_N,\qquad \mathsf V_N=-iN^{1/6}\mathsf v_N .
+\]
+By Lemmas~\ref{a:le:local} and~\ref{a:le:error} these are analytic and bounded uniformly in $N$, with derivatives.
+
+\begin{lemma}\label{a:le:UV}
+On the real diameter near $A$,
+\[
+\mathsf U_N=-\sqrt\pi\,\Theta(\infty)\,e_1+O(N^{-1}),\qquad
+\mathsf V_N=-\sqrt\pi\,\Theta(\infty)\,e_2+O(N^{-1}),
+\]
+where $e_1,e_2$ are analytic, $e_1(A)=((D-A)\lambda_z)^{1/4}$ and $e_2(A)=(1+(D-A)\theta_N)/((D-A)\lambda_z)^{1/4}$, with $\lambda_z=\lambda_NU'(A)=\lambda_N/Z_N'(a_N)$.
+In particular $\Re\mathsf U_N$ is bounded away from zero on a small fixed real interval about $A$, and $\Re\mathsf V_N/\Re\mathsf U_N=e_2(A)/e_1(A)+O(z-A)+O(N^{-1})$.
+\end{lemma}
+
+\begin{proof}
+A direct computation gives $\Pi\mathbf H^{-1}=\sqrt\pi\bigl(\begin{smallmatrix}-i&-i\\1&-1\end{smallmatrix}\bigr)$.
+Put $p_0=\Theta/\sqrt{U'}=\exp(\Upsilon\theta_0)$.
+The first row of $\mathbf OU'^{\sigma_3/2}$ is $\Theta(\infty)(\mathsf c/p_0,\mathsf dp_0)$.
+Hence the first row of $\mathbf E_AN^{-\sigma_3/6}$ is $-i\sqrt\pi\,\Theta(\infty)(e_1,e_2)$ with
+\[
+e_1=\Bigl(\frac{v+v^{-1}}{2p_0}+\frac{v-v^{-1}}2p_0\Bigr)f_A^{1/4},\qquad
+e_2=\Bigl(\frac{v+v^{-1}}{2p_0}-\frac{v-v^{-1}}2p_0\Bigr)f_A^{-1/4}.
+\]
+These functions are analytic at $A$ by Lemma~\ref{a:le:local}, so their values at $A$ are limits from the left.
+For $x\uparrow A$ one has $v\sim((D-A)/(A-x))^{1/4}$, $f_A\sim\lambda_z(A-x)$, $\Upsilon=-\sqrt{(A-x)(D-x)}$ and
+$p_0^{-1}-p_0=2\sqrt{(A-x)(D-A)}\,\theta_0(A)+O((A-x)^{3/2})$.
+This expansion holds also when $\theta_0(A)=0$.
+It gives the two limits.
+Since $\mathbf R=I+O(N^{-1})$ with derivatives, the claims for $\mathsf U_N$ and $\mathsf V_N$ follow.
+Both $\Theta(\infty)$ and $e_1(A)$ are positive and bounded below.
+\end{proof}
+
+\begin{proposition}\label{a:pr:edge}
+On a small fixed real interval about $A$, with $t=NU(z)+\frac12$ and $\zeta_A=N^{2/3}f_A(z)$,
+\begin{multline}\label{a:eq:exact}
+\frac{(-1)^Nq_N(z)\sqrt{U'(z)}\,e^{-N(\mathcal V(z)+\ell)/2}}{N^{1/6}\,\Re\mathsf U_N(z)}\\
+=\cos(\pi t)\bigl\{\Ai(\zeta_A)+\eta_N\Ai'(\zeta_A)\bigr\}-\sin(\pi t)\bigl\{\Bi(\zeta_A)+\eta_N\Bi'(\zeta_A)\bigr\},
+\end{multline}
+where $\eta_N=N^{-1/3}\Re\mathsf V_N/\Re\mathsf U_N$.
+Both sides extend analytically to a fixed complex disk about $A$.
+\end{proposition}
+
+\begin{proof}
+Take $z$ on the upper side of the real diameter.
+The upper half of the disk corresponds to $\Im\zeta_A<0$, that is $\epsilon=-1$.
+On the fill side, in the sector $|\arg\zeta_A|<2\pi/3$, we have $\mathbf S=\mathbf T\mathbf K_+=\mathbf R\mathbf P_A$, so
+\begin{equation}\label{a:eq:TK}
+\mathbf T\mathbf K_+=\mathbf R\,\mathbf E_A[\mathbf a,\mathbf c_-]\,e^{N\phi_A\sigma_3}\Pi U'^{-\sigma_3/2}.
+\end{equation}
+On the band side $\mathbf S=\mathbf T\mathbf M_+=\mathbf T\mathbf K_+\mathsf U(-\kappa_+d_+)$ and $\mathbf A=[\mathbf a,\mathbf c_-]\mathsf L(1)$.
+Since $\kappa_+d_+=-U'e^{2N\phi_A}$, conjugation gives $e^{N\phi_A\sigma_3}\Pi U'^{-\sigma_3/2}\mathsf U(\kappa_+d_+)(e^{N\phi_A\sigma_3}\Pi U'^{-\sigma_3/2})^{-1}=\mathsf L(-1)$.
+So~\eqref{a:eq:TK} holds on the band side too.
+The first column of $\mathbf K_+^{-1}$ is $(D_+,1/\kappa_+)^t$.
+Applying~\eqref{a:eq:TK} to it, and using $1/\kappa_+=-d_+e^{-2N\phi_A}/U'$, the first column of $\mathbf T$ is
+\[
+\mathbf T_1=U'^{-1/2}e^{-N\phi_A}\,\mathbf R\mathbf E_A\bigl(D_+\mathbf c_--d_+\mathbf a\bigr)=U'^{-1/2}e^{-N\phi_A}\,\mathbf R\mathbf E_A\bigl(\mathbf c_--d_+\mathbf c_+\bigr).
+\]
+Since $d_+=-e^{2\pi iNU}$,
+\[
+\begin{aligned}
+e^{-i\pi NU}(\mathbf c_--d_+\mathbf c_+)&=\cos(\pi NU)(\mathbf c_++\mathbf c_-)+i\sin(\pi NU)(\mathbf c_+-\mathbf c_-)\\
+&=i\bigl(\sin(\pi NU)\mathbf a+\cos(\pi NU)\mathbf b\bigr).
+\end{aligned}
+\]
+From~\eqref{a:eq:T}, $q_N=e^{Ng_+}\mathbf T_{11}$.
+By~\eqref{a:eq:phi}, $g_+-\phi_{A,+}+i\pi U=(\mathcal V+\ell)/2+i\pi$, so $e^{Ng_+}e^{-N\phi_A}e^{i\pi NU}=(-1)^Ne^{N(\mathcal V+\ell)/2}$.
+Hence
+\[
+\begin{aligned}
+(-1)^Nq_N\sqrt{U'}\,e^{-N(\mathcal V+\ell)/2}
+&=i\,\mathsf u_N\bigl(\sin(\pi NU)\Ai+\cos(\pi NU)\Bi\bigr)\\
+&\quad+i\,\mathsf v_N\bigl(\sin(\pi NU)\Ai'+\cos(\pi NU)\Bi'\bigr),
+\end{aligned}
+\]
+with the Airy functions evaluated at $\zeta_A$.
+Insert $\mathsf u_N=iN^{1/6}\mathsf U_N$, $\mathsf v_N=iN^{-1/6}\mathsf V_N$, $\sin(\pi NU)=-\cos(\pi t)$ and $\cos(\pi NU)=\sin(\pi t)$.
+The right side becomes
+\[
+N^{1/6}\bigl[\cos(\pi t)(\mathsf U_N\Ai+N^{-1/3}\mathsf V_N\Ai')-\sin(\pi t)(\mathsf U_N\Bi+N^{-1/3}\mathsf V_N\Bi')\bigr].
+\]
+The left side is real on the real diameter, and so are $\zeta_A$ and the Airy functions.
+Taking real parts and dividing by $N^{1/6}\Re\mathsf U_N$ gives~\eqref{a:eq:exact}.
+The real parts of $\mathsf U_N$ and $\mathsf V_N$ on the diameter have analytic extensions to a smaller disk, obtained by averaging with the reflected conjugate functions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:envelope}]
+Put $d_N(u)=(\Re\mathsf V_N/\Re\mathsf U_N)(Z_N(u))$, extended analytically, and $F_N=f_A\circ Z_N$.
+By~\eqref{eq:qN}, $Q(1/y)=y^{-N}p_N(y)=y^{-N}(-A_N)^{-N}q_N(z)$ for $y=X(t)$ and $z=Z_N(u)$.
+So~\eqref{a:eq:exact} is~\eqref{eq:envelope} with
+\[
+\Omega_N(t)=\frac{(-1)^N(-A_N)^NX(t)^N\sqrt{U'(z)}\,e^{-N(\mathcal V(z)+\ell)/2}}{N^{1/6}\,\Re\mathsf U_N(z)},
+\]
+which has no zeros by Lemma~\ref{a:le:UV}.
+Formula~\eqref{eq:DN} is Lemma~\ref{a:le:UV} at $z=A$.
+\end{proof}

@@ -1,0 +1,71 @@
+\section{The error of the approximants}\label{se:error}
+
+This section proves Theorem~\ref{th:error}.
+The error has an exact determinant formula, and the qualitative comparison of Lemma~\ref{le:qualcomp} evaluates it.
+All limits are along sequences of the parameters, and convergence along a sequence is proved along subsequences.
+Every sequence of shifts has a subsequence that is constant (Case F) or tends to infinity (Case L).
+
+\begin{lemma}[The error identity]\label{le:err}
+For $r\ge r_1$ and $n\ge0$ the function $z\mapsto\Delta_{r+1}[1/g_z]$, with $g_z(X)=1-zX$, is meromorphic in $\C$ with poles only at the points $1/x_i$.
+For $z$ off these points,
+\begin{equation}\label{eq:err}
+Q(z)F(z)-P(z)=z^{n+2r}\,\frac{\Delta_{r+1}[1/g_z]}{\Delta_r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{le:hankel}(a), near $0$,
+\[
+QF-P=z^{n+2r}\sum_{i\ge0}z^i\Lambda(X^{r+i}p)=z^{n+2r}\Lambda(X^rp/g_z).
+\]
+In $\Delta_{r+1}[1/g_z]$ subtract $z$ times column $k+1$ from column $k$ for $k=0,\dots,r-1$.
+This turns the first $r$ columns into those of the matrix $(\Lambda(X^{i+k}))$.
+Then replace the last row by $\sum_ip_i$ times row $i$, where $p=\sum_ip_it^i$.
+The matrix becomes block triangular with diagonal blocks $(\Lambda(X^{i+k}))_{i,k<r}$ and $\Lambda(X^rp/g_z)$.
+Both sides of~\eqref{eq:err} are meromorphic in $\C$ by Lemma~\ref{le:mero}, so the identity extends from a neighborhood of $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:error}]
+Let $\delta>0$, let $\varepsilon_r\downarrow0$ with $\varepsilon_r\le1/2$, and let
+$\Omega_r=\{z:|zx_r|\le\varepsilon_r,\ |1-zx_i|\ge\delta\text{ for all }i\}$.
+
+\emph{Step 1. The denominator.}
+Let $I=\{1,\dots,r\}$.
+For $z\in\Omega_r$ we have $|g_z(z_l)/g_z(x_i)|\le2/\delta$ and $|(1/g_z)^{[e]}(\xi)|\le\delta^{-1}\bigl((1+\delta^{-1})/\xi_0\bigr)^e$, so~\eqref{eq:g5} holds with $T=1$.
+The ratios in~\eqref{eq:g6}, with $g^\circ=1$, tend to one uniformly on $\Omega_r$, since $|zx_{r-a'}|\le\varepsilon_r\lambda^{-a'}\to0$ for fixed $a'$.
+By Lemma~\ref{le:trunc}(b), $\mathcal T_I(g_z)=\Delta_r^0\mathcal D_r(z)$, so
+\[
+Q(z)=\frac{\Delta_r[1-zX]}{\Delta_r}=\mathcal D_r(z)\,\frac{Z_I(g_z)}{Z_n}.
+\]
+In Case L both $Z_I(g_z)$ and $Z_n$ are $1+O(\rho^n)$ by Lemma~\ref{le:factor}.
+In Case F both tend to the same model value $Z^\circ_{\{1,\dots,r\}}(1)$ by Lemma~\ref{le:qualcomp}, and this value is bounded below by Lemma~\ref{le:base}.
+So $Q(z)=\mathcal D_r(z)(1+o(1))$ uniformly on $\Omega_r$, and $Q\ne0$ there.
+
+\emph{Step 2. The numerator.}
+Let $I=\{1,\dots,r+1\}$ and use the multiplier $1/g_z$.
+For $z\in\Omega_r$ and $l\ge1$ we have $|1/g_z(z_l)|\le2$.
+For a tail slot $i\in I$ with $a$ slots after it, $|zx_i|\le\varepsilon_r\lambda^{-a}$, so $|g_z(x_i)|\le2\lambda^{-a}$.
+The head jets of $g_z$ are $O(\lambda^{-N})$, since $|z|\le\varepsilon_r/|x_r|$.
+So~\eqref{eq:g5} holds with $T=1/\lambda$, and~\eqref{eq:g6} holds with $g^\circ=1$.
+Lemma~\ref{le:trunc}(b) gives $\mathcal T_I(1/g_z)=\Delta^0_{r+1}/\mathcal D_{r+1}(z)$, and $\Delta^0_{r+1}=\Delta^0_rh^0$ by Lemma~\ref{le:trunc}(d).
+As in Step 1, using that the model values $Z^\circ_{\{1,\dots,s\}}(1)=\prod_{i,k<s}(1-cq^{i+k})^{-1}$ converge as $s\to\infty$, we get
+\[
+\frac{\Delta_{r+1}[1/g_z]}{\Delta_r}=\frac{h^0}{\mathcal D_{r+1}(z)}\cdot\frac{Z_I(1/g_z)}{Z_n}=\frac{h^0(1+o(1))}{\mathcal D_{r+1}(z)}
+\]
+uniformly on $\Omega_r$.
+By~\eqref{eq:err} the function $\mathcal G_r=(F-P/Q)/z^{n+2r}=\Delta_{r+1}[1/g_z]/(\Delta_rQ)$, analytic at $0$, equals $h^0(1+o(1))/(\mathcal D_r\mathcal D_{r+1})$ on $\Omega_r$.
+Since $\sum_{i>s}|zx_i|=O(\varepsilon_r)$ for $s\in\{r,r+1\}$, we have $\mathcal D/\mathcal D_s\to1$ on $\Omega_r$.
+This gives the last assertion of the theorem, uniformly in $n$.
+
+\emph{Step 3. Compact sets.}
+A compact set $K\subset\{|z|\le M'\}$ free of poles of $F$ lies in $\Omega_r$ for large $r$, with $\varepsilon_r=M'|x_r|$ and a suitable $\delta$, and $|\mathcal D|$ is bounded below on $K$.
+This gives the second limit in~\eqref{eq:error}, the absence of poles of $P/Q$ on $K$, and $\sup_K|F-P/Q|\le C_K|h^0|M'^{\,n+2r}$.
+On a circle $|z|=M''$ free of poles we get $Q-\mathcal D\to0$, and the maximum principle gives the first limit in~\eqref{eq:error}.
+Near a pole of multiplicity $\mu$ the function $\mathcal D$ has a zero of order $\mu$, and Rouch\'e's theorem with $Q\to\mathcal D$ gives the pole count, since $P$ and $Q$ are coprime.
+
+\emph{Step 4. The size of $h^0$.}
+By Lemmas~\ref{le:nodes} and~\ref{le:prod}, $\sum_{i\le r}\log|1-x_{r+1}/x_i|$ is bounded, $\log|w_{r+1}|=O(r)$, $n\log|x_{r+1}|=nr\log a+n\,o(r)+O(n)$ and $\sum_{i\le r}\log|x_i|=\frac12r^2\log a+o(r^2)$.
+Since $h^0=w_{r+1}x_{r+1}^n\prod_{i\le r}x_i^2(1-x_{r+1}/x_i)^2$, we get $\log|h^0|=(r^2+nr)\log a+o(r^2+nr)$ uniformly in $n$.
+As $(n+2r)\log^+M'=o(r^2+nr)$, also $|h^0|M'^{\,n+2r}\to0$.
+At a regular point $z\ne0$, $F(z)-P(z)/Q(z)=z^{n+2r}h^0(\mathcal D(z)^{-2}+o(1))$ gives the logarithmic asymptotic.
+\end{proof}

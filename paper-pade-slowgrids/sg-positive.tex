@@ -1,0 +1,180 @@
+\section{Positive data and the denominator}\label{se:positive}
+
+This section collects the finite-degree facts used throughout.
+Subsection~\ref{su:padeprelim} recalls the Hankel description of a Pad\'e denominator.
+Subsection~\ref{su:positive} specializes to positive weights and nodes, where the reciprocal poles are the eigenvalues of a compressed multiplication operator.
+A variational test then locates each reciprocal pole relative to the nodes, and a Schur complement gives its displacement.
+Lemmas~\ref{le:reduced} and~\ref{le:hankel} and Proposition~\ref{s:pr:positive} collect the finite-degree input from the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\subsection{Pad\'e approximants and Hankel determinants}\label{su:padeprelim}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ be a power series.
+For integers $m,N\ge0$ consider pairs of polynomials $(P,Q)$ with
+\begin{equation}\label{eq:padepair}
+\deg P\le m,\qquad\deg Q\le N,\qquad Q\ne0,\qquad QF-P=O(z^{m+N+1}).
+\end{equation}
+Such pairs exist, since there are more unknown coefficients than conditions.
+For two pairs the polynomial $PQ'-P'Q=Q(Q'F-P')-Q'(QF-P)$ has degree at most $m+N$ and vanishes to order $m+N+1$, so it is zero.
+So all pairs give the same rational function, the Pad\'e approximant $[m/N]_F$~\cite{BakerGM}.
+Written in lowest terms with denominator equal to one at $0$, it is the \emph{reduced pair} $(\tilde P,\tilde Q)$.
+The poles of $[m/N]_F$ are the zeros of $\tilde Q$, with multiplicity.
+A pair with $Q(0)=1$ is called \emph{normalized}.
+
+\begin{lemma}\label{le:reduced}
+Every pair has the form $(g\tilde P,g\tilde Q)$ with a polynomial $g$.
+If a normalized pair exists, then $(\tilde P,\tilde Q)$ is a normalized pair, and among the normalized pairs it is the only one with denominator of least degree.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from $P\tilde Q=\tilde PQ$ and coprimality.
+For a normalized pair $(g\tilde P,g\tilde Q)$ we have $g(0)\ne0$, and $g\cdot(\tilde QF-\tilde P)=O(z^{m+N+1})$ gives the contact for the reduced pair.
+\end{proof}
+
+We consider the entries of type $[n+N-1/N]_F$ with a fixed shift $n\ge0$.
+The diagonal entry $[N/N]_F$ is the case $n=1$.
+Let $\mathcal L$ be the linear functional on polynomials in an indeterminate $s$ with $\mathcal L(s^k)=u_{n+k}$.
+For a polynomial $g$ put
+\[
+\Delta_l[g]=\det\bigl(\mathcal L(s^{i+k}g)\bigr)_{0\le i,k<l},\qquad\Delta_l=\Delta_l[1].
+\]
+The coefficient of $z^{n+N+i}$ in $QF$, for $Q=z^Np(1/z)$ with $p(y)=\sum_kp_ky^k$, is $\sum_kp_ku_{n+i+k}=\mathcal L(s^ip(s))$.
+
+\begin{lemma}\label{le:hankel}
+Let $N\ge1$ and consider the entries of type $[n+N-1/N]_F$.
+\begin{enumerate}
+\item[(a)] If $\Delta_N\ne0$, there is a unique monic polynomial $p$ of degree $N$ with $\mathcal L(s^ip(s))=0$ for $0\le i<N$, and
+\[
+p(y)=\frac{\Delta_N[y-s]}{\Delta_N},\qquad Q(z)=z^Np(1/z)=\frac{\Delta_N[1-zs]}{\Delta_N}.
+\]
+The normalized pair of type $[n+N-1/N]$ exists and is unique.
+Its denominator is $Q$, its numerator is the truncation of $QF$ at degree $n+N-1$, and $QF-P=\sum_{i\ge N}\mathcal L(s^ip(s))z^{n+N+i}$ with $\mathcal L(s^Np(s))=\Delta_{N+1}/\Delta_N$.
+\item[(b)] If moreover $\Delta_N[s]\ne0$, then $p(0)=(-1)^N\Delta_N[s]/\Delta_N\ne0$, $\deg Q=N$, and $\gcd(P,Q)=1$.
+\item[(c)] If moreover $\Delta_{N+1}\ne0$, the contact has order exactly $n+2N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions on $p=\sum_kp_ky^k$, $p_N=1$, form a linear system with matrix $H=(\mathcal L(s^{i+k}))_{i,k<N}$.
+Let $H_1=(\mathcal L(s^{i+k+1}))_{i,k<N}$.
+In the monomial basis, $H^{-1}H_1$ is the matrix of the map sending $\phi$ to the unique polynomial $\tilde\phi$ of degree less than $N$ with $\mathcal L(f\tilde\phi)=\mathcal L(fs\phi)$ for $\deg f<N$.
+It sends $s^k$ to $s^{k+1}$ for $k<N-1$ and $s^{N-1}$ to $s^N-p(s)$, so it is a companion matrix with characteristic polynomial $p$.
+Hence $\Delta_N[y-s]=\det(yH-H_1)=\Delta_Np(y)$, and similarly for $\Delta_N[1-zs]$.
+By the remark before the lemma a polynomial $Q$ of degree at most $N$ with $Q(0)=1$ is the denominator of a normalized pair exactly when its reversal $y^NQ(1/y)$ satisfies the conditions, so the normalized pair is unique.
+Replacing the last column of $(\mathcal L(s^{i+k}))_{i,k\le N}$ by $\sum_kp_k$ times column $k$ gives $\Delta_{N+1}=\Delta_N\mathcal L(s^Np(s))$.
+(b) $p(0)=(-1)^N\det(H^{-1}H_1)$, so $\deg Q=N$.
+A common factor $\varsigma$ of $P$ and $Q$ has $\varsigma(0)\ne0$, and dividing by it gives a normalized pair with a denominator of degree less than $N$, contrary to uniqueness.
+(c) follows from (a).
+\end{proof}
+
+\subsection{Positive grids}\label{su:positive}
+
+Let $x_1>x_2>\cdots>0$ decrease to zero and let $w_i>0$ be summable.
+Put
+\begin{equation}\label{eq:F}
+F(z)=\sum_{i\ge1}\frac{w_i}{1-x_iz},\qquad u_k=\sum_{i\ge1}w_ix_i^k .
+\end{equation}
+Then $F$ is meromorphic in $\C$ with simple poles at the points $1/x_i$.
+Fix $n\ge0$ and $N\ge1$, let $[n+N-1/N]_F=P/Q$ with $Q(0)=1$, and put
+\[
+p_N(y)=y^NQ(1/y),\qquad m_i=w_ix_i^n .
+\]
+The zeros of $p_N$ are the \emph{reciprocal poles}: $y$ is a zero of $p_N$ exactly when $1/y$ is a pole of the approximant.
+We work in the Hilbert space $\ell^2(m)$ of functions on the nodes with $\langle \phi,\psi\rangle=\sum_im_i\phi(x_i)\overline{\psi(x_i)}$.
+The polynomials of degree less than $N$ form an $N$-dimensional subspace $\Pi_N$, with orthogonal projection $\cP_N$.
+Let $\mathsf X$ be multiplication by $x$, so $0\le\mathsf X\le x_1$, and let $\mathsf X_N=\cP_N\mathsf X\cP_N$ on $\Pi_N$.
+For $j\le N$ and $x_{j+1}<t\le x_j$ define two $j\times j$ forms by
+\begin{equation}\label{s:eq:C}
+v^*C_j(t)v=\min_{\substack{f\in\Pi_N\\ f(x_i)=v_i,\ i\le j}}\ \sum_{k>j}m_k(t-x_k)|f(x_k)|^2,
+\qquad
+\Lambda_j(t)=\operatorname{diag}_{i\le j}\bigl(m_i(x_i-t)\bigr).
+\end{equation}
+The minimum is a finite linear problem: if $E$ is the matrix of the first $j$ evaluations on $\Pi_N$ and $G$ the Gram matrix of the tail form in the monomial basis, then $C_j(t)=(EG^{-1}E^*)^{-1}$.
+
+\begin{proposition}\label{s:pr:positive}
+Let the data be positive as above.
+\begin{enumerate}
+\item For every $n\ge0$ and $N\ge1$ the normalized pair $(P,Q)$ exists and is unique, $P$ and $Q$ are coprime, $\deg Q=N$, and $QF-P$ vanishes to order exactly $n+2N$.
+\item The polynomial $p_N$ is the characteristic polynomial of $\mathsf X_N$ and the monic orthogonal polynomial of degree $N$ in $\ell^2(m)$.
+Its zeros $y_1>y_2>\cdots>y_N$ are simple and satisfy $0<y_j<x_j$ for $1\le j\le N$.
+\item For $z$ off the poles of the right side,
+\begin{equation}\label{s:eq:resolvent}
+\frac{P(z)}{Q(z)}=\sum_{k<n}u_kz^k+z^n\bigl\langle(I-z\mathsf X_N)^{-1}1,1\bigr\rangle .
+\end{equation}
+As $N\to\infty$ with $n$ fixed, $P/Q\to F$ uniformly on compact subsets of $\C\setminus\{1/x_i:i\ge1\}$.
+\item For $j\le N$ and $x_{j+1}<t\le x_j$, with $t\ne y_i$ for all $i$,
+\begin{equation}\label{s:eq:inertia}
+\#\{i:y_i>t\}=\operatorname{ind}_+\bigl(\Lambda_j(t)-C_j(t)\bigr),
+\end{equation}
+where $\operatorname{ind}_+$ is the number of positive eigenvalues.
+In particular $y_j>t$ if and only if $\Lambda_j(t)-C_j(t)$ is positive definite.
+\item Fix $0<\eta\le1$.
+At $t=x_j$ write $C=C_j(x_j)$, let $I=\{1,\dots,j-1\}$, put $\Lambda_I=\operatorname{diag}_{i<j}m_i(x_i-x_j)$, and let $\Gamma$ be the smaller of the two gaps $x_{j-1}-x_j$ and $x_j-x_{j+1}$, or the second one if $j=1$.
+Consider a sequence of data, degrees and indices $j\le N$ along which
+\begin{equation}\label{s:eq:isolation}
+C_{II}\le(1-\eta)\Lambda_I\quad\text{and}\quad C_{jj}/m_j=o(\Gamma).
+\end{equation}
+Then eventually $p_N$ has exactly one zero in the disk of radius $\eta\Gamma/4$ about $x_j$.
+It is $y_j$, and
+\begin{equation}\label{s:eq:S6}
+x_j-y_j=\frac{C_{jj}+C_{jI}(\Lambda_I-C_{II})^{-1}C_{Ij}}{m_j}\,(1+o(1)).
+\end{equation}
+If moreover $C_{II}\le o(1)\Lambda_I$, then $x_j-y_j=(C_{jj}/m_j)(1+o(1))$.
+\end{enumerate}
+\end{proposition}
+
+Part~(5) is the tool for every pointwise statement on the resolved side.
+The tail form retains the whole omitted tail of the grid, and $C_{jj}$ is the least cost of a polynomial of degree less than $N$ that vanishes at the first $j-1$ nodes and equals one at $x_j$.
+
+\begin{proof}
+(1) The contact conditions say that $\tilde p(y)=y^NQ(1/y)$ is orthogonal to $\Pi_N$ in $\ell^2(m)$, by the remark before Lemma~\ref{le:hankel}.
+No nonzero polynomial vanishes at all nodes, so the Gram matrix of $1,\dots,x^N$ is positive definite and there is a unique monic $p_N$ of degree $N$ orthogonal to $\Pi_N$.
+A solution with $\tilde p$ of degree less than $N$ would be orthogonal to itself.
+The coefficient of $z^{n+2N}$ in $QF$ is $\langle p_N,p_N\rangle>0$.
+By (2), $p_N(0)\ne0$, so $\deg Q=N$, and coprimality follows from uniqueness as in Lemma~\ref{le:hankel}(b).
+
+(2) The vectors $\mathsf X_N^k1=x^k$, $k<N$, span $\Pi_N$, and $\chi(\mathsf X_N)1=\cP_N\chi$ for monic $\chi$ of degree $N$.
+By the Cayley--Hamilton theorem the characteristic polynomial is orthogonal to $\Pi_N$, hence equals $p_N$.
+A self-adjoint operator with a cyclic vector has simple eigenvalues, and $\mathsf X_N>0$.
+For $y_j<x_j$ apply the Courant--Fischer principle to $V=\{f\in\Pi_N:f(x_1)=\dots=f(x_{j-1})=0\}$, of dimension $N-j+1$.
+On $V$ the Rayleigh quotient is at most $x_j$, with equality only if $f$ vanishes at all $x_k$, $k>j$, which is impossible.
+By compactness of the unit sphere of $V$ the maximum is below $x_j$.
+
+(3) $\langle \mathsf X_N^k1,1\rangle=\sum_im_ix_i^k$ for $k\le2N-1$, by splitting $x^k$ into two factors of degree at most $N-1$ and $N$.
+So $\langle(I-z\mathsf X_N)^{-1}1,1\rangle=N_0(z)/Q(z)$ with $\deg N_0<N$ has contact $2N$ with $\sum_im_i/(1-x_iz)$, and uniqueness gives~\eqref{s:eq:resolvent}.
+Polynomials are dense in $\ell^2(m)$.
+Indeed, on the support $\{0,x_1,x_2,\dots\}$ each indicator of a fixed node $x_i$ is the restriction of a continuous function on $[0,x_1]$, the Weierstrass theorem approximates it uniformly on the support, and the span of the indicators is dense.
+So $\cP_N\to I$ strongly, and since $\mathsf X$ is compact, $\mathsf X_N\to\mathsf X$ in norm, which gives the convergence.
+
+(4) By Sylvester's law of inertia the left side is the positive index of $B_t(f)=\sum_im_i(x_i-t)|f(x_i)|^2$ on $\Pi_N$.
+Write $B_t(f)=v^*\Lambda_j(t)v-T_t(f)$ with $v=(f(x_i))_{i\le j}$ and $T_t$ positive definite.
+Splitting $\Pi_N=U\oplus\ker E$ orthogonally for $T_t$ shows that the minimum in~\eqref{s:eq:C} is attained on $U$ and that $B_t$ is the orthogonal sum of $\Lambda_j(t)-C_j(t)$ on $U\cong\C^j$ and $-T_t$ on $\ker E$.
+This proves~\eqref{s:eq:inertia}, and shows that $\Lambda_j(t)-C_j(t)$ is singular exactly at the zeros of $p_N$ in $(x_{j+1},x_j]$.
+
+(5) Let $u=|t-x_j|<\Gamma$.
+Since $x_j-x_k\ge\Gamma$ for $k>j$, comparison of the minima gives
+\begin{equation}\label{s:eq:compare}
+(1-u/\Gamma)\,C\le C_j(t)\le(1+u/\Gamma)\,C ,\qquad
+(1-u/\Gamma)\,\Lambda_I\le\operatorname{diag}_{i<j}m_i(x_i-t)\le(1+u/\Gamma)\,\Lambda_I .
+\end{equation}
+If $j>1$, take $t=x_j+\eta\Gamma/4$.
+Using~\eqref{s:eq:inertia} for $j-1$ and the value $f(x_j)=0$ in the minimization, $C_{j-1}(t)\le(1+\eta/4)(1-\eta)\Lambda_I$, so $\Lambda_{j-1}(t)-C_{j-1}(t)\ge(\eta/2)\Lambda_I$ and $y_{j-1}>x_j+\eta\Gamma/4$.
+For $t=x_j-u$, $0<u\le\eta\Gamma/4$, write $M(t)=\Lambda_j(t)-C_j(t)$.
+Its block $M_{II}\ge(\eta/2)\Lambda_I$, so by Haynsworth's inertia additivity~\cite{Haynsworth} $\operatorname{ind}_+M=(j-1)+\operatorname{ind}_+s(t)$ with the Schur complement
+\[
+s(t)=m_ju-\mathcal E(t),\qquad
+\mathcal E(t)=C_j(t)_{jj}+C_j(t)_{jI}\bigl(\operatorname{diag}_{i<j}m_i(x_i-t)-C_j(t)_{II}\bigr)^{-1}C_j(t)_{Ij}.
+\]
+Scaling the coordinates by $\Lambda_I^{-1/2}$ and $C_{jj}^{-1/2}$, the scaled $C$ is positive semidefinite with norm at most $2$ and $\tilde C_{II}\le(1-\eta)I$, and~\eqref{s:eq:compare} gives
+\begin{equation}\label{s:eq:Eperturb}
+\mathcal E(t)=\mathcal E+O_\eta\bigl((u/\Gamma)\,C_{jj}\bigr),\qquad\mathcal E=\mathcal E(x_j).
+\end{equation}
+With $A=\tilde C_{II}$ and $b=\tilde C_{Ij}$, positivity gives $b^*A^+b\le1$, and $(1-\lambda)^{-1}\le(1-\eta)/(\eta\lambda)$ on $(0,1-\eta]$ gives
+\begin{equation}\label{s:eq:Esize}
+C_{jj}\le\mathcal E\le C_{jj}/\eta .
+\end{equation}
+At $u_1=2C_{jj}/(\eta m_j)=o(\Gamma)$ we get $s(x_j-u_1)>0$, so $y_j>x_j-u_1$.
+If $j<N$, then also $y_{j+1}<x_{j+1}\le x_j-\Gamma$ by part~(2).
+An absent neighbor imposes no restriction.
+At $y_j$ the matrix $M$ is singular while $M_{II}$ is not, so $s(y_j)=0$, that is $m_j(x_j-y_j)=\mathcal E(1+o(1))$ by~\eqref{s:eq:Eperturb}.
+If $C_{II}\le o(1)\Lambda_I$, then $|b|^2\le\|A\|=o(1)$ and $\mathcal E=C_{jj}(1+o(1))$.
+\end{proof}

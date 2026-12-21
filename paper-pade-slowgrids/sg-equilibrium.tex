@@ -1,0 +1,423 @@
+\section{The equilibrium at the edge}\label{se:equilibrium}
+
+The microscopic analysis needs three facts about the equilibrium measure of Theorem~\ref{th:T}.
+Its band must be a single interval with square-root behavior at both ends, it must be explicit on the reciprocal grid, and it must have a finite-degree counterpart whose ends are computable.
+Subsection~\ref{a:su:reg} proves regularity from two curvature estimates.
+Subsection~\ref{a:su:eq} computes the measure for $x_j=1/j$.
+Subsection~\ref{su:moving} introduces the finite-degree measure and proves that its ends exist, are unique and converge.
+
+\subsection{Regularity}\label{a:su:reg}
+
+Let $\gamma\ge0$ and $V_0(u)=\beta u+p\gamma\log u$.
+By Lemma~\ref{s:le:potential} and Proposition~\ref{s:pr:shift}(1), the functional $\mathcal J$ with the field $\beta u$ replaced by $V_0$ has a unique maximizer $\rho$.
+
+\begin{theorem}[Regularity]\label{th:reg}
+For both profiles $f(u)=u^{-p}$ and $f(u)=-\log u$ with $p>0$, the maximizer $\rho$ for the field $V_0$ has a single band $(a,b)$ with $0<a<1<b<\infty$.
+It equals one on $(0,a)$, zero on $(b,\infty)$, and lies strictly between zero and one and is real analytic on $(a,b)$.
+At $a$ the vacancy density $1-\rho$, and at $b$ the density $\rho$, is the square root of the distance to the endpoint times a real analytic factor that is positive at the endpoint.
+\end{theorem}
+
+The case $\gamma>0$ covers the finite rescaled shifts of Proposition~\ref{s:pr:shift}(1).
+This regularity theorem first appeared as Theorem~41 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\begin{proof}
+Write $H(u)=2\int\log|f(u)-f(v)|\rho(v)\,dv-V_0(u)$ and $\ell_0$ for its level.
+By Lemma~\ref{s:le:potential} and its proof, which hold for $V_0$, the maximizer equals one on $(0,a)$ with $0<a<1$ and has bounded support with right end $b$.
+Moreover $H$ is continuous, $H\ge\ell_0$ on the support of $\rho\,du$, $H\le\ell_0$ on the support of $(1-\rho)\,du$, and $H>\ell_0$ on $(0,a)$.
+Since $\int\rho=1$ and $\rho\le1$, with $\rho<1$ on a set of positive measure in $(a,1)$, we have $b>1$.
+Two curvature bounds exclude degenerate behavior.
+
+(C1) On an open interval where $\rho=1$, $H''>0$, uniformly near a finite positive endpoint.
+For any $u_0$ in the interval set $L=c_*u_0$ as in the proof of Lemma~\ref{s:le:potential}.
+In the splitting $\rho=\mathbf 1_{(0,L)}+(\rho-\mathbf 1_{(0,L)})$, the difference vanishes near $u_0$.
+For $v\ne u_0$, direct differentiation of the logarithm of an absolute value gives $-p[(1+p)\omega-1]/[u_0^2(\omega-1)^2]$, with $\omega=(u_0/v)^p$, in the power case, and $-[\log(u_0/v)+1]/[u_0\log(u_0/v)]^2$ in the logarithmic case.
+These formulas hold on both sides of $u_0$, and their sign is nonpositive for $v<L$ and nonnegative for $v>L$.
+The difference of densities has the matching signs, so its contribution to $H''(u_0)$ is nonnegative.
+Differentiation is valid by separation from $u_0$ and the integrable tails of the explicit differentiated kernels.
+The filled part contributes $-2L\psi(c_*)/u_0^2$, which is strictly positive because $\psi(c_*)<0$.
+The field contributes $-V_0''=p\gamma/u_0^2\ge0$.
+Thus the positive lower bound is uniform as $u_0$ tends to a finite positive endpoint.
+
+(C2) On an open interval where $\rho=0$, in the coordinate $X=f(u)$, the second derivative $H_{XX}$ is negative, uniformly near a finite endpoint.
+Indeed the field $\beta X^{-1/p}-\gamma\log X$, respectively $\beta e^{-X}-p\gamma X$, is strictly convex in $X$, and the logarithmic potential is concave off the support.
+The logarithmic contribution to $H_{XX}$ is $-2\int(X-f(v))^{-2}\rho(v)\,dv$, and the field contribution is strictly negative, bounded above by a negative constant on a neighborhood of any finite positive endpoint $u$.
+
+\emph{Consequences of the curvature bounds.}
+The density is saturated on $(0,a)$ and vanishes to the right of $b$ by the variational inequalities and the end behavior of the potential.
+These curvature signs exclude bounded components of the strict inequalities with equal potential at both ends, using $u$ for the saturated component and $X$ for the void component.
+Once $H=\ell_0$ on the band, the strict void inequality beyond $b$ follows from concavity in $X$ and the variational upper bound there: an additional zero would force the function above its level between the two zeros.
+
+\emph{A single band.}
+A bounded component of $\{H>\ell_0\}$ with endpoints in $(0,\infty)$ is saturated, with $H=\ell_0$ at its ends, which contradicts (C1).
+A component of $\{H<\ell_0\}$ inside $(a,b)$ is void, with $H=\ell_0$ at its ends, which contradicts (C2).
+So $H=\ell_0$ on $[a,b]$, and $H<\ell_0$ beyond $b$ by (C2).
+
+\emph{The band is regular.}
+The log kernel near $u_0>0$ splits into $\log|u-v|$ and a real analytic contribution, by the nonzero diagonal divided difference of $f$.
+Contributions with $v$ away from $u_0$ have an analytic extension after taking real parts, with the integrable tails controlled by the same kernel bounds.
+In a small upper half-disk we can therefore use $\Phi(z)=2\int_I\log(z-v)\rho(v)\,dv+G_0(z)$, with $G_0$ real on the diameter.
+Its boundary values are continuous.
+The imaginary boundary derivative is $-2\pi\rho$ in distributions since the imaginary part of the log integral equals $2\pi\int_{v>x}\rho(v)\,dv$.
+Continuity up to the diameter and the estimate $O(h(1+|\log h|))$ at any of its interior points follow by splitting the integral into $|v-u_0|\le2h$ and its complement, where $h=|z-u_0|$.
+In the first region the integrals of the log magnitudes and the arguments are $O(h(1+|\log h|))$, uniformly even as $z$ approaches the diameter.
+In the second region the logarithmic difference is $O(h/|v-u_0|)$.
+Reflection across the diameter where $\Re\Phi=\ell_0$ gives a holomorphic extension there, so the boundary density has a real analytic representative on the open band.
+
+At an interior zero of $\rho$ that representative is $O((u-u_0)^2)$.
+At an interior zero of $1-\rho$, use the same quadratic bound for the deficit, and subtract the completely filled interval as above.
+The differentiated kernel formulas then extend to the point by centered second differences.
+Indeed on the interval $|v-u_0|\le2h$ the three log terms of the second difference cancel their common $\log h$ after scaling $v-u_0=hs$.
+Their integrals against a density $O(|v-u_0|^2)$ are $O(h^3)$ before division by $h^2$.
+On the complement the quotient is bounded locally by $C/|v-u_0|^2$ and converges pointwise to the differentiated kernel.
+The separated tails are uniformly integrable.
+For the void computation the same argument in $X$ applies, since $f'$ is nonzero and the pushed-forward local density vanishes quadratically.
+The corresponding strict curvature contradicts the identity $H=\ell_0$ near the point.
+Thus $0<\rho<1$ in the band.
+
+\emph{Square-root edges.}
+At $a$ remove the local filled contribution to $\Phi$ and restore its real analytic real potential by its holomorphic extension.
+For the constant density on a small interval $I$ around $a$, this real potential is analytic inside $I$, as follows from the primitive $w\log w-w$ at the two ends of $I$.
+The resulting function has imaginary boundary derivative $2\pi(1-\rho)$.
+At $b$ use $\Phi$ itself.
+At either endpoint subtract the endpoint value.
+Use $w=\sqrt{z-a}$ at $a$, and $w=\sqrt{b-z}$ at $b$, with $w>0$ on the band.
+The upper $z$ half-disk maps to a quadrant.
+The function is purely imaginary on its real boundary ray because $H=\ell_0$ on the band.
+It is real on the imaginary boundary ray because its imaginary part is constant on the saturated or void side.
+By Schwarz reflection across both axes it extends holomorphically across the punctured disk in $w$ and is odd.
+The log modulus estimate gives $O(|w|^2(1+|\log|w||))$, so the origin is removable and the linear coefficient is zero.
+If the cubic coefficient vanished, the real potential on the off-band side would be $O(|u-e|^{5/2})$ with a convergent series in half-integer powers.
+Its second derivative in $u$ would then tend to zero there.
+At $a$ this contradicts the saturated curvature bound directly.
+At $b$ it also implies the second derivative in $X$ tends to zero, by the chain rule and $f'(b)\ne0$.
+Thus the cubic coefficient is nonzero.
+Differentiating the imaginary part on the band gives a square root times a real analytic function, for $1-\rho$ at $a$ and for $\rho$ at $b$.
+The sign on the open band and the nonzero cubic coefficient make the endpoint values of both analytic factors positive.
+\end{proof}
+
+\subsection{The reciprocal grid}\label{a:su:eq}
+
+For $f(u)=1/u$ the kernel of Theorem~\ref{th:T} separates as
+\[
+\log|f(u)-f(v)|=\log|u-v|-\log u-\log v.
+\]
+For a probability density $\rho$ the functional of Theorem~\ref{th:T} is therefore
+\begin{equation}\label{a:eq:Jsep}
+\mathcal J(\rho)=\iint\log|u-v|\,\rho(u)\rho(v)\,du\,dv-\int V(u)\rho(u)\,du,\qquad V(u)=\beta u+2\log u .
+\end{equation}
+Determine $0<d<1$ and $a,b,\lambda$ by
+\begin{equation}\label{eq:airyconst}
+\frac\beta2=\operatorname{arcosh}(1/d)-\sqrt{1-d^2},\qquad a=\frac1{1+d},\quad b=\frac1{1-d},\qquad\lambda=\Bigl(\frac{2\sqrt{ab}}{a^2\sqrt{b-a}}\Bigr)^{2/3}.
+\end{equation}
+The right side of the first equation decreases strictly from $+\infty$ to $0$ as $d$ increases from $0$ to $1$, so $d$ is unique.
+We write $g_0(z)=\int_0^b\log(z-v)\rho(v)\,dv$ with the principal logarithm, so that $2\Re g_0(u)-V(u)$ is the potential $H(u)$ of Theorem~\ref{th:T} up to an additive constant.
+We denote the level of $2\Re g_0-V$ on the band by $\ell_0$.
+
+\begin{proposition}\label{a:pr:eq}
+Define on $(a,b)$ the density
+\[
+k(v)=\frac{\sqrt{ab}}{\pi v^2\sqrt{(v-a)(b-v)}} ,
+\]
+and let $\rho(x)=\int_{\max(x,a)}^bk(v)\,dv$ for $0<x<b$, and $\rho=0$ on $[b,\infty)$.
+Then $\rho$ is the maximizer of Theorem~\ref{th:T} for $x_j=1/j$, and its band is $(a,b)$.
+Let $\Upsilon_0(z)=\sqrt{(z-a)(z-b)}$ be the branch that is analytic off $[a,b]$ and positive on $(b,\infty)$.
+Then for $z\notin[a,b]$ with $\Re z>0$,
+\begin{equation}\label{a:eq:gpp}
+g_0''(z)=-\frac1{z^2}-\frac{\sqrt{ab}}{z^2\Upsilon_0(z)}.
+\end{equation}
+The function $2\Re g_0-V$ equals $\ell_0$ on $[a,b]$, exceeds $\ell_0$ on $(0,a)$ and is less than $\ell_0$ on $(b,\infty)$.
+As $x\downarrow a$ one has $1-\rho(x)=\pi^{-1}\lambda^{3/2}\sqrt{x-a}\,(1+O(x-a))$.
+\end{proposition}
+
+\begin{proof}
+Put $w=1/v$.
+From $1/a=1+d$ and $1/b=1-d$ one finds $(v-a)(b-v)=ab\,(d^2-(w-1)^2)/w^2$.
+Hence $k(v)\,|dv|=w\,dw/(\pi\sqrt{d^2-(w-1)^2})$ on $1-d<w<1+d$.
+This is $w$ times the arcsine density of $(1-d,1+d)$.
+The arcsine density has mean $1$, so $\int k=1$ and $\int vk(v)\,dv=\int(1/w)\,w\,dw/(\pi\sqrt{d^2-(w-1)^2})=1$.
+Thus $\rho=1$ on $(0,a]$, $0\le\rho\le1$, and $\int_0^b\rho=\int_a^bvk(v)\,dv=1$.
+So $\rho$ is admissible.
+
+Write $\rho(v)=\int_a^b\mathbf 1_{\{v<w\}}k(w)\,dw$.
+Then $g_0'(z)=\int\rho(v)\,dv/(z-v)=\log z-\int_a^bk(w)\log(z-w)\,dw$, and
+\[
+g_0''(z)=\frac1z-\int_a^b\frac{k(v)}{z-v}\,dv .
+\]
+For $z\notin[a,b]$ we use the arcsine identity
+\begin{equation}\label{a:eq:arcsine}
+\int_a^b\frac{dv}{\pi(z-v)\sqrt{(v-a)(b-v)}}=\frac1{\Upsilon_0(z)} ,
+\end{equation}
+which follows by putting $v=\frac{a+b}2+\frac{b-a}2\cos\theta$ and then $\tan(\theta/2)$ as variable.
+Partial fractions give $1/(v^2(z-v))=1/(zv^2)+1/(z^2v)+1/(z^2(z-v))$.
+Evaluating~\eqref{a:eq:arcsine} and its derivative at $z=0$, where $\Upsilon_0(0)=-\sqrt{ab}$ and $\Upsilon_0'(0)=(a+b)/(2\sqrt{ab})$, gives
+\begin{equation}\label{a:eq:arcmoments}
+\int_a^b\frac{dv}{\pi v\sqrt{(v-a)(b-v)}}=\frac1{\sqrt{ab}},\qquad
+\int_a^b\frac{dv}{\pi v^2\sqrt{(v-a)(b-v)}}=\frac{a+b}{2(ab)^{3/2}} .
+\end{equation}
+Since $(a+b)/(2ab)=\frac12(1/a+1/b)=1$, we obtain
+$\int_a^bk(v)\,dv/(z-v)=1/z+1/z^2+\sqrt{ab}/(z^2\Upsilon_0(z))$.
+This proves~\eqref{a:eq:gpp}.
+
+On the band the boundary value $\Upsilon_{0,+}$ is purely imaginary, so $\Re g''_{0,+}(x)=-1/x^2$.
+Hence $\Re g'_{0,+}(x)-1/x$ is constant on $(a,b)$.
+As $x\to+\infty$ one has $g_0'(x)-1/x\to0$, and on $(b,\infty)$ its derivative is $-\sqrt{ab}/(x^2\Upsilon_0(x))$.
+By continuity of $\Re g_0'$ at $b$ the constant is
+\[
+\int_b^\infty\frac{\sqrt{ab}\,dx}{x^2\Upsilon_0(x)}=\int_0^{1-d}\frac{w\,dw}{\sqrt{(1-w)^2-d^2}}=\operatorname{arcosh}(1/d)-\sqrt{1-d^2}=\frac\beta2 ,
+\]
+where we put $w=1/x$ and used $(1-aw)(1-bw)=ab((1-w)^2-d^2)$.
+The derivative of $2\Re g_0-V$ on the band is $2\Re g'_{0,+}-\beta-2/x=0$.
+So $2\Re g_0-V$ is constant on $[a,b]$, and its derivative vanishes at $a$ and $b$ by continuity of $\Re g_0'$ up to the real axis.
+Off the band on the positive axis its second derivative is $2g_0''+2/x^2=-2\sqrt{ab}/(x^2\Upsilon_0(x))$.
+This is positive on $(0,a)$, where $\Upsilon_0<0$, and negative on $(b,\infty)$.
+Hence $2\Re g_0-V>\ell_0$ on $(0,a)$ and $<\ell_0$ on $(b,\infty)$.
+
+These are the variational inequalities, and they imply maximality.
+Indeed let $\nu$ be admissible.
+Put $\mu=\nu-\rho$, a signed measure of mass zero.
+Since $\mathcal J$ is quadratic,
+\[
+\mathcal J(\nu)-\mathcal J(\rho)=\int(2\Re g_0-V-\ell_0)\,d\mu+\iint\log|u-v|\,d\mu(u)\,d\mu(v).
+\]
+For mass zero the double integral equals $I(\mu)$ of Lemma~\ref{s:le:concave}, so it is negative unless $\mu=0$.
+The single integral is at most zero because $\mu\le0$ on $(0,a)$, where the integrand is positive, the integrand vanishes on $[a,b]$, and $\mu\ge0$ on $(b,\infty)$, where the integrand is negative.
+Thus $\rho$ is the unique maximizer.
+Finally $1-\rho(x)=\int_a^xk(v)\,dv$ for $a<x<b$, and $k(v)=\frac{\sqrt{ab}}{\pi a^2\sqrt{b-a}}(v-a)^{-1/2}(1+O(v-a))$.
+Integration gives the vacancy asymptotic with $\lambda^{3/2}=2\sqrt{ab}/(a^2\sqrt{b-a})$.
+\end{proof}
+
+\subsection{The finite-degree edge}\label{su:moving}
+
+From now on the shift $n\ge0$ is fixed.
+We work in the increasing coordinate of Section~\ref{su:equilibrium}, with the midpoint convention for the index.
+The limiting coordinate is $Z(u)=-f(u)$, that is $Z(u)=-u^{-p}$ for the power profile and $Z(u)=\log u$ for the logarithmic profile.
+Let $\rho$, $a$ and $b$ be as in Theorems~\ref{th:T} and~\ref{th:reg}.
+
+\begin{definition}\label{de:H}
+Data satisfying the hypotheses of Theorem~\ref{th:T} with $\sigma>1$ and fixed $n$ are \emph{analytic} if there are real functions $X$ and $w$ on $[t_0,\infty)$ with $X(j)=x_j$ and $w(j)=w_j$ for all large $j$, such that the following holds.
+Put
+\begin{equation}\label{eq:ZV}
+Z_N(u)=-A_NX(Nu+\tfrac12)-B_N,\qquad V_N(u)=-\frac1N\log\bigl(w(Nu+\tfrac12)X(Nu+\tfrac12)^n\bigr)+\varkappa_N,
+\end{equation}
+with the constant $\varkappa_N$ chosen so that $V_N(1)=\beta$.
+For every compact interval $K\subset(0,\infty)$ there is a complex neighborhood $\Omega_K$ such that, for large $N$, $Z_N$ and $V_N$ extend holomorphically to $\Omega_K$ and converge there uniformly to $Z$ and $\beta u$.
+\end{definition}
+
+Examples are $X(t)=g(t)(1+\alpha t^{-\sigma})$ for large $t$, with $g$ either profile, and $w(t)=t^\nu\exp(-\beta t-\sum_kc_kt^{q_k})$ with real constants and $0<q_k<1$.
+For the power profile $A_NX(Nu+\frac12)=(u+\frac1{2N})^{-p}(1+O(N^{-\sigma}))$ on compact sets.
+For the logarithmic profile $\log(Nu+\frac32)=\log N+\log(u+\frac3{2N})$ gives $Z_N(u)=\log u+O(1/\log N+N^{-\sigma}\log N)$.
+In the normalized field the nonconstant errors are $O(N^{-1}+\sum_kN^{q_k-1})$.
+Finitely many of the $x_j$ and $w_j$ may be changed, as long as positivity and strict decrease of the $x_j$ are kept.
+
+The analytic hypothesis forces $\log(w_{j+1}/w_j)\to-\beta$.
+Indeed Cauchy estimates give $V_N'\to\beta$ on compact sets, and taking $N=j$ gives the difference of $\log w$ over one site up to $O(1/j)$.
+So the hypothesis excludes the weights of Section~\ref{se:rough}, whose logarithms jump by large amounts between adjacent sites.
+
+Write $z_j=-A_Nx_j-B_N$, an increasing sequence, and $u_j=(j-\frac12)/N$, so that $z_j=Z_N(u_j)$ for all large $j$.
+Estimates~\eqref{s:eq:compact}--\eqref{s:eq:T7} hold with $u_j$ in place of $j/N$, since the two differ by $1/(2N)$.
+Fix $0<c<a$ and put $m=\lfloor Nc\rfloor$ and $c_N=m/N$.
+Cauchy estimates give $Z_N'\to Z'>0$ on compact subsets of $(0,\infty)$.
+On a sufficiently thin convex neighborhood, $\Re Z_N'$ is bounded below by a positive constant, so the integral of $Z_N'$ along any segment gives injectivity.
+Shrinking the neighborhoods, $Z_N$ is univalent on a fixed complex neighborhood of $[c/2,2b]$ with inverse $U_N$, and we put $\mathcal V_N=V_N\circ U_N$.
+For $A<D$ in $Z_N((c,2b))$ let
+\[
+r(x)=\sqrt{(x-A)(D-x)}\ (A<x<D),\qquad\Upsilon(z)=\sqrt{(z-A)(z-D)},
+\]
+where $\Upsilon$ is analytic off $[A,D]$ with $\Upsilon(z)\sim z$ at infinity.
+So $\Upsilon<0$ on $(-\infty,A)$, $\Upsilon>0$ on $(D,\infty)$, and $\Upsilon_\pm=\pm ir$ on $(A,D)$.
+The \emph{filled measure} is
+\[
+S_A=\frac1N\sum_{j\le m}\delta_{z_j}+(Z_N)_\#\bigl(\mathbf 1_{[c_N,U_N(A)]}\,du\bigr).
+\]
+It consists of a discrete head and a continuous fill whose density in $z$ is $U_N'$.
+The \emph{edge equations} are
+\begin{equation}\label{eq:edge}
+\int\frac{x^k\,dS_A(x)}{\Upsilon(x)}+\frac1{2\pi}\int_A^D\frac{x^k\mathcal V_N'(x)}{r(x)}\,dx=\mathbf 1_{k=1},\qquad k=0,1.
+\end{equation}
+For the limit we use the same expression with $\frac1N\sum_{j\le m}\delta_{z_j}$ replaced by $Z_\#(\mathbf 1_{(0,c)}du)$, $Z_N$ by $Z$ and $\mathcal V_N$ by $\mathcal V=\beta U$, where $U=Z^{-1}$.
+
+\begin{proposition}[The moving edge]\label{pr:moving}
+Let the data be analytic.
+For large $N$ the edge equations~\eqref{eq:edge} have a unique solution $(\mathcal A_N,\mathcal D_N)$ in a fixed neighborhood of $(Z(a),Z(b))$, and $\mathcal A_N\to Z(a)$, $\mathcal D_N\to Z(b)$.
+Put $a_N=U_N(\mathcal A_N)$, $b_N=U_N(\mathcal D_N)$, and
+\[
+G_N(z)=\Upsilon(z)\Bigl(\int\frac{dS_{\mathcal A_N}(x)}{\Upsilon(x)(z-x)}+\frac1{2\pi}\int_{\mathcal A_N}^{\mathcal D_N}\frac{\mathcal V_N'(x)\,dx}{r(x)(z-x)}\Bigr)
+\]
+with $\Upsilon$ and $r$ for $(\mathcal A_N,\mathcal D_N)$.
+Then the following hold.
+\begin{enumerate}
+\item $G_N$ is the Cauchy transform of a probability measure $\mu^{\mathrm{eq}}_N$, which equals $S_{\mathcal A_N}$ on $(-\infty,\mathcal A_N]$ and has a density $\psi_N=-\Im G_{N,+}/\pi$ on $(\mathcal A_N,\mathcal D_N)$.
+\item The site density $\rho_N(u)=\psi_N(Z_N(u))Z_N'(u)$ satisfies $0<\rho_N<1$ on $(a_N,b_N)$, and $\rho_N\to\rho$ locally uniformly on $(a,b)$.
+Near the ends $1-\rho_N(u)=\sqrt{u-a_N}\,r_{a,N}(u)$ and $\rho_N(u)=\sqrt{b_N-u}\,r_{b,N}(u)$ with real analytic factors converging uniformly on fixed disks to positive limits at the ends.
+The number $\lambda_N=\bigl(\pi r_{a,N}(a_N)\bigr)^{2/3}$ tends to $\lambda=(\pi r_a(a))^{2/3}>0$.
+\item Let $g_N(z)=\int\log(z-x)\,d\mu^{\mathrm{eq}}_N(x)$ with principal logarithms.
+There is a constant $\ell_N$ with $g_{N,+}+g_{N,-}-\mathcal V_N=\ell_N$ on $[\mathcal A_N,\mathcal D_N]$, and $\ell_N$ converges.
+For each $c<c'<a$ and $e>b$ there is $\eta>0$ such that for large $N$
+\[
+\begin{aligned}
+2\Re g_N-\mathcal V_N-\ell_N&\ge\eta\,\min\bigl(1,(\mathcal A_N-x)^{3/2}\bigr)&&\text{on }[Z_N(c'),\mathcal A_N],\\
+2\Re g_N-\mathcal V_N-\ell_N&\le-\eta\,\min\bigl(1,(x-\mathcal D_N)^{3/2}\bigr)&&\text{on }[\mathcal D_N,Z_N(e)].
+\end{aligned}
+\]
+For the interval ending at $e$, use the analytic extension and inverse on a neighborhood of $[c/2,\max(2b,e)]$.
+\end{enumerate}
+\end{proposition}
+
+The equations~\eqref{eq:edge} say that $G_N(z)=1/z+O(z^{-2})$ at infinity, so that $\mu^{\mathrm{eq}}_N$ has mass one.
+The discrete head avoids evaluating the profile at the origin, where the hypotheses give no control.
+Moving the cut $c$ between two fixed interior values changes the two moments by $O(N^{-2})$, by the midpoint rule on the intervening regular segment.
+The same midpoint estimate applies to the contribution of the replaced head to $L_A(z)$ on a smaller disk about $A$, since its kernel is $1/(\Upsilon(x)(z-x))$ and the disk is separated from the replaced segment.
+Uniform implicit inversion gives the same order for the endpoint errors, and the formula for $\lambda_N^{3/2}$ in Lemma~\ref{le:ends} gives that order for the slope.
+So it changes $\mathcal A_N$, $\mathcal D_N$ and $\lambda_N$ by $O(N^{-2})$ and the edge $Na_N$ by $O(N^{-1})$.
+A common factor of all masses disappears when $V_N$ is normalized.
+
+The proof uses two expansions at the ends.
+For $(A,D)$ near $(Z(a),Z(b))$ let $G_{A,D}$ be defined as $G_N$ with $(A,D)$ in place of $(\mathcal A_N,\mathcal D_N)$, without imposing~\eqref{eq:edge}.
+We call such $(A,D)$ a trial pair and $G_{A,D}$ the trial transform.
+The trial measure $\mu_{A,D}$ is the possibly signed measure equal to $S_A$ on $(-\infty,A]$ and to $-\Im G_{A,D,+}/\pi$ on $(A,D)$.
+
+\begin{lemma}\label{le:ends}
+There are functions $L_A$ and $L_D$, analytic in fixed disks about $A$ and $D$ and depending smoothly on $(A,D)$, uniformly in $N$, such that
+\begin{equation}\label{eq:ends}
+G_{A,D}=\tfrac12\mathcal V_N'\mp i\pi U_N'+\Upsilon L_A\ \text{near }A,\qquad G_{A,D}=\tfrac12\mathcal V_N'+\Upsilon L_D\ \text{near }D,
+\end{equation}
+with the upper sign in the upper half-plane.
+As $N\to\infty$ they converge, with all derivatives, to the corresponding functions of the limit problem.
+At the solution of~\eqref{eq:edge}, $\lambda_N^{3/2}=\sqrt{\mathcal D_N-\mathcal A_N}\,Z_N'(a_N)^{3/2}L_A(\mathcal A_N)$, and $\psi_N(x)=-r(x)L_D(x)/\pi$ near $\mathcal D_N$.
+\end{lemma}
+
+\begin{proof}
+The arcsine identity~\eqref{a:eq:arcsine} on $[A,D]$ reads $\int_A^Ddx/(\pi r(x)(z-x))=1/\Upsilon(z)$.
+Hence the band term equals
+\[
+\frac{\Upsilon(z)}{2\pi}\int_A^D\frac{\mathcal V_N'(x)\,dx}{r(x)(z-x)}=\frac12\mathcal V_N'(z)-\frac{\Upsilon(z)}{2\pi}\int_A^D\frac{\mathcal V_N'(x)-\mathcal V_N'(z)}{x-z}\,\frac{dx}{r(x)} ,
+\]
+and the last integral is analytic in $z$ near $[A,D]$.
+The part of $S_A$ on $(-\infty,A-\eta]$ contributes an analytic function near $A$ and $D$.
+On $[A-\eta,A]$ the density is $U_N'$, and $\Upsilon(x)=-\sqrt{(A-x)(D-x)}$.
+With $t=A-x$ and $\varphi(t)=U_N'(A-t)/\sqrt{D-A+t}$, analytic near $t=0$, this part equals
+\[
+-\int_0^\eta\frac{\varphi(t)\,dt}{\sqrt t\,(z-A+t)}=-\frac{\pi\varphi(A-z)}{\sqrt{z-A}}+\ell_1(z),
+\]
+where $\ell_1$ is analytic for $|z-A|<\eta$.
+Indeed subtract $\varphi(A-z)$ from the numerator, which leaves an analytic divided difference, and extend only the constant integral to infinity, using $\int_0^\infty dt/(\sqrt t(w+t))=\pi/\sqrt w$.
+Now $\varphi(A-z)=U_N'(z)/\sqrt{D-z}$, and $\Upsilon(z)/(\sqrt{z-A}\sqrt{D-z})$ is constant in each half of the disk.
+The jump of $G_{A,D}$ across $(A-\eta,A)$ is $-2\pi iU_N'$ by the Plemelj formula, which fixes the constants as $\pm i$.
+This proves~\eqref{eq:ends}.
+All terms are explicit integrals, analytic in $z$ and smooth in $(A,D)$ after the substitutions $t=s^2$ and $x=\frac{A+D}2-\frac{D-A}2\cos\theta$, and they converge with $Z_N$ and $\mathcal V_N$.
+
+On the band near $A$, $\Im G_{N,+}=-\pi U_N'+rL_A$, so $\psi_N=U_N'-rL_A/\pi$ and $1-\rho_N=rL_A/(\pi U_N')$.
+Since $r(x)=\sqrt{D-A}\sqrt{x-A}\,(1+O(x-A))$ and $x-\mathcal A_N=Z_N'(a_N)(u-a_N)(1+O(u-a_N))$, this gives the formula for $\lambda_N$.
+The formula near $\mathcal D_N$ is read off in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:moving}]
+\emph{The limit problem.}
+Let $\mu^{\mathrm{eq}}=Z_\#(\rho\,du)$, $g(z)=\int\log(z-x)\,d\mu^{\mathrm{eq}}(x)$ and $G=g'$.
+By Theorem~\ref{th:reg}, $\mu^{\mathrm{eq}}$ has density $U'$ on $(-\infty,A_\infty]$, where $A_\infty=Z(a)$, and a band density on $(A_\infty,D_\infty)$, $D_\infty=Z(b)$, with square-root ends.
+The equilibrium relation $H=\ell$ on $[a,b]$ reads $2\int\log|x-y|\,d\mu^{\mathrm{eq}}(y)-\mathcal V(x)=\ell$ on the band, so $G_++G_-=\mathcal V'$ there.
+We show that $(A_\infty,D_\infty)$ solves the limiting edge equations and that $G=G_{A_\infty,D_\infty}$.
+
+Consider $\Phi(z)=G(z)/\Upsilon(z)$ minus the two transforms in the definition of $G_{A,D}$ for $(A,D)=(A_\infty,D_\infty)$.
+Choose a disk containing the band and both ends of the local filled interval.
+The density of the limiting equilibrium is continuous across $A,D$, is H\"older there, and is analytic on each neighboring open interval after removing its square-root term.
+Its Cauchy transform is bounded near the ends.
+Indeed, on a fixed interval $[e-\eta,e+\eta]$ about an end $e$, extend the density by zero to the void side if needed and subtract its value at $t=\Re z$.
+The difference divided by $z-x$ is bounded by $C|x-t|^{\alpha-1}$ for the local H\"older exponent $\alpha>0$.
+The constant term integrates to a bounded logarithm difference, since the ends of the fixed interval stay away from $e$.
+The same boundedness argument applies to the Cauchy transform of the trial measure, by the endpoint formulas of Lemma~\ref{le:ends}.
+The jumps of $G/\Upsilon$ are $-2\pi iU'/\Upsilon$ on the fill and $(G_++G_-)/\Upsilon_+=-i\mathcal V'/r$ on the band.
+The two explicit transforms cancel these jumps.
+The boundedness of the actual transform and the endpoint formulas for the trial transform give $O(|z-e|^{-1/2})$ for the glued residual, so both isolated singularities are removable.
+The filled measure is unbounded, and we control it at infinity as follows.
+For a filled point $x$ the term $G(z)/\Upsilon(z)$ contains $1/(\Upsilon(z)(z-x))$, and the filled transform contains $1/(\Upsilon(x)(z-x))$.
+Their difference
+\[
+\frac{1/\Upsilon(z)-1/\Upsilon(x)}{z-x}
+\]
+is analytic in $z$ across the filled set.
+For $q=1/\Upsilon$ the expansion at infinity has the form $q(z)=Q(1/z)$, with $Q$ analytic near zero.
+When $|z|,|x|$ are sufficiently large,
+\[
+\frac{q(z)-q(x)}{z-x}=-\frac1{zx}\,\frac{Q(1/z)-Q(1/x)}{1/z-1/x}.
+\]
+The last quotient extends analytically at $z=x$ and is bounded on a product of smaller disks.
+So the divided difference is $O(1/(|z||x|))$, uniformly along the remote filled ray, since each divided difference of $w^{-k}$ contains at least one inverse power of each variable.
+For bounded filled $x$ it is $O((1+|1/\Upsilon(x)|)/|z|)$, integrable at $A$ since $dS_A=U'(x)\,dx$ there and $1/\Upsilon(x)=O((A-x)^{-1/2})$.
+This proves the uniform decay and extension across the remote filled ray for the subtracted limiting transform.
+The actual compact band transform divided by $\Upsilon$ and the subtracted weighted band transform together are $O(1/|z|)$.
+Since $\int d\mu^{\mathrm{eq}}(x)/(1+|x|)<\infty$, $\Phi$ is entire and tends to zero, so $\Phi=0$ and $G=G_{A_\infty,D_\infty}$.
+The weighted moments of the trial measure use $q(x)$ and $xq(x)$, which have the same locally integrable singularity and are bounded on the remote head.
+To read off the moments, write $\int dM(x)/(z-x)$ for the bracket, where $dM=dS_A/\Upsilon+\mathcal V'(x)\,dx/(2\pi r)$.
+Near $A_\infty$ the weights $1/\Upsilon$ and $x/\Upsilon$ are $O((A_\infty-x)^{-1/2})$ and the filled density is bounded, and on the remote fill they are bounded.
+Thus $dM$ and $x\,dM$ have finite total variation, by the integrable inverse-square-root ends and the bounded weights on the remote head.
+Along the positive real ray $z/(z-x)$ is uniformly bounded on the support, and dominated convergence gives $\int z\,dM/(z-x)\to M_0=\int dM$.
+Since $G(z)\to0$ and $\Upsilon(z)/z\to1$, this forces $M_0=0$.
+Expand the weighted Cauchy transform as $\int dM/(z-x)=M_0/z+z^{-1}\int x\,dM(x)/(z-x)$.
+Then $zG(z)=\Upsilon(z)\int x\,dM(x)/(z-x)$, and dominated convergence gives $zG(z)\to\int x\,dM=M_1$.
+Since $\mu^{\mathrm{eq}}$ has mass one, $zG(z)\to1$ and $M_1=1$.
+
+\emph{Invertibility.}
+For $(A,D)$ near $(A_\infty,D_\infty)$ write $\Psi(A,D)=(M_0,M_1-1)$ for the limit problem.
+Let $(\dot A,\dot D)$ be a null vector of the derivative of $\Psi$ at $(A_\infty,D_\infty)$, and let $\dot G$ be the derivative of $G_{A,D}$ in this direction.
+We claim that $G_{A,D}-M_0$ is its Cauchy transform.
+For a nearby trial pair, $\Upsilon(z)=z-(A+D)/2+\widetilde Q(1/z)$, with $\widetilde Q$ analytic and vanishing at zero.
+The filled part of $G_{A,D}$ minus the Cauchy transform of $S_A$ is $\int dS_A(x)\,(\Upsilon(z)-\Upsilon(x))/(\Upsilon(x)(z-x))$.
+The linear part of $\Upsilon$ gives $1$ in the divided difference, and the analytic inverse-variable remainder gives $O(1/(|z||x|))$ when both variables are large.
+For bounded $x$ the divided difference is $1+O(1/|z|)$, with a uniform constant, since $\Upsilon(x)$ is bounded there.
+Division by $\Upsilon(x)$ is integrable.
+So the kernel is analytic in $z$ off $[A,D]$ and equals $1/\Upsilon(x)+O(1/(|z||x|))$ for large $|z|$ and $|x|$, and this part is $\int dS_A/\Upsilon+O(1/|z|)$.
+The band part of $G_{A,D}$ is $\frac1{2\pi}\int\mathcal V'\,dx/r+O(1/|z|)$.
+Subtract the Cauchy transform of the fill and the compact band Cauchy transform of $-\Im G_{A,D,+}/\pi$.
+The jumps cancel, and the endpoint expansions and the H\"older estimate above give removable endpoint singularities.
+So $G_{A,D}-M_0$ minus the Cauchy transform of $\mu_{A,D}$ is analytic off $[A,D]$, has no jump on the band by the definition of $\mu_{A,D}$, has removable singularities at $A$ and $D$, and tends to zero.
+It is therefore zero.
+On the positive ray, by dominated convergence with $x\,dM$,
+\[
+G_{A,D}=M_0+\frac{M_1-(A+D)M_0/2}{z}+o(1/z).
+\]
+Hence the mass of $\mu_{A,D}$ is $\lim z(G_{A,D}-M_0)=M_1-\frac12(A+D)M_0$, the numerator of the displayed coefficient, which is the trial mass.
+Only the part of $\mu_{A,D}$ on $[A_\infty-\eta,D]$ depends on $(A,D)$, and its Cauchy transform is analytic outside a fixed disk and smooth in $(A,D)$.
+Fix an interval containing the variable part of the trial measure and all endpoints in the parameter neighborhood.
+Its complement carries a fixed filled measure.
+On a fixed large circle the Cauchy transform of the compact part depends continuously differentiably on the endpoints by the endpoint substitutions and the explicit formula for the trial transform.
+The coefficients of its convergent exterior Laurent series may therefore be differentiated by Cauchy's formula on that circle.
+In a null direction of the two moments both the derivative of $M_0$ and the derivative of the mass vanish.
+The fixed tail has zero variation, so $\dot G=O(1/z^2)$ uniformly at infinity.
+The function $\dot G$ has no jump on the filled set, where the jump of $G_{A,D}$ is $-2\pi iU'$, and $\dot G_++\dot G_-=0$ on the band, where $G_{A,D,+}+G_{A,D,-}=\mathcal V'$.
+Hence $\Upsilon\dot G$ has no jumps.
+By~\eqref{eq:ends}, $\Upsilon\dot G=\Upsilon\dot\Upsilon L_A+\Upsilon^2\dot L_A$ near $A$, and $\Upsilon\dot\Upsilon=-\frac12\dot A(z-D)-\frac12\dot D(z-A)$ is bounded.
+The same holds near $D$.
+So $\Upsilon\dot G$ is entire and $O(1/z)$, hence zero.
+Evaluating at $z=A$ gives $\frac12\dot A(D-A)L_A(A)=0$, and $L_A(A)>0$ by Lemma~\ref{le:ends} and Theorem~\ref{th:reg}.
+So $\dot A=0$, and similarly $\dot D=0$ since $L_D(D)<0$.
+
+\emph{Convergence of the equations.}
+The edge equations for finite $N$ converge to the limit equations in $C^1$ on a fixed neighborhood of $(A_\infty,D_\infty)$.
+For the head, the kernels $x^k/\Upsilon(x)$, $k=0,1$, and their derivatives in $(A,D)$ are bounded on $(-\infty,A_\infty-\eta]$.
+So the indices $j\le\delta N$ contribute $O(\delta)$, both for the sum and for the limiting integral over $(0,\delta)$.
+For $\delta N<j\le m$ we have $z_j=Z_N(u_j)$, and the sums converge to the integrals by the midpoint rule and uniform convergence of $Z_N$ with derivatives on $[\delta,c]$.
+The continuous fill and the band converge after the substitutions of Lemma~\ref{le:ends}.
+The implicit function theorem, in the form of the contraction argument with the inverse of the limiting derivative, gives a unique solution $(\mathcal A_N,\mathcal D_N)$ near $(A_\infty,D_\infty)$ and its convergence.
+
+\emph{Properties of the solution.}
+The argument of the first step, now with a compactly supported filled measure, shows that $G_N$ is the Cauchy transform of $\mu^{\mathrm{eq}}_N$ and that $\mu^{\mathrm{eq}}_N$ has mass one.
+On compact subsets of the open band, $G_{N,+}$ converges uniformly to $G_+$, since all terms in its definition converge.
+Hence $\rho_N\to\rho$ there.
+Near the ends Lemma~\ref{le:ends} and Theorem~\ref{th:reg} give the square-root factors and their positive limits, so $0<\rho_N<1$ on $(a_N,b_N)$ for large $N$.
+On the band $G_{N,+}+G_{N,-}=\mathcal V_N'$, which integrates to the constant $\ell_N$.
+Its convergence follows by evaluating at an interior band point, using the convergence of the logarithmic potentials proved next.
+
+On the continuous fill near $\mathcal A_N$, \eqref{eq:ends} gives
+\[
+\frac{d}{dx}(2\Re g_N-\mathcal V_N)=2\Upsilon L_A=-2\sqrt{(\mathcal A_N-x)(\mathcal D_N-x)}\,L_A(x).
+\]
+Integration from $\mathcal A_N$, where the expression equals $\ell_N$, gives the lower bound near $\mathcal A_N$.
+Near $\mathcal D_N$ the same argument with $L_D<0$ gives the upper bound.
+Away from the ends we use convergence of $\Re g_N$ to $\Re g$ on $[Z(c'),A_\infty-\eta]$ and $[D_\infty+\eta,Z(e)]$, together with the strict inequalities $H>\ell$ on $(0,a)$ and $H<\ell$ on $(b,\infty)$ of Theorem~\ref{th:reg}.
+For this convergence, the head points with $j\le\delta N$ contribute $\frac1N\sum_{j\le\delta N}\log|x-z_j|$.
+By~\eqref{s:eq:T7} this is at most $\frac CN\sum_{j\le\delta N}(1+\log(N/j))=O(\delta(1+|\log\delta|))$ in absolute value.
+The same bound holds for the limiting integral over $(0,\delta)$.
+The remaining head points are separated from $x$ by a fixed distance, so their sum converges by the midpoint rule.
+The continuous fill and band have bounded densities, and their logarithmic integrals converge uniformly.
+\end{proof}

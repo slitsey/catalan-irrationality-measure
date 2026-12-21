@@ -1,0 +1,350 @@
+\section{Hankel determinants and the comparison with a moving hole}\label{se:hole}
+
+Every quantity in Theorem~\ref{th:main} is a quotient of Hankel determinants of the functional $\Lambda(f)=L(X^nf)$, possibly with a multiplier.
+This section compares such quotients with the same quotients for the exact grid.
+The comparison is made with \emph{the same deleted slot} on both sides.
+It costs $O(e_r)$ uniformly in the shift and in the position of the deleted slot, and it never divides by a small quantity.
+
+\subsection{Truncated determinants}\label{su:trunc}
+
+A \emph{slot set} is a finite set $I$ of slots that contains, with each head slot, all slots of its group.
+Let $\Lambda^I(f)=L^I(X^nf)$, where $L^I$ keeps only the terms of $L$ at the slots of $I$, and put
+\[
+G_I(g)=\bigl(\Lambda^I(X^{i+k}g)\bigr)_{0\le i,k<|I|},\qquad T_I(g)=\det G_I(g).
+\]
+Let $v(t)=(1,t,\dots,t^{|I|-1})^{\mathsf T}$, and let $V_I$ be the matrix whose columns are $v^{[e]}(\xi)$, $e<m_\xi$, for the head groups in $I$, followed by $v(x_i)$ for the tail slots in $I$.
+By the confluent Vandermonde formula, $\det V_I=\pm\prod(x_k-x_i)$ over the pairs $i<k$ of slots of $I$ with $x_i\ne x_k$.
+
+\begin{lemma}[Truncation]\label{le:trunc}
+Let $I$ be a slot set and $g$ analytic and nonzero near each node of $I$.
+\begin{enumerate}
+\item[(a)] $G_I(g)=V_IW_I(g)V_I^{\mathsf T}$, where $W_I(g)$ is block diagonal, with a block $w_ix_i^ng(x_i)$ for each tail slot and a symmetric block $N_\xi(g)$ for each head group.
+\item[(b)] $T_I(g)=T_I(1)\prod_{i\in I}g(x_i)\ne0$, the product over slots.
+\item[(c)] $\|N_\xi(g)^{-1}\|_\Sigma\le C(1+n)^{H}|\xi|^{-n}\max_{e<m_\xi}|(1/g)^{[e]}(\xi)|$, with $C$ and $H$ depending only on the head.
+\item[(d)] If $j\in I$ is simple, then $T_I(1)=T_{I\setminus\{j\}}(1)\,w_jx_j^n\prod_{i\in I\setminus\{j\}}(x_j-x_i)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For polynomials $f,h$ of degree less than $|I|$, $\Lambda^I(fhg)$ depends only on the values of $f,h$ at the tail nodes and on their jets of order less than $m_\xi$ at the head nodes, and these are $V_I^{\mathsf T}$ applied to the coefficient vectors.
+With $\ell_\xi(f)=\sum_ec_{\xi,e}f^{[e]}(\xi)$ and $\varphi=X^ng$, the head block is $N_\xi(g)_{e,h}=\ell_\xi(\varphi(X-\xi)^{e+h})$.
+This proves (a).
+Expanding $\varphi=\sum_k\varphi_k(X-\xi)^k$ gives $N_\xi(g)=H_\xi T_\varphi$.
+Here $H_\xi=(\ell_\xi((X-\xi)^{e+k}))_{e,k}$ vanishes below the antidiagonal and has the entry $c_{\xi,m_\xi-1}\ne0$ on it, and $T_\varphi=(\varphi_{k-h})_{k,h}$ is lower triangular Toeplitz with diagonal $\xi^ng(\xi)$.
+So $\det N_\xi(g)=\det H_\xi\,(\xi^ng(\xi))^{m_\xi}$, and with $\det G_I=\det V_I^2\det W_I$ this gives (b).
+For (c), $N_\xi(g)^{-1}=T_{1/\varphi}H_\xi^{-1}$, and the Leibniz rule with $|(X^{-n})^{[e]}(\xi)|\le(1+n)^e|\xi|^{-n-e}$ bounds the Taylor coefficients of $1/\varphi=X^{-n}/g$.
+For (d), the Vandermonde factors of $I$ and $I\setminus\{j\}$ differ by the pairs containing $j$, and the block of $j$ is $w_jx_j^n$.
+\end{proof}
+
+\subsection{Cardinal polynomials}\label{su:card}
+
+Let $c_I(t)=V_I^{-1}v(t)$, the vector of Hermite cardinal polynomials of $I$.
+For a tail slot $i\in I$, $c_i(t)=\prod_{k\in I,k\ne i}(t-x_k)/(x_i-x_k)$, the product over slots.
+For a head group, $c_{\xi,h}=J_\xi\tau_{\xi,h}$ with $J_\xi(t)=\prod_{k\in I,x_k\ne\xi}(t-x_k)$ and $\tau_{\xi,h}$ the Taylor polynomial of order $m_\xi-1$ of $(t-\xi)^h/J_\xi$ at $\xi$.
+
+A \emph{retained list} is a slot set $I=\{1,\dots,N\}$ or $I=\{1,\dots,N\}\setminus\{j\}$, where $N>\kappa+1$ and $j<N$ is a simple slot, the \emph{deleted} slot.
+For a tail slot $i\in I$ put $p_i=N-i$, the physical distance to the end, and let $a(i)$ be the number of slots of $I$ after $i$.
+Then $a(i)\in\{p_i,p_i-1\}$, and the numbers $a(i)$ are distinct.
+Put $G_p=\rho^{p(p-1)/2}$ and $B_\rho=\prod_{h\ge1}(1+C_0\rho^h)/(1-\rho^h)$.
+
+\begin{lemma}[Cardinal polynomials]\label{le:card}
+There are $C_2,C_3,C_4,c_0>0$ such that for every retained list and every $|t|\le|x_{N+1}|$ the following hold.
+\begin{enumerate}
+\item[(a)] $|c_i(t)|\le C_2\rho^{a(i)(a(i)+1)/2}\le C_2G_{p_i}$ for tail slots $i$.
+\item[(b)] $\|c_{\xi,\cdot}(t)\|_1\le C_3e^{-c_0N^2}$ for head groups.
+\item[(c)] $\|c_I(t)\|_1\le C_4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For a later slot $k$, $|t-x_k|/|x_i-x_k|\le|x_k/x_i|(1+\rho^{N+1-k})/(1-\rho^{k-i})$.
+The distances $k-i$ are $a(i)$ distinct positive integers, so these factors give at most $B_\rho\rho^{a(a+1)/2}$.
+Earlier tail slots give at most $B_\rho$, and the $\kappa$ head slots at most $((\xi_1+t_0)/(\xi_0-t_0))^\kappa$.
+(b) The head factors of $J_\xi(t)$ are at most $2\xi_1$ and the tail factors at most $|x_k|(1+\rho^{N+1-k})$.
+So $|J_\xi(t)|\le(2\xi_1)^\kappa B_\rho\prod_{i\in I,i>\kappa}|x_i|\le C^N\rho^{N^2/2}$ by Lemma~\ref{le:nodes}(c), after dividing by $|x_j|\ge\lambda^Nt_0$ for a deleted tail slot.
+On the circle $|t'-\xi|=c_*$ with $c_*=\min(1,\frac12\min_{\xi'\ne\xi}|\xi-\xi'|,\frac12(\xi_0-t_0))$ every factor of $J_\xi$ is at least $c_*$, so Cauchy's estimate gives $|\tau_{\xi,h}(t)|\le Cc_*^{-N}$.
+Take $c_0=\frac14\log(1/\rho)$.
+(c) follows from (a) and (b).
+\end{proof}
+
+Write $z_l=x_{N+l}$ for $l\ge1$, and $z_l^\circ=q^{N+l-1}$ on the exact grid.
+For the comparison we need the cardinal polynomials of the two grids at these points.
+The next estimate rests on the telescoping bound
+\begin{equation}\label{eq:gap}
+\Bigl|\frac{x_{m+h}}{x_m}-q^h\Bigr|\le h\rho^{h-1}\delta_r,\qquad
+\Bigl|\frac{w_{m+h}}{w_m}-b^h\Bigr|\le h\gamma^{h-1}\delta_r\qquad(m\ge\lfloor r/2\rfloor,\ m>\kappa,\ h\ge1),
+\end{equation}
+which follows from~\eqref{eq:telescope}, since all consecutive ratios involved have modulus at most $\rho$, respectively $\gamma$, and differ from $q$, respectively $b$, by at most $\delta_r$.
+
+\begin{lemma}[Comparison of cardinal values]\label{le:cardiff}
+Let $N\in\{r,r+1\}$ and let $I$ be a retained list with the same index set on both grids.
+For every tail slot $i\in I$ with $p=p_i\le r/8$ and every $l\ge1$,
+\[
+|c_i(z_l)-c_i^\circ(z_l^\circ)|\le Ce_r(1+p)^2G_p ,
+\]
+for all large $r$, with $C$ independent of $N$, $n$, $l$ and the deleted slot.
+\end{lemma}
+
+\begin{proof}
+For large $r$ we have $i\ge N-r/8\ge7r/8$, so $i-k>r/8$ for every head slot $k$.
+Split $c_i(z_l)=\mathcal E\cdot(-1)^{a(i)}\mathcal X\cdot\mathcal R$ according to the slots $k\in I$ before and after $i$:
+\[
+\mathcal E=\prod_{k<i}\frac{1-z_l/x_k}{1-x_i/x_k},\qquad
+\mathcal X=\prod_{k>i}\frac{x_k}{x_i},\qquad
+\mathcal R=\prod_{k>i}\frac{1-z_l/x_k}{1-x_k/x_i},
+\]
+with the same splitting on the exact grid.
+
+\emph{Earlier factors with $i-k>r/8$.}
+By Lemma~\ref{le:nodes}(a) each such factor is $1+\epsilon_k$ with $|\epsilon_k|\le4C_0\rho^{i-k}$ for large $r$, and the same holds on the exact grid.
+By~\eqref{eq:prodineq} the products of these factors differ from one by $O(\rho^{r/8})=O(s^r)$ on both grids.
+
+\emph{Earlier factors with $1\le h=i-k\le r/8$.}
+Then $k\ge3r/4-1\ge\lfloor r/2\rfloor$ for large $r$.
+By~\eqref{eq:gap}, $|x_i/x_k-q^h|\le h\rho^{h-1}\delta_r$ and $|z_l/x_k-q^{h+p+l}|\le(h+p+l)\rho^{h+p+l-1}\delta_r$.
+The denominators have modulus at least $1-\rho$ on both grids and the numerators at most $2$.
+So the two factors differ by at most $C\delta_r\bigl(h\rho^{h-1}+(h+p+l)\rho^{h+p+l-1}\bigr)$.
+The integers $h$ are distinct, and so are the integers $h+p+l$, so the sum of these differences is at most $C\delta_r$.
+All partial products of earlier factors are bounded by $B_\rho$ times a constant for the head, on both grids.
+By telescoping, $|\mathcal E-\mathcal E^\circ|\le C(s^r+\delta_r)\le Ce_r$, and $|\mathcal E|,|\mathcal E^\circ|\le C$.
+
+\emph{Residual later factors.}
+For $k>i$ the gaps $k-i\le p$ and $N+l-k\ge l$ are positive, and both index sets are sets of distinct integers.
+The denominators have modulus at least $1-\rho$.
+As before $|\mathcal R-\mathcal R^\circ|\le C\delta_r$ and $|\mathcal R|,|\mathcal R^\circ|\le C$.
+
+\emph{The extracted product.}
+Let $S_i=\sum_{k>i,\,k\in I}(k-i)$.
+Then $\mathcal X$ is a product of $S_i$ consecutive ratios $x_{m+1}/x_m$ with $m\ge i$, each of modulus at most $\rho$, and $\mathcal X^\circ=q^{S_i}$.
+By~\eqref{eq:telescope}, $|\mathcal X-\mathcal X^\circ|\le S_i\rho^{S_i-1}\delta_r$, and $|\mathcal X|,|\mathcal X^\circ|\le\rho^{S_i}$.
+At most one of the slots $i+1,\dots,N$ is missing from $I$, so $p(p-1)/2\le S_i\le p(p+1)/2$.
+Hence $|\mathcal X|,|\mathcal X^\circ|\le G_p$ and $|\mathcal X-\mathcal X^\circ|\le\rho^{-1}(1+p)^2G_p\delta_r$.
+If no slot follows $i$, then $\mathcal X=\mathcal X^\circ=1$.
+
+Combining the three estimates by telescoping gives the claim.
+\end{proof}
+
+\subsection{The correction matrix}\label{su:corr}
+
+Fix a retained list $I$ and a multiplier $g$, holomorphic and nonzero at the nodes of $I$ and finite at the points $z_l$.
+Let $\mathcal T_I(g)=T_I(g)$, and let $\mathcal A_I(g)$ be the determinant of size $|I|$ built from the slots of $I$ together with all slots $N+l$, $l\ge1$, that is, the determinant of
+\[
+G_I(g)+\sum_{l\ge1}w_{N+l}z_l^{\,n}g(z_l)\,v(z_l)v(z_l)^{\mathsf T}.
+\]
+If $I=\{1,\dots,N\}$ and $N=|I|$, then $\mathcal A_I(g)=\Delta_N[g]$.
+If $g$ vanishes at the deleted slot, again $\mathcal A_I(g)=\Delta_{|I|}[g]$, since the deleted term of $\Lambda$ is multiplied by $g(x_j)=0$.
+Put $Z_I(g)=\mathcal A_I(g)/\mathcal T_I(g)$.
+
+\begin{lemma}[The correction matrix]\label{le:factor}
+With $W=W_I(g)$,
+\[
+Z_I(g)=\det(I+\mathcal X),\qquad\mathcal X=\sum_{l\ge1}\omega_l\,W^{-1}c_I(z_l)c_I(z_l)^{\mathsf T},\qquad\omega_l=w_{N+l}z_l^{\,n}g(z_l).
+\]
+In particular the entry of $\mathcal X$ in the row of a tail slot $i$ and the column of a slot $k$ is
+\begin{equation}\label{eq:entry}
+\mathcal X_{ik}=\sum_{l\ge1}\frac{w_{N+l}}{w_i}\Bigl(\frac{z_l}{x_i}\Bigr)^n\frac{g(z_l)}{g(x_i)}\,c_i(z_l)\,c_k(z_l),
+\end{equation}
+with $c_k$ replaced by the head coordinates in head columns.
+Fix $C',T\ge1$, and suppose that for every tail slot $i\in I$, every $l\ge1$ and every head group in $I$,
+\begin{equation}\label{eq:g5}
+\Bigl|\frac{g(z_l)}{g(x_i)}\Bigr|\le C'T^{a(i)},\qquad
+|g(z_l)|\max_{0\le e<m_\xi}\bigl|(1/g)^{[e]}(\xi)\bigr|\le C'T^N .
+\end{equation}
+Then there are $C_*$ and $N_*$, depending only on the setting, $C'$ and $T$, with $\|\mathcal X\|_\Sigma\le C_*\rho^n$ and $|Z_I(g)-1|\le C_*\rho^ne^{C_*}$ for $N\ge N_*$.
+The total of the moduli of the entries in the head rows and head columns is at most $C_*e^{-c_0N^2/2}$.
+\end{lemma}
+
+\begin{proof}
+With $v(t)=V_Ic_I(t)$ and Lemma~\ref{le:trunc}(a), the matrix of $\mathcal A_I(g)$ is $V_IW(I+\mathcal X)V_I^{\mathsf T}$, and Lemma~\ref{le:trunc}(b) identifies $\det(V_IWV_I^{\mathsf T})$ with $\mathcal T_I(g)$.
+For a tail row, $W^{-1}$ is the scalar $1/(w_ix_i^ng(x_i))$, which gives~\eqref{eq:entry}.
+
+For a tail slot $i$ with $a=a(i)$, Lemma~\ref{le:nodes}(c), \eqref{eq:g5} and Lemma~\ref{le:card}(a) give
+\[
+\frac{|\omega_l|\,|c_i(z_l)|}{|w_ix_i^ng(x_i)|}\le C'C_2\gamma^{a+l}\rho^{n(a+l)}T^a\rho^{a(a+1)/2}.
+\]
+Summing over the distinct $a$ and over $l$, and using Lemma~\ref{le:card}(c) for the columns, bounds the tail rows by $C\rho^n$.
+For a head group, Lemma~\ref{le:trunc}(c), \eqref{eq:g5} and Lemma~\ref{le:card}(b) give
+\[
+|\omega_l|\,\|N_\xi(g)^{-1}c_{\xi,\cdot}(z_l)\|_1\le C\gamma^l\rho^{nl}\theta^n(1+n)^HT^Ne^{-c_0N^2},
+\]
+since $|z_l|^n|\xi|^{-n}\le\theta^n\rho^{n(N+l-\kappa-1)}$.
+This is at most $C\rho^ne^{-c_0N^2/2}$ for $N\ge N_*$.
+Head columns in tail rows carry the factor $\|c_{\xi,\cdot}(z_l)\|_1\le C_3e^{-c_0N^2}$ in place of $|c_k(z_l)|$.
+So $\|\mathcal X\|_\Sigma\le C_*\rho^n$, and Lemma~\ref{le:det} with $U'=0$ gives the bound for $Z_I(g)-1$.
+\end{proof}
+
+\subsection{Comparison with the same deleted slot}\label{su:holecomp}
+
+The model for a quotient $Z_I(g)$ is the quotient $Z_I^\circ(g^\circ)$ on the exact grid, with the same $N$, the same deleted slot, the same shift, and a multiplier $g^\circ$ in which every node of the data is replaced by its value on the exact grid.
+
+\begin{lemma}[Comparison with a moving hole]\label{le:holecomp}
+Let $N\in\{r,r+1\}$, let $I$ be a retained list, and let $g,g^\circ$ be multipliers for the data and for the exact grid.
+Fix $C'\ge1$ and assume the following, for all large $r$.
+\begin{enumerate}
+\item[(H1)] Condition~\eqref{eq:g5} holds with $T=1$ for $g$, and for $g^\circ$ on the exact grid.
+\item[(H2)] For every tail slot $i\in I$ with $p_i\le r/8$ and every $l\ge1$,
+$\bigl|g(z_l)/g(x_i)-g^\circ(z_l^\circ)/g^\circ(x_i^\circ)\bigr|\le C'e_r$.
+\end{enumerate}
+Then $|Z_I(g)-Z_I^\circ(g^\circ)|\le Ce_r$ for all large $r$, where $C$ depends only on the setting and $C'$.
+In particular $C$ does not depend on $n$, on $N$ or on the deleted slot.
+\end{lemma}
+
+\begin{proof}
+The exact grid satisfies~\eqref{eq:norm} with the same constants $\lambda,\rho,\gamma$, so Lemmas~\ref{le:card}--\ref{le:factor} apply to it with the same constants.
+Index both correction matrices by the slots of $I$.
+For a head group of the data, assign its $m_\xi$ head coordinates to the $m_\xi$ slots of the group in any order.
+This permutes rows and columns simultaneously and does not change determinants.
+
+\emph{Step 1: bounds.}
+By~\eqref{eq:entry}, Lemma~\ref{le:card}(a) and (H1), an entry in a tail row $i$ and tail column $k$ satisfies
+\begin{equation}\label{eq:entrybound}
+|\mathcal X_{ik}|\le\sum_{l\ge1}\gamma^{p_i+l}\cdot1\cdot C'\cdot C_2G_{p_i}\cdot C_2G_{p_k}\le C\gamma^{p_i}G_{p_i}G_{p_k},
+\end{equation}
+since $|w_{N+l}/w_i|\le\gamma^{p_i+l}$ and $|z_l/x_i|\le1$.
+The same holds on the exact grid.
+By Lemma~\ref{le:factor}, $\|\mathcal X\|_\Sigma$ and $\|\mathcal X^\circ\|_\Sigma$ are bounded by a constant $C_5$, and the head rows and columns of $\mathcal X$ have total $O(e^{-c_0N^2/2})$.
+
+\emph{Step 2: truncation.}
+Let $\mathcal X'$ and $\mathcal X'^\circ$ be obtained by replacing by zero all rows and columns of slots $i$ with $p_i>r/8$, which include all head slots for large $r$.
+By~\eqref{eq:entrybound} and the head bound, $\|\mathcal X-\mathcal X'\|_\Sigma\le C\sum_{p>r/8}G_p\sum_{p'\ge0}G_{p'}+Ce^{-c_0N^2/2}\le Ce^{-c_2r^2}$ for some $c_2>0$, and the same for the exact grid.
+
+\emph{Step 3: the remaining entries.}
+Let $i,k$ be tail slots with $p_i,p_k\le r/8$, and write the $l$-th term of~\eqref{eq:entry} as a product of five factors:
+the weight ratio $w_{N+l}/w_i$, the power $(z_l/x_i)^n$, the multiplier ratio, $c_i(z_l)$ and $c_k(z_l)$.
+Their moduli are at most $\gamma^{p_i+l}$, $1$, $C'$, $C_2G_{p_i}$ and $C_2G_{p_k}$ on both grids.
+Their differences between the two grids are bounded as follows.
+By~\eqref{eq:gap} the weight ratios differ by at most $(p_i+l)\gamma^{p_i+l-1}\delta_r$.
+For the powers, with $h=p_i+l\ge1$ and $|z_l/x_i|,|q^h|\le\rho^h$,
+\[
+\bigl|(z_l/x_i)^n-q^{hn}\bigr|\le n\rho^{h(n-1)}h\rho^{h-1}\delta_r\le(1-\rho)^{-2}h\rho^{h-1}\delta_r\le C\delta_r,
+\]
+using $n\rho^{n-1}\le(1-\rho)^{-2}$, and the difference is zero for $n=0$.
+The multiplier ratios differ by at most $C'e_r$ by (H2), and the cardinal values by at most $Ce_r(1+p)^2G_p$ by Lemma~\ref{le:cardiff}.
+Telescoping the five factors bounds the difference of the $l$-th terms by
+\[
+Ce_r(1+p_i+p_k+l)^3\gamma^{l-1}G_{p_i}G_{p_k}.
+\]
+This is summable over $l\ge1$ and over the distinct values of $p_i$ and of $p_k$, independently of $N$, $n$ and the deleted slot.
+So $\|\mathcal X'-\mathcal X'^\circ\|_\Sigma\le Ce_r$.
+
+\emph{Step 4.}
+Collecting, $\|\mathcal X-\mathcal X^\circ\|_\Sigma\le Ce_r+Ce^{-c_2r^2}\le Ce_r$.
+Lemma~\ref{le:det} and Step~1 give $|Z_I(g)-Z_I^\circ(g^\circ)|\le Ce_re^{2C_5}$.
+\end{proof}
+
+The next lemma lists the four multipliers we use.
+From now on fix $\eta$ with
+\begin{equation}\label{eq:eta}
+0<\eta\le\min\Bigl(\frac14,\ \frac{c_1}4,\ \frac{1-\rho}2,\ \frac{1-\sqrt\theta}2\Bigr),
+\end{equation}
+where the last entry is omitted if the head is empty.
+Then $\eta$ satisfies the conditions of Subsection~\ref{su:modeldisp}, and $(1+\eta)\rho<1-\eta$.
+Moreover $\sqrt\rho<1-\eta$ and $1+\eta<1/\sqrt\rho$, because $1-\sqrt\rho=(1-\rho)/(1+\sqrt\rho)>(1-\rho)/2$, and likewise $\sqrt\theta<1-\eta$ and $(1+\eta)\sqrt\theta<1$.
+Since $a\le\rho$, also $\sqrt a<1-\eta$ and $1+\eta<1/\sqrt a$.
+
+\begin{lemma}[Four multipliers]\label{le:multipliers}
+In the following cases (H1) and (H2) hold for all large $r$, uniformly in $n\ge0$, in the slot $j$ and in $v$, with $C'$ depending on $U$ in case (iv).
+\begin{enumerate}
+\item[(i)] $N=r$, no deletion, $g=g^\circ=1$, at shift $n$ or $n+1$.
+\item[(ii)] $N=r+1$, deleted simple slot $j\le r$, $g(X)=x_j-X$ and $g^\circ(X)=x_j^\circ-X$.
+\item[(iii)] $N=r$, no deletion, $g(X)=x_jv-X$ and $g^\circ(X)=x_j^\circ v-X$ with $|v-1|=\eta$ and $j\le r$ simple.
+\item[(iv)] $N=r$, no deletion, $g(X)=X-x_ru$ and $g^\circ(X)=X-x_r^\circ u$, with $|u|=U$ and $U\ne a^{-h}$ for all integers $h\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Case (i) is trivial.
+In all cases $|z_l|\le|x_{N+1}|\le|x_i|$ for tail slots $i\in I$.
+
+(H1) in case (ii).
+For a retained tail slot $i$, $|x_j-x_i|\ge c_1\max(|x_i|,|x_j|)$ by Lemma~\ref{le:nodes}(b), and $|x_j-z_l|\le|x_j|+|x_i|$, so the ratio is at most $2/c_1$.
+At a retained head node $\xi\ne x_j$, $|(1/g)^{[e]}(\xi)|=|x_j-\xi|^{-e-1}\le(c_1\xi_0)^{-e-1}$, and $|g(z_l)|\le2\xi_1$.
+In case (iii), for $i\ne j$ we have $|x_jv-x_i|\ge(c_1-\eta)\max(|x_i|,|x_j|)\ge\frac{c_1}2\max(|x_i|,|x_j|)$, and for $i=j$ we have $|x_jv-x_j|=\eta|x_j|$.
+The numerator is at most $(1+\eta)|x_j|+|x_i|$.
+At a head node the zero $x_jv$ of $g$ has distance at least $\min(\eta,c_1/2)\xi_0$ from $\xi$.
+In case (iv), choose $h_U$ with $C_0U\rho^{h_U}\le1/2$.
+For $r-i\ge h_U$ we have $|1-ux_r/x_i|\ge1/2$.
+For $0\le r-i<h_U$, $x_r/x_i\to q^{r-i}$, so $|1-ux_r/x_i|\ge\mu_U=\frac12\min(1,\min_{h<h_U}|1-Ua^h|)>0$ for large $r$.
+So $|x_i-x_ru|\ge\mu_U|x_i|$, while $|z_l-x_ru|\le(1+UC_0)|x_i|$.
+At head nodes the zero $x_ru$ tends to zero.
+The same arguments apply on the exact grid.
+
+(H2).
+Let $i$ be a retained tail slot with $p_i\le r/8$, so $i\ge7r/8$ for large $r$.
+In case (ii), if $j<i$ write $g(z_l)/g(x_i)=(1-z_l/x_j)/(1-x_i/x_j)$.
+If $j<\lfloor r/2\rfloor$, both small ratios are at most $C_0\rho^{r/4}$ on both grids, so the two multiplier ratios differ by $O(\rho^{r/4})=O(s^r)$.
+If $\lfloor r/2\rfloor\le j<i$, \eqref{eq:gap} bounds the differences of $x_i/x_j$ and $z_l/x_j$ from their model values by $C\delta_r$, and the denominators are at least $1-\rho$.
+If $j>i$ write $g(z_l)/g(x_i)=(x_j/x_i-z_l/x_i)/(x_j/x_i-1)$.
+Here $j-i\le p_i\le r/8$ and $i\ge\lfloor r/2\rfloor$, so~\eqref{eq:gap} applies, and the denominators are at least $1-\rho$.
+Case (iii) is the same with $v$ inserted: for $j\le i$ use $(v-z_l/x_j)/(v-x_i/x_j)$, whose denominator is $v-1$ of modulus $\eta$ if $i=j$ and has modulus at least $1-\eta-\rho\ge(1-\rho)/2$ if $j<i$.
+For $j>i$ use $(vx_j/x_i-z_l/x_i)/(vx_j/x_i-1)$, whose denominator has modulus at least $1-(1+\eta)\rho$.
+In case (iv) use $(z_l/x_i-ux_r/x_i)/(1-ux_r/x_i)$ with $r-i\le r/8$, whose denominators are at least $\mu_U$ on both grids.
+In every case the difference is at most $C'(s^r+\delta_r)\le C'e_r$.
+\end{proof}
+
+\subsection{The base and the Pad\'e pair}\label{su:base}
+
+Write $\Delta_s^{0}=T_{\{1,\dots,s\}}(1)$, the Hankel determinant truncated to the first $s$ slots, and $\Delta_s^{0,(n)}$ when the shift matters.
+By Lemma~\ref{le:trunc}(b), $\Delta_s^0\ne0$ for $s>\kappa$ whenever the first $s$ slots form a slot set, in particular for $s>\kappa$.
+Put $Z^{(n)}_s=\Delta_s^{(n)}/\Delta_s^{0,(n)}=Z_{\{1,\dots,s\}}(1)$.
+
+\begin{lemma}[The base]\label{le:base}
+There are $s_0$ and $0<\varphi_1\le\varphi_2$ with $\varphi_1\le|Z_s^{(n)}|\le\varphi_2$ and $|Z_s^{(n)}-Z_s^{\circ(n)}|\le Ce_s$ for all $s\ge s_0$ and $n\ge0$.
+On the exact grid $Z_s^{\circ(n)}=\prod_{0\le i,k<s}(1-cq^{i+k})^{-1}$.
+\end{lemma}
+
+\begin{proof}
+The tail blocks of the exact grid are $w_i^\circ(x_i^\circ)^n=c^{i-1}$, so by Lemma~\ref{le:trunc}(a) its truncated determinant is
+\[
+\Delta_s^{\circ,0}=c^{s(s-1)/2}\prod_{0\le i<k<s}(q^k-q^i)^2 .
+\]
+With~\eqref{eq:cauchy} we get the product formula for $Z_s^{\circ(n)}$.
+Since $|cq^{i+k}|\le|b|a^{i+k}$ and $|\log(1-z)|\le|z|/(1-|b|)$ for $|z|\le|b|$, its logarithm is at most $|b|/((1-|b|)(1-a)^2)$ in modulus.
+So $|Z_s^{\circ(n)}|$ is bounded above and below by positive constants.
+Lemmas~\ref{le:holecomp} and~\ref{le:multipliers}(i) give $|Z_s^{(n)}-Z_s^{\circ(n)}|\le Ce_s$, and $e_s\to0$.
+\end{proof}
+
+\begin{proposition}[The Pad\'e pair]\label{pr:pair}
+There is $r_1$ such that for $r\ge r_1$ and every $n\ge0$ the following hold.
+\begin{enumerate}
+\item[(a)] $\Delta_r$, $\Delta_{r+1}$ and $\Delta_r[X]=\Delta_r^{(n+1)}$ are nonzero.
+\item[(b)] The normalized pair of type $[n+r-1/r]$ exists and is unique, $\deg Q=r$, $P$ and $Q$ are coprime, and $QF-P$ vanishes to order exactly $n+2r$.
+\item[(c)] $p(t)=\Delta_r[t-X]/\Delta_r$, $Q(z)=\Delta_r[1-zX]/\Delta_r$, $p(0)=(-1)^r\Delta_r[X]/\Delta_r\ne0$, and the reciprocal poles are the zeros of $p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) is Lemma~\ref{le:base} with $r_1=s_0$, and (b), (c) follow from Lemma~\ref{le:hankel} and Lemma~\ref{le:mero}.
+\end{proof}
+
+\subsection{Comparison at a fixed shift}\label{su:qualcomp}
+
+The proof of Theorem~\ref{th:error} uses multipliers $1-zX$ and $1/(1-zX)$ whose ratios grow along the row, and~\eqref{eq:g5} then holds only with $T>1$.
+For these we use a qualitative comparison at a fixed shift, in which the deleted slot, if any, recedes from the end.
+
+\begin{lemma}[Comparison at a fixed shift]\label{le:qualcomp}
+Fix the moment data and the shift $n$.
+Let $Z_I(g)$ be formed along a sequence of data with $N\to\infty$, where either no slot is deleted or the deleted slot $j$ has $N-j\to\infty$.
+Assume~\eqref{eq:g5} with fixed $C',T$.
+Let $g^\circ$ be multipliers satisfying~\eqref{eq:g5} with the same $C',T$ on the exact grid with $|I|$ slots, no deletion and the same shift.
+Assume that for all fixed $a'\ge0$ and $l\ge1$
+\begin{equation}\label{eq:g6}
+\frac{g(x_{N+l})}{g(x_{N-a'})}-\frac{g^\circ(q^{|I|+l-1})}{g^\circ(q^{|I|-a'-1})}\to0.
+\end{equation}
+Then $Z_I(g)-Z^\circ_{\{1,\dots,|I|\}}(g^\circ)\to0$.
+The conclusion is uniform over auxiliary parameters if the bounds in~\eqref{eq:g5} are uniform, the fixed-offset convergence in~\eqref{eq:g6} is uniform, and $N-j\to\infty$ holds uniformly on the part of the family with deletions.
+\end{lemma}
+
+\begin{proof}
+Order the tail rows and columns of $\mathcal X$ by $a(i)=0,1,\dots$ and those of the model matrix $\mathcal X^\circ$ of size $|I|$ likewise.
+The tail entry of $\mathcal X$ is $\sum_l\tau_N(a,a',l)$, where $\tau_N(a,a',l)$ is the $l$-th term of~\eqref{eq:entry} with $a(i)=a$ and $a(k)=a'$.
+The proof of Lemma~\ref{le:factor} bounds $|\tau_N|$ and $|\tau_N^\circ|$ by the summable majorant $C\gamma^{a+l}T^a\rho^{a(a+1)/2+a'(a'+1)/2}$.
+For fixed $(a,a',l)$ eventually $i=N-a$ and $k=N-a'$.
+Then $\omega_l/(w_ix_i^ng(x_i))$ is a product of $a+l$ consecutive weight ratios, $a+l$ consecutive node ratios to the power $n$, and $g(x_{N+l})/g(x_{N-a})$, so it differs from its model value by $o(1)$ by~\eqref{eq:g6}.
+In $c_i(x_{N+l})$ the factors of the $a$ later slots tend to the model factors $(q^{a+l}-q^e)/(1-q^e)$.
+The factors of earlier slots at distance $h$ deviate from one by at most $C\rho^h$ and tend to the model factors $(1-q^{a+l+h})/(1-q^h)$.
+A deleted slot is at a distance tending to infinity, and Lemma~\ref{le:prod} applies with the factor one at its place.
+So $\tau_N-\tau_N^\circ\to0$ for fixed indices, and dominated convergence gives convergence of the tail parts in $\|\cdot\|_\Sigma$.
+The head entries of $\mathcal X$ tend to zero by Lemma~\ref{le:factor}, and the entries of $\mathcal X^\circ$ with $a$ or $a'$ at least the number of tail slots of $I$ have total tending to zero.
+Hence $\|\mathcal X-\mathcal X^\circ\|_\Sigma\to0$, and Lemma~\ref{le:det} concludes.
+\end{proof}

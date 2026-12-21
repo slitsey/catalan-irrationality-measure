@@ -1,0 +1,1382 @@
+\section{Classification outside the normalized class}\label{se:rows}
+
+This section continues Section~\ref{se:outside} and classifies all \(\sigma\)-fixed profiles.
+Theorem~\ref{th:zerofree} treats the profiles whose extracted root has a derivative without zeros.
+Here the derivative may vanish.
+The cyclic critical points of the extracted inner series fall into finitely many cycles of return maps, and the remaining critical points have finite incoming addresses.
+The series factors through centered powers at the cyclic critical points, separated by analytic isometries.
+A comparison of discs along two orbits then forces a cyclotomic equality at a prescribed stage, and this fixes the norm of every remaining parameter.
+A contraction on the isometries constructs the profiles, and a scalar equation on a circle counts them.
+The section ends with the finite decisions that follow: counting the profiles with given norm data, computing their residue tables, locating critical points by finite addresses, and deciding which scale valuations occur.
+
+\subsection{Notation, labels and statements}\label{su:rowstatements}
+
+Fix \(p\), \(d\ge2\) and \(\sigma\in\{1,-1\}\).
+Let \(f\) be a \(\sigma\)-fixed profile of order \(d\), with \(q\), \(r\), \(U\), \(S\) and \(s=\|S-1\|\) as in \eqref{eq:sigmafixed}.
+By Theorem~\ref{th:extract}, \(f=F^m\), where \(F\) is a \(\sigma\)-fixed profile of order \(D=md\) with scale \(\mu=F(1)\), the same inner argument \(r=\sigma\mu^D\) and the same inner map \(S\), and \(F\) has a simple zero at the fixed point \(\alpha\) of \(S\).
+We call \(m\) the \emph{index} of \(f\).
+Throughout this section we write
+\[
+ U_F(t)=F(rt),\qquad Q_F=|\mu|,\qquad R=|r|=Q_F^D,\qquad b_0=\|U_F-1\| ,
+\]
+so that \(U=U_F^m\), \(S=U_F^D\) and \(Q=|q|=Q_F^m\).
+For the profiles of Theorem~\ref{th:zerofree} the number \(b_0\) is the one denoted in the same way there.
+Since \(\|S-1\|<1\), the fixed point satisfies \(|\alpha-1|\le s\), so \(|\alpha|=1\).
+For \(i\ge0\) put
+\[
+ \mathsf T_i(t)=S^i(rt),\qquad B_i=\mathsf T_i(\mathbb D),\qquad a_i=S^i(0)=\mathsf T_i(0),\qquad \varepsilon_i=|a_i-\alpha| ,
+\]
+where \(\mathbb D\) is the closed unit disc.
+These are the \emph{return maps}, \emph{return discs} and the orbit of \(0\) under \(S\).
+For an integer \(n\ge1\) we write \(P_n=p^{v(n)}\) and
+\[
+ \psi_n(z)=z\prod_{\xi^n=1,\ \xi\ne1}\max(z,|1-\xi|)\qquad(0<z<1),
+\]
+so that \(\psi_D\) is the function \(\psi\) of Section~\ref{su:delayed}.
+The radii \(\rho_j\) with \(1\le j\le v(n)\) are the \emph{shells} of \(n\), and the largest of them is \(\rho_{v(n)}\).
+For \(z\) above the largest shell \(\psi_n(z)=z^{P_n}\), by \eqref{eq:rootproduct}.
+
+An analytic map \(h\) on a closed disc \(X\) maps \(X\) onto the closed disc about \(h(x_0)\), \(x_0\in X\), whose radius is the Gauss norm of \(h-h(x_0)\) on \(X\).
+Indeed by Lemma~\ref{le:units}, after rescaling, \(h-w\) has a zero in \(X\) for every \(w\) in that disc.
+The \emph{degree} \(\deg_Xh\) is the reduced degree of \(h-h(x_0)\) on \(X\).
+It is the number of zeros in \(X\) of \(h-w\), counted with multiplicity, for every \(w\in h(X)\), and degrees multiply under composition of such maps by Lemma~\ref{le:compose}(2).
+We write \(\deg h\) for \(\deg_{\mathbb D}h\).
+
+A critical point of \(U_F\) is a zero of \(U_F'\) in \(\mathbb D\).
+Since \(U_F'(0)=rF'(0)\ne0\), there are finitely many by Lemma~\ref{le:units}.
+A critical point is \emph{cyclic} if it lies on a cycle \(c\mapsto\mathsf T_{i_1}(c)\mapsto\cdots\) of critical points (Lemma~\ref{le:critgraph}).
+The cyclic critical points are the \emph{marks} of \(f\).
+
+\subsubsection*{Labels}
+
+The following arithmetic records the norms that the proofs force on a profile.
+It involves only integers.
+
+\begin{definition}\label{de:stages}
+Let \(m\ge1\), \(D=md\), and let \(M\ge0\).
+A \emph{decorated list} with \(M\) marks is a finite set of primitive cyclic words in the nonnegative integers, no two of which are rotations of each other and none equal to the constant word \(0\), with \(M\) letters in all, together with an order \(n\ge2\) attached to each word.
+Its \emph{marks} are the positions in the words.
+A mark \(l\) carries its letter \(h_l\), the order \(n_l\) of its word, and its predecessor \(\pi(l)\), the previous position in the cyclic word.
+Reading forward from \(l\), the letters \(h_{\pi^{-1}(l)},h_{\pi^{-2}(l)},\ldots\) form the periodic \emph{outgoing stream} of \(l\).
+Index the marks \(l=1,\ldots,M\) in the lexicographic order of their outgoing streams.
+
+The \emph{stages} are the pairs \((i,l)\) with \(i\ge0\) and \(1\le l\le M+1\), ordered lexicographically.
+The index \(l\le M\) is an inner power and \(l=M+1\) is the outer power.
+Define integers \(X_{i,l}\) by \(X_{0,1}=0\) and the rules
+\[
+ X_{i,l+1}=\begin{cases}n_lX_{i,l},& i\le h_l,\\ n_lx_l+P_{n_l}(X_{i,l}-x_l),& i>h_l,\end{cases}\qquad
+ X_{i+1,1}=P_D\,Y_i,\qquad Y_i=X_{i,M+1}+1,
+\]
+for \(1\le l\le M\), where \(x_l=X_{h_l,l}\) is the \emph{stored exponent} of the mark \(l\).
+The stage \((h_l,l)\) is the \emph{marked stage} of \(l\).
+A \emph{test} is an inner stage \((i,l)\) with \(i>h_l\) and \(p\mid n_l\), with test exponent \(X_{i,l}-x_l\), or an outer stage \((i,M+1)\) with \(p\mid D\), with test exponent \(Y_i\).
+\end{definition}
+
+\begin{definition}\label{de:label}
+A \emph{label} consists of an index \(m\ge1\), a decorated list, a test stage \((k,l_*)\) that comes after every marked stage, and a level \(j\) with \(1\le j\le v(n)\), where \(n\) is the exponent of the power \(l_*\).
+If \(a\) is the test exponent at \((k,l_*)\), put
+\[
+ L=a\,\varphi(p^j),\qquad b_0=p^{-1/L},\qquad \beta_l=b_0^{x_l},\qquad Q_F=|D|\,b_0\prod_{l=1}^M|n_l|\beta_l^{\,n_l-1} .
+\]
+The test stage is the \emph{tie} of the label.
+A label with \(M=0\) is \emph{zero-free}; it is given by \(m\), \(k\) and \(j\), and then \(a=1+P+\cdots+P^k\) with \(P=P_D\), so that \(L=L_{k,j}\) is the number of Theorem~\ref{th:zerofree}.
+\end{definition}
+
+For the label of a single word \((1)\) of order \(2\), at an odd prime with \(p\mid D\), the stages give \(X_{1,1}=P\), \(x_1=P\), \(Y_1=1+2P\), and the outer test at time \(1\) gives \(L=\varphi(p^j)(1+2P)\).
+
+\begin{theorem}\label{th:rows}
+Fix \(p\), \(d\) and \(\sigma\).
+\begin{enumerate}
+\item Every \(\sigma\)-fixed profile \(f\) of order \(d\) determines a label: its index \(m\), its marks with their orders and the letters of their cycles, and as tie the first test at which the norms of Lemma~\ref{le:stages} reach a shell.
+The profile has \(b_0=p^{-1/L}\) and \(|\mu|=Q_F\), with \(L\), \(b_0\) and \(Q_F\) as in Definition~\ref{de:label}.
+The label is zero-free exactly when the extracted root has a derivative without zeros on \(\mathbb D\).
+\item For every label there is exactly one Galois orbit of \(L\) distinct \(\sigma\)-fixed profiles of order \(d\) with that label.
+Their coefficient fields are totally ramified of degree \(L\) over \(\Qp\).
+\item The normalized profiles are those with the zero-free label \(m=1\), \(k=0\), \(j=1\), which exists when \(p\mid d\).
+All other labels give profiles outside the normalized class.
+\end{enumerate}
+\end{theorem}
+
+The index, the marks, the orders and the letters are read off from \(f\), so distinct labels give disjoint orbits.
+The tie is also intrinsic.
+The integer \(a\), and hence \(L\), depends only on the decorated list and the tie.
+
+\begin{theorem}\label{th:rowdata}
+Let \(f\) have a label with \(\mathcal N=\prod_ln_l\) and the numbers of Definition~\ref{de:label}.
+\begin{enumerate}
+\item Its six norm invariants are
+\[
+\begin{gathered}
+ |q|=Q_F^m,\qquad \|U-1\|=\psi_m(b_0),\qquad \|S-1\|=\psi_D(b_0),\qquad
+ \|f\|=\Big(\frac{b_0t_*}{\Lambda^*}\Big)^m,\\
+ |f'(0)|=\frac{|m|\,b_0}{R}\prod_{l=1}^M|n_l|\,v_l^{\,n_l-1},\qquad
+ T=b_0^{-D/(\mathcal N D-1)},
+\end{gathered}
+\]
+where \(T\) is the radius of convergence of \(f\), and \(t_*\), \(\Lambda^*\) and the \(v_l\) are the explicit rational powers of \(p\) defined in Section~\ref{su:rowproofs}.
+\item The reduced degree of \(f\) is \(m\,p^{\eta_{\rm deg}}\prod_{l=1}^Mn_l^{\,h_l+1}\) for an integer \(\eta_{\rm deg}\ge1\) computed from the label, and \(p\) divides \(D\prod_ln_l\).
+In particular an extracted root with a critical point requires \(\deg f\ge4mp\), and \(\deg f\ge mp^3\) if \(p\nmid D\).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{co:countable}
+For every \(p\), \(d\) and \(\sigma\):
+\begin{enumerate}
+\item the set of \(\sigma\)-fixed profiles of order \(d\) is countably infinite, and so is the set of those outside the normalized class;
+\item every coefficient field of a \(\sigma\)-fixed profile is a finite, totally ramified extension of \(\Qp\);
+\item for every \(m\ge1\) there are \(\sigma\)-fixed profiles of index \(m\) whose extracted root has a critical point.
+If \(p\mid D\) one can take a single mark of letter \(1\) and order \(2\) for odd \(p\), or \(3\) for \(p=2\), with the outer tie at time \(1\) and level \(v(D)\).
+If \(p\nmid D\) one can take a single mark of letter \(1\) and order \(p\), with the inner tie at time \(2\) and level \(1\); then \(L=p(p-1)\), \(b_0=p^{-1/L}\), \(Q_F=\rho_1/p\) and \(s=b_0\).
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}\label{th:rowdecide}
+Fix \(p\), \(d\) and \(\sigma\), and let \(\nu=(Q,\varrho,s,M,J,T)\) be six positive rational powers of \(p\).
+\begin{enumerate}
+\item The profiles with data \(\nu\) form finitely many Galois orbits.
+Their number, and the labels and sizes of the orbits, are computed by finitely many operations on rational numbers.
+\item For an effectively presented finite extension \(K'\subset\Cp\) of \(\Qp\) and every \(\ell\ge1\), the set \(\mathcal E_\ell(K',\nu)\) of Theorem~\ref{th:tables}(3) is computable.
+So is the stage at which the decreasing sequence defining it becomes constant.
+From some depth on, every occupied ball has exactly one occupied ball of the next depth inside it.
+\end{enumerate}
+\end{theorem}
+
+For the profiles of Theorem~\ref{th:zerofree} the data of Theorem~\ref{th:rowdata} can be recognized from the row alone.
+
+\begin{proposition}\label{pr:rowtest}
+Let \(\nu\) be six-coordinate data with \(R=Q^d\).
+If \(JR>\min(MR^2,T^{1/d-2})\), then every \(\sigma\)-fixed profile with data \(\nu\) has an extracted root with zero-free derivative.
+Its profiles are therefore the zero-free labels whose data in Theorem~\ref{th:rowdata} equal \(\nu\), and their number is the sum of the corresponding \(L\).
+\end{proposition}
+
+\begin{example}\label{ex:rowtest}
+Let \(p=d=2\), either sign, and \(L=3\) or \(7\), with \(b=2^{-1/L}\), \(u=b/2\), \(R=u^2\).
+The cubic and septic orbits of Example~\ref{ex:cubic} have the data \((u,b,b^2,M,b/R,b^{-2})\) with \(M=2^3\) for \(L=3\) and \(M=2^{25/7}\) for \(L=7\).
+Here \(JR=b>b^3=T^{1/d-2}\), so Proposition~\ref{pr:rowtest} applies.
+An index \(m\ge2\) would need \(v_2(Q)\ge m\,v_2(2m)\ge2\), while \(v_2(Q)=1+1/L\).
+So each of the two rows contains exactly one orbit, of \(3\) and \(7\) profiles respectively, for each sign.
+The test is sufficient and not necessary.
+The fourth power of a normalized profile of order \(8\) at \(p=2\) has \(JR=2^{-3}\), \(M=2^{124}\) and \(T=2^{8/7}\), so it fails the test, although its extracted root is zero-free.
+\end{example}
+
+The last theorem concerns addresses of critical points and the scale valuations.
+A \emph{return word} of length \(e\) is a composition \(W=\mathsf T_{i_1}\circ\cdots\circ\mathsf T_{i_e}\), written outermost first, and \(W(\mathbb D)\) is its \emph{cylinder}.
+The \emph{incoming stream} of a mark \(c\) is the sequence of letters \(h,h',h'',\ldots\) with \(c=\mathsf T_h(c')\), \(c'=\mathsf T_{h'}(c'')\), \ldots, read backwards around its cycle.
+
+\begin{theorem}\label{th:membership}
+Fix \(p\), \(d\) and \(\sigma\).
+\begin{enumerate}
+\item For every \(\sigma\)-fixed profile, cylinders of distinct return words of the same length are disjoint.
+A mark \(c\) lies in the cylinder of \((i_1,\ldots,i_e)\) if and only if this word is the initial segment of length \(e\) of the incoming stream of \(c\).
+For a critical point that is not a mark there is a finite word, of length less than the number of critical points, such that it lies in a cylinder exactly when the word of the cylinder is an initial segment of that finite word.
+\item The scale valuation does not determine these memberships.
+Let \(p=3\), \(d=2\), \(m=1\) and either sign.
+For every \(h\ge1\) there is a Galois orbit of \(2\cdot3^h\) profiles outside the normalized class with \(v(q)=3/2\), whose inner series \(U_F\) has a single mark, of order \(3\), lying in \(\mathsf T_h(\mathbb D)\) and in no other \(\mathsf T_i(\mathbb D)\).
+\item There is an algorithm that decides, for every rational number \(V\), whether some \(\sigma\)-fixed profile outside the normalized class has \(v(q)=V\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Return discs and local orders}\label{su:returns}
+
+\begin{lemma}\label{le:returns}
+Let \(f\) be a \(\sigma\)-fixed profile with extracted root \(F\).
+\begin{enumerate}
+\item \(F(\mathsf T_i(t))=\mu^iU_F(t)\).
+The disc \(B_i\) has center \(a_i\) and radius at most \(Rs^i\), and \(|F|=Q_F^i\) on \(B_i\).
+The discs \(B_i\) are pairwise disjoint, and \(\alpha\notin B_i\).
+\item For return words \(W\ne W'\) of the same length, \(F(W(\mathbb D))\cap F(W'(\mathbb D))=\emptyset\).
+\item Let \(e(z)\) be the order of the zero of \(U_F-U_F(z)\) at \(z\in\mathbb D\).
+Then \(e(z)=\prod_{i\ge0}e(\mathsf T_i(z))\), and only finitely many factors differ from \(1\).
+\item For every closed disc \(X\subset\mathbb D\) of positive radius, \(\deg_XU_F=\prod_{i\ge0}\deg_{\mathsf T_i(X)}U_F\), with finitely many factors different from \(1\).
+\item \(Q_F\le|D|b_0\), and \(Q_F\le s\).
+If \(p\mid D\), then \(Q_F\le1/p\), and the map \(w\mapsto w^D\) has degree one on every closed disc of radius less than \(\rho_1\) about a unit.
+If \(p\nmid D\), the same holds for every radius less than \(1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(5) We have \(\mu=S'(\alpha)=DU_F(\alpha)^{D-1}U_F'(\alpha)\) and \(\|U_F'\|\le\|U_F-1\|\), so \(Q_F\le|D|b_0\); also \(\|S'\|\le\|S-1\|=s\).
+For a unit \(w_0\) and \(|w|<\rho_1\),
+\[
+ (w_0+w)^D-w_0^D=Dw_0^{D-1}w\Big(1+\sum_{i\ge2}\frac1D\binom Di(w/w_0)^{i-1}\Big),
+\]
+and \(|\binom Di/D|=|\binom{D-1}{i-1}/i|\le\rho_1^{-(i-1)}\) by \eqref{eq:binom}.
+So the linear term strictly dominates on every disc of radius less than \(\rho_1\).
+If \(p\nmid D\), then \(|\binom Di/D|\le1\) and every radius less than \(1\) works.
+
+(1) The identity follows from \(F(S)=\mu F\).
+Since \(\|U_F-1\|<1\), \(|U_F|=1\) on \(\mathbb D\), so \(|F|=Q_F^i\) on \(B_i\), and \(F(\alpha)=0\).
+The map \(t\mapsto rt\) has image radius \(R\), and \(S\) is \(s\)-Lipschitz by Lemma~\ref{le:compose}(3).
+
+(2) Induct on the length.
+If \(F(\mathsf T_i(x))=F(\mathsf T_{i'}(x'))\), then \(Q_F^i=Q_F^{i'}\), so \(i=i'\), and \(U_F(x)=U_F(x')\).
+Then \(S(x)=S(x')\) and \(F(x)=\mu^{-1}F(S(x))=F(x')\).
+Apply this to the outermost letters, and then the induction hypothesis to the remaining words.
+
+(3) Differentiating \(F(S)=\mu F\) in the sense of local orders gives \(e_F(y)=e_F(S(y))\,e_S(y)\), where \(e_F\) and \(e_S\) are the orders of \(F-F(y)\) and \(S-S(y)\) at \(y\).
+Since \(U_F(y)\) is a unit and \(w\mapsto w^D\) is locally injective at units, \(e_S(y)=e(y)\), the order of \(U_F-U_F(y)\).
+Also \(e(z)=e_F(rz)\).
+Iterating from \(y=rz\) gives \(e(z)=\prod_{i<N}e(\mathsf T_i(z))\cdot e_F(\mathsf T_N(z))\).
+For large \(N\), \(\mathsf T_N(z)\) lies in a disc about \(\alpha\) on which \(F'\) has no zero, because \(F'(\alpha)\ne0\), so the last factor is \(1\).
+The same disc shows that \(e(\mathsf T_i(z))=1\) for large \(i\), since \(U_F'\ne0\) near \(\alpha\) by \(\mu\ne0\).
+
+(4) Write \(U_F=\mu^{-N}F\circ\mathsf T_N\) and \(\mathsf T_{i+1}=(U_F\circ\mathsf T_i)^D\).
+On \(X\) this is a composition of maps of closed discs: \(t\mapsto rt\), then alternately \(U_F\) on \(\mathsf T_i(X)\) and the \(D\)-th power on \(U_F(\mathsf T_i(X))\), for \(i<N\), and finally \(\mu^{-N}F\) on \(\mathsf T_N(X)\).
+The discs \(U_F(\mathsf T_i(X))\) have radius at most \(b_0R\), and \(b_0R<\rho_1\) if \(p\mid D\) by (5), so the powers have degree one.
+On a disc about \(\alpha\) of radius \(\rho\) with \(\|F\|\rho<|F'(\alpha)|\), the linear term of \(F\) at \(\alpha\) dominates by Lemma~\ref{le:compose}(3), so \(F\) has degree one on \(\mathsf T_N(X)\) for large \(N\).
+Degrees multiply under composition.
+\end{proof}
+
+\begin{lemma}\label{le:critgraph}
+Let \(\mathcal C\) be the set of critical points of \(U_F\).
+\begin{enumerate}
+\item If \(\mathsf T_i(x)\in\mathcal C\), then \(x\in\mathcal C\) and \(e(x)\ge e(\mathsf T_i(x))\).
+Every \(z\in\mathcal C\) has some \(i\) with \(\mathsf T_i(z)\in\mathcal C\).
+\item In the directed graph on \(\mathcal C\) with edges \(z\to\mathsf T_i(z)\), the vertices on cycles are the marks.
+Along a cycle the order \(e\) is constant, and every mark has exactly one critical successor, its successor on the cycle.
+The marks form disjoint cycles, each mark \(c_l\) has a unique letter \(h_l\) and predecessor \(c_{\pi(l)}\) with \(c_l=\mathsf T_{h_l}(c_{\pi(l)})\), and the cyclic word of letters is primitive and is not the constant word \(0\).
+\item Let \(V_l\) be the composition of the return maps around the cycle of \(c_l\), starting and ending at \(c_l\).
+Then \(\lambda_l=V_l'(c_l)\) satisfies \(0<|\lambda_l|<1\).
+\item If \(z\in\mathcal C\) lies in a cylinder of length \(e>\#\mathcal C\), then \(z\) is a mark and the word of the cylinder is the initial segment of length \(e\) of its incoming stream.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) This is Lemma~\ref{le:returns}(3): \(e(x)\ge e(\mathsf T_i(x))>1\), and \(e(z)>1\) forces some factor \(e(\mathsf T_i(z))>1\).
+
+(2) Every vertex has an outgoing edge, so cycles exist when \(\mathcal C\ne\emptyset\).
+By (1) the order does not increase along edges, so it is constant along a cycle.
+At a vertex \(z\) of a cycle, the product in Lemma~\ref{le:returns}(3) equals \(e(z)\) and contains the factor \(e(z)\) of the successor on the cycle, so every other factor is \(1\).
+Two directed cycles meeting at a vertex have the same forward edges and hence coincide.
+So the cycles are disjoint, and each mark has a unique predecessor on its own cycle.
+Two letters \(i\ne i'\) with \(\mathsf T_i(c')=\mathsf T_{i'}(c')\) are impossible by Lemma~\ref{le:returns}(1).
+The word of a cycle is primitive, because \(V_l\) is a contraction and has a unique fixed point.
+It is not the constant word \(0\), because the only fixed point of \(\mathsf T_0\) is \(0\) and \(U_F'(0)\ne0\).
+
+(3) By the chain rule, \(\mathsf T_h'(z)=r\prod_{i<h}S'(\mathsf T_i(z))\), and \(S'(y)=DU_F(y)^{D-1}U_F'(y)\).
+So \(\mathsf T_h'(z)=0\) exactly when \(\mathsf T_i(z)\in\mathcal C\) for some \(i<h\).
+For \(z=c_{\pi(l)}\) and \(h=h_l\) this does not happen by (2).
+Each return map is \(R\)-Lipschitz, so \(|\lambda_l|<1\).
+
+(4) Write \(z=\mathsf T_{i_1}(z_1)\), \(z_1=\mathsf T_{i_2}(z_2)\), \ldots, \(z_{e-1}=\mathsf T_{i_e}(z_e)\).
+By (1) all \(z_\nu\) are critical, so \(z_e\to\cdots\to z_1\to z\) is a walk of length \(e\) in the graph.
+Since \(e>\#\mathcal C\), it meets a cycle, and from there on it follows the cycle by (2).
+So \(z\) is a mark and the walk reads its incoming stream backwards.
+\end{proof}
+
+\subsection{The normal form}\label{su:normalform}
+
+For a mark \(c_l\) the map \(V_l\) has an attracting fixed point with multiplier \(\lambda_l\).
+The Koenigs limit
+\[
+ \phi_l(t)=\lim_{a\to\infty}\lambda_l^{-a}\big(V_l^a(t)-c_l\big)
+\]
+exists uniformly on \(\mathbb D\).
+Indeed on a disc \(|t-c_l|\le\rho\) on which \(|V_l(t)-c_l-\lambda_l(t-c_l)|\le|\lambda_l||t-c_l|^2/\rho'\) with \(\rho<\rho'\), the factors \(\lambda_l^{-1}(V_l(t)-c_l)/(t-c_l)\) differ from \(1\) by at most \(|t-c_l|/\rho'\), and the iterates shrink geometrically.
+Then \(\phi_l\circ V_l=\lambda_l\phi_l\), \(\phi_l(c_l)=0\), \(\phi_l'(c_l)=1\), and \(\phi_l\) is an isometry on a disc about \(c_l\).
+An analytic \(\chi\) on \(\mathbb D\) with \(\chi\circ V_l=\lambda_l\chi\) and \(\chi(c_l)=0\) is a constant multiple of \(\phi_l\).
+Indeed \(\chi\circ\phi_l^{-1}\) commutes with multiplication by \(\lambda_l\) near \(0\), so only its linear term survives since \(\lambda_l^n\ne\lambda_l\) for \(n\ge2\), and \(\chi=\lambda_l^{-a}\chi\circ V_l^a\) extends the identity to \(\mathbb D\).
+At \(\alpha\) let \(\phi_*\) be the analogous linearizing function of \(S\), with \(\phi_*\circ S=\mu\phi_*\), \(\phi_*(\alpha)=0\), \(\phi_*'(\alpha)=1\).
+Since \(F(S)=\mu F\) and \(F\) has a simple zero at \(\alpha\), \(F=F'(\alpha)\phi_*\).
+
+\begin{theorem}\label{th:normalform}
+Let \(f\) be a \(\sigma\)-fixed profile with marks \(c_1,\ldots,c_M\), indexed as in Definition~\ref{de:stages}, with orders \(n_l\).
+There are analytic maps \(I_l(z)=z+V_l^\circ(z)\), \(0\le l\le M\), with \(V_l^\circ\in z^2\Cp\langle z\rangle\) and \(\|V_l^\circ\|<1\), and a scalar \(y\) with \(|y|=b_0\), such that
+\begin{equation}\label{eq:normalform}
+ P_1=I_0,\qquad P_{l+1}=I_l\big((P_l-P_l(c_l))^{n_l}\big)\ (1\le l\le M),\qquad U_F=1+y\big(P_{M+1}-P_{M+1}(0)\big).
+\end{equation}
+Each \(I_l\) and each \(P_l\) maps \(\mathbb D\) onto \(\mathbb D\).
+For \(1\le l\le M\), \(P_l-P_l(c_l)\) is a nonzero multiple of \(\phi_l\), and
+\begin{equation}\label{eq:chartshift}
+ P_l\big(\mathsf T_{h_l}(t)\big)-P_l(c_l)=C_l\big(P_{\pi(l)}(t)-P_{\pi(l)}(c_{\pi(l)})\big),\qquad C_l\ne0 .
+\end{equation}
+Moreover \(\deg_{B_i}U_F=\prod_{h_l=i}n_l\), \(\deg U_F=\prod_ln_l\), and
+\begin{equation}\label{eq:Qproduct}
+ Q_F=|D|\,b_0\prod_{l=1}^M|n_l|\,\beta_l^{\,n_l-1},\qquad \beta_l=|P_l(\alpha)-P_l(c_l)| .
+\end{equation}
+\end{theorem}
+
+The maps \(I_l\) are isometries of \(\mathbb D\) tangent to the identity at \(0\).
+We call \eqref{eq:normalform} the \emph{normal form} of \(f\).
+The relation \eqref{eq:chartshift} says that the coordinate before the power \(l\), pulled back along the return map arriving at \(c_l\), is the coordinate before the power \(\pi(l)\).
+
+For the proof fix \(N>1+\max_lh_l\), so that no outgoing stream uses the digit \(N-1\), and so large that \(F'\) has no zero on the disc about \(\alpha\) of radius \(s^N\), and put \(E_N=\mu^{-N}F\).
+The identities \(U_F=E_N\circ\mathsf T_N\) and \(\mathsf T_{i+1}=(U_F\circ\mathsf T_i)^D\) give
+\begin{equation}\label{eq:depthone}
+ U_F=E_N\circ\mathsf p\circ U_F|_{B_{N-1}}\circ\mathsf p\circ\cdots\circ\mathsf p\circ U_F|_{B_0}\circ A_0,\qquad \mathsf p(w)=w^D,\ A_0(t)=rt .
+\end{equation}
+
+\begin{lemma}\label{le:depth}
+Let \(k\ge1\), and let \(W_1,\ldots,W_{N^k}\) be the return words of length \(k\) in the letters \(0,\ldots,N-1\), ordered by the index \(\sum_\nu i_\nu N^{\nu-1}\) of \(W=\mathsf T_{i_1}\circ\cdots\circ\mathsf T_{i_k}\).
+Then \(U_F\) on \(\mathbb D\) is a composition in which the occurrences of \(U_F\) are its restrictions to \(W_1(\mathbb D),\ldots,W_{N^k}(\mathbb D)\), in this order, and all other maps are \(A_0\), \(\mathsf p\) and \(E_N\), each applied on a disc where its derivative has no zero.
+The composition of the maps preceding the occurrence on \(W_\iota(\mathbb D)\) is \(W_\iota\).
+\end{lemma}
+
+\begin{proof}
+For \(k=1\) this is \eqref{eq:depthone}, since the composition preceding the occurrence on \(B_i\) is \(\mathsf T_i\).
+For the induction, replace each occurrence \(U_F|_{W(\mathbb D)}\) by \eqref{eq:depthone} applied at points of \(W(\mathbb D)\).
+Inside this block the occurrences are on \(\mathsf T_i(W(\mathbb D))\) in the order of \(i\), and the composition preceding the one on \(\mathsf T_i(W(\mathbb D))\) is \(\mathsf T_i\circ W\).
+Its index is \(i+N\cdot\operatorname{index}(W)\), which gives the order.
+The derivative of \(A_0\) is \(r\), that of \(\mathsf p\) does not vanish at units, and \(E_N\) is applied on discs inside \(B_N\), where \(F'\ne0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:normalform}]
+If \(M=0\), then \(\mathcal C=\emptyset\) by Lemma~\ref{le:critgraph}(2), so \(U_F'\) has no zeros and \(\deg_{\mathbb D}U_F=\prod_{i\ge0}\deg_{B_i}U_F\).
+On sufficiently small discs the map is a similarity, and in this zero-free case the strictly dominant derivative profile and the form of Theorem~\ref{th:zerofree} give \(\deg_{\mathbb D}U_F=1\).
+Thus choose \(y=U_F'(0)\) and \(I_0=(U_F-1)/y\).
+This ends the case \(M=0\).
+Let \(M\ge1\).
+Let \(\kappa_l\) be the length of the cycle of \(c_l\), and choose \(k\) a common multiple of all \(\kappa_l\) with \(k>\#\mathcal C\).
+The incoming stream of \(c_l\) is periodic, so its initial segment of length \(k\) is the word \(V_l^{k/\kappa_l}\), with letters less than \(N\).
+By Lemma~\ref{le:critgraph}(4) and Lemma~\ref{le:returns}(2), the occurrence of \(U_F\) on \(V_l^{k/\kappa_l}(\mathbb D)\) is the only one whose disc contains \(c_l\), and the disc of every other occurrence contains no critical point.
+Call these occurrences \emph{marked}.
+The index of \(V_l^{k/\kappa_l}\) divided by \(N^k-1\) equals the number with base-\(N\) digits \(0.h_{\pi^{-1}(l)}h_{\pi^{-2}(l)}\ldots\), the outgoing stream of \(c_l\).
+Distinct periodic digit sequences give distinct numbers, since no stream is constant equal to \(0\) or to \(N-1\).
+So the marked occurrences appear in the order \(c_1,\ldots,c_M\).
+
+Enlarging \(k\) by multiples of the \(\kappa_l\), we may assume that each \(\phi_l\) restricts to a bijection from \(V_l^{k/\kappa_l}(\mathbb D)\) onto \(\lambda_l^{k/\kappa_l}\phi_l(\mathbb D)\) with analytic inverse.
+Put \(\omega_l=\lambda_l^{-k/\kappa_l}\phi_l\) on that disc.
+Let \(\Sigma_l\) be the part of the composition of Lemma~\ref{le:depth} from the input of the marked occurrence of \(c_l\) to the input of that of \(c_{l+1}\), and \(\Sigma_M\) the part from the input of the marked occurrence of \(c_M\) to the output.
+Then \(V_{l+1}^{k/\kappa_{l+1}}=\Sigma_l\circ V_l^{k/\kappa_l}\), and \(U_F=\Sigma_M\circ V_M^{k/\kappa_M}\).
+Put \(\mathcal P_l=\omega_{l+1}\circ\Sigma_l\circ\omega_l^{-1}\) on \(\phi_l(\mathbb D)\) for \(l<M\), and \(\mathcal P_M=\Sigma_M\circ\omega_M^{-1}\).
+Since \(\phi_l\circ V_l^{k/\kappa_l}=\lambda_l^{k/\kappa_l}\phi_l\),
+\[
+ \phi_{l+1}=\mathcal P_l\circ\phi_l\ (l<M),\qquad U_F=\mathcal P_M\circ\phi_M .
+\]
+As \(\phi_l\) maps \(\mathbb D\) onto \(\phi_l(\mathbb D)\), the map \(\mathcal P_l\) is determined by these identities and does not depend on \(k\).
+The derivative of \(\Sigma_l\) vanishes only at \(c_l\), with order \(n_l-1\), because the only critical point in its occurrences is \(c_l\) in the first one, and all other maps have nonzero derivative.
+So \(\mathcal P_l'\) vanishes only at \(0\), with order \(n_l-1\).
+
+We show that \(\mathcal P_l(z)=\mathcal G_l(z^{n_l})\) with \(\mathcal G_l'\) zero-free on its disc.
+Near \(c_l\), \(U_F(c_l+w)=U_F(c_l)+\gamma w^{n_l}\widetilde U(w)\) with \(\gamma\ne0\) and \(\widetilde U(0)=1\), convergent for \(|w|\le\rho_0\).
+For \(z\in\phi_l(\mathbb D)\) let \(v=\omega_l^{-1}(z)\).
+Then \(v-c_l=\lambda_l^{k/\kappa_l}z(1+\epsilon_k(z))\) with \(\|\epsilon_k\|\to0\) as \(k\) grows through multiples of the \(\kappa_l\), because \(\phi_l\) is tangent to the identity at \(c_l\).
+So \(U_F(v)=U_F(c_l)+\gamma\lambda_l^{n_lk/\kappa_l}z^{n_l}U_k(z)\) with \(\|U_k-1\|\to0\).
+For large \(k\), \(J_k(z)=zU_k(z)^{1/n_l}\), defined by the binomial series, is an automorphism of the disc \(\phi_l(\mathbb D)\) with \(\|J_k-\mathrm{id}\|\to0\) and \(\|J_k^{-1}-\mathrm{id}\|\to0\).
+Then \(\mathcal P_l\circ J_k^{-1}\) is a series in \(z^{n_l}\), since the rest of \(\Sigma_l\) is applied to \(U_F(v)\).
+As \(k\to\infty\), \(\mathcal P_l\circ J_k^{-1}\to\mathcal P_l\) in the Gauss norm of the disc, and series in \(z^{n_l}\) form a closed subspace.
+So \(\mathcal P_l(z)=\mathcal G_l(z^{n_l})\).
+Then \(\mathcal P_l'(z)=n_lz^{n_l-1}\mathcal G_l'(z^{n_l})\), so \(\mathcal G_l'(0)\ne0\).
+Every point of the image disc of \(z\mapsto z^{n_l}\) is a power \(z^{n_l}\), so a zero of \(\mathcal G_l'\) there would give a zero of \(\mathcal P_l'\) other than \(0\).
+
+The initial map \(\phi_1=\lambda_1^{-k/\kappa_1}\phi_1\circ V_1^{k/\kappa_1}\) has zero-free derivative on \(\mathbb D\), since \(V_1^{k/\kappa_1}\) is the composition of the pieces before the first marked occurrence, which have nonzero derivative.
+Rescale every disc \(\phi_l(\mathbb D)\), a closed disc about \(0\), to \(\mathbb D\) by a scalar of norm \(\|\phi_l\|\).
+We obtain maps \(\Gamma_0,\ldots,\Gamma_M\) of \(\mathbb D\) onto \(\mathbb D\) with zero-free derivatives, and with \(\Pi_1=\Gamma_0\) and \(\Pi_{l+1}=\Gamma_l(\Pi_l^{n_l})\), where \(\Pi_l\) is the rescaled \(\phi_l\), together with
+\[
+ U_F=1+y\big(\Gamma_M(\Pi_M^{n_M})-\Gamma_M(\Pi_M(0)^{n_M})\big),\qquad |y|=b_0 .
+\]
+The Taylor coefficients of each \(\Gamma_l\) are bounded by \(1\), and by Lemma~\ref{le:units} its derivative has constant norm \(\gamma_l\le1\) on \(\mathbb D\).
+Lemma~\ref{le:separation} below shows that every \(\Gamma_l\) has reduced degree one.
+Then \(\Gamma_l(w)=\Gamma_l(0)+\gamma'_lI(w)\) with \(|\gamma'_l|=1\) and \(I\) tangent to the identity with \(\|I-\mathrm{id}\|<1\).
+Moving the constants \(\Gamma_l(0)\) and the units \(\gamma'_l\) into the centering and the input scale of the next map, and the last ones into \(y\), gives \eqref{eq:normalform}, with \(P_l-P_l(c_l)\) a unit multiple of \(\Pi_l\).
+The degree statements and \eqref{eq:Qproduct} are part of Lemma~\ref{le:separation}.
+
+For \eqref{eq:chartshift}, the circuit of \(c_l\) is a cyclic permutation of the circuit of \(c_{\pi(l)}\): \(V_l\circ\mathsf T_{h_l}=\mathsf T_{h_l}\circ V_{\pi(l)}\), and \(\lambda_l=\lambda_{\pi(l)}\) by the chain rule.
+So \(\chi=\phi_l\circ\mathsf T_{h_l}\) satisfies \(\chi\circ V_{\pi(l)}=\lambda_{\pi(l)}\chi\) and \(\chi(c_{\pi(l)})=0\), and \(\chi'(c_{\pi(l)})=\mathsf T_{h_l}'(c_{\pi(l)})\ne0\) by Lemma~\ref{le:critgraph}(3).
+By uniqueness \(\chi\) is a nonzero multiple of \(\phi_{\pi(l)}\).
+\end{proof}
+
+\begin{lemma}\label{le:separation}
+In the situation of the proof above, put \(\beta_l=|\Pi_l(\alpha)|\).
+Then \(Q_F=|D|b_0\prod_l|n_l|\beta_l^{\,n_l-1}\prod_l\gamma_l\), so \(\beta_l\ge Q_F\) and \(\gamma_l\ge Q_F\).
+Every \(\Gamma_l\) has reduced degree one, \(\deg_{B_i}U_F=\prod_{h_l=i}n_l\) and \(\deg U_F=\prod_ln_l\).
+Moreover, for every \(l\):
+\begin{enumerate}
+\item \(|\Pi_l(x)|=|\Pi_l(a_i)-\Pi_l(\alpha)|>\beta_l\) for \(x\in B_i\), \(i<h_l\);
+\item \(|\Pi_l(a_{h_l})|\le R<\beta_l\), so \(|\Pi_l(a_{h_l})-\Pi_l(\alpha)|=\beta_l\), and \(\varepsilon_{h_l+1}\le b_0\beta_l^{n_l}\);
+\item \(|\Pi_l(x)-\Pi_l(\alpha)|<\beta_l\) and \(|\Pi_l(x)|=\beta_l\) for \(x\in B_i\), \(i>h_l\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All maps in the factorization are integral, so each \(\Pi_l\), each \(\Gamma_l\) and each power is \(1\)-Lipschitz on \(\mathbb D\).
+The chain rule at \(\alpha\), with \(|U_F(\alpha)|=1\) and \(\mu=DU_F(\alpha)^{D-1}U_F'(\alpha)\), gives the formula for \(Q_F\).
+Since \(\beta_l\le1\) and \(n_l\ge2\), \(\beta_l\ge\beta_l^{n_l-1}\ge Q_F\), and similarly \(\gamma_l\ge Q_F\).
+Also \(R=Q_F^D<Q_F\).
+
+(2) Since \(c_l\in B_{h_l}\), \(|\Pi_l(a_{h_l})-\Pi_l(c_l)|\le|a_{h_l}-c_l|\le R<\beta_l\).
+The map from the \(\Pi_l\)-coordinate to \(S\) is \(b_0\)-Lipschitz, and the power \(w\mapsto w^{n_l}\) at inputs of norms \(\le R\) and \(\beta_l\) gives a difference of norm \(\beta_l^{n_l}\), so \(\varepsilon_{h_l+1}\le b_0\beta_l^{n_l}\).
+
+(1) For \(i<h_l\), \(\varepsilon_{i+1}\le b_0|\Pi_l(a_i)-\Pi_l(\alpha)|\), and \(\varepsilon_{i+1}\ge\varepsilon_{h_l}\ge\beta_l\) because \(\varepsilon\) decreases and \(\Pi_l\) is \(1\)-Lipschitz.
+So \(|\Pi_l(a_i)-\Pi_l(\alpha)|\ge\varepsilon_{h_l}/b_0>\beta_l\).
+The disc \(\Pi_l(B_i)\) has radius at most \(R<\beta_l\).
+
+(3) For \(i>h_l\), \(|\Pi_l(a_i)-\Pi_l(\alpha)|\le\varepsilon_i\le\varepsilon_{h_l+1}\le b_0\beta_l^{n_l}<\beta_l\), and again the radius of \(\Pi_l(B_i)\) is at most \(R\).
+
+Now consider the factorization on \(B_i\).
+For \(i\ne h_l\), \(\Pi_l(B_i)\) is a disc of radius at most \(R\) at distance at least \(\beta_l\) from \(0\).
+If \(p\mid n_l\), then \(Q_F\le|n_l|\le1/p\), so \(R/\beta_l\le Q_F^{D-1}<\rho_1\), and the power has degree one by Lemma~\ref{le:returns}(5) applied to \(n_l\).
+If \(p\nmid n_l\), any relative radius less than \(1\) gives degree one.
+For \(i=h_l\) the disc \(\Pi_l(B_i)\) contains \(0\), so the power has degree \(n_l\) there.
+Each \(\Gamma_l\) acts on discs of radius at most \(R<Q_F\le\gamma_l\), and its higher Taylor coefficients are bounded by \(1\), so its linear term dominates and it has degree one there.
+Hence \(\deg_{B_i}U_F=\prod_{h_l=i}n_l\), and Lemma~\ref{le:returns}(4) with \(X=\mathbb D\) gives \(\deg U_F=\prod_ln_l\).
+On the other hand the reductions of the maps in the factorization compose, so \(\deg U_F=\prod_ln_l\prod_l\deg\Gamma_l\).
+So \(\deg\Gamma_l=1\) for every \(l\).
+\end{proof}
+
+\subsection{Stages and the first tie}\label{su:stages}
+
+Let \(f\) have the normal form \eqref{eq:normalform}.
+For \(i\ge0\) and \(1\le l\le M+1\) put \(z_{i,l}=|P_l(a_i)-P_l(\alpha)|\), so that \(z_{i,1}=\varepsilon_i\).
+By Lemma~\ref{le:separation}, applied to \(P_l-P_l(c_l)\), which is a unit multiple of \(\Pi_l\), we have \(z_{h_l,l}=\beta_l\), and \(|P_l(x)-P_l(c_l)|\) is constant on \(B_i\) for \(i\ne h_l\): it equals \(z_{i,l}>\beta_l\) for \(i<h_l\) and \(\beta_l\) for \(i>h_l\).
+
+\begin{lemma}\label{le:stages}
+For \(1\le l\le M\) and \(i\ge0\):
+\[
+ z_{i,l+1}\begin{cases}=z_{i,l}^{\,n_l},& i\le h_l,\\ \le\beta_l^{n_l}\,\psi_{n_l}(z_{i,l}/\beta_l),& i>h_l,\end{cases}\qquad
+ \varepsilon_{i+1}\le\psi_D(b_0z_{i,M+1}),
+\]
+with equality in the last two cases unless the argument of \(\psi\) is a shell.
+Moreover the closed disc of radius \(z<\beta_l\) about \(P_l(\alpha)\) is mapped by \(w\mapsto(w-P_l(c_l))^{n_l}\) onto the closed disc of radius \(\beta_l^{n_l}\psi_{n_l}(z/\beta_l)\), and the closed disc of radius \(z\) about \(P_{M+1}(\alpha)\) is mapped onto the disc of radius \(\psi_D(b_0z)\) about \(\alpha\) by \(w\mapsto(1+y(w-P_{M+1}(0)))^D\), with no exception at shells.
+\end{lemma}
+
+\begin{proof}
+The isometries \(I_l\) preserve distances.
+For \(i<h_l\), the two centered inputs have norms \(z_{i,l}>\beta_l\), so their \(n_l\)-th powers differ by \(z_{i,l}^{n_l}\).
+For \(i=h_l\) the inputs have norms at most \(R\) and exactly \(\beta_l\), so the difference has norm \(\beta_l^{n_l}\).
+For \(i>h_l\) write the centered inputs as \(Y\) and \(Y(1+w)\) with \(|Y|=\beta_l\) and \(|w|=z_{i,l}/\beta_l<1\).
+Then \(|Y^{n_l}((1+w)^{n_l}-1)|=\beta_l^{n_l}\prod_{\xi^{n_l}=1}|w-(\xi-1)|\) by \eqref{eq:rootproduct}, which is \(\beta_l^{n_l}\psi_{n_l}(|w|)\) unless \(|w|=|\xi-1|\) for some \(\xi\), and at most that in all cases.
+The outer power is the same computation with \(|U_F(\alpha)|=1\) and \(|w|=b_0z_{i,M+1}\).
+For the discs, the Gauss norm of \((1+zt)^n-1\), for \(|z|<1\), is \(\prod_\xi\max(|z|,|\xi-1|)=\psi_n(|z|)\) by multiplicativity, and the image of a closed disc is the closed disc whose radius is this Gauss norm.
+\end{proof}
+
+At a stage \((i,l)\) with \(i>h_l\) and \(p\mid n_l\) we call \(z_{i,l}/\beta_l\) the \emph{test value}, and at an outer stage with \(p\mid D\) we call \(b_0z_{i,M+1}\) the test value.
+An \emph{event} is a stage whose test value is at most the largest shell of its exponent.
+A \emph{tie} is a stage whose test value is a shell.
+
+\begin{lemma}\label{le:firstevent}
+At an event the output distance is at most the input distance divided by \(p\).
+After the first event every test value is strictly less than \(1/p\), so there is no tie after the first event.
+\end{lemma}
+
+\begin{proof}
+If \(p\mid n\) and \(z\le\rho_{v(n)}\), the \(\varphi(p^{v(n)})\) primitive roots of order \(p^{v(n)}\) contribute \(\rho_{v(n)}^{\varphi(p^{v(n)})}=1/p\) to \(\psi_n(z)\), and the other factors are at most \(1\), so \(\psi_n(z)\le z/p\).
+For an inner event this gives \(z_{i,l+1}\le\beta_l^{n_l-1}z_{i,l}/p\le z_{i,l}/p\), and for an outer event \(\varepsilon_{i+1}\le b_0z_{i,M+1}/p\).
+All maps are \(1\)-Lipschitz between successive stages, so distances never increase.
+
+Let the first event be at time \(i\).
+A later inner test at time \(i\) at a power \(l'\) with \(h_{l'}<i\) has value at most \(\varepsilon_i/(p\beta_{l'})\le\varepsilon_{h_{l'}+1}/(p\beta_{l'})\le b_0\beta_{l'}^{n_{l'}-1}/p<1/p\), by Lemma~\ref{le:separation}(2).
+A later outer test at time \(i\) has value at most \(b_0\varepsilon_i/p<1/p\).
+At times \(i'>i\) the input satisfies \(\varepsilon_{i'}\le\varepsilon_{i+1}\le b_0\varepsilon_i/p\).
+For a power \(l'\) with \(h_{l'}<i\) the same bound as before applies.
+If \(h_{l'}=i\) and the marked stage precedes the event, then \(\varepsilon_{i+1}\le b_0\beta_{l'}^{n_{l'}}/p\), and the later test values at \(l'\) are at most \(b_0\beta_{l'}^{n_{l'}-1}/p\).
+If \(h_{l'}=i\) and the marked stage follows the event, then \(\beta_{l'}\le1/p\), and the later test values at \(l'\) are at most \(\varepsilon_{i+1}/\beta_{l'}\le b_0\beta_{l'}^{n_{l'}-1}<1/p\).
+If \(h_{l'}>i\), then \(\beta_{l'}\le\varepsilon_{i+1}<1/p\), and again the later test values are at most \(b_0\beta_{l'}^{n_{l'}-1}<1/p\).
+Later outer tests have values at most \(b_0\varepsilon_{i+1}<1/p\).
+Finally \(1/p\le\rho_1\), which is the smallest shell.
+\end{proof}
+
+\begin{proposition}\label{pr:labelnec}
+Let \(f\) be a \(\sigma\)-fixed profile with the normal form \eqref{eq:normalform}.
+Then there is a tie strictly after the last marked stage, and it is the first event.
+Before it every test value is strictly greater than the largest shell, and
+\[
+ z_{i,l}=b_0^{X_{i,l}},\qquad \beta_l=b_0^{x_l},
+\]
+for all stages up to the tie, with the integers of Definition~\ref{de:stages}.
+If \(a\) is the test exponent at the tie and \(\rho_j\) its shell, then \(b_0=p^{-1/L}\) with \(L=a\varphi(p^j)\), and \(Q_F\) is the number of Definition~\ref{de:label}.
+\end{proposition}
+
+\begin{proof}
+Suppose first that no tie occurs after the last marked stage \((h,l)\).
+Consider the image of \(B_h\) under the stages from \((h,l)\) on, and compare it with the distance between the images of \(a_h\) and \(\alpha\).
+Just before the power \(l\), the centered image of \(B_h\) lies in \(|w|\le R\), and the centered image of \(\alpha\) has norm \(\beta_l\).
+After the power, the image of \(B_h\) has radius at most \(R^{n_l}\), and the separation is \(\beta_l^{n_l}\).
+So the relative radius is at most \((R/\beta_l)^{n_l}\le R/\beta_l\le|D|b_0Q_F^{D-1}<b_0\), using \(\beta_l\ge\beta_l^{n_l-1}\ge Q_F/(|D|b_0)\) from \eqref{eq:Qproduct}.
+All later inner powers are in the range \(i>h_{l'}\), since every marked stage precedes \((h,l)\).
+At each later stage the disc of radius equal to the separation about the image of \(\alpha\) is mapped onto a disc of radius equal to the new separation, by Lemma~\ref{le:stages} and the absence of ties.
+The image of \(B_h\) lies in that disc and contains the image of \(a_h\).
+An analytic map from a disc of radius \(\rho\) onto a disc of radius \(\rho'\) is \(\rho'/\rho\)-Lipschitz on it, by rescaling and Lemma~\ref{le:compose}(3).
+So the relative radius never increases, and \(\operatorname{rad}(B_i)/\varepsilon_i<b_0\) for all \(i>h\).
+For large \(i\), \(F\) is a similarity on a disc about \(\alpha\) containing \(B_i\).
+But \(F(B_i)=\mu^iU_F(\mathbb D)\) is the disc of radius \(Q_F^ib_0\) about \(\mu^i\), and \(|F(a_i)-F(\alpha)|=Q_F^i\), so the relative radius is exactly \(b_0\).
+This contradiction shows that a tie occurs after the last marked stage.
+
+By Lemma~\ref{le:firstevent} there is no tie after the first event.
+A tie is an event, so the first event exists and is the tie found above, and every earlier test value is strictly above the largest shell.
+Before the first event, the post-mark updates are therefore \(z\mapsto\beta_l^{n_l}(z/\beta_l)^{P_{n_l}}\) and \(\varepsilon_{i+1}=(b_0z_{i,M+1})^{P_D}\), and the pre-mark updates are \(z\mapsto z^{n_l}\).
+Starting from \(\varepsilon_0=|\alpha|=1\), all distances are powers \(b_0^X\) with the integers of Definition~\ref{de:stages}.
+At the tie \(b_0^a=\rho_j=p^{-1/\varphi(p^j)}\).
+The formula for \(Q_F\) is \eqref{eq:Qproduct}.
+\end{proof}
+
+\subsection{Lifting a label}\label{su:rowlift}
+
+Fix a label as in Definition~\ref{de:label}.
+We construct the profiles with this label.
+
+\begin{lemma}\label{le:autotests}
+For every label:
+\begin{enumerate}
+\item every test before the tie has \(b_0^{X}>\rho_{v(n)}\), where \(X\) is its test exponent and \(n\) the exponent of its power;
+\item \(v(Q_F)=E+A/L\), where \(E=v(D)+\sum_lv(n_l)\ge1\) and \(A=1+\sum_l(n_l-1)x_l\); moreover \(Q_F\le b_0/p\), \(\beta_l>Q_F\) for every \(l\), and \(b_0\ge\rho_1\);
+\item define \(t_*\) by continuing the stage computation from the tie through the outer power of time \(k\), with \(\psi_{n_l}\) and \(\psi_D\) in place of the monomial updates; then \(t_*<\rho_1\beta_l\) for every \(l\), and \(t_*<1/p\);
+\item for every \(l\), \(X_{i,l}\) increases strictly with \(i\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+List the stages from \((0,M+1)\) on.
+For a stage \(\varsigma\) put \(I_\varsigma=X_{i,l}-X_{i-1,l}\) if \(\varsigma=(i,l)\) is inner with \(i\ge1\), and \(I_\varsigma=Y_i-Y_{i-1}\) if it is outer, with \(Y_{-1}=0\).
+The rules of Definition~\ref{de:stages} give \(I_{\varsigma'}=\mu_\varsigma I_\varsigma\) for consecutive stages, where the multiplier \(\mu_\varsigma\) is \(n_l\) at an inner stage with \(i\le h_l\), \(P_{n_l}\) at an inner stage with \(i>h_l\), and \(P_D\) at an outer stage.
+For the inner stage with \(i=h_l+1\) this uses that the two affine rules agree at \(x_l\).
+Since \(I_{(0,M+1)}=1\), all increments are positive integers, which gives (4).
+Moreover \(x_l=\sum_{1\le i\le h_l}I_{(i,l)}\), the inner test exponent at \((i,l)\) is \(\sum_{h_l<i'\le i}I_{(i',l)}\), and the outer test exponent at time \(i\) is \(\sum_{i'\le i}I_{(i',M+1)}\).
+
+(1) Let \(\varsigma\) be a test before the tie, at a power with \(P=P_n\ge p\), and let \(X\) be its test exponent.
+Between two consecutive visits of this power the increment is multiplied by at least \(P\), so \(X<I_\varsigma(1+p^{-1}+p^{-2}+\cdots)=I_\varsigma p/(p-1)\).
+The stage after \(\varsigma\) has increment \(PI_\varsigma\), and increments do not decrease, so \(PI_\varsigma\le I\), where \(I\) is the increment at the tie.
+Also \(I\le a\le L\).
+Hence \(X\varphi(P)<I_\varsigma P\le L\), that is, \(b_0^X>p^{-1/\varphi(P)}=\rho_{v(n)}\).
+
+(2) The formula follows from \(v(b_0)=1/L\) and \(v(\beta_l)=x_l/L\).
+The power of the tie has exponent divisible by \(p\), so \(|D|\prod|n_l|\le1/p\) and \(E\ge1\), and \(Q_F\le b_0/p\).
+Since \(A\ge1+x_l\), \(v(Q_F)\ge1+A/L>x_l/L\).
+Finally \(L\ge\varphi(p)=p-1\).
+
+(3) The absolute input exponent does not decrease along the stages: \(n_lX\ge X\), \(n_lx_l+P_{n_l}(X-x_l)\ge X\) for \(X\ge x_l\), and \(P_D(X+1)>X\).
+After the marked stage of \(l\) it is at least \(n_lx_l>x_l\) if \(x_l>0\); if \(x_l=0\), the tie has positive absolute exponent, since an inner test needs \(i\ge1\) and the outer test exponent at time \(0\) is \(1\).
+So the absolute input at the tie is \(b_0^{X_*}\) with \(X_*>x_l\) for all \(l\).
+By the computation in Lemma~\ref{le:firstevent}, the tie divides the absolute distance by at least \(p\), and later stages do not increase it.
+So \(t_*\le b_0^{X_*}/p\), hence \(t_*/\beta_l<1/p\le\rho_1\) and \(t_*<1/p\).
+\end{proof}
+
+Write \(y=\beta_0z\) with \(\beta_0^L=p\) and \(|z|=1\), and work in the Laurent Tate algebra \(\mathcal L\) of the circle \(|z|=1\) over \(\Qp(\beta_0)\), as in Section~\ref{su:delayed}.
+Its Gauss norm is multiplicative.
+The strict leading-monomial estimates specialize pointwise on the circle; the equal-radius reduction and the width at the tie concern the Gauss norm, and after specialization a tie may give a smaller pointwise distance.
+An element of \(\mathcal L\) has a \emph{leading monomial} \(\ell\) if it equals \(\ell(1+\epsilon)\) with \(\|\epsilon\|<1\), where \(\ell\) is a constant times a power of \(y\).
+The \emph{open box} consists of tuples \((I_0,\ldots,I_M,\mu)\) with \(I_l=\mathrm{id}+V_l^\circ\), \(V_l^\circ\in z^2\mathcal L\langle z\rangle\), \(\|V_l^\circ\|<1\), and \(\mu\in\mathcal L\) of norm \(Q_F\).
+
+\begin{lemma}\label{le:centers}
+For \((I,\mu)\) in the open box there are unique \(c_1,\ldots,c_M\in\mathbb D\) with \(c_l=\mathsf T_{h_l}(c_{\pi(l)})\), where \(U_F\) is given by \eqref{eq:normalform}, \(S=U_F^D\), \(r=\sigma\mu^D\) and \(\mathsf T_i=S^i(r\,\cdot)\).
+They depend analytically on the data, with Lipschitz constant \(1\) in the \(I_l\) and \(R/Q_F\) in \(\mu\).
+\end{lemma}
+
+\begin{proof}
+A change of the centers by \(\eta\) changes each \(P_l\) by at most \(\eta\), since all maps are integral, hence \(U_F\) and \(S\) by at most \(b_0\eta\), and every \(\mathsf T_i\) by at most \(b_0\eta\).
+Each \(\mathsf T_i\) is \(R\)-Lipschitz in its argument.
+So the map \((c_l)\mapsto(\mathsf T_{h_l}(c_{\pi(l)}))\) contracts by \(\max(b_0,R)<1\).
+A change of \(\mu\) by \(\Delta\mu\) changes \(r\) by at most \(R|\Delta\mu|/Q_F\), which gives the second constant, and a change of the \(I_l\) by \(\eta\) changes \(S\) by at most \(\eta\).
+\end{proof}
+
+\begin{lemma}\label{le:leading}
+For \((I,\mu)\) in the open box and the centers of Lemma~\ref{le:centers}, put \(\alpha\) for the fixed point of \(S\).
+\begin{enumerate}
+\item For every stage up to the tie, \(P_l(a_i)-P_l(\alpha)\) has a leading monomial of norm \(b_0^{X_{i,l}}\), independent of \((I,\mu)\), and so has \(P_l(\alpha)-P_l(c_l)\), of norm \(\beta_l\).
+The statements of Lemma~\ref{le:separation}(1)--(3) hold for \(i\le k\), with the Gauss norm.
+\item \(\lambda=S'(\alpha)\) has a leading monomial \(\mu_*\) of norm \(Q_F\), independent of \((I,\mu)\).
+\item At the tie the test value has a leading monomial \(\gamma y^a\) with \(|\gamma y^a|=\rho_j\), and \(a_{k+1}-\alpha\) has Gauss norm \(t_*\) and normalized reduction of width \(L\) in \(z\).
+\item On the disc of radius \(t_*\) about \(\alpha\), \(S\) has strictly dominant linear term, and \(|S'|=Q_F\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Induct along the stages, starting from \(a_0-\alpha=-\alpha\), with leading monomial \(-1\).
+A map \(I_l\) multiplies differences by \(1\) plus a divided difference of \(V_l^\circ\), of norm less than \(1\), so it preserves leading monomials.
+At a power \(l\) with \(i<h_l\), the incoming difference has norm \(z=b_0^{X_{i,l}}\).
+Since \(c_l\in B_{h_l}\), \(|P_l(c_l)-P_l(\alpha)|\le\max(R,\varepsilon_{h_l})\), and \(\varepsilon_{h_l}\le\varepsilon_{i+1}\le b_0z\) by the Lipschitz bounds.
+Also \(R<z\), since \(v(R)\ge Dv(Q_F)>A/L>X_{i,l}/L\).
+So \(|P_l(c_l)-P_l(\alpha)|<z\), and the output difference has the leading monomial of the incoming one raised to \(n_l\).
+This argument does not use the value of \(\beta_l\).
+At \(i=h_l\), \(|P_l(a_{h_l})-P_l(c_l)|\le R<z\), so \(P_l(\alpha)-P_l(c_l)\) has the leading monomial \(-\ell\) of the incoming difference \(\ell\), and the output has leading monomial \(-(-\ell)^{n_l}\).
+At \(i>h_l\) divide the incoming difference by \(P_l(\alpha)-P_l(c_l)\), obtaining \(w\) of norm \(b_0^{X_{i,l}-x_l}<1\).
+Before the tie \(|w|\) is above the largest shell of \(n_l\), by Lemma~\ref{le:autotests}(1), or \(p\nmid n_l\).
+In the product \((1+w)^{n_l}-1=\prod_\xi(w-(\xi-1))\), the factors with \(\xi\) of \(p\)-power order have leading monomial \(w\), and the others have constant leading term \(1-\xi\), with \(\prod(1-\xi)=n_l/P_{n_l}\), a unit.
+So the output has leading monomial \((n_l/P_{n_l})\,w^{P_{n_l}}\) times the stored monomial raised to \(n_l\).
+The outer step multiplies by \(y\), divides by \(U_F(\alpha)\), which has leading term \(1\), and is treated in the same way.
+The statements on the discs \(B_i\) follow as in Lemma~\ref{le:separation}, since all comparisons there are strict.
+
+(2) By the chain rule \(\lambda=DU_F(\alpha)^{D-1}y\prod_ln_l(P_l(\alpha)-P_l(c_l))^{n_l-1}\prod_lI_l'(\cdot)\), and the derivatives of the \(I_l\) have leading term \(1\).
+
+(3) At the tie the factors of the root product with \(|\xi-1|<\rho_j\) have leading monomial \(w\), those with \(\xi\) of order \(p^j\) reduce to binomials \(\overline\gamma z^a-\overline{(\xi-1)}\) with both coefficients nonzero after normalization, and the others are constants.
+So the normalized reduction is a monomial times a product of \(\varphi(p^j)\) binomials in \(z^a\), with lowest and highest exponents differing by \(a\varphi(p^j)=L\).
+Multiplication by the stored monomials preserves the width.
+After the tie every test value within time \(k\) is less than \(\rho_1\) by Lemma~\ref{le:firstevent}, so the remaining maps act with strictly dominant linear terms and preserve the width and the norm, which is \(t_*\) by Lemma~\ref{le:stages} for Gauss norms.
+
+(4) Both \(t_*\) and \(R\) are less than every \(\rho_1\beta_l\), because \(R/\beta_l<Q_F^{D-1}\le1/p\le\rho_1\) and \(t_*<\rho_1\beta_l\) by Lemma~\ref{le:autotests}(3).
+The outer relative radius is at most \(b_0\max(t_*,R)<\rho_1\).
+Thus the whole disc of radius \(\max(t_*,R)\) is in the linear range.
+\end{proof}
+
+Fix \(\mu_*\) from Lemma~\ref{le:leading}(2), and restrict the open box by \(\|\mu/\mu_*-1\|<1\).
+On the disc of radius \(t_*\) about \(\alpha\) the linearizing function \(\phi_*\) of \(S\), with \(\phi_*(S)=\lambda\phi_*\), \(\phi_*(\alpha)=0\), \(\phi_*'(\alpha)=1\), exists and is a similarity, by Lemma~\ref{le:leading}(4).
+Extend it to \(\mathbb D\) by \(\phi_*=\lambda^{-n}\phi_*\circ S^n\) for any \(n\ge k+1\).
+
+\begin{lemma}\label{le:update}
+For \((I,\mu)\) in the box there are isometries \(I_l^+=\mathrm{id}+V_l^{\circ+}\) with \(\|V_l^{\circ+}\|\le\gamma:=R/Q_F\) and an invertible scalar \(\Lambda\in\mathcal L\) such that
+\begin{equation}\label{eq:update}
+ \phi_*\big(\mathsf T_{k+1}(t)\big)=\phi_*(a_{k+1})+\Lambda\big(P^+_{M+1}(t)-P^+_{M+1}(0)\big),
+\end{equation}
+where \(P^+\) is given by \eqref{eq:normalform} with the same centers and orders and the isometries \(I^+_l\).
+The map \((I,\mu)\mapsto(I^+,\lambda)\) sends the closed box \(\|V_l^\circ\|\le\gamma\), \(\|\mu/\mu_*-1\|\le\eta_0\) into itself, where \(\eta_0=\max(\gamma,\|\lambda(\mathrm{id},\mu_*)/\mu_*-1\|)<1\), and its square contracts with factor \(\gamma\).
+Every fixed point in the open box lies in the closed box.
+\end{lemma}
+
+\begin{proof}
+Follow the composition \(t\mapsto rt\), then \eqref{eq:normalform} and the outer power at each time \(i=0,\ldots,k\), then \(\phi_*\).
+Carry an expression \(v+\kappa X(t)\), where \(X\) maps \(\mathbb D\) onto \(\mathbb D\), \(X(0)=0\), \(X'(0)=1\), and \(|\kappa|\le R\); initially \(v=0\), \(\kappa=r\), \(X=t\).
+At a step by an analytic map \(J\) with \(J'(v)\ne0\), replace \(v,\kappa\) by \(J(v),\kappa J'(v)\), and compose \(X\) with the normalized map \(x\mapsto(J(v+\kappa x)-J(v))/(\kappa J'(v))\), which is tangent to the identity.
+Translations and affine maps have zero normalized error.
+An old isometry \(I_l\) has normalized error at most \(R\), since its derivative is a unit and its higher Taylor coefficients are bounded by \(1\).
+An unmarked inner power at time \(i\) acts on an input at distance at least \(\beta_l\) from its center, on all of \(B_i\), by Lemma~\ref{le:leading}(1).
+Its normalized error is at most \(R/(|n_l|\beta_l)\le R/Q_F\), since \(Q_F\le|n_l|\beta_l^{n_l-1}\le|n_l|\beta_l\).
+The outer power has normalized error at most \(R/|D|\le R/Q_F\).
+The last map \(\phi_*\) acts on \(B_{k+1}\), which lies within \(\max(t_*,R)\) of \(\alpha\).
+Its divided difference on increments of norm at most \(R\) is the limit of the products of the divided differences of \(S\) along the forward orbit, divided by \(\lambda\).
+At each point within \(t_*\) of \(\alpha\) we have \(|S'|=Q_F\), and the Taylor coefficients of \(S\) are integral, so each factor has relative error at most \(|w|/Q_F\), where the increment \(w\) has norm at most \(RQ_F^{\nu}\) after \(\nu\) steps.
+So its normalized error is at most \(R/Q_F\).
+All derivatives used have norm at most \(1\), so \(|\kappa|\) never increases.
+
+At the marked stage \((h_l,l)\) the input of the power vanishes at \(t=c_{\pi(l)}\), since \(\mathsf T_{h_l}(c_{\pi(l)})=c_l\).
+So it equals \(\kappa(X(t)-X(c_{\pi(l)}))\).
+Raise \(\kappa\) to the power \(n_l\), take \((X-X(c_{\pi(l)}))^{n_l}\) as the new coordinate, reset \(v=0\), and start the next isometry at the identity.
+No derivative is divided at this step.
+The marked stages occur in the order of \((h_l,l)\), and by the definition of the order of the marks, listing \(\pi(l)\) in increasing order of \((h_l,l)\) gives \(1,\ldots,M\).
+Indeed the outgoing stream of \(\pi(l)\) is \(h_l\) followed by the outgoing stream of \(l\).
+Since \(n_{\pi(l)}=n_l\), the composition has exactly the shape \eqref{eq:normalform} with centers \(c_1,\ldots,c_M\) in order.
+This proves \eqref{eq:update} with \(\Lambda\) the last carried scalar, and a composition of maps tangent to the identity with errors at most \(\gamma\) has error at most \(\gamma\).
+
+For the contraction, substitute for two inputs at distance \(d_*\) (the maximum of \(\|\Delta V^\circ\|\) and \(|\Delta\mu|/Q_F\)) the affine line through them, with a parameter on a disc of radius less than \(1/d_*\).
+The estimates above hold uniformly on the line, because they used only the open box.
+So the outputs \(I^+\) differ by at most \(\gamma d_*\), and \(\lambda/Q_F\) differs by at most \(d_*\).
+If only \(\mu\) changes, the centers move by at most \(R|\Delta\mu|/Q_F\) by Lemma~\ref{le:centers}, so \(S\), \(\alpha\) and \(\lambda\) change by at most \(\gamma|\Delta\mu|\).
+Hence \(\Delta\lambda/Q_F\le\max(\|\Delta V^\circ\|,\gamma|\Delta\mu|/Q_F)\), and after two steps every difference is at most \(\gamma d_*\).
+The invariance of the closed box follows from the bound \(\gamma\) on the new isometries and the \(1\)-Lipschitz bound for \(\lambda\) in the isometries.
+\end{proof}
+
+\begin{proposition}\label{pr:scalarcount}
+Let \((I,\mu)\) be the unique fixed point in the box, over \(\mathcal L\), with its centers, and put
+\[
+ \Phi=\phi_*(a_{k+1})-\Lambda/y .
+\]
+Then \(\Phi\) has Gauss norm \(t_*\) and normalized reduction of width \(L\), and it has exactly \(L\) zeros on the circle \(|y|=b_0\).
+They are simple, algebraic, and form one Galois orbit, and each generates a totally ramified extension of degree \(L\).
+At each zero, \(F=\phi_*/\phi_*(0)\) is a \(\sigma\)-fixed profile of order \(D\) with \(F(rt)=U_F(t)\), and \(F^m\) is a \(\sigma\)-fixed profile of order \(d\).
+\end{proposition}
+
+\begin{proof}
+At the fixed point \(\lambda=\mu\) and \(P^+=P\).
+Since \(\phi_*\) is a similarity near \(\alpha\), \(\phi_*(a_{k+1})\) has the leading reduction of \(a_{k+1}-\alpha\), of norm \(t_*\) and width \(L\) by Lemma~\ref{le:leading}(3).
+We bound \(\Lambda\).
+By \eqref{eq:update}, \(|\Lambda|\) is the radius of \(\phi_*(B_{k+1})\), which equals the radius of \(B_{k+1}\).
+If \(M=0\) the bound \(|\Lambda|<b_0t_*\) below is the corresponding statement of Theorem~\ref{th:zerofree}.
+Let \(M>0\), and follow \(B_h\) from the last marked stage \((h,l)\) as in the proof of Proposition~\ref{pr:labelnec}.
+In the Gauss norm of \(\mathcal L\), the separation between the images of \(a_i\) and \(\alpha\) equals the radius of the image of the reference disc at every stage, including the tie, because the Gauss norm is multiplicative and the root products are computed factor by factor.
+For \(j>k\), \(B_j\) lies within \(\max(t_*,R)\) of \(\alpha\) in Gauss norm.
+This is strictly less than every \(\beta_l\) by Lemma~\ref{le:autotests}(3) and Lemma~\ref{le:separation}, and after specialization the same upper bound holds.
+Therefore no centered factor vanishes on \(B_j\).
+So the relative radius stays at most \((R/\beta_l)^{n_l}<b_0\), and \(|\Lambda|<b_0t_*\).
+Hence \(\|\Lambda/y\|<t_*\), and \(\Phi\) has the reduction of \(\phi_*(a_{k+1})\).
+Lemma~\ref{le:laurentcount} gives \(L\) zeros on the circle, counted with multiplicity, algebraic over \(\Qp(\beta_0)\).
+The construction uses only \(y\) and operations defined over \(\Qp\), and all its fixed points are unique, so it commutes with continuous automorphisms of \(\Cp\) acting on \(y\), and the zeros form a union of Galois orbits.
+Each zero has \(v(y)=1/L\), so its field has ramification index at least \(L\), and it has at least \(L\) distinct conjugates on the circle.
+So there is one orbit of \(L\) simple zeros, each generating a totally ramified extension of degree \(L\).
+
+At a zero, \eqref{eq:update} and \(\phi_*(\mathsf T_{k+1}(t))=\mu^{k+1}\phi_*(rt)\) give
+\[
+ \mu^{k+1}\phi_*(rt)=\phi_*(a_{k+1})+\frac\Lambda y\big(U_F(t)-1\big)=\frac\Lambda yU_F(t) .
+\]
+So \(\phi_*(0)=\mu^{-k-1}\Lambda/y\ne0\), and \(F=\phi_*/\phi_*(0)\) satisfies \(F(rt)=U_F(t)\), \(F(0)=1\), \(F(S)=\mu F\), hence \(F(1)=F(S(0))=\mu\), and \(F'(\alpha)\ne0\).
+The inner map is \(F(rt)^D=S\) with \(r=\sigma\mu^D\), and \(\|F(rt)\|\le1\).
+It remains to see \(F'(0)=U_F'(0)/r\ne0\), that is, that no power in \eqref{eq:normalform} has vanishing centered input at \(t=0\).
+For \(h_l>0\) the centered input at \(0\) has norm \(z_{0,l}=1\).
+At the fixed point \eqref{eq:chartshift} holds, because the carried coordinate before the marked stage \((h_l,l)\) is the new coordinate before the power \(\pi(l)\), which equals the old one.
+With \(\mathsf T_0(0)=0\) it shows that a vanishing input at \(l\) with \(h_l=0\) forces one at \(\pi(l)\).
+Around a cycle this reaches a positive letter, since the constant word \(0\) is excluded.
+Finally \(F^m\) is a \(\sigma\)-fixed profile of order \(d\) by Theorem~\ref{th:extract}.
+\end{proof}
+
+\subsection{Proofs of the classification and the data}\label{su:rowproofs}
+
+\begin{proof}[Proof of Theorem~\ref{th:rows}]
+(1) Let \(f\) be a profile.
+Theorem~\ref{th:normalform} gives its normal form, and Proposition~\ref{pr:labelnec} gives a label with \(b_0=p^{-1/L}\) and \(|\mu|=Q_F\).
+The marks, orders and letters are intrinsic, and the tie is the first event.
+If the extracted root has zero-free derivative, \(U_F'=rF'(rt)\) has no zeros and \(M=0\).
+Conversely if \(M=0\), then \(U_F'\) has no zeros, so \(S'\) has none, and a zero \(w\) of \(F'\) would give \(F'(S^n(w))=0\) for all \(n\) by \(\mu F'=F'(S)S'\), hence \(F'(\alpha)=0\) by continuity, which is false.
+
+(2) Existence.
+At a fixed point of the update, just before the marked power \((h_l,l)\), the normalized carried input is \(P_{\pi(l)}\), because the update has installed the same isometries.
+Restoring the carried scalar and subtracting the value at \(c_{\pi(l)}\) gives \eqref{eq:chartshift} for the constructed coordinates.
+Proposition~\ref{pr:scalarcount} gives, for each of the \(L\) zeros \(y\), a profile \(F^m\) with coefficients in the complete field \(\Qp(y)\), since all iterations converge there.
+We show that the constructed profile has the given label.
+Each \(c_l\) is critical by \eqref{eq:normalform}.
+Suppose the centered input of the power \(l\) vanishes at \(c_{j'}\), \(j'\ne l\).
+By Lemma~\ref{le:leading}(1), on \(B_i\) with \(i\ne h_l\) that input has norm at least \(\beta_l\), so \(h_{j'}=h_l\).
+By \eqref{eq:chartshift} with \(t=c_{\pi(j')}\), the centered input of the power \(\pi(l)\) vanishes at \(c_{\pi(j')}\).
+Repeating, the incoming streams of \(c_l\) and \(c_{j'}\) agree, so \(c_l=c_{j'}\) as the common fixed point of the same contractions, a contradiction.
+So the orders are exactly \(n_l\).
+A further cyclic critical point would make some centered input vanish, and the same argument along its cycle identifies it with a mark.
+So the marks of the profile are exactly \(c_1,\ldots,c_M\), with the given cycles.
+The tie of the profile is the first event, which is the given tie by Lemma~\ref{le:autotests}(1) and the shell equality.
+Their ordered centered Koenigs coordinates are intrinsic up to scalars.
+Normalizing each intervening isometry to fix zero with derivative one successively fixes those scalar choices and determines the final factor \(y\) from \(U_F-1\).
+This construction is over the coefficient field of \(F\): the marks are unique fixed points of the prescribed contractions, the charts are limits over that field, and the scalar normalizations are read from the Taylor coefficients.
+Extraction places \(F\) over the coefficient field of \(f\).
+Thus \(y\) lies in the coefficient field of \(f\), which proves that this field equals \(\Qp(y)\), the totally ramified field of degree \(L\), and shows that different values of \(y\) produce different profiles.
+So the \(L\) profiles are distinct and conjugate under Galois, the profile has the given label, and \(L\) is its orbit size.
+
+Uniqueness.
+Let \(f'\) be any profile with the given label, with normal form \((I_l,y')\) and multiplier \(\mu'\).
+By Proposition~\ref{pr:labelnec}, \(|y'|=b_0\), and by Lemma~\ref{le:leading}(2) at the point \(y'\), \(\mu'\) lies in the open box.
+We claim that the update of Lemma~\ref{le:update} fixes \((I_l,\mu')\).
+First \(\lambda=S'(\alpha)=\mu'\).
+At the marked stage \((h_l,l)\) the carried input is \(P_l(\mathsf T_{h_l}(t))-P_l(c_l)\), which equals \(C_l(P_{\pi(l)}(t)-P_{\pi(l)}(c_{\pi(l)}))\) by \eqref{eq:chartshift}.
+So each new coordinate before a power is an affine function of the old one.
+Before the first power both are tangent to the identity at \(0\) and vanish there, so they agree.
+After equal centered powers, which map \(\mathbb D\) onto \(\mathbb D\), the next new and old isometries are affinely related on \(\mathbb D\), and both fix \(0\) with derivative \(1\), so they agree.
+For the last one use \(\phi_*=F/F'(\alpha)\) and \(F(\mathsf T_{k+1})=\mu'^{k+1}U_F\), which make the last coordinates affinely related.
+So \((I_l,\mu')\) is a fixed point in the open box, hence the fixed point of Lemma~\ref{le:update} specialized at \(y'\).
+Comparing constants in \eqref{eq:update} gives \(\Phi(y')=0\).
+So \(f'\) is one of the constructed profiles.
+
+(3) The normalized profiles are the level-one profiles of Theorem~\ref{th:strict} with \(m=1\), by Theorem~\ref{th:test}, that is, the zero-free label with \(m=1\), \(k=0\), \(j=1\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:countable}]
+(1) By Theorem~\ref{th:rows} every profile is determined by its label and a zero of a scalar equation with finitely many zeros.
+Labels are finite combinatorial data, so they are countable.
+There are infinitely many profiles outside the normalized class by Corollary~\ref{co:infinite}.
+
+(2) This is Theorem~\ref{th:rows}(2).
+
+(3) For \(p\mid D\) and odd \(p\), the word \((1)\) of order \(2\) has \(X_{1,1}=P\), \(x_1=P\), \(Y_1=1+2P\); the outer test at time \(1\) comes after the marked stage \((1,1)\), so it is a valid tie, at level \(v(D)\).
+For \(p=2\) use order \(3\), with \(Y_1=1+3P\).
+For \(p\nmid D\), the word \((1)\) of order \(p\) has \(Y_0=1\), \(X_{1,1}=1=x_1\), \(Y_1=p+1\), \(X_{2,1}=p+1\), and the inner test at time \(2\) has exponent \(p\).
+At level \(1\) this gives \(L=p(p-1)\), \(Q_F=b_0\,|p|\,b_0^{p-1}=\rho_1/p\), and \(s=\psi_D(b_0)=b_0\).
+In both cases \(c_1\) is a zero of \(U_F'\), so \(rc_1\) is a zero of \(F'\).
+\end{proof}
+
+We now define the quantities in Theorem~\ref{th:rowdata}.
+The number \(t_*\) is that of Lemma~\ref{le:autotests}(3).
+Starting from \(R\), multiply by \(|n_l|b_0^{X_{i,l}(n_l-1)}\) at each unmarked inner stage with \(i<h_l\), by \(|n_l|\beta_l^{n_l-1}\) at each unmarked inner stage with \(i>h_l\), by \(b_0|D|\) at each outer stage, and raise to the power \(n_l\) at each marked stage \((h_l,l)\), for all stages up to the outer stage of time \(k\).
+Before raising at \((h_l,l)\), record the current value as \(C_l^*\).
+Let \(\Lambda^*\) be the final value.
+Put \(v_l=1\) if \(h_l>0\), and \(v_l=C^*_lv_{\pi(l)}\) if \(h_l=0\); this recursion terminates because the constant word \(0\) is excluded.
+
+\begin{proof}[Proof of Theorem~\ref{th:rowdata}]
+(1) The first three invariants follow from \(Q=Q_F^m\) and from \(\|U_F^n-1\|=\prod_{\xi^n=1}\|U_F-\xi\|=\psi_n(b_0)\), since \(U_F-1\) has zero constant term.
+The carried scalar in the proof of Lemma~\ref{le:update} has norm \(\Lambda^*\) at the end, and \(|C_l|=C_l^*\) in \eqref{eq:chartshift}, because the derivatives used are those of Lemma~\ref{le:stages} on \(B_i\).
+The image \(S^{k+1}(\mathbb D)\) is the disc of radius \(t_*\) about \(\alpha\), since \(\mathbb D\) is the disc of radius \(1=\varepsilon_0\) about \(\alpha\) and Lemma~\ref{le:stages} computes the images of reference discs exactly.
+On it \(\phi_*\) is a similarity, so \(\phi_*(\mathbb D)=\mu^{-k-1}\phi_*(S^{k+1}(\mathbb D))\) is the disc of radius \(t_*Q_F^{-k-1}\) about \(0\).
+With \(\phi_*(0)=\mu^{-k-1}\Lambda/y\) this gives \(\|F\|=b_0t_*/\Lambda^*\), and \(\|f\|=\|F\|^m\).
+The chain rule in \eqref{eq:normalform} at \(t=0\) gives \(|U_F'(0)|=b_0\prod_l|n_l||P_l(0)-P_l(c_l)|^{n_l-1}\).
+For \(h_l>0\) the distance is \(z_{0,l}=1\), and for \(h_l=0\) it is \(C_l^*v_{\pi(l)}\) by \eqref{eq:chartshift} at \(t=0\).
+Then \(|f'(0)|=|m||U_F'(0)|/R\).
+
+For the radius, let \(\mathcal N\ge2\); the case \(\mathcal N=1\) is Theorem~\ref{th:zerofree}.
+Put \(T_0=b_0^{-D/(\mathcal N D-1)}\).
+By Lemma~\ref{le:autotests}(2), \(Q_F\le b_0/p\) and \(b_0\ge\rho_1\), so
+\[
+ \frac R{Q_F}T_0^{\mathcal N}\le p^{1-D}\,b_0^{\,D-1-D\mathcal N/(D\mathcal N-1)}<1 .
+\]
+For \(D\ge3\) the exponent of \(b_0\) is positive.
+For \(D=2\) it is \(-1/(2\mathcal N-1)\), and the bound is at most \(p^{-1+1/((p-1)(2\mathcal N-1))}<1\).
+Run the normalization of Lemma~\ref{le:update} with inputs \(x\) of norm up to \(T_0^{\mathcal N}\).
+Every map is then applied to increments of norm at most \(RT_0^{\mathcal N}<Q_F\), and all its error bounds hold with \(RT_0^{\mathcal N}\) in place of \(R\), with relative errors less than \(1\).
+So the new isometries extend analytically to the disc of radius \(T_0^{\mathcal N}\) with strictly dominant linear terms, and at the fixed point they are the old ones.
+On \(|t|\le T_0\), the centered coordinates \(P_l-P_l(c_l)\) then have strictly dominant leading monomial, since the constants \(P_l(c_l)\) have norm at most \(1\).
+By induction \(\|P_{M+1}\|_{T_0}=T_0^{\mathcal N}\), and \(\|U_F-1\|_{T_0}=b_0T_0^{\mathcal N}=T_0^{1/D}>1\).
+Then \(\|U-1\|_{T_0}=T_0^{m/D}=T_0^{1/d}\), which is the crossing of Theorem~\ref{th:tables}(1).
+So \(T=T_0\).
+
+(2) Since \(\phi_*\) is a similarity on \(S^{k+1}(\mathbb D)\), \(\deg F\) is the product of the degrees of the stage maps on the reference discs about the images of \(\alpha\), from radius \(1\) at time \(0\) through time \(k\).
+The isometries have degree one.
+For \(i\le h_l\) the reference disc of the power \(l\) has radius \(z_{i,l}\ge\beta_l\), so it contains the center, and the degree is \(n_l\).
+For \(i>h_l\) the disc misses the center, and its degree is the number of \(n_l\)-th roots of unity \(\xi\) with \(|\xi-1|\le z_{i,l}/\beta_l\), a power of \(p\).
+Each outer power acts on a disc of radius less than \(1\) about a unit, and its degree is likewise a power of \(p\).
+At the tie the closed disc contains the roots of order \(p^j\), so the degree there is at least \(p\).
+So \(\deg F=p^{\eta_{\rm deg}}\prod_ln_l^{h_l+1}\) with \(\eta_{\rm deg}\ge1\), and \(\deg f=m\deg F\) since reduction is multiplicative.
+The power at the tie has exponent divisible by \(p\).
+If \(M\ge1\), some cycle has \(\sum_l(h_l+1)\ge2\) over its marks, since its word is not the constant word \(0\), so \(\prod_ln_l^{h_l+1}\ge4\).
+If moreover \(p\nmid D\), the tie is at an inner power with \(p\mid n_l\), and its cycle contributes at least \(p^2\).
+\end{proof}
+
+\begin{example}\label{ex:ternary}
+Let \(p=d=3\), \(m=1\), so \(D=3\), and take the word \((1)\) of order \(2\) with the outer tie at time \(1\) and level \(1\).
+Then \(a=7\), \(L=14\), \(b_0=3^{-1/14}\), \(x_1=3\), and \(v(Q_F)=1+4/14=9/7\).
+The stage computation gives \(t_*=b_0^{21}\) and \(\Lambda^*=b_0^{153}\), so \(\|f\|=3^{131/14}\), and \(\deg f=36\).
+By Theorem~\ref{th:rows} there are exactly \(14\) profiles with this label for each sign.
+\end{example}
+
+\subsection{Finite decisions}\label{su:rowdecide}
+
+\begin{proof}[Proof of Theorem~\ref{th:rowdecide}(1)]
+Let \(f\) have data \(\nu\).
+Since \(Q_F\le s\) by Lemma~\ref{le:returns}(5), the index satisfies \(m\le w(Q)/w(s)\), where \(w(x)=-\log_px\).
+For each such \(m\), \(b_0\) is determined by \(\psi_m(b_0)=\varrho\), because \(\psi_m\) is strictly increasing, and we check \(\psi_D(b_0)=s\).
+By Theorem~\ref{th:rowdata}(1), \(\mathcal N=\prod n_l\) is determined by \(T\) and \(b_0\).
+So there are at most \(\log_2\mathcal N\) marks, each with order at most \(\mathcal N\).
+Each letter satisfies \(Q_F\le\beta_l\le\varepsilon_{h_l}\le s^{h_l}\), and at the tie \(\rho_1Q_F\le s^k\), since the test value is at most \(\varepsilon_k/\beta_l\) or \(b_0\varepsilon_k\).
+So \(h_l\) and \(k\) are bounded, and \(Q_F=Q^{1/m}\) is known.
+The labels compatible with these bounds are finitely many.
+For each one compute \(L\) and the data of Theorem~\ref{th:rowdata}, which are rational powers of \(p\), and compare with \(\nu\).
+By Theorem~\ref{th:rows} the profiles with data \(\nu\) are the orbits of the matching labels, of sizes \(L\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rowdecide}(2)]
+For each matching label the profiles are computable to any precision.
+Over a finite extension containing \(\beta_0\), the centers, the isometries, \(\mu\), \(\phi_*\) and \(\Lambda\) are limits of contractions with the explicit factors \(\max(b_0,R)\), \(s\), \(R/Q_F\) and \(\gamma\) of Lemmas~\ref{le:centers} and~\ref{le:update}, with all divisions by elements of known leading monomial.
+Laurent polynomials are dense in \(\mathcal L\), so \(\Phi\) and its derivatives are computable to any Gauss precision, and after normalization its Taylor coefficients about points of the circle are integral.
+For a simple zero, the Newton map \(z\mapsto z-\Phi(z)/\Phi'(z_0)\) on a ball of radius \(\rho'<|\Phi'(z_0)|\) about \(z_0\) contracts with factor \(\rho'/|\Phi'(z_0)|\), and it maps the ball into itself if \(|\Phi(z_0)|<\rho'|\Phi'(z_0)|\).
+These are strict inequalities, decided at finite precision.
+Run them over balls with algebraic centers and increasing precision until \(L\) disjoint certified balls are found; this terminates because all \(L\) zeros are simple.
+To decide which zeros give coefficients in \(K'\), convert each certified ball in \(z\) to the corresponding ball in \(y=\beta_0z\).
+Take a finite normal field over \(K'\) containing \(\beta_0\) and the algebraic centers of the certified balls.
+Each unique zero \(y\) lies in that field by the Newton contraction with the certified center.
+Refine the \(y\)-balls and compare their Galois images with the certified balls until each image lies in a unique one of them.
+Keep exactly those fixed by the entire Galois group.
+This conversion is necessary because Galois can move \(\beta_0\).
+By Theorem~\ref{th:rows}(2) and Theorem~\ref{th:extract}, a profile has coefficients in \(K'\) exactly when its zero \(y\) lies in \(K'\).
+For the retained zeros compute the prefixes \((q,c_1,\ldots,c_n)\) of \(f=F^m\) to precision \(p^{-\ell}\), and list the balls of radius \(p^{-\ell}\) containing them.
+This is \(\mathcal E_\ell(K',\nu)\).
+Each set in the decreasing sequence of Theorem~\ref{th:tables}(3) contains \(\mathcal E_\ell(K',\nu)\), so the sequence has reached its eventual value as soon as it equals the computed set.
+Distinct profiles have distinct prefixes by Theorem~\ref{th:tables}(2), so beyond a computable depth the finitely many prefixes lie in distinct balls, and each occupied ball has a single occupied ball of the next depth.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:rowtest}]
+By Theorem~\ref{th:tables}(1), \(|c_i|(RT)^i\le T^{1/d}\), so
+\[
+ |c_ir^i|\le\min\big(MR^i,T^{1/d-i}\big),
+\]
+and both bounds decrease for \(i\ge2\).
+The hypothesis gives \(|c_1r|=JR>|c_ir^i|\ge|ic_ir^i|\) for every \(i\ge2\).
+So \(U'\) has strictly dominant constant term and no zero on \(\mathbb D\), by Lemma~\ref{le:units}.
+Since \(U=U_F^m\) with \(U_F\) a unit, \(U_F'\) has no zero, and neither has \(F'\), by the argument in the proof of Theorem~\ref{th:rows}(1).
+\end{proof}
+
+\begin{proof}[Verification of Example~\ref{ex:rowtest}]
+For \(L=3\) the zero-free label \(m=1\), \(k=1\), \(j=1\) at \(D=2\) gives \(Y_0=1\), \(Y_1=3\), \(t_*=\psi_2(1/2)=1/4\) and \(\Lambda^*=R(b/2)^2=b^4/16\), so \(\|f\|=b\,t_*/\Lambda^*=4/b^3=2^3\).
+For \(L=7\), with \(k=2\), \(Y_2=7\), \(\Lambda^*=R(b/2)^3=b^5/32\) and \(\|f\|=8/b^4=2^{25/7}\).
+In both cases \(J=b/R\) and \(T=b^{-2}\).
+For the normalized order-eight profile, \(b_0=1/2\), \(Q_F=1/16\), \(R=2^{-32}\), \(t_*=\psi_8(1/2)=1/16\) and \(\Lambda^*=R/16\), so \(\|F\|=2^{31}\) and \(\|F^4\|=2^{124}\); also \(J=2^{29}\) and \(T=2^{8/7}\).
+\end{proof}
+
+\subsection{Addresses and the scale valuation}\label{su:membership}
+
+\begin{proof}[Proof of Theorem~\ref{th:membership}(1)]
+Disjointness is Lemma~\ref{le:returns}(2).
+A mark \(c\) lies in the cylinder of every initial segment of its incoming stream, by following its cycle backwards, and in no other cylinder of the same length, by disjointness.
+Let \(z\) be a critical point that is not a mark.
+If \(z\in\mathsf T_i(x)\), then \(x\) is critical by Lemma~\ref{le:critgraph}(1), so the words of cylinders containing \(z\) correspond to walks ending at \(z\) in the critical graph.
+A walk terminating at a nonmark cannot contain a repeated vertex, since it would then meet a cycle, and a cycle vertex has no other critical successor.
+Its length is at most \(\#\mathcal C-1\).
+By disjointness, for each length there is at most one cylinder containing \(z\), and the words of these cylinders are initial segments of each other.
+The longest one is the required word.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:membership}(2)]
+Take the word \((h)\) of order \(3\), \(h\ge1\), with \(D=2\).
+The outer power is tame, so the stages give \(X_{i+1,1}=3X_{i,1}+1\) for \(i<h\), hence \(x_1=(3^h-1)/2\), and \(X_{h+1,1}=3x_1+1\).
+The first test is the inner stage at time \(h+1\), with exponent \(X_{h+1,1}-x_1=3^h\), and it comes after the marked stage.
+At level \(1\) this gives \(L=2\cdot3^h\).
+By Lemma~\ref{le:autotests}(2), \(v(Q_F)=v(3)+(1+2x_1)/L=1+3^h/(2\cdot3^h)=3/2\).
+Theorem~\ref{th:rows} gives one orbit of \(L\) profiles.
+They are not normalized, since \(s=\psi_2(b_0)=b_0>|q|\).
+The mark \(c\) satisfies \(c=\mathsf T_h(c)\), so it lies in \(\mathsf T_h(\mathbb D)\) and in no other \(\mathsf T_i(\mathbb D)\) by Lemma~\ref{le:returns}(1).
+\end{proof}
+
+The proof of Theorem~\ref{th:membership}(3) occupies the rest of the section.
+By Theorem~\ref{th:rows}, a value \(V\) occurs exactly when some label other than the normalized one has \(m(E+A/L)=V\), with the notation of Lemma~\ref{le:autotests}(2).
+A label with \(M\ge1\) never gives a normalized profile.
+Indeed some letter is positive, so \(k\ge1\), and the outer test at time \(0\) is not the tie.
+If \(p\mid D\), then \(b_0>\rho_{v(D)}\) by Lemma~\ref{le:autotests}(1), so \(s=b_0^{P_D}\); moreover \(L\ge P_D\varphi(p)\) since the increment after the outer stage of time \(0\) is \(P_D\), so \(v(s)\le1/(p-1)<v(q)\).
+If \(p\nmid D\), then \(s=b_0\).
+In both cases \(s>|q|\), and Theorem~\ref{th:test} applies.
+
+\subsubsection*{An identity for the scale valuation}
+
+Fix a label, and use the increments \(I_\varsigma\) of the proof of Lemma~\ref{le:autotests}.
+Call a power \emph{wild} if its exponent is divisible by \(p\), and call a visit of an inner power \(l\) at time \(i\) \emph{active} if \(i\le h_l\) and \emph{inactive} otherwise; outer visits are inactive.
+Let \(I\) be the increment at the tie, and \(a\) its test exponent.
+Since the multipliers are \(n_l\) at active visits, \(P_{n_l}\) at inactive ones and \(P_D\) at outer ones, telescoping gives
+\[
+ I=1+\sum_{\text{active}}(n_l-1)I_\varsigma+\sum_{\text{inactive wild}}(P_\varsigma-1)I_\varsigma ,
+\]
+over the stages before the tie, where \(P_\varsigma\) is the \(p\)-part of the exponent of the power at \(\varsigma\).
+The active visits of \(l\) contribute \((n_l-1)x_l\), so the first two terms add up to \(A\).
+Also \(a=I+\sum I_\varsigma\) over the earlier inactive visits of the tie power.
+Put \(c=(V/m-E)\varphi(p^j)\).
+Then \(V=m(E+A/L)\) with \(L=a\varphi(p^j)\) is equivalent to \(A=ca\), and to
+\begin{equation}\label{eq:valid}
+ 1=c+\sum_\varsigma\big(P_\varsigma-1+c\,\mathbf 1_{\varsigma\ \text{at the tie power}}\big)\frac{I_\varsigma}I ,
+\end{equation}
+where the sum runs over the inactive visits of wild powers before the tie.
+
+An earlier visit of a wild power and the next visit of any wild power are separated by multipliers whose product is an integer at least the \(p\)-part of the first power.
+This gives the following finite description of a label.
+Read the visits of wild powers backwards from the tie, through the cyclic order of the wild powers in a lap, and stop at the earliest inactive visit of a wild power.
+For each visit \(\varsigma\) record the integer \(r_\varsigma\), the increment at the next visit of a wild power divided by \(I_\varsigma\), and the \emph{digit} \(b_\varsigma\), which is the coefficient of \(I_\varsigma/I\) in \eqref{eq:valid} if \(\varsigma\) is inactive and \(0\) if it is active.
+We call the resulting finite sequence the \emph{record} of the label.
+The ratio \(r_\varsigma\) is the multiplier of \(\varsigma\) times the multipliers of the active tame visits before the next wild visit, so \(r_\varsigma\ge P_\varsigma\ge p\).
+Along successive backward visits of the same wild power, the ratios do not decrease and the digits do not increase, because the set of active visits only grows backwards and \(n_l\) is a multiple of \(P_{n_l}\).
+By \eqref{eq:valid}, the residuals \(y_0=1-c\) and \(y_\nu=r_\nu y_{\nu-1}-b_\nu\) along the record end with \(y=0\), at a positive digit unless the record is empty, in which case \(c=1\).
+
+\subsubsection*{The search}
+
+Enumerate \(m<V\), \(1\le E<V/m\), an ordered list of wild powers with positive valuations \(e_i\) summing to \(E\), appending the outer power with \(e=v(D)\) at the end of the list exactly when \(p\mid D\), a tie power and a level \(j\le e\) there.
+This is finite, since \(V/m=E+A/L>1\).
+For each choice put \(c=(V/m-E)\varphi(p^j)\) and \(C_0=\max_i(p^{e_i}-1+c)\), and search the records by a tree.
+A node is a partial record with residual \(y\).
+At a node with \(y=0\), accept and stop if the last digit is positive, or if the record is empty and \(c=1\); otherwise discard the node.
+Discard nodes with \(y<0\).
+At a node with \(y>0\), the next residual of any realization lies in \([0,C_0/(p-1)]\), since every later digit is at most \(C_0\) and the ratios are at least \(p\).
+Thus try only integers \(r\) from the \(p\)-part of the current wild power up to \((C_0+C_0/(p-1))/y\), and take the digit to be \(0\) or the inactive digit of that power.
+At each power require the new ratio to be at least its previous ratio and the new digit to be at most its previous digit, when a previous entry at that power exists.
+Also discard the node if \(y\) is at least the sum obtained by repeating, for each wild power, its most recent ratio and digit forever in the backward order (with \(p^{e_i}\) and the inactive digit for powers not yet seen), divided successively by the products of the ratios.
+This periodic sum is an exact rational number, and by the monotonicity above it bounds every continuation strictly, because a positive digit in it recurs.
+
+The tree is finite.
+All residuals have denominators dividing that of \(c\), so positive residuals are bounded below, and the ratios are bounded uniformly.
+On an infinite branch each wild power would eventually keep a constant ratio and digit, by monotonicity and boundedness.
+From then on, iterating the residual equation expresses the residual as the partial sum of the periodic digits divided by the successive products of the ratios, plus a remainder bounded by \(C_0/(p-1)\) divided by the last product.
+The remainder tends to zero, so the residual equals the periodic sum, which the pruning excludes.
+
+\subsubsection*{Realizing a record}
+
+It remains to decide whether an accepted record comes from a label.
+Call a choice made at the start of the search a \emph{setting}.
+It consists of the index \(m\), the number \(E\), the list of wild powers in the order of a lap with their valuations, the tie power and the level \(j\).
+A label \emph{realizes} a setting and a record if its index is \(m\), its wild powers in the order of a lap are the listed ones with the listed valuations, its tie lies at the tie power with level \(j\), and its record is the given one.
+
+In this part we number the entries of a record chronologically.
+Let a label realize a setting and a record with \(\nu_*\) entries.
+Let \(\varsigma_0<\varsigma_1<\cdots<\varsigma_{\nu_*}\) be the visits of wild powers from the earliest inactive one up to the tie.
+For \(0\le\nu<\nu_*\) the entry of \(\varsigma_\nu\) is the ratio \(r_\nu=I_{\varsigma_{\nu+1}}/I_{\varsigma_\nu}\) and the digit \(b_\nu\).
+The visit \(\varsigma_{\nu_*}\) lies at the tie power, and, read from \(\varsigma_0\) to \(\varsigma_{\nu_*}\), the visits follow the cyclic order of the list in the forward direction.
+Counting backwards from the tie power therefore determines the power of every \(\varsigma_\nu\) from the setting and \(\nu_*\).
+Let \(\mathcal J\) be the set of stages \(\varsigma\) with \(\varsigma_0\le\varsigma<\varsigma_{\nu_*}\), and let \(\mathcal J_\nu\) be the set of stages with \(\varsigma_\nu\le\varsigma<\varsigma_{\nu+1}\).
+As in the proof of Lemma~\ref{le:autotests}, the multiplier \(\mu_\varsigma\) of a stage is \(n_l\) at an active visit of an inner power \(l\), \(P_{n_l}\) at an inactive one, and \(P_D\) at an outer stage.
+A mark is \emph{visible} if one of its visits in \(\mathcal J\) is active.
+
+\begin{lemma}\label{le:recordbounds}
+Let a label realize a setting and a record with \(\nu_*\) entries, and let \((k,l_*)\) be its tie.
+\begin{enumerate}
+\item Every letter is at most \(k\).
+If the outer power is wild, then \(\varsigma_0=(0,M+1)\), and \(k\) is determined by the setting and \(\nu_*\).
+\item Let the outer power be tame, and let \(H\) be the least letter of a wild mark.
+Then \(\varsigma_0=(H+1,l_0)\), where \(l_0\) is the first wild mark of letter \(H\) in the order of a lap.
+The setting and \(\nu_*\) determine which listed power is \(l_0\), and they determine \(k-H\).
+Every wild letter lies in \([H,k]\).
+\item For \(0\le\nu<\nu_*\), \(r_\nu=\prod_{\varsigma\in\mathcal J_\nu}\mu_\varsigma\).
+Every stage of \(\mathcal J\) other than \(\varsigma_0,\ldots,\varsigma_{\nu_*-1}\) is a visit of a tame power.
+Its multiplier is \(n_l\) if it is an active visit of an inner power \(l\), and \(1\) otherwise.
+\item The number of visible marks is at most \(\sum_\nu\lfloor\log_2r_\nu\rfloor\), and the order of every visible mark divides some \(r_\nu\).
+If the record is empty, no mark is visible.
+\item A visible mark has letter at least \(1\) if the outer power is wild, and at least \(H+1\) if it is tame.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The stages that carry increments are the stages from \((0,M+1)\) on.
+An inner visit at time \(0\) is active, and an outer visit is inactive.
+The tie comes after every marked stage \((h_l,l)\), so \(h_l\le k\) for every \(l\).
+In every lap the wild powers are visited once each, in the order of the list.
+
+(1) If the outer power is wild, the stage \((0,M+1)\) is an inactive visit of a wild power, and no earlier stage carries an increment.
+So \(\varsigma_0=(0,M+1)\).
+After it the wild visits run through the list lap by lap.
+So the time of \(\varsigma_{\nu_*}\) is determined by \(\nu_*\) and the length of the list.
+
+(2) A visit of a wild mark \(l\) at time \(i\ge1\) is inactive exactly when \(i>h_l\).
+Since \(h_l\ge H\) for every wild mark, no wild visit before time \(H+1\) is inactive.
+At time \(H+1\) the inactive wild visits are those of the wild marks of letter \(H\), and the first of them is \((H+1,l_0)\).
+The visit \(\varsigma_0\) lies \(\nu_*\) steps before the tie power in the cyclic order of the list, and this determines the power \(l_0\).
+The number of laps from \(\varsigma_0\) to \(\varsigma_{\nu_*}\) is then determined, and it equals \(k-H-1\).
+Wild letters are at least \(H\) by the definition of \(H\), and at most \(k\) by the first paragraph.
+
+(3) Consecutive stages satisfy \(I_{\varsigma'}=\mu_\varsigma I_\varsigma\), by the proof of Lemma~\ref{le:autotests}.
+Multiplying over the stages of \(\mathcal J_\nu\) gives the product formula.
+The visits \(\varsigma_0,\ldots,\varsigma_{\nu_*-1}\) are all the wild visits in \(\mathcal J\).
+For a tame power the \(p\)-part of the exponent is \(1\).
+So an inactive visit of a tame inner power has multiplier \(1\), and so has an outer stage when the outer power is tame.
+
+(4) The multipliers are positive integers, and an active visit in \(\mathcal J_\nu\) contributes a factor \(n_l\ge2\) to \(r_\nu\).
+So \(\mathcal J_\nu\) contains at most \(\lfloor\log_2r_\nu\rfloor\) active visits.
+A visible mark has an active visit in \(\mathcal J\), and distinct marks have distinct visits, which gives the bound.
+The order \(n_l\) of a visible mark divides the ratio \(r_\nu\) of a block \(\mathcal J_\nu\) that contains one of its active visits.
+If the record is empty, then \(\nu_*=0\) and \(\mathcal J\) is empty.
+
+(5) By (1) and (2), the inner visits in \(\mathcal J\) are at times at least \(1\) if the outer power is wild, and at least \(H+1\) if it is tame.
+An active visit of \(l\) at time \(i\) has \(i\le h_l\).
+\end{proof}
+
+The next lemma bounds the orders of the wild cycles and removes the tame cycles that the record does not see.
+
+\begin{lemma}\label{le:recordreduce}
+Let a label \(\Lambda\) realize a setting and a record.
+Replace the order of every wild cycle without a visible mark by the \(p\)-part of that order, and delete every tame cycle without a visible mark.
+The result \(\Lambda^\circ\) is a label that realizes the same setting and record.
+Its visible marks are those of \(\Lambda\), with the same letters, orders and visits.
+Every tame cycle of \(\Lambda^\circ\) has a visible mark.
+A wild cycle of \(\Lambda^\circ\) has order at most \(\max_\nu r_\nu\) if it has a visible mark, and order \(p^e\le p^E\) otherwise, where \(e\) is its listed valuation.
+If \(\Lambda\) is not the normalized label, neither is \(\Lambda^\circ\).
+\end{lemma}
+
+\begin{proof}
+The words of \(\Lambda^\circ\) are words of \(\Lambda\).
+So they are primitive, no two of them are rotations of each other, and none is the constant word \(0\).
+The new orders are powers of \(p\) with positive exponent, hence at least \(2\).
+So \(\Lambda^\circ\) carries a decorated list.
+Its outgoing streams are those of \(\Lambda\), so the remaining marks keep their relative order in a lap.
+A wild cycle keeps the valuation of its order, and the remaining tame cycles are unchanged.
+So the wild powers of \(\Lambda^\circ\), in the order of a lap and with their valuations, are the listed ones.
+The letters are unchanged.
+So every remaining visit keeps its status, and every remaining marked stage keeps its place relative to the tie.
+The tie is therefore still a test stage after every marked stage, at the tie power and with level \(j\).
+Hence \(\Lambda^\circ\) is a label with the given setting.
+
+The arguments of Lemma~\ref{le:recordbounds}(1)--(2) apply to every label, and show that \(\varsigma_0\) depends only on the letters of the wild marks.
+So the visits \(\varsigma_\nu\) are the same for \(\Lambda\) and \(\Lambda^\circ\), and they keep their statuses.
+Their digits depend only on the status, the valuation and the tie power, so they are unchanged.
+By Lemma~\ref{le:recordbounds}(3), a multiplier in \(\mathcal J\) could change only at an active visit of a wild cycle without a visible mark, or at a visit of a deleted tame cycle with multiplier different from \(1\).
+Neither occurs, because these cycles have no active visit in \(\mathcal J\).
+So every ratio is unchanged, and the record of \(\Lambda^\circ\) is the given one.
+The visible marks are untouched.
+A wild cycle with a visible mark has order at most \(\max_\nu r_\nu\) by Lemma~\ref{le:recordbounds}(4).
+
+The normalized label is the zero-free label with \(m=1\), \(k=0\) and \(j=1\), by Theorem~\ref{th:rows}(3).
+The labels \(\Lambda\) and \(\Lambda^\circ\) have the same index, tie time and level.
+If \(\Lambda^\circ\) is normalized, the tie time is \(0\), and every letter of \(\Lambda\) is \(0\) by Lemma~\ref{le:recordbounds}(1).
+Since the constant word \(0\) is excluded, \(\Lambda\) has no marks, and then \(\Lambda=\Lambda^\circ\).
+\end{proof}
+
+The remaining data of a label are its wild cycles and its tame cycles with a visible mark.
+We first isolate the wild part.
+
+\begin{definition}\label{de:skeleton}
+Fix a setting and an accepted record with \(\nu_*\) entries.
+A \emph{skeleton} is a finite set of primitive cyclic words, no two of which are rotations of each other and none equal to the constant word \(0\), each with an order divisible by \(p\), subject to one condition.
+Order the positions of the words by their outgoing streams, and append the outer power if \(p\mid D\).
+Then the valuations of the exponents of these powers, in this order, must be the listed valuations.
+The positions are the \emph{wild marks}.
+\end{definition}
+
+For a skeleton, enumerate its wild visits starting with the first inactive one, and denote the first \(\nu_*+1\) of these by \(\varsigma_0<\cdots<\varsigma_{\nu_*}\).
+Compute their stages, statuses and multipliers as for a label, and form \(\mathcal J\) and \(\mathcal J_\nu\) from these visits.
+The visit \(\varsigma_{\nu_*}\) is the candidate tie, whose power, time and test conditions are checked in Proposition~\ref{pr:realize}.
+Let \(\mathsf W_1<\cdots<\mathsf W_{M_{\rm w}}\) be the outgoing streams of the wild marks, in the lexicographic order of sequences of nonnegative integers.
+For \(0\le g\le M_{\rm w}\) the \emph{gap} \(\mathsf G_g\) is the set of sequences \(\mathsf X\) with \(\mathsf W_g<\mathsf X<\mathsf W_{g+1}\), where the conditions involving \(\mathsf W_0\) and \(\mathsf W_{M_{\rm w}+1}\) are omitted.
+For a gap \(\mathsf G_g\) and a time \(i\), the \emph{tame stage} \((i,\mathsf G_g)\) is placed in the lap of time \(i\) after the stages of the first \(g\) wild marks and before the stages of the other wild marks and the outer stage.
+An \emph{edge} is a pair \(\mathsf e=(\mathsf G,h)\) of a gap and a letter.
+For \(0\le\nu<\nu_*\) let \(\mathsf a_\nu(\mathsf e)\) be the number of times \(i\) with \(1\le i\le h\) such that \((i,\mathsf G)\in\mathcal J_\nu\).
+The edge is \emph{visible} if some \(\mathsf a_\nu(\mathsf e)\) is positive, and \emph{admissible} if the tame stage \((h,\mathsf G)\) precedes \(\varsigma_{\nu_*}\).
+A visible edge has \(h\ge1\).
+
+Let a label realize the setting and the record.
+Its wild cycles with their orders form a skeleton, the \emph{skeleton of the label}, and the visits \(\varsigma_\nu\) of the label are those of its skeleton.
+A tame mark with letter \(h\) whose outgoing stream lies in \(\mathsf G\) has the \emph{edge} \((\mathsf G,h)\).
+Its visits are placed in each lap as the tame stages \((i,\mathsf G)\).
+So \(\mathsf a_\nu\) of its edge is the number of its active visits in \(\mathcal J_\nu\), the mark is visible exactly when its edge is visible, and its marked stage precedes the tie exactly when its edge is admissible.
+By Lemma~\ref{le:recordbounds}(3),
+\begin{equation}\label{eq:ratioproduct}
+ r_\nu=\mu_{\varsigma_\nu}\prod_{\text{tame marks}}n_l^{\,\mathsf a_\nu(\mathsf e_l)},
+\end{equation}
+where \(\mathsf e_l\) is the edge of the tame mark \(l\), and only visible tame marks contribute.
+
+\begin{lemma}\label{le:translate}
+Let the outer power be tame, and let \(\Lambda\) realize a setting and a record, with every tame cycle containing a visible mark.
+Let \(H\) be the least letter of a wild mark, and let \((k,l_*)\) be the tie.
+Put \(\vartheta(h)=h-H+1\) for \(h\ge H\) and \(\vartheta(h)=0\) for \(h<H\), and apply \(\vartheta\) letterwise to words and streams.
+Write \(\mathsf X_l\) for the outgoing stream of a mark \(l\).
+\begin{enumerate}
+\item For every mark \(l\) and every wild mark \(w\ne l\), \(\vartheta\mathsf X_l<\vartheta\mathsf X_w\) exactly when \(\mathsf X_l<\mathsf X_w\), and \(\vartheta\mathsf X_l\ne\vartheta\mathsf X_w\).
+\item The translated wild cycles, with the same orders, form a skeleton, and its wild marks come in the same order as in \(\Lambda\).
+Its least letter is \(1\), its first inactive wild visit is \((2,l_0)\), and its visit \(\varsigma_{\nu_*}\) is \((k-H+1,l_*)\).
+This is a test stage that comes after every marked stage of a wild mark.
+\item The shift \((i,l)\mapsto(i-H+1,l)\) carries the visits \(\varsigma_\nu\) of \(\Lambda\) to those of the translated skeleton, and it preserves their statuses and multipliers.
+\item Let a tame mark of \(\Lambda\) have letter \(h\) and outgoing stream in the gap \(\mathsf G\).
+Then its translated stream lies in the gap of the same index of the translated skeleton.
+The translated edge \((\mathsf G,\vartheta(h))\) is admissible, and its numbers \(\mathsf a_\nu\) are the numbers of active visits of the mark in the blocks \(\mathcal J_\nu\) of \(\Lambda\).
+\item The translated words of the tame cycles with no letter below \(H\) are primitive.
+No two of them are rotations of each other, and none is a rotation of a translated wild word.
+Every translated tame word has a letter at least \(2\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The letters of a wild stream are at least \(H\), and \(\vartheta\) is strictly increasing on \([H,\infty)\).
+If \(\mathsf X_l\ne\mathsf X_w\), let \(\iota\) be the first index at which they differ.
+The earlier letters agree and remain equal after translation.
+If the letter of \(\mathsf X_l\) at \(\iota\) is at least \(H\), translation preserves the strict comparison at \(\iota\).
+If it is less than \(H\), it is less than the letter of \(\mathsf X_w\), and its image \(0\) is less than the image of that letter, which is at least \(1\).
+So the translated streams first differ at \(\iota\), in the same direction.
+Distinct marks have distinct outgoing streams, so \(\mathsf X_l\ne\mathsf X_w\) always holds.
+
+(2) The letters of the wild words are at least \(H\), and \(\vartheta\) is injective there.
+So the translated wild words are primitive, no two are rotations of each other, and their letters are at least \(1\).
+The orders are unchanged, and by (1) applied to pairs of wild marks the order of the wild marks is unchanged.
+So the translated wild cycles form a skeleton.
+Its least letter is \(\vartheta(H)=1\).
+By the argument of Lemma~\ref{le:recordbounds}(2), its first inactive wild visit is at time \(2\), at the first wild mark of translated letter \(1\).
+The wild marks of translated letter \(1\) are those of letter \(H\), in the same order, so this visit is \((2,l_0)\).
+The wild visits of \(\Lambda\) from \((H+1,l_0)\) and those of the skeleton from \((2,l_0)\) run through the same list lap by lap.
+So the \(\nu_*\)-th of them is \((k-H+1,l_*)\).
+In \(\Lambda\) the tie is a test stage, so \(k>h_{l_*}\), and hence \(k-H+1>\vartheta(h_{l_*})\).
+For a wild mark \(w\) the marked stage \((h_w,w)\) precedes \((k,l_*)\), and since \(h_w\ge H\), the stage \((\vartheta(h_w),w)\) precedes \((k-H+1,l_*)\).
+
+(3) The visits \(\varsigma_\nu\) of \(\Lambda\) have times at least \(H+1\), and by (2) the shift carries them to the visits of the skeleton.
+For a wild mark \(w\) and \(i\ge H+1\), the visit at time \(i\) is inactive exactly when \(i>h_w\), that is, when \(i-H+1>\vartheta(h_w)\).
+The multiplier of a wild visit is the order of its cycle if the visit is active, and the \(p\)-part of that order if it is inactive.
+The outer power is tame, so no outer stage is a wild visit.
+
+(4) The first statement is (1).
+A visit \((i,l)\) of the mark at a time \(i\le H\) precedes \(\varsigma_0=(H+1,l_0)\) and is not in \(\mathcal J\).
+For \(i\ge H+1\), the comparisons of \((i,l)\) with the wild stages depend on the times and on the gap.
+They are preserved when all times are lowered by \(H-1\).
+Hence \((i,l)\in\mathcal J_\nu\) exactly when the tame stage \((i-H+1,\mathsf G)\) of the skeleton lies in its block \(\mathcal J_\nu\).
+If \(h\ge H\), the visit \((i,l)\) with \(i\ge H+1\) is active exactly when \(i-H+1\le\vartheta(h)\).
+The tame stage at time \(1\) precedes the first inactive visit \((2,l_0)\) of the skeleton.
+So the active visits of the mark in \(\mathcal J_\nu\) correspond to the times counted by \(\mathsf a_\nu(\mathsf G,\vartheta(h))\).
+If \(h<H\), the mark has no active visit at a time \(i\ge H+1\), and \(\mathsf a_\nu(\mathsf G,0)=0\).
+For admissibility, the marked stage \((h,l)\) precedes the tie in \(\Lambda\).
+If \(h\ge H\), lowering the times by \(H-1\) shows that \((\vartheta(h),\mathsf G)\) precedes \((k-H+1,l_*)\).
+If \(h<H\), the tame stage \((0,\mathsf G)\) precedes \((k-H+1,l_*)\), since \(k-H+1\ge2\).
+
+(5) On words with all letters at least \(H\), translation is a letterwise injection.
+It therefore preserves primitivity, and two such words are rotations of each other after translation exactly when they are before.
+The wild words have all letters at least \(H\).
+Every tame cycle has a visible mark, whose letter is at least \(H+1\) by Lemma~\ref{le:recordbounds}(5), and its translated letter is at least \(2\).
+\end{proof}
+
+The translation may change the increment at \(\varsigma_0\), since the stages before it change.
+It does not change the ratios, which by Lemma~\ref{le:recordbounds}(3) are products of multipliers in \(\mathcal J\).
+
+We now describe the tame cycles by walks between gaps.
+For a word \(u=(u_1,\ldots,u_\kappa)\), the \emph{cycle} of \(u\) has positions \(1,\ldots,\kappa\), read modulo \(\kappa\).
+The position \(\iota\) has letter \(u_\iota\) and predecessor \(\iota+1\).
+Its outgoing stream is \(\mathsf X_\iota=(u_{\iota-1},u_{\iota-2},\ldots)\), and its incoming stream is \(\mathsf Y_\iota=(u_\iota,u_{\iota+1},\ldots)\).
+Thus \(\mathsf X_{\iota+1}=u_\iota\mathsf X_\iota\), the sequence \(\mathsf X_\iota\) preceded by the letter \(u_\iota\).
+In the convention of Definition~\ref{de:stages}, where the predecessor of a position is the previous one, the cycle of \(u\) is the cyclic word \((u_\kappa,\ldots,u_1)\).
+Reversal preserves primitivity and the relation of being rotations of each other.
+For a cycle of marks \(c_1,\ldots,c_\kappa\) of a label, with \(c_{\iota+1}\) the predecessor of \(c_\iota\), take \(u_\iota\) to be the letter of \(c_\iota\).
+Then \(\mathsf X_\iota\) and \(\mathsf Y_\iota\) are the outgoing and incoming streams of \(c_\iota\), and \(u\) is the initial segment of length \(\kappa\) of the incoming stream of \(c_1\).
+For a skeleton let \(\mathcal Q\) be the set of words \(u\) such that \(uuu\cdots\) is the incoming stream of a wild mark.
+A wild mark whose cycle has length \(\kappa_w\) has incoming stream \(vvv\cdots\), where \(v\) is a word of length \(\kappa_w\) that is not a proper power.
+So \(\mathcal Q\) is the finite union of the sets \(\{v^n:n\ge1\}\) over the wild marks.
+
+\begin{definition}\label{de:gapgraph}
+The \emph{gap graph} of a skeleton has the gaps as vertices.
+For every admissible edge \(\mathsf e=(\mathsf G,h)\) it has an arrow labeled \(h\) from \(\mathsf G\) to the gap \(\mathsf e^+\) that contains \(h\mathsf X\) for every \(\mathsf X\in\mathsf G\), given by Lemma~\ref{le:gapgraph}(1).
+The arrow is visible or invisible with its edge.
+A \emph{cycle datum} \(\mathsf C\) is an order \(n\ge2\) prime to \(p\), together with admissible visible edges \(\mathsf e_1,\ldots,\mathsf e_{M_{\mathsf C}}\), \(M_{\mathsf C}\ge1\), in a cyclic order.
+Its \emph{language} \(\mathcal M(\mathsf C)\) is the set of strings \(\mathsf e_1\mathsf w_1\mathsf e_2\mathsf w_2\cdots\mathsf e_{M_{\mathsf C}}\mathsf w_{M_{\mathsf C}}\) of admissible edges with three properties.
+The string is a closed walk in the gap graph, every \(\mathsf w_i\) is a string of invisible edges, and the word of letters is not in \(\mathcal Q\).
+\end{definition}
+
+\begin{lemma}\label{le:gapgraph}
+Fix a skeleton.
+\begin{enumerate}
+\item For a gap \(\mathsf G\) and a letter \(h\), all sequences \(h\mathsf X\) with \(\mathsf X\in\mathsf G\) lie in one gap.
+In particular none of them is a wild stream.
+\item Let \(u\) be a word.
+Some outgoing stream \(\mathsf X_\iota\) of its cycle is a wild stream exactly when \(u\in\mathcal Q\).
+\item Let \(u\notin\mathcal Q\) be a word of length \(\kappa\), and let \((\mathsf V_\iota,u_\iota)\), \(1\le\iota\le\kappa\), be edges with \(\mathsf V_{\iota+1}=(\mathsf V_\iota,u_\iota)^+\) for all \(\iota\), where \(\mathsf V_{\kappa+1}=\mathsf V_1\).
+Then \(\mathsf X_\iota\in\mathsf V_\iota\) for every \(\iota\).
+\item Let a label with this skeleton realize the setting and the record.
+Let \(c_1,\ldots,c_\kappa\) be a tame cycle, with \(c_{\iota+1}\) the predecessor of \(c_\iota\).
+Then the edges of \(c_1,\ldots,c_\kappa\) form a closed walk in the gap graph, and its word \(u\) is not in \(\mathcal Q\).
+If \(c_1\) is visible, the walk lies in \(\mathcal M(\mathsf C)\), where \(\mathsf C\) is the order of the cycle with the edges of its visible marks in the order \(c_1,c_2,\ldots\).
+\item Every language \(\mathcal M(\mathsf C)\) is regular over the finite alphabet of admissible edges.
+One can decide whether it is empty or finite, and list it when it is finite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let \(\mathsf X\in\mathsf G\), and compare \(h\mathsf X\) with a wild stream \(\mathsf W\).
+Let \(w\) be the wild mark with stream \(\mathsf W\), and \(w'\) its successor on its cycle, which is a wild mark.
+The outgoing stream of \(w\) is the letter of \(w'\) followed by the outgoing stream of \(w'\).
+If \(h\) differs from the letter of \(w'\), the comparison is decided by \(h\).
+If \(h\) equals it, \(h\mathsf X\) compares with \(\mathsf W\) as \(\mathsf X\) compares with the wild stream of \(w'\), and this is fixed by the gap \(\mathsf G\).
+In both cases the comparison is strict and depends only on \(\mathsf G\) and \(h\).
+
+(2) Extend the cycle of \(u\) to the two-sided periodic sequence \(s\) with \(s_n=u_{\iota+n}\), for a fixed position \(\iota\).
+Its terms of negative index form \(\mathsf X_\iota\), and its terms of nonnegative index form \(\mathsf Y_\iota\).
+A wild mark gives a two-sided periodic sequence in the same way.
+Two periodic two-sided sequences that agree at all negative indices agree everywhere, since \(s_n=s_{n-N}\) for a common multiple \(N\) of their periods.
+The same holds for nonnegative indices.
+So \(\mathsf X_\iota\) is the outgoing stream of a wild mark \(w\) exactly when \(\mathsf Y_\iota\) is its incoming stream.
+The incoming stream of the predecessor of a mark is the incoming stream of the mark without its first letter.
+The sequence \(\mathsf Y_1=\mathsf Y_{\kappa+1}=uuu\cdots\) is obtained from \(\mathsf Y_\iota\) by deleting its first \(\kappa+1-\iota\) letters, where \(\kappa\) is the length of \(u\).
+Hence, if \(\mathsf Y_\iota\) is the incoming stream of \(w\), then \(\mathsf Y_1\) is the incoming stream of a wild mark on the cycle of \(w\), and \(u\in\mathcal Q\).
+Conversely, if \(u\in\mathcal Q\), then \(\mathsf Y_1\) is an incoming stream of a wild mark, and \(\mathsf X_1\) is its outgoing stream.
+
+(3) By (2), no \(\mathsf X_\iota\) is a wild stream.
+Fix \(\iota\) and a wild mark \(w\) with stream \(\mathsf W\).
+We show that \(\mathsf X_\iota\) lies on the same side of \(\mathsf W\) as the gap \(\mathsf V_\iota\).
+We use induction on the index of the first letter at which \(\mathsf X_\iota\) and \(\mathsf W\) differ, over all pairs \((\iota,w)\).
+The first letter of \(\mathsf X_\iota=u_{\iota-1}\mathsf X_{\iota-1}\) is \(u_{\iota-1}\), and \(\mathsf V_\iota\) is the gap containing \(u_{\iota-1}\mathsf X\) for \(\mathsf X\in\mathsf V_{\iota-1}\).
+If they differ at the first letter, the side of \(\mathsf W\) is decided by comparing \(u_{\iota-1}\) with the first letter of \(\mathsf W\), for \(\mathsf X_\iota\) and for the gap alike.
+Otherwise \(u_{\iota-1}\) is the letter of the successor \(w'\) of \(w\), and \(\mathsf X_{\iota-1}\) first differs from the stream of \(w'\) one letter earlier.
+By induction \(\mathsf X_{\iota-1}\) lies on the same side of the stream of \(w'\) as \(\mathsf V_{\iota-1}\).
+By the proof of (1), \(\mathsf X_\iota\) and \(\mathsf V_\iota\) then lie on the same side of \(\mathsf W\).
+A sequence that is not a wild stream lies in the gap determined by its comparisons with all wild streams, so \(\mathsf X_\iota\in\mathsf V_\iota\).
+
+(4) Distinct marks have distinct outgoing streams, so no \(\mathsf X_\iota\) is a wild stream, and \(u\notin\mathcal Q\) by (2).
+The predecessor \(c_{\iota+1}\) has outgoing stream \(u_\iota\mathsf X_\iota\), which lies in \((\mathsf V_\iota,u_\iota)^+\) by (1), where \(\mathsf V_\iota\) is the gap of \(\mathsf X_\iota\).
+The marked stage of every mark precedes the tie, so every edge is admissible.
+The invisible marks give invisible edges, so the walk has the form required in \(\mathcal M(\mathsf C)\).
+
+(5) For gaps \(\mathsf G\) and \(\mathsf G'\), the strings of invisible admissible edges that form a walk from \(\mathsf G\) to \(\mathsf G'\) are accepted by the finite automaton whose states are the gaps.
+So they form a regular language.
+The closed walks of the form in Definition~\ref{de:gapgraph} are concatenations of the one-letter strings \(\mathsf e_i\) and of such walk languages between the target of \(\mathsf e_i\) and the source of \(\mathsf e_{i+1}\), cyclically.
+So they form a regular language.
+The set \(\mathcal Q\) is a finite union of languages \(\{v^n:n\ge1\}\), hence regular, and so is its complement relative to the words over the finite alphabet of admissible letters.
+Its preimage under the map that sends a string of edges to its word of letters is regular.
+The intersection of two regular languages is regular, and an automaton for it is constructed explicitly.
+All comparisons of periodic streams needed here are decided by comparing their first \(\kappa\kappa'\) letters, where \(\kappa\) and \(\kappa'\) are periods.
+
+Let a deterministic automaton with \(Z\) states accept \(\mathcal M(\mathsf C)\).
+An accepted string of length at least \(Z\) passes a state twice.
+Repeating the part between the two passages gives infinitely many accepted strings.
+Conversely, if the language is infinite, take an accepted string of length at least \(Z\) of least length.
+If its length were at least \(2Z\), some state would repeat among its first \(Z+1\) states.
+Deleting the part between the two passages would give a shorter accepted string of length at least \(Z\).
+So the language is infinite exactly when it contains a string with length in \([Z,2Z)\).
+If it is finite, all its strings have length less than \(Z\), and they are listed by testing all such strings.
+\end{proof}
+
+\begin{lemma}\label{le:pump}
+Fix a skeleton and a cycle datum \(\mathsf C\) with \(\mathcal M(\mathsf C)\) infinite.
+\begin{enumerate}
+\item For every \(N_1\), \(\mathcal M(\mathsf C)\) contains a walk whose word is primitive, of length greater than \(N_1\), and not the constant word \(0\).
+\item Given finitely many cycle data \(\mathsf C_1,\ldots,\mathsf C_{n'}\) with infinite languages and an integer \(N_1\), there are walks \(\omega_i\in\mathcal M(\mathsf C_i)\) whose words are primitive and of pairwise distinct lengths greater than \(N_1\).
+These words are pairwise not rotations of each other, and none is a rotation of a word of length at most \(N_1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let a deterministic automaton with \(Z\) states accept \(\mathcal M(\mathsf C)\), and take an accepted string of length at least \(Z\).
+It passes a state twice, so it is \(xyz\) with \(y\) nonempty, and \(xy^\beta z\) is accepted for every \(\beta\ge0\).
+Every string in \(\mathcal M(\mathsf C)\) contains exactly \(M_{\mathsf C}\) visible edges.
+So \(y\) contains no visible edge, since otherwise \(xy^2z\) would contain more.
+The string begins with the visible edge \(\mathsf e_1\), so \(y\) lies inside one of the strings \(\mathsf w_i\).
+Let \(g_1,\ldots,g_{M_{\mathsf C}}\) be the lengths of \(\mathsf w_1,\ldots,\mathsf w_{M_{\mathsf C}}\) in \(xy^\beta z\).
+As \(\beta\) grows, \(g_i\) grows without bound and the others stay fixed.
+Fix \(\beta\) such that \(g_i\) is strictly larger than every other \(g_{i'}\), and the length is greater than \(N_1\).
+
+Let \(u\) be the word of \(xy^\beta z\), of length \(\kappa\), and suppose that \(u=v^n\) with \(n\ge2\).
+Put \(\kappa'=\kappa/n\).
+Since \(u\notin\mathcal Q\), Lemma~\ref{le:gapgraph}(3) shows that the \(\iota\)-th edge of the walk is \((\mathsf G(\mathsf X_\iota),u_\iota)\), where \(\mathsf G(\mathsf X)\) denotes the gap of \(\mathsf X\).
+The streams \(\mathsf X_\iota\) and the letters \(u_\iota\) depend only on \(\iota\) modulo \(\kappa'\).
+So the cyclic string of edges is invariant under rotation by \(\kappa'\).
+This rotation permutes the positions of the visible edges, and it fixes none of them, since \(\kappa'\) is not a multiple of \(\kappa\).
+It carries the invisible string after a visible edge to the invisible string after the image of that edge, of the same length.
+The uniquely longest string \(\mathsf w_i\) would be carried to a different string of the same length.
+This contradiction shows that \(u\) is primitive.
+The word contains the letter of \(\mathsf e_1\), which is at least \(1\) because \(\mathsf e_1\) is visible.
+
+(2) Choose \(\omega_1\) by (1) with length greater than \(N_1\), then \(\omega_2\) with length greater than that of \(\omega_1\), and so on.
+Rotation preserves length, so words of distinct lengths are not rotations of each other.
+\end{proof}
+
+\begin{proposition}\label{pr:realize}
+There is an algorithm that decides, for a setting and an accepted record, whether some label realizes them, and that produces such a label when one exists.
+\end{proposition}
+
+\begin{proof}
+Let \(\nu_*\) be the number of entries, \(r_{\max}=\max_\nu r_\nu\), with \(r_{\max}=1\) for the empty record, and \(B=\sum_\nu\lfloor\log_2r_\nu\rfloor\).
+If the outer power is wild, let \(k_*\) be the time reached by advancing \(\nu_*\) wild visits from the outer visit at time \(0\).
+If it is tame, let \(k_*\) be the time of the \(\nu_*\)-th wild visit after a first inactive visit at time \(2\), at the power determined in Lemma~\ref{le:recordbounds}(2).
+A \emph{frame} consists of the following data.
+\begin{itemize}
+\item A skeleton with letters in \([0,k_*]\), in which the order of every cycle is at most \(\max(p^E,r_{\max})\).
+\item At most \(B\) \emph{visible tame marks}, each given by an edge \((\mathsf G,h)\) of the skeleton with \(0\le h\le k_*\) and an order \(n\ge2\) prime to \(p\) with \(n\le r_{\max}\).
+\item A partition of the visible tame marks into classes with a cyclic order on each class, such that the marks of a class have the same order.
+Each class, with its order and its edges in the cyclic order, is a cycle datum.
+\end{itemize}
+The number of wild marks is the number of listed inner wild powers, which is at most \(E\).
+All letters, orders and counts are bounded, and there are at most \(E+1\) gaps.
+So there are finitely many frames, and they can be listed.
+A frame \emph{passes} if the following checks succeed.
+\begin{enumerate}
+\item[(F1)] If the outer power is wild, the power \(\nu_*\) steps before the tie power in the cyclic order of the list is the outer power.
+If it is tame, the least letter of the skeleton is \(1\), and the first wild mark of letter \(1\) is the power determined in Lemma~\ref{le:recordbounds}(2).
+In both cases \(\varsigma_{\nu_*}\) is at the tie power at time \(k_*\), it is a test stage, every marked stage of a wild mark precedes it, and \(j\) is at most the valuation of the tie power.
+\item[(F2)] The edge of every visible tame mark is admissible and visible.
+\item[(F3)] For \(0\le\nu<\nu_*\), the visit \(\varsigma_\nu\) of the skeleton is active exactly when \(b_\nu=0\).
+If it is inactive, \(b_\nu=p^e-1+c\,\mathbf 1_{\varsigma_\nu\ \text{at the tie power}}\), where \(e\) is its valuation.
+Moreover \(r_\nu=\mu_{\varsigma_\nu}\prod n^{\mathsf a_\nu(\mathsf e)}\), over the visible tame marks with edge \(\mathsf e\) and order \(n\).
+\item[(F4)] Every language \(\mathcal M(\mathsf C)\) of a class is nonempty.
+One can choose a walk in each finite \(\mathcal M(\mathsf C)\) so that the chosen words are primitive and no two of them are rotations of each other.
+\end{enumerate}
+These checks are finite, by Lemma~\ref{le:gapgraph}(5) for (F4).
+We show that some label realizes the setting and the record exactly when some frame passes.
+
+Let a frame pass.
+Choose walks in the finite languages as in (F4).
+Then, by Lemma~\ref{le:pump}(2), choose walks in the infinite languages whose words are primitive, of pairwise distinct lengths, and longer than all words chosen before and all wild words.
+Let \(\Lambda\) consist of the wild cycles of the skeleton with their orders, and, for each class, a tame cycle of the order of the class which is the cycle of the word of the chosen walk.
+The words are primitive.
+Two tame words are not rotations of each other, by (F4) or by their lengths.
+No tame word is the constant word \(0\), since it contains the positive letter of a visible edge.
+The words of the walks are not in \(\mathcal Q\), so by Lemma~\ref{le:gapgraph}(2) no tame mark has a wild outgoing stream.
+Words that are rotations of each other have the same outgoing streams, so no tame word is a rotation of a wild word.
+So \(\Lambda\) carries a decorated list, and distinct marks have distinct outgoing streams.
+By Lemma~\ref{le:gapgraph}(3) every tame mark has its outgoing stream in the source gap of its edge in the walk.
+So the wild marks keep the order of the skeleton, and each tame mark sits in a lap at the place of its gap.
+Thus the wild powers of \(\Lambda\) and their valuations are the listed ones, and the other powers are tame.
+By (F1), \(\varsigma_{\nu_*}\) is a test stage at the tie power that comes after every wild marked stage.
+It comes after every tame marked stage, since all edges of the walks are admissible.
+With the level \(j\) it is a valid tie, so \(\Lambda\) is a label with the given setting.
+By the arguments of Lemma~\ref{le:recordbounds}(1)--(2), which apply to every label, the earliest inactive wild visit of \(\Lambda\) is that of the skeleton.
+So the visits \(\varsigma_\nu\) of \(\Lambda\) are those of the skeleton, with the statuses and digits required by (F3).
+The visible tame marks of \(\Lambda\) are the visible edges of the walks, that is, the visible tame marks of the frame.
+By \eqref{eq:ratioproduct} and (F3), the ratios of \(\Lambda\) are the \(r_\nu\).
+So \(\Lambda\) realizes the setting and the record.
+
+Conversely, let a label realize the setting and the record, and let \(\Lambda^\circ\) be the label of Lemma~\ref{le:recordreduce}.
+Suppose first that the outer power is wild.
+The skeleton of \(\Lambda^\circ\), its visible tame marks with their edges and orders, and its tame cycles form a frame.
+Indeed, letters are at most \(k_*\) by Lemma~\ref{le:recordbounds}(1), the orders are bounded by Lemma~\ref{le:recordreduce} and Lemma~\ref{le:recordbounds}(4), and so is the number of visible tame marks.
+Checks (F1)--(F3) hold, because \(\Lambda^\circ\) is a label that realizes the setting and the record, by Lemma~\ref{le:recordbounds}(1),(3) and \eqref{eq:ratioproduct}.
+Every tame cycle of \(\Lambda^\circ\) has a visible mark.
+Started at a visible mark, it gives a walk in the language of its class, by Lemma~\ref{le:gapgraph}(4).
+The words of \(\Lambda^\circ\) are primitive and no two are rotations of each other, so (F4) holds.
+
+Suppose now that the outer power is tame, and apply Lemma~\ref{le:translate} to \(\Lambda^\circ\).
+The translated skeleton, the translated edges \((\mathsf G,\vartheta(h))\) of the visible tame marks with their orders, and the classes of the tame cycles form a frame.
+Indeed, translated letters are at most \(k-H+1\), which is \(k_*\) by Lemma~\ref{le:translate}(2).
+Check (F1) is Lemma~\ref{le:translate}(2).
+Check (F2) is Lemma~\ref{le:translate}(4).
+Check (F3) follows from Lemma~\ref{le:translate}(3)--(4) and \eqref{eq:ratioproduct} for \(\Lambda^\circ\).
+Translate a tame cycle of \(\Lambda^\circ\) and start it at a visible mark.
+By Lemma~\ref{le:translate}(1),(4), the translated streams of its marks lie in the gaps of their translated edges and are not wild streams, and these edges are admissible, with the same visibility.
+By Lemma~\ref{le:gapgraph}(1), consecutive gaps follow the arrows, and by Lemma~\ref{le:gapgraph}(2) the translated word is not in \(\mathcal Q\).
+So the translated cycle gives a walk in the language of its class.
+Suppose that the translated word has a letter \(0\), at an edge \((\mathsf G,0)\).
+Every translated wild letter is at least \(1\), so \((\mathsf G,0)^+=\mathsf G_0\), the lowest gap, and \((\mathsf G_0,0)^+=\mathsf G_0\).
+The edge \((\mathsf G_0,0)\) is invisible, since no time \(i\) satisfies \(1\le i\le0\).
+It is admissible, since the tame stage at time \(0\) precedes \(\varsigma_{\nu_*}\), whose time is \(k_*\ge2\).
+Inserting any number of copies of \((\mathsf G_0,0)\) after the edge \((\mathsf G,0)\) gives distinct closed walks of the required form.
+Their words contain \(0\), while the words in \(\mathcal Q\) consist of translated wild letters, so they are not in \(\mathcal Q\).
+So the language of a class is infinite whenever the translated word of its cycle contains \(0\), that is, whenever the cycle has a letter below \(H\).
+The cycles of the finite languages therefore have no letter below \(H\).
+By Lemma~\ref{le:translate}(5), their translated words are primitive and no two are rotations of each other.
+So (F4) holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:membership}(3)]
+Let \(V\) be rational.
+The settings are finitely many, and for each of them the search lists the finitely many accepted records.
+Discard the pairs in which the outer power is wild, the record is empty, \(m=1\) and \(j=1\).
+A label that realizes such a pair has its tie at \(\varsigma_0=(0,M+1)\) by Lemma~\ref{le:recordbounds}(1).
+So all its letters are \(0\), it has no marks, and it is the normalized label.
+A label that realizes any other pair is not normalized.
+Indeed, either \(m\ne1\), or \(j\ne1\), or its tie time is positive.
+The last case holds when the outer power is tame, since then the tie is not before time \(H+1\), and when the record is not empty.
+For each remaining pair, Proposition~\ref{pr:realize} decides whether a label realizes it.
+
+Let a label realize a remaining pair.
+No inactive wild visit precedes \(\varsigma_0\), so the sum in \eqref{eq:valid} runs over the inactive visits among \(\varsigma_0,\ldots,\varsigma_{\nu_*-1}\).
+Their coefficients are their digits, and the active visits have digit \(0\).
+Since \(I_{\varsigma_\nu}/I=1/(r_\nu\cdots r_{\nu_*-1})\), the sum equals \(\sum_\nu b_\nu/(r_\nu\cdots r_{\nu_*-1})\).
+The residuals of the record end at \(0\), which says that \(1-c\) equals this sum.
+So \eqref{eq:valid} holds, and the label has \(m(E+A/L)=V\).
+It is not normalized, so \(V\) occurs, by Theorem~\ref{th:rows}.
+Conversely, let a label other than the normalized one have \(m(E+A/L)=V\).
+Its setting is among those enumerated, and its record is accepted by the search.
+The label realizes this pair, and the pair is not discarded, since the labels of discarded pairs are normalized.
+So Proposition~\ref{pr:realize} finds a realizing label.
+This proves Theorem~\ref{th:membership}(3).
+\end{proof}

@@ -7,7 +7,10 @@ They are deposited with the paper, and they are available in the folder
 https://github.com/slitsey/catalan-irrationality-measure.
 
 Every finite certified computation of the paper has a producing script and a
-second script, written separately, that reruns it from Lanford's table
+second script, written separately, that reruns it from Lanford's table, except
+`seven_inputs.py` (Section 13), whose transport inequalities the paper also
+derives by hand from its Table 2, and whose model computation is exact integer
+arithmetic
 (Lanford, Bull. AMS 6 (1982), Section 4, Remark 2 and Table 1). The second
 scripts compute the centers afresh by Newton's method and certify each center
 disk by its own Rouche comparison, except `sec2_arb.py`, which checks the
@@ -61,6 +64,7 @@ working precisions in bits.
 | Appendix A.5 (Theorem 11, Section 12.2): (R1), (R1b), (R3), (Rraw), the loop for (R5) | `fourlevels.py` | producer | varrho_43 = \|Y_4\|/\|Y_3\| in (.944, .9441), \|v\| < u < .49\|Y_4\|, C_* within .001 of 0.58961 - 0.14619i, the sine bounds, (R3), raw minor > 1e-8 over all 79,401 pairs (minimum 0.0011882687), the loop over 1 <= k <= 39 with 2,229,930 direct evaluations, all with h <= 14 | ball, 160 | `python -I fourlevels.py` | `fourlevels.out` (ends `PASS: corrected minors ...`) | 55.5 s |
 | Appendix A.6 (for Lemma 12.3(i), Section 12.3.3): invariance of the disk D(0.12, 0.1), real-segment bounds, covering-disk step counts | `rays.py` | producer | invariance of {\|w - .12\| < .1}; \|p(1.69)\| < 1.21, .6 < p(.24) < .65; step counts 4, 6, ..., 20 at the odd indices 3, ..., 19 and 15 on the limiting tube; all disks of modulus below 1.69 | ball, 160 | `python -I rays.py` | `rays.out` (ends `PASS: odd radial continuation and the limiting tube`) | 2.1 s |
 | Appendices A.5 and A.6 | `rays_fourlevels_rerun.py` | rerun | center disks, curvature and margin checks; Appendix A.6: invariance of D(0.12, 0.1) (0.0583 < .1), the same step counts, largest modulus 1.68453; Appendix A.5: varrho_43 = \|Y_4\|/\|Y_3\| = 0.94404984, C_* = 0.5896 - 0.1462i, (R3) enclosure (0.2906, 38.00007, 13.31), raw minor minimum 0.0011882687, 2,229,930 direct evaluations with largest h = 14 and minimum 0.00021774 | ball, 192 | `python -I rays_fourlevels_rerun.py` | `rays_fourlevels_rerun.out` | 56.3 s |
+| Section 13.1 (display (13.1): Re C_*, Im C_*, \|C_*\|, L_*, Im(C_* conj L_*)), used in Appendix B; Remark 13.4 (model) | `seven_inputs.py` | producer (no separate rerun; see the note above) | on the center disks of Appendix A.4: C_* = 0.589609 - 0.146188i, L_* = -0.0833766 + 0.0570248i, Im(C_* conj L_*) = -0.0214337 (\|.\| > .01); \|Im T_N\| > .1 for even 4 <= N <= 40 and on the disk of radius 1e-10 about beta (covering N >= 41 by (N4)), smallest value above 0.1461 (not used in the paper; see the notes below); model with nodes 3, -1, -7 -+ 3i, 6 -+ 9i on powers {1,2,3,4,5,7,8}: node polynomial, rank 5, kernel x chi and x^2 chi, projected moving quadratic 8383644 | ball, 160; exact integers for the model | `python -I seven_inputs.py` | `seven_inputs.out` (ends `PASS: transport inequalities and the model of Remark 13.4`) | < 1 s |
 
 ## Notes on individual scripts
 
@@ -77,4 +81,7 @@ working precisions in bits.
   the same enclosures.
 - `sites_rational.py` also asserts the bounds 63 and 1.51 of an earlier form
   of the three-column argument. The paper does not use them.
+- `seven_inputs.py` also asserts |Im T_N| > .1 for every even N >= 4 and
+  prints the smallest lower endpoint rounded downward (above 0.1461). The
+  paper does not use this check.
 - `rays_fourlevels_rerun.py --rays-only` stops after the Appendix A.6 part.

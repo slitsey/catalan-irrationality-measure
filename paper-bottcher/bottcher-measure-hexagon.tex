@@ -18,11 +18,12 @@
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={A Lindemann-type measure for Böttcher values},
   pdfsubject={Transcendence measures in arithmetic dynamics},
-  pdfkeywords={Böttcher coordinates, polynomial orbits, transcendence measures, multiplicative independence}}
+  pdfkeywords={Böttcher coordinates, polynomial orbits, transcendence measures, multiplicative independence, dynamical Bogomolov}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \theoremstyle{plain}
@@ -38,30 +39,27 @@ for B\"ottcher values}
 \author{Sean Litsey}
 \email{sean.litsey.math@gmail.com}
 
-\date{December 19, 2026}
+\date{December 20, 2026}
 \begin{document}
 \begin{abstract}
 Let $f,g$ be monic polynomials of a common degree $d\ge2$ with
 algebraic coefficients, neither affinely conjugate to a power map or
-a signed Chebyshev polynomial. Let $a,b$ be algebraic numbers whose
-orbits escape to infinity and whose orbit pair is Zariski dense in
-the affine plane. Let $w,v$ be values of the B\"ottcher coordinates
-compatible with the escaping orbits. For integers $m,n$ not both zero
-and every nonzero algebraic $\beta$ of degree $\Delta$ we prove, for
-positive values,
+a signed Chebyshev polynomial. We obtain Mahler-type measures for B\"ottcher values and identify a limitation of the resulting common-argument value estimate. Let
+$a,b$ be algebraic numbers whose orbits escape to infinity and whose
+orbit pair is Zariski dense in the affine plane. Let $w,v$ be values of
+the B\"ottcher coordinates compatible with the escaping orbits. For
+integers $m,n$ not both zero and every nonzero algebraic $\beta$ of
+degree $\Delta$ we prove, for positive values,
 $\log|w^mv^n-\beta|\ge-C(2+|m|+|n|+h(\beta))^{9}\Delta^{36}$
 with $C$ effective. For arbitrary values the two exponents increase
-by $\log_2 d$ and $4\log_2 d$. The proof is an application of Mahler's
-method. It rests on an effective escape estimate for orbits of split
-polynomial maps along plane curves. We extend the measure to products
-of $n$ values and to maps of different degrees when one class of
-multiplicatively dependent degrees is active. For the inverse
-coordinates at a common argument we bound the order at infinity of a
-polynomial relation by a power of the degree with the optimal
-exponent, using a multiplicity estimate of Zorin, and we deduce lower
-bounds for the values. For positive rational powers of a B\"ottcher
-value we determine the algebraic values of the inverse coordinate and
-bound its distance to every algebraic number.
+by $\log_2 d$ and $4\log_2 d$. The proof rests on an effective escape
+estimate for orbits of split polynomial maps along plane curves. We
+extend the measure to products of several values, to maps of different
+degrees when one class of multiplicatively dependent degrees is active. For inverse values at positive rational powers of a B\"ottcher value, with a positive algebraic multiplier, we characterize the algebraic cases and give a measure in the remaining cases under the stated exterior-chart hypotheses. For the inverse coordinates at a common argument we bound the order at infinity of a polynomial test by a power of its degree with the optimal exponent, using a multiplicity estimate of Zorin. This gives a value estimate when the argument is large compared with the test. The threshold depends on the test, so the estimate gives no independence assertion for unrestricted tests at a fixed argument.
+For inverse coordinates of nonexceptional maps of the same degree with no common polynomial semiconjugacy of iterates, fix an argument $a$ in their common exterior domain. If the argument is algebraic and there are two maps, we prove that every nonzero polynomial relation with algebraic coefficients between their values at $a^{d^j}$ has projective height at least $c\,d^{2j}$ for large $j$, with no restriction on its degree or its field of coefficients. If $s$ values at $a$ are minimally dependent, the minimum degree and the infimum of the projective heights of a relation at $a^{d^j}$ have the orders $d^{(s-1)j}$ and $d^{sj}$, and one irreducible equation minimizes the degree and attains the optimal height order. The height bound rests on the
+dynamical Bogomolov theorem of Ghioca, Nguyen and Ye. We isolate the
+estimate at explicit algebraic points that would settle Nguyen's
+question on the independence of two such values.
 \end{abstract}
 \maketitle
 
@@ -69,15 +67,18 @@ bound its distance to every algebraic number.
 Let $f$ be a monic polynomial of degree $d\ge2$. Near infinity there
 is a unique germ $\phi_f(z)\sim z$ with
 $\phi_f(f(z))=\phi_f(z)^d$. It is the B\"ottcher coordinate of $f$ and
-conjugates $f$ to the power map. At an algebraic point $a$ whose
-orbit escapes, the number $\phi_f(a)$ is a value of a function of
-exponential type at an algebraic argument. Becker and Bergweiler
-\cite{BB} showed that such a value is transcendental unless $f$ is
-exceptional. Nguyen \cite{Ng} and Xie \cite{Xi} proved that an
+conjugates $f$ to the power map. For $f$ with algebraic coefficients, Becker and Bergweiler
+\cite[Theorem~2]{BB} showed that $\phi_f(a)$ is transcendental at
+algebraic arguments $a$ of sufficiently large modulus when $f$ is
+nonexceptional. This extends to algebraic points on escaping orbits:
+every compatible branch value at $a$ has a $d^m$-th power equal to the
+exterior value at a sufficiently late iterate $f^{\circ m}(a)$. Nguyen \cite{Ng} and Xie \cite{Xi} proved that an
 algebraic product of integer powers of such values is a root of
 unity under suitable hypotheses. We prove a quantitative version. It bounds from below the distance from
 $w^mv^n$ to every algebraic number, uniformly in the integer
 exponents and in the algebraic number.
+
+We first prove measures for products of B\"ottcher values along escaping orbits (Theorem~\ref{measure} and its extensions). For inverse coordinates at a common argument, an optimal order bound yields a value estimate when the argument is large compared with the test (Theorem~\ref{inverseorder}). At a fixed algebraic argument, the value estimate has a precise limitation. A relation at the fixed argument persists along the forward orbit. For a minimally dependent list, Theorem~\ref{fixlist} determines the optimal orders of degree and height on that orbit. Even the defining equation exceeds the threshold of the common-argument value estimate. Theorem~\ref{fixpair} gives the height bound for pairs at algebraic arguments. Problem~\ref{pairproblem} reformulates the pair independence question.
 
 The title refers to Lindemann's theorem, with $\phi_f$ in the role of
 the exponential function. The statement itself, a lower bound for a
@@ -209,7 +210,39 @@ $F(p(z))=q(F(z))$ in characteristic zero without restriction on the
 degree. He deduces a transcendence measure for a Böttcher function at an
 algebraic point. We compare it with our Proposition~\ref{singlevalue}
 in Section~\ref{single}. We know of no such result for several
-functions.
+functions. Becker's earlier criterion \cite[p.~112]{Becker93} concerns
+$P(z,F(z),F(Tz))=0$. Here $T$ is algebraic over $\Q(z)$ and
+meromorphic on a forward-invariant neighborhood of a fixed point
+$\omega$ of order $k$. Write $h(T),d(T)$ for the degrees in $z,w$ of
+the irreducible polynomial equation of $w=Tz$, and $h_w(P),d_w(P)$
+for the degrees of $P(z,u,w)$ in $u,w$. The criterion assumes that
+$F$ is holomorphic there, is transcendental over $\C(z)$ and has
+algebraic expansion coefficients, and that $P$ has algebraic
+coefficients. It gives transcendence of $F(\alpha)$ at an algebraic
+argument $\alpha$ whose orbit tends to $\omega$, avoids $\omega$ and
+$\infty$, and satisfies
+$P(T^{\circ m}\alpha,F(T^{\circ m}\alpha),w)\not\equiv0$ for all
+$m\ge0$, provided
+\[
+ h(T)\max\{h(T),h_w(P)\}(d(T)d_w(P))^2<k^3.
+\]
+
+For a monic nonexceptional $f$ with algebraic coefficients set
+$f^*(u)=u^df(1/u)$. At the fixed point $0$ the reciprocal direct
+chart $F(t)=1/\phi_f(1/t)$ has $T(t)=t^d/f^*(t)$ and $P=w-u^d$.
+The reciprocal inverse chart $F(t)=1/\psi_f(1/t)$ has $T(t)=t^d$
+and $P=wf^*(u)-u^d$. Both charts are holomorphic with algebraic
+Taylor coefficients by Section~\ref{local}, and their transcendence
+follows from \cite[Theorem~1]{BB}. Orbits from a sufficiently small
+punctured disk tend to $0$ without meeting it. The specialized
+coefficient of $w$ is $1$ or $f^*(F(t))$, which is nonzero near
+$0$. In both cases $k=d$, $h(T)=h_w(P)=d$ and $d(T)=d_w(P)=1$,
+so the inequality is $d^2<d^3$.
+
+For the Poincar\'e equation $F(z)=p(F(z/\lambda))$ with
+$|\lambda|>1$ and $\deg p=d$, the substitution $T(z)=z/\lambda$
+has $k=1$ and $P=u-p(w)$ gives left side $d^2$. Becker's degree
+criterion therefore fails for this substitution \cite{LitPoinc}.
 
 The role of a zero estimate is played here by a vanishing theorem.
 Masser \cite{Masser82} proved that a nonzero power series cannot vanish
@@ -234,7 +267,19 @@ The last prove algebraic independence of Mahler functions of
 nonexceptional polynomial type for multiplicatively independent
 substitutions. Pakovich \cite{Pak} describes the algebraic curves
 relating two B\"ottcher functions by semiconjugacy diagrams. This is
-the form of the hypothesis \eqref{noconj} below.
+the form of the hypothesis \eqref{noconj} below. Saleh \cite{Saleh} interprets the Becker--Bergweiler value theorem as a
+Lindemann-type theorem for the inverse chart and proves an
+Ax--Lindemann--Weierstrass analogue for disconnected Julia sets
+\cite[Corollary~1.16]{Saleh}. His Ax--Schanuel formulation is
+\cite[Conjecture~1.12]{Saleh}. For one nonexceptional polynomial the
+functional bound is proved for pairs of nonconstant input germs with
+nonspecial outputs in \cite[Theorem~1.2]{LitAS}. The stronger
+Riemann-surface result \cite[Theorem~1.1]{LitAS} assumes nonspecial
+outputs and meromorphic inputs on a connected surface, with a common
+point where all inputs are holomorphic and in the chart domain and
+each input attaining modulus greater than one somewhere on the
+surface. In \cite[Section~1.5]{LitAS} the inverse chart is written \(\Psi(w)=\psi_f(1/w)\), and the conclusions there concern analytic germs. Section~\ref{fixsec} studies relations
+among values at a fixed argument.
 
 \subsection{Further results}
 \emph{Several values.} Let $f_1,\ldots,f_n$ be nonexceptional monic
@@ -302,30 +347,54 @@ Theorem~\ref{inverseorder}. Question~6.2 asks for a criterion for the
 algebraic independence of the forward functions $\phi_i$ over $\C(z)$,
 and whether this independence implies algebraic independence of their
 values at every sufficiently large common algebraic argument. We
-settle neither. The following is a heuristic explanation of the
-difficulty. It is not a proof that Mahler's method fails, and nothing
-in the paper depends on it.
+settle neither. The one-map germ results in \cite{LitAS} concern several inputs of
+a single inverse chart. Remark~\ref{fixarith} gives a relation for
+two distinct maps at a complex argument, illustrating why germ
+independence alone cannot exclude a relation upon specialization.
+Section~\ref{fixsec} shows exactly where the order
+bound stops for Question~6.1.
 
-At a fixed argument $a$, Mahler's method evaluates an auxiliary
-function at the points $a^{d^j}$. Here $\psi_i(a^{d^j})=f_i^{\circ j}(\psi_i(a))$.
-If $\psi_i(a)$ behaved like an algebraic number of fixed height, then
-$\psi_i(a^{d^j})$ would have height of order $d^j$. Its size
-would grow like $|a|^{d^j}$. Both quantities would grow at the rate
-$d^j$ that governs the degree of the equation. In the method a zero
-estimate must be smaller than the order supplied by Siegel's lemma by
-a factor larger than the degree of the field generated by the argument.
-In Question~6.1 the argument is any algebraic number of large modulus,
-so this degree is not bounded. In the zero estimates of
-Nishioka, T\"opfer and Greuel the margin comes from a degree in the
-function below the degree of the substitution. Here the equation
-$\psi_i(z^d)=f_i(\psi_i(z))$ has degree $d$ in $\psi_i(z)$. The exponent
-in Theorem~\ref{inverseorder} cannot be lowered, since an auxiliary
-polynomial attains exactly its order (Section~\ref{invsharp}). So no
-margin of this kind is visible. In Theorem~\ref{measure} the difficulty
-does not arise. We do not use a zero estimate. We evaluate at an orbit
-point where a resultant does not vanish, and
-Proposition~\ref{escapeprop} provides that point at a controlled
-index.
+At a fixed argument $a$, Mahler's method works with the points
+$a^{d^j}$, where $\psi_i(a^{d^j})=f_i^{\circ j}(\psi_i(a))$. A
+polynomial relation at $a$ produces a relation at every $a^{d^j}$.
+Theorem~\ref{fixpair} concerns two maps as in
+Theorem~\ref{inverseorder} and an algebraic $a$ in the exterior domain
+of their inverse coordinates. It
+gives $c>0$ such that, for all large $j$, every nonzero polynomial over
+$\Qbar$ vanishing at $(\psi_1(a^{d^j}),\psi_2(a^{d^j}))$ has projective
+height at least $c\,d^{2j}$, with no restriction on its degree or its
+field of coefficients. Theorem~\ref{fixlist} treats $n$ values that are
+algebraically dependent while any $n-1$ of them are independent. Then
+the minimum degree and the infimum of the projective heights of a relation at $a^{d^j}$ have
+the orders $d^{(n-1)j}$ and $d^{nj}$, and one irreducible equation
+minimizes the degree and attains the optimal height order. For a minimally dependent list, the right side of \eqref{inversethreshold} at the forward argument is at least a constant times \(D^{n(n-1)}\) for every relation, while its left side is \(D\log|a|\), where \(D=d^j\). The defining equation attains this order on the right (Remark~\ref{fixthreshold}). Thus this value estimate cannot exclude a relation by testing its forward images. Theorem~\ref{fixlist} does not use that $a$ is
+algebraic. In Theorem~\ref{fixpair} the arithmetic of $a$ enters only
+through the transcendence of the two values, proved by Becker and
+Bergweiler.
+
+The proofs use three ingredients. The first is that the generic degree
+of the map from the locus of a relation at $a$ to the locus at $a^{d^j}$
+stays bounded. For curves this is contained in a theorem of Saleh and
+Yap \cite{SY}. We give a direct proof from Nguyen's functional
+independence and extend it to hypersurfaces by slicing. The second is
+the dynamical Bogomolov theorem of Ghioca, Nguyen and Ye
+\cite{GNY1,GNY2}, which supplies many points of large height on the
+image hypersurfaces. It is the deep input. The third is elementary.
+The lexicographically initial coefficient of a product is the product of the initial coefficients of its factors. This retains the compulsory roots, which Jensen's formula counts without a charge for the remaining roots.
+
+What remains is a separation estimate. In Section~\ref{fixgap} we
+construct explicit algebraic points near $(\psi_1(a),\ldots,\psi_n(a))$,
+of bounded height and of joint extension degree over $K(a)$ at most $d^{nj}$, at which the defining equation of a hypothetically minimally dependent list has modulus $|a|^{-d^j}d^{-j}$ up to a constant
+factor. The product formula only bounds this modulus below by
+$\exp(-c\,d^{nj})$. Problem~\ref{pairproblem} asks for a bound
+$\exp(-(\log|a|-\delta)d^j)$ for two maps. It is equivalent to
+Question~6.1 for pairs, and it puts that question in the form of a
+separation problem for explicit algebraic points.
+
+In Theorem~\ref{measure} this difficulty does not arise. We do not use a
+zero estimate. We evaluate at an orbit point where a resultant does not
+vanish, and Proposition~\ref{escapeprop} provides that point at a
+controlled index.
 
 \subsection{Necessity of the hypotheses}
 If $f=g=X^2$ and $(a,b)=(2,3)$, then $wv=6$. The pair orbit is
@@ -420,7 +489,7 @@ The size is the quantity in the last column.
 
 \begin{center}
 \small
-\begin{tabular}{lll}
+\begin{tabular}{p{0.42\textwidth}ll}
 \hline
 Result & Exponent & Size\\
 \hline
@@ -432,6 +501,7 @@ Proposition~\ref{singlevalue}, one value & $7$ & $T$\\
 Proposition~\ref{oneclass}, two values, one class & $45+5\log_2 d_B$ & $T$\\
 Theorem~\ref{inversepowers}, rational powers & $45$ & $2+p+q+\Delta_y(1+h(y))$\\
 Theorem~\ref{inverseorder}, order of $A_P$ & $n$, optimal & $N+1$\\
+Theorem~\ref{fixlist}, relation height, minimally dependent list & $n$, attained & $d^j$\\
 \hline
 \end{tabular}
 \end{center}
@@ -443,10 +513,18 @@ Section~\ref{finish} proves Theorem~\ref{measure} and its uniform
 version. Section~\ref{several} treats several values and a single
 value. Section~\ref{unequal} treats maps of different degrees.
 Section~\ref{invsec} proves Theorem~\ref{inverseorder} for inverse
-values at a common argument. Section~\ref{ratsec} proves
-Theorem~\ref{inversepowers} for inverse values at rational powers.
+values at a common argument. Section~\ref{fixsec} proves
+Theorems~\ref{fixpair} and~\ref{fixlist} on relations at a fixed
+argument and states Problem~\ref{pairproblem}. Section~\ref{ratsec}
+proves Theorem~\ref{inversepowers} for inverse values at rational
+powers.
 
-The symbols have one meaning throughout. The number field of the
+Each symbol keeps one meaning within a section. The product map
+$\Phi=(f,g,Z^d)$ of the sketch in Section~1 and of Section~\ref{finish}
+becomes $\Phi=(f_1,\ldots,f_n)$ in Sections~\ref{several}, \ref{invsec}
+and~\ref{fixsec}. The map $\Psi(X,Z)=(\Phi(X),Z^d)$ occurs only in
+Section~\ref{several}, the series $\Xi_i$ only in Section~\ref{invsec},
+and the interval $\Xi_+$ only in Section~\ref{ratsec}. The number field of the
 coefficients is $K$, with $k=[K:\Q]$. The index at which the orbits
 enter the exterior chart is $\kappa$. The letter $s$ denotes a series
 variable. The Weil height is $h$, and $H$ denotes the height of a
@@ -1934,7 +2012,7 @@ $\tilde f_i$ remains nonexceptional. Indeed the normalized coordinate
 of an exceptional iterate is algebraic over $\C(Z)$, by the explicit
 power and Chebyshev uniformizations. The same would then hold for
 $f_i$, contrary to the classification of algebraic B\"ottcher
-functions \cite[Theorems~1 and~2]{BB}.
+functions \cite[Theorem~1]{BB}.
 
 For the synchronized tuple in $B$, take the closure of a sufficiently
 late orbit on one residue class of a common period of the components.
@@ -2037,9 +2115,10 @@ This gives the exponent $7$.
 This section is the counterpart of the forward measure for the inverse
 coordinate $\psi_f=\phi_f^{-1}$. For a complex number $z$ of large
 modulus, $\psi_f(z)$ is the point whose B\"ottcher coordinate is $z$.
-Becker and Bergweiler \cite{BB} proved that $\psi_f(z)$ is
-transcendental for algebraic $z$ of large modulus when $f$ is not
-exceptional. Several inverse values at one argument raise a question.
+For $f$ nonexceptional with algebraic coefficients, Becker and
+Bergweiler \cite[Theorem~2]{BB} proved that $\psi_f(z)$ is
+transcendental at algebraic arguments $z$ of sufficiently large
+modulus. Several inverse values at one argument raise a question.
 How small can $P(\psi_1(a),\ldots,\psi_n(a))$ be for a polynomial $P$
 of given degree and height? Theorem~\ref{inverseorder} gives a
 polynomial answer, with the optimal exponent $n$ for the order of
@@ -2105,7 +2184,7 @@ bound. Neither its degree nor its height occurs. The threshold grows
 with the polynomial test. Theorem~\ref{inverseorder} therefore excludes
 every relation of bounded size at a given $a$ of large modulus. It
 gives no assertion of independence against unbounded tests at a fixed
-$a$. Nguyen \cite[Question~6.1]{NgLocal} asks whether the values
+$a$. Section~\ref{fixsec} quantifies the failure of the value threshold for relations transported from a minimally dependent list to the forward points of a fixed argument. Nguyen \cite[Question~6.1]{NgLocal} asks whether the values
 $\psi_1(a),\ldots,\psi_n(a)$ are algebraically independent over $\Q$
 for every algebraic $a$ of sufficiently large modulus, when the $f_i$
 are nonexceptional of a common degree and no two have iterates
@@ -2127,20 +2206,24 @@ independence of $\psi_1,\ldots,\psi_n$ over $\C(z)$. Hence
 \eqref{inverseordereq} holds for monic polynomials over $\C$ of a
 common degree whenever these functions are independent. The equal
 degrees give the single return $t\mapsto t^d$ and a common multiplier
-in Lemma~\ref{contactlemma}.
+in Lemma~\ref{contactlemma}. Independence over $\C(z)$ in this theorem concerns distinct charts
+evaluated at one common input. In the Poincar\'e example
+\cite[Example~5.5]{LitAS}, the first output equals the second input.
+The two outputs are thus dependent over the field containing both
+inputs, even though they are algebraically independent over $\C$.
 
 \subsection{The germs and a rational map}\label{invgerms}
 Put $\bar n=n-1$ and $x_i(t)=\psi_i(1/t)$. By Section~\ref{local} the series
 $A_i(t)=1/x_i(t)$ is holomorphic near $t=0$, and it has the form
 $t\,u_i(t)$ with $u_i(0)=1$. Put
 \[
- \Psi_i(t)=t\psi_i(1/t)=t/A_i(t)=1/u_i(t),
+ \Xi_i(t)=t\psi_i(1/t)=t/A_i(t)=1/u_i(t),
 \]
-so that $\Psi_i(0)=1$. We write $f_i(X)=X^d+\sum_{j=1}^da_{ij}X^{d-j}$.
+so that $\Xi_i(0)=1$. We write $f_i(X)=X^d+\sum_{j=1}^da_{ij}X^{d-j}$.
 Substituting $z=1/t$ in $\psi_i(z^d)=f_i(\psi_i(z))$ and multiplying by
 $t^d$ gives
 \begin{equation}\label{invfe}
- \Psi_i(t^d)=\Psi_i(t)^d+\sum_{j=1}^da_{ij}t^j\Psi_i(t)^{d-j}.
+ \Xi_i(t^d)=\Xi_i(t)^d+\sum_{j=1}^da_{ij}t^j\Xi_i(t)^{d-j}.
 \end{equation}
 
 We change the parameter to the first output. Let
@@ -2470,43 +2553,43 @@ $|b_m|/2$. Hence $|A(t)|\ge\tfrac12|b_m|e^{-mL}$, and
 \end{proof}
 
 We now bound the coefficients of the series. They are controlled by the
-recursion \eqref{invfe}. Write $\Psi_i(t)=1+\sum_{r\ge1}\Psi_{i,r}t^r$.
+recursion \eqref{invfe}. Write $\Xi_i(t)=1+\sum_{r\ge1}\Xi_{i,r}t^r$.
 
 \begin{lemma}\label{invcoeffs}
-The coefficients $\Psi_{i,r}$ lie in $K$. At every finite place $\nu$ of
+The coefficients $\Xi_{i,r}$ lie in $K$. At every finite place $\nu$ of
 $K$,
 \[
- |\Psi_{i,r}|_\nu\le C_\nu^{2r-1}\qquad(r\ge1),
+ |\Xi_{i,r}|_\nu\le C_\nu^{2r-1}\qquad(r\ge1),
 \]
 where $C_\nu=|d|_\nu^{-1}\max\bigl(1,\max_{i,j}|a_{ij}|_\nu\bigr)$. At
-every infinite place $\nu$ the series $\Psi_i$ is holomorphic on
-$|t|<\rho_\nu/2$, where $|\Psi_i|\le 2$.
+every infinite place $\nu$ the series $\Xi_i$ is holomorphic on
+$|t|<\rho_\nu/2$, where $|\Xi_i|\le 2$.
 \end{lemma}
 
 \begin{proof}
-At each index $r\ge1$ the unknown $\Psi_{i,r}$ occurs on the right of
-\eqref{invfe} only as the term $d\Psi_{i,r}$ from
-$\Psi_i^d$. On the left the series $\Psi_i(t^d)$ contributes
-$\Psi_{i,r/d}$ if $d\mid r$. In the term $a_{ij}t^j\Psi_i^{d-j}$ with
-$j\ge1$ only $\Psi_{i,r'}$ with $r'\le r-1$ occur. Hence the coefficients
+At each index $r\ge1$ the unknown $\Xi_{i,r}$ occurs on the right of
+\eqref{invfe} only as the term $d\Xi_{i,r}$ from
+$\Xi_i^d$. On the left the series $\Xi_i(t^d)$ contributes
+$\Xi_{i,r/d}$ if $d\mid r$. In the term $a_{ij}t^j\Xi_i^{d-j}$ with
+$j\ge1$ only $\Xi_{i,r'}$ with $r'\le r-1$ occur. Hence the coefficients
 are determined recursively, they lie in $K$, and they specialize to
 the series of the conjugate maps under every embedding of $K$.
 
 Take a finite place. The integer multiplicities have norm at most one.
 Suppose that the bound holds below $r$. A product of $l\ge2$ positive
-indices summing to $r$ in $\Psi_i^d$ has norm at most
+indices summing to $r$ in $\Xi_i^d$ has norm at most
 $C_\nu^{2r-l}\le C_\nu^{2r-2}$. A product from
-$[\Psi_i^{d-j}]_{r-j}$ with $j\ge1$ has norm at most $C_\nu^{2r-2j}$,
+$[\Xi_i^{d-j}]_{r-j}$ with $j\ge1$ has norm at most $C_\nu^{2r-2j}$,
 and the factor $a_{ij}$ has norm at most $|d|_\nu C_\nu$. For
-$d\mid r$ the term $\Psi_{i,r/d}$ has norm at most
+$d\mid r$ the term $\Xi_{i,r/d}$ has norm at most
 $C_\nu^{2r/d-1}\le C_\nu^{2r-2}$ when $r\ge2$. For $r=1$ the left side
-is zero and $d\Psi_{i,1}=-a_{i1}$. Dividing by $|d|_\nu$ and using
-$|d|_\nu^{-1}\le C_\nu$ gives $|\Psi_{i,r}|_\nu\le C_\nu^{2r-1}$.
+is zero and $d\Xi_{i,1}=-a_{i1}$. Dividing by $|d|_\nu$ and using
+$|d|_\nu^{-1}\le C_\nu$ gives $|\Xi_{i,r}|_\nu\le C_\nu^{2r-1}$.
 
 At an infinite place, Section~\ref{local} gives $|A_i(s)|\le2|s|<\rho_\nu$
 and $|B_i(z)-z|\le|z|/9$ on $|z|\le\rho_\nu$. Since $B_i(A_i(s))=s$, we
 get $|s|\le\tfrac{10}{9}|A_i(s)|$ on $|s|<\rho_\nu/2$. Hence
-$|\Psi_i(t)|=|t/A_i(t)|\le10/9<2$ there.
+$|\Xi_i(t)|=|t/A_i(t)|\le10/9<2$ there.
 \end{proof}
 
 \begin{proof}[Proof of \eqref{inversevalue}]
@@ -2520,7 +2603,7 @@ coefficients in $K_P$, one coefficient equal to $1$, $\|P_0\|=1$ at the
 chosen embedding, and $h([P_0])=H$. Also $\|P_0\|_{\nu'}\ge1$ at every
 place $\nu'$. Write $A_{P_0}(t)=\sum_{j\ge0}b_jt^j$. The coefficient
 $b_j$ is a sum of coefficients $c_\alpha$ of $P_0$ times coefficients of
-$t^{N-|\alpha|}\prod_i\Psi_i(t)^{\alpha_i}$.
+$t^{N-|\alpha|}\prod_i\Xi_i(t)^{\alpha_i}$.
 
 At a finite place $\nu'$ above $\nu$, Lemma~\ref{invcoeffs} and the
 ultrametric inequality give $|b_j|_{\nu'}\le\|P_0\|_{\nu'}C_\nu^{2j}$. At
@@ -2598,6 +2681,900 @@ The proof of \eqref{inverseordereq} used the equal degrees through the
 single return $t\mapsto t^d$ of the parameter and the common multiplier
 $d$ in the local form $(u,v)\mapsto(u^D,Dv)$. It does not extend to
 maps of different degrees.
+
+
+\section{Relations at a fixed argument}\label{fixsec}
+Theorem~\ref{inverseorder} excludes a relation at an argument whose
+modulus is large compared with the degree and the height of the test.
+At a fixed argument $a$ Mahler's method works with the points
+$a^{d^j}$, where the values are linked by the polynomial dynamics:
+$\psi_i(a^{d^j})=f_i^{\circ j}(\psi_i(a))$. A relation at $a$ therefore
+produces a relation at every point $a^{d^j}$. For a minimally dependent list, we determine the minimum degree and the optimal height order of such relations. Even the defining equation lies outside the range of the value estimate \eqref{inversevalue} along the forward orbit. We then reformulate the remaining independence question for two maps.
+
+We keep the notation of Section~\ref{invsec}. Thus
+$f_1,\ldots,f_n\in K[X]$ are monic of degree $d\ge2$, and $\psi_i$ is
+the normalized inverse of the B\"ottcher coordinate $\phi_i$ of $f_i$.
+By Section~\ref{local} each $\psi_i(z)=1/A_i(1/z)$ is holomorphic and
+injective on
+\[
+ \mathcal Z=\{z\in\C:|z|>2/\rho_*\}.
+\]
+There $\psi_i(z^d)=f_i(\psi_i(z))$ by \eqref{inversefe}, and
+$\phi_i(\psi_i(z))=z$. As in Section~\ref{invgerms} put
+$\Phi(x)=(f_1(x_1),\ldots,f_n(x_n))$. For $a\in\mathcal Z$, $j\ge0$ and
+$D=d^j$ put
+\[
+ \mathbf x_j=\bigl(\psi_1(a^D),\ldots,\psi_n(a^D)\bigr)
+ =\Phi^{\circ j}(\mathbf x_0).
+\]
+We say that $\mathbf x_0$ is \emph{minimally dependent} if its
+coordinates are algebraically dependent over $\Qbar$ and any $n-1$ of
+them are algebraically independent over $\Qbar$. For a polynomial $Q$
+we write $h([Q])$ for the projective height of its coefficients, as in
+Theorem~\ref{inverseorder}, and $\deg_iQ$ for its degree in $X_i$.
+
+\subsection{Statements}\label{fixstatements}
+\begin{theorem}\label{fixpair}
+Let $n=2$ and let $f_1,f_2$ satisfy the hypotheses of
+Theorem~\ref{inverseorder}. Let $a\in\mathcal Z$ be algebraic. There are
+$c>0$ and $j_0\ge0$, depending on $f_1$, $f_2$ and $a$, such that for
+every $j\ge j_0$ and every nonzero $Q\in\Qbar[X_1,X_2]$ with
+$Q(\mathbf x_j)=0$,
+\begin{equation}\label{pairheight}
+ h([Q])\ge c\,d^{2j}.
+\end{equation}
+\end{theorem}
+
+There is no restriction on the degree of $Q$ or on its field of
+coefficients. If $\psi_1(a)$ and $\psi_2(a)$ are algebraically
+independent, then no such $Q$ exists and the theorem is empty. Its
+content concerns a hypothetical relation, and it follows from the next
+theorem.
+
+\begin{theorem}\label{fixlist}
+Let $f_1,\ldots,f_n$ satisfy the hypotheses of
+Theorem~\ref{inverseorder}. Let $a\in\mathcal Z$ be such that
+$\mathbf x_0$ is minimally dependent. For each $j$ the polynomials over
+$\Qbar$ that vanish at $\mathbf x_j$ form a principal prime ideal. Let
+$P_j$ be a generator. There are $c_1,c_2>0$ such that for every $j\ge0$
+and $D=d^j$
+\begin{equation}\label{listdegree}
+ c_1D^{n-1}\le\deg_iP_j\le\deg P_j\le c_2D^{n-1}\qquad(1\le i\le n)
+\end{equation}
+and
+\begin{equation}\label{listupper}
+ h([P_j])\le c_2D^n .
+\end{equation}
+For every sufficiently large $j$, every nonzero
+$Q\in\Qbar[X_1,\ldots,X_n]$ with $Q(\mathbf x_j)=0$ satisfies
+\begin{equation}\label{listlower}
+ \deg Q\ge\deg P_j,\qquad h([Q])\ge c_1D^n .
+\end{equation}
+\end{theorem}
+
+Thus the minimum degree and the infimum of the projective heights of a nonzero polynomial
+vanishing at $\mathbf x_j$ have the orders $D^{n-1}$ and $D^n$, and the
+irreducible equation $P_j$ minimizes the degree and attains the optimal height order. The theorem does not
+assert that $P_j$ has exactly the least height. The constants depend on
+the maps and on $a$, and they are not effective.
+
+\begin{remark}\label{fixthreshold}
+Theorem~\ref{fixlist} shows where Theorem~\ref{inverseorder} stops at a
+fixed argument. Apply Theorem~\ref{inverseorder} at the argument $a^D$, to a nonzero relation $Q$ with $Q(\mathbf x_j)=0$.
+Put \(N=\deg Q\), \(E=[K([Q]):\mathbb Q]\) and \(L=D\log|a|\). By Theorem~\ref{fixlist}, \(N\ge\deg P_j\gg D^{n-1}\) and \(h([Q])\gg D^n\). Hence the right side of \eqref{inversethreshold} is \(\gg D^{n(n-1)}\) for every relation. For \(Q=P_j\), Lemma~\ref{transport} bounds \(E\) and \eqref{listdegree}--\eqref{listupper} give an upper bound of the same order. Thus the smallest possible ratio of the right side to the left side is of order \(D^{n(n-1)-1}\) up to constants, and every relation lies outside the range of the value estimate for sufficiently large \(j\).
+\end{remark}
+
+\begin{remark}\label{fixarith}
+Theorem~\ref{fixlist} does not use that $a$ is algebraic. The
+arithmetic of $a$ enters Theorem~\ref{fixpair} only through the
+transcendence of $\psi_1(a)$ and $\psi_2(a)$. Some arithmetic input is
+unavoidable in Nguyen's Question~6.1, since relations occur at complex
+arguments. For $f_1=X^2-1$ and $f_2=X^2+1$ the expansion in
+Section~\ref{invsharp} gives $\psi_1(z)-\psi_2(z)=z^{-1}+O(z^{-2})$ at
+infinity. By the inverse function theorem, for every large integer $m$
+there is $a\in\mathcal Z$ near $m$ with $\psi_1(a)-\psi_2(a)=1/m$.
+\end{remark}
+
+\medskip
+\noindent\emph{Remark on the domain.}
+The domain $\mathcal Z$ is explicit but not maximal. By
+\cite[Proposition~2.1]{LitAS}, the normalized chart
+$w\mapsto\psi_i(1/w)$ has a largest punctured disk of holomorphy
+$0<|w|<R_i$, where $0<R_i\le1$ and $R_i=1$ when the Julia set is
+connected. This disk is stable under $w\mapsto w^d$, so the identity
+theorem extends the functional equation throughout it. Thus
+$\psi_i(z^d)=f_i(\psi_i(z))$ for $|z|>1/R_i$.
+
+Let $|a|>\max_i R_i^{-1}$. Then $|a|>1$, all forward arguments remain
+in the common extended domain, and $b=a^{d^{j_1}}\in\mathcal Z$ for some
+$j_1\ge0$. The list at level $k$ based at $b$ is $\mathbf x_{j_1+k}$
+based at $a$. The monic equations in the proof of
+Lemma~\ref{transport}\,(i) apply on the extended domain: for each
+sublist the field over $\Qbar$ at level zero is algebraic over the
+corresponding field at level $j$. In particular the transcendence
+degrees of all sublists are preserved.
+
+Under the map hypotheses of Theorem~\ref{fixpair}, algebraicity of
+$a$ implies algebraicity of $b$, and that theorem gives the estimate
+at $a$ for $j\ge j_1+j_0$, with $c$ replaced by $c d^{-2j_1}$.
+Under the map hypotheses of Theorem~\ref{fixlist}, minimal dependence
+at $a$ implies minimal dependence at $b$. Applying the theorem at
+$b$ gives its assertions on the tail at $a$, with
+$d^{j-j_1}=D/d^{j_1}$ in place of $D$ and the fixed factors absorbed
+into the constants. The lower height bound holds for sufficiently
+large $j$. At each earlier level minimal dependence gives a
+height-one prime ideal with an irreducible generator of positive
+degree in each variable. Adjusting the constants to cover this
+finite prefix gives the degree and upper height bounds for all $j$.
+\medskip
+
+The proofs combine three ingredients. The first is a bound for the
+generic degree of the map from the locus of $\mathbf x_0$ to the locus
+of $\mathbf x_j$. For curves it is contained in a theorem of Saleh and
+Yap \cite[Theorem~1.1]{SY}. They determine the eventual bidegrees of
+the images of a curve that is not preperiodic under a split polynomial
+map, also for maps of different degrees. We give a direct proof in our
+setting (Lemma~\ref{curvedegree}). It avoids checking that hypothesis,
+uses only Nguyen's functional independence, and applies to every irreducible complex curve with both projections dominant. We need this generality, since higher dimension is reduced to
+curves in slices by two coordinates (Proposition~\ref{bounded}). The
+second ingredient is the dynamical Bogomolov theorem of Ghioca, Nguyen
+and Ye \cite[Theorem~1.1]{GNY1}, \cite[Theorem~1.1(2)]{GNY2}. It
+provides many algebraic points of large height on the image varieties.
+This is the deep input of the section. The third ingredient is
+elementary. The lexicographically initial coefficient of a product is the product of the initial coefficients of its factors. This retains the compulsory roots, which Jensen's formula counts without a charge for the remaining roots. The upper bound \eqref{listupper} is a norm computation. For
+the height of forward images of a hypersurface under a morphism of
+projective space, with the same scaling by degrees, compare Hutz
+\cite[Theorems~4.5 and~4.9]{Hutz}.
+
+The remaining gap is described in Section~\ref{fixgap}. There we
+construct explicit algebraic points near $\mathbf x_0$ at which a
+hypothetical relation is exponentially small, and we state the lower
+bound that would exclude it as Problem~\ref{pairproblem}.
+
+\subsection{Transport of a relation}\label{fixtransport}
+\begin{lemma}\label{transport}
+Let $a\in\mathcal Z$, $j\ge0$ and $D=d^j$.
+\begin{enumerate}
+\item The field $\Qbar(\mathbf x_0)$ contains $\Qbar(\mathbf x_j)$ and is
+algebraic over it. For every set $I$ of indices, the coordinates of
+$\mathbf x_0$ with index in $I$ are algebraically independent over
+$\Qbar$ if and only if those of $\mathbf x_j$ are.
+\item Suppose that $\mathbf x_0$ is minimally dependent. Then so is
+$\mathbf x_j$. The ideal of polynomials over $\Qbar$ vanishing at
+$\mathbf x_j$ is generated by an irreducible polynomial $P_j$, which
+involves every variable. Its zero set $\mathcal V_j$ is
+$\Phi^{\circ j}(\mathcal V_0)$. If $K_0\supset K$ is a number field
+containing the coefficients of $P_0$, then $P_j$ can be chosen with
+coefficients in $K_0$.
+\item Under the hypothesis of (ii) put
+$e_j=[\Qbar(\mathbf x_0):\Qbar(\mathbf x_j)]$. Then for every $i$
+\begin{equation}\label{projformula}
+ e_j\deg_iP_j=D^{n-1}\deg_iP_0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each coordinate $\psi_i(a)$ of $\mathbf x_0$ is a root of the monic
+polynomial $f_i^{\circ j}(X)-\psi_i(a^D)$ over $\Qbar(\mathbf x_j)$.
+This proves (i), since transcendence degrees do not change in algebraic
+extensions.
+
+For (ii), $\mathbf x_j$ is minimally dependent by (i). Its ideal is a
+prime ideal of $\Qbar[X_1,\ldots,X_n]$ whose quotient has transcendence
+degree $n-1$. It has height one, so it is principal because the
+polynomial ring is factorial. If the generator $P_j$ did not involve
+$X_i$, the other $n-1$ coordinates would be dependent. The map $\Phi$ is
+finite, since each $f_i$ is monic. Hence $\Phi^{\circ j}(\mathcal V_0)$
+is closed and irreducible of dimension $n-1$. It lies in
+$\mathcal V_j$, since $P_j\circ\Phi^{\circ j}$ vanishes at $\mathbf x_0$
+and is therefore divisible by $P_0$. Both are irreducible hypersurfaces,
+so they coincide. An automorphism of $\Qbar$ over $K_0$ fixes
+$\mathcal V_0$ and $\Phi$, hence fixes $\mathcal V_j$. So $P_j$,
+normalized to have one coefficient equal to $1$, has coefficients in
+$K_0$.
+
+For (iii) let $\hat{\mathbf x}_j$ denote $\mathbf x_j$ without its
+coordinate $i$. Since $P_0$ is irreducible and involves $X_i$, Gauss's
+lemma shows that it is irreducible over $\Qbar(X_l:l\ne i)$. The
+coordinates of $\hat{\mathbf x}_0$ are independent, so
+$[\Qbar(\mathbf x_0):\Qbar(\hat{\mathbf x}_0)]=\deg_iP_0$. In the same
+way $[\Qbar(\mathbf x_j):\Qbar(\hat{\mathbf x}_j)]=\deg_iP_j$. If $u$
+is transcendental over a field $k$, then $f_l^{\circ j}(T)-u$ is
+irreducible over $k(u)$ by Gauss's lemma, since it has degree one in
+$u$. Adjoining the coordinates of $\hat{\mathbf x}_0$ one at a time
+therefore gives
+$[\Qbar(\hat{\mathbf x}_0):\Qbar(\hat{\mathbf x}_j)]=D^{n-1}$. Computing
+$[\Qbar(\mathbf x_0):\Qbar(\hat{\mathbf x}_j)]$ through
+$\Qbar(\hat{\mathbf x}_0)$ and through $\Qbar(\mathbf x_j)$ gives
+\eqref{projformula}.
+\end{proof}
+
+By \eqref{projformula}, the partial degrees of $P_j$ have the order
+$D^{n-1}$ precisely when $e_j$ is bounded. The next three results prove
+that it is.
+
+\subsection{Curves}\label{fixcurves}
+For curves that are not preperiodic under any map
+$(f_1^{\circ a},f_2^{\circ b})$, the following lemma is a special case
+of Saleh and Yap \cite[Theorem~1.1]{SY}.
+Theorem~1.1(1) of Saleh and Yap applies to the projective closures of the curves below. Indeed, if such a curve were preperiodic under \((f_1^{\circ a},f_2^{\circ b})\), a periodic image and its normalization would give a self-map of degree both \(d^{am}\) and \(d^{bm}\), where \(m\) is the period, by composing with the two projections. Hence \(a=b\), and the Medvedev--Scanlon invariant-curve classification as used in Nguyen's proof of Theorem~1.3 gives the common polynomial semiconjugacy excluded by \eqref{noconj}. The same projection degree formula as in \eqref{projformula} turns the eventual bidegree formula into bounded generic degree. We give a direct proof below.
+
+\begin{lemma}\label{curvedegree}
+Let $f_1,f_2$ satisfy the hypotheses of Theorem~\ref{inverseorder} with
+$n=2$. Let $\Gamma\subset\mathbb A^2$ be an irreducible curve over $\C$
+on which both coordinate functions are nonconstant. For $j\ge0$ let
+$\Gamma_j=\Phi^{\circ j}(\Gamma)$, and let $e_j(\Gamma)$ be the degree
+of the map $\Gamma\to\Gamma_j$ induced by $\Phi^{\circ j}$. Then
+$e_j(\Gamma)$ is bounded independently of $j$.
+\end{lemma}
+
+\begin{proof}
+Since $\Phi$ is finite, $\Gamma_j$ is an irreducible closed curve on
+which both coordinate functions are nonconstant. Let
+$\widetilde\Gamma_j$ be the smooth projective curve with function field
+$\C(\Gamma_j)$, and let $X_j,Y_j$ be the two coordinate functions,
+viewed as rational functions on $\widetilde\Gamma_j$. The map $\Phi$
+induces a finite surjective map
+$\pi_j:\widetilde\Gamma_j\to\widetilde\Gamma_{j+1}$ with
+$\pi_j^*X_{j+1}=f_1(X_j)$ and $\pi_j^*Y_{j+1}=f_2(Y_j)$. Its degree is
+$e_{j+1}(\Gamma)/e_j(\Gamma)$.
+
+Let $S_j$ be the set of points of $\widetilde\Gamma_j$ at which $X_j$
+or $Y_j$ has a pole. It is not empty. Since $f_1$ and $f_2$ are
+polynomials, $f_1(X_j)$ or $f_2(Y_j)$ has a pole exactly where $X_j$
+or $Y_j$ has one. Hence $\pi_j^{-1}(S_{j+1})=S_j$. Thus
+$\pi_j(S_j)=S_{j+1}$, and the cardinality of $S_j$ does not increase.
+It equals some $r\ge1$ for all $j\ge j_1$. For such $j$ every point of
+$S_{j+1}$ has exactly one preimage under $\pi_j$, and $\pi_j$ is
+totally ramified there.
+
+Suppose that $e_j(\Gamma)$ is unbounded. The composite map
+$\widetilde\Gamma_{j_1}\to\widetilde\Gamma_j$ has degree
+$E=e_j(\Gamma)/e_{j_1}(\Gamma)$, which tends to infinity with $j$. It
+is totally ramified over the $r$ points of $S_j$. Write $g(\cdot)$ for
+the genus. The Riemann--Hurwitz formula gives
+\[
+ 2g(\widetilde\Gamma_{j_1})-2\ge E\bigl(2g(\widetilde\Gamma_j)-2\bigr)+r(E-1).
+\]
+For large $j$ this forces $g(\widetilde\Gamma_j)=0$ and $r\le2$. Since
+$e_{j_2+j}(\Gamma)=e_{j_2}(\Gamma)e_j(\Gamma_{j_2})$, we may replace
+$\Gamma$ by $\Gamma_{j_2}$ for a large $j_2$. So we may assume that
+every $\widetilde\Gamma_j$ is a projective line, that $S_j$ has $r\le2$
+points for all $j$, and that the degree $E_j$ of the composite map
+$\Pi_j:\widetilde\Gamma_0\to\widetilde\Gamma_j$ tends to infinity. Here
+$\Pi_j^{-1}(S_j)=S_0$, and $\Pi_j$ is totally ramified over $S_j$.
+
+\emph{The case $r=2$.} Every point of $S_0$ is a pole of $X_0$ or of
+$Y_0$. Interchanging the two coordinates if necessary, which preserves
+the hypotheses, we choose a point of $S_0$ at which $X_0$ has a pole.
+Choose coordinates $s$ on $\widetilde\Gamma_0$ and $\sigma$ on
+$\widetilde\Gamma_j$ such that this point is $s=\infty$, the other point
+of $S_0$ is $s=0$, and $S_j=\{0,\infty\}$ with $\Pi_j(\infty)=\infty$.
+Then $\Pi_j(s)=c_js^{E_j}$ with $c_j\ne0$. Let $p\ge1$ be the order of
+the pole of $X_0$ at $s=\infty$. For large $|s|$ the function
+$\phi_1(X_0(s))$ is defined and
+\[
+ \phi_1(X_0(s))=\lambda s^p\Bigl(1+\sum_{k\ge1}\beta_ks^{-k}\Bigr),
+ \qquad\lambda\ne0,
+\]
+with a convergent series. The functional equation of $\phi_1$ gives
+\[
+ \phi_1(X_0(s))^D=\phi_1\bigl(f_1^{\circ j}(X_0(s))\bigr)
+ =\phi_1\bigl(X_j(c_js^{E_j})\bigr).
+\]
+The right side is invariant under $s\mapsto\zeta s$ for every $\zeta$
+with $\zeta^{E_j}=1$. Suppose that some $\beta_k$ is nonzero, and let
+$k$ be the least such index. Comparing the coefficients of $s^{pD}$ and
+of $s^{pD-k}$ in $\phi_1(X_0(\zeta s))^D=\phi_1(X_0(s))^D$ gives
+$\zeta^{pD}=1$ and then $\zeta^{k}=1$, since $D\beta_k\ne0$. Hence $E_j$
+divides $k$, which is impossible for large $j$. Therefore
+$\phi_1(X_0(s))=\lambda s^p$, and $X_0(s)=\psi_1(\lambda s^p)$ for large
+$|s|$. Then $\psi_1(z)$ belongs to $\C(s)$ with $s^p=z/\lambda$, so
+$\psi_1$ is algebraic over $\C(z)$. This contradicts
+Lemma~\ref{invindep}.
+
+\emph{The case $r=1$.} Now $X_0$ and $Y_0$ are polynomials in a
+coordinate $s$ on $\widetilde\Gamma_0$, of degrees $p,q\ge1$.
+Similarly $X_j$ and $Y_j$ are polynomials in a coordinate $\sigma$ on
+$\widetilde\Gamma_j$, and $\Pi_j$ is a polynomial of degree $E_j$. For
+large $|s|$ put
+\[
+ G(s)=\frac{\phi_2(Y_0(s))^p}{\phi_1(X_0(s))^q} .
+\]
+It is a convergent series in $s^{-1}$ with nonzero constant term. Define
+$H_j(\sigma)$ in the same way from $X_j$ and $Y_j$, with the same
+exponents $p$ and $q$. The functional equations give
+$G(s)^D=H_j(\Pi_j(s))$. Suppose that $G$ is not constant, and let $k$
+be the order in $s^{-1}$ of its first nonconstant term. Then $G^D$ has
+its first nonconstant term in the same order $k$. In particular $H_j$
+is not constant, and it has a finite nonzero limit at infinity. If its
+first nonconstant term has order $k'\ge1$ in $\sigma^{-1}$, then that of
+$H_j\circ\Pi_j$ has order $k'E_j\ge E_j$. This is impossible once
+$E_j>k$. Hence $G$ is constant.
+
+Choose a branch $u=\phi_1(X_0(s))^{1/p}$ near $s=\infty$. It is a local
+coordinate there with a simple pole. Since $G$ is constant,
+$\phi_2(Y_0(s))=bu^q$ with a constant $b\ne0$. Hence, for large $|u|$,
+\[
+ X_0=\psi_1(u^p),\qquad Y_0=\psi_2(bu^q).
+\]
+For $i=1,2$ and $k\ge1$ let $L_{i,k}$ be the polynomial part of the
+Laurent expansion of $\phi_i(Z)^k$ at $Z=\infty$. It is monic of degree
+$k$, and $L_{i,k}(\psi_i(w))=w^k+O(w^{-1})$ as $w\to\infty$. The
+function
+\[
+ L_{2,p}\bigl(f_2^{\circ j}(Y_0)\bigr)-b^{pD}L_{1,q}\bigl(f_1^{\circ j}(X_0)\bigr)
+\]
+is a polynomial in $s$. Since $f_1^{\circ j}(X_0)=\psi_1(u^{pD})$ and
+$f_2^{\circ j}(Y_0)=\psi_2(b^Du^{qD})$, it tends to zero as
+$s\to\infty$. So it vanishes identically. Put $v=u^D$, which ranges
+over a neighborhood of infinity. For every $j\ge0$ we obtain
+\begin{equation}\label{Lidentity}
+ L_{2,p}\bigl(\psi_2(b^Dv^q)\bigr)=b^{pD}L_{1,q}\bigl(\psi_1(v^p)\bigr).
+\end{equation}
+Write $L_{2,p}(\psi_2(w))=w^p+\sum_{m\ge1}\lambda_mw^{-m}$. Some
+$\lambda_m$ is nonzero, since otherwise $\psi_2$ would be algebraic over
+$\C(w)$, contrary to Lemma~\ref{invindep}. Let $k$ be the least index
+with $\lambda_k\ne0$, and let $\mu$ be the coefficient of $v^{-qk}$ in
+$L_{1,q}(\psi_1(v^p))$. Only the term $m=k$ contributes to $v^{-qk}$ on
+the left of \eqref{Lidentity}. Comparing these coefficients gives
+$\lambda_kb^{-kD}=\mu b^{pD}$ for every $j$. Hence $b^{(p+k)d^j}$ does
+not depend on $j$, and $b$ is a root of unity. For large $j$ the root
+of unity $\zeta=b^{d^j}$ has order prime to $d$. Then \eqref{Lidentity}
+shows that $\psi_1(v^p)$ and $\psi_2(\zeta v^q)$ satisfy the nonzero
+polynomial $L_{2,p}(X_2)-\zeta^pL_{1,q}(X_1)$. Nguyen
+\cite[\S1]{NgLocal} defines $M_d$ as the set of polynomials $\xi v^m$
+with $m\ge1$ and $\xi$ a root of unity of order prime to $d$. Both
+$v^p$ and $\zeta v^q$ belong to $M_d$. Nguyen's Theorem~1.3
+\cite{NgLocal} therefore gives iterates of $f_1$ and $f_2$ that are
+semiconjugate to a common polynomial. As in the proof of
+Lemma~\ref{invindep}, the two iterates have the same order, and
+\eqref{noconj} excludes this.
+\end{proof}
+
+\subsection{Branches of one map}\label{fixbranches}
+\begin{lemma}\label{branchfinite}
+Let $f$ be one of the maps $f_1,\ldots,f_n$ and let $A\ge1$. Only
+finitely many irreducible curves in $\mathbb A^2_\C$ are components of
+a curve $f^{\circ j}(X)=f^{\circ j}(Y)$ for some $j\ge0$ and have degree
+at most $A$ in each variable.
+\end{lemma}
+
+\begin{proof}
+Write $\phi=\phi_f$ and $\psi=\psi_f$, and let $D=d^j$. The polynomial
+$f^{\circ j}(X)-f^{\circ j}(Y)$ is monic in $Y$ up to sign, of degree
+$D$. For each $\zeta$ with $\zeta^D=1$ the Laurent series
+$y_\zeta=\psi(\zeta\phi(X))$ in $X^{-1}$ is a root, since
+$f^{\circ j}(y_\zeta)=\psi(\phi(X)^D)=f^{\circ j}(X)$. These $D$ series
+are distinct, so they are all the roots. Every irreducible factor has
+constant leading coefficient in $Y$ and positive degree in $Y$. So it
+vanishes at some $y_\zeta$, and $y_\zeta$ determines the factor up to a
+scalar as its minimal polynomial over $\C(X)$. A factor of degree at most
+$A$ in $Y$ has at most $A$ such roots. Hence it suffices to show that
+only finitely many roots of unity $\zeta$ have the property that
+$y_\zeta$ satisfies a nonzero polynomial of degree at most $A$ in each
+variable.
+
+Write $\psi(w)=w+\sum_{m\ge0}c_mw^{-m}$ and $\mu=\zeta^{-1}$. Then
+\[
+ \zeta^{-1}y_\zeta=\phi(X)+\sum_{m\ge0}c_m\mu^{m+1}\phi(X)^{-m}.
+\]
+Since $\phi(X)^{-m}$ has order $m$ in $X^{-1}$, only finitely many
+terms contribute to a given power of $X$. Hence every Laurent
+coefficient of $X^i(\zeta^{-1}y_\zeta)^k$ is a polynomial in $\mu$. A
+polynomial relation for $y_\zeta$ of degree at most $A$ in each variable
+is a linear dependence of the $(A+1)^2$ series
+$X^i(\zeta^{-1}y_\zeta)^k$, $0\le i,k\le A$. It means that every
+maximal minor of the matrix of their Laurent coefficients vanishes.
+These minors are polynomials in $\mu$. If infinitely many $\zeta$ had
+the property, every minor would vanish identically, and in particular at
+$\mu=0$. At $\mu=0$ the series are $X^i\phi(X)^k$. Their dependence
+would make $\phi$ algebraic over $\C(X)$, and then also its inverse
+$\psi$. This contradicts Lemma~\ref{invindep}.
+\end{proof}
+
+\subsection{Bounded generic degree}\label{fixbounded}
+\begin{proposition}\label{bounded}
+Under the hypotheses of Theorem~\ref{fixlist} the degrees $e_j$ of
+Lemma~\ref{transport} are bounded independently of $j$.
+\end{proposition}
+
+\begin{proof}
+For $n=2$ the curve $\mathcal V_0$, taken over $\C$, satisfies the
+hypotheses of Lemma~\ref{curvedegree}. Its two coordinate functions are
+nonconstant by minimal dependence. Degrees of extensions of function
+fields do not change when the algebraically closed field $\Qbar$ is
+replaced by $\C$. So $e_j=e_j(\mathcal V_0)$ is bounded.
+
+Let $n\ge3$. Put $\mathbf x=\mathbf x_0$, $F_i=f_i^{\circ j}$ and
+$F=\Phi^{\circ j}$. Each $\Qbar(\mathbf x_j)$-embedding of
+$\Qbar(\mathbf x)$ into $\C$ sends $\mathbf x$ to a point
+$\mathbf y\in\mathcal V_0(\C)$ with $F(\mathbf y)=F(\mathbf x)$, and
+distinct embeddings give distinct points. There are $e_j$ embeddings.
+Each such $\mathbf y$ is the image of $\mathbf x$ under an isomorphism
+over $\Qbar$, so it is minimally dependent with ideal $(P_0)$. It
+suffices to bound, for each $i$, the number of values $y_i$ that occur,
+independently of $j$.
+
+Fix $i$ and choose $l\ne i$. Let $k$ be the algebraic closure in $\C$ of
+the field generated over $\Qbar$ by the $n-2$ coordinates $x_m$ with
+$m\ne i,l$. These coordinates are algebraically independent. Each $y_m$
+is algebraic over $\Qbar(x_m)$ and conversely, since
+$F_m(y_m)=F_m(x_m)$. So $k$ is also the algebraic closure of the field
+generated by the $y_m$ with $m\ne i,l$, and these are independent too.
+The isomorphism $x_m\mapsto y_m$ over $\Qbar$ therefore extends to an
+automorphism $\tau$ of $k$.
+
+The pair $(x_i,x_l)$ has transcendence degree one over $k$, and each of
+$x_i$ and $x_l$ is transcendental over $k$, by minimal dependence. So
+$(x_i,x_l)$ is a generic point over $k$ of an irreducible curve
+$\Gamma'\subset\mathbb A^2$, on which both coordinates are
+nonconstant. It is a component of the plane curve
+$P_0(x_m;X_i,X_l)=0$, where the $x_m$ with $m\ne i,l$ are substituted.
+In the same way $(y_i,y_l)$ defines a component $\Gamma''$ of
+$P_0(y_m;X_i,X_l)=0$. Since $P_0$ has coefficients in $\Qbar$, the
+automorphism $\tau$ maps the components of the first plane
+curve onto those of the second. It preserves the degrees of their maps
+under $(F_i,F_l)$, since these maps are defined over $\Qbar$. The first
+plane curve has finitely many components, and they do not depend on $j$
+or on $\mathbf y$. Lemma~\ref{curvedegree}, applied after extension of
+scalars from $k$ to $\C$ to the components with both coordinates
+nonconstant and to the pair
+$(f_i,f_l)$, gives a bound $B$, independent of $j$ and $\mathbf y$, for
+\[
+ \bigl[L_1:L'\bigr]\quad\text{and}\quad\bigl[L_2:L'\bigr],
+ \qquad L_1=k(x_i,x_l),\quad L_2=k(y_i,y_l),\quad
+ L'=k\bigl(F_i(x_i),F_l(x_l)\bigr).
+\]
+Here $L'\subset L_1\cap L_2$, since
+$F_i(y_i)=F_i(x_i)$ and $F_l(y_l)=F_l(x_l)$.
+
+The degree of $x_l$ over $k(x_i)$ is at most $\deg_lP_0$, and likewise
+for $y_l$ over $k(y_i)$. By the compositum bound
+$[L_1L_2:L_1]\le[L_2:L']$,
+\[
+ [k(x_i,y_i):k(x_i)]\le[L_1L_2:L_1]\,
+ [L_1:k(x_i)]\le B\deg_lP_0 ,
+\]
+and the degree of $k(x_i,y_i)$ over $k(y_i)$ has the same bound. Put
+$A=B\deg_lP_0$. Since $x_i$ is transcendental over $k$, the pair
+$(x_i,y_i)$ is a generic point over $k$ of an irreducible curve with
+degree at most $A$ in each variable. Its equation divides
+$F_i(X)-F_i(Y)$ over $k$. The irreducible factors of this polynomial
+over $\Qbar$ remain irreducible over the algebraically closed field $k$.
+So the curve is one of the components over $\Qbar$ of
+$F_i(X)=F_i(Y)$. By Lemma~\ref{branchfinite} these components lie in a
+finite set $Z_1,\ldots,Z_M$ independent of $j$. Each equation
+$Z_\nu(x_i,Y)$ is a nonzero polynomial in $Y$ of degree at most $A$,
+since its leading coefficient in $Y$ is constant. Hence $y_i$ takes at
+most $MA$ values. Here $M$ and $A$ depend on $i$ but not on $j$. The
+product of these bounds over $i$ bounds $e_j$.
+\end{proof}
+
+\subsection{The upper bound for the height}\label{fixupper}
+\begin{lemma}\label{normlemma}
+Under the hypotheses of Theorem~\ref{fixlist}, let $K_0$ be as in
+Lemma~\ref{transport}, with $P_0$ over $K_0$. For $j\ge0$ let
+\[
+ \mathcal N_j(U_1,\ldots,U_n)=\prod P_0(\mathbf r),
+\]
+the product over the $D^n$ points $\mathbf r$ with
+$f_i^{\circ j}(r_i)=U_i$ for all $i$, counted with multiplicity.
+Then $\mathcal N_j$ is a polynomial over $K_0$, and
+$\mathcal N_j=c_jP_j^{e_j}$ with $c_j\in K_0^\times$ for $P_j$ over
+$K_0$. There is $c>0$, independent of $j$, with
+$h([P_j])\le cD^n/e_j$.
+\end{lemma}
+
+\begin{proof}
+The product is symmetric in the roots of each monic polynomial
+$f_i^{\circ j}(X)-U_i$. So it is a polynomial in $U$ with coefficients
+in $K_0$. Its zero set is $\Phi^{\circ j}(\mathcal V_0)=\mathcal V_j$.
+Hence $\mathcal N_j=c_jP_j^e$ for some $e\ge1$ and $c_j\in K_0^\times$.
+
+To find $e$, choose $u\in\mathcal V_j(\C)$ with the following
+properties. The point $u$ is smooth on $\mathcal V_j$ and
+$\nabla P_j(u)\ne0$. The $D^n$ points of $(\Phi^{\circ j})^{-1}(u)$ are
+distinct, exactly $e_j$ of them lie on $\mathcal V_0$, and
+$\nabla P_0$ does not vanish at those. Each condition excludes a proper
+closed subset of $\mathcal V_j$. For the distinctness, the branch locus
+of $\Phi^{\circ j}$ is a finite union of hyperplanes $U_i={\rm const}$,
+and $\mathcal V_j$ is in none of them because it dominates every
+coordinate. For the count, the finite map
+$\mathcal V_0\to\mathcal V_j$ has degree $e_j$. For the gradient, its
+zero set on $\mathcal V_0$ is proper and closed, so its image is proper
+and closed. Near $u$ the local inverses $\xi_1,\ldots,\xi_{D^n}$ of
+$\Phi^{\circ j}$ are holomorphic, and
+$\mathcal N_j=\prod_k P_0\circ\xi_k$. A factor with
+$\xi_k(u)\notin\mathcal V_0$ does not vanish at $u$. If
+$\xi_k(u)\in\mathcal V_0$, then $\Phi^{\circ j}$ maps the germ of
+$\mathcal V_0$ at $\xi_k(u)$ biholomorphically onto a hypersurface germ
+in $\mathcal V_j$, hence onto the germ of $\mathcal V_j$ at the smooth
+point $u$. The function $P_0\circ\xi_k$ has nonzero gradient at $u$ and
+vanishes on this germ, so it is a unit times $P_j$ near $u$. Hence
+$\mathcal N_j$ is a unit times $P_j^{e_j}$ near $u$, and $e=e_j$.
+
+For the height, let $\nu$ be a place of $K_0$ and use the absolute
+values of Section~\ref{local}. At an infinite place choose $R_\nu\ge1$
+with $|f_i(z)|\ge2|z|$ for $|z|\ge R_\nu$ and all $i$. At a finite
+place let $R_\nu$ be the maximum of $1$ and the absolute values of the
+coefficients of the $f_i$. If $|z|_\nu>R_\nu$ at a finite place, then
+$|f_i(z)|_\nu=|z|_\nu^d>R_\nu$. In both cases the roots of
+$f_i^{\circ j}(X)=U_i$ with $|U_i|_\nu\le1$ satisfy
+$|r_i|_\nu\le R_\nu$. Hence on the closed unit polydisk
+\[
+ |\mathcal N_j(U)|_\nu\le C_\nu^{D^n},\qquad
+ C_\nu=M_\nu\|P_0\|_\nu R_\nu^{\deg P_0},
+\]
+where $M_\nu$ is the number of monomials of $P_0$ at an infinite place
+and $M_\nu=1$ at a finite place. Here $C_\nu=1$ for all but finitely
+many $\nu$. At an infinite place Cauchy's estimate bounds the
+coefficients of $P_j$ by the supremum of $|P_j|$ on the unit torus,
+which is at most $(C_\nu^{D^n}/|c_j|_\nu)^{1/e_j}$. At a finite place
+the Gauss norm is multiplicative and equals the supremum on the closed
+unit polydisk over the completion of an algebraic closure. In both cases
+\[
+ e_j\log\|P_j\|_\nu\le D^n\log C_\nu-\log|c_j|_\nu .
+\]
+Summing with the weights $n_\nu$ and using the product formula for
+$c_j$ gives the assertion with $c=\sum_\nu n_\nu\log C_\nu$.
+\end{proof}
+
+\subsection{Points of small height}\label{fixsmall}
+For a polynomial $f$ of degree $d\ge2$ over $\Qbar$, the canonical
+height $\hat h_f(z)=\lim_kd^{-k}h(f^{\circ k}(z))$ exists for
+$z\in\Qbar$. It satisfies $\hat h_f(f(z))=d\hat h_f(z)$ and
+$|\hat h_f(z)-h(z)|\le c_f$. Indeed the elementary local estimates give
+$|h(f(z))-dh(z)|\le c'_f$, and Tate's telescoping argument gives
+$c_f=c'_f/(d-1)$. These are the canonical heights of the rational maps
+$f$ used by Ghioca, Nguyen and Ye. Their theorems exclude exceptional
+rational maps, a class that is a priori larger than ours.
+
+\begin{lemma}\label{gnyexc}
+A polynomial over $\C$ of degree $d\ge2$ that is not exceptional is
+not conjugate by a M\"obius transformation to $z^{\pm d}$, to $\pm C_d$
+or to a Latt\`es map.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be such a polynomial. Then $f^{-1}(\infty)=\{\infty\}$. A
+Latt\`es map $g$ satisfies $g\circ\Theta=\Theta\circ L$, where
+$\Theta$ is a finite map from a complex torus $T$ onto $\mathbb P^1$
+and $L$ is an affine endomorphism of $T$ of degree $d$, so that every
+fibre of $L$ has $d$ points. If $f$ were conjugate to
+$g$, some point $p$ would satisfy $g^{-1}(p)=\{p\}$. The finite set
+$\Theta^{-1}(p)$ would then contain $L^{-1}(\Theta^{-1}(p))$, which has
+$d$ times as many points. This is impossible. Suppose that $\eta\circ
+f\circ\eta^{-1}=g$ with $g\in\{z^d,z^{-d},\pm C_d\}$. Then
+$p=\eta(\infty)$ satisfies $g^{-1}(p)=\{p\}$. For $z^{-d}$ no point has
+this property. For $\pm C_d$ only $p=\infty$ has it. A finite such
+point would give $g(z)=p+\lambda(z-p)^d$, with a single critical point
+fixed by $g$. But for $d\ge3$ the polynomial $C_d$ has the $d-1$
+distinct critical points $2\cos(\pi k/d)$, and for $d=2$ its critical
+point $0$ is not fixed by $\pm C_2$. For $z^d$ the point $p$ is $0$ or
+$\infty$, and $z\mapsto1/z$ commutes with $z^d$. In all cases we may
+take $\eta(\infty)=\infty$. Then $\eta$ is affine, and $f$ is
+exceptional, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{smallpoints}
+Under the hypotheses of Theorem~\ref{fixlist} there are $\epsilon>0$
+and a proper Zariski closed subset $W\subset\mathcal V_0$ defined over
+$\Qbar$ such that
+\[
+ \sum_{i=1}^n\hat h_{f_i}(y_i)\ge\epsilon
+ \qquad\text{for all }\mathbf y\in\mathcal V_0(\Qbar)\setminus W .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose not. The proper Zariski closed subsets of $\mathcal V_0$
+defined over $\Qbar$ form a countable set $W_1,W_2,\ldots$. For each $k$
+choose $\mathbf y_k\in\mathcal V_0(\Qbar)$ outside
+$W_1\cup\cdots\cup W_k$ with height sum below $1/k$. The Zariski closure
+of $\{\mathbf y_k\}$ is defined over $\Qbar$. It is not proper, since it
+would be some $W_m$, which omits $\mathbf y_k$ for $k\ge m$. So the
+sequence is Zariski dense in the closure $\overline{\mathcal V}_0$ of
+$\mathcal V_0$ in $(\mathbb P^1)^n$, and the height sums tend to zero.
+The maps $f_i$ are not exceptional as rational maps by
+Lemma~\ref{gnyexc}. Theorem~1.1(2) of Ghioca, Nguyen and Ye \cite{GNY2}
+gives a finite set $S$ of pairs $(i,i')$, positive integers
+$\ell_i,\ell_{i'}$ with $d^{\ell_i}=d^{\ell_{i'}}$, and curves
+$C_{i,i'}\subset(\mathbb P^1)^2$ preperiodic under
+$(f_i^{\circ\ell_i},f_{i'}^{\circ\ell_{i'}})$ such that
+$\overline{\mathcal V}_0$ is an irreducible component of
+$\bigcap_{(i,i')\in S}\pi_{i,i'}^{-1}(C_{i,i'})$. Here $\pi_{i,i'}$ is
+the projection to the coordinates $i,i'$. For $n=2$ the curve case is
+\cite[Theorem~1.1]{GNY1}.
+
+Consider a pair with $i=i'$. The variety $\mathcal V_0$ dominates the
+coordinate $i$, so $C_{i,i}$ contains the diagonal. Then $C_{i,i}$ is
+the diagonal and $\pi_{i,i}^{-1}(C_{i,i})$ is the whole space. Consider
+a pair with $i\ne i'$. Then $\pi_{i,i'}(\overline{\mathcal V}_0)\subset
+C_{i,i'}$. If $n\ge3$, any two coordinates are independent on
+$\mathcal V_0$, so this projection is dense in $(\mathbb P^1)^2$, which
+is impossible. If $n=2$, then $\overline{\mathcal V}_0=C_{1,2}$, and
+$\ell_1=\ell_2=\ell$. So $\mathcal V_0$ is preperiodic under
+$\Phi^{\circ\ell}$, and the curves $\mathcal V_{\ell k}$, $k\ge0$, form a
+finite set. But $\deg_1P_j\to\infty$ by \eqref{projformula} and
+Proposition~\ref{bounded}. Hence no pair with $i\ne i'$ occurs. Then
+$\overline{\mathcal V}_0$ is a component of $(\mathbb P^1)^n$, which is
+false for a hypersurface.
+\end{proof}
+
+\subsection{The lower bound for every multiple}\label{fixlower}
+We count points of large height on every multiple of $P_j$ through one
+coefficient. The first lemma bounds the heights of any selection of
+roots of a polynomial without charging the other roots. This is why the
+degree of the multiple does not enter.
+
+\begin{lemma}\label{jensen}
+Let $R\in\Qbar[Y]$ be nonzero and let $\lambda_1,\ldots,\lambda_b$ be a
+submultiset of its roots, counted with multiplicity. Then
+\[
+ \sum_{\beta=1}^bh(\lambda_\beta)\le h([R])+(b+1)\log2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Work in a number field containing the coefficients and the roots of
+$R$, and let $r$ be the leading coefficient. At an infinite place apply
+Jensen's formula to $Z^{\deg R}R(1/Z)$ on the circle of radius $1/2$.
+Its value at $0$ is $r$, its zeros in the disk are the $1/\lambda$ with
+$|\lambda|>2$, and its supremum on the circle is at most twice the
+largest coefficient modulus. Hence
+\[
+ \log|r|+\sum_{\text{all roots}}\log^+\frac{|\lambda|}2\le\log(2\|R\|).
+\]
+Keep only the selected roots and use
+$\log^+|\lambda|\le\log^+(|\lambda|/2)+\log2$. This gives
+$\log|r|+\sum_\beta\log^+|\lambda_\beta|\le\log\|R\|+(b+1)\log2$. At a
+finite place Gauss's lemma gives
+$\log|r|+\sum_\beta\log^+|\lambda_\beta|\le\log\|R\|$. Sum with the
+weights. The product formula removes $r$.
+\end{proof}
+
+The second lemma locates many roots of large height. Fix the coordinate
+$X_n$ and write $F_i=f_i^{\circ j}$. Give each root of $F_i(X)=0$ the
+mass of its multiplicity divided by $D$, and let $\mu_j$ be the product
+of these measures for $i=1,\ldots,n-1$. It is a probability measure on
+$\mathbb A^{n-1}$ carried by the tuples
+$\mathbf r=(r_1,\ldots,r_{n-1})$ of roots.
+
+\begin{lemma}\label{atoms}
+Every atom of the measure for one $F_i$ has mass at most
+$((d-1)/d)^{\lfloor j/2\rfloor}$. For every proper Zariski closed
+subset $W'\subset\mathbb A^{n-1}$ over $\C$ we have
+$\mu_j(W')\to0$ as $j\to\infty$.
+\end{lemma}
+
+\begin{proof}
+By the chain rule the multiplicity of a root $\eta$ of $F_i$ is the
+product of the local degrees of $f_i$ at $\eta,f_i(\eta),\ldots,
+f_i^{\circ(j-1)}(\eta)$. A monic polynomial of degree $d$ has local
+degree $d$ at a finite point $z_0$ only if $f_i(z)=f_i(z_0)+(z-z_0)^d$.
+So there is at most one such point. It is not fixed, since otherwise
+$f_i$ would be conjugate to $z^d$ by a translation. Hence of two
+consecutive points of the orbit at least one has local degree at most
+$d-1$. This proves the first assertion.
+
+For the second we argue by induction on $m=n-1$. Choose a nonzero
+polynomial $G$ vanishing on $W'$ and write it as a polynomial in the
+last variable with coefficients $G_k$ in the others. If $m=1$, then
+$W'$ has at most $\deg G$ points, and its mass is at most $\deg G$
+times the largest atom. If $m\ge2$, the tuples whose first $m-1$
+entries are common zeros of the $G_k$ have mass tending to zero by
+induction. For any other first $m-1$ entries, $G$ has at most $\deg G$
+roots in the last variable. Their mass is at most $\deg G$ times the
+largest atom.
+\end{proof}
+
+For a polynomial $Q$ in $U_1,\ldots,U_{n-1}$ and $Y=U_n$, write
+$Q=\sum_\alpha U^\alpha q_\alpha(Y)$ with $\alpha\in\mathbb N^{n-1}$.
+Let ${\rm in}(Q)=q_{\alpha_0}(Y)$, where $\alpha_0$ is the
+lexicographically least $\alpha$ with $q_\alpha\ne0$. Since the
+lexicographic order is a monomial order and $\Qbar[Y]$ is a domain,
+\[
+ {\rm in}(Q_1Q_2)={\rm in}(Q_1)\,{\rm in}(Q_2).
+\]
+The coefficients of ${\rm in}(Q)$ are some of those of $Q$, so
+$h([{\rm in}(Q)])\le h([Q])$.
+
+\begin{lemma}\label{initial}
+Let $\mathbf r$ run over the root tuples of $F_i(X)=0$,
+$i<n$, with multiplicity. Call $\mathbf r$ good if the leading
+coefficient of $P_0$ in $X_n$ does not vanish at $\mathbf r$.
+Then ${\rm in}(\mathcal N_j)$ is divisible by
+\begin{equation}\label{goodproduct}
+ \prod_{\rm good}\ \prod_{z}\bigl(Y-F_n(z)\bigr),
+\end{equation}
+where for each good tuple $\mathbf r$ the inner product runs over the
+roots $z$ of $P_0(\mathbf r,X_n)$ with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Choose positive integers $\sigma_1,\ldots,\sigma_{n-1}$, with $\sigma_1$
+much larger than $\sigma_2$, and so on, such that on the finite support
+of $\mathcal N_j$ the weight $\sum_i\sigma_i\alpha_i$ attains its least
+value only at the lexicographically least exponent. Substitute
+$U_i=T^{\sigma_i}$ for $i<n$. The coefficient of the lowest power of $T$
+in $\mathcal N_j(T^{\sigma_1},\ldots,T^{\sigma_{n-1}},Y)$ is then
+${\rm in}(\mathcal N_j)$. In particular this substitution is nonzero.
+
+Work over the field of Puiseux series in $T$ over $\Qbar$. The roots of
+$F_i(X)=T^{\sigma_i}$ are integral over $\Qbar[[T]]$, since the equation
+is monic. Their constant terms are the roots of $F_i(X)=0$ with the
+correct multiplicities, by reducing the factorization modulo $T$. For a
+tuple $\mathbf r(T)$ of such roots put
+\[
+ N(\mathbf r(T),Y)=\prod_{F_n(z')=Y}P_0(\mathbf r(T),z').
+\]
+This is the evaluation of a polynomial in $(\mathbf r,Y)$ over
+$\Qbar$, and $\mathcal N_j(T^{\sigma},Y)$ is the product of these
+factors over all tuples. Each factor is nonzero, since the product is.
+The lowest coefficient in $T$ of a product of polynomials in $Y$ is the
+product of their lowest coefficients. For a good tuple the factor at
+$T=0$ is $N(\mathbf r(0),Y)$, which by the resultant formula
+equals $\pm\ell^D\prod_z(F_n(z)-Y)$ over the roots $z$ of
+$P_0(\mathbf r(0),X_n)$. Here
+$\ell\ne0$ is the leading coefficient of this polynomial.
+This is nonzero, so it is the lowest coefficient of that factor. A bad
+tuple contributes some nonzero polynomial in $Y$. Taking the product
+proves the lemma. No genericity of the fibre over the origin is needed.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{fixlist} and~\ref{fixpair}}\label{fixproofs}
+\begin{proof}[Proof of Theorem~\ref{fixlist}]
+The ideal and its generator are given by Lemma~\ref{transport}. By
+Proposition~\ref{bounded} there is $E$ with $e_j\le E$ for all $j$.
+Then \eqref{projformula} gives
+$D^{n-1}/E\le\deg_iP_j\le D^{n-1}\deg_iP_0$. The total degree lies
+between the largest partial degree and their sum. This proves
+\eqref{listdegree}. Lemma~\ref{normlemma} gives \eqref{listupper}. If
+$Q(\mathbf x_j)=0$, then $P_j$ divides $Q$, so $\deg Q\ge\deg P_j$.
+
+It remains to bound $h([Q])$. Let $\epsilon$ and $W$ be as in
+Lemma~\ref{smallpoints}. Let $W'\subset\mathbb A^{n-1}$ be the union of
+the zero set of the leading coefficient of $P_0$ in $X_n$ and the
+closure of the projection of $W$ that forgets $X_n$. It is a proper
+closed subset, since $P_0$ involves $X_n$ and $\dim W\le n-2$. By
+Lemma~\ref{atoms}, at least $(1-o(1))D^{n-1}$ root tuples
+$\mathbf r$, counted with multiplicity, lie outside $W'$. They are
+good. For each of them, $P_0(\mathbf r,X_n)$ has degree
+$\deg_nP_0$. Let $z$ be one of its roots. The point
+$\mathbf y=(\mathbf r,z)$ lies on $\mathcal V_0(\Qbar)$ and
+outside $W$. Its image is
+$\Phi^{\circ j}(\mathbf y)=(0,\ldots,0,F_n(z))$. So
+\[
+ \hat h_{f_n}(F_n(z))=D\sum_i\hat h_{f_i}(y_i)-\sum_{i<n}\hat h_{f_i}(0)
+ \ge\epsilon D-c_3,
+\]
+and $h(F_n(z))\ge\epsilon D-c_4$. These are at least
+$(1-o(1))D^{n-1}\deg_nP_0$ roots of \eqref{goodproduct}, counted with
+multiplicity.
+
+By Lemmas~\ref{normlemma} and~\ref{initial},
+${\rm in}(\mathcal N_j)=c_j\,{\rm in}(P_j)^{e_j}$ is divisible by
+\eqref{goodproduct}. A root of multiplicity $\mu$ in
+\eqref{goodproduct} is a root of ${\rm in}(P_j)$ of multiplicity at
+least $\mu/e_j$. So ${\rm in}(P_j)$ has at least
+$b=(1-o(1))D^{n-1}\deg_nP_0/E$ roots, counted with multiplicity, of
+height at least $\epsilon D-c_4$. Since $Q=P_jG$ for some $G$, we have
+${\rm in}(Q)={\rm in}(P_j)\,{\rm in}(G)$, and these roots form a
+submultiset of the roots of ${\rm in}(Q)$. Lemma~\ref{jensen} gives
+\[
+ b(\epsilon D-c_4)\le h([{\rm in}(Q)])+(b+1)\log2\le h([Q])+(b+1)\log2 .
+\]
+For large $j$ this gives $h([Q])\ge c_1D^n$ after decreasing $c_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixpair}]
+Since $\psi_i(a^{d^j})=f_i^{\circ j}(\psi_i(a))$, the number
+$\psi_i(a)$ is algebraic if and only if $\psi_i(a^{d^j})$ is. For large
+$j$ the algebraic number $a^{d^j}$ has large modulus, and Becker and
+Bergweiler \cite[Theorem~2]{BB} show that $\psi_i(a^{d^j})$ is transcendental. So
+$\psi_1(a)$ and $\psi_2(a)$ are transcendental. If they are
+algebraically independent over $\Qbar$, then so are the coordinates of
+$\mathbf x_j$ by Lemma~\ref{transport}, and no nonzero $Q$ vanishes at
+$\mathbf x_j$. Otherwise $\mathbf x_0$ is minimally dependent, and
+\eqref{listlower} with $n=2$ gives \eqref{pairheight}.
+\end{proof}
+
+\subsection{Comparison points and the remaining estimate}\label{fixgap}
+The proofs above do not use the value of a relation anywhere. We now
+evaluate a hypothetical relation at explicit algebraic points near
+$\mathbf x_0$. Let $a\in\mathcal Z$ be algebraic. Write
+$f_i(X)=X^d+\sum_{k=1}^da_{ik}X^{d-k}$ as in Section~\ref{invgerms}. The
+functional equation of $\phi_i$ gives
+$\phi_i(X)=X+\gamma_i+O(X^{-1})$ with $\gamma_i=a_{i1}/d\in K$. Fix an
+index $l$. For $D=d^j$ put $t_D=a^{-D}$, $b_i=-\gamma_i$ for $i\ne l$
+and $b_l=1-\gamma_l$. For large $j$ put
+\begin{equation}\label{comparisonpoints}
+ z_{i,D}=\psi_i\Bigl(a\exp\Bigl(\frac1D\log\bigl(t_D\,\phi_i(t_D^{-1}+b_i)\bigr)\Bigr)\Bigr),
+ \qquad\mathbf z_D=(z_{1,D},\ldots,z_{n,D}),
+\end{equation}
+with the principal branch of the logarithm. Its argument is
+$1+O(t_D)$.
+
+\begin{proposition}\label{comparison}
+Let $f_1,\ldots,f_n$ satisfy the hypotheses of
+Theorem~\ref{inverseorder}, let $a\in\mathcal Z$ be algebraic, and fix
+$l$. For large $j$ the numbers $z_{i,D}$ are algebraic, with
+$f_i^{\circ j}(z_{i,D})=a^D+b_i$, $[K(a,\mathbf z_D):K(a)]\le D^n$ and
+$h(z_{i,D})\le c$ for a constant $c$ independent of $j$. Suppose that
+$\mathbf x_0$ is minimally dependent, with irreducible relation $P=P_0$.
+Then $\partial P/\partial X_l$ does not vanish at $\mathbf x_0$, and
+\begin{equation}\label{nearvalue}
+ P(\mathbf z_D)=a\,\psi_l'(a)\,\frac{\partial P}{\partial X_l}(\mathbf x_0)
+ \,\frac{t_D}{D}+O\Bigl(\frac{|t_D|^2}D\Bigr).
+\end{equation}
+In particular $P(\mathbf z_D)\ne0$ and
+$\log|P(\mathbf z_D)|=-D\log|a|-\log D+O(1)$. The product formula gives
+only $\log|P(\mathbf z_D)|\ge-c'D^n$.
+\end{proposition}
+
+\begin{proof}
+Put $w_i=a\exp(D^{-1}\log(t_D\phi_i(t_D^{-1}+b_i)))$. For large $j$ it
+lies in $\mathcal Z$, and $w_i^D=a^Dt_D\phi_i(a^D+b_i)=\phi_i(a^D+b_i)$.
+Hence $f_i^{\circ j}(z_{i,D})=\psi_i(w_i^D)=a^D+b_i$. So $z_{i,D}$ is a
+root of a polynomial of degree $D$ over $K(a)$, which gives the degree
+bound. For the height,
+\[
+ h(z_{i,D})\le\hat h_{f_i}(z_{i,D})+c_{f_i}
+ =\frac{\hat h_{f_i}(a^D+b_i)}{D}+c_{f_i}
+ \le\frac{Dh(a)+h(b_i)+\log2+c_{f_i}}D+c_{f_i}.
+\]
+
+Next, $t\phi_i(t^{-1}+b_i)=1+(b_i+\gamma_i)t+O(t^2)$. Taking the
+logarithm, dividing by $D$ and exponentiating gives
+$w_i=a+a(b_i+\gamma_i)t_D/D+O(|t_D|^2/D)$. Taylor's formula for
+$\psi_i$ at $a$ gives
+\[
+ z_{i,D}=\psi_i(a)+a\psi_i'(a)(b_i+\gamma_i)\frac{t_D}D+O\Bigl(\frac{|t_D|^2}D\Bigr).
+\]
+By the choice of the $b_i$, only the coordinate $l$ moves to first
+order, by $a\psi_l'(a)t_D/D$. Since $P(\mathbf x_0)=0$, Taylor's formula
+for $P$ gives \eqref{nearvalue}. The partial derivative
+$\partial P/\partial X_l$ is a nonzero polynomial, because $P$ involves
+$X_l$, and its degree is smaller than that of $P$. So it is not in the
+ideal $(P)$ and does not vanish at $\mathbf x_0$. Also
+$\psi_l'(a)\ne0$, since $\psi_l$ is injective on $\mathcal Z$. The
+asymptotic formula for the logarithm follows from $|t_D|=|a|^{-D}$.
+
+Choose a number field \(K_0\supset K\) containing the coefficients of \(P\). Then \(P(\mathbf z_D)\) lies in a field of degree at most \([K_0(a):\mathbb Q]D^n\) and has bounded height, so the product formula gives the claimed lower bound.
+\end{proof}
+
+The gap between $-c'D^n$ and the true size $-D\log|a|-\log D+O(1)$ is
+the obstruction. For two maps the following problem asks for a bound
+linear in $D$ with a constant slightly better than $\log|a|$.
+
+\begin{problem}\label{pairproblem}
+Let $f_1,f_2$ satisfy the hypotheses of Theorem~\ref{inverseorder}, and
+let $a\in\mathcal Z$ be algebraic. Show that for every irreducible
+$P\in\Qbar[X_1,X_2]$ involving both variables there are
+$l\in\{1,2\}$, $\delta>0$ and infinitely many $j$ such that the points
+\eqref{comparisonpoints} satisfy $P(\mathbf z_D)\ne0$ and
+\[
+ \log|P(\mathbf z_D)|\ge-(\log|a|-\delta)D .
+\]
+\end{problem}
+
+A positive answer would settle the case $n=2$ of Nguyen's
+Question~6.1. Indeed, if $\psi_1(a)$ and $\psi_2(a)$ were dependent,
+then $\mathbf x_0$ would be minimally dependent, as in the proof of
+Theorem~\ref{fixpair}, and \eqref{nearvalue} for its relation would
+contradict the bound. Conversely, if the two values are independent,
+then $P(\mathbf z_D)\to P(\mathbf x_0)\ne0$ for every $P$, and the bound
+holds with any $\delta<\log|a|$. So Problem~\ref{pairproblem} is equivalent to the independence of $\psi_1(a)$ and $\psi_2(a)$. The assertion for all algebraic \(a\in\mathcal Z\) is equivalent to the assertion for all algebraic arguments of sufficiently large modulus, because every such orbit reaches arbitrarily large modulus and Lemma~\ref{transport} preserves algebraic independence. It is a
+reformulation, not a reduction to an easier statement. Its interest is
+its form. The numbers $\mathbf z_D$ are explicit algebraic points of
+bounded height in fields of degree at most $D^2$ over $K(a)$, and the
+polynomial $P$ is fixed. The problem asks for a separation estimate
+linear in $D$, where the product formula gives a quadratic one. For $n$
+values the product formula gives $D^n$ against the same linear target.
+The degree and height bounds of Theorem~\ref{fixlist} do not provide
+this improvement.
 
 
 \section{Inverse values at rational powers}\label{ratsec}
@@ -2910,10 +3887,6 @@ GPT-6.2 Sol and GPT-6.3 Astra from OpenAI in Codex.
 
 \let\originalbibitem\bibitem
 \renewcommand{\bibitem}{\rightskip=0pt plus 2em\relax\originalbibitem}
-\makeatletter
-\let\@biblabel\@defaultbiblabelstyle
-\def\bibsetup{}
-\makeatother
 \providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
 \providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
 % \MRhref is called by the amsart/book/proc definition of \MR.
@@ -2936,10 +3909,15 @@ Boris Adamczewski and Colin Faverjon, \emph{{Algebraic independence measures
 Alan Baker and Gisbert W{\"u}stholz, \emph{{Logarithmic forms and group
   varieties}}, J. Reine Angew. Math. \textbf{442} (1993), 19--62.
 
+\bibitem{Becker93}
+Paul-Georg Becker, \emph{{Transcendence of the values of functions satisfying
+  generalized {M}ahler type functional equations}}, J. Reine Angew. Math.
+  \textbf{440} (1993), 111--128.
+
 \bibitem{Becker94}
-Paul-Georg Becker, \emph{{Transcendence measures for the values of generalized
-  {Mahler} functions in arbitrary characteristic}}, Publ. Math. Debrecen
-  \textbf{45} (1994), no.~3--4, 269--282.
+\bysame, \emph{{Transcendence measures for the values of generalized {Mahler}
+  functions in arbitrary characteristic}}, Publ. Math. Debrecen \textbf{45}
+  (1994), no.~3--4, 269--282.
 
 \bibitem{BB}
 Paul-Georg Becker and Walter Bergweiler, \emph{{Transcendency of local
@@ -2978,12 +3956,25 @@ Dragos Ghioca and Khoa~D. Nguyen, \emph{{Dynamics of split polynomial maps:
 
 \bibitem{Goel}
 Dave Goel, \emph{{Pakovich's conjecture solved: two chaotic maps whose orbits
-  keep meeting share a common iterate}}, Hexagon 2612.03303v1, 2026.
+  keep meeting share a common iterate}}, Hexagon preprint
+  \href{https://hexagonmath.org/2612.03303}{2612.03303v1}, 2026.
 
 \bibitem{Greuel}
 Bernd Greuel, \emph{{Algebraic independence of the values of {Mahler} functions
   satisfying implicit functional equations}}, Acta Arith. \textbf{93} (2000),
   no.~1, 1--20.
+
+\bibitem{Hutz}
+Benjamin Hutz, \emph{{Good reduction and canonical heights of subvarieties}},
+  \href{https://arxiv.org/abs/1603.00860v1}{arXiv:1603.00860v1}, 2016.
+
+\bibitem{LitAS}
+Sean Litsey, \emph{{Ax--Schanuel for inverse B\"ottcher coordinates: pairs,
+  curves and inputs that leave the disk}}, Hexagon 2612.05010v2, 2026.
+
+\bibitem{LitPoinc}
+\bysame, \emph{{Sharp algebraic approximation to values of Poincar\'e functions
+  at small arguments}}, Hexagon 2612.04663v2, 2026.
 
 \bibitem{Masser82}
 D.~W. Masser, \emph{{A vanishing theorem for power series}}, Invent. Math.
@@ -3042,6 +4033,10 @@ Fedor Pakovich, \emph{{On algebraic dependencies between {Poincar\'e}
   915--935, Numbering of
   \href{https://arxiv.org/abs/2106.05770v3}{arXiv:2106.05770v3}.
 
+\bibitem{Saleh}
+Sina Saleh, \emph{{Bialgebraic geometry of {B}\"ottcher coordinates}},
+  \href{https://arxiv.org/abs/2606.24553v2}{arXiv:2606.24553v2}, 2026.
+
 \bibitem{SY}
 Sina Saleh and Jit~Wu Yap, \emph{{Degree growth of iterates of curves and
   likely intersections}},
@@ -3066,7 +4061,7 @@ P.~Voutier, \emph{{An effective lower bound for the height of algebraic
 
 \bibitem{Wachs}
 Dane Wachs, \emph{{Transcendental {Mahler} values are {$S$}-numbers}}, Hexagon
-  2612.03574v1, 2026.
+  preprint \href{https://hexagonmath.org/2612.03574}{2612.03574v1}, 2026.
 
 \bibitem{Xi}
 J.~Xie, \emph{{Algebraicity criteria, invariant subvarieties and transcendence

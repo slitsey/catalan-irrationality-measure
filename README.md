@@ -1,8 +1,8 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Twenty papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 20 concern
-polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
+Twenty-three papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 23 concern
+polynomial dynamics and Padé approximation: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions and Padé approximants. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
 sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 20 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation and do not concern periods.
 
 ## Results
 
@@ -52,17 +52,72 @@ bound from other work that we know.
 
 ## The papers
 
+### 23. Hankel pivots and Padé heights
+
+S. Litsey, *Hankel pivots, Padé heights and the reduced denominators of Lambert sums, with an application to the
+Feigenbaum resolvent* (2026), Hexagon preprint [`hexagon:2612.05580`](https://hexagonmath.org/2612.05580): LaTeX source
+and PDF in [`paper-pade-heights/`](paper-pade-heights/) (`pade-heights-hexagon.tex` is the single-file version). This
+paper has no Lean proof. For a power series whose coefficients are moments of geometrically contracting nodes and
+weights, the paper measures the information in its Padé approximants in two ways: by the precision at which an
+approximant detects the poles, and by the height of the exact data that describe it. Both are read off from the
+shifted Hankel determinants, which it determines uniformly in the shift. On structured nodes the product of the field
+degree and the height of any polynomial that detects the poles is at least a constant times `r(n + r)`, and with
+rational coefficients the bound is attained on suitable moment data. On the `q`-harmonic grid the value at 1 of the
+Padé approximant of type `[N−1/r]` is the sum of the Lambert double series `∑ a^(−ij)` over two strips, and the integer
+linear form attached to its reduced value grows like `a^((3/π² + o(1))N²)`; a moving evaluation recovers Van Assche's
+construction and the irrationality measure `2π²/(π² − 2)` of Bundschuh and Väänänen. For the resolvent of paper 15 and
+its companions at real critical orders `d` near 2, the Hankel determinants have the coefficient `2 − 1/d` of `r log r`,
+so they determine the critical order. The paper claims no new irrationality measure.
+
+### 22. The Padé table for geometrically receding poles
+
+S. Litsey, *Strong asymptotics for the whole Padé table of functions with geometrically receding poles* (2026), Hexagon
+preprint [`hexagon:2612.05575`](https://hexagonmath.org/2612.05575): LaTeX source and PDF in
+[`paper-pade-geometric/`](paper-pade-geometric/) (`pade-geometric-poles-hexagon.tex` is the single-file version). This
+paper has no Lean proof. Let `F(z) = ∑ w_i/(1 − x_i z)` with `x_(i+1)/x_i → q` and `w_(i+1)/w_i → b`, where
+`0 < |q|, |b| < 1`, and let `D(z) = ∏ (1 − x_i z)`. Assuming `F(0) ≠ 0`, and in one critical case a condition on an
+inverse-moment sum, the paper proves that the normalized Padé pairs of type `[m/r]` converge to `(FD, D)` locally
+uniformly in the plane as `min(m, r) → ∞` along any path, with full degrees, exact contact and first error coefficient
+of size `|q|^(mr + o(mr))`. The key step is a reciprocal partial fraction theorem: after a finite moment shift, `1/F` is
+again in the class. On the rows, the displacement of each reciprocal pole from its node is an explicit product times a
+constant from the Hahn–Exton `q`-Bessel function, uniformly in the shift, and far from the line set by the moment shift
+every pole and zero is labeled by an explicit profile. Examples show that the rate and the inverse-moment condition are
+sharp. For Pólya frequency series the convergence is due to Arms and Edrei. Applications include the Lambert-series
+`q`-logarithm, Wynn's quotient `(αz; q)_∞/(z; q)_∞` and the resolvent of paper 15.
+
+### 21. Which defects can Padé poles detect?
+
+S. Litsey, *Which defects can Padé poles detect? Airy vacancies on slowly receding grids* (2026), Hexagon preprint
+[`hexagon:2612.05574`](https://hexagonmath.org/2612.05574): LaTeX source and PDF in
+[`paper-pade-slowgrids/`](paper-pade-slowgrids/) (`pade-slow-grids-hexagon.tex` is the single-file version). This paper
+has no Lean proof. Let `F(z) = ∑ w_j/(1 − x_j z)` with positive weights decaying geometrically and positive nodes
+`x_j` receding slowly, like `j^(−p)` or `(log j)^(−p)`. A constrained equilibrium problem gives a threshold `a`: the
+reciprocal poles of the Padé approximants `[n+N−1/N]` locate the first `(a − ε)N` nodes with exponentially small error,
+and a positive fraction of the later sites fails. For analytic data a multiple of the denominator near a moving edge is
+a lattice-modulated combination of Airy functions; the empty cells converge to the zeros of `Ai`, and the first failure
+lies a distance of order `N^(1/3)(log N)^(2/3)` before the edge. The paper determines how a tilt of the weights moves
+the edge; shows that weight changes in a fixed Airy window give the zeros of a deformed Airy function, a determinantal
+hole process that determines the change, and a deformed Tracy–Widom law for the largest hole; characterizes, by a
+condition on Hankel determinants, the weights for which the local Airy formula holds up to an error `o(1)`; and, for
+large shifts, separates a widening Airy edge, a Bessel transition and locking of the last poles to the last sites. The threshold and the
+reciprocal grid `x_j = 1/j` without tilt first appeared in version 1 of paper 18.
+
 ### 20. The Feigenbaum fixed point at the ends of its parameters
 
 S. Litsey, *The Feigenbaum fixed point at the ends of its parameters* (2026), Hexagon preprint
 [`hexagon:2612.05228`](https://hexagonmath.org/2612.05228): LaTeX source and PDF in [`paper-two-ends/`](paper-two-ends/)
 (`two-ends-hexagon.tex` is the single-file version). This paper has no Lean proof. It studies the period-doubling fixed point
-as the critical order `d` tends to 1 and to infinity. Near order one it gives a convergent expansion and proves that the
-Feigenbaum constants `δ` and `α` are differentially algebraically independent functions of the order, an independence that
-persists along the regular arcs of the joining curve. At large order it gives the first corrections and a Gevrey-one expansion
-in `1/d`, with divergence of the profile series; it also treats the long-return limit and non-definability in the real
-exponential field. Two scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) reproduce an exact rational evaluation and
-the numerical first-order values.
+at the degenerate ends of its two parameters, the critical order `d` and the return period `p`. The main theorem is that
+the Feigenbaum constants `δ` and `α` are differentially algebraically independent functions of the order near order one,
+an independence that persists, together with non-definability in the real exponential field, on the arcs of a real
+analytic joining curve on which the order is a local coordinate. As `d ↓ 1` the scale and the eigenvalue are convergent
+series in a Lambert-`W` variable whose coefficients have exact denominators, and the physical germ has arbitrarily many
+determinations with square-root branch points accumulating at 1. As `d → ∞` it gives Gevrey-one expansions in `1/d`; the
+profile series diverges, and the Borel transforms of `q`, `1/q` and `δ` have a simple pole and a logarithmic branch at
+the explicit first singularity `π²/(−log q_∞)`, so none of these series is Borel summable in the positive direction. It
+also treats long returns, proves that the doubling Epstein solution is unique and regular for `1 < d ≤ 2`, and bounds the
+number of algebraic points on the joining curve. Six scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) check steps of
+the proofs in exact arithmetic, and a seventh gives the numerical first-order values.
 
 ### 19. Period doubling over the p-adic numbers
 
@@ -70,22 +125,30 @@ S. Litsey, *Period doubling over the p-adic numbers* (2026), Hexagon preprint [`
 LaTeX source and PDF in [`paper-padic/`](paper-padic/) (`padic-period-doubling-hexagon.tex` is the single-file version). This
 paper has no Lean proof and no computer-assisted step. For a prime `p` and critical order `d`, normalized fixed points of the
 period-doubling renormalization equation over `ℂ_p` exist exactly when `p` divides `d`; there are then `p − 1` of them, permuted
-by the Galois group of `ℚ_p(ζ_p)`. Outside the normalized class there are infinitely many fixed points. At a normalized fixed
-point the renormalization derivative has exactly two expanding eigenvalues, a superstable cascade converges at the rate `δ`,
-the scales and multipliers generate `ℚ_p(ζ_p)`, and the critical orbit closure is a binary adding machine.
+simply transitively by the Galois group of `ℚ_p(ζ_p)`. Outside the normalized class the fixed points are countably infinite
+and indexed by finite combinatorial labels, each giving one Galois orbit with a totally ramified coefficient field; those with
+given norm invariants are computable, and membership in the set of scale valuations is decidable. The paper also classifies
+the simple fixed points of each primitive period `m ≥ 3` for primes `p ≥ m` and large multiples `d` of `p`. At a normalized
+fixed point the renormalization derivative has exactly two expanding eigenvalues, a superstable cascade converges at the rate
+`δ`, the scale and the eigenvalues generate `ℚ_p(ζ_p)`, and the critical orbit closure is a binary adding machine with sharp
+Hölder exponent `v_p(a) log₂ p`.
 
-### 18. Diagonal Padé approximants of functions whose poles accumulate
+### 18. Convergent subsequences of diagonal Padé approximants in the unit disk
 
-S. Litsey, *Diagonal Padé approximants of functions whose poles accumulate* (2026), Hexagon preprint
+S. Litsey, *Convergent subsequences of diagonal Padé approximants in the unit disk* (2026), Hexagon preprint
 [`hexagon:2612.05210`](https://hexagonmath.org/2612.05210): LaTeX source and PDF in [`paper-pade/`](paper-pade/)
-(`diagonal-pade-hexagon.tex` is the single-file version). This paper has no Lean proof. It disproves Conjecture 6.12 of
-Aptekarev, Buslaev, Martínez-Finkelshtein and Suetin, which goes back to Stahl, by a power series holomorphic past the closed
-disk whose diagonal Padé approximants keep a positive proportion of poles in a fixed compact set; proves Lubinsky's
-Conjecture 3.10 (a diagonal subsequence converging in measure on a disk about the origin); and decides Baker–Gammel–Wills
-selection for the Rogers–Ramanujan continued fraction at every irrational angle. For functions whose poles accumulate at a
-point it gives pole recovery, resolution thresholds, Hankel determinant asymptotics and the height cost of Padé denominators,
-applied to the Feigenbaum resolvent. Two certified inequalities are reproduced by the scripts in
-[`paper-pade/anc/`](paper-pade/anc/).
+(`diagonal-pade-hexagon.tex` is the single-file version). This paper has no Lean proof. It constructs a function analytic
+in the unit disk for which no finite list of diagonal subsequences converges at every point of the disk, disproving the
+open-disk form of Baker's patchwork conjecture (Lubinsky's Conjecture 3.9). It disproves Conjecture 6.12 of Aptekarev,
+Buslaev, Martínez-Finkelshtein and Suetin, which goes back to Stahl, by a power series holomorphic past the closed disk
+whose diagonal Padé approximants keep at least `n/8192` poles in a fixed compact set, and it proves Lubinsky's Conjecture
+3.10: every germ has a diagonal subsequence converging in planar measure on a fixed disk about the origin. Whether some
+subsequence converges in capacity is equivalent to an asymptotic condition on finite Taylor jets that no bounded jet
+decides, and for computable coefficients it is a `Π⁰₂`-complete question. For the Rogers–Ramanujan continued fraction at an
+irrational angle `θ`, no diagonal subsequence converges uniformly on compact subsets of the disk, and the centered disks
+that admit such a subsequence are those of radius at most an explicit `s_*(θ) < 1`. The results of version 1 on
+geometrically receding poles, Padé heights and slowly receding grids are now papers 22, 23 and 21. Two certified
+inequalities are reproduced by the scripts in [`paper-pade/anc/`](paper-pade/anc/).
 
 ### 17. How many renormalization levels determine the Feigenbaum fixed point
 
@@ -95,10 +158,14 @@ S. Litsey, *How many renormalization levels determine the Feigenbaum fixed point
 period-doubling fixed point continues to a slit plane with square-root singularities at the powers `q^(−i)` of the
 spatial scale. The paper proves that a real profile whose inverse has the same continuation and singularities at
 `N` levels determines the profile, the scale and Feigenbaum's `δ` to within `exp(−Θ(F(N)))`, with sharp `F(N)` under
-each size bound on the defect of the fixed-point equation, and shows that a size bound is necessary. The same laws
+each size bound on the defect of the fixed-point equation, and shows that a size bound is necessary. Only the number of
+observed levels matters: the full rate holds exactly when a positive proportion of the levels is observed. The same laws
 hold at exact positions for every even critical order and every periodic point of the renormalization horseshoe. For
-defects with prescribed Taylor supports it determines how many powers are needed. Parts of the proof are
-computer-assisted: the scripts in [`paper-inverse/anc/`](paper-inverse/anc/) reproduce every certified inequality.
+defects with prescribed Taylor supports, six powers are necessary and sufficient at three levels, and the least number of
+powers that can leave an open set of scale pairs lies between `max{7, cN}` and `2N`; at four levels at most
+`O(H^5 (1 + log H)^56)` of the seven-element subsets of `{1, …, H}` can do so. The proof uses Lanford's computer-assisted
+enclosure of the fixed point, and the scripts in [`paper-inverse/anc/`](paper-inverse/anc/) reproduce every finite
+certified computation.
 
 ### 16. Ax–Schanuel for inverse Böttcher coordinates
 
@@ -111,7 +178,9 @@ hence his conjecture in full for two inputs, and an exact transcendence-degree i
 common Riemann surface that leave the unit disk. For algebraic input curves it proves Saleh's Ax–Lindemann conjecture
 and his classification of bialgebraic curves without a locally connected hypothesis. As an application, a rational map
 with the basin of infinity of `f` as a periodic Fatou component is a polynomial with the same Julia set; this corrects
-the conclusion of a corollary of Saleh. The case of inputs that stay in the disk is open and is stated precisely.
+the conclusion of a corollary of Saleh. For inputs that stay in the disk the inequality is equivalent to the full
+one-parameter conjecture, which is open; the paper states it precisely and proves a rigidity theorem for functions with
+algebraic rotations that satisfy the pair bound.
 
 ### 15. The spectrum of period-doubling renormalization
 
@@ -123,13 +192,16 @@ fixed point, acting on even functions, and let `R(z) = [(I − zT)^(−1) 1](1)`
 `d_m = (T^m 1)(1)`. The paper determines every pole of `R`: all are simple, and they are the reciprocals of the
 expanding eigenvalue `δ`, of the powers `Q^j` of the coordinate eigenvalue, and of one negative eigenvalue `λ_(2l)` for
 each `l ≥ 1`. Every nonzero eigenvalue of `T` is real, algebraically simple and visible in `R`; `λ_m` lies close to
-`q^(m−1)` with explicit relative error, and the amplitudes at these poles obey an explicit asymptotic law. The paper also proves that
-`R` is differentially independent at distinct dilations, and more generally at any meromorphic inputs on a Riemann
-surface that each have a pole there: the derivatives of `R` at `s` distinct such inputs have the maximal
-transcendence degree. For the inverse `h` of the fixed point, the derivatives of `h` at the distinct coordinates of
-any algebraic curve in `ℂ^n` are algebraically independent over the function field of the curve. Parts of the proof are computer-assisted, with integer and
-rational arithmetic only: the standalone scripts in [`paper-resolvent/anc/`](paper-resolvent/anc/) reproduce every
-certified inequality, and `anc/README.md` maps each inequality to its output line.
+`q^(m−1)` with explicit relative error, and the amplitudes at these poles have the sign of `(−1)^m` and are asymptotic
+to an explicit constant times `q^(m−1) m^(−3/2)`. Certified intervals for `λ_2`, `λ_4` and `λ_6` are compared with
+Varin's numerical table. The census persists at real critical orders `d` near 2, where the amplitudes decay like
+`q_d^(m−1) m^(−(2−1/d))` and, at a rational order `d = A/B`, the powers `q_d^(tj)` with `t = lcm(2, A)` are exact
+eigenvalues. The paper also proves that `R` is differentially independent at distinct dilations, and more generally at
+any meromorphic inputs on a Riemann surface that each have a pole there: the derivatives of `R` at `s` distinct such
+inputs have the maximal transcendence degree. The theorem on algebraic curves for the inverse `h` of the fixed point is
+now in paper 10. Parts of the proof are computer-assisted, with integer and rational arithmetic only: the standalone
+scripts in [`paper-resolvent/anc/`](paper-resolvent/anc/) reproduce every certified inequality, and `anc/README.md` maps
+each inequality to its output line.
 
 ### 14. Units from postcritically finite parameters
 
@@ -155,7 +227,7 @@ numbers that attain the bound. Both statements hold at every scale for degrees u
 `W(L) = o(L)` they hold in a much wider range outside a set of scales of density zero. At every scale, either the wide
 range holds or an explicit root of an auxiliary polynomial approximates `F(z)` unusually well, and conversely uniform
 approximation of this kind would give the wide range. The paper gives no transcendence statement and explains why
-Mahler's method does not reach a fixed argument.
+Mahler's method, in the form of Becker's criterion, does not reach a fixed argument for Poincaré functions.
 
 ### 12. Böttcher values
 
@@ -168,9 +240,13 @@ algebraic points whose orbit pair escapes and is Zariski dense. The paper proves
 of split polynomial maps along plane curves. The qualitative statement, multiplicative independence, is due to
 Nguyen and to Xie; the measure is new. The paper extends the measure to `n` values and to maps of different degrees
 with one active degree class. For the inverse coordinates at a common argument it bounds the order of a polynomial
-relation with the optimal exponent, using Zorin's multiplicity estimate. For positive rational powers of a Böttcher
-value it determines the algebraic values of the inverse coordinate and bounds its distance to algebraic numbers.
-The exponents are far from optimal.
+relation with the optimal exponent, using Zorin's multiplicity estimate; this gives a value estimate only when the
+argument is large compared with the relation. At a fixed algebraic argument `a`, every nonzero polynomial relation
+between the inverse coordinates of two such maps at `a^(d^j)` has height at least `c d^(2j)` for large `j`, with no
+restriction on its degree or its field of coefficients, by the dynamical Bogomolov theorem of Ghioca, Nguyen and Ye; for
+`s` minimally dependent values the least degree and the height of a relation have the orders `d^((s−1)j)` and `d^(sj)`.
+For positive rational powers of a Böttcher value it determines the algebraic values of the inverse coordinate and
+bounds its distance to algebraic numbers. The exponents of the measure are far from optimal.
 
 ### 11. Unicritical parameters: sparse relations, heights and an effective Zilber–Pink theorem
 
@@ -182,7 +258,8 @@ singular moduli a special curve already occurs at six terms. The paper decides w
 powers of differences of parameters of `z^d + c` with small critical height can vanish, bounds such products from
 below in height, and classifies the subvarieties of a product of parameter lines and dynamical lines that carry a
 generic sequence of small points. These give an effective Zilber–Pink theorem for such products when the dynamical
-lines are unrelated: the total degree of the optimal subvarieties is bounded by a recursive function of the degree,
+lines are unrelated, for any nonexceptional polynomials with algebraic coefficients on the dynamical lines: the total
+degree of the optimal subvarieties is bounded by a recursive function of the degree,
 and they can be listed. The qualitative statement is easy in this setting; the new content is the computable bound,
 the small-height allowance and the listing. Consequences are a computable form of the DeMarco–Mavraki bound for
 postcritically finite pairs on plane curves in every degree `d`, and the effective unrelated case of a conjecture of
@@ -196,7 +273,11 @@ single-file version). This paper has no Lean proof. Let `g(x) = f(x²)` be the q
 period-doubling renormalization and `h` the branch of `f⁻¹` with `h(1) = 0`. The paper proves that `f`, `g` and `h`
 satisfy no algebraic differential equation over the rational functions. More generally, all derivatives of
 `f(Q^j z)`, `h(q^j z)` and of their first variations along the unstable direction of renormalization, for `j ∈ ℤ`,
-are algebraically independent over `ℂ(z)`, where `q = g(1)` and `Q = q²`. The paper also studies the free-scale family of Collet, Eckmann and Lanford,
+are algebraically independent over `ℂ(z)`, where `q = g(1)` and `Q = q²`. The same holds for `f` at any finite set
+of distinct nonzero dilations, and for the first variation at two dilations. On a branch of an irreducible algebraic
+curve in `ℂ^n` through a point of `V^n`, where `V` is the slit plane on which `h` is univalent, the derivatives of `h`
+at the distinct nonconstant coordinates are algebraically independent over the function field of the curve. The paper
+also studies the free-scale family of Collet, Eckmann and Lanford,
 with free scale `a` and critical order `d`: for every real `d > 1` the scale and the profile, with all their
 `a`-derivatives, are algebraically independent, and all mixed partial derivatives of the scale in `a` and `d` are
 algebraically independent over `ℂ(a, d)`. A computer-assisted proposition identifies the quadratic member of the

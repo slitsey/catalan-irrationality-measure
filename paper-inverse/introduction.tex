@@ -18,6 +18,7 @@ Without a size bound on the defect a ball of scale pairs stays undetermined for 
 For defects with a prescribed finite set of Taylor powers, six powers are necessary and sufficient
 at three levels, the defect is forced to vanish once \(N\ge Cb\) for \(b\) powers, and the least number of powers
 that can give an open set of scale pairs lies between \(\max\{7,cN\}\) and \(2N\) for \(N\ge4\).
+At four levels seven-power supports whose first four gaps exceed a multiple of the logarithm of the largest power are excluded, and at most \(O(H^5(1+\log H)^{56})\) of the seven-subsets of \(\{1,\ldots,H\}\) can give an open set.
 The proof uses Lanford's computer-assisted enclosure of the fixed point and finite certified computations derived from it.
 \end{abstract}
 \maketitle
@@ -186,7 +187,10 @@ and a support of \(b\) powers has \(E=0\).
 The value of \(b_{\min}(N)\) for \(N\ge4\) is not determined here.
 Sections~\ref{se:supports} to~\ref{se:general} prove Theorem~\ref{th:bmin}, an exact criterion for an individual support, and several
 exclusions of supports with fewer than \(2N\) powers.
-What is settled and what is open for \(N\ge4\) is stated in full at the start of Section~\ref{se:general}.
+Section~\ref{se:seven} proves partial results on the remaining question at four levels.
+Seven powers do not suffice if they are aligned at the third site, if six of them are aligned at both nonreal sites (the first two cases occur only if the corresponding physical angles are rational multiples of \(\pi\)), or if the first four gaps exceed \(C\log(2e_7)\).
+At most \(O(H^5(1+\log H)^{56})\) seven-subsets of \(\{1,\ldots,H\}\) succeed.
+What is settled and what is open for \(N\ge4\) is stated in full at the start of Section~\ref{se:general}, and the open problem is restated in Section~\ref{se:open}.
 
 \subsection{Earlier work}\label{su:history}
 
@@ -202,8 +206,8 @@ Smania \cite{Smania} gave another proof of hyperbolicity.
 Avila and Lyubich \cite{AL11} treated all fixed even degrees and proved exponential contraction along hybrid classes.
 Gorbovickis and Yampolsky \cite{GY} and Levin and \'Swi\k{a}tek \cite{LS} studied non-integer and infinite critical orders.
 
-The geometry of the inverse is due to Buff \cite{Buff}, building on Epstein and Lascoux.
-He showed that the inverse of the fixed point extends injectively to the finite closed upper side of the slit plane,
+The description of the inverse is due to Epstein (see Buff \cite[Theorems 3 and 4]{Buff}, and Epstein and Lascoux \cite{EpsteinLascoux}).
+It shows that the inverse of the fixed point extends injectively to the finite closed upper side of the slit plane,
 has simple square-root singularities at \(q_*^{-j}\), and has a bounded image with a nonreal limit at infinity.
 We use these facts throughout.
 Validated numerical enclosures of the fixed point have been computed by Breden, Gonzalez and Mireles James \cite{BGM}.
@@ -269,6 +273,10 @@ A sampling lemma for complex exponentials with arbitrary gaps gives \(N\ge Cb\).
 An exact criterion on each support uses the orders of the jets of the two scale readouts on the moving equations.
 Finite-rank results on unit equations, and a pointwise angular argument at four levels,
 exclude short supports.
+\item \emph{Branches, transported curvature and sparse sampling at four levels.}
+At an aligned pair the two moving equations factor exactly into a derivative branch and an angular branch, and cutting a hypothetical surface by both gives curves along which jets can be computed.
+The curvature of the fourth chart sees the second derivative of the defect at the third site, and the fourth node sees the cubic term of the transported baseline, which gives nonreal coefficients that cannot cancel.
+A Galois average excludes equal sines in geometric progression, and a sampling lemma for oscillatory sums with polynomial coefficients counts the exceptional powers.
 \end{enumerate}
 
 \subsection{Computer assistance}\label{su:computer}
@@ -276,16 +284,17 @@ exclude short supports.
 The only external computer-assisted input is Lanford's work \cite{Lanford}.
 It supplies the existence of the quadratic fixed point and a numerical enclosure of it.
 The spectral facts used in Section~\ref{su:coordinate} are not taken from Lanford.
-They are Proposition~2.2 of the author's paper \cite{Hyper}, which rests on Lyubich's hyperbolicity theorem \cite[Section~5.3, Theorems~6.3 and~6.6]{Lyubich}.
+They are Proposition~2.2 of the author's paper \cite{Hyper} and its proof, which rests on Lyubich's hyperbolicity theorem \cite[Section~5.3, Theorems~6.3 and~6.6]{Lyubich}.
 Section~\ref{se:physical} takes from Lanford's enclosure a quantitative description of the physical solution, and Section~\ref{su:lanford} states exactly which numbers are used.
 All other numerical facts are finite certified computations derived locally from these numbers, in exact rational or outward-rounded interval arithmetic.
 Each is stated as an explicit inequality where it is used.
-They occur in Section~\ref{se:physical}, in the proofs of Proposition~\ref{pr:disk} and Theorems~\ref{th:detect}, \ref{th:three}, \ref{th:rankloss}, \ref{th:translate} and~\ref{th:sixfour}, and in the inputs of Sections~\ref{se:small} and~\ref{se:general}.
+They occur in Section~\ref{se:physical}, in the proofs of Proposition~\ref{pr:disk} and Theorems~\ref{th:detect}, \ref{th:three}, \ref{th:rankloss}, \ref{th:translate} and~\ref{th:sixfour}, in the inputs of Sections~\ref{se:small} and~\ref{se:general}, in Remark~\ref{re:inverse-model}, and in the inputs of Appendix~\ref{ap:seven}.
 The rule by which each is checked is given at the same place or in Appendix~\ref{ap:computations}.
 The scripts that carry them out, together with their saved outputs, are deposited with the paper as ancillary files.
 They are in the folder \texttt{paper-inverse/anc} of
 \url{https://github.com/slitsey/catalan-irrationality-measure}.
 Each computation has a producing script and a second script, written separately, that recomputes it from Lanford's table.
+The exception is the script for Section~\ref{se:seven} and Appendix~\ref{ap:seven}, whose transport inequalities are checked again by hand from Table~\ref{ta:centers} and whose model computation is exact integer arithmetic.
 The producing scripts use exact rational arithmetic or ball arithmetic with outward rounding at \(112\) to \(160\) bits.
 The second scripts use exact rational arithmetic or ball arithmetic with outward rounding at \(160\) to \(256\) bits.
 The covering of Appendix~\ref{su:Acovering} has a further rerun in \(75\)-digit disk arithmetic without directed rounding.
@@ -305,8 +314,9 @@ Section~\ref{se:ambiguity} proves Theorem~\ref{th:ambiguity}.
 Section~\ref{se:supports} sets up literal supports and proves the exact criterion and the detection length.
 Section~\ref{se:small} treats one, two and three levels.
 Section~\ref{se:general} proves that six powers never suffice at four levels and collects the partial exclusions for \(N\ge4\).
+Section~\ref{se:seven} states further partial results for seven powers at four levels.
 Section~\ref{se:open} lists what remains open.
-Each result is proved where it is stated.
+Each result is proved where it is stated, except the four theorems of Section~\ref{se:seven}, whose proofs are in Appendix~\ref{ap:seven}.
 Appendix~\ref{ap:computations} gives the checking rules of the finite certified computations.
 It also contains the short analytic estimates that extend the finite data on the centers to all levels, namely the bounds \eqref{eq:N3} for large \(j\), the tail estimate \eqref{eq:N4}, the separation bounds \eqref{eq:N3b} and the bound on the denominators of the physical angles.
 
@@ -327,9 +337,9 @@ Table~\ref{ta:notation} lists the recurring symbols.
 Symbol & Meaning & Where\tabularnewline
 \hline
 \(f_*,\ q_*,\ a_*,\ Q_*,\ \delta_*\) & physical profile, \(q_*=f_*(1)=-a_*\), \(Q_*=q_*^2\), Feigenbaum's constant & \S\ref{su:results}\tabularnewline
-\(E,\ S\) & defect \(E=f\circ S-qf\) of a profile \(f\), with \(S(t)=f(Qt)^2\) & \eqref{eq:defect}\tabularnewline
+\(E,\ S\) & defect \(E=f\circ S-qf\) of a profile \(f\), with \(S(t)=f(Qt)^2\); \(S_*\) is the map \(\sigma\) of \cite{Hyper} & \eqref{eq:defect}\tabularnewline
 \(I\) & centered inradius of the attained scale pairs & \S\ref{su:results}\tabularnewline
-\(h_*,\ \Pi_*,\ \V_*\) & inverse of \(f_*\), its slit plane, its image & \S\ref{su:results}, \S\ref{su:geometry}\tabularnewline
+\(h_*,\ \Pi_*,\ \V_*\) & inverse of \(f_*\), its slit plane (called \(V\) in \cite{Hyper}), its image \(\V_*=h_*(\Pi_*)\) & \S\ref{su:results}, \S\ref{su:geometry}\tabularnewline
 \(Y_j\) & critical point of the direct branch of \(f_*\) at the site \(q_*^{-j}\) & \S\ref{su:geometry}\tabularnewline
 \(b_*\) & limit of \(Y_j\), point of the boundary two-cycle \(b_*,\overline{b_*}\) & \S\ref{su:geometry}\tabularnewline
 \(\Ps,\ \phi,\ \mu\) & inverse of \(S\) near \(b_*\), its Koenigs function, the multiplier of \(\Ps^2\) & \S\ref{su:geometry}, \S\ref{su:continuation}\tabularnewline

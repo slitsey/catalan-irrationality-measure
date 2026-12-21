@@ -1,0 +1,174 @@
+\section{Spacing, positivity and general data}\label{se:general}
+
+The results above use two standing assumptions: the nodes follow a smooth profile, and the data are positive.
+This section shows what is lost without each of them, and gives a test for the distance to the nearest pole that needs neither.
+This section includes complete proofs of the general-data examples and tests carried over from Section~12 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+They bound the question of this paper: Proposition~\ref{s:pr:gap} shows that a smooth profile alone does not give isolation at the scale of the local gap, and Theorem~\ref{th:W} is the place where positivity is shown to be necessary.
+
+\emph{The contracting displacement formula fails on the grid $1/i$.}
+On contracting grids the companion paper~\cite[Theorem~1]{PadeGeometric} proves that, along sequences with $N\to\infty$, $j\le N$, $d=N-j$ and $n+d\to\infty$, the polynomial $p_N$ has exactly one zero $y$ near $x_j$, and that
+\begin{equation}\label{eq:contractingdisp}
+y-x_j=-\frac{h^0}{m_j(x_j-x_{N+1})\pi_N'(x_j)^2}\,(1+o(1)),
+\end{equation}
+where $\pi_N(t)=\prod_{i=1}^N(t-x_i)$ and $h^0=m_{N+1}\pi_N(x_{N+1})^2$.
+This formula does not transfer to slow grids, even for positive data.
+Take $x_i=1/i$, $w_i=2^{-i}$, $n=1$, $d=\lfloor\sqrt N\rfloor$ and $j=N-d$, so $n+d\to\infty$.
+With the cardinal polynomial $\ell_j(t)=\pi_N(t)/((t-x_j)\pi_N'(x_j))$ and $x_j-x_{N+1}=(d+1)/(j(N+1))$, a direct computation gives
+\[
+\frac{|h^0|}{x_j\,m_j\,|x_j-x_{N+1}|\,\pi_N'(x_j)^2}
+=2^{-d-1}\Bigl(\frac j{N+1}\Bigr)^n\frac{d+1}{N+1}\,\ell_j(x_{N+1})^2,
+\]
+where $|\ell_j(x_{N+1})|=(j/(N+1))^{N-1}\binom N{d+1}$.
+Since $\binom N{d+1}\ge(N/(d+1))^{d+1}$ and $\log(1-x)\ge-2x$ for $x\le\frac12$, $\log|\ell_j(x_{N+1})|\ge\frac{d+1}2(\log N-6)$, so the logarithm of the displayed quotient exceeds $\log N$ for large $N$.
+But every zero $y$ of $p_N$ lies in $(0,1)$ by Proposition~\ref{s:pr:positive}, so $|y-x_j|/x_j<j<N$, and no zero satisfies~\eqref{eq:contractingdisp}.
+So the hypothesis $n+N-j\to\infty$ alone does not give the displacement formula without contracting ratios.
+This example first appeared in Section~12 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\subsection{Two adjacent misses}\label{su:gap}
+
+The leading profile of a positive grid does not guarantee isolation on the scale of the local gap, even at indices $j$ with $j/N\to0$.
+
+\begin{proposition}\label{s:pr:gap}
+Let $w_i=2^{-i}$ and $n=1$.
+Let $x_i=1/i$, except that $x_{\mathcal J+1}=1/\mathcal J-e^{-\mathcal J^6}$ for every $\mathcal J$ of the form $\mathcal J=2^{8^k}$ with $k\ge1$.
+Then $x_i$ decreases, $x_i\sim1/i$ and $x_{i+1}/x_i\to1$.
+For $j=\mathcal J$, $N=\mathcal J^3$ and all sufficiently large such $\mathcal J$, no reciprocal pole of $[N/N]_F$ lies within twice the gap $x_{\mathcal J}-x_{\mathcal J+1}=e^{-\mathcal J^6}$ of either $x_{\mathcal J}$ or $x_{\mathcal J+1}$.
+\end{proposition}
+
+\begin{proof}
+The first claims are clear, and $x_{\mathcal J-1}=1/(\mathcal J-1)$, $x_{\mathcal J}=1/\mathcal J$ since $\mathcal J-1$ and $\mathcal J$ are not modified.
+It suffices to show $y_{\mathcal J}\le x_{\mathcal J}-e^{-CN\log N}$ and $y_{\mathcal J-1}\ge x_{\mathcal J-1}-e^{-\mathcal J^2/3}$, since $e^{-CN\log N}>3e^{-\mathcal J^6}$ and $x_{\mathcal J-1}-x_{\mathcal J}>3e^{-\mathcal J^6}+e^{-\mathcal J^2/3}$.
+
+For the first bound let $V=\{f\in\Pi_N:f(x_1)=\dots=f(x_{\mathcal J-1})=0\}$ and write $N_1=m_{\mathcal J}|f(x_{\mathcal J})|^2+m_{\mathcal J+1}|f(x_{\mathcal J+1})|^2$ and $N_2=\sum_{k\ge\mathcal J+2}m_k|f(x_k)|^2$.
+The Rayleigh quotient on $V$ is at most $x_{\mathcal J}-(x_{\mathcal J}-x_{\mathcal J+2})N_2/(N_1+N_2)$.
+Interpolating $f$ on the unmodified nodes with indices $\mathcal J+2,\mathcal J+4,\dots,\mathcal J+2N$, which are $2/(9N^2)$-separated, bounds the cardinal values at $x_{\mathcal J},x_{\mathcal J+1}$ by $(9N^2/2)^{N-1}$.
+With $m_e\ge e^{-CN}$ for these nodes this gives $N_1\le e^{CN\log N}N_2$.
+Since $x_{\mathcal J}-x_{\mathcal J+2}\ge1/N$, the Courant--Fischer principle gives $y_{\mathcal J}\le x_{\mathcal J}-e^{-C'N\log N}$.
+
+For the second bound let $\lambda_i$, $i<\mathcal J$, be the cardinal polynomials on $x_1,\dots,x_{\mathcal J-1}$ and $U$ the span of $h_i=\lambda_i\,(x/x_i)^{N-\mathcal J+1}$.
+The nodes below $\mathcal J$ are $c/\mathcal J^2$-separated except for the earlier modified pairs, whose separations multiply to at least $e^{-2\mathcal J^{3/4}}$, so $|\lambda_i(x_k)|\le e^{o(\mathcal J^2)}$.
+For $k\ge\mathcal J$, $(x_k/x_i)^{N-\mathcal J+1}\le e^{-\mathcal J^2/2}$ since $N=\mathcal J^3$.
+So $\sum_{k\ge\mathcal J}m_k|f(x_k)|^2\le e^{-2\mathcal J^2/5}\sum_i|c_i|^2$ for $f=\sum c_ih_i$, while $\sum_{i<\mathcal J}m_i|c_i|^2\ge(2^{-\mathcal J}/\mathcal J)\sum|c_i|^2$.
+So the Rayleigh quotient on $U$ is at least $x_{\mathcal J-1}(1-e^{-\mathcal J^2/3})$, and the max-min principle gives the bound.
+\end{proof}
+
+The proposition makes no claim at a tolerance much larger than the local gap.
+Proposition~\ref{s:pr:gap} first appeared as Proposition~12.26 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\subsection{The distance to the nearest pole}\label{su:S}
+
+For general complex data the structure of Proposition~\ref{s:pr:positive} is not available.
+The following tests use only the denominator.
+Let $(P,Q)$ be any normalized pair in lowest terms, $h=\deg Q\ge1$ and $p_h(t)=t^hQ(1/t)$, whose zeros are the reciprocal poles, with $p_h(0)\ne0$.
+Let $\mathcal C$ be any $h\times h$ matrix with characteristic polynomial $p_h$, for instance its companion matrix, and fix a point $x$ with $p_h(x)\ne0$, for example a node or the center of a tolerance disk.
+Put
+\[
+\mathcal T=(\mathcal C-xI)^{-1},\qquad M=N^2,\qquad \det(I-v\mathcal T^M)=1+\sum_{l=1}^he_lv^l,\qquad \Lambda_*=\max_{1\le l\le h}|e_l|^{1/l}.
+\]
+These quantities require only the coefficients of $Q$ and matrix powers, at any shift.
+
+\begin{theorem}[Distance to the nearest reciprocal pole]\label{th:S}
+Let $\delta$ be the distance from $x$ to the nearest zero of $p_h$, and assume $h\le N$.
+\begin{enumerate}
+\item One has $\Lambda_*>0$ and
+\begin{equation}\label{s:eq:S1}
+(2\Lambda_*)^{-1/M}\le\delta\le(h/\Lambda_*)^{1/M}.
+\end{equation}
+In particular $\delta=\Lambda_*^{-1/M}\bigl(1+O(\log(2N)/N^2)\bigr)$, with no separation hypothesis.
+\item Let $s=s_N>0$ be a scale.
+Along a sequence of entries with $N\to\infty$, $\delta=o(s)$ if and only if $\log\Lambda_*/M+\log s\to+\infty$.
+The quantity tends to $-\infty$ if and only if $\delta/s\to\infty$, and if it tends to a finite limit $v$, then $\delta/s\to e^{-v}$.
+\item Fix $\epsilon>0$.
+Along a sequence of entries with $N\to\infty$, suppose that the nearest zero $y$ is simple and that every other zero $\zeta$ of $p_h$ satisfies $|\zeta-x|\ge(1+\epsilon)\delta$.
+Then for large $N$ the trace $\tr\mathcal T^{M+1}$ is nonzero and
+\begin{equation}\label{s:eq:S3}
+y-x=\frac{\tr(\mathcal T^M)}{\tr(\mathcal T^{M+1})}\Bigl(1+O\bigl(N(1+\epsilon)^{-M}\bigr)\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The eigenvalues of $\mathcal T$ are $\tau_i=(\zeta_i-x)^{-1}$, so $e_l=(-1)^l\sigma_l(\tau_1^M,\dots,\tau_h^M)$, not all zero.
+Since $|\tau_i^M|\le\delta^{-M}$, $|e_l|^{1/l}\le h\delta^{-M}$, which is the upper bound.
+The polynomial $1+\sum e_lv^l$ has no zero in $|v|<1/(2\Lambda_*)$ and vanishes at the numbers $\tau_i^{-M}$, one of which has modulus $\delta^M$, which is the lower bound.
+(2) follows from (1).
+(3) $\tr\mathcal T^M=(y-x)^{-M}(1+\varepsilon_1)$ and $\tr\mathcal T^{M+1}=(y-x)^{-M-1}(1+\varepsilon_2)$ with $|\varepsilon_1|,|\varepsilon_2|\le(h-1)(1+\epsilon)^{-M}\to0$.
+\end{proof}
+
+\begin{remark}\label{s:re:S3finite}
+Part~(3) is asymptotic, and at an individual entry the trace in~\eqref{s:eq:S3} can vanish under the separation hypothesis.
+Take $N=h=3$, $M=9$, $x=2$, and let $\mathcal T$ have the eigenvalues $1,\mathsf a,\mathsf a$ with $\mathsf a=2^{-1/10}e^{\pi i/10}$, from the reciprocal poles $3$ and $2+1/\mathsf a$, the latter double.
+They occur for the rational germ $F=1/Q$ with $Q(z)=(1-3z)(1-(2+1/\mathsf a)z)^2$, whose entries $[n+2/3]_F$ equal $F$ for every $n\ge0$.
+The nearest distance is $1$ and the next is $2^{1/10}$, but $\tr\mathcal T^{10}=1+2\mathsf a^{10}=0$.
+\end{remark}
+
+Two further tests are exact at every entry.
+The argument principle for $p_h(x+sw)$ on circles $|w|=\varrho\uparrow1$ decides whether some zero lies in $|t-x|<s$.
+If the count on a circle $|t-x|=s'$ is one, then $\frac1{2\pi i}\oint(t-x)p_h'(t)/p_h(t)\,dt$ equals the displacement of that zero.
+For a node $x_j=g_j(1+\alpha j^{-\sigma}+o(j^{-\sigma}))$, part~(2) with $s=|g_j|j^{-\sigma}$ decides whether $\alpha$ is recovered.
+Counting zeros in the disk with center $g_j(1+\alpha j^{-\sigma})$ and radius $\epsilon|g_j|j^{-\sigma}$ distinguishes a hit by any pole from a hit by a labeled pole and gives the exact number of unresolved slots.
+Theorem~\ref{th:S} first appeared as Theorem~42 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\subsection{The same ratio limit with opposite behavior}\label{su:W}
+
+The node ratio and the weights do not determine the behavior of the diagonal on slow grids.
+Full-diagonal divergence in a region of holomorphy is classical, for instance for Wallin's entire functions~\cite{Wallin}.
+The point here is that all data a ratio test could see are identical.
+
+\begin{theorem}\label{th:W}
+Let $w_i=2^{-i}$.
+\begin{enumerate}
+\item For $x_i=1/i$ the diagonal $[N/N]_F$ converges to $F$ uniformly on every compact set that avoids the poles $1/x_i$.
+\item There are distinct complex numbers $x_i$ with $\Re x_i>0$, $|x_i|<1$, $x_i\to0$ and $x_{i+1}/x_i\to1$, such that $F$ is holomorphic on $|z+1|\le1/4$, while for infinitely many $N$ the normalized entry $[N/N]_F$ exists and has a pole in $|z+1|<1/4$.
+\end{enumerate}
+\end{theorem}
+
+Part~(1) is Proposition~\ref{s:pr:positive}(3) with $n=1$.
+For part~(2) put $\mathsf s_k=u_{k+1}$, $\Delta_N=\det(\mathsf s_{i+k})_{0\le i,k<N}$, and let $\mathcal Q_N(z)$ be the determinant of the $(N+1)\times(N+1)$ matrix with rows $(\mathsf s_i,\dots,\mathsf s_{i+N})$, $i<N$, and last row $(z^N,\dots,1)$.
+By Lemma~\ref{le:hankel}, if $\Delta_N\ne0$ then $[N/N]_F$ exists with denominator $\mathcal Q_N/\Delta_N$.
+This denominator is coprime to the numerator, by the uniqueness of the normalized pair in Lemma~\ref{le:hankel}(a) and the reduction property in Lemma~\ref{le:reduced}.
+So every zero of $\mathcal Q_N$ is a pole of $[N/N]_F$.
+
+\begin{lemma}\label{s:le:hankel}
+Let the moments come from exactly $N+1$ distinct nonzero nodes $t_0,\dots,t_N$, $u_k=\sum_iw_i^*t_i^k$ with $w_i^*\ne0$.
+Put $\mathcal P(t)=\prod_i(t-t_i)$, $D_*(z)=\prod_i(1-zt_i)$, $d_i=1/(w_i^*t_i\mathcal P'(t_i)^2)$, and let $\Delta_{N+1}$ be the Hankel determinant of order $N+1$.
+Then $\Delta_{N+1}=\prod_iw_i^*t_i\cdot\prod_{i<k}(t_i-t_k)^2\ne0$ and
+\begin{equation}\label{s:eq:W1}
+\frac{\Delta_N}{\Delta_{N+1}}=\sum_id_i,\qquad\frac{\mathcal Q_N(z)}{\Delta_{N+1}}=D_*(z)\sum_i\frac{d_i}{1-zt_i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Hankel matrix of order $N+1$ is $V^T\operatorname{diag}(w_i^*t_i)V$ with $V=(t_i^a)$.
+By the Cauchy--Binet formula $\Delta_N$ and $\mathcal Q_N(z)$ are sums over $N$-element subsets, and the term of the subset omitting $i$ is $\Delta_{N+1}d_i$, respectively $\Delta_{N+1}d_iD_*(z)/(1-zt_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:W}(2)]
+Stage $k\ge1$ chooses finitely many nodes in $B_k=\{|t-X_k|<X_k^2/10\}$, $X_k=1/(k+2)$.
+These disks are disjoint and lie in $\{\Re t>0,|t|<1\}$.
+Suppose $L$ nodes have been chosen before stage $k$, and put $N=L+2$ and $X=X_k$.
+
+\emph{The model measure.}
+Let $a_1=w_{L+1}$, $b_1=w_{L+2}$, $c_1=\sum_{i>L+2}w_i$, and consider the $N+1$ nodes $x_1,\dots,x_L$, $X+\epsilon$, $X+\epsilon v$, $X$ with weights $w_1,\dots,w_L,a_1,b_1,c_1$.
+The function $G(\epsilon,v)=\epsilon^4\sum_id_i/(1+t_i)$ extends holomorphically to $\epsilon=0$, with
+\[
+G(0,v)=\frac{v^2/a_1+1/b_1+(1-v)^2/c_1}{(1+X)X\mathcal P_0(X)^2v^2(1-v)^2},\qquad\mathcal P_0(t)=\prod_{i\le L}(t-x_i).
+\]
+The numerator is a real quadratic with negative discriminant, so it has a simple nonreal root $v_0$, and the implicit function theorem gives $v(\epsilon)\to v_0$ with $G(\epsilon,v(\epsilon))=0$.
+On this branch $\sum_id_i=\sum_id_i(t_i-X)/(1+t_i)$, and $\epsilon^3\sum_id_i$ tends to a nonzero limit since $v_0\notin\{0,-a_1/b_1\}$.
+By~\eqref{s:eq:W1} the model has $\Delta_N\ne0$ and $\mathcal Q_N(-1)=0$.
+
+\emph{A robust choice.}
+Choose $0<s<1/4$ with $\mathcal Q_N$ of the model zero-free on $|z+1|=s$.
+At fixed $N$, $\Delta_N$ and $\mathcal Q_N$ depend continuously on $\mathsf s_0,\dots,\mathsf s_{2N-1}$, so moments within some $\eta$ of the model keep $\Delta_N\ne0$ and give a zero in $|z+1|<s$ by Rouch\'e's theorem.
+Take $x_{L+1},x_{L+2}$ near $X+\epsilon$, $X+\epsilon v$ and $x_{L+3},\dots,x_{L'}$ distinct near $X$, all in $B_k$, with $L'$ large.
+Later nodes of modulus less than one change the moments by less than $2^{-L'}$, so for close nodes and large $L'$ the final moments lie within $\eta$, and $[N/N]_F$ exists with a pole in $|z+1|<s$.
+
+\emph{Conclusion.}
+Repeat with $L'$ in place of $L$.
+The degrees increase strictly, $x_i\to0$, consecutive ratios tend to one since $X_{k+1}/X_k\to1$, and the poles $1/x_i$ lie in the right half-plane.
+\end{proof}
+
+Theorem~\ref{th:W} first appeared as Theorem~43 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+It shows that the positivity in Proposition~\ref{s:pr:positive} is not a technical convenience.
+Without it the weights and the ratio limit of the nodes can be those of the reciprocal grid while the diagonal has poles in a disk of holomorphy.

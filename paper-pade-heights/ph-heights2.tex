@@ -1,0 +1,566 @@
+\subsection{Unstructured data and the last slots}\label{h:su:counter}
+
+Theorem~\ref{h:th:height} uses exact relations among the nodes.
+We show that the ratio limits alone, even with algebraic limits and exponentially small relative deviations of the nodes, do not force~\eqref{h:eq:height}.
+The examples have positive nodes and weights and no head.
+For such data the Hankel determinants are sums of positive terms.
+For an $r$-element set $I$ of slots write $\pi_I(t)=\prod_{i\in I}(t-x_i)$, $\mathcal V(I)=\prod_{i<k,\ i,k\in I}(x_k-x_i)$ and $\omega_I(n)=\mathcal V(I)^2\prod_{i\in I}w_ix_i^n$.
+
+\begin{lemma}\label{h:le:heine}
+Let $w_i>0$ and let $x_i>0$ be distinct with $\sum_iw_i\max(1,x_i)^k<\infty$ for all $k$.
+For every polynomial $g$ and $r\ge1$, $\Delta_r[g]=\sum_I\omega_I(n)\prod_{i\in I}g(x_i)$, the sum over the $r$-element sets of slots, with absolute convergence.
+In particular $\Delta_{n,r}>0$ and $p=\sum_I\omega_I(n)\pi_I/\sum_I\omega_I(n)$.
+\end{lemma}
+
+\begin{proof}
+For a finite set $S$ of slots, $\sum_{i\in S}w_ix_i^ng(x_i)v(x_i)v(x_i)^{\mathsf T}$ has the stated determinant restricted to $I\subseteq S$, by the Cauchy--Binet formula.
+Let $S$ increase to all slots.
+The matrices converge, and the series converges absolutely since its terms with $g=1$ are positive with bounded partial sums.
+The formula for $p$ is the case $g=t-X$ and Proposition~\ref{c:pr:pair}(b).
+\end{proof}
+
+\begin{proposition}[Unstructured nodes]\label{h:pr:nested}
+Let $q=b=1/2$ and $w_i=2^{-i}$.
+There are nodes $x_i$ with
+\[
+\Bigl|\frac{x_i}{2^{-i}}-1\Bigr|\le2^{-i-4}\qquad(i\ge1),
+\]
+orders $r_t\to\infty$, shifts $n_t\ge r_t^t$ and monic $U_t\in\mathbb Q[X]$ of degree $r_t$ such that, with $n=n_t$, $r=r_t$ and $p=p_{n,r}$,
+\begin{equation}\label{h:eq:nested}
+\|U_t-p\|_1<e^{-(n+r)^4}\min\Bigl(1,\min_{i\le r}\frac{|p(x_i)|}{(1+x_i)^r}\Bigr),\qquad h(U_t)\le2r^2 .
+\end{equation}
+\end{proposition}
+
+So $U_t$ detects every pole $1/x_i$ with $i\le r_t$ in the sense of~(T1), on every interval $J$, while $h(U_t)/(r_t(n_t+r_t))\to0$.
+By Proposition~\ref{h:pr:floor}, $h(U_t)\ge L_0r_t^2/2+o(r_t^2)$, so the order $r^2$ is attained.
+
+\begin{proof}
+Let $I_i=2^{-i}[1-2^{-i-4},1+2^{-i-4}]$ and $\mathcal Y=\prod_iI_i$ with the product topology, a compact space.
+For $x\in\mathcal Y$ the nodes are distinct and decreasing, $x_{i+1}/x_i\le0.6$, $x_{i+1}/x_i\to1/2$, and the moments $u_k(x)=\sum_i2^{-i}x_i^k$ are continuous on $\mathcal Y$ by uniform convergence.
+Write $p^x=p^x_{n,r}$.
+By Lemma~\ref{h:le:heine}, $x\mapsto p^x$ is continuous for fixed $n,r$.
+A \emph{cylinder} is a set $\{x\in\mathcal Y:x_i\in J_i\ (i\le N)\}$ with closed intervals $J_i\subseteq I_i$ that have rational midpoints.
+
+\emph{Step 1. Fixed $r$, large $n$.}
+Fix $r$ and let $I_0=\{1,\dots,r\}$.
+For an $r$-set $I=\{i_1<\dots<i_r\}\ne I_0$ we have $i_s\ge s$ for all $s$ and $i_r>r$, so $\omega_I(n)/\omega_{I_0}(n)\le0.6^n\omega_I(0)/\omega_{I_0}(0)$.
+Hence $\sum_{I\ne I_0}\omega_I(n)/\omega_{I_0}(n)\le0.6^n\Delta_{0,r}(x)/\omega_{I_0}(0)\le C_r0.6^n$ uniformly on $\mathcal Y$, by continuity and positivity.
+Since $\|\pi_I\|_1\le\prod_i(1+x_i)\le3$, Lemma~\ref{h:le:heine} gives $\|p^x-\pi_{I_0}\|_1\le6C_r0.6^n$ uniformly on $\mathcal Y$.
+Similarly fix $i\le r$ and let $I_i=\{1,\dots,r+1\}\setminus\{i\}$.
+Every $r$-set $I\not\ni i$ other than $I_i$ has its ordered elements at least those of $I_i$, with strict inequality somewhere.
+The same comparison gives $|\Delta_r[x_i-X]-\omega_{I_i}(n)\prod_{s\in I_i}(x_i-x_s)|\le C_r'0.6^n\omega_{I_i}(n)\prod_{s\in I_i}|x_i-x_s|$.
+So there is $n_0(r)$ such that for $n\ge n_0(r)$ the function $x\mapsto p^x(x_i)$ is continuous and nonzero on $\mathcal Y$ for every $i\le r$.
+For such $n$ the right side $\varepsilon(x)$ of the first inequality in~\eqref{h:eq:nested} is continuous and positive on $\mathcal Y$.
+
+\emph{Step 2. An exact fit.}
+Let $\mathcal K$ be a cylinder with constraints on $i\le N$, let $r>N$, and let $d_i$ be the midpoint of $J_i$ for $i\le N$ and $d_i=2^{-i}$ for $N<i\le r$.
+Put $U=\prod_{i\le r}(X-d_i)$.
+Choose $\eta_0>0$ so small that $[d_i-2\eta_02^{-i},d_i+2\eta_02^{-i}]$ lies in the interior of $J_i$ for $i\le N$ and of $I_i$ for $N<i\le r$.
+Let $\mathcal Q=\prod_{i\le r}[d_i-\eta_02^{-i},d_i+\eta_02^{-i}]$, and for $y\in\mathcal Q$ let $x(y)\in\mathcal K$ have $x_i=y_i$ for $i\le r$ and $x_i=2^{-i}$ for $i>r$.
+The polynomial $\prod_{s\le r}(t-y_s)$ has values of modulus at least $c_r>0$ at the points $y_i\pm\frac12\eta_02^{-i}$, uniformly on $\mathcal Q$, with opposite signs.
+By Step~1, for large $n$ the polynomial $p^{x(y)}$ has the same signs there, so it has exactly one zero $\phi_i(y)$ with $|\phi_i(y)-y_i|<\frac12\eta_02^{-i}$ for each $i\le r$, and no other zero.
+These zeros are simple, so $\phi$ is continuous on $\mathcal Q$.
+The continuous map $y\mapsto d+y-\phi(y)$ sends $\mathcal Q$ into $\mathcal Q$.
+By Brouwer's fixed point theorem there is $y^*\in\mathcal Q$ with $\phi(y^*)=d$, that is, $p^{x^*}=U$ for $x^*=x(y^*)$.
+We choose $n$ also so large that $n\ge n_0(r)$ and $n\ge r^t$ at stage $t$ below.
+
+\emph{Step 3. Persistence.}
+The set $O=\{x\in\mathcal Y:\|p^x-U\|_1<\varepsilon(x)\}$ is open and contains $x^*$, since $\varepsilon(x^*)>0$.
+So there are $N'\ge r$ and $\delta'>0$ such that $x\in O$ whenever $|x_i-x^*_i|<\delta'$ for all $i\le N'$.
+Every $x^*_i$ with $i\le N$ lies in the interior of $J_i$.
+Choose closed intervals $J_i'$ with rational midpoints, of length less than $2^{-r}$, with $x^*_i$ in their interior, inside $(x_i^*-\delta',x_i^*+\delta')$ and inside $J_i$ for $i\le N$ and $I_i$ for $N<i\le N'$.
+The new cylinder $\mathcal K'$ given by the $J'_i$, $i\le N'$, lies in $\mathcal K\cap O$.
+
+\emph{Step 4. Iteration.}
+Start with $\mathcal K_0=\mathcal Y$.
+At stage $t\ge1$ let $\mathcal K_{t-1}$ constrain the coordinates $i\le N_{t-1}$, and choose $r_t>N_{t-1}$ so large that the sum of the logarithms of the denominators of the midpoints of $\mathcal K_{t-1}$ is at most $r_t^2$.
+Steps~2 and~3 give $n_t$, $U_t$ and $\mathcal K_t\subseteq\mathcal K_{t-1}$.
+Clearing denominators shows that $U_t$ times the product of the denominators of the $d_i$ has integer coefficients, and this product is at most $e^{r_t^2}2^{r_t(r_t+1)/2}$.
+Since $\prod_i(1+d_i)\le3$, the projective height satisfies $h(U_t)\le r_t^2+r_t(r_t+1)\log2/2+\log3\le2r_t^2$.
+The cylinders are nonempty, compact and nested, and every coordinate is eventually confined to intervals of length tending to zero.
+So their intersection is a single point $x$, which lies in every $O$ of every stage.
+This $x$ satisfies~\eqref{h:eq:nested} for every $t$.
+\end{proof}
+
+The next example has exact geometric nodes, so the nodes are structured on every interval.
+It shows that a single test at the last slot does not force~\eqref{h:eq:height}.
+This is why~(T2) asks for a test a fixed fraction of $r$ before the structured interval.
+
+\begin{proposition}[A test at the last slot]\label{h:pr:edge}
+Let $x_i=w_i=2^{-i}$, with no head, and $n=r^4$.
+For every $0<\vartheta_0<1$ and all large $r$ there is a monic $V\in\mathbb Q[X]$ of degree $r$ with
+\[
+\|V-p_{n,r}\|_1\le\vartheta_0|p_{n,r}(x_r)|,\qquad h(V)\le(n+r^3)\log2+\log5=o(r(n+r)).
+\]
+\end{proposition}
+
+\begin{proof}
+Here $\rho=\gamma=1/2$ in~\eqref{c:eq:norm}.
+The first assertion of Lemma~\ref{le:comparison} with $R=\{1,\dots,r\}$ and $g=1$ gives $\Delta_{n,r}/\Delta^0_{n,r}=1+O(2^{-n})$.
+By Lemma~\ref{h:le:heine} the terms of $\Delta_{n,r}$ are positive, so $\sum_{I\ne I_0}\omega_I(n)/\omega_{I_0}(n)=O(2^{-n})$, and with $\|\pi_I\|_1\le3$ we get $\|p-\pi_r\|_1=O(2^{-n})$.
+Next take $R=\{1,\dots,r+1\}\setminus\{r\}$ and $g(X)=x_r-X$.
+Then $|g(x_{r+1+l})/g(x_i)|\le2$ for $i\in R$, so~\eqref{eq:g5} holds with $T=1$, and $\mathcal A_R(g)=\Delta_r[x_r-X]$ since $g$ vanishes at the deleted slot.
+Lemma~\ref{le:comparison} and Lemma~\ref{c:le:trunc}(b),(d) give
+\[
+p(x_r)=\frac{w_{r+1}x_{r+1}^n\prod_{s\le r}(x_{r+1}-x_s)^2}{w_rx_r^n\prod_{s\in R}(x_r-x_s)}\bigl(1+O(2^{-n})\bigr).
+\]
+Since $|x_{r+1}-x_s|\ge x_s/2$ and $|x_r-x_s|\le1$, this gives $|p(x_r)|\ge2^{-n-r^2-3r-2}$ for large $r$.
+Round each nonleading coefficient of $p-\pi_r$ to the nearest multiple of $2^{-n-r^3}$, and let $V$ be $\pi_r$ plus the rounded polynomial.
+Then $\|V-p\|_1\le r2^{-n-r^3}\le\vartheta_0|p(x_r)|$ for large $r$.
+The coefficients of $\pi_r$ have denominators dividing $2^{r(r+1)/2}$, so $2^{n+r^3}V$ has integer coefficients of modulus at most $5\cdot2^{n+r^3}$.
+\end{proof}
+
+\subsection{Two approximants on one sequence}\label{h:su:twopair}
+
+Propositions~\ref{h:pr:nested} and~\ref{h:pr:edge} show that one approximant alone may be cheap.
+Two different approximants on the same moment sequence are not both cheap.
+Their bulk roots lie near the same nodes, at relative distances governed by two different profiles $\Theta_i$, so the roots of one polynomial are small but nonzero values of the other.
+For a monic $V$ of degree $r$ write $H_r(V)=h(V)+\log(r+1)$.
+We say that a monic $V$ of degree $r$ has \emph{large-shift accuracy} at the pair $(r,n)$ if $-\log\|V-p_{n,r}\|_1\ge(L_0-\epsilon)nr$, where $\epsilon\to0$ along the sequence of pairs considered.
+
+\begin{theorem}[Two pairs]\label{h:th:twopair}
+Fix $C\ge1$.
+Consider distinct pairs $(r,n)\ne(k,m)$ with $r\le k\le Cr$, $r\to\infty$, $C^{-1}N\le n,m\le CN$ and $N/r\to\infty$, and monic $V_1,V_2$ with algebraic coefficients, of degrees $r$ and $k$, with large-shift accuracy at their own pairs.
+Let $E$ be the degree of the field generated by the coefficients of both.
+Then
+\begin{equation}\label{h:eq:twopair}
+E\bigl[kH_r(V_1)+rH_k(V_2)\bigr]\ge L_0\int_0^r\min\{n(r-x),m(k-x)\}\,dx-o(Nr^2).
+\end{equation}
+If $k=r$ and $m>n$ with $r\to\infty$ and $n/r\to\infty$, without any bound on $m/n$, then $E(H_r(V_1)+H_r(V_2))\ge(L_0/2-o(1))nr$.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\epsilon<1/4$ and let $I_\epsilon$ be the set of tail slots $i$ with $\epsilon r\le i\le(1-\epsilon)r$.
+These slots lie in a fixed bulk interval of both orders, since $i\ge(\epsilon/C)k$ and $i\le(1-\epsilon)k$.
+By Lemma~\ref{h:le:eval}(b), $-\log|p_{n,r}(x_i)|\le L_0(1-\epsilon)nr+o(Nr)$ on $I_\epsilon$, so the accuracy hypothesis gives $\|V_1-p_{n,r}\|_1\le\frac12|p_{n,r}(x_i)|$ for large $r$, and similarly for $V_2$.
+By Lemma~\ref{h:le:eval}(c), for $i\in I_\epsilon$ the polynomial $V_1$ has one zero $\rho_{1,i}=x_i(1+u_{1,i})$ in $B_i$ and $V_2$ has one zero $\rho_{2,i}=x_i(1+u_{2,i})$ in $B_i$, with
+\[
+-\log|u_{1,i}|=\Theta_i(n,r)+O(1),\qquad-\log|u_{2,i}|=\Theta_i(m,k)+O(1).
+\]
+
+\emph{Profiles.}
+Expanding the definition gives $\Theta_i(n,r)=n\ell_{r+1}+2\sum_{j=i+1}^r\ell_j+\varpi_{r+1}-\varpi_i-(n+2(r-i))\ell_i$, so
+\[
+\delta_i=\Theta_i(m,k)-\Theta_i(n,r)=m\ell_{k+1}-n\ell_{r+1}+2\sum_{j=r+1}^k\ell_j+\varpi_{k+1}-\varpi_{r+1}-\bigl(m-n+2(k-r)\bigr)\ell_i .
+\]
+This is affine in $\ell_i$ with the integer slope $-(m-n+2(k-r))$.
+By~\eqref{c:eq:norm}, $c'\le\ell_{j+1}-\ell_j\le C'$ for tail slots, with $c'=\log(1/\rho)$ and $C'=\log(1/\lambda)$, and $\varpi_{j+1}>\varpi_j$.
+If the slope is nonzero, the slots with $|\delta_i|\le\sqrt r$ have $\ell_i$ in an interval of length at most $2\sqrt r$, so there are at most $1+2\sqrt r/c'$ of them.
+If the slope is zero, then $k\ne r$, since $k=r$ would force $m=n$.
+So $p=k-r\ge1$, $m=n-2p$, and
+\[
+\delta_i=n(\ell_{k+1}-\ell_{r+1})-2\sum_{j=r+1}^k(\ell_{k+1}-\ell_j)+\varpi_{k+1}-\varpi_{r+1}\ge c'np-C'p(p+1)\ge p\bigl(c'n-C'(Cr+1)\bigr),
+\]
+which exceeds $\sqrt r$ for large $r$, since $n\ge N/C$ and $N/r\to\infty$.
+Let $I'\subseteq I_\epsilon$ be the set of slots with $|\delta_i|>\sqrt r$, so that $|I_\epsilon\setminus I'|\le1+2\sqrt r/c'$.
+
+\emph{Nonzero values.}
+For $i\in I'$ the two relative displacements differ in modulus by a factor at least $e^{\sqrt r-O(1)}$.
+Hence $\rho_{1,i}\ne\rho_{2,i}$, and $|\rho_{1,i}-\rho_{2,i}|=|x_i|\,|u_{1,i}-u_{2,i}|$ is at most $2|x_i|\max(|u_{1,i}|,|u_{2,i}|)$.
+Since $\rho_{2,i}$ is the only zero of $V_2$ in $B_i$, we get $V_2(\rho_{1,i})\ne0$.
+By Theorem~\ref{th:error} and Cauchy's estimate, $\|p_{m,k}\|_1=O(1)$, so $\|V_2\|_1=O(1)$ and the roots of $V_2$ satisfy $\prod_b(1+|\rho_{2,b}|)\le2^k\|V_2\|_1$ by~(H2).
+So
+\[
+|V_2(\rho_{1,i})|\le|\rho_{1,i}-\rho_{2,i}|\prod_{b\ne i}(|\rho_{1,i}|+|\rho_{2,b}|)\le2^{k+1}\|V_2\|_1\max(|u_{1,i}|,|u_{2,i}|),
+\]
+and Lemma~\ref{h:le:eval}(b) gives
+\[
+-\log|V_2(\rho_{1,i})|\ge\min\{\Theta_i(n,r),\Theta_i(m,k)\}-O(r)=L_0\min\{n(r-i),m(k-i)\}-o(Nr).
+\]
+
+\emph{The product.}
+Apply Lemma~\ref{h:le:grouped} with $A=V_1$, $U=V_2$, $e=1$ and $S=I'$.
+The last two terms there are $O(r+k)$, since $\|V_1\|_1,\|V_2\|_1=O(1)$.
+Hence
+\[
+E\bigl[kH_r(V_1)+rH_k(V_2)\bigr]\ge L_0\sum_{i\in I'}\min\{n(r-i),m(k-i)\}-o(Nr^2).
+\]
+The function $f(x)=\min\{n(r-x),m(k-x)\}$ is nonnegative and decreasing on $[0,r]$, and $f\le CNr$.
+The slots of $\{1,\dots,r\}$ outside $I'$ number at most $2\epsilon r+2+2\sqrt r/c'$, so restoring them changes the sum by $O((\epsilon r+\sqrt r)Nr)$.
+Since $f$ decreases, $\sum_{i=1}^rf(i)\ge\int_1^{r}f\ge\int_0^rf-f(0)$, and $f(0)=O(Nr)$.
+Letting $\epsilon\to0$ after $r\to\infty$ proves~\eqref{h:eq:twopair}.
+
+If $k=r$ and $m>n$, then $\delta_i=(m-n)(\ell_{r+1}-\ell_i)\ge c'(r+1-i)\ge c'\epsilon r>\sqrt r$ on $I_\epsilon$ for large $r$.
+So $I'=I_\epsilon$, the smaller profile is $\Theta_i(n,r)=L_0n(r-i)+o(nr)$, and the same argument, with the errors now $o(nr^2)$, gives $Er(H_r(V_1)+H_r(V_2))\ge L_0n\int_0^r(r-x)\,dx-o(nr^2)$.
+\end{proof}
+
+The theorem bounds how often single approximants can be cheap.
+For a monic $V$ of degree $r$ and a field degree $D$ call the pair $(r,n)$ \emph{$c_0$-cheap} if some monic $V$ of degree $r$ with large-shift accuracy has coefficients generating a field of degree $D$ and $DH_r(V)<c_0nr$.
+
+\begin{corollary}[Isolation]\label{h:co:isolation}
+Let $R\to\infty$ and $N/R\to\infty$, and require each candidate witness to have large-shift accuracy as in Subsection~\ref{h:su:twopair}, with the allowance $\epsilon$ uniform over the rectangle $[R,2R]\times[N,2N]$. Fix $0<c_0<L_0/12$.
+\begin{enumerate}
+\item[(a)] For large $R$, at most one pair of the rectangle admits a witness $V$ with $DH_r(V)<c_0nr$ and coefficients in a fixed number field $K$ of degree $D$.
+\item[(b)] Fix $D_0$.
+For large $R$, at most one pair of the rectangle admits a witness $V$ whose coefficients generate a field of degree $D\le D_0$ with $DH_r(V)<(c_0/D_0)nr$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose two distinct pairs admit witnesses $V_1,V_2$, ordered so that $r\le k$.
+Then $k\le2R\le2r$, and $n,m\in[N,2N]$, so Theorem~\ref{h:th:twopair} applies with $C=2$.
+The integrand of~\eqref{h:eq:twopair} is at least $\min(n,m)(r-x)$, so the right side is at least $(L_0/2-o(1))r^2\min(n,m)$.
+Also $n+m\le3\min(n,m)$ and $k\le2r$.
+In~(a), $E\le D$ and the left side is less than $c_0(knr+rmk)=c_0rk(n+m)\le6c_0r^2\min(n,m)$.
+In~(b), $E\le D_1D_2\le D_0D_i$ for $i=1,2$, so $EH_r(V_1)<c_0nr$ and $EH_k(V_2)<c_0mk$, and the same bound follows.
+Since $6c_0<L_0/2$, both contradict the theorem for large $R$.
+\end{proof}
+
+The corollary concerns distinct pairs.
+It says nothing about the number of cheap witnesses at one pair, and it does not exclude a single cheap pair in each rectangle.
+Proposition~\ref{p:pr:modified} below shows that isolated cheap pairs do occur for data that agree with a natural example in every analytic respect considered here.
+
+\subsection{Sharp constants at a fixed algebraic node}\label{h:su:algnode}
+
+The leading term of Proposition~\ref{h:pr:algnode} is $m\,L_0r(n+r)$, where $m$ is the local degree of the coefficient field together with $x$ at the given embedding.
+We show by rounding in a ring of integers that this term is attained when the coefficients may use the field of $x$, and that the factor $m$ cannot be replaced by one.
+Throughout this subsection $x$ is a fixed simple slot, $A_x=\max(1,|x|)$, $\delta=\vartheta_0|p(x)|/A_x^r$ is the radius in~(T3), and $T=L_0r(n+r)$.
+By Proposition~\ref{h:pr:fixed}(a), $\log(1/\delta)=T+o(T)$ uniformly in $n\ge0$.
+
+\begin{proposition}[Rounding in a number field]\label{h:pr:algupper}
+Let $F\subset\C$ be a fixed number field, and let $m_F$ be the local degree of its given embedding.
+If $m_F=1$, assume that the moments are real.
+For all large $r$, uniformly in $n\ge0$, there is a monic $V\in F[X]$ of degree $r$ that satisfies~(T3) at $x$ and has
+\[
+[F:\mathbb Q]\,h(V)\le m_F\log\frac1\delta+m_F\log r+O(1),
+\]
+where the constant depends on $F$ and on the data.
+\end{proposition}
+
+\begin{proof}
+Let $D_F=[F:\mathbb Q]$ and let $\mathcal O_F$ be the ring of integers.
+Embed $F$ in the product of its archimedean completions, one for each real place and one for each pair of complex places, with the given place first.
+The image of $\mathcal O_F$ is a lattice in this real vector space of dimension $D_F$, since the powers of an integral primitive element $\omega$ have a Vandermonde matrix of embeddings.
+So there is $C\ge1$ such that every point of the product lies within $C$ of an image of $\mathcal O_F$ in each coordinate modulus.
+By the proof of Theorem~\ref{h:th:height}, $\|p\|_1\le C_1$ for all large $r$, uniformly in $n$.
+
+Write $p=X^r+\sum_{j<r}p_jX^j$ and put $M=4Cr/\delta$.
+Choose $b\in\mathcal O_F$ within $C$ of the point with first coordinate $M$ and all other coordinates $0$.
+For each $j<r$ choose $b_j\in\mathcal O_F$ within $C$ of the point with first coordinate $bp_j$ and all other coordinates $0$.
+This is possible because $bp_j$ lies in the given completion, which is $\C$ if $m_F=2$ and $\R$ if $m_F=1$, when $p$ is real.
+Since $\delta\to0$, we have $|b|\ge M-C\ge M/2$ for large $r$.
+Put $V=X^r+\sum_{j<r}(b_j/b)X^j$.
+Then $|b_j/b-p_j|\le C/|b|\le2C/M$, so $\|V-p\|_1\le2Cr/M=\delta/2$, and $V$ satisfies~(T3).
+
+For the height use the integral vector $(b,b_{r-1},\dots,b_0)$, which represents $V$ projectively.
+Its entries have absolute value at most $1$ at the finite places, at most $C$ at the other archimedean places, and at most $\max(M+C,(M+C)C_1+C)\le2(C_1+1)M$ at the given place.
+So $D_Fh(V)\le m_F\log(2(C_1+1)M)+D_F\log C$, which is the claim, since $\log M=\log(1/\delta)+\log r+\log(4C)$.
+\end{proof}
+
+\begin{corollary}[Sharp leading constants]\label{h:co:algsharp}
+Fix $E_0\ge[\mathbb Q(x):\mathbb Q]$ and consider the monic $V$ of degree $r$ that satisfy~(T3) at $x$, with $E=[\mathbb Q(x,\text{coefficients of }V):\mathbb Q]\le E_0$.
+As $r\to\infty$, uniformly in $n\ge0$, the least value of $Eh(V)$ is
+\begin{enumerate}
+\item[(a)] $T+o(T)$, if $x$ and the moments are real, and
+\item[(b)] $2T+o(T)$, if $x$ is not real, for arbitrary moments.
+\end{enumerate}
+In both cases it is attained with coefficients in $\mathbb Q(x)$.
+\end{corollary}
+
+\begin{proof}
+For bounded $E$ the last term of~\eqref{h:eq:algnodeT3} is $O(r)=o(T)$, and $-\log|p(x)|=T+o(T)$.
+So $Eh(V)\ge mT-o(T)$, with $m\ge1$ in~(a) and $m=2$ in~(b), since then $K$ contains the nonreal number $x$.
+For the upper bounds apply Proposition~\ref{h:pr:algupper} with $F=\mathbb Q(x)$, which has $m_F=1$ in~(a) and $m_F=2$ in~(b), and $E=[F:\mathbb Q]$.
+\end{proof}
+
+The following examples show what goes wrong if the local degree is dropped, if the data are complex, or if only the field of the coefficients is charged.
+
+\begin{example}\label{h:ex:algnode}
+In each case the nodes and weights satisfy the hypotheses of Section~\ref{su:setting} with $q=b=1/2$.
+\begin{enumerate}
+\item[(i)] Take the simple head nodes $\pm i/2$ with weight $1$ each and the tail $x_j=w_j=2^{-j}$, $j\ge2$, so the moments are real.
+At $x=i/2$ Corollary~\ref{h:co:algsharp}(b) gives the least cost $2T+o(T)$, so the factor $m=2$ in~\eqref{h:eq:algnode} is attained.
+\item[(ii)] Take the simple head nodes $1/2$ and $i/3$ with weight $1$ each and the tail $x_j=w_j=2^{-j}$, $j\ge3$, and the real node $x=1/2$.
+By Theorem~\ref{th:error}, $Q\to\prod_i(1-zx_i)$ uniformly on $|z|\le2$, so the coefficient of $X^{r-1}$ in $p$ tends to $-\sum_ix_i$, whose imaginary part is $-1/3$.
+A detector satisfies $\|V-p\|_1\to0$, so it has a nonreal coefficient for large $r$, and $m=2$.
+So~\eqref{h:eq:algnodeT3} gives $Eh(V)\ge2T-o(T)$ for bounded $E$, and Proposition~\ref{h:pr:algupper} with $F=\mathbb Q(i)$ gives a detector with $2h(V)\le2T+o(T)$.
+For these complex moments the least cost at the real node is $2T+o(T)$.
+\item[(iii)] Take the simple head node $x=\sqrt2/2$ with weight $1$ and the tail $x_j=w_j=2^{-j}$, $j\ge2$, so the data are positive.
+Charge only the field of the coefficients, with $D=[\mathbb Q(\text{coefficients of }V):\mathbb Q]$ bounded.
+At the fixed rational slot $y=1/4$, Proposition~\ref{h:pr:fixed}(a) gives $|p(x)|/|p(y)|\asymp(y/x)^{n+r}\to0$, so every detector at $x$ satisfies~(T3) at $y$ with $\vartheta_0=1/2$ for large $r$.
+Then~\eqref{h:eq:algnodeT3} at $y$ gives $Dh(V)\ge T-o(T)$, while Proposition~\ref{h:pr:algupper} with $F=\mathbb Q$ gives a rational detector with $h(V)\le T+o(T)$.
+So the least value of $Dh(V)$ is $T+o(T)$, twice the bound $T/2$ that~\eqref{h:eq:algnodeT3} at $x$ alone gives through $E\le2D$.
+With a prescribed coefficient field another slot can thus force a larger constant.
+\end{enumerate}
+\end{example}
+
+Example~(iii) shows that with a prescribed coefficient field the lower bound can fail to be optimal on a given grid, because a second arithmetic slot may impose more.
+The next theorem shows that the per-node constant is nevertheless attained with rational coefficients on suitable data, for every algebraic node.
+It needs a rounding lemma that uses the field of $x$ only through a sublattice.
+
+\begin{lemma}[Rounding near an algebraic point]\label{h:le:round}
+Let $x\ne0$ be algebraic of degree $e$, with $\kappa=1$ if $x$ is real and $\kappa=2$ otherwise.
+Fix $r\ge e$, $0<\eta<1$ and $B>0$.
+There is $C$, depending on $x$, $r$, $\eta$ and $B$, such that for every real monic $P$ of degree $r$ with $\|P\|_1\le B$ and every $0<\varepsilon\le1$ there is a monic $U\in\mathbb Q[X]$ of degree $r$ with
+\[
+\|U-P\|_1<\eta,\qquad|U(x)-P(x)|<\varepsilon,\qquad h(U)\le\frac\kappa e\log\frac1\varepsilon+C .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an integer $d_0\ge1$ such that $\omega=d_0x$ is an algebraic integer, and embed $\mathbb Z[\omega]$ in the product $\Sigma$ of the archimedean completions of $\mathbb Q(x)$, one for each real place and one for each pair of complex places, with the given place first.
+This is a lattice of rank $e$ in the real space $\Sigma\cong\R^e$, as in the proof of Proposition~\ref{h:pr:algupper}.
+For $R\ge1$ let $S_R$ multiply the first component by $R^{(e-\kappa)/\kappa}$ and all other components by $1/R$.
+Its determinant is one, since the first component has real dimension $\kappa$ and the others have total dimension $e-\kappa$.
+So the lattices $S_R\mathbb Z[\omega]$ have a fixed covolume, and Minkowski's convex body theorem gives a nonzero $\alpha_R\in\mathbb Z[\omega]$ whose image under $S_R$ has every coordinate modulus at most a constant $B_1$.
+The $e$ elements $\alpha_R\omega^i$, $0\le i<e$, also have images under $S_R$ of bounded coordinates, since multiplication by $\omega^i$ acts componentwise and commutes with $S_R$.
+They are linearly independent over $\R$, since the matrix of their conjugates is the diagonal matrix of the conjugates of $\alpha_R\ne0$ times the Vandermonde matrix of the conjugates of $\omega$.
+They span a sublattice of $S_R\mathbb Z[\omega]$, and rounding coordinates in this basis shows that every point of $\Sigma$ lies within a constant $B_2$ of $S_R\mathbb Z[\omega]$.
+Applying this to $S_R$ of the point with first component $w$ and other components $0$, we get, for every $w$ in the given completion with $|w|\le B_3$, an element $\alpha=J(x)$ with $J(X)=\sum_{i<e}k_id_0^iX^i\in\mathbb Z[X]$ and
+\[
+|J(x)-w|\le B_2R^{-(e-\kappa)/\kappa},\qquad\|J\|_1\le B_4R .
+\]
+The second bound holds because the coordinates $k_i$ are obtained from the embedded vector of $\alpha$, whose components are $O(R)$, by a fixed linear map.
+
+Let $H\ge1$ be an integer.
+Round each nonleading coefficient of $HP$ to a nearest integer, keep the leading coefficient $H$, and call the result $P_H$.
+Then $w=HP(x)-P_H(x)$ satisfies $|w|\le rA_x^r$, and it lies in the given completion.
+Let $J$ be as above with $R=c\eta H$, and put $U=(P_H+J)/H$, which is monic of degree $r$ since $e-1<r$.
+Then $\|U-P\|_1\le(r+B_4c\eta H)/H<\eta$ for small $c$ and large $H$, and
+\[
+|U(x)-P(x)|=\frac{|J(x)-w|}H\le\frac{B_2(c\eta H)^{-(e-\kappa)/\kappa}}H=O\bigl(H^{-e/\kappa}\bigr).
+\]
+Take $H$ to be the least integer above a large constant times $\varepsilon^{-\kappa/e}$, so that this is less than $\varepsilon$.
+The integral vector of $HU=P_H+J$ has entries $O(H)$, so $h(U)\le\log H+O(1)=(\kappa/e)\log(1/\varepsilon)+O(1)$.
+\end{proof}
+
+Rounding to the nearest rational grid would cost the whole exponent $\log(1/\varepsilon)$ even when $e>\kappa$.
+
+\begin{theorem}[Rational detectors at an algebraic node]\label{h:th:ratnode}
+Let $x\ne0$ be algebraic of degree $e$, with $\kappa=1$ if $x$ is real and $\kappa=2$ otherwise.
+There are real moments satisfying the hypotheses of Section~\ref{su:setting} with $q=b=1/2$, for which $x$ is a simple head node, together with orders $r_t\to\infty$, shifts $n_t>r_t^{r_t}$, tolerances $\vartheta_t\downarrow0$ and monic $V_t\in\mathbb Q[X]$ of degree $r_t$, such that, with $n=n_t$, $r=r_t$ and $p=p_{n,r}$,
+\[
+\|V_t-p\|_1\le\vartheta_t\frac{|p(x)|}{A_x^r},\qquad h(V_t)=\Bigl(\frac\kappa e+o(1)\Bigr)(\log2)\,r(n+r).
+\]
+If $x>0$, all nodes and weights can be taken positive.
+\end{theorem}
+
+So $V_t$ satisfies~(T3) for every fixed $\vartheta_0$.
+The lower bound $h(V_t)\ge(\kappa/e-o(1))(\log2)r(n+r)$ holds for every rational detector, by~\eqref{h:eq:algnodeT3} with $E=e$ and $m=\kappa$.
+So for detectors with rational coefficients the constant $\kappa/e$ is attained, while by Example~\ref{h:ex:algnode}(iii) another slot can force a larger constant on a given grid.
+The theorem constructs data for each prescribed node, and it makes no assertion about rational detectors for arbitrary data with that node.
+
+\begin{proof}
+\emph{The data.}
+Fix $0<\lambda<\min(1,|x|)$.
+The head is $y_1=x$ with weight $1$, together with $y_2=\bar x$ with weight $1$ if $x$ is not real.
+For $j>\kappa$ the tail node $y_j$ ranges over $I_j=\lambda2^{-j}[1-2^{-j-4},1+2^{-j-4}]$, and its weight is $2^{-j}$.
+Let $\mathcal Y=\prod_{j>\kappa}I_j$, a compact space in the product topology.
+For $y\in\mathcal Y$ the tail nodes are distinct, positive and smaller than $|x|$, their consecutive ratios lie in a fixed compact subset of $(0,1)$ and tend to $1/2$, and the moments are real and continuous on $\mathcal Y$.
+Write $p^y=p^y_{n,r}$, $\pi^y=\prod_{j\le r}(X-y_j)$ and $A=A_x$.
+
+\emph{Step 1. Fixed $r$, large $n$.}
+The proof of Lemma~\ref{h:le:heine} gives $\Delta_r[g]=\sum_I\omega_I(n)\prod_{i\in I}g(y_i)$ with absolute convergence also for complex weights, where $\omega_I(n)=\mathcal V(I)^2\prod_{i\in I}w_iy_i^n$.
+Let $r>\kappa$ and $I_0=\{1,\dots,r\}$.
+List the elements of an $r$-set $I$ in order of decreasing modulus, with $x$ before $\bar x$.
+If $I\ne I_0$, each element of $I$ has modulus at most that of the corresponding element of $I_0$, and at least one ratio is at most $\rho_r=\sup_{\mathcal Y}|y_{r+1}|/\inf_{\mathcal Y}|y_r|<1$, or at most $\sup_{\mathcal Y}|y_{\kappa+1}|/|x|<1$.
+So $|\omega_I(n)/\omega_{I_0}(n)|\le\rho^n|\omega_I(0)/\omega_{I_0}(0)|$ for some $\rho<1$ depending on $r$.
+As in Step~1 of the proof of Proposition~\ref{h:pr:nested}, continuity and compactness give $\|p^y-\pi^y\|_1\le C_r\rho^n$ uniformly on $\mathcal Y$.
+The sets that do not contain $x$ have the leading set $I_x=\{2,\dots,r+1\}$, and the same comparison gives
+\[
+p^y(x)=C_r(y)\Bigl(\frac{y_{r+1}}x\Bigr)^n\bigl(1+O(\rho^n)\bigr),\qquad C_r(y)=\frac{\omega_{I_x}(0)\,\pi_{I_x}(x)}{\omega_{I_0}(0)},
+\]
+uniformly on $\mathcal Y$, where $C_r$ is continuous and nowhere zero.
+
+\emph{Step 2. The projection.}
+For a real polynomial $f$ let $\mathcal If$ be its remainder modulo the real polynomial $\prod_{j\le\kappa}(X-y_j)$, and put $\Pi f=f-\mathcal If$.
+So $\mathcal If$ is the constant $f(x)$ if $\kappa=1$, and the affine interpolant of $f(x)$ and $f(\bar x)=\overline{f(x)}$ if $\kappa=2$.
+In both cases $\|\mathcal If\|_1\le C_x|f(x)|$ with $C_x\ge1$.
+For monic $f$ of degree $r$, $\Pi f$ is monic of degree $r$ and vanishes at the head.
+
+\emph{Step 3. One stage.}
+A cylinder is a set of $y\in\mathcal Y$ with finitely many coordinates confined to closed subintervals of positive length.
+Let $\mathcal K$ be a cylinder constraining the coordinates $j\le N_0$, let $0<\vartheta\le1/2$, and let $r>\max(N_0,e)$.
+Choose a reference point $y^0$ with each constrained coordinate in the interior of its interval and the other coordinates at the centers of the $I_j$.
+For $y$ in the box $\mathcal Q=\prod_{\kappa<j\le r}[y^0_j-\rho_02^{-j},y^0_j+\rho_02^{-j}]$, with $\rho_0>0$ small, let $y$ also denote the point of $\mathcal K$ with these coordinates and with $y_j=y^0_j$ for $j>r$.
+Then $y_{r+1}$ does not vary, and by Step~1 we can shrink $\rho_0$ and then take $n$ large so that $|p^y(x)-p^{y^0}(x)|\le\tau|p^{y^0}(x)|$ on $\mathcal Q$, where $\tau=\vartheta/(8C_xA^r)$.
+The polynomials $\Pi p^y$ converge uniformly on $\mathcal Q$ to $\Pi\pi^y=\pi^y$ as $n\to\infty$.
+The nodes $y_j$, $\kappa<j\le r$, are real, simple and separated, so for large $n$ the polynomial $\Pi p^y$ has exactly one zero $\phi_j(y)$ within $\rho_02^{-j}/4$ of $y_j$ for each such $j$, and these zeros are real, simple and continuous on $\mathcal Q$.
+Choose $\eta_0>0$ such that every real monic $U$ of degree $r$ with $\|U-\pi^{y^0}\|_1<2\eta_0$ has, for each $\kappa<j\le r$, one real zero of $\Pi U$ within $\rho_02^{-j}/4$ of $y^0_j$.
+Take $n$ so large that also $\|p^{y^0}-\pi^{y^0}\|_1<\eta_0$.
+
+Apply Lemma~\ref{h:le:round} to $P=p^{y^0}$ with $\eta=\eta_0$ and $\varepsilon=\tau|p^{y^0}(x)|$, and let $U$ be the resulting rational polynomial.
+Let $d_j$ be the zero of $\Pi U$ near $y^0_j$.
+The map $y\mapsto(d_j+y_j-\phi_j(y))_{\kappa<j\le r}$ is continuous and sends $\mathcal Q$ into itself, so it has a fixed point $y^*$ by Brouwer's theorem.
+There $\Pi p^{y^*}$ and $\Pi U$ are monic of degree $r$ with the same zeros, so they are equal, and $U-p^{y^*}=\mathcal I(U-p^{y^*})$.
+Hence
+\[
+\|U-p^{y^*}\|_1\le C_x|U(x)-p^{y^*}(x)|\le2C_x\tau|p^{y^0}(x)|\le4C_x\tau|p^{y^*}(x)|<\vartheta\frac{|p^{y^*}(x)|}{A^r}.
+\]
+By Lemma~\ref{h:le:round} and Step~1, $h(U)\le(\kappa/e)n\log|x/y_{r+1}|+C'$, with $C'$ depending on $r$, $\vartheta$, $\mathcal K$, $\rho_0$ and $\eta_0$ but not on $n$.
+Since $\log|x/y_{r+1}|=r\log2+O(1)$ uniformly, we take $n>r^r$ so large that $C'\le n$, after all the previous choices.
+Then $h(U)\le(\kappa/e)(\log2)nr+O(n)$.
+
+\emph{Step 4. Iteration.}
+The strict inequality at $y^*$ involves $p^y$ for fixed $n$ and $r$, which is continuous in $y$ where $\Delta_{n,r}\ne0$.
+So it persists on a smaller cylinder $\mathcal K'\subset\mathcal K$ containing $y^*$, whose intervals have length less than $2^{-r}$ and constrain all coordinates up to some $N_0'>r$.
+Start with $\mathcal K_0=\mathcal Y$ and apply Step~3 at stage $t$ with $\vartheta=\vartheta_t=1/(2t)$ and $r_t$ larger than all previously constrained indices.
+The cylinders are compact and nested, and every coordinate is eventually confined to intervals of length tending to zero, so their intersection is a single point.
+At this point every $U_t$ satisfies the stated test, and $h(U_t)\le(\kappa/e)(\log2)n_tr_t+O(n_t)=(\kappa/e+o(1))(\log2)r_t(n_t+r_t)$.
+With the lower bound noted after the theorem, this proves the claim with $V_t=U_t$.
+For $x>0$ all nodes and weights are positive.
+\end{proof}
+
+\section{Hankel blocks}\label{se:blocks}
+
+We turn from the denominator to the Hankel block itself, in arbitrary units.
+The pivots of Theorem~\ref{h:th:det} measure how close the block is to a matrix of smaller rank, and this gives a height bound for every exact matrix that agrees with the block up to a perturbation of bounded rank.
+
+\subsection{Blocks after a perturbation of bounded rank}\label{h:su:block}
+
+For a complex matrix $X\ne0$ let $M(X)$ be the largest modulus of an entry and $m_j(X)$ the largest modulus of a $j\times j$ minor.
+Put $\Lambda_j(X)=\log\bigl((\sqrt jM(X))^j/m_j(X)\bigr)$, which is invariant under scaling.
+
+\begin{lemma}\label{h:le:minor}
+Let the entries of $X\ne0$, divided by one nonzero entry, lie in $K$.
+Then $\Lambda_j(X)\le Dj\bigl(h(X)+\frac12\log j\bigr)$ for $1\le j\le\operatorname{rank}X$, where $h(X)$ is the height of the vector of entries.
+\end{lemma}
+
+\begin{proof}
+Scale $X$ so that its entries lie in $K$, and let $\mu$ be a $j\times j$ minor with $|\mu|=m_j(X)$, nonzero since $j\le\operatorname{rank}X$.
+At each place $v$, Hadamard's inequality and the ultrametric inequality give $\lambda_v=j\log\max|X_{ab}|_v+[v\mid\infty]\frac j2\log j-\log|\mu|_v\ge0$.
+The product formula gives $\sum_vD_v\lambda_v=Dj(h(X)+\frac12\log j)$, and $\lambda_{v_0}=\Lambda_j(X)$ with $D_{v_0}\ge1$.
+\end{proof}
+
+\begin{theorem}[Blocks of bounded rank loss]\label{h:th:block}
+Let $z\ne0$, let $|e_{ij}|\le c_{\rm st}S_{n,r}$ with the constant of Lemma~\ref{h:le:stab}, and put
+\[
+A=\bigl(z^{i+j}(u_{n+i+j}+e_{ij})\bigr)_{0\le i,j<r}.
+\]
+Let $X$ be a complex $r\times r$ matrix whose entries, divided by a nonzero entry, lie in a number field of degree $D$.
+Suppose $\operatorname{rank}(\lambda A-X)\le s$ for some $\lambda\ne0$ and $0\le s<r$, and put $k_0=r-s$ and $w=(r-3s)_+$.
+If $\ell_i=L_0i+O(1)$, then uniformly over $n\ge0$, $z$ and $s$,
+\begin{equation}\label{h:eq:block}
+D\Bigl(h(X)+\frac12\log k_0\Bigr)\ge\frac{L_0}{k_0}\Bigl(\frac{nw^2}2+\frac{w^3}3\Bigr)-O(n+r).
+\end{equation}
+In the general setting the same holds with $o(r(n+r))$ in place of $O(n+r)$.
+For $s=0$ the bound is $(L_0+o(1))(nr/2+r^2/3)$, and it is attained in order: for $z=1$ some admissible choice of the $e_{ij}$ makes $X=A$ rational, or Gaussian rational for complex moments, with $h(X)=O(r(n+r))$.
+\end{theorem}
+
+\begin{proof}
+Replacing $X$ by $X/\lambda$ changes neither side, so let $\lambda=1$.
+Let $a'_0\ge\dots\ge a'_{r-1}$ be the singular values of $A$ and $l_j=\log a'_j$.
+By Lemma~\ref{h:le:stab}(a), $A=Z(H+E)Z$ is invertible.
+
+\emph{Step 1. Interlacing.}
+Let $c_0\ge\dots\ge c_{r-1}$ be the singular values of $X$, and put $a'_j=\infty$ for $j<0$ and $a'_j=0$ for $j\ge r$.
+The minimax characterization gives Weyl's inequality $\sigma_{i+k}(Y_1+Y_2)\le\sigma_i(Y_1)+\sigma_k(Y_2)$ for singular values indexed from zero.
+Since $\sigma_s(A-X)=0$, it gives $a'_{j+s}\le c_j$ and $c_{j+s}\le a'_j$.
+In particular $c_{k_0-1}\ge a'_{r-1}>0$, so $\operatorname{rank}X\ge k_0$.
+Every $k_0\times k_0$ minor of $X$ is an entry of its $k_0$-th compound matrix, whose operator norm is $\prod_{j<k_0}c_j$, and $c_0\le rM(X)$.
+So
+\[
+\Lambda_{k_0}(X)\ge\sum_{j<k_0}\log\frac{c_0}{c_j}-k_0\log r .
+\]
+For $j\ge s$ we have $c_j\le\min(c_0,a'_{j-s})$ and $c_0\ge a'_s$, so $\log(c_0/c_j)\ge\max(0,l_s-l_{j-s})$.
+Keeping the terms with $j-s>s$ gives
+\begin{equation}\label{h:eq:interlace}
+\Lambda_{k_0}(X)\ge\sum_{i=s+1}^{r-2s-1}(l_s-l_i)-k_0\log r .
+\end{equation}
+
+\emph{Step 2. Corners.}
+Fix $g>\kappa$ with $g\ge m_*$ such that $|x_i|<1$ and $\ell_{i+1}>\ell_i$ for $i\ge g$.
+For $g\le m\le r$ and $0\le h\le2(r-m)$,
+\begin{equation}\label{h:eq:admiss}
+\frac{S_{n+h,m}}{S_{n,r}}=\Bigl|\frac{w_m}{w_r}\Bigr|\Bigl|\frac{x_m}{x_r}\Bigr|^n|x_m|^h\prod_{i=m}^{r-1}|x_i|^{-2}\ge1,
+\end{equation}
+since the weights and the moduli of the nodes decrease from $g$ on and $|x_i|\le|x_m|\le1$ for $i\ge m$.
+The principal submatrix of $A$ on the rows and columns $t,\dots,t+m-1$ is $z^{2t}Z_m(H_{n+2t,m}+E_t)Z_m$, where $E_t$ consists of the corresponding $e_{ij}$.
+By~\eqref{h:eq:admiss} with $h=2t$, Lemma~\ref{h:le:stab} applies to it for $t\in\{0,r-m\}$.
+Put $b'_i=\log|z|-\ell_i$ and $v_j=\log|w_{j+1}x_{j+1}^n|$, and
+\[
+f_j=v_j+2\sum_{i\le j}\min(0,b'_i)+2(r-j-1)(b'_{j+1})_+ .
+\]
+We claim that $l_j\ge f_j-C$ for $g\le j<r$ and $\sum_{j=g}^{r-1}|l_j-f_j|\le Cr$.
+
+The least singular value of a submatrix of size $m=j+1$ is at most $a'_j$.
+By Lemma~\ref{h:le:stab}(b), the corner at $t$ has least singular value at least $c|z|^{2t}|w_mx_m^{n+2t}|P^{-2}$ with $P=\prod_{i\le j}\max(1,1/|zx_i|)$.
+Its logarithm is $v_j+2tb'_{j+1}+2\sum_{i\le j}\min(0,b'_i)-C$, and the better of $t=0$ and $t=r-m$ gives $l_j\ge f_j-C$.
+Next, $\sum_{j<r}l_j=\log|\det A|=r(r-1)\log|z|+\log|\Delta_{n,r}|+O(1)$ by Lemma~\ref{h:le:stab}(a).
+By Lemma~\ref{c:le:base}, Lemma~\ref{h:le:delta0} and~\eqref{h:eq:pairs}, with $T(n)=\log|\Delta^0_{n,g}|$,
+\[
+\sum_{j<r}l_j=T(n)+g(g-1)\log|z|+\sum_{j=g}^{r-1}\Bigl(v_j+2\sum_{i\le j}b'_i\Bigr)+O(r).
+\]
+The product of the $g$ largest singular values is at least the modulus of the determinant of every $g\times g$ submatrix.
+For the corners of size $g$ at $t=0$ and $t=r-g$, Lemma~\ref{h:le:delta0} gives $\log|\Delta^0_{n+2t,g}|=T(n)-2t\sum_{i\le g}\ell_i$.
+Hence
+\[
+\sum_{j<g}l_j\ge T(n)+g(g-1)\log|z|+2(r-g)\Bigl(\sum_{i\le g}b'_i\Bigr)_+-C .
+\]
+Subtracting, and using $b=\min(0,b)+b_+$ and $\sum_{j=g}^{r-1}\sum_{i\le j}(b'_i)_+=(r-g)\sum_{i\le g}(b'_i)_++\sum_{i=g+1}^{r}(r-i)(b'_i)_+$, we get
+\[
+\sum_{j=g}^{r-1}(l_j-f_j)\le2(r-g)\Bigl[\sum_{i\le g}(b'_i)_+-\Bigl(\sum_{i\le g}b'_i\Bigr)_+\Bigr]+O(r).
+\]
+The bracket vanishes if the $b'_i$, $i\le g$, have one sign.
+Otherwise each of them has modulus at most the spread $\max_{i\le g}\ell_i-\min_{i\le g}\ell_i$, so the bracket is $O(1)$.
+With $l_j\ge f_j-C$ this proves the claim.
+
+\emph{Step 3. The minimizing scale.}
+We may assume $3s<r-1$, since otherwise the right side of~\eqref{h:eq:block} is at most $O(n+r)$.
+Then $k_0>2r/3$.
+Suppose first $s\ge g$.
+By Step~2, $\sum_{i=s+1}^{r-2s-1}(l_s-l_i)\ge\sum_{i=s+1}^{r-2s-1}(f_s-f_i)-Cr$.
+Fix $i>s$ and regard $f_s-f_i$ as a function of $\beta=\log|z|$:
+\[
+f_s-f_i=v_s-v_i-2\sum_{p=s+1}^i\min(0,\beta-\ell_p)+2(r-s-1)(\beta-\ell_{s+1})_+-2(r-i-1)(\beta-\ell_{i+1})_+ .
+\]
+For $\beta\le\ell_{s+1}$ the positive parts vanish and the sum decreases in $\beta$.
+For $\beta\ge\ell_{s+1}$ the slope is at least $-2(i-s)+2(r-s-1)-2(r-i-1)=0$.
+So the minimum is at $\beta=\ell_{s+1}$, and
+\[
+f_s-f_i\ge n(\ell_{i+1}-\ell_{s+1})+\varpi_{i+1}-\varpi_{s+1}+2\sum_{p=s+1}^i(\ell_p-\ell_{s+1}).
+\]
+The weight difference is positive.
+With $h=i-s$ and $\ell_p=L_0p+O(1)$ the right side is $L_0(nh+h(h-1))-O(n+r)$.
+Summing over $1\le h\le w-1$ gives $L_0(nw^2/2+w^3/3)-O(r(n+r))$.
+With~\eqref{h:eq:interlace} and Lemma~\ref{h:le:minor} for $j=k_0$, division by $k_0$ proves~\eqref{h:eq:block}.
+In the general setting $\max_{p\le r+1}|\ell_p-L_0p|=o(r)$, and the same summation gives the error $o(r^2(n+r))$ before division.
+
+If $s<g$, then also $\operatorname{rank}(A-X)\le g$, and the case just proved gives the bound with $g$ in place of $s$.
+Since $g$ is fixed, this changes the main term by $O(n+r)$, and $\log(r-g)\le\log k_0$.
+
+\emph{Step 4. Attainment.}
+Let $z=1$ and $s=0$.
+Round each moment $u_{n+i+j}$ to a rational, or Gaussian rational, $y_{i+j}$ with denominator $N=\lceil1/(c_{\rm st}S_{n,r})\rceil$ and error at most $c_{\rm st}S_{n,r}$, and let $X=A$ be the resulting Hankel matrix.
+The moments are $e^{O(n+r)}$ by~\eqref{eq:moments}, so $h(X)\le\log N+O(n+r)=O(r(n+r))$ by Theorem~\ref{h:th:det}.
+\end{proof}
+
+The tilt $z$ allows an arbitrary change of the unit of the variable, and the bound is uniform in it.
+Erased lines of the block can be handled in two ways.
+
+\begin{proposition}[Erasures]\label{h:pr:erase}
+Suppose that $s$ lines of the $r\times r$ array, rows or columns, are erased, and that every other entry is observed as $\lambda z^{i+j}(u_{n+i+j}+e_{ij})$ with $|e_{ij}|\le c_{\rm st}S_{n,r}$ and a common $\lambda\ne0$.
+Let the observed entries, divided by one of them, lie in a number field of degree $D$, and let $h_{\rm obs}$ be the height of their vector.
+\begin{enumerate}
+\item[(a)] Filling the erased entries with zeros gives a matrix $X$ with $\operatorname{rank}(\lambda A-X)\le s$ for every completion $A$, so Theorem~\ref{h:th:block} applies with rank loss $s$.
+\item[(b)] Put $R=r-s$ and $N=n+s$ in general, and $R=r-\lceil s/2\rceil$ and a suitable $N=n+h$ with $0\le h\le2(r-R)$ if $s\le r/2$.
+If $\ell_i=L_0i+O(1)$, then, as $R\to\infty$,
+\[
+D\Bigl(h_{\rm obs}+\frac12\log R\Bigr)\ge L_0\Bigl(\frac{NR}2+\frac{R^2}3\Bigr)-O(n+r).
+\]
+In the general setting the same holds with $o(r(n+r))$ in place of $O(n+r)$.
+For $s\le r/2$ the size $R$ is the largest possible in general.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The difference $\lambda A-X$ vanishes outside the erased lines, so its rank is at most $s$.
+
+(b) An antidiagonal $i+j=k$ of length $L$ has its entries in distinct rows and distinct columns.
+If $L>s$, at least one of its entries is observed, and its observed value determines $u_{n+k}$ up to an admissible error.
+The antidiagonals $s\le k\le2r-2-s$ have length greater than $s$.
+Choosing one observed entry on each of them and repeating it along a square array gives $z^s$ times a matrix of the form in Theorem~\ref{h:th:block} at shift $N=n+s$ and size $R=r-s$.
+Its errors are admissible by~\eqref{h:eq:admiss} with $h=s\le2(r-R)$.
+Selection and repetition increase neither the height nor the field.
+Theorem~\ref{h:th:block} with $s=0$ gives the bound.
+
+Now let $s\le r/2$.
+Let $a_1$ be the largest length of an entirely erased antidiagonal with $k\le r-1$, and $a_2$ the same for $k\ge r-1$, with $a_1=0$ or $a_2=0$ if there is none.
+Both are at most $s$.
+The low antidiagonal uses rows and columns below $a_1$, and the high one uses rows and columns at least $r-a_2$.
+Since $a_1+a_2\le2s\le r$ these sets of lines are disjoint, and covering both antidiagonals needs at least $a_1+a_2$ lines, so $a_1+a_2\le s$.
+By maximality every antidiagonal with $a_1\le k\le2r-2-a_2$ has an observed entry.
+These are at least $2r-1-s$ consecutive indices, enough for a square of size $R=r-\lceil s/2\rceil$ starting at an offset $h$ with $a_1\le h\le2r-a_2-2R\le2(r-R)$.
+The argument above applies at shift $N=n+h$.
+If the last $s$ rows are erased, the observed antidiagonals are exactly $0\le k\le2r-2-s$, which allows no larger square.
+\end{proof}

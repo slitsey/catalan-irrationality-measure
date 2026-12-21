@@ -1,0 +1,694 @@
+\section{Small periods}\label{ap:small}
+
+This appendix treats the slices \(p=m+2\) with \(m\) small, on the quadratic slice \(d=2\).
+It proves Proposition~\ref{pr:smallperiodlower}.
+It then gives a shape coordinate in the free spatial scale, a sufficient criterion for the exact radius, and, for period two, the asymptotics of a real continuation that reaches the end \(s=-1\).
+
+\emph{Inverse coordinates.}
+Let \(\varphi\) be even, near \(\varphi_0\) on a stadium about \([-1,1]\), with \(\varphi(x)=f(x^2)\).
+Let \(U=f^{-1}\) be the inverse root profile near \([\beta,1]\), so \(U(\varphi(x))=x^2\), \(U(1)=0\) and \(U\) decreases.
+The inverse branch of \(\varphi\) fixing \(\beta\) is \(\sigma=-\sqrt U\), and \(U(\beta)=\beta^2\).
+Let \(\mathcal K\) be the Koenigs coordinate at \(\beta\), so \(\mathcal K\circ\sigma=\mathcal K/\omega\), \(\mathcal K(\beta)=0\) and \(\mathcal K'(\beta)=1\).
+At a fixed point of \eqref{eq:chebsys} with scale \(a=sA_s\), define \(\mathsf P\) near \(1\) by \(\mathsf P(y)=\varphi(ax)\) for \(y=\varphi(x)\).
+Then
+\begin{equation}\label{eq:invchart}
+ U(\mathsf P(y))=a^2U(y),\qquad \mathsf P(1)=1,\qquad \mathcal K(-\mathsf P(y))=\tau\,\mathcal K(ay),\qquad \tau=\frac s\omega=\frac{4^m\,t}{\omega^{m+1}} ,
+\end{equation}
+the last value at \(t=s(\omega/4)^m\), the fixed-slice parameter of Section~\ref{su:radius}.
+Indeed the profile equation in \eqref{eq:chebsys} with \(\mathcal H_\varphi(W)=a\) reads \(a\varphi(x)=\mathcal H_\varphi(\mathcal K_\varphi(\varphi^{\circ2}(ax))/s)\).
+Since \(\varphi\) is even and \(-\varphi(ax)\) is near \(\beta\), \(\mathcal K(\varphi^{\circ2}(ax))=\omega\mathcal K(-\mathsf P(y))\).
+Conversely these steps reverse near the germ.
+Evaluating \eqref{eq:invchart} at \(y=1\) and differentiating there, with \(\mathsf P'(1)=a^2\), gives the two scalar rows
+\begin{equation}\label{eq:invrows}
+ \mathcal K(-1)=\tau\,\mathcal K(a),\qquad a=-\tau\,\frac{\mathcal K'(a)}{\mathcal K'(-1)} .
+\end{equation}
+The second row is regular at \(a=t=0\).
+Write \(N=U''/U'\) and \(\mathcal L=\mathcal K''/\mathcal K'\).
+Logarithmic differentiation of \(\mathcal K\circ\sigma=\mathcal K/\omega\), with \(\sigma''/\sigma'=N-U'/(2U)\), and of the two identities in \eqref{eq:invchart} gives
+\begin{equation}\label{eq:Lrec}
+ \mathcal L(y)=N(y)-\frac{U'(y)}{2U(y)}+\sigma'(y)\mathcal L(\sigma(y)),\qquad
+ N(y)=a\mathcal L(ay)+\mathsf P'(y)\bigl(N(\mathsf P(y))+\mathcal L(-\mathsf P(y))\bigr).
+\end{equation}
+
+\emph{The fixed-slice derivative in these coordinates.}
+Hold \(t\) fixed.
+For an input profile set \(s=t(4/\omega)^m\), choose \(a\) by the first row of \eqref{eq:invrows}, and put \(\widetilde{\mathsf P}(y)=-\mathcal K^{-1}(\tau\mathcal K(ay))\).
+The interpolated return of \eqref{eq:chebT} is \(x\mapsto a^{-1}\mathcal H_\varphi(\mathcal K(-\varphi(ax))/\tau)\), and its inverse root profile is
+\begin{equation}\label{eq:Uout}
+ U_{\rm out}(y)=a^{-2}\,U(\widetilde{\mathsf P}(y)) .
+\end{equation}
+The first row of \eqref{eq:invrows} gives \(\widetilde{\mathsf P}(1)=1\), so \(U_{\rm out}(1)=0\).
+A profile with \(U(1)=0\) is determined by \(N\) and \(\chi=\log(-U'(1))\).
+By \eqref{eq:Uout}, \(N_{\rm out}=a\mathcal L(a\,\cdot\,)+\widetilde{\mathsf P}'(N(\widetilde{\mathsf P})+\mathcal L(-\widetilde{\mathsf P}))\).
+Since \(\widetilde{\mathsf P}'(1)=a\,a^\sharp\) with \(a^\sharp=-\tau\mathcal K'(a)/\mathcal K'(-1)\), also \(\chi_{\rm out}=\chi+\log(a^\sharp/a)\).
+At a fixed point the derivative of \((\chi,N)\mapsto(\chi_{\rm out},N_{\rm out})\) is conjugate, by the change of coordinates \(\varphi\mapsto U\), to the fixed-slice derivative \(s^{-2}\mathcal T(s,ms)\) of \eqref{eq:chebT}.
+Indeed the derivative of \(s=t(4/\omega)^m\) is \(-m\dot\omega/\omega\), which is the term \(y\Lambda\) of \eqref{eq:chebT}.
+
+\emph{The lower bound.}
+We now prove Proposition~\ref{pr:smallperiodlower}.
+All constants are exact rationals.
+The finitely many comparisons between them are checked in exact rational arithmetic by the ancillary script \texttt{period\_bounds.py}, which uses positive rational upper bounds for exponentials.
+Fix \(m\) and put \(r_m=.0206\,\theta_m3.65^{m+1}/(16\cdot4^m)\).
+Consider the inputs \((\beta,a,N)\) in the product ball
+\begin{equation}\label{eq:pball}
+ |\beta+1|<.05\,\theta_m,\qquad |a|<.055,\qquad \|N\|<.06,
+\end{equation}
+where \(\|\cdot\|\) is the supremum on \(|y|\le1.5\) in the disk algebra, and \(|t|\le16r_m\).
+From these data put \(\psi(y)=\exp\int_0^yN\), \(Z(y)=\int_0^1\psi(y+v(1-y))\,dv\), and
+\[
+ U(y)=\beta^2\frac{(1-y)Z(y)}{(1-\beta)Z(\beta)},\qquad \sigma(y)=\beta\sqrt{\frac{1-y}{1-\beta}\,\frac{Z(y)}{Z(\beta)}} .
+\]
+Then \(U''/U'=N\), \(U(1)=0\), \(U(\beta)=\beta^2\) and \(\sigma(\beta)=\beta\).
+Put \(\omega=1/\sigma'(\beta)=2(1-\beta)Z(\beta)/(-\beta\psi(\beta))\) and \(\tau=4^mt/\omega^{m+1}\).
+Define the update
+\begin{equation}\label{eq:pupdate}
+\begin{gathered}
+ \beta^\sharp=-1-\frac{\tau\,\mathcal K(a)}{\int_0^1\mathcal K'(\beta+v(-1-\beta))\,dv},\qquad a^\sharp=-\tau\frac{\mathcal K'(a)}{\mathcal K'(-1)},\\
+ N^\sharp=a\mathcal L(ay)+\mathsf P'(y)\bigl(N(\mathsf P(y))+\mathcal L(-\mathsf P(y))\bigr),
+\end{gathered}
+\end{equation}
+where \(\mathsf P\) solves \(U(\mathsf P)=a^2U\) near \(1\), and \(\mathcal K\) and \(\mathcal L\) are constructed in the next lemma.
+The fixed points of this update are the solutions of \eqref{eq:invrows} and the second identity of \eqref{eq:Lrec}.
+
+Let \(\Omega_1=\{|y+1|\le.5\}\), let \(\Omega_2\) be the closed \(.06\)-neighborhood of \([-1,0]\), and let \(\Omega_2^+\) be its closed \(.083\)-neighborhood.
+
+\begin{lemma}\label{le:pdisk}
+On the ball \eqref{eq:pball}, for \(|t|\le16r_m\):
+\begin{enumerate}
+\item \(|Z/\psi-1|<.080\) and \(|Z'/Z|<.038\) for \(|y|\le1.5\) (so \(|1-y|\le2.5\)), and \(|Z(\beta)/\psi(\beta)-1|<.065\).
+Moreover \(|\omega|>3.65\) and \(|\tau|<.0206\,\theta_m\).
+\item \(|\sigma'|<.336\) on \(\Omega_1\), \(|\sigma'|<.42\) on \(\Omega_2\) and \(|\sigma'|<.426\) on \(\Omega_2^+\).
+The images \(\sigma(\Omega_1)\), \(\sigma(\Omega_2)\) and \(\sigma(\Omega_2^+)\) lie in the interior of \(\Omega_1\).
+\item The first identity of \eqref{eq:Lrec} has a unique holomorphic solution \(\mathcal L\) on \(\Omega_1\cup\Omega_2^+\), with \(\|\mathcal L\|_{\Omega_1}<.622\), \(\|\mathcal L\|_{\Omega_2}<.873\) and \(\|\mathcal L\|_{\Omega_2^+}<.90\).
+The function \(\mathcal K\) with \(\mathcal K(\beta)=0\), \(\mathcal K'(\beta)=1\) and \(\mathcal K''/\mathcal K'=\mathcal L\) is the Koenigs coordinate of \(\sigma\).
+\item The update \eqref{eq:pupdate} is defined, holomorphic in the inputs and in \(t\), and satisfies \(|\beta^\sharp+1|<.040\,\theta_m\), \(|a^\sharp|<.052\,\theta_m\) and \(\|N^\sharp\|<.053\).
+The branch \(\mathsf P\) is the unique root with \(|\mathsf P-1|<.01\).
+On \(|y|\le1.5\), \(|\mathsf P'|<.0036\) throughout the input ball, and \(|\mathsf P'|<.0036\,\theta_m\) at a fixed point.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The segment from \(y\) to \(1\) lies in the disk \(|y|\le1.5\).
+With \(\mathsf h=.06|1-y|\le.15\), \(|\psi(y+v(1-y))/\psi(y)-1|\le\eul^{v\mathsf h}-1\), and averaging gives \(|Z/\psi-1|\le(\eul^{\mathsf h}-1-\mathsf h)/\mathsf h<.080\).
+Since \(Z'(y)=\int_0^1(1-v)N\psi(y+v(1-y))\,dv\), \(|Z'/Z|\le.03\,\eul^{.15}/.92<.038\).
+At \(\beta\) one has \(|1-\beta|\le2.05\), so \(\mathsf h\le.123\) and the deviation is below \(.065\).
+The image of the disk \(|\beta+1|<.05\) under inversion has \(\Re(1/\beta)\le-1/1.05\), so \(|1/\beta-1|\ge1+1/1.05\).
+Hence \(|\omega|\ge2(1+1/1.05)(.935)>3.65\), and \(|\tau|\le16r_m4^m/3.65^{m+1}=.0206\,\theta_m\).
+
+(2) Since \((\log U)'=-1/(1-y)+Z'/Z\) and \(\sigma'=\sigma(\log U)'/2\),
+\[
+ |\sigma'(y)|\le\frac{|\beta|}{2\sqrt{|1-\beta|}}\Bigl|\frac{Z(y)}{Z(\beta)}\Bigr|^{1/2}\Bigl(|1-y|^{-1/2}+.038|1-y|^{1/2}\Bigr),
+\]
+and \(|Z(y)/Z(\beta)|\le\eul^{.038|y-\beta|}\) by integration from \(\beta\).
+On \(\Omega_1\) use \(1.5\le|1-y|\le2.5\) and \(|y-\beta|\le.55\).
+On \(\Omega_2\) use \(.94\le|1-y|\le2.06\) and \(|y-\beta|\le1.11\), and on \(\Omega_2^+\) the values \(.917\), \(2.083\) and \(1.133\).
+With \(|\beta|\le1.05\) and \(|1-\beta|\ge1.95\) this gives the three bounds.
+Integration from \(\beta\) gives \(|\sigma(y)+1|\le.05+.336\cdot.55<.5\) on \(\Omega_1\).
+On \(\Omega_2\), \(|\arg(1-y)|\le\arcsin(.06)\) and \(|\arg(1-\beta)|\le\arcsin(.025)\), so the argument of \((1-y)/(1-\beta)\) is below \(.1\).
+Hence \(\Re\sqrt{(1-y)/(1-\beta)}\ge\sqrt{.94/2.05}\,(1-.05^2/2)>.67\), and
+\[
+ \Bigl|\frac{\sigma(y)}\beta-1\Bigr|\le\frac{1.11}{1.95\cdot1.67}+\sqrt{\frac{2.06}{1.95}}\bigl(\eul^{.019\cdot1.11}-1\bigr) .
+\]
+Multiplying by \(1.05\) and adding \(.05\) gives \(|\sigma(y)+1|<.5\).
+On \(\Omega_2^+\) the angle bound is \(\arcsin(.083)+\arcsin(.025)<.110\), the real part is above \(.66\), and the same computation with \(.917\), \(2.083\), \(1.133\) applies.
+Each arcsine comparison follows from \(\sin x\ge x-x^3/6\).
+
+(3) On \(\Omega_1\) the first identity of \eqref{eq:Lrec} is a fixed-point equation \(\mathcal L=N-U'/(2U)+\sigma'\mathcal L\circ\sigma\) with contraction factor \(.336\), since \(\sigma(\Omega_1)\subset\Omega_1\).
+There \(|U'/(2U)|\le1/(2|1-y|)+.019\le1/3+.019\), so the geometric series gives \(\|\mathcal L\|_{\Omega_1}\le(.06+1/3+.019)/(1-.336)<.622\).
+One more step extends \(\mathcal L\) to \(\Omega_2\) and \(\Omega_2^+\), with bounds \(.06+1/1.88+.019+.42\cdot.622<.873\) and \(.06+1/1.834+.019+.426\cdot.622<.90\).
+The union \(\Omega_1\cup\Omega_2^+\) is star-shaped about \(\beta\), so \(\mathcal K\) is defined.
+The functions \(\mathcal K\circ\sigma\) and \(\mathcal K/\omega\) have the same value \(0\) and derivative \(1/\omega\) at \(\beta\), and the same nonlinearity by \eqref{eq:Lrec}.
+So they agree, and \(\mathcal K\) is the normalized linearizing coordinate.
+All operations depend holomorphically on the inputs, by the uniform margins and geometric series.
+
+(4) The segment from \(-1\) to \(a\) lies in \(\Omega_2\), so \(|a^\sharp|\le|\tau|\eul^{.873\cdot1.055}<.052\,\theta_m\).
+In \(\beta^\sharp\) the denominator differs from \(1\) by at most \(\eul^{.622\cdot.05}-1<.032\).
+Integrating \(\mathcal K'\) from \(\beta\) to \(a\) inside \(\Omega_2\) gives \(|\mathcal K(a)|\le(\eul^{.873\cdot1.105}-1)/.873<1.87\).
+So \(|\beta^\sharp+1|<.0206\cdot1.87\,\theta_m/.968<.040\,\theta_m\).
+For \(\mathsf P\) solve \((1-\mathsf P)Z(\mathsf P)=a^2(1-y)Z(y)\).
+On \(|\mathsf P-1|=.01\) the right side is smaller than the left by the factor \(.055^2\cdot2.5\,\eul^{.038\cdot2.51}/.01<1\), so Rouch\'e's theorem gives exactly one simple root in the disk.
+From \(U'(\mathsf P)\mathsf P'=a^2U'\), \(\mathsf P'=a^2\psi(y)/\psi(\mathsf P)\), and \(|\mathsf P'|\le|a|\cdot.055\,\eul^{.06\cdot2.51}\).
+With \(|a|<.055\) this is below \(.0036\), and at a fixed point \(|a|<.052\,\theta_m\) gives the factor \(\theta_m\).
+In \(N^\sharp\) the argument \(ay\) has modulus at most \(.0825\), inside \(\Omega_2^+\), and \(-\mathsf P\) lies in \(\Omega_1\).
+So \(\|N^\sharp\|\le.055\cdot.90+.0036(.06+.622)<.053\).
+\end{proof}
+
+\begin{lemma}\label{le:pfix}
+For each \(|t|\le16r_m\) the update \eqref{eq:pupdate} has a unique fixed point in the ball \eqref{eq:pball}, depending holomorphically on \(t\).
+For small \(t\) it is the germ of Theorem~\ref{th:quad} on the slice, written in inverse coordinates.
+\end{lemma}
+
+\begin{proof}
+Rescale the three coordinates so that the ball \eqref{eq:pball} becomes the unit ball \(\mathbb B\) of a Banach space with the maximum norm.
+By Lemma~\ref{le:pdisk}(4) the update \(F\) maps \(\mathbb B\) holomorphically into \(\vartheta\mathbb B\) for some \(\vartheta<1\).
+For \(z\in\mathbb B\) and a vector \(w\) let \(\mathsf c(z,w)\) be the supremum of \(|D\ell(z)w|\) over holomorphic \(\ell:\mathbb B\to\mathbb D\) with \(\ell(z)=0\).
+Holomorphic self-maps of \(\mathbb B\) do not increase \(\mathsf c\).
+A norming functional followed by a disk automorphism shows \(\mathsf c(z,w)\ge\|w\|\), and the Schwarz lemma on the disk \(\zeta\mapsto z+\zeta(1-\|z\|)w/\|w\|\) shows \(\mathsf c(z,w)\le\|w\|/(1-\|z\|)\).
+Fix \(z\) and \(\epsilon>0\) with \((1+2\epsilon)\vartheta<1\).
+The map \(G(\xi)=F(\xi)+\epsilon(F(\xi)-F(z))\) sends \(\mathbb B\) into \(\mathbb B\), and \(DG(z)=(1+\epsilon)DF(z)\).
+So \(\mathsf c(F(z),DF(z)w)\le\mathsf c(z,w)/(1+\epsilon)\).
+Hence \(F\) contracts the length distance defined by \(\mathsf c\) by the factor \(1/(1+\epsilon)\).
+On \(\vartheta\mathbb B\) this distance is bounded below by the norm and above by the norm divided by \(1-\vartheta\).
+So the iterates of \(F\) converge in norm to a unique fixed point, locally uniformly in \(t\), and the fixed point is holomorphic in \(t\).
+At \(t=0\) the update is \(\beta^\sharp=-1\), \(a^\sharp=0\) and \(N^\sharp=0\), with fixed point \(\varphi_0\), \(U=(1-y)/2\).
+For small \(t\) the germ of Theorem~\ref{th:quad} lies in the ball and satisfies \eqref{eq:invrows} and \eqref{eq:Lrec}, so it is this fixed point.
+\end{proof}
+
+At a fixed point with \(t\ne0\) the identity \(\mathcal K(-\mathsf P)=\tau\mathcal K(a\,\cdot\,)\) holds on the common domain.
+Indeed both sides have the same nonlinearity by \eqref{eq:Lrec} and \(U(\mathsf P)=a^2U\), and the same value and derivative at \(1\) by \eqref{eq:invrows}.
+So the fixed point gives a solution of \eqref{eq:chebsys} with \(s=\tau\omega\).
+
+\emph{The marked eigenvalue.}
+In the coordinates \((\chi,N)\) of the fixed-slice derivative, the input scale solves \(\beta=\beta^\sharp(\beta,a,N)\), which is the first row of \eqref{eq:invrows}.
+Since \(\partial\chi/\partial\beta=2(1-1/\omega)/\beta\ne0\) on the ball, \((\beta,N)\) are also coordinates.
+Write \(B,A,D\) for the three components of the update \eqref{eq:pupdate}, with \(\widetilde{\mathsf P}\) in place of \(\mathsf P\) in \(D\).
+At a fixed point and fixed \(t\), a tangent \((\dot\beta,\dot N,\dot a)\) is an eigenvector of the fixed-slice derivative for an eigenvalue \(\zeta\) exactly when
+\begin{equation}\label{eq:pspec}
+ \dot\beta=\dot B,\qquad \zeta\dot N=\dot D,\qquad \dot a=\dot A-a(\zeta-1)\dot\chi ,
+\end{equation}
+where the dots on the right are derivatives in the direction \((\dot\beta,\dot N,\dot a)\).
+The first equation is the linearized scale constraint, the second is the output nonlinearity, and the third is the output scale \(\chi+\log(a^\sharp/a)\).
+
+\begin{lemma}\label{le:pderiv}
+At the fixed point of Lemma~\ref{le:pfix}, for every input direction,
+\begin{equation}\label{eq:pderiv}
+\begin{gathered}
+ |\dot B|\le.18|\dot\beta|+.33\|\dot N\|+.060|\dot a|,\qquad |\dot A|\le.18|\dot\beta|+.40\|\dot N\|+.05|\dot a|,\\
+ \|\dot D\|\le.08|\dot\beta|+.23\|\dot N\|+1.10|\dot a|,
+\end{gathered}
+\end{equation}
+and \(|\dot\chi|\le2.69|\dot\beta|+1.30\|\dot N\|\).
+\end{lemma}
+
+\begin{proof}
+Write \(b_0=|\dot\beta|\), \(n=\|\dot N\|\) and \(u_0=|\dot a|\).
+Let \(\dot Z/Z\) denote the variation of \(\log Z\) at fixed argument, and similarly for \(\psi\).
+Since \(Z'/Z=(1-\psi/Z)/(1-y)\) and \(|(\log\psi)^{\cdot}(y)-(\log\psi)^{\cdot}(x)|\le n|y-x|\), averaging gives \(|(\dot Z/Z)'|\le\eul^{.15}n/(2\cdot.92^2)<.70n\) and \(|(\log\psi)^{\cdot}(y)-\dot Z/Z(y)|\le\eul^{.15}|1-y|n/(2\cdot.92)\).
+Differentiating the formulas for \(\chi\), \(\omega\) and \(\sigma\) then gives
+\[
+ |\dot\chi|\le2.69b_0+1.30n,\qquad |\dot\tau/\tau|\le(2b_0+4n)/\theta_m,\qquad |(\log\sigma)^{\cdot}(y)|\le.85b_0+.35|y-\beta|n .
+\]
+For the second bound, the \(\beta\)-coefficient of \(\log\omega\) is at most \(1/(.95\cdot1.95)+.038+.06\), and \(\dot\tau/\tau=-(m+1)\dot\omega/\omega\), with \((m+1)\le3/\theta_m\).
+For the third, the rational part of the \(\beta\)-coefficient of \(\log\sigma\) is \((2-\beta)/(2\beta(1-\beta))\), of modulus at most \(3.05/(2\cdot.95\cdot1.95)\), plus \(.019\).
+Also \(|\dot\sigma'|\le|\sigma'||(\log\sigma)^{\cdot}|+.35|\sigma|n\).
+
+The images of \(\Omega_1\) and \(\Omega_2^+\) under \(\sigma\) lie in \(\Omega_1\cap\{|y|\le1.25\}\), where \(|\mathcal L'|<.91\).
+This follows by differentiating the recursion \eqref{eq:Lrec}: the direct terms cost at most \(.24+1/(2\cdot1.5^2)+.076\) by Cauchy's estimate on the disk of radius \(1.5\), and the composed terms at most \(.336(.06+1/3+.019)\cdot.622+.336^2(.622/.265)\), using \(\sigma''/\sigma'=N-U'/(2U)\).
+On \(|y|\le.083\) the same recursion gives \(|\mathcal L'|<1.10\).
+Varying the recursion gives \(|\dot{\mathcal L}|\le1.35n+.622|\dot\sigma'|+|\sigma'|(\|\dot{\mathcal L}\|_{\Omega_1}+.91|\dot\sigma|)\).
+On \(\Omega_1\) absorb the term \(.336\|\dot{\mathcal L}\|_{\Omega_1}\), which gives \(\|\dot{\mathcal L}\|_{\Omega_1}\le.78b_0+2.66n\).
+On \(\Omega_2^+\) this gives the common bound \(\mathsf J=1.10b_0+3.20n\) on both sets.
+
+Write \(\mathsf k=\mathcal K'/\mathcal K'(-1)\).
+Then \(|\dot{\mathsf k}(y)|\le|\mathsf k(y)||y+1|\mathsf J\).
+On the segment from \(\beta\) to \(a\), \(|\mathsf k|\le2.65\), and its absolute integral is at most \(1.87\,\eul^{.622\cdot.05}<1.94\).
+The denominator \(\int_0^1\mathsf k(-1+v(1+\beta))\,dv\) has modulus at least \(.968\), and its variation is at most \(.516(.05\mathsf J+.622b_0)\).
+At the fixed point \(|\beta+1|<.040\theta_m\), \(|\tau|<.0206\theta_m\), \(|\widetilde{\mathsf P}'|<.0036\theta_m\) and \(|\dot\tau/\tau|\le(2b_0+4n)/\theta_m\).
+In each product of \(\dot\tau/\tau\) with one of the first three quantities the factors \(\theta_m\) cancel, and elsewhere we use \(\theta_m\le1\).
+This gives
+\[
+\begin{aligned}
+ |\dot B|&\le.040(2b_0+4n)+\frac{.0206}{.968}\bigl(1.032b_0+2.65u_0+1.94\cdot1.105\mathsf J\bigr)+\frac{.040}{.968}\,.516\bigl(.05\mathsf J+.622b_0\bigr),\\
+ |\dot A|&\le.052\bigl(2b_0+4n+1.055\mathsf J+.90u_0\bigr).
+\end{aligned}
+\]
+For \(\widetilde{\mathsf P}\) use \(\int_{-1}^{-\widetilde{\mathsf P}}\mathsf k=\tau\int_a^{ay}\mathsf k\), with \(|\widetilde{\mathsf P}-1|<.01\), \(|1/\mathsf k(-\widetilde{\mathsf P})|<1.01\), and \(|\mathsf k|\le2.65\) between \(a\) and \(ay\).
+Differentiation gives
+\[
+\begin{aligned}
+ \|\dot{\widetilde{\mathsf P}}\|&\le1.01\bigl(.00011\mathsf J+.0206\cdot2.65(2.5u_0+.14(2b_0+4n+1.10\mathsf J))\bigr)=:\mathsf p_0,\\
+ \|\dot{\widetilde{\mathsf P}}{}'\|&\le.0036\bigl(2b_0+4n+1.10\mathsf J+1.35u_0+.622\mathsf p_0\bigr)+.0206\cdot2.65\cdot1.01\,u_0=:\mathsf p_1 .
+\end{aligned}
+\]
+The second estimate differentiates \(\widetilde{\mathsf P}'=-\tau a\,\mathsf k(ay)/\mathsf k(-\widetilde{\mathsf P})\), keeping \(a\) as a factor.
+Finally, with \(\|N'\|\le.06/.49\) on \(|y-1|\le.01\) and \(|\mathcal L'(-\widetilde{\mathsf P})|<.91\),
+\[
+ \|\dot D\|\le.90u_0+.052(\mathsf J+1.65u_0)+.71\mathsf p_1+.0036(n+\mathsf J+1.2\mathsf p_0) .
+\]
+Substituting \(\mathsf J\), \(\mathsf p_0\) and \(\mathsf p_1\) and rounding outward gives \eqref{eq:pderiv}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:smallperiodlower}]
+Put \(z=1/\zeta\) and consider \(|z|\le1/5\).
+First, an eigenvector with \(|\zeta|\ge5\) has \(\dot a\ne0\).
+Otherwise the first two equations of \eqref{eq:pspec} read \(\dot\beta=\dot B\), \(\dot N=z\dot D\), a contraction of constant at most \(.51\) by \eqref{eq:pderiv}, so \(\dot\beta=\dot N=0\).
+Normalize \(\dot a=1\).
+The same two equations then have a unique solution, analytic in \((z,t)\), and the box \(|\dot\beta|\le.18\), \(\|\dot N\|\le.24\) is invariant.
+The third equation, multiplied by \(z\), becomes
+\[
+ z\bigl(1-\dot A\bigr)+a(1-z)\dot\chi=0 .
+\]
+On \(|z|=1/5\) the terms other than \(z\) have modulus at most \(.2(.18^2+.40\cdot.24+.05)+.052\cdot1.2(2.69\cdot.18+1.30\cdot.24)<.2\).
+By Rouch\'e's theorem there is exactly one root \(z(t)\), simple and holomorphic in \(t\).
+If \(t\ne0\) then \(z(t)\ne0\): at \(z=0\) one has \(\dot N=0\) and \(\dot\beta=B_a/(1-B_\beta)\), and \(B_a\ne0\) because \(\tau\ne0\).
+Then \(\dot\chi=\chi_\beta\dot\beta\ne0\), and the equation would give \(a\dot\chi=0\) with \(a\ne0\).
+
+At \(t=0\) we have \(\chi_\beta=2(1-1/4)/(-1)=-3/2\), and all three updates vanish when \(a=t=0\).
+The first two carry the factor \(\tau\), so \(\dot N=O(z)\) and \(\dot\beta=B_a+O(t^2+tz)\).
+Since \(B_a=a\,\mathcal K'(-1)/\int_0^1\mathcal K'(\beta+v(-1-\beta))\,dv\) at a fixed point and \(\beta+1=O(t)\), \(B_a=a+O(t^2)\).
+The equation gives \(z=O(t^2)\) and then \(z(t)=\tfrac32a^2+O(t^3)\).
+Since \(Y\to1\) and \(Y=-\pi t/(8a)\), \(a/t\to-\pi/8\), so
+\[
+ z(t)=\frac{3\pi^2}{128}t^2+O(t^3) .
+\]
+Hence \(3\pi^2t^2/(128z(t))\) is holomorphic and equals \(1\) at \(t=0\).
+
+The eigenvector found here is a variation of \(U\) on the disk, through the normalization formula for \(U\).
+For small \(t\ne0\), \(U\) is close to \((1-y)/2\) in \(C^1\) on interior compacta.
+Its local inverse gives an even analytic profile and a nonzero tangent on a stadium about \([-1,1]\), by the substitution \(x^2=U(y)\).
+By the conjugacy described before the proposition this tangent is an eigenvector of \(\mathcal T(s,ms)\) with eigenvalue \(s^2/z(t)\), which tends to \(\kappa=128/(3\pi^2)\).
+The rank-one isolation in the proof of Theorem~\ref{th:quad} identifies it with \(D_e(s,ms)\) for small \(t\).
+By \eqref{eq:YX}, on the slice \(X=(t/s)^2D_e(s,ms)/\kappa=t^2/(\kappa z(t))=3\pi^2t^2/(128z(t))\).
+Also \(t/a=-\omega^{m+1}\mathcal K'(-1)/(4^m\mathcal K'(a))\) by \eqref{eq:invrows}, which is holomorphic and nonzero, so \(Y=-\pi t/(8a)\) is holomorphic.
+Both expressions are holomorphic on \(|t|\le16r_m\).
+All bounds have strict slack, so they persist on a slightly larger disk.
+This proves the bound on the radii, since \(t=16\varrho\).
+
+Dividing \(r_m\) by \(4^{-p}=4^{-m-2}\) gives \(.0206\,\theta_m3.65^{m+1}\).
+At \(m=2\) this is \(.0206\cdot3.65^3>1\), and for \(m\ge2\) its ratio from \(m\) to \(m+1\) is \(3.65\,\theta_{m+1}/\theta_m\ge3.65(m+1)/(m+2)>1\).
+So the physical parameter lies inside the disk for every \(p\ge4\).
+
+At the physical point \(t=4^{-m}\) the fixed point is real, by conjugation symmetry and uniqueness, and \(\tau=\omega^{-m-1}\), \(s=\omega^{-m}\).
+On the real chart \(\mathcal K'>0\) and \(\mathcal K(a)\) has the sign of \(a-\beta\).
+So \eqref{eq:invrows} gives \(a<0\) and \(\beta<-1\).
+The inverse \(U\) decreases on \([\beta,1]\) with range \([0,\beta^2]\), so the even map is defined on \([\beta,-\beta]\) and maps it into \([\beta,1]\).
+Since \(\mathcal K\) is increasing on the real chart, \eqref{eq:invchart} gives \(-\mathsf P(y)=\sigma^{\circ(m+1)}(ay)\).
+For \(x\in[\beta,-\beta]\) and \(y=\varphi(x)\) this gives \(\varphi^{\circ(j+1)}(ax)=\sigma^{\circ(m+1-j)}(ay)\) for \(1\le j\le m+1\), so \(\varphi^{\circ p}(ax)=a\varphi(x)\).
+The interval \(J=a[\beta,-\beta]\) lies in \([-.055,.055]\), and its first image lies in \([.99,1]\).
+The next \(m\) images lie in \(\sigma^{\circ m}(J),\dots,\sigma(J)\), all negative and inside \(\Omega_1\), hence disjoint from \(J\).
+Two of them are disjoint because a common point would give, after removing a common iterate of the injective real branch, a point of \(J\cap\sigma^{\circ k}(J)\), \(k\ge1\).
+So \(J\) is restrictive with itinerary \(RL^m\).
+The input inverse is univalent on its disk, since \(U'\) is a constant multiple of \(\psi\) and \(|\arg\psi|\le.09\), so the inverse tangent gives a forward tangent.
+Since \(s=\omega^{-m}\) is preserved under variation at the physical \(t\), the fixed-slice derivative is the derivative of the actual return there.
+\end{proof}
+
+\emph{The free spatial scale.}
+The next two results describe the slices through the free scale \(u=-a\).
+The two scalar rows then separate the shape of the profile from the multiplier power.
+
+\begin{proposition}\label{pr:freeslice}
+In the inverse quadratic profile let \(U(\mathsf P)=a^2U\), \(\mathsf P(1)=1\), \(\sigma=-\sqrt U\), and \(\mathcal K\circ\sigma=\omega^{-1}\mathcal K\), with \(\mathcal K\) the normalized local Koenigs coordinate at \(\beta\).
+Put \(m=p-2\) and \(u=-a\).
+On the local marked shape branch the two scalar rows are equivalent, for \(u\ne0\), to
+\[
+ \frac{\mathcal K(-1)}{\mathcal K'(-1)}=u\frac{\mathcal K(-u)}{\mathcal K'(-u)},\qquad \frac{t_m(u)}u=\frac{\omega^{m+1}}{4^m}\frac{\mathcal K'(-1)}{\mathcal K'(-u)} .
+\]
+These quotients have their removable values at the Chebyshev origin.
+Matching gives
+\[
+ \mathsf S\mathcal K=\mathsf SU+\tfrac38(U'/U)^2+\sigma'^2\,\mathsf S\mathcal K(\sigma),\qquad \mathsf SU=a^2\,\mathsf S\mathcal K(a\,\cdot\,)+\mathsf P'^2\bigl(\mathsf SU(\mathsf P)-\mathsf S\mathcal K(-\mathsf P)\bigr).
+\]
+The first of these identities is used off the zero of \(U\).
+Conversely, on the regular local inverse chart let \(\mathcal K\) be the Koenigs coordinate and let \(\mathsf P\) be the specified inverse branch.
+For \(a\ne0\) near zero set \(s/\omega=-a\mathcal K'(-1)/\mathcal K'(a)\).
+If the first scalar row, the second Schwarzian identity, and the endpoint row
+\[
+ (1-a^2)\frac{U''(1)}{U'(1)}=a\mathcal L(a)+a^2\mathcal L(-1)
+\]
+hold, then \(\mathcal K(-\mathsf P)=(s/\omega)\mathcal K(a\,\cdot\,)\) on the connected overlap.
+On the analytic shape branch the identity extends to \(a=0\).
+The forcing in the second Schwarzian equation begins in degree two in \(a\).
+\end{proposition}
+
+Here \(t_m(u)\) denotes the value of \(t=s(\omega/4)^m\) on the shape branch at the scale \(u\).
+
+\begin{proof}
+Dividing the two rows of \eqref{eq:invrows} eliminates \(\tau\) and gives the first equation with \(u=-a\).
+The second row gives \(s=\omega u\mathcal K'(-1)/\mathcal K'(-u)\), and \(t=s(\omega/4)^m\) gives the second equation.
+Conversely the second equation defines \(s\), and then the first gives \(\mathcal K(-1)=\tau\mathcal K(a)\).
+
+For the Schwarzian identities, \(\mathcal K\circ\sigma=\mathcal K/\omega\) gives \(\mathsf S\mathcal K=\mathsf S\mathcal K(\sigma)\sigma'^2+\mathsf S\sigma\).
+Since \(\mathsf S\sqrt w=3/(8w^2)\), \(\mathsf S\sigma=\mathsf SU+\tfrac38(U'/U)^2\).
+The relation \(U(\mathsf P)=a^2U\) gives \(\mathsf S\mathsf P=\mathsf SU-\mathsf SU(\mathsf P)\mathsf P'^2\), and \(\mathcal K(-\mathsf P)=\tau\mathcal K(a\,\cdot\,)\) gives \(\mathsf S\mathcal K(-\mathsf P)\mathsf P'^2+\mathsf S\mathsf P=a^2\mathsf S\mathcal K(a\,\cdot\,)\).
+Eliminating \(\mathsf S\mathsf P\) gives the second identity.
+
+For the converse put \(F_1=\mathcal K(-\mathsf P)\) and \(F_2=(s/\omega)\mathcal K(a\,\cdot\,)\).
+The second Schwarzian identity and the relation for \(\mathsf S\mathsf P\) give \(\mathsf SF_1=\mathsf SF_2\).
+The first row and the definition of \(s/\omega\) give \(F_1(1)=\mathcal K(-1)=F_2(1)\) and \(F_1'(1)=-a^2\mathcal K'(-1)=F_2'(1)\ne0\).
+From \(U(\mathsf P)=a^2U\), \(\mathsf P''(1)/\mathsf P'(1)=(1-a^2)N(1)\), so \(F_1''/F_1'(1)=(1-a^2)N(1)-a^2\mathcal L(-1)\), while \(F_2''/F_2'(1)=a\mathcal L(a)\).
+The endpoint row makes these equal.
+Two functions with the same Schwarzian differ by a M\"obius map, and a M\"obius map fixing a point with derivative one and second derivative zero there is the identity.
+So \(F_1=F_2\) near \(1\), and on the connected overlap by analytic continuation.
+At \(a=0\) the identity follows by continuity on the analytic branch.
+Finally \(\mathsf P'=a^2U'/U'(\mathsf P)\), so both forcing terms of the second identity are \(O(a^2)\).
+\end{proof}
+
+\begin{proposition}\label{pr:bentfold}
+Fix a slice \(m\), a scale \(r>0\), and \(b\ge0\).
+Let \(u(z)=rz/(1+b(1-z))\).
+Suppose that the analytic continuation of the marked shape produces \(\Xi(z)=t_m(u(z))=c_0z\exp(\sum_{j\ge1}l_jz^j)\) on a neighborhood of the closed unit disk, with the series holomorphic there, \(c_0>0\), and all \(l_j\) real.
+Assume
+\[
+ \Xi'(1)=0,\qquad l_1+\sum_{j\ge2}j^2\max(l_j,0)<0 .
+\]
+Then \(\Xi\) has a simple fold at \(1\), and the inverse at the origin is holomorphic and simple for \(|t|<\Xi(1)\).
+The Taylor radius in \(\varrho\) of \(Y=\pi t/(8u)\) is \(\Xi(1)/16\).
+If the marked fixed-\(t\) spectral readout is a holomorphic function of \(z\) on a neighborhood of the closed disk and has nonzero derivative at \(1\), the Taylor radius of \(X\) is also \(\Xi(1)/16\).
+\end{proposition}
+
+\begin{proof}
+For \(b>0\) the denominator has its only zero at \(1+1/b\), outside the closed disk.
+For \(b=0\) it is constant.
+On the unit circle,
+\[
+ \log\Bigl|\frac{\Xi(\eul^{\mathrm i\vartheta})}{\Xi(1)}\Bigr|=\sum_jl_j(\cos j\vartheta-1)\ge\Bigl(-l_1-\sum_{j\ge2}j^2\max(l_j,0)\Bigr)(1-\cos\vartheta),
+\]
+by discarding the nonnegative terms with \(l_j<0\), \(j\ge2\), and using \(1-\cos j\vartheta\le j^2(1-\cos\vartheta)\).
+So \(|\Xi|>\Xi(1)>0\) on the circle except at \(z=1\).
+For \(|t|<\Xi(1)\), Rouch\'e's theorem shows that \(\Xi-t\) has exactly one zero in the disk, like \(\Xi\).
+This gives the simple holomorphic inverse \(z(t)\).
+Since \(\Xi'(1)=0\) means \(1+\sum jl_j=0\), one has \(\Xi''(1)/\Xi(1)=\sum j^2l_j\le l_1+\sum_{j\ge2}j^2\max(l_j,0)<0\).
+So \(1\) is a simple fold and a local maximum of \(\Xi\) on the real axis.
+For real \(t\) just below \(\Xi(1)\) the preimage just below \(1\) lies in the disk, so it is \(z(t)\), and \(z(t)\) has a square-root singularity at \(t=\Xi(1)\).
+On the slice \(Y=-\pi t/(8a)=\pi\Xi(z)/(8u(z))\), holomorphic in \(z\) including \(z=0\).
+Its derivative at \(z=1\) is \(-\pi\Xi(1)u'(1)/(8u(1)^2)\), nonzero since \(u'(1)=r(1+b)\).
+So \(Y\) is holomorphic for \(|t|<\Xi(1)\) and has a square-root singularity at \(\Xi(1)\).
+The same argument applies to \(X\) under the stated hypothesis.
+The radius in \(\varrho=t/16\) is \(\Xi(1)/16\).
+\end{proof}
+
+\emph{Period two.}
+On the slice \(m=0\) one has \(t=s\).
+Put \(R=-s\) and \(\rho=1/\omega\), and write \(T=\rho\mathcal K\), so that \(\mathcal K\circ\sigma=T\).
+The readout is \(Y=\pi R/(8a)\).
+The next three results concern a real continuation of the marked solution toward \(s=-1\).
+They are conditional on the stated properties of the continuation.
+
+\begin{proposition}\label{pr:negativeedgecomparison}
+For the slice \(m=0\) suppose a connected real continuation of the marked solution has \(0<R,\rho,a,b<1\), \(\beta=-b\), \(\mathcal K(\beta)=0\), \(\mathcal K'(\beta)=1\), \(\mathcal K'>0\) and \(\mathsf S\mathcal K\ge0\) on \([-1,1)\).
+Suppose it has the endpoint identities
+\[
+ -\mathcal K(-1)=RT(a),\qquad a\mathcal K'(-1)=RT'(a),\qquad \mathcal K(-p_0)=-RT(-a),\qquad \sigma(p_0)=a\sigma(-1)
+\]
+with \(p_0=\mathsf P(-1)\in(0,1)\), \(\sigma(-1)\in[-1,\beta)\), and \(\mathcal K(\sigma(y))=T(y)\) at the arguments in these identities.
+Assume \(a<b\) somewhere along the continuation.
+Then \(a<b\) throughout it.
+As \(a\to1\), with \(\mathsf h=1-a\) and \(w=(b-a)/\mathsf h^2\), one has
+\[
+ w=O(1),\qquad \frac{1-R}{\mathsf h^2}\le\frac14-(w-1)^2+o(1) .
+\]
+In particular \(R\to1\), and \(Y=\pi R/(8a)\) is singular there.
+The spatial singularity also follows if, instead of assuming \(a\to1\), one assumes \(\rho\to0\) as \(R\to1\) along this continuation.
+\end{proposition}
+
+\begin{proof}
+Put \(D_0=1+b\), \(\eta=1-b\), \(j=(\mathcal K')^{-1/2}\), \(A=-\mathcal K(-1)\) and \(C=\mathcal K'(-1)\).
+Then \(j''=-j\,\mathsf S\mathcal K/2\le0\), so \(j\) is positive and concave on \([-1,1)\), with \(j(\beta)=1\).
+For \(y_1<y_2<z<1\), concavity gives \(j(y_2)\ge(z-y_2)j(y_1)/(z-y_1)\), and \(z\to1\) shows that \(j(y)/(1-y)\) is nondecreasing.
+So \(j\le(1-y)/D_0\) left of \(\beta\) and \(j\ge(1-y)/D_0\) right of \(\beta\).
+Integrating \(\mathcal K'=j^{-2}\) gives
+\begin{equation}\label{eq:edgekernel}
+ A\ge A_0:=\frac{\eta D_0}2,\qquad C\ge C_0:=\frac{D_0^2}4,\qquad \mathcal K(a\beta)\le B_0:=\frac{\mathsf hbD_0}{D_0-\mathsf hb} .
+\end{equation}
+Also \(\mathcal K(a)\le(a+b)D_0/\mathsf h\), and \(j(y)\le j(a)(1-y)/\mathsf h\) on \([\beta,a]\) gives \(\mathcal K(a)\ge\mathcal K'(a)\mathsf h(a+b)/D_0\).
+The function \(\mathcal K'=j^{-2}\) is convex, and \(\mathcal L=\mathcal K''/\mathcal K'\) increases, since \(\mathcal L'=\mathsf S\mathcal K+\mathcal L^2/2\).
+
+Whenever \(a\le b\), \(-a\ge\beta\) gives \(\mathcal K(-a)\ge0\), so \(\mathcal K(-p_0)\le0\) and \(p_0\ge b\).
+Then
+\begin{equation}\label{eq:edgeTb}
+ T(b)\le T(p_0)=\mathcal K(a\sigma(-1))<\mathcal K(a\beta)\le B_0 .
+\end{equation}
+If \(a=b\), the first row gives \(R=A/T(b)>A_0/B_0=(1+a^2)/(2a)\ge1\), which is impossible.
+So \(a<b\) persists along the connected continuation.
+
+Now let \(a\to1\) and put \(v=b-a\in(0,\mathsf h)\).
+By \eqref{eq:edgeTb}, \(T(a)\le T(b)<B_0=\mathsf h(1+O(\mathsf h))\), and \(RT'(a)=aC\ge1-O(\mathsf h)\).
+The tangent bound \(j(y)\le j(a)(1+\tfrac12\mathcal L(a)(a-y))\) on \([\beta,a]\), integrated, gives \(\mathcal K(a)\ge\mathcal K'(a)(a+b)/(1+\tfrac12(a+b)\mathcal L(a))\).
+Hence
+\[
+ \frac{T''(a)}{2T'(a)}\ge\frac{T'(a)}{T(a)}-\frac1{a+b}\ge\frac{1-O(\mathsf h)}{\mathsf h} .
+\]
+Since \(T''/T'=\mathcal L\) increases, \(T''\ge T''(a)\) on \([a,b]\), and Taylor's formula gives
+\begin{equation}\label{eq:edgeTaylor}
+ RB_0\ge RT(b)\ge A_0+aC_0v+(1-O(\mathsf h))\frac{v^2}{\mathsf h} .
+\end{equation}
+Uniformly for \(0\le v\le\mathsf h\), \(B_0-A_0-aC_0v=2\mathsf hv-v^2/2+O(\mathsf h^3)\).
+This expansion and the one for bounded \(w\) below follow by clearing the denominator \(D_0-\mathsf hb\), and the ancillary script \texttt{edge\_identities.py} checks them in exact arithmetic.
+With \(R<1\), \eqref{eq:edgeTaylor} gives \(v^2\le O(\mathsf h^2v+\mathsf h^4)\), so \(v=O(\mathsf h^2)\) and \(1-R=O(\mathsf h^2)\).
+In particular \(A\sim\mathsf h\).
+
+From \(A=R\rho\mathcal K(a)\) and \(aC=A\mathcal K'(a)/\mathcal K(a)\) we get \(\rho\ge(1-o(1))\mathsf h^2/4\) and \(C\le1+o(1)\).
+So \(\mathcal K'\le1+o(1)\) on \([-1,\beta]\) by convexity.
+Since \(\mathcal K(\sigma(-1))=-\rho A\), \(\beta-\sigma(-1)\ge(1-o(1))\mathsf h^3/4\).
+On \([\beta,a\beta]\), convexity and the secant of \(\mathcal K'\) from \(-1\) to \(\beta\) give \(\mathcal K'\ge1-o(1)\), since \(\eta\sim\mathsf h\).
+Also \(a\sigma(-1)>\beta\), because \(T(b)>0\).
+So \eqref{eq:edgeTb} improves to \(T(b)\le B_0-(1-o(1))\mathsf h^3/4\).
+For bounded \(w\), \(B_0-A_0-aC_0v=(2w-1/2)\mathsf h^3+O(\mathsf h^4)\).
+Substituting both facts in \eqref{eq:edgeTaylor} gives \((1-R)B_0\le\mathsf h^3(\tfrac14-(w-1)^2+o(1))\), which is the claim since \(B_0\sim\mathsf h\).
+
+If \(Y\) extended analytically to \(R=1\), then \(a=\pi R/(8Y)\) would be analytic there with \(a\to1\), forcing \(\mathsf h=O(1-R)\), contrary to \(1-R=O(\mathsf h^2)\).
+Finally suppose \(\rho\to0\) as \(R\to1\), and that \(Y\) is analytic.
+Then \(a\) stays away from zero.
+If \(a\) stayed away from \(1\) along a sequence, \(\mathcal K'(a)\le D_0^2/\mathsf h^2\) would stay bounded, contrary to \(aC=R\rho\mathcal K'(a)\) and \(C\ge1/4\).
+So \(a\to1\), and the previous contradiction applies.
+\end{proof}
+
+\begin{proposition}\label{th:negativeedgerigidity}
+Under the hypotheses of Proposition~\ref{pr:negativeedgecomparison}, assume that the real matching identities
+\[
+ \mathcal K(-\mathsf P(y))=-R\rho\mathcal K(ay),\qquad \sigma(\mathsf P(y))=a\sigma(y),\qquad \mathcal K(\sigma(y))=\rho\mathcal K(y)
+\]
+hold on \([-1,1)\), with real analytic branches there, \(0<\mathsf P(y)<1\) and \(\sigma(y)\in[-1,1)\).
+If \(a\to1\), then
+\[
+ b-a\sim(1-a)^2,\qquad 1+s\sim\rho\sim\frac{(1-a)^2}4,\qquad Y(s)=\frac\pi8\bigl(1+2\sqrt{1+s}+o(\sqrt{1+s})\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We keep the notation of the previous proof.
+
+\emph{The derivative row at \(-1\).}
+Keeping \(A\) in \eqref{eq:edgeTaylor} gives \(A-A_0=O(\mathsf h^3)\).
+Write \(j=(1-y)/D_0+g\).
+Then \(g\) is concave, \(g(\beta)=0\), \(g\le0\) on \([-1,\beta]\) and \(g\ge0\) on \([\beta,1)\), so \(g'(\beta)\ge0\).
+Since \(A-A_0=\int_{-1}^\beta(j^{-2}-((1-y)/D_0)^{-2})\) and \(j\le(1-y)/D_0\le2\) there, \(\int_{-1}^\beta|g|=O(\mathsf h^3)\).
+The tangent bound \(g(y)\le g'(\beta)(y-\beta)\) gives \(g'(\beta)=O(\mathsf h)\), and \(0\le g(y)\le O(\mathsf h)(y-\beta)\) for \(y\ge\beta\).
+On the left, \(-g\) is convex and vanishes at \(\beta\), hence nonincreasing, so \(|g(\beta-\eta/2)|=O(\mathsf h^2)\), and concavity bounds the slope of \(g\) closer to \(\beta\) by \(O(\mathsf h)\).
+Hence \(\mathcal K'=1+O(\mathsf h^2)\) within \(O(\mathsf h^2)\) of \(\beta\), and \(\mathcal K'(y)=1+(y-\beta)+O(\mathsf h^2)\) for \(0\le y-\beta=O(\mathsf h)\).
+
+Put \(J_0=D_0j/(1-y)\), nondecreasing with \(J_0(\beta)=1\).
+The substitution \(y=1-\mathsf h\mathsf x\) gives
+\[
+ \frac{\mathcal K(a)}{\mathsf h\mathcal K'(a)}=\int_1^{D_0/\mathsf h}\Bigl(\frac{J_0(a)}{J_0(1-\mathsf h\mathsf x)}\Bigr)^2\frac{d\mathsf x}{\mathsf x^2}=\frac A{aC\mathsf h}\longrightarrow1 .
+\]
+The ratio inside is at least \(1\).
+For fixed large \(M\), \(J_0(1-\mathsf h\mathsf x)\le1+O(1/M)\) on \([M,2M]\) by the bound on \(g\).
+If \(J_0(a)\ge1+\epsilon\) along a sequence, the integral would exceed \(1\) by a fixed amount.
+So \(J_0(a)\to1\), \(\mathcal K'(a)\sim4/\mathsf h^2\), and the derivative row \(aC=R\rho\mathcal K'(a)\) gives \(\rho\sim\mathsf h^2/4\).
+
+Since \(\mathcal K(-a)=O(\mathsf h^2)\), the value row gives \(p_0=b+O(\mathsf h^4)\), and similarly \(\sigma(-1)=\beta+O(\mathsf h^3)\).
+Differentiating the first two matching identities at \(y=-1\) and using \(\mathcal K'(\sigma)\sigma'=\rho\mathcal K'\) gives
+\[
+ C=RT'(p_0)\,\frac{\mathcal K'(-a)\,\mathcal K'(\sigma(-1))}{\mathcal K'(-p_0)\,\mathcal K'(a\sigma(-1))} .
+\]
+Here \(\mathcal K'(a\sigma(-1))=1+\mathsf h+O(\mathsf h^2)\) and the other three factors are \(1+O(\mathsf h^2)\).
+Since \(A\le aC\mathsf h(1+O(\mathsf h))\), the tangent bound above gives \(\mathcal L(a)\ge2/\mathsf h-O(1)\).
+Concavity and positivity of \(j\) give \(\mathcal L=-2j'/j\le2/(1-y)\).
+So \(\mathcal L=2/\mathsf h+O(1)\) on \([a,p_0]\), and \(T'(p_0)/T'(a)=1+2w\mathsf h+O(\mathsf h^2)\).
+Dividing the last display by \(aC=RT'(a)\) gives \(1/a=1+(2w-1)\mathsf h+O(\mathsf h^2)\), so \(w=1+O(\mathsf h)\).
+
+\emph{The stretched coordinate.}
+Logarithmic differentiation of the three matching identities gives
+\begin{equation}\label{eq:edgeL}
+ \mathcal L(y)-a\mathcal L(ay)=\mathsf P'(y)\bigl(\mathcal L(\mathsf P(y))+\mathcal L(-\mathsf P(y))\bigr)+\sigma'(y)\bigl(\mathcal L(\sigma(y))-a\mathcal L(a\sigma(y))\bigr).
+\end{equation}
+On each fixed \([-1,z]\), \(0\le z<1\), \(\mathcal K\) and \(\mathcal K'\) are bounded.
+So \(\mathsf P=b+O(\mathsf h^2)\), \(\sigma=\beta+O(\mathsf h^2)\) and \(\mathsf P',\sigma'=O(\mathsf h^2)\), using \(\mathsf P'=R\rho a\mathcal K'(ay)/\mathcal K'(-\mathsf P)\).
+Also \(\mathsf P\ge b>a\), and \(\mathcal L(\mathsf P)=2/\mathsf h+O(1)\).
+Concavity bounds \(g'\) by \(O(\mathsf h)\) from \(\beta-O(\mathsf h^2)\) to \(z\), using the left slope bound and a chord to \(1\).
+So \(\mathcal L=2/(1-y)+O(\mathsf h)\) there.
+For \(y\in[-1,\beta]\) one has \(ay\ge-a>\beta\), and \eqref{eq:edgeL} gives \(\mathcal L(y)=1+O(\mathsf h)\).
+Hence \(C=1-\mathsf h+O(\mathsf h^2)\).
+At \(y=0\), \eqref{eq:edgeL} reads \(\mathsf h(2+O(\mathsf h))=R\rho a(4+O(\mathsf h))(2/\mathsf h+O(1))+O(\mathsf h^2)\), so \(4\rho/\mathsf h^2=1+O(\mathsf h)\).
+
+For \(\mathsf x\ge\mathsf h/D_0\) put
+\[
+ F_{\mathsf h}(\mathsf x)=\frac{T(1-\mathsf h/\mathsf x)}{\mathsf h},\qquad f_{\mathsf h}(\mathsf x)=\frac{F_{\mathsf h}(\mathsf x)-\mathsf x}{\mathsf h} .
+\]
+The substitution is fractional linear, so \(\mathsf SF_{\mathsf h}\ge0\), and \(F_{\mathsf h}'(\mathsf x)=\rho D_0^2/(\mathsf h^2J_0(1-\mathsf h/\mathsf x)^2)\) is nonincreasing and convex.
+At \(\mathsf x=1\), from \(A-A_0=O(\mathsf h^3)\), \(w=1+O(\mathsf h)\) and the two scalar rows,
+\[
+ F_{\mathsf h}(1)=1-\tfrac32\mathsf h+O(\mathsf h^2),\qquad F_{\mathsf h}'(1)=1-2\mathsf h+O(\mathsf h^2),\qquad F_{\mathsf h}''(1)=F_{\mathsf h}'(1)(\mathsf h\mathcal L(a)-2)=O(\mathsf h).
+\]
+Monotonicity and the value \(\rho D_0^2/\mathsf h^2=1+O(\mathsf h)\) at \(\mathsf x=\mathsf h/D_0\) give \(F_{\mathsf h}'=1+O(\mathsf h)\) on \([\mathsf h/D_0,1]\).
+Right of \(1\) the same holds on compacta, by monotonicity and the tangent of the convex \(F_{\mathsf h}'\) at \(1\).
+On each compact subinterval of \((0,\infty)\), \(f_{\mathsf h}''\) is nonpositive, nondecreasing and bounded by secant estimates.
+So every sequence \(\mathsf h\to0\) has a subsequence with \(f_{\mathsf h}\to f\) in \(C^1\) on compacta.
+The limit has \(f(1)=-3/2\) and \(f'(1)=-2\), and \(f'\) is nonincreasing, convex and bounded near \(0\).
+
+\emph{Rigidity.}
+For \(\mathsf x\) in a compact subinterval of \((0,\infty)\) put \(y=1-\mathsf h/\mathsf x\) and \(\mathsf z=\mathsf x/(1+\mathsf x)\).
+For increments \(\mathsf u=O(\mathsf h)\), \(\mathcal K(\beta+\mathsf u)=\mathsf u+\mathsf u^2/2+O(\mathsf h^3)\), since \(\mathcal L=1+O(\mathsf h)\) there.
+The stretched coordinate of \(ay\) is \(\mathsf h/(1-ay)=\mathsf x/(\mathsf x+a)=\mathsf z+\mathsf h\mathsf x/(1+\mathsf x)^2+O(\mathsf h^2)\).
+On the chosen subsequence the first matching identity and \(R=1+O(\mathsf h^2)\) give
+\[
+ \mathsf P(y)=b+\mathsf h\mathsf z+\mathsf h^2\bigl(f(\mathsf z)+\mathsf x/(1+\mathsf x)^2+\mathsf z^2/2\bigr)+o(\mathsf h^2),
+\]
+hence, with \(\eta=\mathsf h-\mathsf h^2+o(\mathsf h^2)\),
+\[
+ \frac{\mathsf h}{1-\mathsf P(y)}=1+\mathsf x+\mathsf h\bigl((1+\mathsf x)^2(1+f(\mathsf z))+\mathsf x+\mathsf x^2/2\bigr)+o(\mathsf h).
+\]
+The Koenigs identity gives \(\sigma(y)=\beta+\mathsf h\mathsf x+\mathsf h^2(f(\mathsf x)-\mathsf x^2/2)+o(\mathsf h^2)\), whence
+\[
+ T(\mathsf P(y))=\mathcal K(a\sigma(y))=\mathsf h(1+\mathsf x)+\mathsf h^2(f(\mathsf x)-1/2)+o(\mathsf h^2).
+\]
+Substituting the expression for \(\mathsf h/(1-\mathsf P(y))\) into \(T(\mathsf P(y))=\mathsf hF_{\mathsf h}(\mathsf h/(1-\mathsf P(y)))\) gives, for \(\mathcal G=f+3/2\),
+\begin{equation}\label{eq:edgerig}
+ \mathcal G(\mathsf x)=\mathcal G(\mathsf x+1)+(1+\mathsf x)^2\mathcal G\Bigl(\frac{\mathsf x}{1+\mathsf x}\Bigr)\qquad(\mathsf x>0).
+\end{equation}
+The distributional derivative \(\nu=\mathcal G'''\) is a nonnegative measure, by convexity of \(f'\).
+It has finite mass on \((1,\infty)\), since \(f''\) is nonpositive and nondecreasing, and \(\int_{(0,1)}\mathsf x^2d\nu<\infty\), by integration by parts and the integrability of \(-f''\) near \(0\).
+For smooth \(\mathcal G\), the third derivative of \((1+\mathsf x)^2\mathcal G(\mathsf x/(1+\mathsf x))\) is \((1+\mathsf x)^{-4}\mathcal G'''(\mathsf x/(1+\mathsf x))\), and local smoothing transfers this to \(\nu\).
+Differentiating \eqref{eq:edgerig} three times and changing variables gives, for nonnegative test functions \(\phi\),
+\[
+ \int\phi\,d\nu=\int_{(1,\infty)}\phi(y-1)\,d\nu(y)+\int_{(0,1)}(1-y)^2\phi\Bigl(\frac y{1-y}\Bigr)d\nu(y).
+\]
+By monotone convergence this extends to \(\phi(y)=y^2/(1+y^2)\), for which both sides are finite.
+For \(y>1\), \(\phi(y-1)<\phi(y)\), and for \(y<1\), with \(y'=y/(1-y)>y\), \((1-y)^2\phi(y')=y^2/(1+y'^2)<\phi(y)\).
+A possible atom at \(1\) appears only on the left.
+So \(\nu=0\), and \(\mathcal G\) is quadratic.
+Substitution in \eqref{eq:edgerig} gives \(\mathcal G=g_0(1-\mathsf x^2)\), and \(\mathcal G'(1)=-2\) gives \(f=-1/2-\mathsf x^2\).
+The limit is unique, so the convergence holds without passing to subsequences.
+The nonnegative measures \(f_{\mathsf h}'''\) tend to zero on compact sets, and \(0\le\mathsf SF_{\mathsf h}\le\mathsf hf_{\mathsf h}'''/F_{\mathsf h}'\).
+Hence \(\int_I\mathsf SF_{\mathsf h}=o(\mathsf h)\) on each compact \(I\subset(0,\infty)\).
+
+\emph{Return to the spatial interval.}
+Fix \(0<z<1\) and put \(I_z=[-1,z]\) and \(W=\mathsf S\mathcal K\ge0\).
+The Schwarzian chain rule applied to the three matching identities gives
+\[
+ W(y)=a^2W(ay)+\mathsf P'(y)^2\bigl(W(\mathsf P(y))-W(-\mathsf P(y))\bigr)+\sigma'(y)^2\bigl(W(\sigma(y))-a^2W(a\sigma(y))\bigr).
+\]
+Discard the two negative terms.
+On \(\mathsf P(I_z)\) the stretched coordinate lies in \([1/2,2]\), and \(\mathsf SF_{\mathsf h}(\mathsf x)=\mathsf h^2W(1-\mathsf h/\mathsf x)/\mathsf x^4\), so \(\int_{\mathsf P(I_z)}W\le(4/\mathsf h)\int_{1/2}^2\mathsf SF_{\mathsf h}=o(1)\).
+Since \(\mathsf P',\sigma'=O(\mathsf h^2)\) and \(aI_z,\sigma(I_z)\subset I_z\) for small \(\mathsf h\), integration gives \((1-a-O(\mathsf h^2))\int_{I_z}W\le o(\mathsf h^2)\), so \(\int_{I_z}W=o(\mathsf h)\).
+As \(j''=-Wj/2\), \(g'=g'(\beta)+o(\mathsf h)\) uniformly on \(I_z\).
+The formula for \(F_{\mathsf h}'(1)\) and \(4\rho/\mathsf h^2=1+O(\mathsf h)\) give \(J_0(a)=1+O(\mathsf h)\).
+By monotonicity \(0\le g(z)\le C_1\mathsf h(1-z)\) with \(C_1\) independent of \(z\).
+So \(\limsup g'(\beta)/\mathsf h\le C_1(1-z)/(1+z)\), and \(z\uparrow1\) gives \(g'(\beta)=o(\mathsf h)\).
+Hence \(g=o(\mathsf h^2)\) on \(O(\mathsf h)\)-neighborhoods of \(\beta\), and there
+\[
+ \mathcal K(\beta+\mathsf u)=\frac{\mathsf u}{1-\mathsf u/D_0}+o(\mathsf h^3),\qquad \mathcal K'(\beta+\mathsf u)=(1-\mathsf u/D_0)^{-2}+o(\mathsf h^2).
+\]
+Now \(p_0-b=O(\mathsf h^4)\), \(T'\) is bounded on \([a,p_0]\), and \(\sigma(-1)=\beta-\rho A+o(\mathsf h^3)\).
+So \(T(b)=\mathcal K(a\sigma(-1))+O(\mathsf h^4)=B_0-\mathsf h^3/4+o(\mathsf h^3)\).
+The same formulas give \(A=A_0+o(\mathsf h^3)\) and \(C=C_0+o(\mathsf h^2)\).
+On \([a,b]\), \(\mathcal L=2/\mathsf h+O(1)\) and \(RT'=1+O(\mathsf h)\), so \(RT(b)=A_0+aC_0v+v^2/\mathsf h+o(\mathsf h^3)\).
+Subtracting, \((1-R)B_0=(2w-\tfrac12-w^2-\tfrac14)\mathsf h^3+o(\mathsf h^3)\sim\mathsf h^3/4\), since \(w\to1\).
+As \(B_0\sim\mathsf h\) and \(1+s=1-R\), this proves the first two equivalents.
+Substituting in \(Y=\pi R/(8a)\) gives the last.
+\end{proof}
+
+\begin{proposition}\label{pr:negativeedgeshape}
+On a real marked \(m=0\) continuation with \(s\to-1\) through \((-1,0)\), suppose \(a\to1^-\), \(\beta\to-1^+\) and \(\rho\to0^+\).
+Let \(b=-\beta\), \(\mathsf h=1-a\), \(\eta=1-b\), \(y_0=\beta/a\), and \(\mathsf V(y)=(1-y)/U(y)\).
+Assume the real matching identities of Proposition~\ref{th:negativeedgerigidity}, together with the two scalar rows of Proposition~\ref{pr:negativeedgecomparison}, on the arguments used, including matching at \(y_0\).
+Assume the indicated negative square-root branches for \(\sigma\), \(\mathcal K'(\beta)=1\), and a real increasing injective Koenigs chart on the intervening intervals.
+No Schwarzian assumption on \(\mathcal K\) is imposed in this proposition.
+On the interval spanning \([-1,a]\), \(b\), and \(y_0\), suppose either \(\sup|\mathsf V''|=o(\rho)\), or \(\sup|\mathsf V''|=O(\rho)\) with \(\mathsf V''/\rho\to0\) locally uniformly away from \(1\), including the moving left endpoint.
+Then \(\mathsf h^2\sim4\rho\), \(\eta\sim\mathsf h\), and \(1+s=o(\mathsf h)\), so \(Y\) is singular at \(s=-1\).
+In the second case, if in addition \(\mathsf V''=o(\mathsf h\rho)\) on every \(O(\mathsf h)\) neighborhood of \(\beta\) in the indicated interval, then
+\[
+ \eta=\mathsf h-\mathsf h^2+o(\mathsf h^2),\qquad 1+s\sim\mathsf h^2/4\sim\rho,\qquad Y(s)=\frac\pi8\bigl(1+2\sqrt{1+s}+o(\sqrt{1+s})\bigr).
+\]
+Alternatively, in place of the uniform hypotheses suppose \(1/U\) is Pick, real regular from \(z_*=\min(-1,y_0)\) to \(1\) except for its simple pole at \(1\), \(\mathsf V\) is analytic through \(1\), and \(|\mathsf V''(z_*)|=O(\rho^2)\).
+Then \(\mathsf h^2\sim4\rho\), \(1+s=O(\mathsf h^2)\), and \(Y\) is singular at \(s=-1\).
+With \(|\mathsf V''(z_*)|=o(\rho^2)\) the three displayed asymptotics follow.
+\end{proposition}
+
+\begin{proof}
+Put \(B=\mathsf V+(1-y)\mathsf V'=(1-y)^2(1/U)'\) and \(\Delta=|1+s|\).
+Then \(B'=(1-y)\mathsf V''\), and \(U'(\beta)=2\beta\rho\) gives \(B(\beta)=-2\rho(1-\beta)^2/\beta^3\sim8\rho\).
+Also \(\sigma'=B/(2\sqrt{1-y}\,\mathsf V^{3/2})\) and
+\begin{equation}\label{eq:sigmalog}
+ \frac{\sigma''}{\sigma'}=\frac{B'}B+\frac1{2(1-y)}-\frac32\frac{\mathsf V'}{\mathsf V} .
+\end{equation}
+
+\emph{First order, first case.}
+Since \(\sup|\mathsf V''|=o(\rho)\), \(B\sim8\rho\) uniformly, \(\mathsf V'=-1+o(1)\), because \(\mathsf V(\beta)=(1-\beta)/\beta^2\to2\), and \(\mathsf V(a)=B(a)-\mathsf h\mathsf V'(a)\sim\mathsf h+8\rho\).
+On a fixed small interval about \(-1\), \(\mathsf V\) is bounded away from zero, so \(\sigma'=O(\rho)\) and \(\sigma''/\sigma'\) is bounded.
+Summing the distortion of the iterates of \(\sigma\) toward \(\beta\) gives \(|\log\mathcal K'(y)|\le C|y-\beta|\) there.
+The scalar rows give \(\mathcal K(-1)=s\mathcal K(\sigma(a))\), with \(\mathcal K(-1)\to0\).
+If \(\sigma(a)\) stayed a fixed distance right of \(\beta\), monotonicity of \(\mathcal K\) would bound \(\mathcal K(\sigma(a))\) below by a positive number.
+It cannot stay left of \(\beta\) either, since \(\sigma(a)=-\sqrt{\mathsf h/\mathsf V(a)}\ge-1-o(1)\).
+So \(\sigma(a)\to-1\), and \(\mathcal K'\to1\) uniformly between \(-1\) and \(\sigma(a)\).
+The derivative row \(a\mathcal K'(-1)=-s\mathcal K'(\sigma(a))\sigma'(a)\) gives \(\sigma'(a)\to1\).
+From \(\sigma(a)\to-1\), \(\mathsf V(a)\sim\mathsf h\), so \(\rho=o(\mathsf h)\), and \(\sigma'(a)=B(a)/(2\sqrt{\mathsf h}\,\mathsf V(a)^{3/2})\sim4\rho/\mathsf h^2\) gives \(\mathsf h^2\sim4\rho\).
+Since \(\mathsf V(y)\sim1-y\) on \([\beta,a]\), integration of \(\sigma'\) gives \(\sigma(a)-\beta\sim4\rho/\mathsf h\sim\mathsf h\).
+The first scalar row and \(\mathcal K'\to1\) then give \(\eta\sim\mathsf h\).
+
+\emph{The rate, first case.}
+Matching at \(y_0\) gives \(\mathcal K(-\mathsf P(y_0))=0\), so \(\mathsf P(y_0)=b\) and \(\sigma(b)=a\sigma(y_0)\).
+On an \(O(\mathsf h)\) interval about \(\beta\), \eqref{eq:sigmalog} gives \(\sigma''/\sigma'=1+o(1)\), and summing \(\mathcal L=\sigma''/\sigma'+\sigma'\mathcal L(\sigma)\) along iterates gives \(\mathcal L=1+o(1)\).
+Hence \(\sigma'(a)=1+O(\mathsf h+\Delta)\) by the derivative row.
+On \([\beta,\max(a,b)]\), \(\mathsf V/(1-y)=1+O(\mathsf h)\), since its derivative is \(B/(1-y)^2\) and its value at \(\beta\) is \(\beta^{-2}\).
+Also \(B(y)/B(a)=1+o((1-y)^2+\mathsf h^2)\).
+Integrating \(\sigma'\),
+\[
+ \sigma(b)-\beta=\frac{B(a)}{2\eta}(1+O(\mathsf h)),\qquad \sigma'(a)=\frac{B(a)}{2\mathsf h^2}(1+O(\mathsf h)).
+\]
+Since \(\sigma(b)-\beta=a\sigma(y_0)-\beta=\mathsf hb+O(\rho\mathsf h)=\mathsf h+O(\mathsf h^2)\), these give \(|\eta-\mathsf h|=O(\mathsf h(\mathsf h+\Delta))\).
+Between \(a\) and \(b\) the formula for \(\sigma'\) gives \(\sigma'=1+O(\mathsf h+\Delta)\).
+So, with \(a-b=\eta-\mathsf h\),
+\[
+ \sigma(a)-\beta=\eta-\mathsf h^2+O(\mathsf h(\mathsf h+\Delta)^2)+o(\mathsf h^2).
+\]
+The expansion \(\mathcal K(\beta+\mathsf z)=\mathsf z+\mathsf z^2/2+o(\mathsf h^2)\) for the two increments of size \(O(\mathsf h)\) shows that the terms of order \(\mathsf h^2\) cancel in \(\mathcal K(-1)+\mathcal K(\sigma(a))=(1+s)\mathcal K(\sigma(a))\).
+Dividing by \(|\mathcal K(\sigma(a))|\sim\mathsf h\) gives \(\Delta\le o(\mathsf h)+O((\mathsf h+\Delta)^2)\), so \(\Delta=o(\mathsf h)\).
+If \(Y=-\pi s/(8a)\) were analytic at \(s=-1\), \(a\) would be analytic there with nonzero limit, and \(\mathsf h=O(\Delta)\), a contradiction.
+
+\emph{Second case.}
+Splitting \(\int(1-y)\mathsf V''\) into a compact part away from \(1\) and a short end gives \(\sup|B-B(\beta)|=o(\rho)\), so the first-order argument applies verbatim.
+In the rate argument the ratio \(B(y)/B(a)\) is now \(1+O((1-y)^2+\mathsf h^2)\), whose integrated contribution still has relative size \(O(\mathsf h)\).
+So \(\eta-\mathsf h=O(\mathsf h^2)\) and \(1+s=o(\mathsf h)\).
+Assume now also \(\mathsf V''=o(\mathsf h\rho)\) near \(\beta\), and put \(r=\eta-\mathsf h\), \(D_0=1-\beta\) and \(\mathcal J(\mathsf t)=\mathsf V(1-\mathsf t)/\mathsf t\).
+The derivative row and \(\mathcal L=1+o(1)\) give \(\sigma'(a)=1-3\mathsf h+o(\mathsf h)\).
+Since \(\mathcal J'(\mathsf t)=-B(1-\mathsf t)/\mathsf t^2\) and \(B\sim2\mathsf h^2\),
+\[
+ \mathcal J(\mathsf h)-\mathcal J(\mathsf t)=2\mathsf h^2(1/\mathsf h-1/\mathsf t)+o(\mathsf h),\qquad
+ \sigma'(1-\mathsf t)=\frac{\mathsf h^2}{\mathsf t^2}\,\frac{B(1-\mathsf t)}{B(a)}\Bigl(1-\frac{3\mathsf h^2}{\mathsf t}+o(\mathsf h)\Bigr)
+\]
+for \(\min(\eta,\mathsf h)\le\mathsf t\le D_0\).
+In the integral from \(\eta\) to \(D_0\) the ratio of the \(B\) values may be replaced by \(1\) with error \(o(\mathsf h^2)\), by dominated convergence, since its difference from \(1\) divided by \(\mathsf t^2\) is bounded and tends to zero at each fixed \(\mathsf t>0\).
+So \(\sigma(b)-\beta=\mathsf h^2/\eta-\mathsf h^2/D_0-3\mathsf h^4/(2\eta^2)+o(\mathsf h^2)=\mathsf h-r-2\mathsf h^2+o(\mathsf h^2)\).
+Comparison with \(\mathsf hb+O(\rho\mathsf h)\) gives \(r=-\mathsf h^2+o(\mathsf h^2)\).
+To the next order \(\sigma(y_0)=\beta+\rho(y_0-\beta)+O(\rho\mathsf h^2)\), so \(\sigma(b)-\beta=\mathsf h-\mathsf h^2-\mathsf hr-\rho\mathsf h+O(\mathsf h^4)\).
+Between \(a\) and \(b\), \eqref{eq:sigmalog} gives \(\sigma''=(2+o(1))/\mathsf h\), and Taylor's formula from \(a\) gives
+\[
+ \mathsf v:=\sigma(a)-\beta=\eta-\mathsf h^2-4\mathsf hr-\rho\mathsf h-r^2/\mathsf h+o(\mathsf h^3).
+\]
+Near \(\beta\), \(B'/B=o(\mathsf h)\) and \(\mathsf V'/\mathsf V=-1/(1-y)+O(\rho)\), so \(\mathcal L=2/(1-y)+o(\mathsf h)\), and integrating twice gives \(\mathcal K(\beta+\mathsf z)=\mathsf z/(1-\mathsf z/D_0)+o(\mathsf h^3)\).
+The cubic terms cancel in \(\mathcal K(-1)+\mathcal K(\sigma(a))\), and the sum is
+\[
+ \mathsf v-\eta+\frac{\eta^2+\mathsf v^2}{D_0}+o(\mathsf h^3)=-2\mathsf hr-\frac{r^2}{\mathsf h}-\frac34\mathsf h^3+o(\mathsf h^3)=\frac14\mathsf h^3+o(\mathsf h^3).
+\]
+Dividing by \(\mathcal K(\sigma(a))\sim\mathsf h\) gives \(1+s\sim\mathsf h^2/4\), and \(Y=-\pi s/(8a)\) gives the expansion.
+
+\emph{The Pick alternative.}
+Remove the atom at \(1\) from the Herglotz representation of \(1/U\).
+It adds a constant to \(\mathsf V\).
+A linear term of slope \(m_1\ge0\) contributes \(-2m_1\) to \(\mathsf V''\), and a kernel with pole \(p\) outside \([z_*,1]\) contributes \(2(1-p)/(p-y)^3\le0\).
+Comparing each kernel with its value at \(z_*\) gives
+\[
+ 0\le-\mathsf V''(y)\le|\mathsf V''(z_*)|\Bigl(\frac{1-z_*}{1-y}\Bigr)^3\qquad(z_*\le y<1).
+\]
+Also \(B=(1-y)^2(1/U)'>0\), and integrating \(B'\) gives \(B(1-\mathsf t)=B(\beta)+O(\rho^2/\mathsf t)\).
+Near \(-1\), \(\mathsf V''=O(\rho^2)\), so the estimates of the first case near \(-1\) hold, \(\sigma(a)\to-1\), \(\sigma'(a)\to1\) and \(\sigma(b)=a\sigma(y_0)\to-1\).
+Next \(\min(\mathsf h,\eta)/\rho\to\infty\).
+Otherwise, for a large fixed \(M\), one of \(a,b\) would be at least \(1-M\rho\) along a sequence.
+But \(B(1-\mathsf t)\ge4\rho\) on \([M\rho,1-\beta]\), which forces an increase of \(1/U\) from \(\beta\) to that point bounded below, whereas both values tend to \(1\).
+So \(B\sim8\rho\) up to \(\max(a,b)\), and the first-order argument gives \(\mathsf h^2\sim4\rho\) and \(\eta\sim\mathsf h\).
+The ratio \(B(1-\mathsf t)/B(a)\) differs from \(1\) by \(O(\rho/\mathsf h)=O(\mathsf h)\) in the integration range, and \(B'/B=O(1)\) between \(a\) and \(b\).
+So the rate argument gives \(1+s=o(\mathsf h)\) and \(r=O(\mathsf h^2)\).
+The bound \(\mathsf V''=O(\rho^2)\) near \(\beta\) is \(o(\rho\mathsf h)\), and the computation of the second case, which uses only \(r=O(\mathsf h^2)\) until its last substitution, gives
+\[
+ \frac{1+s}{\mathsf h^2}=\frac14-\Bigl(1+\frac r{\mathsf h^2}\Bigr)^2+o(1).
+\]
+So \(1+s=O(\mathsf h^2)\), and \(Y\) cannot be analytic at \(s=-1\).
+If \(|\mathsf V''(z_*)|=o(\rho^2)\), the ratio error is \(o(\mathsf h)\) uniformly, its contribution to the integral is \(o(\mathsf h^2)\), \(r=-\mathsf h^2+o(\mathsf h^2)\), and the full conclusion follows.
+\end{proof}
+
+None of these results decides the radii at \(m=0,1,2\).
+For \(m=1,2\), Proposition~\ref{pr:bentfold} needs analytic control of the marked shape on a full disk and the coefficient inequality.
+For \(m=0\), Proposition~\ref{th:negativeedgerigidity} needs a continuation of the actual marked germ in the stated real class.
+

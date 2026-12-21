@@ -1,0 +1,77 @@
+\subsection{Sharpness of the rate}\label{su:rate}
+
+The error in~\eqref{eq:main} is $O(e_r)$ with $e_r=s^r+\delta_r$, and on the exact grid it is $O(a^r)$.
+Two questions remain.
+Can the error be bounded by $\delta_r+a^r$, which sees only the drift of the ratios in the second half of the row?
+And is the error of order $e_r$ attained when the ratios converge slowly?
+We answer both at the last slot $j=r$ for positive data.
+An early perturbation of a few nodes, invisible to $\delta_r$, moves the normalized displacement by an amount much larger than $\delta_r+a^r$ (Proposition~\ref{pr:ratefail}).
+A slow drift of the weights produces an error of exact order $e_r$ (Proposition~\ref{pr:rateattained}).
+Both proofs compare the actual data with an exact grid through an expansion of the reversed denominator over subsets of nodes, and both read the answer from a coefficient of the exact grid.
+The calculations are given in Appendix~\ref{se:apprate}.
+
+At the slot $j=r$ we have $d=0$, and Lemma~\ref{le:Dfactor}(b) gives $D^\circ_{rr}=(1-q^r)^2L_0(c)=c(1-q^r)^2/(1-q)$.
+For $n\ge M$ let $y_r$ be the zero of Theorem~\ref{th:main}(c) at this slot and put
+\[
+\Psi_r=\frac{1-y_r/x_r}{D_{rr}},
+\]
+so that~\eqref{eq:main} reads $|\Psi_r-K_0(c)|\le Ce_r$.
+On the exact grid we write $\Psi_r^\circ=(1-z_r)/D_{rr}^\circ$, where $z_r$ is the zero of $\mathcal P_r^\circ$ near $1$.
+
+Lemma~\ref{le:exactcoef} expands $\Psi_r^\circ$ in powers of $q^r$.
+For $c=bq^n$ with $n$ large it gives $\Psi_r^\circ=K_0(c)+\mathcal J(c)q^r+O(a^{2r})$, where $K_0$ and $\mathcal J$ are analytic near $c=0$ and
+\[
+K_0(c)=1-\frac{qc}{(1-q)(1-q^2)}+O(c^2),\qquad\mathcal J(c)=\frac{2c}{(1-q)(1-q^2)}+O(c^2).
+\]
+In particular $\mathcal J(c)\ne0$ and $K_0'(c)\ne0$ for all sufficiently small $c\ne0$.
+The coefficient $\mathcal J(c)$ is the quantity that survives in the first comparison below, and $K_0'(c)$ in the second.
+
+\subsubsection*{An early perturbation}
+
+\begin{proposition}[The error is not $O(\delta_r+a^r)$]\label{pr:ratefail}
+Let $q=b=1/2$ and $w_i=b^{i-1}$.
+Let $m_1=10$, $m_{l+1}=10m_l$ and $\varepsilon_l=q^{m_l/2}$, and put
+\[
+x_i=\frac{q^{i-1}}{1+\varepsilon_l}\quad(i=m_l\text{ for some }l),\qquad x_i=q^{i-1}\quad\text{otherwise}.
+\]
+These data satisfy the setting of Subsection~\ref{su:setting}.
+There is $n_0$ such that for every fixed $n\ge n_0$ the following holds with $c=bq^n$.
+For $r=r_l=2m_l+4$ put $\omega_l=x_r\sum_{i\le m_l}(1/x_i-1/x_i^\circ)$.
+Then $\omega_l=q^{r-m_l/2}(1+o(1))$, $\delta_r=O(q^{5m_l})$, and
+\[
+\Psi_r-\Psi_r^\circ=(q-1)\,\mathcal J(c)\,\omega_l+o(\omega_l)\qquad(l\to\infty),
+\]
+with $\mathcal J(c)\ne0$.
+In particular $|\Psi_r-K_0(c)|/(a^r+\delta_r)\to\infty$ along $r=r_l$.
+\end{proposition}
+
+So the bound~\eqref{eq:main} cannot be replaced by $O(\delta_r+a^r)$, even at a slot with $K_d(c)\ne0$.
+The early nodes enter $D_{rr}$ and the zero $y_r$ at the same first order, and the coefficient $(q-1)\mathcal J(c)$ is what remains after the division by $D_{rr}$.
+The proof is given in Appendix~\ref{se:apprate}.
+
+\subsubsection*{Slowly converging ratios}
+
+\begin{proposition}[The rate $e_r$ is attained]\label{pr:rateattained}
+Let $q=b=1/2$, $x_i=q^{i-1}$ and $w_i=ib^{i-1}$.
+These data satisfy the setting of Subsection~\ref{su:setting} with the slot $1$ in the head, and $e_r=(2b/r)(1+o(1))$.
+There is $n_1$ such that for every fixed $n\ge n_1$, with $c=bq^n$,
+\[
+\Psi_r-K_0(c)=\frac{cK_0'(c)}r+o\Bigl(\frac1r\Bigr)\qquad(r\to\infty),\qquad cK_0'(c)\ne0 .
+\]
+In particular $|\Psi_r-K_0(c)|\ge c'e_r$ for all large $r$, with $c'>0$.
+\end{proposition}
+
+The proof compares the data with the exact grid of weight ratio $b(1+1/r)$ and is given in Appendix~\ref{se:apprate}.
+A slow drift of the weights also changes the displacement at a lattice zero.
+Let $q=3/4$, $n=0$ and $b=c$ be as in Proposition~\ref{pr:latticeexample}(b), and take $x_i=q^{i-1}$, $w_i=ib^{i-1}$, with as many initial slots in the head as needed for~\eqref{eq:norm}.
+Let $y$ be the zero of $p$ with $|y/x_r-1|\le Ce_r$ given by Theorem~\ref{th:main}(f).
+Then Theorem~\ref{th:main}(g) gives $(1-y/x_r)/D_{rr}=O(e_r)$, since $K_0(c;1)=0$, and on the exact grid this quotient has order $a^r$ by Proposition~\ref{pr:latticedisp}.
+
+\begin{remark}\label{re:latticedrift}
+For these data, with $z_\infty(c')$ the zero of $E_{c'}$ near $1$,
+\[
+\frac{1-y/x_r}{D_{rr}}=-\frac{(1-q)\,z_\infty'(c)}r+o\Bigl(\frac1r\Bigr),\qquad z_\infty'(c)=-\frac{\partial_{c'}E_{c'}(1)|_{c'=c}}{E_c'(1)}\ne0 .
+\]
+So the normalized displacement at a lattice zero has order $1/r$, which is of the order of $e_r$, in contrast with the order $a^r$ on the exact grid.
+The proof is given in Appendix~\ref{se:apprate}.
+\end{remark}

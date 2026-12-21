@@ -1,0 +1,82 @@
+\section{Preliminaries}\label{se:prelim}
+
+This section fixes the notation and collects the standard facts about Pad\'e approximants and Hankel determinants that the paper uses.
+Each fact is classical, and we give short proofs so that the paper is self-contained.
+
+\subsection{Notation}\label{su:notation}
+
+The open disk $\{|z|<s\}$ is $D_s$, and $D(c,s)$ is the open disk of radius $s$ about $c$.
+We write $(a;q)_k=\prod_{s=0}^{k-1}(1-aq^s)$ for $0\le k\le\infty$.
+For an integer $a\ge2$ and integers $0\le j\le m$ the Gaussian binomial coefficient in base $a$ is
+\[
+{m\brack j}_a=\frac{G_m}{G_jG_{m-j}},\qquad G_m=\prod_{i=1}^m(a^i-1),\quad G_0=1 .
+\]
+For a polynomial $V$ we write $\|V\|_1$ for the sum of the moduli of its coefficients.
+Logarithms are natural unless a base is indicated, and $\log_a$ is the logarithm to base $a$.
+For a rational number $x$ we write $\operatorname{den}x$ for its positive reduced denominator, with $\operatorname{den}0=1$.
+The letter $n$ always denotes a shift, with Pad\'e entries of type $[n+r-1/r]$, and $r$ a denominator degree.
+The letter $q$ denotes the limit ratio of consecutive nodes, $0<|q|<1$.
+In Sections~\ref{se:application} and~\ref{se:orders} the letter $d$ denotes the critical order, except that $d_k$ are the Taylor coefficients of $\mathcal R$.
+In Section~\ref{se:lambert} the letter $d$ is a cyclotomic index.
+A relation $A\asymp B$ between positive quantities means $c\le A/B\le C$ with constants that depend only on the data and the parameters named.
+
+\subsection{Pad\'e approximants}\label{su:padeprelim}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ be a power series, with $u_k=0$ for $k<0$.
+For integers $m,r\ge0$ consider pairs of polynomials $(P,Q)$ with
+\begin{equation}\label{eq:padepair}
+\deg P\le m,\qquad\deg Q\le r,\qquad Q\ne0,\qquad QF-P=O(z^{m+r+1}).
+\end{equation}
+Such pairs exist, since there are more unknown coefficients than conditions.
+For two pairs the polynomial $PQ'-P'Q=Q(Q'F-P')-Q'(QF-P)$ has degree at most $m+r$ and vanishes to order $m+r+1$, so it is zero.
+So all pairs give the same rational function, the Pad\'e approximant $[m/r]_F$~\cite{BakerGM}.
+Written in lowest terms with denominator equal to one at $0$, it is the \emph{reduced pair} $(\tilde P,\tilde Q)$.
+The poles of $[m/r]_F$ are the zeros of $\tilde Q$, with multiplicity.
+A pair with $Q(0)=1$ is called \emph{normalized}, and when one exists we say that the entry of type $[m/r]$ \emph{exists}, or that the index has normalized full contact.
+The entry has \emph{full degree and exact contact} if a normalized pair has $\deg P=m$, $\deg Q=r$, $\gcd(P,Q)=1$ and $QF-P$ vanishes to order exactly $m+r+1$.
+
+
+For a given shift $n\ge0$ let $\Lambda$ be the linear functional on polynomials with $\Lambda(X^k)=u_{n+k}$.
+For a function $g$ for which the entries make sense put
+\[
+\Delta_s[g]=\det\bigl(\Lambda(X^{i+k}g)\bigr)_{0\le i,k<s},\qquad\Delta_s=\Delta_s[1],
+\]
+so that $\Delta_s[X]$ is the Hankel determinant at shift $n+1$.
+The coefficient of $z^{n+r+i}$ in $QF$, for $Q=z^rp(1/z)$ with $p=\sum_kp_kt^k$, is $\sum_kp_ku_{n+i+k}=\Lambda(X^ip)$.
+
+\begin{lemma}\label{le:hankel}
+Let $r\ge1$ and consider the entries of type $[n+r-1/r]_F$.
+\begin{enumerate}
+\item[(a)] If $\Delta_r\ne0$, there is a unique monic polynomial $p$ of degree $r$ with $\Lambda(X^ip)=0$ for $0\le i<r$, and
+\[
+p(t)=\frac{\Delta_r[t-X]}{\Delta_r},\qquad Q(z)=z^rp(1/z)=\frac{\Delta_r[1-zX]}{\Delta_r}.
+\]
+The normalized pair of type $[n+r-1/r]$ exists and is unique.
+Its denominator is $Q$, its numerator is the truncation of $QF$ at degree $n+r-1$, and $QF-P=\sum_{i\ge r}\Lambda(X^ip)z^{n+r+i}$ with $\Lambda(X^rp)=\Delta_{r+1}/\Delta_r$.
+\item[(b)] If moreover $\Delta_r[X]\ne0$, then $p(0)=(-1)^r\Delta_r[X]/\Delta_r\ne0$, $\deg Q=r$, and $\gcd(P,Q)=1$.
+\item[(c)] If moreover $\Delta_{r+1}\ne0$, the contact has order exactly $n+2r$.
+\item[(d)] For the diagonal, $n=1$, the numerator has degree $r$ if $\det(u_{a+b})_{0\le a,b\le r}\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions on $p=\sum_kp_kt^k$, $p_r=1$, form a linear system with matrix $H=(\Lambda(X^{i+k}))_{i,k<r}$.
+Let $H_1=(\Lambda(X^{i+k+1}))_{i,k<r}$.
+In the monomial basis, $H^{-1}H_1$ is the matrix of the map $\phi\mapsto$ the unique polynomial $\tilde\phi$ of degree less than $r$ with $\Lambda(f\tilde\phi)=\Lambda(fX\phi)$ for $\deg f<r$.
+It sends $X^k$ to $X^{k+1}$ for $k<r-1$ and $X^{r-1}$ to $X^r-p$, so it is a companion matrix with characteristic polynomial $p$.
+Hence $\Delta_r[t-X]=\det(tH-H_1)=\Delta_rp(t)$, and similarly for $\Delta_r[1-zX]$.
+By the remark before the lemma a polynomial $Q$ of degree at most $r$ with $Q(0)=1$ is the denominator of a normalized pair exactly when its reversal $t^rQ(1/t)$ satisfies the conditions, so the normalized pair is unique.
+Replacing the last column of $(\Lambda(X^{i+k}))_{i,k\le r}$ by $\sum_kp_k$ times column $k$ gives $\Delta_{r+1}=\Delta_r\Lambda(X^rp)$.
+(b) $p(0)=(-1)^r\det(H^{-1}H_1)$, so $\deg Q=r$.
+A common factor $\varsigma$ of $P$ and $Q$ has $\varsigma(0)\ne0$, and dividing by it gives a normalized pair with a denominator of degree less than $r$, contrary to uniqueness.
+(c) follows from (a).
+(d) For $n=1$ the coefficient of $z^r$ in $P$ is $\sum_i([z^i]Q)\,u_{r-i}$.
+If it vanished, the coefficient vector of $Q$, reversed, would be a nonzero kernel vector of $(u_{a+b})_{0\le a,b\le r}$, by the conditions in (a).
+\end{proof}
+
+The model of the contracting setting is the functional $\Lambda(X^k)=1/(1-cq^k)$.
+Its Hankel determinants are Cauchy determinants: for $a_i=q^i$, $b_k=cq^k$ and $j\ge1$,
+\begin{equation}\label{eq:cauchy}
+\det\Bigl(\frac1{1-cq^{i+k}}\Bigr)_{0\le i,k<j}=\frac{\prod_{0\le i<k<j}(a_k-a_i)(b_k-b_i)}{\prod_{0\le i,k<j}(1-a_ib_k)}
+=\frac{c^{j(j-1)/2}\prod_{0\le i<k<j}(q^k-q^i)^2}{\prod_{0\le i,k<j}(1-cq^{i+k})}.
+\end{equation}

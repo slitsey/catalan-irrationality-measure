@@ -1,0 +1,55 @@
+\subsection{The first-order term of the finite model}\label{su:firstorder}
+
+Lemma~\ref{le:modelEc} gives $\mathcal P_r^\circ=E_c+O(a^r)$.
+At a multiple zero or a lattice zero of $E_c$ the leading term vanishes, and the position of the poles is decided by the term of order $q^r$.
+The next lemma computes it explicitly, with a remainder $O(a^{2r})$.
+Put
+\begin{equation}\label{eq:calE}
+\mathcal E_c(u)=qE_c(u/q)+(c-q)E_c(u)-cE_c(qu)=(2c-u)E_c(u)-2cE_c(qu),
+\end{equation}
+where the second form follows from~\eqref{eq:qshift}.
+By Lemma~\ref{le:Ec}(a) the function $\mathcal E_c(u)$ is entire in $u$ and analytic in $c$ for $|c|<1$.
+At a zero $u_0$ of $E_c$ we have $\mathcal E_c(u_0)=-2cE_c(qu_0)$.
+
+\begin{lemma}[The first-order term]\label{le:firstorder}
+For every $U>0$ there is $C_U$ such that
+\[
+\Bigl|\mathcal P_r^\circ(u)-E_c(u)+\frac{q^r}{1-q}\,\mathcal E_c(u)\Bigr|\le C_Ua^{2r}\qquad(|u|\le U,\ |c|\le|b|,\ r\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\epsilon_k=(-1)^kq^{k(k-1)/2}/((q;q)_k(c;q)_k)$ for the coefficients of $E_c$.
+Since $|(c;q)_k|\ge(|b|;a)_\infty$ for $|c|\le|b|$, we have $|\epsilon_k|\le C a^{k(k-1)/2}$.
+For a finite product we use the second-order form of~\eqref{eq:prodineq},
+\[
+\Bigl|\prod_i(1+z_i)-1-\sum_iz_i\Bigr|\le\exp\Bigl(\sum_i|z_i|\Bigr)-1-\sum_i|z_i|\le\Bigl(\sum_i|z_i|\Bigr)^2\exp\Bigl(\sum_i|z_i|\Bigr),
+\]
+which holds because the expansion of the product in elementary symmetric functions is dominated termwise by that of $\prod_i(1+|z_i|)$.
+
+Let $k\le r$.
+By~\eqref{eq:model}, $A_{r,k}(c)=\epsilon_k\,\alpha_k\beta_k$ with $\alpha_k=(q^{r-k+1};q)_k$ and $\beta_k=(cq^r;q)_k$.
+The linear terms are
+\[
+\lambda_k=\sum_{s=r-k+1}^rq^s=\frac{q^{r+1}(q^{-k}-1)}{1-q},\qquad\mu_k=cq^r\sum_{s=0}^{k-1}q^s=\frac{cq^r(1-q^k)}{1-q},
+\]
+with $|\lambda_k|\le a^{r-k+1}/(1-a)$ and $|\mu_k|\le a^r/(1-a)$.
+The inequality above gives $\alpha_k=1-\lambda_k+O(a^{2(r-k)})$ and $\beta_k=1-\mu_k+O(a^{2r})$, and both are bounded.
+Since $|\lambda_k\mu_k|\le Ca^{2r-k}\le Ca^{2(r-k)}$, we obtain
+\[
+\bigl|A_{r,k}(c)-\epsilon_k(1-\lambda_k-\mu_k)\bigr|\le C|\epsilon_k|\,a^{2(r-k)} .
+\]
+Let $k>r$.
+Then $A_{r,k}=0$, and $|\epsilon_k(1-\lambda_k-\mu_k)|\le C|\epsilon_k|a^{r-k}\le C|\epsilon_k|a^{2(r-k)}$, since $a^{r-k}\ge1$.
+So the same bound holds for every $k\ge0$.
+
+Summing over $k$ with $|u|\le U$,
+\[
+\Bigl|\mathcal P_r^\circ(u)-\sum_{k\ge0}\epsilon_k(1-\lambda_k-\mu_k)u^k\Bigr|\le Ca^{2r}\sum_{k\ge0}a^{k(k-1)/2}(U/a^2)^k=C_Ua^{2r}.
+\]
+Finally
+\[
+\sum_{k\ge0}\epsilon_k(\lambda_k+\mu_k)u^k=\frac{q^r}{1-q}\sum_{k\ge0}\epsilon_k\bigl(q^{1-k}-q+c-cq^k\bigr)u^k,
+\]
+and the last sum is $qE_c(u/q)-qE_c(u)+cE_c(u)-cE_c(qu)=\mathcal E_c(u)$.
+\end{proof}

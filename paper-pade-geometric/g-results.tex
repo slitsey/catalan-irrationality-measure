@@ -1,0 +1,477 @@
+\section{Statement of the results}\label{se:results}
+
+We keep the setting of Subsection~\ref{su:setting}.
+We first state the theorems on the rows $[n+r-1/r]_F$, which drive everything else, and then the theorems on the whole table in Subsection~\ref{su:tablethm}.
+All constants depend only on the data $(\xi,P_\xi)$, $(x_i,w_i)$, on $q$, $b$, on the numbers in~\eqref{eq:norm} and on $s$, unless further dependence is indicated.
+They do not depend on the shift $n\ge0$, the degree $r$ or the slot.
+
+\subsection{The last node is not tracked}\label{su:halfgrid}
+
+We begin with the example that shows what has to be described.
+
+\begin{proposition}[The positive half grid]\label{pr:positive}
+Let $q=b=1/2$, $x_i=2^{1-i}$ and $w_i=2^{1-i}$, and fix $n\ge0$, so that $c=2^{-n-1}$.
+Then $E_c(1)<0$, and $E_c$ has a smallest positive zero $u_0(c)\in(0,1)$.
+As $r\to\infty$ the reciprocal pole $y$ of $[n+r-1/r]_F$ of least modulus satisfies $y/x_r\to u_0(c)$.
+In particular no reciprocal pole satisfies $y/x_r\to1$.
+\end{proposition}
+
+Proposition~8.11 of the original combined Pad\'e paper (Hexagon 2612.05210v1) excluded $y/x_r\to1$. The limit $u_0(c)$ in Proposition~\ref{pr:positive} strengthens that conclusion.
+
+For $n=0$ a numerical evaluation of the series gives $u_0(1/2)=0.34387045\ldots$, so the pole of largest modulus of the approximant lies near $2.9/x_r$ and not near the last true pole $1/x_r$.
+The function $F(z)=\sum_{i\ge1}2^{1-i}/(1-2^{1-i}z)$ is as simple as a function with infinitely many poles can be.
+The reversed denominators $p$ of its approximants are little $q$-Jacobi polynomials, with simple zeros in $(0,1)$ that interlace and move monotonically~\cite{MMP}.
+They are orthogonal with respect to the positive measure $\sum_iw_ix_i^n\delta_{x_i}$, so by the classical argument they have at most one zero between two consecutive nodes.
+If $p$ had two zeros $y,y'$ between $x_{k+1}$ and $x_k$, then $p(t)/((t-y)(t-y'))$ would be a polynomial of degree $r-2$ orthogonal to $p$, whereas its pairing with $p$ is a sum of nonnegative terms, not all zero.
+Even so the poles at the end of the row are not near the poles of $F$, and the size of the error at a given pole is not obvious.
+The theorems below describe every pole of every row $[n+r-1/r]_F$, including the poles at the end of the row, with an explicit error.
+
+\subsection{Every pole of the row}\label{su:mainthm}
+
+\begin{theorem}[Every pole of the row]\label{th:main}
+There are $\eta>0$, integers $1\le M\le J_*$, and numbers $r_0$, $\kappa_0>0$ and $C$ such that for all $r\ge r_0$ and all $n\ge0$ the following hold, with $c=bq^n$.
+\begin{enumerate}
+\item[(a)] The normalized pair of type $[n+r-1/r]$ exists and is unique, $P$ and $Q$ are coprime, $\deg Q=r$, and $QF-P$ vanishes to order exactly $n+2r$.
+The reciprocal poles are the $r$ zeros of $p$, with multiplicity.
+\item[(b)] For every $U>0$ there are $C_U$ and $r_U$ such that for $r\ge r_U$ and $|u|\le U$
+\[
+\Bigl|\frac{p(x_ru)}{p(0)}-E_c(u)\Bigr|\le C_Ue_r .
+\]
+\item[(c)] Let $j\le r$ be a simple slot with $d+n\ge M$, where $d=r-j$.
+Then $E_c$ has exactly one zero $u_d$ in the disk $|q^du-1|<\eta$, it is simple, and $|K_d(c)-1|\le Ca^{d+n}$.
+The polynomial $p$ has exactly one zero $y_j$ in the disk $|t/x_j-1|<\eta$, it is simple, and
+\begin{equation}\label{eq:main}
+\Bigl|\frac{1-y_j/x_j}{D_{rj}}-K_d(c)\Bigr|\le Ce_r .
+\end{equation}
+\item[(d)] For each head node $\xi$ with $m_\xi\ge2$, exactly $m_\xi$ zeros of $p$, counted with multiplicity, satisfy $|t-\xi|\le C\exp(-\kappa_0r^2/m_\xi)$.
+\item[(e)] If $n\ge M$, the zeros of $p$ described in (c) and (d) are all its zeros.
+\item[(f)] Let $n<M$.
+Then $p$ has exactly $J_*$ zeros, counted with multiplicity, in the disk $|t|<|x_r|a^{1/2-J_*}$, and its other zeros are those described in (c) for the slots $j\le r-J_*$ and in (d).
+The function $E_c$ has exactly $J_*$ zeros in $|u|<a^{1/2-J_*}$, counted with multiplicity.
+If $u$ is one of them, of multiplicity $h$, then exactly $h$ zeros $t$ of $p$ satisfy $|t/x_r-u|\le Ce_r^{1/h}$.
+\item[(g)] Let $n<M$.
+For $r-J_*<j\le r$ with $d+n\ge M$ the zero $y_j$ of (c) is the zero of $p$ near $x_ru_d$ given by (f).
+Match the remaining zeros of $E_c$ in $|u|<a^{1/2-J_*}$, as a multiset, with the remaining slots $r-J_*<j\le r$ in any way.
+If a simple zero $u$ is matched with $j=r-d$ and $y$ is the zero of $p$ with $|y/x_r-u|\le Ce_r$, then
+\[
+\Bigl|\frac{1-y/x_j}{D_{rj}}-K_d(c;u)\Bigr|\le Ce_r .
+\]
+\end{enumerate}
+On the exact geometric grid, and on every grid $x_i=Aq^{i-1}$, $w_i=Wb^{i-1}$ with $AW\ne0$, all statements hold with $e_r$ replaced by $a^r$.
+\end{theorem}
+
+The scale $D_{rj}$ is the product of explicit factors in Lemma~\ref{le:Dfactor}, and $|D_{rj}|\le C\gamma^{d+1}\rho^{(d+1)(d+n)}$ at tail slots.
+So~\eqref{eq:main} determines displacements that are far smaller than $e_r$, with a relative error $O(e_r)$ whenever $K_d(c)\ne0$.
+The factor $K_d(c)$ is a universal profile.
+It depends only on $q$, $c$ and the distance $d$ to the end of the row, and it tends to one as $d+n\to\infty$.
+In particular $1-y_j/x_j\sim D_{rj}$ along every sequence with $d+n\to\infty$.
+For a fixed shift $n$, the local uniform limit in (b) gives convergence of the zero counts with multiplicity on bounded domains whose boundaries avoid the zeros of $E_{bq^n}$, by the argument principle.
+If $n\to\infty$ with $r\to\infty$, the locally uniform limit is $E_0(u)=(u;q)_\infty$ by Lemma~\ref{le:Ec}(a),(b).
+For $j$ with $d\ge r/8$ the error $e_r$ is much larger than $a^{d+n}$, and~\eqref{eq:main} reads $1-y_j/x_j=D_{rj}(1+O(e_r))$.
+At the end of the row, $d$ bounded, the profile $K_d(c)$ is the correction.
+A zero of $E_c$ may be multiple, already for real data (Proposition~\ref{pr:doublezero}), and part~(f) then gives a cluster of poles of radius $O(e_r^{1/h})$ in scaled coordinates.
+On the exact grid such a cluster splits at the exact rate $a^{r/h}$, with a first coefficient that never vanishes, and on general grids the cluster is determined by finite jets of the denominator (Proposition~\ref{pr:splitting}).
+At a lattice zero $u=q^{-d}$ the profile $K_d(c;u)$ vanishes.
+Such zeros occur for positive data (Proposition~\ref{pr:latticeexample}), and Proposition~\ref{pr:latticedisp} gives the displacement there in the units $D_{rj}$.
+The error $O(e_r)$ in~\eqref{eq:main} cannot be replaced by $O(\delta_r+a^r)$, and it is attained when the weight ratios converge like $1/r$ (Propositions~\ref{pr:ratefail} and~\ref{pr:rateattained}).
+The main theorems assume that $q$ is fixed.
+When the node ratio tends to one there is no universal law at the end of the row on the scale $x_r$ (Proposition~\ref{pr:noendlaw}), while on the exact grid the smallest reciprocal poles follow the Dirichlet Airy spectrum for $c$ in a compact subset of $(0,1)$, or a ${}_0F_1$ hard edge when $c=q^\nu$ (Propositions~\ref{pr:airy} and~\ref{pr:hardedge} in Appendix~\ref{se:appqone}).
+For signed real data the next theorem excludes multiple zeros and zeros at the lattice points.
+
+\begin{theorem}[Signed grids]\label{th:signed}
+Let $q=-a$ with $0<a\le2/5$, and let $b$ be real with $0<|b|\le a$.
+Let $n\ge0$ and $c=bq^n$.
+Put $\Omega_0=\{|u|<a^{-1/2}\}$ and $\Omega_d=\{a^{1/2-d}<|u|<a^{-1/2-d}\}$ for $d\ge1$.
+\begin{enumerate}
+\item[(a)] For each $d\ge0$ the function $E_c$ has exactly one zero $u_d$ in $\Omega_d$.
+It is simple and real, its sign is $(-1)^d$, and $u_d\ne q^{-d}$.
+$E_c$ has no other zeros.
+\item[(b)] $\inf_{n\ge0,\,d\ge0}|K_d(c;u_d)|>0$.
+For $d+n\ge M$ the zero $u_d$ is the zero of Theorem~\ref{th:main}(c).
+\item[(c)] For all large $r$, every $n\ge0$ and every simple slot $j\le r$ there is a reciprocal pole $y_j$ with
+\[
+1-\frac{y_j}{x_j}=D_{rj}\,K_d(c;u_d)\,\bigl(1+\epsilon_{r,j}\bigr),\qquad|\epsilon_{r,j}|\le Ce_r .
+\]
+For $d+n\ge M$ it is the zero $y_j$ of Theorem~\ref{th:main}(c), and otherwise it is the unique zero of $p$ with $|y/x_r-u_d|\le Ce_r$.
+The $y_j$ for distinct simple slots are distinct.
+\end{enumerate}
+\end{theorem}
+
+The signs alternate as for the zeros $q^{-d}$ of $E_0(u)=(u;q)_\infty$, but no positivity of the orthogonality measure is available, since the node ratio is negative.
+The proof compares $E_c$ with $(u;q)_\infty$ on circles through every half step of the lattice.
+The constants $2/5$ and $a$ are chosen so that this comparison closes by explicit inequalities (Lemma~\ref{le:signed}).
+The range of $a$ cannot be extended to $(0,1)$: for $q=c=-4/5$ the disk $\Omega_0$ contains two real zeros of $E_c$ (Proposition~\ref{pr:signedfail}).
+The Feigenbaum functions of Section~\ref{se:feig} have $q=b=g(1)=-0.3995\ldots$.
+
+For positive data the zeros of $E_c$ are positive and simple by the zero theory of the Hahn--Exton function, and $u_d$ is the $(d+1)$-st smallest zero for $d+n$ large (Proposition~\ref{pr:poslabels}).
+
+\subsection{Counting poles on circles}\label{su:countthm}
+
+The poles at the end of the row are counted by circles.
+The natural circles are those through the gaps between consecutive nodes.
+For $0\le k<r$ put
+\[
+\varrho_k=\sqrt{|x_kx_{k+1}|}\ (k\ge\kappa+1),\qquad\varrho_\kappa=\sqrt{\xi_0|x_{\kappa+1}|}\ (k=\kappa\ge1),\qquad\varrho_0=|x_1|/\sqrt\rho\ (k=\kappa=0).
+\]
+
+\begin{theorem}[Counts]\label{th:count}
+Let $J_*$ be the integer of Theorem~\ref{th:main}. Then the following hold.
+\begin{enumerate}
+\item[(a)] For all large $r$, every $n\ge0$ and every integer $J$ with $J_*\le J\le r-\kappa$, put $k=r-J$.
+Then no reciprocal pole lies on $|t|=\varrho_k$, and exactly $J$ reciprocal poles, counted with multiplicity, lie inside it.
+\item[(b)] For every fixed $J\ge J_*$ there is $r_J$ such that for $r\ge r_J$ and every $n\ge0$ exactly $J$ reciprocal poles lie in $|t|<|x_r|a^{1/2-J}$ and none on its boundary.
+\item[(c)] Suppose that $|x_i|/a^i$ tends to a positive limit.
+Then there is $k_0$ such that for all large $r$, every $n\ge0$ and every $J\ge J_*$ with $r-J\ge k_0$ the conclusion of (b) holds.
+On the grids $x_i=Aq^{i-1}$, $w_i=Wb^{i-1}$ one has $\varrho_k=|x_r|a^{1/2-J}$, taking $\rho=a$, and the conclusion of (b) holds for all large $r$ and every $J_*\le J\le r$.
+\item[(d)] Under the hypotheses of Theorem~\ref{th:signed}, parts (a)--(c) hold with $J_*$ replaced by $1$.
+\item[(e)] For all large $r$, every $n\ge0$ and every $J$ with $J_*\le J\le r-\kappa-1$, the zeros $y_j$ of Theorem~\ref{th:main}(c) at the tail slots $j\le r-J$ satisfy $|y_j/x_j-1|\le C\gamma^{J+1}\rho^{J(J+1)}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~32 of the original combined Pad\'e paper (Hexagon 2612.05210v1) gives the extrapolated-circle count at fixed shift for large fixed $J$, fixed-disk matching and a qualitative iterated-limit result for the early-tail displacement. Parts (b) and (e) give the uniform count and quantitative bound here.
+Part (c) shows that the extrapolated radius $|x_r|a^{1/2-J}$ also works for $J$ growing with $r$ when $x_i\sim Aq^i$.
+The hypothesis cannot be dropped.
+
+\begin{theorem}[The extrapolated radius]\label{th:extrap}
+Put $H_i=|x_i|/a^i$.
+\begin{enumerate}
+\item[(a)] Let $J=J(r)\to\infty$ with $k=r-J\ge\kappa+1$, fix $\varepsilon>0$, and let $N(r)$ be the number of reciprocal poles in $|t|<|x_r|a^{1/2-J}$.
+For all large $r$ and every $n\ge0$ the following hold.
+If $(1+\varepsilon)|x_{k+1}/x_k|\le\sqrt aH_r/H_k\le1-\varepsilon$, then $N(r)=J$.
+If $\sqrt aH_r/H_k\ge1+\varepsilon$, then $N(r)\ge J+1$.
+If $\sqrt aH_r/H_k\le(1-\varepsilon)|x_{k+1}/x_k|$, then $N(r)\le J-1$.
+\item[(b)] Let $q=b=1/2$, $x_i=(i+1)2^{1-i}$ and $w_i=2^{1-i}$.
+For all large even $r$ and every $n\ge0$ the disk $|t|<|x_r|a^{1/2-r/2}$ contains exactly $r/2+1$ reciprocal poles.
+\item[(c)] Let $J(r)$ be unbounded positive integers with $J(r)=o(r)$.
+There are nodes $x_i$ with $x_{i+1}/x_i\to1/2$ and $1/2\le x_{i+1}/x_i\le2^{-3/4}$, such that for $w_i=2^{1-i}$, along an infinite set of degrees $r$ and for every $n\ge0$, the disk $|t|<|x_r|a^{1/2-J(r)}$ contains exactly $J(r)+1$ reciprocal poles.
+\end{enumerate}
+\end{theorem}
+
+In (b) and (c) the actual gap circle $|t|=\varrho_{r-J}$ contains exactly $J$ reciprocal poles by Theorem~\ref{th:count}(a).
+So only the extrapolated radius fails, and the failure is caused by a slow drift of $H_i$.
+
+\subsection{The error and the resolution of a deformation}\label{su:errthm}
+
+\begin{theorem}[Strong error]\label{th:error}
+As $r\to\infty$, uniformly in $n\ge0$,
+\begin{equation}\label{eq:error}
+Q(z)\to\mathcal D(z),\qquad\frac{F(z)-P(z)/Q(z)}{z^{n+2r}h^0}\to\frac1{\mathcal D(z)^2}.
+\end{equation}
+The first limit is locally uniform in the plane.
+The second is locally uniform off the poles of $F$, with the quotient continued at $0$.
+On every compact set $K\subset\{|z|\le M'\}$ free of poles of $F$, eventually $P/Q$ has no poles on $K$ and $\sup_K|F-P/Q|\le C_K|h^0|M'^{\,n+2r}\to0$.
+Near each fixed pole of $F$ the number of poles of $P/Q$ is eventually its multiplicity.
+At every fixed nonzero regular point,
+\[
+\log|F(z)-P(z)/Q(z)|=(\log a)(r^2+nr)+o(r^2+nr).
+\]
+Moreover, for every $\delta>0$ and every sequence $\varepsilon_r\downarrow0$, on the set where
+$|zx_r|\le\varepsilon_r$ and $\inf_i|1-zx_i|\ge\delta$ one has uniformly $Q/\mathcal D\to1$ and
+$\mathcal D^2(F-P/Q)/(z^{n+2r}h^0)\to1$.
+\end{theorem}
+
+Section~\ref{se:error} proves Theorem~\ref{th:error}.
+
+For a fixed row the theorem of de Montessus de Ballore gives convergence and recovery of the poles~\cite{Montessus}.
+Theorems~\ref{th:main}--\ref{th:error} concern the opposite regime $r\to\infty$, with the row index $n$ arbitrary.
+
+Theorem~\ref{th:main} measures each displacement against $D_{rj}$.
+If the nodes carry a slowly decaying deformation, one may ask instead at which slots the approximant sees the deformation.
+This gives a second, tolerance dependent scale.
+
+\begin{theorem}[Resolution of a power deformation]\label{th:resol}
+Suppose in addition that
+\[
+x_j=Aq^j\bigl(1+\alpha j^{-\sigma}+o(j^{-\sigma})\bigr),\qquad w_j\sim Wb^jj^{-\tau},\qquad A\alpha W\ne0,\quad\sigma>0,\quad\tau\in\R .
+\]
+Fix $n$ and let $j,d=r-j\to\infty$, and let $y_j$ be the zero of Theorem~\ref{th:main}(c).
+Put $L_0=\log(1/a)$, $s_*=\sqrt{\sigma/L_0}$ and $Z_{j,r}=j^\sigma\bigl(y_j/(Aq^j)-1\bigr)$.
+In the window $d=O(\sqrt{\log j})$ one has
+\begin{equation}\label{eq:resol}
+\frac{y_j-x_j}{x_j}\sim-T_d,\qquad T_d=\frac{b^{d+1}q^{(d+1)(d+n)}}{(q;q)_\infty^2},\qquad
+Z_{j,r}=\alpha+o(1)-j^\sigma T_d(1+o(1)).
+\end{equation}
+Moreover
+\begin{align*}
+\liminf d/\sqrt{\log j}>s_*&\ \Longrightarrow\ Z_{j,r}\to\alpha,\\
+\limsup d/\sqrt{\log j}<s_*&\ \Longrightarrow\ |Z_{j,r}|\to\infty,
+\end{align*}
+and the first implication holds also beyond the window.
+The transition occurs at $\log j\sim\log r$.
+The equation $j^\sigma|T_d|=\mathrm{const}>0$ has the solution
+\[
+d=s_*\sqrt{\log j}-\tfrac12\Bigl(1+n+\frac{\log(1/|b|)}{L_0}\Bigr)+O\Bigl(\frac1{\sqrt{\log j}}\Bigr).
+\]
+Fix $\epsilon>0$ and call a slot $j\le r$ \emph{resolved} if some reciprocal pole $y$ satisfies $|j^\sigma(y/(Aq^j)-1)-\alpha|<\epsilon$.
+The number of unresolved slots among the first $r$ is $(s_*+o(1))\sqrt{\log r}$.
+\end{theorem}
+
+The fixed-shift count appeared in Theorem~27 of the original combined Pad\'e paper (Hexagon 2612.05210v1). We add the crossover formula and derive it from Theorem~\ref{th:main}.
+
+The implications refer to arbitrary sequences of pairs $(j,r)$ with the stated properties, at fixed $n$ and $\epsilon$.
+Consecutive values satisfy $T_{d+1}/T_d=bq^{2d+2+n}$, so the real crossover point does not determine the integer slot at which it occurs.
+
+\subsection{The whole table}\label{su:tablethm}
+
+The rows $[n+r-1/r]_F$ with $n\ge0$ are the entries $[m/r]_F$ with $r\le m+1$.
+We now state the results for every entry of the table.
+The first one needs no further hypothesis.
+
+\begin{corollary}[The rows and the diagonal]\label{co:rows}
+Assume the setting of Subsection~\ref{su:setting}, and put $\mathcal B=F\mathcal D$.
+Then $\mathcal B$ is entire, its zeros are the zeros of $F$ with multiplicity, and $\mathcal B$ and $\mathcal D$ have no common zero.
+Let $P/Q=[n+r-1/r]_F$ be given by the normalized pair, and let $e$ be the coefficient of $z^{n+2r}$ in $QF-P$.
+As $r\to\infty$, uniformly in $n\ge0$,
+\begin{equation}\label{eq:rowpair}
+(P,Q)\to(\mathcal B,\mathcal D),\qquad\frac{\mathcal BQ-P\mathcal D}{e\,z^{n+2r}}\to1,\qquad\frac e{h^0}\to1,
+\end{equation}
+locally uniformly in $\C$.
+Consequently $P/Q\to F$ locally uniformly in $\C$ in the chordal metric, and locally uniformly off the poles of $F$ in the ordinary metric.
+Near each zero and each pole of $F$ the approximant eventually has as many zeros, respectively poles, as its multiplicity, and on compact sets free of zeros, respectively poles, of $F$ it eventually has none.
+In particular the whole diagonal $[r/r]_F$ converges to $F$ in this sense.
+\end{corollary}
+
+The Baker--Gammel--Wills conjecture asks for a subsequence of the diagonal that converges uniformly on compact subsets of the unit disk off the poles~\cite{BGW}.
+It is false in general~\cite{Lubinsky03}, and Lubinsky asked whether its form for functions meromorphic in the plane holds~\cite[Conjecture~3.11]{Lubinsky18}.
+For the class of Subsection~\ref{su:setting} a convergent subsequence of the diagonal follows from Lubinsky's theorem on fast rational approximation~\cite{Lubinsky96}, as explained in Subsection~\ref{su:lit}.
+Theorem~\ref{th:error} gives locally uniform convergence of the whole diagonal off the poles and of every row uniformly in the shift.
+Corollary~\ref{co:rows} records the entire pair and normalized cross-product limits, the resulting chordal convergence, and the zero counts.
+The class includes functions with finitely many poles of higher order, and $F(0)$ may vanish.
+For positive nodes and weights, Markov's theorem gives the convergence of each fixed row off the ray $[1/x_1,\infty)$~\cite[Chapter~5]{BakerGM}.
+Theorem~\ref{th:sharp} below shows that the hypothesis on $F$ cannot be weakened to a prescription of the poles and principal parts.
+
+To reach the entries on and above $r=m+\ell+1$ we need information on the zeros of $F$.
+We use the following hypothesis.
+
+\begin{hypothesis}\label{hy:H}
+$F(z)=\sum_{i\ge1}w_i/(1-x_iz)$ with distinct nonzero nodes $x_i$ and nonzero weights $w_i$, where $x_{i+1}/x_i\to q$ and $w_{i+1}/w_i\to b$ with $0<|q|,|b|<1$, and $F(0)=\sum_iw_i\ne0$.
+\end{hypothesis}
+
+This is the setting of Subsection~\ref{su:setting} with empty head, together with $F(0)\ne0$.
+Define an integer $\ell\ge0$ as follows.
+Start with $\ell=0$.
+While $|b/q^\ell|<a$ and $\sum_iw_i/x_i^{\ell+1}=0$, replace $\ell$ by $\ell+1$.
+Each series tested converges absolutely by the ratio test, and the rule stops after finitely many steps (Lemma~\ref{le:shift}).
+Put
+\[
+v_i=\frac{w_i}{x_i^{\ell}},\qquad b_\ell=\frac b{q^\ell},\qquad S_j=\sum_{i<j}\frac{v_i}{x_i},\qquad S_\infty=\sum_{i\ge1}\frac{v_i}{x_i}\ \ (|b_\ell|<a).
+\]
+Then $0<|b_\ell|<1$.
+Only when $|b_\ell|=a$ do we assume
+\begin{equation*}\tag{C}\label{eq:C}
+\frac{|S_j|}{|v_j/x_j|}\to\infty .
+\end{equation*}
+In particular no condition beyond Hypothesis~\ref{hy:H} is needed unless $|b|=a^h$ for some integer $h\ge1$.
+We call the cases $|b_\ell|>a$, $|b_\ell|<a$ and $|b_\ell|=a$ the bilateral, the strict moment and the critical regime.
+In the two moment regimes put $\mathcal M_j=S_\infty$ and $\mathcal M_j=S_j$, respectively.
+
+Let $\mathcal K$ be the Taylor polynomial of degree $\ell+1$ of $1/F$ at $0$, and put
+\begin{equation}\label{eq:Fhat}
+F_\ell(z)=z^\ell F(z),\qquad\hat F(z)=\frac{1/F(z)-\mathcal K(z)}{z^{\ell+2}} .
+\end{equation}
+The function $\hat F$ is holomorphic at $0$, and its poles are the zeros of $F$.
+
+\begin{theorem}[Reciprocal partial fractions]\label{th:recip}
+Assume Hypothesis~\ref{hy:H}, and~\eqref{eq:C} if $|b_\ell|=a$.
+Put $\iota=0$ in the bilateral regime and $\iota=1$ in the moment regimes, and put $\hat b=q^2/b_\ell$ in the bilateral regime and $\hat b=b_\ell$ otherwise.
+List the zeros of $F$, with multiplicity and by nondecreasing modulus, as $1/\hat x_1,1/\hat x_2,\dots$, ties in any order.
+In the bilateral regime let $\Upsilon(t)=\sum_{h\in\mathbb Z}b_\ell^{\,h}/(1-tq^h)$, whose zero $1/b_\ell$ is simple (Lemma~\ref{le:bilateral}).
+\begin{enumerate}
+\item[(a)] There is $j_1$ such that for $j\ge j_1$ the zero $1/\hat x_j$ is simple, $|\hat x_{j+1}|<|\hat x_j|$, and with $k=j+\ell+\iota$
+\[
+\frac{x_k}{\hat x_j}\to\frac1{b_\ell}\quad(|b_\ell|>a),\qquad 1-\frac{x_k}{\hat x_j}\sim\frac{v_k}{x_k\mathcal M_k}\quad(|b_\ell|\le a).
+\]
+\item[(b)] The function $\hat F$ satisfies the hypotheses of Subsection~\ref{su:setting}, with the head formed by the zeros $1/\hat x_j$, $j<j_1$, and the tail $\sum_{j\ge j_1}\hat w_j/(1-\hat x_jz)$, where $\hat w_j=\lim_{z\to1/\hat x_j}(1-\hat x_jz)\hat F(z)$.
+The node ratio is $q$ and the weight ratio is $\hat b$, with $0<|\hat b|<1$.
+With $k=j+\ell+\iota$,
+\[
+\hat w_j\sim-\frac{x_k^2\,b_\ell^{\,3}}{v_k\,\Upsilon'(1/b_\ell)}\quad(|b_\ell|>a),\qquad\hat w_j\sim-\frac{v_k}{\mathcal M_k^2}\quad(|b_\ell|\le a).
+\]
+\item[(c)] With $\hat{\mathcal D}(z)=\prod_{j\ge1}(1-\hat x_jz)$ we have $\mathcal B=F(0)\hat{\mathcal D}$.
+\end{enumerate}
+\end{theorem}
+
+The function $F_\ell$ also belongs to the setting of Subsection~\ref{su:setting}, with nodes $x_i$, weights $v_i$ and weight ratio $b_\ell$ (Lemma~\ref{le:shift}).
+So the theorems on the rows apply to $F_\ell$ and to $\hat F$.
+The next theorem glues the two descriptions along the line $r=m+\ell+1$.
+For a pair $(P,Q)$ of type $[m/r]$ we call $m+r+1$ the contact of the type.
+
+\begin{theorem}[The whole table]\label{th:table}
+Assume Hypothesis~\ref{hy:H}, and~\eqref{eq:C} if $|b_\ell|=a$.
+Let $P/Q=[m/r]_F$, and let $h_{m,r}$ be the coefficient of $z^{m+r+1}$ in $QF-P$.
+As $\min(m,r)\to\infty$, with no restriction on the ratio $m/r$, the following hold.
+\begin{enumerate}
+\item[(a)] Eventually the normalized pair exists and is unique, $P$ and $Q$ are coprime, $\deg P=m$, $\deg Q=r$, and $h_{m,r}\ne0$.
+\item[(b)] Locally uniformly in $\C$,
+\[
+(P,Q)\to(\mathcal B,\mathcal D),\qquad\frac{\mathcal BQ-P\mathcal D}{h_{m,r}\,z^{m+r+1}}\to1 .
+\]
+\item[(c)] $P/Q\to F$ locally uniformly in $\C$ in the chordal metric, and locally uniformly off the poles in the ordinary metric.
+Near each zero and each pole of $F$ the approximant eventually has as many zeros, respectively poles, as its multiplicity, and on compact sets free of zeros, respectively poles, of $F$ it eventually has none.
+Locally uniformly off the poles of $F$, including at the zeros of $F$ and with the quotient continued at $0$,
+\[
+\frac{F-P/Q}{h_{m,r}\,z^{m+r+1}}\to\frac1{\mathcal D^2} .
+\]
+\item[(d)] $\log|h_{m,r}|=mr\log a+o(mr)$, and at every fixed regular point $z\ne0$ of $F$,
+\[
+\log\bigl|F(z)-P(z)/Q(z)\bigr|=mr\log a+o(mr).
+\]
+\end{enumerate}
+\end{theorem}
+
+For P\'olya frequency series in Hypothesis~\ref{hy:H}, the normalized pair limit in (b) is due to Arms and Edrei~\cite{ArmsEdrei}, as stated by Saff~\cite[Theorem~3.3]{SaffConvergence}. The pair limit gives the quotient convergence and zero and pole counts in (c). For positive nodes and weights, Edrei~\cite{Edrei75RMJ} studied the complete Pad\'e tables of series of simple fractions, and we claim no novelty for the convergence itself in that case. The exact contact, the normalized error law and the individual labels are whole-table extensions.
+Theorems~\ref{th:main} and~\ref{th:error} give the row-sector laws that Theorem~\ref{th:table} extends across the whole table. For complex or signed data, we found no earlier statement of locally uniform convergence for the entries with $r>m+1$ in the present class.
+
+The poles of the approximants below the line $r=m+\ell+1$ and their zeros above it are described individually by the theorems on the rows.
+For the function $\hat F$ we use its slots $\hat x_j$, with the head of Theorem~\ref{th:recip}(b).
+
+\begin{theorem}[Moving poles and zeros]\label{th:tablepoles}
+Assume Hypothesis~\ref{hy:H}, and~\eqref{eq:C} if $|b_\ell|=a$.
+Let $P/Q=[m/r]_F$ with $\min(m,r)$ large.
+\begin{enumerate}
+\item[(a)] Let $r-m\le\ell+1$ and $n=m+\ell+1-r$.
+Then $t^rQ(1/t)$ is the reversed denominator $p$ of the row entry $[n+r-1/r]_{F_\ell}$.
+Hence the conclusions of Theorems~\ref{th:main} and~\ref{th:count} hold for $p:=t^rQ(1/t)$, with the data $(x_i,v_i)$ of $F_\ell$, weight ratio $b_\ell$ and $c=b_\ell q^n$, and the zeros of $p$ are the reciprocals of the poles of $[m/r]_F$.
+Theorem~\ref{th:signed} applies when its signed hypotheses hold for the corresponding node and weight ratios.
+In particular, for every slot $j\le r$ with $r-j+n\ge M$ there is exactly one pole $1/y_j$ with $|y_j/x_j-1|<\eta$, and $(1-y_j/x_j)/D_{rj}=K_{r-j}(c)+O(e_r)$, where $D_{rj}$ and $e_r$ are computed from $(x_i,v_i)$.
+\item[(b)] Let $r-m\ge\ell+1$ and $n=r-m-\ell-1$.
+Then $t^mP(1/t)/F(0)$ is the reversed denominator $p$ of the row entry $[n+m-1/m]_{\hat F}$.
+Hence the conclusions of Theorems~\ref{th:main} and~\ref{th:count} hold for $p:=t^mP(1/t)/F(0)$, with the slots $(\hat x_j,\hat w_j)$ of Theorem~\ref{th:recip}(b), weight ratio $\hat b$ and $c=\hat bq^n$, and the zeros of $p$ are the reciprocals of the zeros of $[m/r]_F$.
+Theorem~\ref{th:signed} applies when its signed hypotheses hold for the corresponding node and weight ratios.
+In particular, for every simple slot $j\le m$ with $m-j+n\ge M$ there is exactly one zero $1/y_j$ with $|y_j/\hat x_j-1|<\eta$, and $(1-y_j/\hat x_j)/D_{mj}=K_{m-j}(c)+O(e_m)$, where $D_{mj}$ and $e_m$ are computed from the slots of $\hat F$.
+\item[(c)] If $r-m=\ell+1$, then (a) and (b) both hold for the same approximant, with $n=0$.
+\item[(d)] If $r\le m+1$, then $[m/r]_F$ is the row entry $[n+r-1/r]_F$ with $n=m+1-r$, and the conclusions of Theorems~\ref{th:main} and~\ref{th:count} also hold for $p:=t^rQ(1/t)$ with the data $(x_i,w_i)$ of $F$, weight ratio $b$ and $c=bq^n$.
+Theorem~\ref{th:signed} applies when its signed hypotheses hold for the corresponding node and weight ratios.
+\item[(e)] Let $r-m>\ell+1$, put $n=r-m-\ell-1$, and suppose that $m\to\infty$ and $n\to\infty$, with no restriction on $m/n$.
+Put $f=F(0)$, $\beta=b_\ell$, $\bar m=m+\ell+1$, $k=\bar m+\iota$, $N=m+r+1$, $h_{m,r}=[z^N](QF-P)$, $R=\hat x_{m+1}$ and $t=Rz$, let $\zeta_i=1/x_i$, and let $\hat D_s(z)=\prod_{i\le s}(1-\hat x_iz)$, the product over slots of $\hat F$.
+Fix $\vartheta_0$ with $\max(a,|\beta|)<\vartheta_0<1$.
+Eventually $Q$ has no zero on $|t|=\vartheta_0$ and exactly $\bar m$ zeros in $|t|<\vartheta_0$, counted with multiplicity.
+For every sufficiently small $\epsilon>0$, eventually each disk $|z/\zeta_i-1|<\epsilon$ with $i\le\bar m$ contains exactly one of them, $z_i'$, and it is simple.
+Uniformly in $i\le\bar m$,
+\begin{equation}\label{eq:innerdisp}
+z_i'-\zeta_i=-\frac{h_{m,r}\,\zeta_i^N}{\mathcal B(\zeta_i)\,\mathcal D'(\zeta_i)}\cdot\frac{\hat{\mathcal D}(\zeta_i)^2}{\hat D_m(\zeta_i)\,\hat D_{m+1}(\zeta_i)}\,\bigl(1+o(1)\bigr).
+\end{equation}
+The other $n$ zeros of $Q$ are described by explicit profiles.
+Put $\mathcal H(t)=(q;q)_\infty^2/(q/t;q)_\infty^2$.
+In the bilateral regime fix $\vartheta_1$ with $1<\vartheta_1<\min(1/a,|\beta|/a)$, and put
+\[
+\Theta(t)=\frac{1-t}{(t/\beta)\,\Upsilon(t/\beta)}-\mathcal Z_\infty\,t^{n+1}\mathcal H(t),\qquad\mathcal Z_\infty=-\frac{\beta^2}{\Upsilon'(1/\beta)} .
+\]
+Eventually $\Theta$ has exactly $n+1$ zeros in $\vartheta_0<|t|<\vartheta_1$, counted with multiplicity, among them $t=1$, and all of them satisfy $\log|t|=O(1/n)$.
+In the moment regimes put $p_m=R/x_k$ and
+\[
+\Theta^*(t)=t-p_m-(1-p_m)\,t^{n+1}\mathcal H(t).
+\]
+Eventually $1-p_m\ne0$, and $\Theta^*$ has exactly $n+1$ zeros in $|t|>\vartheta_0$, counted with multiplicity, among them $t=1$.
+In either case remove one occurrence of $1$ from the list of these zeros.
+The remaining $n$ labels $t_\nu$ can be matched bijectively, with multiplicity, to the zeros $z'$ of $Q$ in $|t|>\vartheta_0$ so that, uniformly,
+\[
+z'=R^{-1}\,t_\nu\,\bigl(1+o(1/n)\bigr).
+\]
+\item[(f)] Let $r-m<\ell+1$, put $n=m+\ell+1-r$, and suppose that $r\to\infty$ and $n\to\infty$, with no restriction on $r/n$.
+Put $\bar r=r-\ell-\iota$ and $\check R=x_{r+1}$, keep $f$, $\beta$, $N$, $h_{m,r}$, $\zeta_i$ and $\hat D_s$ as in (e), and let $\hat\zeta_j=1/\hat x_j$ be the zeros of $F$, listed as in Theorem~\ref{th:recip}.
+In the bilateral regime fix $\vartheta_0$ and $\vartheta_1$ with $a/|\beta|<\vartheta_0<1<\vartheta_1<1/|\beta|$.
+In the moment regimes fix them with $a<\vartheta_0<1<\vartheta_1<1/a$.
+Eventually $P$ has no zero on $|\check Rz|=\vartheta_0$ and exactly $\bar r$ zeros in $|\check Rz|<\vartheta_0$, counted with multiplicity.
+These zeros lie near the zeros $\hat\zeta_j$, $j\le\bar r$, of $F$.
+For every sufficiently small $\epsilon>0$, eventually each disk $|z/\hat\zeta-1|<\epsilon$ about a distinct zero $\hat\zeta$ of $F$ with $|\check R\hat\zeta|<\vartheta_0$ contains exactly as many of them as the multiplicity of $\hat\zeta$.
+If $\hat\zeta_j$ is simple, let $z_j'$ be the zero of $P$ in its disk.
+Uniformly in the indices $j\le\bar r$ of simple zeros,
+\begin{equation}\label{eq:belowdisp}
+z_j'-\hat\zeta_j=\frac{h_{m,r}\,\hat\zeta_j^{\,N}}{\mathcal D_{r+1}(\hat\zeta_j)\,(F\mathcal D_r)'(\hat\zeta_j)}\,\bigl(1+o(1)\bigr).
+\end{equation}
+The other $m-\bar r$ zeros of $P$ are described by explicit profiles.
+In the bilateral regime put
+\[
+\check\Theta(t)=(1-t)\,t\,\Upsilon(t)-t^{n+1}\mathcal H(t).
+\]
+Eventually $\check\Theta$ has exactly $n$ zeros in $\vartheta_0<|t|<\vartheta_1$, counted with multiplicity, among them $t=1$, and all of them satisfy $\log|t|=O(1/n)$.
+In the moment regimes put $\check p=\check R\hat\zeta_{\bar r+1}$ and
+\[
+\check\Theta^*(t)=t-\check p-(1-\check p)\,t^{n+1}\mathcal H(t).
+\]
+Eventually $1-\check p\ne0$, and $\check\Theta^*$ has exactly $n+1$ zeros in $|t|>\vartheta_0$, counted with multiplicity, among them $t=1$.
+In either case remove one occurrence of $1$ from the list of these zeros.
+The remaining $m-\bar r$ labels $t_\nu$ can be matched bijectively, with multiplicity, to the zeros $z'$ of $P$ in $|\check Rz|>\vartheta_0$ so that, uniformly,
+\[
+z'=\check R^{-1}\,t_\nu\,\bigl(1+o(1/n)\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+In (a) and (b) the integers $M$, $J_*$, the number $\eta$ and the constants are those of Theorem~\ref{th:main} for $F_\ell$ and for $\hat F$, respectively.
+The error $e_m$ in (b) is computed from the reciprocal grid, and Proposition~\ref{pr:recipdrift} bounds it in terms of the data of $F$.
+Part (e) labels all poles of the entries above the line when $m$ and $r-m-\ell-1$ both tend to infinity: $\bar m$ inner poles near the poles of $F$, with the displacement~\eqref{eq:innerdisp}, and $n$ outer poles near the zeros of an explicit profile.
+The profiles use only the data of $F$ and the first unsampled reciprocal node $R$, and the extra factor in~\eqref{eq:innerdisp} keeps the unsampled reciprocal tail at moving indices.
+At a fixed index $i$ this factor tends to one, in agreement with Proposition~\ref{pr:fixedpole}.
+In the moment regimes $1-p_m$ is asymptotic to $\mathcal Z_m=\mathcal M_k\hat w_{m+1}/R$ and may be exponentially small in $m$, and the outer poles need not stay in a bounded $t$-disk.
+Part (f) is the mirror statement for the zeros of the entries below the line, when $r$ and $m+\ell+1-r$ both tend to infinity.
+There are $\bar r$ inner zeros near the zeros of $F$, with the displacement~\eqref{eq:belowdisp}, and $m-\bar r$ outer zeros near the zeros of an explicit profile.
+The outer count is $n-1$ in the bilateral regime and $n$ in the moment regimes.
+In the moment regimes the zero $\hat\zeta_{\bar r+1}$ of $F$ is close to the pole $1/x_{r+1}$, and $1-\check p\sim v_{r+1}/(x_{r+1}\mathcal M_{r+1})$ may be exponentially small in $r$, so again the outer zeros need not stay in a bounded $t$-disk.
+At a fixed index $j$ the factors $\mathcal D_{r+1}(\hat\zeta_j)$ and $(F\mathcal D_r)'(\hat\zeta_j)$ tend to $\mathcal D(\hat\zeta_j)$ and $\mathcal B'(\hat\zeta_j)$, and~\eqref{eq:belowdisp} agrees with the displacement $h_{m,r}\hat\zeta_j^{\,N}/(\mathcal D(\hat\zeta_j)\mathcal B'(\hat\zeta_j))$ given by the normalized cross product of Theorem~\ref{th:table}(b) at a simple zero.
+
+The sum of the residues of the nearby approximant poles converges to the residue at a fixed pole.
+For a simple pole the error coefficient gives the displacement.
+
+\begin{proposition}[Fixed poles]\label{pr:fixedpole}
+Let $F$ be as in Corollary~\ref{co:rows} or as in Theorem~\ref{th:table}.
+Along the rows of Corollary~\ref{co:rows}, put $N=n+2r$ and $h=e$, and along the entries of Theorem~\ref{th:table}, put $N=m+r+1$ and $h=h_{m,r}$.
+Let $\zeta$ be a pole of $F$ of order $\mu$, and let $B$ be a closed disk about $\zeta$ containing no other pole.
+\begin{enumerate}
+\item[(a)] Eventually $P/Q$ has exactly $\mu$ poles in $B$, counted with multiplicity, and the sum of its residues at them tends to $\operatorname{Res}_{z=\zeta}F$.
+\item[(b)] If $\mu=1$, the pole $y$ of $P/Q$ in $B$ satisfies
+\[
+y-\zeta\sim-\frac{h\,\zeta^N}{\mathcal B(\zeta)\,\mathcal D'(\zeta)} .
+\]
+\end{enumerate}
+\end{proposition}
+
+Finally the hypothesis that $F$ is a sum of its principal parts cannot be replaced by a prescription of the poles and principal parts.
+
+In the next theorem $[n/n]_{F+E}$ is the rational function defined by any Pad\'e pair of type $[n/n]$, with common factors cancelled, as in Subsection~\ref{su:padeprelim}.
+Its denominator may vanish at $0$, and we call these functions the reduced diagonal approximants.
+
+\begin{theorem}[Entire summands]\label{th:sharp}
+Let $F(z)=\sum_{i\ge1}2^{1-i}/(1-2^{1-i}z)$, put $\Omega=\C\setminus\{2^j:j\ge0\}$, and for an entire function $E$ write $M(r,E)=\max_{|z|=r}|E(z)|$.
+\begin{enumerate}
+\item[(a)] There is an entire function $E$ with the following property.
+For infinitely many $N$ the approximant $[N/N]_{F+E}$ is given by a coprime normalized pair with both degrees equal to $N$ and with contact of exact order $2N+1$, and it has a pole at $-1$.
+In particular the diagonal of $F+E$ does not converge at $-1$ in the chordal metric, although $F+E$ is holomorphic there and has the same poles and principal parts as $F$.
+\item[(b)] There is an absolute constant $c>0$ with the following property.
+Let $E$ be entire.
+If the reduced diagonal approximants $[n/n]_{F+E}$ have no subsequence converging to $F+E$ uniformly on every compact subset of $\Omega$, then $E$ is nonconstant and
+\[
+\log\log M(r,E)\ge c\log r\,\log\log r
+\]
+for all sufficiently large $r$.
+In particular a convergent subsequence exists for every constant summand and for every nonconstant entire summand satisfying
+\[
+\liminf_{r\to\infty}\frac{\log\log M(r,E)}{\log r\,\log\log r}=0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{co:entire-finite-order}
+For every entire $E$ of finite order, the reduced diagonal approximants to $F+E$ have a subsequence converging to $F+E$ uniformly on compact subsets of $\Omega$.
+This conclusion also holds for the infinite-order entire function
+\[
+E(z)=\sum_{n=1}^{\infty}\exp\Bigl(-\frac{n\log(n+16)}{\sqrt{\log\log(n+16)}}\Bigr)z^n,
+\]
+for which $\log\log M(r,E)\asymp\log r\sqrt{\log\log r}$ as $r\to\infty$.
+\end{corollary}
+
+The function $F$ of Theorem~\ref{th:sharp} is the function of Proposition~\ref{pr:positive}.
+By Corollary~\ref{co:rows} its own diagonal converges locally uniformly in the chordal metric on $\C$.
+Part (a) concerns the whole diagonal of $F+E$.
+Part (b) concerns subsequences.
+This is the question of~\cite[Conjecture~3.11]{Lubinsky18} for functions meromorphic in the plane, here with the poles and principal parts of $F$ prescribed.
+Lubinsky's theorem~\cite{Lubinsky96} gives a convergent subsequence whenever the best rational errors of $F+E$ on a small disk satisfy $\limsup E_{nn}(\rho)^{1/n^2}<1$.
+This holds when $E$ itself satisfies the same condition, since $F$ does (Subsection~\ref{su:lit}).
+Part (b) uses no information on rational approximation.
+For $E$ alone, without the poles of $F$, only the patchwork form is known for finite order~\cite{LubinskyPatchwork}.
+It compares the errors of the diagonal pairs across many radii, and it is proved in Subsection~\ref{su:entire-proof}.
+For nonconstant polynomial summands the whole diagonal converges (Proposition~\ref{pr:polyadd}), and Proposition~\ref{pr:entire-support-gaps} gives a convergent subsequence for entire summands with lacunary Taylor support, with no growth restriction.
+Whether a convergent subsequence exists for every entire $E$ remains open (Section~\ref{se:open}).
+
+The applications are stated in Section~\ref{se:examples} for the Lambert-series $q$-logarithm and for quotients of infinite $q$-products, and in Section~\ref{se:feig} for the Feigenbaum resolvent.

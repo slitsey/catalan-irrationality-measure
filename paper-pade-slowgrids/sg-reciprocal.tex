@@ -1,0 +1,327 @@
+\section{The reciprocal grid}\label{se:reciprocal}
+
+On the grid $x_j=1/j$ the moving edge can be computed explicitly.
+The reason is that the reciprocal map turns the physical problem into a problem on the uniform lattice of sites with a logarithmic field.
+This section carries out the computation.
+It gives the Airy law at the unperturbed edge with an absolute correction $\chi$, and it shows how a sublinear tilt of the weights moves the edge.
+
+\subsection{The site problem}\label{su:site}
+
+Let $a,b,\lambda$ be the constants~\eqref{eq:airyconst} and $V(u)=\beta u+2\log u$.
+Fix a complex neighborhood $\Omega_0$ of $[a/2,2b]$ in the right half-plane.
+For a function $W$ that is real on the real axis and analytic on $\Omega_0$, consider the \emph{site equations} for $a'<b'$ near $(a,b)$,
+\begin{equation}\label{eq:site}
+\int_0^{a'}\frac{v^k\,dv}{\Upsilon(v)}+\frac1{2\pi}\int_{a'}^{b'}\frac{v^kW'(v)}{r(v)}\,dv=\mathbf 1_{k=1},\qquad k=0,1,
+\end{equation}
+with $r$ and $\Upsilon$ formed with $(a',b')$ as in Subsection~\ref{su:moving}.
+These are the edge equations~\eqref{eq:edge} for the identity coordinate, with continuous fill from $0$ and field $W$.
+
+\begin{lemma}\label{le:site}
+\begin{enumerate}
+\item For $W=V$ the unique solution near $(a,b)$ is $(a,b)$, and the associated measure is $\rho(u)\,du$ of Proposition~\ref{a:pr:eq}.
+\item There is $\epsilon_1>0$ such that for $\sup_{\Omega_0}|W-V|<\epsilon_1$ the site equations have a unique solution $(a[W],b[W])$ near $(a,b)$, depending analytically on $W$.
+The associated measure has density one on $(0,a[W])$ and a band density in $(0,1)$ on $(a[W],b[W])$ with square-root ends.
+Its slope $\lambda[W]$, defined as in Proposition~\ref{pr:moving}(2), depends analytically on $W$, and $\lambda[V]=\lambda$.
+\item The derivative of $a[W]$ at $W=V$ in a direction $W_1$ is
+\begin{equation}\label{eq:response}
+\dot a[W_1]=\frac1{\pi\lambda^{3/2}\sqrt{b-a}}\int_a^bW_1'(v)\sqrt{\frac{b-v}{v-a}}\,dv=-\frac{\sqrt{b-a}}{\lambda^{3/2}}\,\theta[W_1],
+\end{equation}
+where $\theta[W_1]=-\frac1{2\pi}\int_a^b\frac{W_1(v)-W_1(a)}{(v-a)\sqrt{(v-a)(b-v)}}\,dv$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1) and~(2) follow as in the proof of Proposition~\ref{pr:moving}, with the identity coordinate and a bounded filled set.
+Part~(1) uses the explicit measure of Proposition~\ref{a:pr:eq}, whose band relation $2\Re g_0-V=\ell_0$ gives $G_++G_-=V'$ on $(a,b)$.
+The edge expansions of Lemma~\ref{le:ends} hold with $U'=1$, and $L_a(a)>0>L_b(b)$ by the square-root behavior in Proposition~\ref{a:pr:eq}.
+The left side of~\eqref{eq:site} is affine in $W$ for fixed $(a',b')$, so the implicit function theorem gives analytic dependence.
+
+For~(3) let $W_\epsilon=V+\epsilon W_1$, let $G_\epsilon$ be the Cauchy transform of the associated probability measure, and let $\dot G$ be its derivative at $\epsilon=0$.
+The total mass is one for all $\epsilon$ and the supports are uniformly bounded, so $\dot G=O(z^{-2})$.
+On $(0,a)$ the jump of $G_\epsilon$ is $-2\pi i$, so $\dot G$ has no jump there.
+On the band $G_{\epsilon,+}+G_{\epsilon,-}=W_\epsilon'$, so $\dot G_++\dot G_-=W_1'$.
+Hence $\Upsilon\dot G$ has the jump $\Upsilon_+(\dot G_++\dot G_-)=irW_1'$ on the band and no other jump.
+By Lemma~\ref{le:ends}, near $a$,
+\[
+\Upsilon\dot G=\tfrac12\Upsilon W_1'+\Upsilon\dot\Upsilon L_a+\Upsilon^2\dot L_a,\qquad \Upsilon\dot\Upsilon=-\tfrac12\dot a(z-b)-\tfrac12\dot b(z-a),
+\]
+which is bounded, and similarly near $b$.
+Since $\Upsilon\dot G=O(1/z)$, the Plemelj formula gives
+\[
+\Upsilon(z)\dot G(z)=\frac1{2\pi}\int_a^b\frac{r(v)W_1'(v)}{v-z}\,dv .
+\]
+Letting $z\to a$ gives $\frac12\dot a(b-a)L_a(a)=\frac1{2\pi}\int_a^bW_1'(v)\sqrt{(b-v)/(v-a)}\,dv$.
+By Lemma~\ref{le:ends}, $\lambda^{3/2}=\sqrt{b-a}\,L_a(a)$, which gives the first formula.
+For the second put $\varsigma(v)=\sqrt{(b-v)/(v-a)}$, so that $\varsigma'(v)=-(b-a)/(2(v-a)r(v))$.
+Integration by parts against $W_1-W_1(a)$, whose boundary terms vanish at both ends, gives $\int_a^bW_1'\varsigma\,dv=-\pi(b-a)\theta[W_1]$.
+\end{proof}
+
+For example $W_1(v)=v$ gives $\dot a[v]=\sqrt{b-a}/(2\lambda^{3/2})$, and $W_1(v)=v^q$ with $0<q<1$ gives $\dot a[v^q]>0$.
+A constant $W_1$ gives zero.
+
+\subsection{The edge of the reciprocal grid}\label{su:recedge}
+
+Let $x_j=1/j$ and $w_j=\exp(-\beta j-\tau j^q)$ with $\beta>0$, $\tau\in\R$ and $0<q<1$, including the case $\tau=0$.
+Put $\kappa=1/(2N)$ and $\vartheta_N=\tau N^{q-1}$.
+With $X(t)=1/t$ and $w(t)=\exp(-\beta t-\tau t^q)$ the data are analytic, and
+\[
+Z_N(u)=-\frac1{u+\kappa},\qquad V_N(u)=\beta u+\vartheta_N(u+\kappa)^q+\frac nN\log(u+\kappa)+\mathrm{const}.
+\]
+The site coordinate of a reciprocal pole $y$ is $t=1/y$, the position of the pole $1/y$ of the approximant, so the sites are the integers.
+For small real $\vartheta$ let $a(\vartheta)=a[V+\vartheta v^q]$ and $\lambda(\vartheta)=\lambda[V+\vartheta v^q]$, analytic in $\vartheta$ with $a(0)=a$ and $\lambda(0)=\lambda$.
+Define
+\begin{equation}\label{a:eq:chi}
+H_\infty(x)=(1-n)\log x-\frac1x-\frac\beta2,\qquad
+d_*=-\frac1{2\pi}\int_a^b\frac{H_\infty(x)-H_\infty(a)}{(x-a)\sqrt{(x-a)(b-x)}}\,dx,
+\end{equation}
+\begin{equation}\label{a:eq:chi2}
+\eta_*=\frac{1+(b-a)d_*}{\sqrt{(b-a)\lambda}},\qquad \chi=\frac12+\frac{\eta_*}{\lambda}.
+\end{equation}
+
+\begin{lemma}\label{le:recedge}
+In this setting
+\[
+Na_N=Na(\vartheta_N)+\dot a[W]+O(|\vartheta_N|+N^{-1}),\qquad \lambda_N=\lambda(\vartheta_N)+O(N^{-1}),
+\]
+with $W(v)=n\log v+1/v$, and
+\[
+\frac{d_N(a_N)}{\lambda_N}+\dot a[W]=\frac{\eta_*}{\lambda}+O(|\vartheta_N|+N^{-1}).
+\]
+Consequently $C_N+d_N(a_N)/\lambda_N=Na(\vartheta_N)+\chi+O(|\vartheta_N|+N^{-1})$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to the site problem.}
+Let $K(x)=x^k/\Upsilon(x)$.
+In the edge equations~\eqref{eq:edge} the head sum $\frac1N\sum_{j\le m}K(z_j)$ is a midpoint sum of $v\mapsto K(Z_N(v))$ over the cells $[(j-1)/N,j/N]$.
+This function is a smooth function of $1/Z_N(v)=-(v+\kappa)$, with derivatives in $v$ and in $(A,D)$ bounded uniformly in $N$, because $K$ is smooth in $1/x$ near $1/x=0$.
+The kernel of $L_A$ extends in the same way, since it is $1/[\Upsilon(x)(z-x)]$ with $z$ on the fixed local disk separated from the head.
+So replacing the head by the continuous fill $(Z_N)_\#(\mathbf 1_{[0,c_N]}du)$ changes the equations by $O(N^{-2})$ in $C^1$.
+The same midpoint estimate applies to the contribution of the replaced head to $L_A(z)$ on a smaller disk about $A$, since its kernel is $1/(\Upsilon(x)(z-x))$ and the disk is separated from the replaced segment.
+Uniform implicit inversion gives the same order for the endpoint errors, and the formula for $\lambda_N^{3/2}$ in Lemma~\ref{le:ends} gives that order for the slope.
+The modified equations describe, by the argument of Proposition~\ref{pr:moving} with a bounded filled set, a probability measure $\mu^{\mathrm{eq}}$ on the line whose pull-back $\nu$ to the site variable has density one on $(0,a')$ and a band on $(a',b')$, with $2\int\log|Z_N(u)-Z_N(v)|\,d\nu(v)-V_N(u)$ constant on the band.
+The identity
+\[
+\log|Z_N(u)-Z_N(v)|=\log|u-v|-\log(u+\kappa)-\log(v+\kappa)
+\]
+and $\nu(\R)=1$ show that this is the band relation of the site problem with field $V_N^\natural(u)=V_N(u)+2\log(u+\kappa)$.
+Conversely, a solution of the site problem gives a solution of the modified edge equations.
+Both systems have uniformly invertible derivatives at the base point, so $a_N$, $b_N$ and $\lambda_N$ equal $a[V_N^\natural]$, $b[V_N^\natural]$ and $\lambda[V_N^\natural]$ up to $O(N^{-2})$.
+
+\emph{Expansion of the field.}
+Up to a constant the exact site field is $V_N^\natural(u)=\beta u+(2+n/N)\log(u+\kappa)+\vartheta_N(u+\kappa)^q$.
+On $\Omega_0$,
+\[
+V_N^\natural(u)=V(u)+\vartheta_Nu^q+\frac{W(u)}N+O\bigl(N^{-2}+|\vartheta_N|N^{-1}\bigr)+\mathrm{const},
+\]
+since $2\log(u+\kappa)=2\log u+1/(Nu)+O(N^{-2})$, $\frac nN\log(u+\kappa)=\frac nN\log u+O(N^{-2})$ and $\vartheta_N(u+\kappa)^q=\vartheta_Nu^q+O(|\vartheta_N|/N)$.
+By the analytic dependence in Lemma~\ref{le:site}(2), $a[V_N^\natural]=a(\vartheta_N)+N^{-1}\dot a[W]+O(N^{-2}+|\vartheta_N|N^{-1})$, where the response at $V+\vartheta_Nv^q$ differs from $\dot a[W]$ by $O(|\vartheta_N|)$.
+The $O(N^{-2})$ endpoint comparison in site coordinates becomes $O(N^{-1})$ in $Na_N$.
+This gives the first two claims.
+
+\emph{The correction.}
+Here $U_N(z)=-1/z-\kappa$ and $U_N'(z)=z^{-2}$.
+The right side of~\eqref{eq:DN} is a smooth function of $a_N+\kappa$, $b_N+\kappa$ and $\lambda_N$, which equal $a$, $b$ and $\lambda$ up to $O(|\vartheta_N|+N^{-1})$.
+So it suffices to evaluate it for $Z(u)=-1/u$ at $(a,b,\lambda)$.
+Write $L=b-a$ and $\theta[\cdot]$ as in Lemma~\ref{le:site}(3).
+Under $x=-1/v$ we have $dx=dv/v^2$, $x-A=(v-a)/(av)$ and $\sqrt{(x-A)(D-x)}=r(v)/(v\sqrt{ab})$, where $A=-1/a$, $D=-1/b$ and $r(v)=\sqrt{(v-a)(b-v)}$.
+Also $\log U'(x)=2\log v$.
+Hence $\theta_N\to2a\sqrt{ab}\,\theta[\log]$, $D-A=L/(ab)$ and $\lambda/Z'(a)=a^2\lambda$, so that
+\[
+\frac{d_N(a_N)}{\lambda_N}=\frac{\sqrt{b/a}+2L\theta[\log]}{\sqrt L\,\lambda^{3/2}}+O(|\vartheta_N|+N^{-1}).
+\]
+By~\eqref{eq:response}, $\dot a[W]=-\sqrt L\,\theta[W]/\lambda^{3/2}$.
+Moreover~\eqref{eq:response} with $W_1=\log$ and~\eqref{a:eq:arcmoments} give
+\[
+-\pi L\,\theta[\log]=\int_a^b\frac{b-v}{v\,r(v)}\,dv=\pi\Bigl(\sqrt{\frac ba}-1\Bigr),
+\]
+so $\sqrt{b/a}+L\theta[\log]=1$.
+Therefore
+\[
+\frac{d_N(a_N)}{\lambda_N}+\dot a[W]=\frac{1+L\bigl(\theta[\log]-\theta[W]\bigr)}{\sqrt L\,\lambda^{3/2}}+O(|\vartheta_N|+N^{-1}).
+\]
+Since $\log-W=H_\infty$ up to a constant, $\theta[\log]-\theta[W]=\theta[H_\infty]=d_*$, and the right side is $\eta_*/\lambda$.
+The last claim follows from $C_N=Na_N+\frac12$.
+\end{proof}
+
+The Jacobian $U_N'$ in~\eqref{eq:DN} contributes the term $2L\theta[\log]$, which is not zero.
+Without it the absolute position of the crossings would be wrong by a bounded number of sites.
+
+\subsection{The Airy vacancy law}\label{su:airy}
+
+Take $\tau=0$, so $w_j=e^{-\beta j}$.
+For instance $\beta=\log2$ gives $w_j=2^{-j}$.
+We write $t$ for the variable of $Q$, so that a pole of the approximant is a zero of $Q(t)$ and the sites $1/x_j=j$ are the integers.
+Put $\tilde s_t=(t-Na)/N^{1/3}$.
+
+\begin{theorem}[Airy vacancy law]\label{th:airy}
+The equilibrium density of Theorem~\ref{th:T} for $x_j=1/j$ and $\log w_j=-\beta j+o(j)$ equals one on $(0,a)$ and zero on $(b,\infty)$, and on the only band $(a,b)$ it is
+\[
+\rho(x)=\int_x^b\frac{\sqrt{ab}\,dv}{\pi v^2\sqrt{(v-a)(b-v)}}.
+\]
+In particular $1-\rho(x)\sim\lambda^{3/2}\sqrt{x-a}/\pi$ as $x\downarrow a$.
+Let $w_j=e^{-\beta j}$ and fix a compact interval $I\subset\R$.
+For large $N$ there is a real analytic function $\Omega_N$ without zeros on $\{t:\tilde s_t\in I\}$ such that
+\begin{equation}\label{a:eq:main}
+\Omega_N(t)Q(t)=\cos(\pi t)\,\mathsf A_N(\tilde s_t)-\sin(\pi t)\,\mathsf B_N(\tilde s_t),\qquad
+(\mathsf A_N,\mathsf B_N)(s)=(\Ai,\Bi)(-\lambda s)+O(N^{-1/3}),
+\end{equation}
+uniformly on $I$ with derivatives of every fixed order.
+The function $\tilde\delta_N=\pi^{-1}\arg(\mathsf B_N+i\mathsf A_N)$ can be chosen continuous on $I$ with
+\begin{equation}\label{a:eq:shiftrec}
+\tilde\delta_N(s)=\delta_\lambda(s-\chi N^{-1/3})+O(N^{-2/3})
+\end{equation}
+in $C^1(I)$, and the zeros of $Q$ with $\tilde s_t\in I$ are exactly the solutions of $t-\tilde\delta_N(\tilde s_t)\in\Z$.
+The $k$-th zero of $Q$ in increasing order satisfies $t_k=k+\delta_\lambda(\tilde s_k)+O(N^{-1/3})$ uniformly on each compact subinterval of the interior of $I$.
+Moreover the following hold.
+\begin{enumerate}
+\item[(i)] (Missing intervals.)
+Fix $c\in\R$, take the phase on a compact interval $I'$ containing $I$ in its interior, and let $\delta_\lambda(s_0)=h+c$ with $h\in\Z$ and $s_0$ in the interior of $I'$.
+The equation $\tilde\delta_N(\tilde s_t)=h+c$ has a unique solution $T_{h,c,N}$ near $Na+N^{1/3}s_0$, and
+\[
+T_{h,c,N}=Na+N^{1/3}s_0+\chi+O(N^{-1/3}).
+\]
+For $\tilde s_j\in I$, $[j+c,j+1+c)$ contains no zero of $Q$ exactly when $j=\lceil T_{h,c,N}-c\rceil-1$ for some such crossing.
+For $c=0$ the numbers $s_0$ are $\alpha_h/\lambda$, and for $c=-\frac12$ they are $\alpha'_h/\lambda$, $h\ge1$.
+The point measure with an atom at $\tilde s_j$ for each empty interval $[j,j+1)$ converges vaguely on $\R$ to $\sum_{h\ge1}\delta_{\alpha_h/\lambda}$, and for the intervals $[j-\frac12,j+\frac12)$ the limit is $\sum_{h\ge1}\delta_{\alpha'_h/\lambda}$.
+\item[(ii)] (Resolution.)
+Uniformly for $\tilde s_j$ in each compact subinterval of the interior of $I$,
+\[
+\min_{Q(t)=0}|t-j|=\dist(\delta_\lambda(\tilde s_j),\Z)+O(N^{-1/3}),
+\]
+and the same holds for $j\min_{Q(1/y)=0}|jy-1|$.
+\item[(iii)] (Fine tolerance.)
+Fix $\sigma>1$ and $\epsilon_0>0$, and call the site $j$ resolved if some zero $1/y$ of $Q$ has $|j^\sigma(jy-1)|<\epsilon_0$.
+On $\{j:\tilde s_j\in I\}$ every resolved site lies within $O(1+N^{4/3-\sigma})$ sites of one of the points $Na+N^{1/3}\alpha_h/\lambda$.
+Along $\tilde s_j\to\alpha_h/\lambda$,
+\[
+j^\sigma\min_{Q(1/y)=0}|jy-1|=\bigl(a^{\sigma-1}\delta_\lambda'(\alpha_h/\lambda)+o(1)\bigr)N^{\sigma-4/3}|j-T_{h,0,N}|.
+\]
+The first site $j_*$ that is not resolved satisfies
+\[
+Na-j_*\sim\frac{N^{1/3}}{\lambda}\Bigl(\frac{3(\sigma-1)}4\log N\Bigr)^{2/3}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{th:airy} first appeared as Theorem~40 of the original combined Pad\'e paper (Hexagon 2612.05210v1), with a direct steepest-descent proof in the site variable.
+Here it is a corollary of Theorems~\ref{th:envelope} and~\ref{th:moving}.
+
+\begin{proof}
+The density statement is Proposition~\ref{a:pr:eq}.
+The data are analytic, and Lemma~\ref{le:recedge} with $\vartheta_N=0$ gives $C_N=Na+\frac12+\dot a[W]+O(N^{-1})$, $\lambda_N=\lambda+O(N^{-1})$ and $C_N+d_N(a_N)/\lambda_N=Na+\chi+O(N^{-1})$.
+Since $X(t)=1/t$, the formula~\eqref{eq:envelope} reads $\Omega_N(t)Q(t)=\cos(\pi t)\mathsf A_N(s_t)-\sin(\pi t)\mathsf B_N(s_t)$, and $s_t=\tilde s_t-(C_N-Na)N^{-1/3}$.
+In the fixed $\tilde s$-window the change from $s_t$ to $\tilde s_t$ is $O(N^{-1/3})$, and replacing $\lambda_N$ by $\lambda$ costs $O(N^{-1})$, in every fixed $C^k$ norm.
+Together with the envelope expansion in the proof of Theorem~\ref{th:moving} this gives~\eqref{a:eq:main}.
+Inserting $s_t$ into~\eqref{a:eq:shift} gives
+\[
+\tilde\delta_N(\tilde s)=\delta_{\lambda_N}\bigl(\tilde s-N^{-1/3}(C_N-Na+d_N(a_N)/\lambda_N)\bigr)+O(N^{-2/3})=\delta_\lambda(\tilde s-\chi N^{-1/3})+O(N^{-2/3}),
+\]
+which is~\eqref{a:eq:shiftrec}.
+The combined center in the first expression is $\chi+O(N^{-1})$, so its replacement costs $O(N^{-4/3})$ in $C^1$, while replacing the slope costs $O(N^{-1})$.
+Fix $h\in\mathbb Z$, $c\in\mathbb R$, and $s_0$ interior to the enlarged compact phase window with $\delta_\lambda(s_0)=h+c$.
+The Airy Wronskian gives a positive lower bound for $\delta_\lambda'$ on a neighborhood of $s_0$, and the $C^1$ estimate ensures that the exact phase is strictly increasing there for large $N$.
+The intermediate value theorem and the mean value theorem give the unique nearby crossing $\tilde s=s_0+\chi N^{-1/3}+O(N^{-2/3})$, so an $O(N^{-2/3})$ phase error gives an $O(N^{-1/3})$ error in sites.
+Hence $T_{h,c,N}=Na+N^{1/3}s_0+\chi+O(N^{-1/3})$ in sites.
+The phase equation, the labels, (i) and (ii) are Theorem~\ref{th:moving}(i)--(iii), with $T_{h,c,N}=C_N+N^{1/3}s_0\lambda/\lambda_N+d_N(a_N)/\lambda_N+O(N^{-1/3})$.
+The labels and the nearest-distance estimate use the same exact phase and $\delta_{\lambda_N}(s_j)=\delta_\lambda(\tilde s_j)+O(N^{-1/3})$.
+Round the exact crossing to $j=\lceil T_{h,c,N}-c\rceil-1$, which assigns a tie to the preceding empty cell.
+For (ii) note that $|y/x_j-1|=|jy-1|$ and $|X'(j)/X(j)|=1/j$.
+For the nearest reciprocal pole, $j|j/t-1|=(j/t)|t-j|$ with $j/t=1+O(N^{-1})$ on a bounded site offset.
+Along $\tilde s_j\to\alpha_h/\lambda$ the nearest pole has rank $j-h$.
+Applying the mean value theorem to the exact phase and to $t-\tilde\delta_N(\tilde s_t)$ preserves the multiplicative distance estimate, including a vanishing distance, and the exact $T_{h,0,N}$ is retained in the distance factor.
+For (iii), $X(t)=1/t$ gives the fine-tolerance multiplier $\Xi_N=(aN)^\sigma|X'(aN)/X(aN)|=(aN)^{\sigma-1}$, so the relative coefficient is $\bigl(a^{\sigma-1}\delta_\lambda'(\alpha_h/\lambda)+o(1)\bigr)N^{\sigma-4/3}$.
+Finally $N^{1/3}/\Xi_N=O(N^{4/3-\sigma})$, $\log\Xi_N=(\sigma-1)\log N+O(1)$, and $C_N-Na=O(1)$, so the resolved-site radius and the first-miss asymptotic also transfer.
+Theorem~\ref{th:moving}(iv) then gives the three statements.
+\end{proof}
+
+The interpolation of a lattice and an Airy edge appears in earlier work.
+Bleher and Liechty give a lattice-modulated formula with $\Ai$, $\Bi$ and derivative terms at a saturated edge on the full line, for an external field analytic in a strip~\cite{BleherLiechty}.
+Wang and Wong treat Meixner weights on a half line~\cite{WangWong}, and Dai and Yao treat a discrete Laguerre weight on a quadratic grid, with both $\Ai$ and $\Bi$ at the edge between saturated region and band~\cite{DaiYao}.
+Wu, Lin, Xu and Zhao treat the Tricomi--Carlitz polynomials, whose nodes accumulate at a point, by a related Riemann--Hilbert analysis~\cite{WLXZ}.
+None of these covers the infinite slow grids here. Theorem~\ref{th:airy} gives the constant $\chi$ and the exact cell and fine-tolerance statements on $x_j=1/j$.
+
+\subsection{Tilted weights}\label{su:tilt}
+
+Now let $\tau\ne0$.
+The tilt $\tau j^q$ is $o(j)$, and $\log(w_{j+1}/w_j)\to-\beta$, so the weights satisfy every hypothesis of Theorem~\ref{th:T} with the same limiting density.
+They nevertheless move the edge by many sites.
+Write $\dot a_q=\dot a[v^q]>0$ and $\ddot a_q$ for the second derivative of $a(\vartheta)$ at $\vartheta=0$.
+
+\begin{theorem}[The tilt transition]\label{th:tilt}
+Let $x_j=1/j$ and $w_j=\exp(-\beta j-\tau j^q)$ with $\tau\ne0$ and $0<q<1$.
+\begin{enumerate}
+\item[(i)] Theorem~\ref{th:moving} applies, and the crossings of~\eqref{a:eq:cross} satisfy
+\[
+T_{h,c,N}=Na(\vartheta_N)+N^{1/3}s_0(\vartheta_N)+\chi+O(N^{-1/3}+N^{q-1}),\qquad\delta_{\lambda(\vartheta_N)}(s_0(\vartheta_N))=h+c,
+\]
+where $Na(\vartheta_N)=Na+\tau\dot a_qN^q+O(N^{2q-1})$.
+\item[(ii)] If $q<1/3$, the vague limits of Theorem~\ref{th:airy}(i) hold for the atoms $(j-Na)/N^{1/3}$.
+If $q=1/3$, they hold after translation by $\tau\dot a_q$.
+If $q>1/3$, then for every fixed $h$ the crossing $T_{h,0,N}$ satisfies $|T_{h,0,N}-Na|/N^{1/3}\to\infty$.
+\item[(iii)] If $q>1/3$ and $\tau>0$, then for every $C>0$, uniformly for $|j-Na|\le CN^{1/3}$, the $j$-th pole $t_j$ satisfies
+\[
+t_j-j=\exp\Bigl\{-\tfrac43(\lambda\tau\dot a_q)^{3/2}N^{(3q-1)/2}(1+o(1))\Bigr\},
+\]
+and no cell $[j,j+1)$ in this range is empty.
+\item[(iv)] If $q=1/2$, then $T_{h,c,N}=Na+\tau\dot a_q\sqrt N+\frac12\tau^2\ddot a_q+N^{1/3}s_0+\chi+o(1)$ with $\delta_\lambda(s_0)=h+c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Lemma~\ref{le:recedge}, $C_N+d_N(a_N)/\lambda_N=Na(\vartheta_N)+\chi+O(|\vartheta_N|+N^{-1})$ and $\lambda_N=\lambda(\vartheta_N)+O(N^{-1})$.
+With $s_{0,N}=x_0/\lambda_N$ and $s_0(\vartheta_N)=x_0/\lambda(\vartheta_N)$, where $\delta_1(x_0)=h+c$, we get $N^{1/3}(s_{0,N}-s_0(\vartheta_N))=O(N^{-2/3})$.
+Insert these into~\eqref{a:eq:cross}.
+The expansion of $Na(\vartheta_N)$ is Taylor's formula, with $a'(0)=\dot a_q$ by Lemma~\ref{le:site}(3).
+
+(ii) Relative to $Na$, the drift in units of $N^{1/3}$ is $\tau\dot a_qN^{q-1/3}+O(N^{2q-4/3})$, and $s_0(\vartheta_N)=s_0+O(N^{q-1})$.
+It tends to zero for $q<1/3$, to $\tau\dot a_q$ for $q=1/3$ and to $\pm\infty$ for $q>1/3$.
+
+(iii) Let $\tau>0$ and $q>1/3$.
+For $|j-Na|\le CN^{1/3}$ we have $a_N-u=\tau\dot a_qN^{q-1}(1+o(1))$, since $N^{-2/3}=o(N^{q-1})$.
+So the sites lie in the overlap $a_N-\eta\le u\le a_N$ of the proof of Theorem~\ref{th:moving}, and
+\[
+\zeta=\lambda_NN^{2/3}(a_N-u)(1+O(a_N-u))=\lambda\tau\dot a_qN^{q-1/3}(1+o(1)).
+\]
+By~\eqref{a:eq:ratio} and the tangent equation, the pole in $(j,j+\frac12)$ satisfies $t_j-j\asymp\exp(-\frac43\zeta^{3/2})$, and the ranks were identified in that proof.
+This gives the formula, and each cell $[j,j+1)$ contains $t_j$.
+
+(iv) For $q=1/2$, $Na(\vartheta_N)=Na+\tau\dot a_q\sqrt N+\frac12\tau^2\ddot a_q+O(N^{-1/2})$ and $N^{1/3}(s_0(\vartheta_N)-s_0)=O(N^{-1/6})$.
+\end{proof}
+
+The smooth weights $w_j=e^{-\beta j-\sqrt j}$ have ratio limit $e^{-\beta}$ and the same limiting density as $e^{-\beta j}$.
+Theorem~\ref{th:tilt}(iii) with $q=\frac12$ and $\tau=1$ gives the following.
+
+\begin{corollary}\label{co:smooth}
+On $x_j=1/j$ take $w_j=\exp(-\beta j-\sqrt j)$, and let $a$ be as in~\eqref{eq:airyconst}.
+For every fixed $C$ there is $c>0$ such that all sites with $|j-aN|\le CN^{1/3}$ satisfy $0<x_j-y_j\le\exp(-cN^{1/4})$ for large $N$.
+In particular every site of this window passes every fixed tolerance of Theorem~\ref{th:airy}(iii).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{th:tilt}(iii), $0<t_j-j\le e^{-c'N^{1/4}}$, and $x_j-y_j=1/j-1/t_j\le(t_j-j)/j^2$.
+\end{proof}
+
+The special case in Corollary~\ref{co:smooth} appeared in Section~12 of the original combined Pad\'e paper (Hexagon 2612.05210v1), proved by a one-sided monotone comparison of the weights.
+Theorem~\ref{th:tilt} identifies the exponent and locates the new edge.
+
+The tilt is a specific family.
+The following criterion gives a sufficient condition for the unperturbed edge to stay correct on the microscopic scale.
+
+\begin{corollary}\label{co:oldcentre}
+Let $x_j=1/j$ and $w_j=e^{-\beta j+\omega(j)}$, where $\omega$ is real analytic on $[t_0,\infty)$, $\omega(j)=o(j)$, and for every compact $K\subset(0,\infty)$ there is a complex neighborhood $\Omega_K$ with
+\[
+\sup_{u\in\Omega_K}\bigl|\omega(Nu+\tfrac12)-\omega(N+\tfrac12)\bigr|=o(N^{1/3}).
+\]
+Then $N^{2/3}(a_N-a)\to0$, and the vague limits of Theorem~\ref{th:airy}(i) and the Lebesgue limit of Theorem~\ref{th:moving}(iv) hold for the atoms $(j-Na)/N^{1/3}$.
+\end{corollary}
+
+\begin{proof}
+The data are analytic, with $V_N(u)=\beta u+\frac nN\log(u+\kappa)-N^{-1}(\omega(Nu+\frac12)-\omega(N+\frac12))+\mathrm{const}$.
+By Cauchy estimates the last term and its derivatives are $o(N^{-2/3})$ on a neighborhood of $[a/2,2b]$.
+The proof of Lemma~\ref{le:recedge} then gives $a_N=a+N^{-1}\dot a[W]+o(N^{-2/3})$.
+Remark~\ref{re:oldcentre} concludes.
+\end{proof}
+
+The criterion is sufficient, not necessary.
+The tilts with $q>1/3$ show that ratio convergence alone does not imply it.

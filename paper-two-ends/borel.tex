@@ -1,0 +1,1018 @@
+\section{The Borel plane at large order}\label{se:borel}
+
+This section studies the expansions in \(1/d\) of Section~\ref{se:large} through their Borel transforms.
+Theorem~\ref{th:allorders} bounds the coefficients by a factorial, so the Borel transforms converge near the origin.
+The question is where they are singular, and whether the series can be summed back to the physical functions.
+
+Section~\ref{su:borel} defines a Borel distribution through the logarithmic domain and records its general properties.
+Section~\ref{su:profilesum} shows that the profile series has no ordinary directional Borel sum in any fixed \(C^k\) norm.
+Evaluated at a fixed point, a hypothetical sum continues into the complex inner layer, where it grows at points approaching the limiting critical point.
+The rest of the section concerns the scalars \(q\), \(q^{-1}\) and \(\delta\).
+Theorem~\ref{th:stokes} locates the first singularity of their Borel transforms at \(t_*=\pi^2/(-\log q_\infty)\), shows that it is a simple pole together with a logarithmic branch, and concludes that none of the three series is Borel summable in the positive direction.
+Section~\ref{su:cylinder} summarizes the continuation of the transforms up to \(t_*\) by finite Abel cylinders, which is carried out in Appendix~\ref{ap:cylinder}.
+Section~\ref{su:lateral} expresses the discontinuity at \(t_*\) by one coefficient of the limiting problem, through a transfer by the first vertical period of the model flow.
+Section~\ref{su:residuebounds} lists the bounds that show that this coefficient has nonzero imaginary part.
+They come from a computer-assisted construction of the limiting return and two analytic estimates, given in Appendix~\ref{ap:root}.
+Section~\ref{su:stokesproof} completes the proof and continues the transforms along both banks of the positive axis.
+Section~\ref{su:sharp} uses the same coefficient to find the edge of the complex domain of Theorem~\ref{th:logdomain} at large modulus.
+
+Throughout, \(\nu=1/d\) and \(A=2\nu L\) as in Section~\ref{se:large}.
+Limits as \(d\to\infty\) carry the subscript \(\infty\): \(q_\infty\), \(\delta_\infty\) and \(L_\infty=-\log q_\infty\).
+By Theorem~\ref{th:first}, \(L=L_\infty+L_1\nu+O(\nu^2)\) with \(L_1=-q_1/q_\infty\).
+
+\subsection{The Borel transform of the scalars}\label{su:borel}
+
+We return to the final branch of Section~\ref{se:large}.
+The Borel transform of its scalars is defined through the logarithmic domain of Theorem~\ref{th:logdomain}.
+Some of its properties use Theorem~\ref{th:joining} to carry information from order one.
+
+For \(\phi=\delta,q,q^{-1}\) let \(\phi_\infty\) be its limit and \(\Phi(d)=\phi(d)-\phi_\infty\), a function of the order.
+Write \(\phi=\phi_\infty+\sum_{n\ge1}\phi_n\nu^n\) formally.
+By \eqref{eq:factorial} the Borel germ
+\[
+ \mathsf b_\phi(t)=\sum_{n\ge1}\phi_n\frac{t^{n-1}}{(n-1)!}
+\]
+converges near \(t=0\).
+
+\begin{theorem}\label{th:borel}
+For each \(\phi=\delta,q,q^{-1}\) there is a real distribution \(\mathcal T_\phi\), supported on \([0,\infty)\), of order at most \(C(1+R)\) on \((-1,R)\), defined from the continued function \(\Phi\), with the following properties.
+\begin{enumerate}
+\item Near \(0\), \(\mathcal T_\phi\) is the zero extension from the right of \(\mathsf b_\phi\).
+\item For every smooth compactly supported \(\chi\) equal to one near \([0,r]\), \(r>0\), and every \(0<a<r\),
+\(\Phi(x)=\langle\mathcal T_\phi,\chi(t)\eul^{-xt}\rangle+O_{a,\chi}(\eul^{-ax})\) as \(x\to+\infty\).
+\item If \(\Phi\) is \(O(\eul^{-ax})\) on the positive axis, then \(\mathcal T_\phi\) vanishes on \((-\infty,a)\).
+\item The support of \(\mathcal T_\phi\) is unbounded.
+\item The function \(\phi\) is not algebraic over \(\R(d)\) on the final branch.
+\item The function \(\phi\) is the Laplace integral of a continuation of \(\mathsf b_\phi\) analytic near \([0,\infty)\) with at most exponential growth if and only if \(\mathcal T_\phi\) is the zero extension of such a density.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the upward contour \(\Gamma\colon z=K_0+D_0\log(2+\sqrt{1+y^2})+iy\), \(y\in\R\), inside the domain of Theorem~\ref{th:logdomain} together with its right side, choosing \(D_0\) and then \(K_0\) large.
+Define
+\[
+ \langle\mathcal T_\phi,\psi\rangle=\frac1{2\pi i}\int_\Gamma\Phi(z)\int_\R\eul^{zt}\psi(t)\,dt\,dz .
+\]
+For a test function supported below \(R\), integration by parts \(m\) times bounds the inner integral by \(|z|^{-m}\eul^{R\Re z}\|\psi^{(m)}\|_1\), and \(\eul^{R\Re z}\le C|z|^{D_0R}\) on \(\Gamma\).
+With \(\Phi=O(1/|z|)\), any \(m>D_0\max(R,0)+2\) suffices, which gives the order bound.
+Reflection gives reality.
+Shifting the contour to the right by a constant tending to infinity shows that \(\mathcal T_\phi\) vanishes on test functions supported in \((-\infty,0)\).
+
+For (2) put \(J_x(z)=\int\eul^{(z-x)t}\chi(t)\,dt\) and compare with \(1/(x-z)\), whose integral against \(\Phi\) over \(\Gamma\) is \(\Phi(x)\) by closing to the right.
+Integration by parts gives \(J_x(z)-1/(x-z)=\bigl(\int\eul^{(z-x)t}\chi'(t)\,dt-1\bigr)/(x-z)\).
+The part of \(\chi'\) on the negative axis has integral one, so its contribution is entire in \(z\) and vanishes on closing to the right.
+For the positive part integrate by parts further.
+On \(\Gamma\), \(|z-x|\gtrsim x+|y|\), and the numerator is at most \(C_m|z-x|^{-m}\eul^{-rx}\eul^{R\Re z}\).
+
+For (3), if \(\Phi=O(\eul^{-ax})\) on the axis, then \(\eul^{az}\Phi(z)/(1+z)^m\) is bounded on \(\Gamma\) and on the axis for \(m>D_0a+2\), hence between them by the Phragm\'en--Lindel\"of principle.
+Shifting the contour with this bound shows that \(\mathcal T_\phi\) vanishes below \(a\).
+
+For (1) take a cutoff \(\mathsf h\) of \(\mathsf b_\phi\), equal to it near \(0\), supported in its disk of convergence on the right, and zero on the left.
+Its Laplace transform is \(O(1/|z|)\) on the right half-plane, and its distribution by the contour formula is \(\mathsf h\), by deformation to a vertical line and Fourier inversion.
+Its Laplace transform has the same factorial expansion as \(\Phi\), since the Taylor remainder of degree \(N-1\) of \(\mathsf h\) is at most \(CA_0^Nt^N\) on the whole ray.
+Optimal truncation makes the difference from \(\Phi\) exponentially small, and (3) gives (1).
+
+For (4), if the support were bounded, a cutoff covering it would represent \(\Phi\) up to a flat error by an entire function of \(d\).
+Pairings with longer cutoffs are identical, and on the logarithmic contour the pairing is polynomially bounded, using left cutoffs of width \(1/(1+|z|)\).
+Dividing by a power of \(1+z\) and applying the following harmonic measure argument identifies \(\phi\) with an entire function of \(d\), contrary to the singularity at order one.
+Pull back by \(z=w+D'\log(1+w)+K'\) to the right half-plane and normalize the bound to one.
+In the disk \(|w|<2R\) in the right half-plane slit along \([R,3R/2]\), the harmonic measure of the slit at a fixed \(w_0>0\) is at least \(cw_0/R\).
+If a bounded function on the logarithmic domain is \(O_a(\eul^{-ax})\) on the positive axis for every \(a\), the two-constants theorem with the bound \(C_a\eul^{-aR}\) on the slit gives \(\log|\cdot|\le-cw_0a\) at \(w_0\) for every \(a\), so the function vanishes.
+
+For (5), an algebraic identity would propagate along the joining curve of Theorem~\ref{th:joining} to order one.
+There \(\delta-2\sim1/u\) and \(q\sim(d-1)\log(1/(d-1))\), by Theorems~\ref{th:cel} and~\ref{th:uniqueone}.
+Neither is compatible with a Puiseux expansion in \(d-1\), and \(q^{-1}\) is algebraic exactly when \(q\) is.
+
+For (6), in the forward direction use Fourier inversion on a vertical line right of the growth rate.
+In the reverse direction (2) gives a difference flat at all exponential rates and bounded on a far logarithmic domain, which vanishes by the harmonic measure argument.
+\end{proof}
+
+A finite Borel radius implies exact Gevrey order one and divergence of the scalar series, by the Cauchy--Hadamard formula.
+Theorem~\ref{th:stokes} below shows that the radius is finite for all three scalars.
+It cannot be found from the results of Section~\ref{se:large} alone.
+Unbounded distributional support does not imply finite radius.
+For example \(1/(d+1)\) has density \(\eul^{-t}\), and adding \(\eul^{-ad}/(d+1)\) with \(a>0\) changes no coefficient and preserves the conclusions of Theorems~\ref{th:allorders} and~\ref{th:logdomain} for a scalar, while adding a translated density from \(a\).
+Adding \(\eul^{-ad}\) on a narrow logarithmic domain adds a point mass at \(a\).
+These examples are not solutions of the doubling equations.
+They show that factorial remainders and logarithmic continuation alone cannot identify the sum or the singularities.
+The dynamics must supply this information, and the rest of this section, with Appendices~\ref{ap:cylinder} and~\ref{ap:root}, extracts it.
+
+\subsection{The profile series}\label{su:profilesum}
+
+For an integer \(k\ge0\) put \(X_k=C^k([0,1];\C)\).
+By Theorem~\ref{th:allorders}, for \(d\) larger than a bound depending on \(k\), the profile \(H_d\) has the expansion \(\sum_jH_j\nu^j\) in \(X_k\) with the remainders \eqref{eq:factorial}.
+The coefficients \(H_j\) do not depend on \(k\), since convergence in \(X_k\) implies uniform convergence.
+So the Borel germ \(\mathsf B(t)=\sum_{j\ge1}H_jt^{j-1}/(j-1)!\) converges in \(X_k\) near \(t=0\).
+An \emph{ordinary directional Borel--Laplace sum} of the series in \(X_k\), in a direction \(|\theta|<\pi/2\), is
+\[
+ H_0+\int_0^{\eul^{i\theta}\infty}\eul^{-dt}\,\mathsf B(t)\,dt ,
+\]
+whenever \(\mathsf B\) continues analytically as an \(X_k\)-valued function along the ray \(\eul^{i\theta}[0,\infty)\) with at most exponential growth, for those \(d\) for which the integral converges in norm.
+Write \(c_d\) for the zero of \(E_d\) and \(c_\infty\) for its limit, as in Proposition~\ref{pr:limit}.
+
+\begin{theorem}\label{th:profilesum}
+Fix \(k\ge0\).
+\begin{enumerate}
+\item In no direction \(|\theta|<\pi/2\) does the formal profile series \(\sum_jH_j\nu^j\) have an ordinary directional Borel--Laplace sum in \(X_k\).
+\item Every coefficient \(H_j\) vanishes at \(c_\infty\).
+On the final branch of Theorem~\ref{th:chart}, \(H_d(c_\infty)>0\) except on a discrete set of orders.
+\end{enumerate}
+\end{theorem}
+
+Part~(1) contains the statement that no such sum, and no \(X_k\)-valued holomorphic continuation of one, agrees with \(H_d\) on an open interval of orders of the final branch.
+Part~(2) gives an elementary second reason for that weaker statement.
+Evaluation at \(c_\infty\) is a bounded functional on \(X_k\), and it maps \(\mathsf B\) to the zero germ.
+So it would map any sum, and any continuation of one, to zero, by the identity theorem, whereas \(H_d(c_\infty)\ne0\).
+The theorem says nothing about the return \(G\), the profile on compact parts of the wings, or the scalars.
+
+The proof of (1) evaluates a hypothetical sum at points \(x>c_\infty\).
+For fixed \(x\) the evaluation is a scalar sum built from the clocks of Appendix~\ref{ap:cylinder}.
+Along a ray just beyond the imaginary direction it continues into the complex inner layer, where the clock has large negative real part.
+At orders of modulus comparable to \((x-c_\infty)^{-2}\) it grows exponentially, against the common norm bound.
+A stationary flat profile times a convergent scalar series would have ordinary sums, so the logarithmic time of the unfolded square is essential.
+
+\begin{proof}
+\emph{Proof of (1).}
+The inclusion \(X_k\to X_0\) is continuous and commutes with the Laplace integral, so it suffices to take \(k=0\).
+Evaluation at \(1\) maps the profile series to that of \(q\), since \(H_d(1)=q\).
+An \(X_0\)-valued continuation of \(\mathsf B\) along the positive ray would continue \(\mathsf b_q\) there, contrary to Theorem~\ref{th:stokes} below.
+The coefficients \(H_j\) are real, so complex conjugation maps a sum in the direction \(\theta\) to one in the direction \(-\theta\).
+It remains to exclude \(0<\theta<\pi/2\).
+
+Suppose that \(S\) is such a sum, with the majorant \(\|\mathsf B(t)\|\le C\eul^{K|t|}\) on the ray.
+Fix \(0<\epsilon_1<\min(\theta,1/10)\), put \(\theta_1=\pi/2+\epsilon_1\), and consider the orders \(d=D\eul^{-i\theta_1}\), \(D>0\).
+Since \(\cos(\theta_1-\theta)>0\), integration of the majorant gives \(\|S(d)-H_0\|_\infty\le C/(D\cos(\theta_1-\theta)-K)\) for large \(D\).
+
+We use the matched normal form and the model chart of Appendix~\ref{ap:cylinder} on the right arm, with the projected sectorial data of Step~4 of the proof of Proposition~\ref{pr:cylinder} and no spectral equation.
+On our ray \(L=L_\infty+O(D^{-1})\), \(A=2L/d\), \(B=b+O(D^{-1})\) and \(c=c_\infty+O(D^{-1})\).
+Let \(\mathsf U\) be the clock of the infinite vertical band about \(\Re z=R\), normalized by \(\mathsf U(R)=R\).
+By Lemma~\ref{le:cylinder} and Step~4, \(|\mathsf U'-1|<\eta\) on the band \(|\Re z-R|<5\), for any prescribed \(\eta>0\), after taking \(R\) and then \(D\) large.
+Extend \(\mathsf U\) along chains of local lifts by the Abel rule, as follows.
+Choose a chain of local forward or inverse lifts ending in \(|\Re z-R|<2\).
+Its fixed step count defines a holomorphic expression near each parameter value.
+Any two admissible landings on the same lifted orbit agree after correcting by their signed step counts, since all the intervening steps stay in the wider band \(|\Re z-R|<5\) by monotone real progress, and the Abel identity applies there.
+The empty chain is allowed when the point starts in the band.
+For \(x\) on the right arm let \(z=Z_A(u)\), with \(u\) the matched coordinate of \(x\), and put
+\[
+ P(d,x)=\exp\bigl\{\log q-2L\bigl[\mathsf U(z)-\mathsf U(z_b)+m\bigr]\bigr\},
+\]
+where \(z_b\) is the model time of \(G^{\circ2m}(1)\) in the entry band.
+On the physical real branch the same formula with the physical relative clock \(W\) gives \(H_d(x)\), by \eqref{eq:JW} and \(H\circ G^{\circ2}=q^2H\).
+
+\emph{Identification for fixed \(x\).}
+Fix \(x>c_\infty\) close to \(c_\infty\).
+At \(A=0\) finitely many inverse steps take its time to within \(2\) of \(R\), since \(\mathsf f(z)=z+1+O(1/z)\) on the positive axis.
+These operations are analytic in the data and in \(A\) near the limit.
+So \(P(\cdot,x)\) adds one relative clock readout on fixed compacta to the projected equations.
+Take slopes on either side of \(h=-\cot\theta\), as in Steps~3 and~4.
+The limiting landing and base are real, so they belong to all these bands, and the comparison of Step~3 on common Taylor disks preserves every coefficient.
+Hence \(P(\cdot,x)\) is holomorphic, with Gevrey-one asymptotics, on a sector of opening greater than \(\pi\) about \(\arg\nu=\theta\).
+For the physical readout, Lemma~\ref{le:physclock} compares the relative values at the landing and base to those of the same finite cylinders with error \(O(\eul^{-\gamma n})\) on the real ray. Transporting the comparison by the finite Abel chain preserves that error. Taking \(n=\lfloor c_1/|A|\rfloor\) for small fixed \(c_1>0\), the finite-cylinder comparison and common Taylor disks of Steps~3 and~4 give the same formal coefficients for the sectorial and physical readouts. Uniqueness of the physical expansion identifies those coefficients as \(H_j(x)\).
+The inversion of Step~4 identifies \(P(\cdot,x)\) with the directional Laplace integral of the scalar germ \(\sum_jH_j(x)t^{j-1}/(j-1)!\), which is the evaluation of \(\mathsf B\) at \(x\).
+Along \(\arg\nu=\theta_1\) the argument of \((1-ih')A\) lies strictly between \(0\) and \(\pi\) for every slope \(h'\) between \(h\) and \(0\), because \(\epsilon_1<\theta\).
+So by Step~4 the vertical band \(h'=0\) gives the same relative clocks there.
+Evaluation at \(x\) commutes with the norm-convergent integral, so \(S(d)(x)=P(d,x)\) on the ray for \(D\) larger than a bound depending on \(x\).
+
+\emph{Continuation into the inner layer.}
+Put \(\Upsilon(r)=\eul^{-i\theta_1}\log(1+r\eul^{i\theta_1})\) for \(r\ge0\).
+Since \(\Upsilon'(r)=1/(1+r\eul^{i\theta_1})\), the imaginary part of \(\Upsilon\) decreases strictly for \(r>0\).
+Its real part increases up to \(r=-1/\cos\theta_1\), then decreases to \(-\infty\).
+It stays below \(\theta_1+|\cos\theta_1||\log\sin\theta_1|<2\), since \(|1+r\eul^{i\theta_1}|\ge\sin\theta_1\).
+Choose \(r_*\) with \(\Re\Upsilon(r_*)=-1\), and \(\eta\) with \(\eta(1+|\Upsilon(r_*)|)<1/8\).
+
+Let \(s=x-c_\infty>0\) be small, and decrease \(D\) from \(\infty\) to \(D_s=2L_\infty/(bs^2r_*)\).
+Write \(r=2L_\infty/(Dbs^2)\) and \(\zeta=4L_\infty z/D\).
+Then \(D^{-1}=O(s^2)\), \(u=s+O(s^2)\) and \(A/(Bu^2)=r\eul^{i\theta_1}(1+O(s))\), so
+\[
+ \zeta=\Upsilon(r)+O(sr)
+\]
+uniformly, the logarithm staying on a compact segment that misses its cut.
+The nonzero poles of the model chart lie at \(\zeta=2\pi ijL_\infty\eul^{-i\theta_1}/L\), \(j\ne0\), outside \(|\Re\zeta|\le3\) for large \(D\), since \(2\pi\sin\theta_1>6\).
+In the strip cut along the nonpositive real axis we use the square root continued from the right arm.
+There \(|\mathsf p_A(z)|^2=O(1/|z|)\) near \(0\) and \(O(D^{-1})\) on bounded scaled sets away from the poles.
+On unit neighborhoods in these regions the forward and inverse steps are \(\pm1+O(|\mathsf p_A(z)|^2)\).
+Indeed \eqref{eq:matched} bounds the spatial discrepancy by \(C|\mathsf p_A|^2|\mathsf p_A'|\), and \(\mathsf p_A''/\mathsf p_A'=-A-3B\mathsf p_A^2\) keeps \(|\mathsf p_A'|\) comparable on unit disks, so Rouch\'e's theorem about the time-one image gives the forward step and its inversion the inverse step.
+
+For \(0<r\le r_0\), with \(r_0\) small, the starting real part is comparable to \(s^{-2}\).
+Step backwards to the band.
+While \(\Re z\ge R-3\), each step has error at most \(C/\Re z\), so the real part drops by at least \(1/2\) per step and the total imaginary drift is \(O(1+\log(1/s))\).
+After multiplication by \(4L_\infty/D=O(r_0s^2)\) this is small, and the orbit stays in a small scaled disk by a first-exit argument.
+For \(r_0\le r\le r_*\) the horizontal segments from \(\Upsilon(r)\) to the imaginary axis form a compact subset of the cut strip strictly below the real axis.
+On a fixed thickening of it the error per step is \(O(D^{-1})\).
+Move toward the band by forward steps from the left or inverse steps from the right.
+At most \(CD\) steps cost \(O(1)\) of unscaled drift, so the orbit stays in the thickening.
+Use the same local lift on a small overlap of the two ranges of \(r\).
+The local expressions glue along the radial path by the chain rule above.
+So \(P(\cdot,x)\) continues analytically along \(D\in[D_s,\infty)\).
+This segment lies in the half-plane of \(S\) for small \(s\), so \(S(d)(x)=P(d,x)\) on it by the identity theorem.
+
+\emph{Growth.}
+At \(D=D_s\) let \(z'\) be the landing in the band.
+The signed step count differs from \(z-z'\) by \(O(1)\), so integrating \(|\mathsf U'-1|<\eta\) gives \(|\mathsf U(z)-z|\le O(1)+\eta|z'-R|\).
+Here \(\Re z=(D_s/4L_\infty)(-1+O(s))\) and \(|z'-R|\le(D_s/4L_\infty)(|\Upsilon(r_*)|+O(s))+O(1)\).
+The choice of \(\eta\) gives \(\Re\mathsf U(z)\le-D_s/(8L_\infty)\) and \(\mathsf U(z)=O(D_s)\).
+The base correction is bounded, and \(L-L_\infty=O(D_s^{-1})\) costs \(O(1)\) in the exponent.
+Hence \(\log|S(d)(x)|=\log|P(d,x)|\ge D_s/4-O(1)\), with constants independent of \(s\).
+As \(s\downarrow0\) this contradicts the bound \(\|S(d)\|_\infty\le\|H_0\|_\infty+C/(D_s\cos(\theta_1-\theta)-K)\).
+
+\emph{Proof of (2).}
+First, \(H_j(c_\infty)=0\) for every \(j\).
+Fix \(j\) and put \(k'=j+1\).
+Theorem~\ref{th:allorders} with \(N=1\) gives \(\|H_d\|_{C^{k'}[0,1]}\le C\) and \(|c_d-c_\infty|\le C/d\) for large \(d\).
+The signed root \(E_d\) is real analytic near \([0,1]\) and has the single simple zero \(c_d\) there (Section~\ref{su:coords}).
+So \(E_d(x)=(x-c_d)e_d(x)\) with \(e_d\) analytic and nonzero on \([0,1]\), and \(H_d=|x-c_d|^d|e_d(x)|^d\).
+For \(d>k'\) every derivative of \(H_d\) of order at most \(k'-1\) vanishes at \(c_d\), including for nonintegral \(d\).
+Taylor's formula at \(c_d\) gives
+\[
+ |H_d(c_\infty)|\le\frac{\|H_d^{(k')}\|_\infty}{k'!}|c_\infty-c_d|^{k'}\le Cd^{-k'} .
+\]
+Evaluation at \(c_\infty\) is continuous on \(C[0,1]\), so \(H_d(c_\infty)=\sum_{i\le j}H_i(c_\infty)\nu^i+O(\nu^{j+1})\).
+Comparing the two estimates gives \(H_i(c_\infty)=0\) for \(i\le j\).
+
+For the positivity, Theorem~\ref{th:joining} gives a connected real analytic manifold \(\mathcal M\) carrying analytic doubling data.
+The signed root depends analytically on the manifold coordinate, uniformly on a complex neighborhood of \([0,1]\), and its zero is simple.
+By the analytic implicit function theorem the zero \(c\) is a real analytic function on \(\mathcal M\).
+At a critical point of the order map this uses the analytic chart parameter of \(\mathcal M\), not the order.
+Near order one \(\mathcal M\) carries the germ of Theorem~\ref{th:cel}, by Theorem~\ref{th:uniqueone}.
+There \(E=f\) with \(f\) as in \eqref{eq:celf}, so \(\|E-(1-t)\|_\infty\le\cCEL(1+\|g\|_\infty)\to0\).
+Since \(E(c)=0\), \(1-c\le\|E-(1-t)\|_\infty\), and \(c\to1\) at this end of \(\mathcal M\).
+At the other end \(c\to c_\infty\), and \(c_\infty<1\) since \(H(c_\infty)=0<q_\infty=H(1)\) at the limit.
+So \(c-c_\infty\) is a nonconstant real analytic function on the connected manifold \(\mathcal M\), and its zero set is discrete.
+On the final branch the orders with \(c_d=c_\infty\) therefore form a discrete subset of the order interval.
+At every other order \(H_d(c_\infty)=|E_d(c_\infty)|^d>0\).
+\end{proof}
+
+Even evaluation at a fixed spatial point can fail to be analytic in the order when the critical point passes through it.
+If \(d_0\) is not an integer and the derivative of \(c\) in the order is nonzero at \(d_0\), the joint analytic signed root at \(x=c_{d_0}\) factors as \((d-d_0)a(d)\) with \(a(d_0)\ne0\).
+Then \(H_d(c_{d_0})=|a(d)|^d\,|d-d_0|^d\), and \(|d-d_0|^d\) vanishes to the nonintegral order \(d_0\) at \(d_0\), since \((d-d_0)\log|d-d_0|\to0\).
+
+\subsection{The first singularity of the scalar transforms}\label{su:stokes}
+
+For \(\phi=q,q^{-1},\delta\) let \(\mathsf b_\phi\) be the Borel germ of Section~\ref{su:borel}.
+We say that the series of \(\phi\) is \emph{Borel summable in the positive direction} if \(\mathsf b_\phi\) continues analytically to a neighborhood of \([0,\infty)\) with at most exponential growth there.
+Put
+\[
+ t_*=\frac{\pi^2}{L_\infty},\qquad t_\delta=\frac{\pi\log\delta_\infty}{L_\infty}.
+\]
+
+\begin{theorem}\label{th:stokes}
+\begin{enumerate}
+\item One has \(2.9030240959<t_*<2.9030240961\) and \(t_\delta>t_*\).
+\item The germs \(\mathsf b_q\) and \(\mathsf b_{q^{-1}}\) continue holomorphically to \(\C\setminus\bigl((-\infty,-t_*]\cup[t_*,\infty)\bigr)\), and \(\mathsf b_\delta\) continues holomorphically to the part of this set where \(|\Im t|<t_\delta\).
+On \((-\infty,t_*)\) the distribution \(\mathcal T_\phi\) of Theorem~\ref{th:borel} is the zero extension from the right of \(\mathsf b_\phi\).
+\item For each \(\phi\), on a disk about \(t_*\) slit along \([t_*,\infty)\),
+\[
+ \mathsf b_\phi(t)=\frac{R_\phi}{t-t_*}+B_\phi(t-t_*)\log(t_*-t)+D_\phi(t-t_*),
+\]
+with \(B_\phi\) and \(D_\phi\) holomorphic at \(0\), the logarithm real for \(t<t_*\), and \(R_\phi\) real.
+The residues satisfy \(R_q<0\), \(R_\delta>0\) and \(R_{q^{-1}}>0\).
+The germ \(B_\phi\) is not identically zero.
+\item The radius of convergence of \(\mathsf b_\phi\) is exactly \(t_*\).
+None of the three series is Borel summable in the positive direction.
+Each has exact Gevrey order one: there is no \(s<1\) with \(|\phi_n|\le CK^n(n!)^s\) for all \(n\).
+\end{enumerate}
+\end{theorem}
+
+Part~(4) shows in particular that the Borel germs of \(q\) and \(q^{-1}\) have the same radius of convergence.
+The theorem says nothing about the first nonzero Taylor coefficient of \(B_\phi\).
+It concerns the three scalars \(q\), \(q^{-1}\) and \(\delta\).
+It gives continuation of the principal sheet on the slit domains of part (2), and Proposition~\ref{pr:banks} below continues both banks of the positive axis.
+The singular set on other sheets is not determined.
+
+The scale \(|\alpha|=\eul^{\nu L}\), with \(L=-\log q\), is a composite of \(q\), and its Borel transform inherits the first singularity.
+As in Section~\ref{su:borel}, its Borel germ \(\mathsf b_{|\alpha|}\) is the shifted transform \(\sum_{n\ge1}a_nt^{n-1}/(n-1)!\) of the formal series \(1+\sum_{n\ge1}a_n\nu^n\) of \(|\alpha|\).
+
+\begin{corollary}\label{co:alphaborel}
+The Borel germ \(\mathsf b_{|\alpha|}\) has radius of convergence exactly \(t_*\), and
+\[
+ \mathsf b_{|\alpha|}(t)=-\frac{R_q}{q_\infty}\log(t_*-t)+O(1)\qquad(t\uparrow t_*).
+\]
+In particular the series of \(|\alpha|\) is not Borel summable in the positive direction.
+\end{corollary}
+
+\begin{proof}
+Write \(S=t_*\), \(q_0=q_\infty\) and \(b=\mathsf b_q\).
+Multiplication of series without constant term is convolution of their shifted Borel transforms.
+The logarithmic series gives
+\[
+ \mathsf b_L=\sum_{j\ge1}\frac{(-1)^j}{jq_0^j}\,b^{*j}.
+\]
+This converges normally on compact subsets of \(|t|<S\).
+Indeed, on a closed disk inside \(|t|<S\) on which \(|b|\le M\), the \(j\)-fold convolution is at most \(M^j|t|^{j-1}/(j-1)!\), by integration along segments.
+To control the singularity, take real \(0<t<S\).
+By Theorem~\ref{th:stokes}(3) near \(S\) and compactness away from \(S\), \(|b(s)|\le K/(S-s)\) on \([0,S)\).
+Put \(M=\sup_{[0,S/2]}|b|\).
+In the convolution simplex \(s_1+\dots+s_j=t\) at most one argument exceeds \(S/2\).
+For \(j\ge2\) this gives
+\[
+ |b^{*j}(t)|\le M^j\frac{S^{j-1}}{(j-1)!}+jM^{j-1}\frac{S^{j-2}}{(j-2)!}\int_{S/2}^t|b(s)|\,ds ,
+\]
+with the integral read as zero for \(t\le S/2\).
+The integral is \(O(1+|\log(S-t)|)\), and the factorials make the sum over \(j\ge2\) of the same order.
+The term \(j=1\) is \(-b/q_0\), so Theorem~\ref{th:stokes}(3) gives
+\[
+ \mathsf b_L(t)=-\frac{R_q}{q_0(t-S)}+O\bigl(1+|\log(S-t)|\bigr).
+\]
+
+Multiplication by \(\nu\) integrates the shifted transform and contributes the old constant term \(L_\infty\).
+So
+\[
+ U(t):=\mathsf b_{\nu L}(t)=L_\infty+\int_0^t\mathsf b_L(s)\,ds=-\frac{R_q}{q_0}\log(S-t)+O(1).
+\]
+Now \(\mathsf b_{|\alpha|}=\sum_{j\ge1}U^{*j}/j!\), again normally convergent on compact subsets of \(|t|<S\).
+The same simplex bound applies to \(U\), which is integrable on \([0,S]\), and shows that the terms with \(j\ge2\) have a bounded total contribution on \([0,S)\).
+Therefore \(\mathsf b_{|\alpha|}(t)=-(R_q/q_0)\log(S-t)+O(1)\) as \(t\uparrow S\).
+Since \(R_q\ne0\), \(\mathsf b_{|\alpha|}\) is unbounded near \(S\).
+So its Taylor radius is exactly \(S\), and it has no analytic continuation to a neighborhood of \([0,\infty)\).
+\end{proof}
+
+The corollary identifies the leading logarithmic divergence from inside the disk.
+Proposition~\ref{pr:banks}(2) below gives the full local germ of \(\mathsf b_{|\alpha|}\) at \(t_*\).
+
+The action \(t_*\) has a simple origin.
+By Theorem~\ref{th:inner}, in the variable \(u\) of the centered square the profile is governed at leading order by the time \(\log(1+A/(bu^2))/(2A)\) of the flow \(\dot u=-Au-bu^3\).
+Its first vertical period is \(i\pi/A\), and the square root changes arm on the way.
+A lower Fourier mode \(\eul^{-2\pi iW}\) of a transition between clocks, translated down by \(i\pi/A\), acquires the factor \(\eul^{-2\pi^2/A}\).
+In the order this is \(\eul^{-\pi^2d/L}\), which gives \(t_*\).
+That the corresponding coefficient is nonzero is the content of Section~\ref{su:residuebounds} and Appendix~\ref{ap:root}.
+
+\subsection{Finite Abel cylinders}\label{su:cylinder}
+
+The proof of Theorem~\ref{th:allorders} approximates relative time on disks \(|A|<a/n\) of unspecified radius.
+Appendix~\ref{ap:cylinder} replaces that radius by the height of a finite Abel cylinder, which reaches \(\pi/|A|\).
+After a polynomial change matching the cubic jet and both outer fixed points, the centered square is compared with the time-one map of the flow \(\dot u=-Au-Bu^3\).
+On a band of height approaching \(\pi/|A|\) in the time of the model flow, the return becomes a near-translation (Lemma~\ref{le:flight}).
+A quasiconformal straightening gives approximate relative clocks on the band whose relative values agree to within \(O(\eul^{-\gamma n})\) for every \(\gamma<2\pi\) (Lemma~\ref{le:cylinder}), and on the positive axis they approximate the physical clock (Lemma~\ref{le:physclock}).
+Inserting these clocks in the reconstruction rows and in the induced eigenvalue problem gives approximants in the order whose differences are exponentially small, and Cauchy inversion of the telescoping sum continues the Borel transforms.
+The result is Proposition~\ref{pr:cylinder}.
+Its part (1) is the truncated Laplace representation
+\[
+ \phi(x)=\phi_\infty+\int_0^s\eul^{-xt}\mathsf b_\phi(t)\,dt+O_s(\eul^{-sx})\qquad(0<s<t_*,\ x\to+\infty),
+\]
+and its part (2) gives the continuations of Theorem~\ref{th:stokes}(2).
+Parts (3)--(5) give the lateral Borel--Laplace sums on sectors of opening greater than \(\pi\), both in the order and at fixed \(A\).
+Part (6) says that the direct contribution of the eigenvalue problem to a jump at the first positive action vanishes.
+So a jump of \(\delta\) at \(t_*\) must come through the matched return and scale.
+
+\subsection{The lateral clocks at the first action}\label{su:lateral}
+
+We now compare the lateral sums of Proposition~\ref{pr:cylinder} with the physical functions on the positive axis.
+The comparison is made first at fixed real \(A\), where the lateral clocks differ from the straight clocks by Fourier series in \(\Theta_A=\eul^{-2\pi^2/A}\).
+
+\emph{The horn coefficient.}
+At \(d=\infty\) let \(W_-\) and \(W_+\) be the attracting times \(-J/(2L_\infty)\) on the left and right arms, normalized by \(W_-(0)=0\) and \(W_+(1)=1/2\).
+They continue to the wings by Lemma~\ref{le:wings}, and \(W_+(G(x))=W_-(x)+1/2\) by \(H\circ G=q_\infty H\).
+Let \(I=G^{-1}\) be the inverse branch of the limiting return at \(c_\infty\).
+By the Epstein property of the limit \cite[\S2.6]{LS}, used in the proof of Theorem~\ref{th:inner}, \(I\) exchanges the half-planes univalently and \(I^{\circ2}\) is a univalent self-map of each half-plane.
+Let \(\Psi\) be the repelling time of \(G^{\circ2}\) on each half-plane, that is, the Abel coordinate of \(I^{\circ2}\) normalized by \(\Psi(I^{\circ2}(x))=\Psi(x)-1\).
+Near \(c_\infty\) the region \(\Im W_\pm<0\) is the lower half-plane on the left arm and the upper half-plane on the right arm, by \(W_\pm(c_\infty+t)\sim1/(2bt^2)\).
+On the right arm, in this lower time overlap, \(\Psi-W_+\) is invariant under \(G^{\circ2}\), so it is a function of \(W_+\) of period one, and it is bounded as \(\Im W_+\to-\infty\).
+Write
+\begin{equation}\label{eq:horn}
+ \Psi-W_+=\varkappa_++\sum_{k\ge1}\mathsf h_k\,\eul^{-2\pi ikW_+},\qquad\mathsf h=\mathsf h_1 .
+\end{equation}
+We call \(\mathsf h\) the \emph{horn coefficient}.
+Lemma~\ref{le:halfstep} below shows that on the left arm the same expansion holds with \(W_-\) and coefficients \((-1)^k\mathsf h_k\).
+
+\begin{lemma}\label{le:halfstep}
+The two repelling times satisfy \(\Psi'(G(a))G'(a)=\Psi'(a)\), where the time at \(G(a)\) is the one in the half-plane containing \(G(a)\).
+On the left arm, in the lower time overlap, \(\Psi-W_-=\varkappa_-+\sum_{k\ge1}(-1)^k\mathsf h_k\eul^{-2\pi ikW_-}\).
+The same half-step relation holds at every small \(A\ge0\) and for nearby complex data: the reversing map sends the absolute clock of one arm to that of the other with time increment exactly \(1/2\).
+\end{lemma}
+
+\begin{proof}
+The square of \(I\) attracts each half-plane into a vertical petal at \(c_\infty\).
+To see this, compare a compact set with an orbit asymptotic to \(c_\infty+i/\sqrt{2bj}\) by the Schwarz--Pick lemma, so that iterates stay at bounded hyperbolic distance from it.
+They tend to \(c_\infty\) in a closed angular subinterval of the half-plane.
+In the inverse square coordinate \(Y=1/(2bt^2)\) the increments tend uniformly to \(-1\) there, so \(Y_j/j\to-1\), which is entry into the petal.
+Taking a common iterate of two points proves injectivity of the continued time.
+On the petals, remove the even terms of degrees two and four by a real local change.
+The square has the form \(t-bt^3+O(t^5)\) and the reversing germ the form \(-t+a_3t^3+O(t^5)\), and the repelling time has the expansion \(Y+a\log(-Y)+C+o(1)\) with the same \(a\) on both sides.
+So composition with the reversing germ changes the time by a quantity with a limit along inverse orbits, which is constant by invariance.
+This gives the derivative identity on the petals, and analytic continuation gives it everywhere.
+The map \(G\) takes the lower time overlap of the left arm to that of the right arm, with \(W_+(G(a))=W_-(a)+1/2\).
+Substituting in \eqref{eq:horn} multiplies the \(k\)-th mode by \(\eul^{-\pi ik}=(-1)^k\).
+At \(A\ge0\) the same argument applies to the absolute clocks, normalized by the multiplier: the reversing map has derivative \(-\eul^{-A/2}\) at the center, so it shifts the logarithmic time \(-\log|u|/A\) by \(1/2\) at the attracting end.
+\end{proof}
+
+\emph{Straight and lateral clocks.}
+Let \(A>0\) be small and real, and let the data be near the limit, possibly complex.
+On the half-plane \(\Re z\ge R/3\) of the chart of Lemma~\ref{le:flight}, for the sign \(\sigma\) of the arm, put
+\[
+ \mathsf B_{\sigma}(z)=\lim_{j\to\infty}\bigl(\mathsf f_{\sigma}^{\circ j}(z)-j\bigr),\qquad\mathsf U_\sigma=\mathsf B_\sigma-\mathsf B_\sigma(R)+R .
+\]
+The limit exists: \(|\mathsf p_A(z)|^2\le CA/(\eul^{2A\Re z}-1)\), so \(|\mathsf r|\le C/\Re z\), \(|\mathsf r|\le CA\eul^{-2A\Re z}\) for \(A\Re z\ge1\), and \(|\mathsf r'|\le C/(\Re z)^2\).
+The product of derivatives along an orbit then differs from one by \(O(1/R)\), so \(|\mathsf B_\sigma'-1|\le C/R\).
+By Lemma~\ref{le:physclock} these are the physical clocks up to constants.
+Put \(P_A=\pi/A\).
+The curve \(\eul^{2Az}-1\) winds once around \(0\) as \(z\) moves up by \(iP_A\) on this half-plane.
+So the branch continued vertically satisfies \(\mathsf p_{\sigma}(z+iP_A)=\mathsf p_{-\sigma}(z)\), and
+\begin{equation}\label{eq:shift}
+ \mathsf U_\sigma(z+iP_A)=\mathsf U_{-\sigma}(z)+iP_A+d_{\sigma,A},\qquad d_{\sigma,A}=\mathsf B_{-\sigma}(R)-\mathsf B_\sigma(R).
+\end{equation}
+By Lemma~\ref{le:halfstep}, if \(z_G\) is the opposite-chart time of the image under the reversing map of \(\mathsf p_\sigma(R)\), then
+\begin{equation}\label{eq:dsigma}
+ d_{\sigma,A}=\tfrac12-\bigl(\mathsf U_{-\sigma}(z_G)-\mathsf U_{-\sigma}(R)\bigr),
+\end{equation}
+a bounded analytic function of the data with a finite limit \(d_{\sigma,0}\) as \(A\to0\).
+No absolute logarithmic constant enters.
+
+Let \(\theta>0\) be small, nonresonant for \(\delta\), and let \(h=-\cot\theta\).
+The \emph{upper lateral clock} \(\mathsf V_\sigma\) is the clock of the sectorial solution of Proposition~\ref{pr:cylinder}(5) in the direction \(\theta\), evaluated at real \(A\).
+Its seam can be deformed, by linear interpolation of real parts at each height and the comparison of Lemma~\ref{le:cylinder}, to the bent seam that runs along \(\Re z=R\) up to height \(P_A-Y\), bends to \(\Re z=-R\) by height \(P_A-Y/2\), and stays there.
+Here \(Y\) is a large fixed multiple of \(R\), and \(A\) is so small that \(P_A>4Y\).
+Along all intermediate seams the points stay away from \(iP_A\Z\): they pass to the right of \(0\), to the left of the positive lattice points and to the right of the negative ones.
+On fixed-width bands about them \(|\mathsf p_A|^2\le C(1/R+A)\), and the estimate of Step~4 of the proof of Proposition~\ref{pr:cylinder} is uniform, because the outer fixed points are matched in \eqref{eq:matched}.
+
+\begin{lemma}\label{le:transfer}
+For entry points \(z,z'\) on the arm of sign \(\sigma\),
+\begin{equation}\label{eq:transfer}
+ \bigl[\mathsf V_\sigma-\mathsf U_\sigma\bigr]_{z'}^{z}
+ =\Theta_A\,\mathsf a_{\sigma,A}\eul^{2\pi id_{\sigma,A}}\bigl[\eul^{-2\pi i\mathsf U_\sigma}\bigr]_{z'}^{z}+O(\Theta_A^2),
+\end{equation}
+where \([g]_{z'}^z=g(z)-g(z')\), and \(\mathsf a_{\sigma,A}\) is the first Fourier coefficient of a translated transition defined below, bounded and analytic in the data.
+As \(A\to0\), \(\mathsf a_{\sigma,A}\) tends to the coefficient \(\mathsf a_\sigma\) of \(\eul^{-2\pi iv}\) in the repelling time minus the attracting time of the limiting problem, in the variable \(v=\mathsf U_{-\sigma,0}\) on the lower time overlap.
+In the physical normalization of the left arm,
+\begin{equation}\label{eq:leftforcing}
+ \bigl[\mathsf V_--\mathsf U_-\bigr]_{0}^{x}=\Theta_A\bigl(\mathsf h\,(\eul^{-2\pi iW_-(x)}-1)+o(1)\bigr),
+\end{equation}
+with the clocks evaluated at the spatial points \(x\) and \(0\) of the left wing.
+\end{lemma}
+
+\begin{proof}
+On the common right part of the seams below the bend, \(\mathsf V_\sigma-\mathsf U_\sigma\) is a periodic function of \(u=\mathsf U_\sigma\).
+Its derivative is bounded at the lower end, so only the modes \(\eul^{-2\pi iku}\), \(k\ge1\), occur besides the constant: integrate the derivative over horizontal periods tending to \(-i\infty\).
+Translate the bent seam down by \(iP_A\).
+On the common right part \(u-iP_A-d_{\sigma,A}\) becomes \(\mathsf U_{-\sigma}\), by \eqref{eq:shift}.
+On the translated seam the step converges on compact sets to the parabolic step of the opposite sign below the origin.
+The translated rectifications converge modulo constants to the parabolic rectification of the seam crossing from right to left below zero.
+To justify this despite the infinite ends, use on a fixed finite band the construction of Lemma~\ref{le:cylinder} with a cutoff at height \(N\).
+For fixed \(N\) it depends continuously on the step, and changing to the infinite rectification changes relative values by \(O(\eul^{-\gamma N})\) uniformly for small \(A\).
+Let first \(A\to0\), then \(N\to\infty\).
+The translated limiting seam lies on the repelling side above its bend, and its straightening is the repelling clock up to a constant: backward iteration with \(z-a\log(-z)\) and the summable defect give it on the left half-plane, and the seam may be deformed entirely to the left while avoiding \(0\).
+Let \(\mathsf a_{\sigma,A}\) be the coefficient of \(\eul^{-2\pi iv}\) in the translated lateral clock minus \(\mathsf U_{-\sigma}\) on the translated overlap, in \(v=\mathsf U_{-\sigma}\).
+It tends to \(\mathsf a_\sigma\).
+The coefficients of index \(k\) are bounded by \(C\eul^{Ck}\) uniformly in \(A\), by integration over a fixed period below the translated bend.
+Substituting \(v=u-iP_A-d_{\sigma,A}\) multiplies the \(k\)-th mode by \(\eul^{-2\pi k P_A}\eul^{2\pi ikd_{\sigma,A}}=\Theta_A^k\eul^{2\pi ikd_{\sigma,A}}\), which gives \eqref{eq:transfer}.
+
+For \eqref{eq:leftforcing} write \(W_\sigma=\mathsf U_{\sigma,0}+K_\sigma\) at the limit.
+By Lemma~\ref{le:halfstep} the physical bases, with values \(0\) and \(1/2\), satisfy \(K_{-\sigma}-K_\sigma=d_{\sigma,0}\).
+For the left arm the opposite arm is the right one, and \eqref{eq:horn} gives \(\mathsf a_-=\mathsf h\,\eul^{-2\pi iK_+}\).
+Hence
+\(\mathsf a_-\eul^{2\pi id_{-,0}}\eul^{-2\pi i\mathsf U_-}=\mathsf h\,\eul^{-2\pi i(K_+-K_--d_{-,0})}\eul^{-2\pi iW_-}=\mathsf h\,\eul^{-2\pi iW_-}\).
+Taking the base \(z'\) at the point with \(W_-=0\) gives \eqref{eq:leftforcing}.
+\end{proof}
+
+The half-step enters twice: in the sign of the left coefficient and in the cancellation of the constants.
+Omitting the opposite arm, or the difference of constants in \eqref{eq:shift}, would change \eqref{eq:leftforcing}.
+
+\emph{The full recursion.}
+For the second action and for Section~\ref{su:sharp} we need all modes.
+Besides the right clocks \(\mathsf U_R=\mathsf U_\sigma\) use the left clocks \(\mathsf U_L\), defined on \(\Re z<-R/3\) by backward iteration.
+On the left \(\mathsf p_A(z+iP_A)=\mathsf p_A(z)\), since the exponential circle no longer encloses the origin.
+As \(\Re z\to-\infty\) the step tends to translation by \(\beta_*=\log\widetilde F'(u_*)/(2A)\), where \(u_*\) is the corresponding outer fixed point.
+The reversing map exchanges the two outer fixed points and commutes with the square, so their multipliers agree.
+They are analytic in \(A\) and equal \(1+2A+O(A^2)\), so \(\kappa_*=1/\beta_*=1+O(A)\).
+On the left half-plane \(|\mathsf r|\le C/|\Re z|+CA\) and \(|\mathsf r'|\le C/|\Re z|^2\), and the difference of the step from the limiting translation is \(O(A\eul^{2A\Re z})\) for \(A|\Re z|\ge1\).
+So the limit of \(\kappa_*\mathsf f^{\circ(-j)}(z)+j\) defines the absolute left clock, its derivative is close to one, and its normalized form satisfies \(\mathsf U_L(z+iP_A)=\mathsf U_L(z)+iP_A\kappa_*\).
+For the upper sum, the tilted right clock passes to the right of the lattice points \(jiP_A\) with \(j\le0\) and to the left of those with \(j\ge1\), and the tilted left clock to the right of those with \(j<0\) and to the left of those with \(j\ge0\).
+So both are translates of one bent-seam construction, which we denote \(\mathsf V_R\) and \(\mathsf V_L\).
+For a transition \(\mathsf V-\mathsf U\) write \([\mathsf V:\mathsf U]_j\) for its Fourier coefficient of \(\eul^{2\pi ij\mathsf U}\), \(j\ne0\), on the indicated overlap.
+
+\begin{lemma}\label{le:recursion}
+At fixed small real \(A>0\) and fixed data, modulo constants,
+\begin{equation}\label{eq:recursion}
+\begin{aligned}
+ \mathsf V_R-\mathsf U_R&\equiv\sum_{j\ge1}\Theta_A^j\,\eul^{2\pi ijd_{\sigma,A}}\,[\mathsf V_L:\mathsf U_{R,\mathrm{opp}}]_{-j}\,\eul^{-2\pi ij\mathsf U_R},\\
+ \mathsf V_L-\mathsf U_L&\equiv\sum_{j\ge1}\Theta_A^j\,\eul^{-2\pi^2j(\kappa_*-1)/A}\,[\mathsf V_R:\mathsf U_L]_j\,\eul^{2\pi ij\mathsf U_L}.
+\end{aligned}
+\end{equation}
+In the first row the left clock is continued to the common right segment below the bend, with the opposite branch, and in the second the right clock is continued to the common left segment above the bend.
+Each coefficient at a fixed index, and each of its fixed derivatives, is a bounded holomorphic operation on the clocks over slightly enlarged fixed compacta, and all coefficients are bounded by \(C\eul^{Cj}\).
+The factor \(\eul^{-2\pi^2(\kappa_*-1)/A}\) is a bounded analytic unit.
+The lower recursion is obtained by reflection.
+\end{lemma}
+
+\begin{proof}
+Translate the right seam by \(iP_A\) and compare below the translated bend, and translate the left seam by \(-iP_A\) and compare above its bend.
+On the translated right segment \(u=v+iP_A+d_{\sigma,A}\), by \eqref{eq:shift}, and on the translated left segment \(u=v-iP_A\kappa_*\).
+Substituting in the negative and positive modes respectively gives the two rows.
+The other modes vanish because the derivatives are bounded at the unchanged infinite ends, as in the proof of Lemma~\ref{le:transfer}.
+The coefficients are needed only after one fixed bend.
+The horizontal transport between \(\pm R\) at the overlap height uses \(O(R)\) steps of \(z+1+\mathsf r(z)\) with \(|\mathsf r|\le C/Y\) and \(|\mathsf r'|\le C/Y^2\), so the displacement error is bounded and inverse germs have a common margin.
+These continuations agree with those along the bent seam, by the Abel identity on the overlap and the deformation of Lemma~\ref{le:cylinder}.
+A Fourier coefficient is the integral of \((\mathsf V-\mathsf U)\eul^{-2\pi ij\mathsf U}\,d\mathsf U\) between consecutive translates, a bounded operation on the clocks over a fixed compactum, and integrating over a fixed period gives the bound \(C\eul^{Cj}\).
+The factor \(\kappa_*-1=O(A)\) makes \(\eul^{-2\pi^2(\kappa_*-1)/A}\) a bounded unit.
+\end{proof}
+
+Since every lateral unknown on the right of \eqref{eq:recursion} carries a factor \(\Theta_A\), Taylor substitution expresses the upper and lower lateral clocks through order \(\Theta_A^N\) by the straight clocks, with errors \(O_N(\Theta_A^{N+1})\) on fixed compacta.
+The lower rule is the identity modulo \(\Theta_A\), so it can be inverted to the same order, and the upper clocks can be written through the lower lateral clocks alone.
+
+\emph{The first row of the matching problem.}
+The responses are computed from the first row of \eqref{eq:system}.
+
+\begin{lemma}\label{le:firstrow}
+At \(A=0\), the derivative of the first row of \eqref{eq:system} in the constrained data is a bounded isomorphism onto the functions on \(K\) vanishing at \(0\).
+The derivative of the second row in the data vanishes at \(A=0\).
+\end{lemma}
+
+\begin{proof}
+The image of the first row vanishes at \(0\), because of the base value and \(G(0)=1\).
+At \(A=0\) the two relative clocks satisfy the one-step identity near \(0\) for all free data: on the entry sectors the clocks composed with the reversing map differ from the clocks by constants, by the argument of Lemma~\ref{le:halfstep}, and the base points \(0\) and \(G(0)=1\) fix the increment to \(1/2\).
+So the second row vanishes identically in the data at \(A=0\), and its derivative is zero.
+By the injectivity in the proof of Theorem~\ref{th:allorders} the derivative of the first row alone is injective.
+It is the identity minus a compact operator, between spaces of the same index: the two constraints on \(G\) remove two dimensions, \(q\) adds one, and the condition at \(0\) in the target removes one.
+So it is a bounded isomorphism.
+\end{proof}
+
+\emph{The responses.}
+Perturb the left clock of the limiting problem by \(W_-\mapsto W_-+\epsilon(\eul^{-2\pi iW_-}-1)\), in the reconstruction of \(J\) on the left wing used in \eqref{eq:system}, and keep the right clock.
+The first row becomes \(G(z)-\exp J(qz)\) with \(J\) replaced by \(J-2L_\infty\epsilon(\eul^{-2\pi iW_-}-1)\).
+Solve the perturbed first row by Lemma~\ref{le:firstrow}, discarding the second row, and let \(\rho_q\) and \(\rho_\delta\) be the derivatives at \(\epsilon=0\) of \(q\) and of the marked eigenvalue, the latter by the bordered solve of the proof of Theorem~\ref{th:allorders}.
+Put
+\[
+ \mathsf c_q=\mathsf h\rho_q,\qquad\mathsf c_\delta=\mathsf h\rho_\delta,\qquad\mathsf c_{q^{-1}}=-\mathsf c_q/q_\infty^2,\qquad\mathsf k=\exp\bigl(\pi^2L_1/L_\infty^2\bigr).
+\]
+
+\begin{proposition}\label{pr:lateral}
+Let \(\phi=q,q^{-1},\delta\), and let \(\phi^+\) and \(\phi^-\) be its sums in small upper and lower directions as in Proposition~\ref{pr:cylinder}(4), continued to large positive \(d\).
+\begin{enumerate}
+\item For every \(\epsilon>0\),
+\(\phi^+(d)-\phi(d)=\eul^{-t_*d}M_\phi(d)+O_\epsilon(\eul^{-(2t_*-\epsilon)d})\), where \(M_\phi\) is a function on the positive axis with \(M_\phi(d)\to\mathsf k\mathsf c_\phi\).
+The lower sum satisfies the conjugate relation.
+\item For each \(0<s<t_*\),
+\(M_\phi(x)=\mathsf k\mathsf c_\phi+\int_0^s\eul^{-xv}m_\phi(v)\,dv+O_s(\eul^{-sx})\), with \(m_\phi\) holomorphic on a neighborhood of \([0,t_*)\).
+\item Put \(\mathsf J_\phi=2i\mathsf k\Im\mathsf c_\phi\) and \(\mathsf J(v)=m_\phi(v)-\overline{m_\phi(\bar v)}\).
+On a disk about \(t_*\) slit along \([t_*,\infty)\),
+\[
+ \mathsf b_\phi(t)\equiv\frac1{2\pi i}\Bigl(\frac{\mathsf J_\phi}{t_*-t}-\mathsf J(t-t_*)\log(t_*-t)\Bigr)
+\]
+modulo a holomorphic germ, with the logarithm real for \(t<t_*\).
+The continuations along both banks of \((t_*,2t_*)\) have no further singular point, and their difference, upper minus lower, is \(\mathsf J(t-t_*)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1) impose the projected equations at fixed positive \(A\), once with the straight clocks and actual data, once with the upper lateral clocks and the upper sectorial data.
+By Lemma~\ref{le:transfer}, evaluated at the actual data, their residuals differ by \(\Theta_A\) times the residual produced by the clock change \eqref{eq:leftforcing} on the left arm, plus \(o(\Theta_A)\), together with a change on the right arm that enters only the second row.
+By Lemma~\ref{le:firstrow} we may solve with the first row alone.
+The averaged projected derivative on the segment between the two solutions tends to the isomorphism of Lemma~\ref{le:firstrow}, since both solutions converge and the lateral residual and its data derivatives have the limiting values by Proposition~\ref{pr:cylinder}(5).
+So the data differ by \(\Theta_A(\mathsf h\,\dot x+o(1))\), where \(\dot x\) is the response defining \(\rho_q\) and \(\rho_\delta\).
+For the eigenvalue the direct lateral error at fixed data is \(O(\Theta_A^{1+\epsilon'})\) by Proposition~\ref{pr:cylinder}(6), and the data derivative of the spectral readout tends to its limit.
+This gives the fixed-\(A\) lateral shifts \(\Theta_A(c_\phi(A)+o(1))\) with \(c_\phi(A)\to\mathsf c_\phi\).
+Keeping the finite-\(A\) coefficient of Lemma~\ref{le:transfer} instead of its limit makes the error \(O(\Theta_A^2)\) in the clocks, hence in the residuals, and the quadratic part of the data shift is \(O(\Theta_A^2)\) by the uniform second derivatives on the fixed ball.
+
+Now change the variable.
+Write \(\widehat\phi(A)\) for the fixed-\(A\) outputs and \(\Theta_Ac_\phi(A)+O(\Theta_A^2)\) for the lateral shifts, likewise for \(L\).
+At the physical solution \(A=2\nu\widehat L(A)\) put
+\[
+ M_\phi(d)=\exp\Bigl[-\pi^2d\Bigl(\frac1{\widehat L(A)}-\frac1{L_\infty}\Bigr)\Bigr]\Bigl(c_\phi(A)+\frac{2\nu\widehat\phi'(A)c_L(A)}{1-2\nu\widehat L'(A)}\Bigr).
+\]
+The lateral implicit solution moves from the physical \(A\) by \(O(\nu\Theta_A)\), since its equation has derivative \(1+O(\nu)\).
+Taylor expansion to second order then gives (1).
+The derivative of the fixed-\(A\) difference needed here must be exponentially accurate.
+The physical and lateral fixed-\(A\) functions are bounded holomorphic on a common sector about the positive axis, and their difference is \(O(\Theta_A)\) on the ray.
+Interpolate that difference at \(A+jh_A\), \(0\le j\le p\), with \(h_A=\exp[-2\pi^2/((p+1)A)]\).
+In the first derivative the values cost \(O_p(h_A^{-1}\Theta_A)\) and the remainder \(O_p(A^{-p-1}h_A^p)\), by Cauchy's estimate on a sector disk, so a large fixed \(p\) gives any exponent below \(2\pi^2\).
+Second derivatives on the joining segment cost \(O(A^{-2})\), harmless against a quadratic shift.
+Since \(2\pi^2/A=t_*d-\pi^2L_1/L_\infty^2+O(1/d)\), \(M_\phi\to\mathsf k\mathsf c_\phi\).
+For \(q^{-1}\) the fixed ball keeps \(q\) away from \(0\), and the reciprocal readout has derivative \(-1/q^2\).
+
+For (2) apply Steps 1--2 of the proof of Proposition~\ref{pr:cylinder} to \(M_\phi\).
+Use height \(n\) for the clocks and \(m'=\lceil C_*n\rceil\) for the spectral truncation, with \(\lambda C_*>2\pi\).
+For the clocks the excluded set in \(d\) is a disk of radius \(an\), since only their Taylor disks enter, and for the spectral part use \eqref{eq:capsule2} at \(m'\).
+Each fixed number of derivatives of successive differences costs a polynomial in \(n\), absorbed by a margin in \(\gamma\).
+For the quotient by \(\nu\) in the exponent subtract the approximant's own value at \(0\) before dividing.
+The real comparison needs only the terminal index \(n=\lfloor\beta_1x\rfloor\), where the physical derivatives are handled by the same interpolation with step \(\eul^{-\gamma n/(p+1)}\).
+The contour argument of Step~2 then gives (2), with \(\gamma\) near \(2\pi\), \(a\) near \(2L_\infty/\pi\), small capsule thickness and \(s/\gamma<\beta_1<1/(a+2\varepsilon_0(C_*+1))\).
+
+For (3) fix \(0<s<t_*\) and choose the directions \(\pm\theta\) so small that (1) holds with error \(O(\eul^{-(t_*+s)x})\).
+For real \(0<t<t_*\) and large \(D\) put \(I(t)=\int_D^\infty\eul^{xt}(\phi^+(x)-\phi^-(x))\,dx\).
+By (1) and (2), \(I\) continues to \(\Re t<t_*+s\) off \([t_*,t_*+s]\), modulo a holomorphic function, as
+\[
+ \frac{\mathsf J_\phi}{t_*-t}+\int_0^s\frac{\mathsf J(v)}{t_*+v-t}\,dv .
+\]
+Subtracting \(\mathsf J(t-t_*)\) inside the integral near \(t_*\) produces the logarithm.
+For \(\Re t<0\), Fubini identifies \(I\) with the upper minus the lower ray integral of \(\mathsf b_\phi(z)\eul^{-D(z-t)}/(z-t)\).
+Continue \(t\) through \(0\) between the rays, deforming the paths around \(0\) to the right of \(t\).
+On returning the paths to their positions one gains \(2\pi i\,\mathsf b_\phi(t)\), since the displaced upward path minus the original one encircles \(t\) counterclockwise, while the original ray integrals are holomorphic near the positive axis away from \(0\).
+This gives the local form and the continuation along both banks of \((t_*,t_*+s)\) with jump \(\mathsf J(t-t_*)\).
+\end{proof}
+
+The residue in Proposition~\ref{pr:lateral}(3) is \(-\mathsf J_\phi/(2\pi i)=-(\mathsf k/\pi)\Im\mathsf c_\phi\).
+So the first singular point is a pole exactly when \(\Im\mathsf c_\phi\ne0\).
+For the logarithm we need a one-sided form of the first-order comparison.
+
+\begin{lemma}\label{le:onesided}
+Let \(\phi=q,q^{-1},\delta,L\).
+At fixed small real \(A>0\), choose small nonresonant angles on the two sides, opposite under conjugation, and let \(\widehat\phi_\pm(A)\) be the two lateral fixed-\(A\) outputs.
+Then
+\begin{equation}\label{eq:onesided}
+ \widehat\phi_+(A)-\widehat\phi_-(A)=\Theta_A\,c_\phi^-(A)+O(\Theta_A^2),
+\end{equation}
+where \(c_\phi^-\) is holomorphic on a sector of opening greater than \(\pi\) about a small lower direction, with a Gevrey-one expansion there, and \(\mathsf kc_\phi^-(A)\to\mathsf J_\phi\) as \(A\downarrow0\).
+\end{lemma}
+
+\begin{proof}
+On fixed overlap compacta the central straight clocks and the two lateral clocks differ modulo constants by \(O(\Theta_A)\), by the first row of \eqref{eq:recursion}.
+For the outer straight clock the same holds by the second row, since \(\eul^{-2\pi^2(\kappa_*-1)/A}\) is a bounded unit and the outer multiplier is the same at the two outer roots.
+So in the first-mode formula for the central clock one may replace all central and outer clock inputs by the lower lateral ones, with error \(O(\Theta_A^2)\) in the change.
+After this replacement the upper and lower first-mode extractions are two analytic operations on the same lower data, with frequencies of opposite sign and their respective spatial determinations.
+Neither involves complex conjugation of the input.
+They are integrations over one fixed period on the two overlaps, with local inverse evaluations on larger compacta, and the shift constants are the relative expressions \eqref{eq:dsigma}.
+So both make sense on the lower sector of Proposition~\ref{pr:cylinder}(5).
+The higher modes cost \(O(\Theta_A^2)\) by the bound \(C\eul^{Cj}\).
+The inverse of the lower projected derivative gives the linear output with quadratic error, and the direct spectral difference is \(O(\Theta_A^2)\) by Proposition~\ref{pr:cylinder}(6) with small angles.
+The leading constant of upper minus lower is \(c_\phi(0)-\overline{c_\phi(0)}=2i\Im\mathsf c_\phi\), by Proposition~\ref{pr:lateral} and reflection.
+For \(q^{-1}\), \(q_+^{-1}-q_-^{-1}=-(q_+-q_-)/(q_+q_-)\), so the lower first coefficient is \(-c_q^-/q_-^2\) with an \(O(\Theta_A^2)\) error and the same sector.
+\end{proof}
+
+As a check of the sign conventions, take the free clock problem with \(B=1\) in the model.
+The step \(z\mapsto z+1\) has no jump.
+For the perturbed step \(z+1+\epsilon A^2/\sinh^2(Az)\), which is analytic in the spatial variable, the derivative in \(\epsilon\) of the difference of the forward clock at \(z=1/4\) and \(z=3/4\) is \(F_{1/4}(A)-F_{3/4}(A)\), with \(F_z(A)=\sum_{l\ge0}A^2/\sinh^2(A(z+l))\).
+Euler--Maclaurin and the Fourier series of the Bernoulli polynomials show that its shifted Borel transform in \(A\) is \(-16\pi t/((2\pi^2)^2-t^2)\) modulo a function regular on \(|t|<4\pi^2\), with residue \(8\pi\) at \(2\pi^2\).
+The repelling minus attracting clock at \(A=0\) is \(-\pi^2\csc^2(\pi z)\), with first lower Fourier coefficient \(4\pi^2\), and the two evaluations multiply it by \(-2i\).
+The formula of Proposition~\ref{pr:lateral}(3), in the variable \(1/A\), predicts the residue \(-\Im(-8\pi^2i)/\pi=8\pi\), in agreement.
+
+\subsection{The bounds that fix the residues}\label{su:residuebounds}
+
+By Proposition~\ref{pr:lateral} the residues are \(-(\mathsf k/\pi)\Im(\mathsf h\rho_\phi)\).
+It remains to show that \(\Im(\mathsf h\rho_q)\) and \(\Im(\mathsf h\rho_\delta)\) are nonzero, and to find their signs.
+These are statements about the limiting map at \(d=\infty\).
+Appendix~\ref{ap:root} constructs that map as the zero \(X_\infty\) of an analytic equation \eqref{eq:rootsys} near an explicit polynomial in a Wiener algebra, identifies it with the limit of Proposition~\ref{pr:limit}, and proves the following bounds.
+The finite inequalities in these proofs are exact comparisons of integers, verified by the ancillary script \texttt{stokes.py}, and the analytic truncation and distortion estimates of the appendix transport them to the actual limiting return.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{3.6cm}>{\raggedright}p{6.4cm}l}
+quantity & bound & source\tabularnewline
+\hline
+root & \(\|X_\infty-X_*\|<10^{-43}\), and at \(X_\infty\) one has \(.03338<q<.03339\) and \(.3911<c<.3912\) & Lemma~\ref{le:root}\tabularnewline
+inverse & \(\|\mathcal R'(X_\infty)^{-1}\|<12\) & Lemma~\ref{le:root}\tabularnewline
+scale response & \(-.087<\Re\rho_q<-.0866\), \(-.0167<\Im\rho_q<-.0163\) & \eqref{eq:rhoq}\tabularnewline
+eigenvalue response & \(\Re\rho_\delta>62\), \(|\Im\rho_\delta|<39\) & Lemma~\ref{le:cone}\tabularnewline
+horn coefficient & \(\Re a_2>.34\), \(|\Im a_2|<.22\), \(a_2=2\pi i\mathsf h\) & Lemma~\ref{le:horn}\tabularnewline
+\end{tabular}
+\end{center}
+
+The root bounds and the inverse bound give the identification of \(X_\infty\) with the limiting data (Lemma~\ref{le:identify}) and the decimal bounds for \(t_*\).
+The two response bounds and the horn bounds are the inputs of the sign computation in the proof of Theorem~\ref{th:stokes} below.
+Remark~\ref{re:stokesnum} records numerical estimates of these quantities, which are not used in any proof.
+
+\subsection{Proof of the Stokes theorem}\label{su:stokesproof}
+
+\begin{proof}[Proof of Theorem~\ref{th:stokes}]
+By Lemma~\ref{le:identify} the estimates of Appendix~\ref{ap:root} concern the limiting data, so \(\rho_q\), \(\rho_\delta\) and \(a_2=2\pi i\mathsf h\) are the quantities of Section~\ref{su:lateral}.
+
+\emph{Part (1).}
+The script tests \(t_*=2\pi^2/(-2\log q)\) at the trial point, with slack larger than the root error \(10^{-43}\) of Lemma~\ref{le:root}, and this gives the decimal bounds.
+By Lemma~\ref{le:cone} and Proposition~\ref{pr:cone}, \(\delta_\infty>29>\eul^\pi\), so \(\pi\log\delta_\infty>\pi^2\) and \(t_\delta>t_*\).
+
+\emph{Part (2)} is Proposition~\ref{pr:cylinder}(1)--(2).
+
+\emph{Part (3).}
+Proposition~\ref{pr:lateral}(3) gives the local form with
+\[
+ R_\phi=-\frac{\mathsf J_\phi}{2\pi i}=-\frac{\mathsf k}{\pi}\Im\mathsf c_\phi,\qquad B_\phi(v)=-\frac{\mathsf J(v)}{2\pi i}.
+\]
+Since \(\mathsf h=a_2/(2\pi i)\), \(\Im\mathsf c_\phi=\Im(a_2\rho_\phi/(2\pi i))=-\Re(a_2\rho_\phi)/(2\pi)\) for \(\phi=q,\delta\).
+By Lemma~\ref{le:horn}, \eqref{eq:rhoq} and Lemma~\ref{le:cone},
+\[
+ \Re(a_2\rho_q)<-.34\cdot.0866+.22\cdot.0167<0,\qquad\Re(a_2\rho_\delta)>.34\cdot62-.22\cdot39>0 .
+\]
+So \(\Im\mathsf c_q>0\), \(\Im\mathsf c_\delta<0\) and \(\Im\mathsf c_{q^{-1}}=-\Im\mathsf c_q/q_\infty^2<0\).
+Since \(\mathsf k>0\), \(R_q<0\), \(R_\delta>0\) and \(R_{q^{-1}}>0\).
+These conclusions do not depend on the sign of the small real part of \(\mathsf h\).
+
+It remains to show that \(B_\phi\) is not identically zero.
+Let \(\phi=q,q^{-1},\delta\), and use the same symbols for \(L\).
+Let \(\phi^\pm\) be the lateral outputs in the order, and \(\widehat\phi_\pm(A)\) those at fixed \(A\) of Lemma~\ref{le:onesided}.
+At a large real order \(d\) let \(A_\pm\) solve \(A_\pm=2\widehat L_\pm(A_\pm)/d\), and put \(Z=\eul^{-t_*d}\), \(\Theta=\Theta_{A_-}\) and \(\mathsf a_0=2\pi^2\).
+The comparison \eqref{eq:onesided} holds also at \(A_\pm\) with an \(O(\Theta^2)\) error.
+Indeed \(A_\pm\) are within \(O(A\Theta)\) of the positive physical \(A\), the remainder of \eqref{eq:onesided} has derivative \(O(A^{-2}\Theta^{3/2})\) on the real ray, by cubic interpolation at spacing \(\Theta^{1/2}\) and the sector Cauchy bound on the fourth derivative, and second derivatives on the short segment are \(O(A^{-2})\).
+The exponentials at these arguments have ratio \(1+O(\Theta/A)\).
+Put \(\mathsf h_d=2/(d-2\widehat L_-'(A_-))\), and evaluate all unmarked functions at \(A_-\).
+Then \(A_+-A_-=\mathsf h_d\Theta c_L^-+O(\Theta^2)\), since the displacement is \(O(A\Theta)\) and each derivative of the exponential costs \(\mathsf a_0/A^2\).
+Expanding \(\phi^+(d)-\phi^-(d)=\widehat\phi_+(A_+)-\widehat\phi_-(A_-)\) to second order and keeping the only second-order term with a growing factor gives
+\begin{equation}\label{eq:secondorder}
+ \phi^+(d)-\phi^-(d)=Z\,C^-(d)+Z^2\Bigl[d\,\frac{\pi^2}{L_\infty^2}\mathsf J_\phi\mathsf J_L+O(1)\Bigr],\qquad
+ C^-(d)=\frac{\Theta}{Z}\bigl(c_\phi^-+\mathsf h_d\widehat\phi_-'c_L^-\bigr).
+\end{equation}
+The growing term is \(\Theta^2(\mathsf a_0/A_-^2)\mathsf h_dc_L^-c_\phi^-\), and \((\mathsf a_0/A_-^2)\mathsf h_d\sim d\pi^2/L_\infty^2\) since \(A_-\sim2L_\infty/d\).
+All second derivatives of the sectorial functions are bounded on reduced sectors, two derivatives of \(\Theta\) in the other terms cost \(O(\Theta/A^4)\), and \(\Theta^3/A^2=o(\Theta^2)\).
+Also \(\Theta/Z=\mathsf k+O(1/d)\) is a sectorial Gevrey unit, since after removing the constant in \(1/\widehat L_-\) the division by \(\nu\) preserves the Gevrey estimates, and so is \(C^-\), on a common reduced lower sector of opening greater than \(\pi\).
+Here \(\mathsf J_L=-\mathsf J_q/q_\infty\) is the jump of \(L=-\log q\).
+
+Suppose \(B_\phi=0\).
+Then \(\mathsf b_\phi\) is meromorphic at \(t_*\), with no other singular point on either bank of \((t_*,2t_*)\) by Proposition~\ref{pr:lateral}(3).
+Deform the two nearby rays past the pole to real part \(t_*+\epsilon'\).
+For \(\delta\) choose the angle so small that this finite segment lies in the strip of Theorem~\ref{th:stokes}(2).
+This picks up only \(Z\mathsf J_\phi\), so \(\phi^+-\phi^-=Z\mathsf J_\phi+O(\eul^{-(t_*+\epsilon')d})\).
+Comparing with \eqref{eq:secondorder}, \(C^--\mathsf J_\phi\) is \(O(\eul^{-\epsilon'd})\) on the positive axis, so its asymptotic expansion on the lower sector vanishes.
+By uniqueness on a sector of opening greater than \(\pi\), the inverse Laplace argument of Step~4 of the proof of Proposition~\ref{pr:cylinder}, \(C^-\equiv\mathsf J_\phi\).
+But the left side of \eqref{eq:secondorder} is purely imaginary on the positive axis, \(Z\mathsf J_\phi\) is purely imaginary, and \(\mathsf J_\phi\mathsf J_L=-4\mathsf k^2\Im\mathsf c_\phi\Im\mathsf c_L\) is real and nonzero.
+Taking real parts in \eqref{eq:secondorder} gives \(d\pi^2\mathsf J_\phi\mathsf J_L/L_\infty^2=O(1)\), a contradiction for large \(d\).
+For \(q^{-1}\) the same argument applies with the lower coefficient \(-c_q^-/q_-^2\) of Lemma~\ref{le:onesided} and jump \(-\mathsf J_q/q_\infty^2\).
+This proves that \(B_\phi\ne0\), without locating its first nonzero Taylor coefficient.
+
+\emph{Part (4).}
+By part (2) and \(t_\delta>t_*\), each \(\mathsf b_\phi\) is holomorphic on \(|t|<t_*\), and by part (3) it is singular at \(t_*\).
+So the radius is \(t_*\), and \(\mathsf b_\phi\) has no analytic continuation to a neighborhood of \([0,\infty)\).
+If \(|\phi_n|\le CK^n(n!)^s\) with \(s<1\), the coefficients of \(\mathsf b_\phi\) would be at most \(CnK^n(n!)^{s-1}\), and \(\mathsf b_\phi\) would be entire, a contradiction.
+\end{proof}
+
+The leading jump at \(t_*\) is controlled by the first mode of the lateral recursion \eqref{eq:recursion}.
+The higher modes, fed back through the order equation, give the singular points on the two banks beyond \(t_*\).
+The leading terms there come from the variation of the action alone, and Lagrange inversion computes them.
+For \(\phi=q,q^{-1},\delta,L\) put \(\mathsf J_L=-\mathsf J_q/q_\infty\) and
+\[
+ K_{\phi,n}=\frac{n^{n-1}}{n!}\Bigl(\frac{\pi^2\mathsf J_L}{L_\infty^2}\Bigr)^{n-1}\mathsf J_\phi\qquad(n\ge1),
+\]
+which is nonzero by Theorem~\ref{th:stokes}.
+By the \emph{upper} and \emph{lower bank} we mean the continuations of a Borel germ along paths just above and just below the positive axis.
+
+\begin{proposition}\label{pr:banks}
+\begin{enumerate}
+\item For \(\phi=q,q^{-1},\delta,L\) the upper bank of \(\mathsf b_\phi\) is holomorphic between consecutive multiples of \(t_*\).
+At \(nt_*\) it is
+\[
+ \frac{(n-1)!\,K_{\phi,n}}{2\pi i\,(nt_*-t)^n}
+\]
+plus lower powers of \((nt_*-t)^{-1}\), a germ holomorphic at \(nt_*\) times \(\log(nt_*-t)\), and a holomorphic germ.
+The lower bank is the reflection of the upper bank.
+\item The same holds for \(|\alpha|\), with leading term \((n-2)!\,K_{L,n}/(2\pi i(nt_*-t)^{n-1})\) for \(n\ge2\).
+At \(t_*\), on a disk slit along \([t_*,\infty)\), \(\mathsf b_{|\alpha|}(t)=B_{|\alpha|}(t-t_*)\log(t_*-t)+D_{|\alpha|}(t-t_*)\) with \(D_{|\alpha|}\) holomorphic at \(0\).
+Here \(B_{|\alpha|}\) is the shifted Borel transform of the formal series \(-\nu(|\alpha|/q)\bigl(R_q+\widetilde B_q\bigr)\), in which \(|\alpha|\) and \(q\) stand for their formal series and \(\widetilde B_q\) is the formal series without constant term whose shifted Borel transform is \(B_q\).
+In particular \(B_{|\alpha|}(0)=-R_q/q_\infty\).
+\item For \(\phi=q,q^{-1},\delta,|\alpha|\) let \(U\) and \(V\) be the upper and lower banks on \((t_*,2t_*)\).
+The continuation that passes above \(t_*\) and then makes \(k\) positive circuits about \(t_*\) is \((1-k)U+kV\), \(k\in\Z\).
+Its leading coefficient at \(2t_*\) is \(1-2k\) times that of \(U\), so no such winding removes the singular point \(2t_*\).
+The continuation of the logarithmic germ \(B_\phi\) along \((0,t_*)\) has at \(t_*\) a pole of order two for \(\phi=q,q^{-1},\delta\) and of order one for \(|\alpha|\), modulo a logarithmic remainder.
+\end{enumerate}
+\end{proposition}
+
+For \(n=1\), part~(1) recovers Proposition~\ref{pr:lateral}(3) for \(q,q^{-1},\delta\). For \(n=2\) its leading coefficient comes from the growing term in \eqref{eq:secondorder}.
+The proposition concerns the banks and the windings about \(t_*\) only.
+It does not determine the singular set on other sheets, nor the first nonzero Taylor coefficient of \(B_\phi\): adding a polynomial to a germ changes any finite Taylor jet and preserves its leading pole.
+
+\begin{proof}
+\emph{The fixed-multiplier expansion.}
+Fix a depth \(N\).
+Choose opposite small nonresonant angles such that, by Proposition~\ref{pr:cylinder}(6), the direct frozen spectral difference is \(O(\Theta_A^{N+2})\), with finitely many data derivatives.
+We show that on the real ray
+\begin{equation}\label{eq:fixedAexp}
+ \widehat\phi_+(A)=\widehat\phi_-(A)+\sum_{j=1}^N\Theta_A^j\,c_{\phi,j}(A)+O(\Theta_A^{N+1}),
+\end{equation}
+where the \(c_{\phi,j}\) are holomorphic and bounded on a common sector of opening greater than \(\pi\) about a small lower direction, with Gevrey-one expansions there, and \(c_{\phi,1}=c_\phi^-\) is the coefficient of Lemma~\ref{le:onesided}.
+By the paragraph after Lemma~\ref{le:recursion}, Taylor substitution in \eqref{eq:recursion} writes the upper clocks through order \(\Theta_A^N\) by the lower lateral clocks.
+First the reflected recursion recovers the straight clocks from the lower clocks degree by degree, and then the upper recursion gives the upper clocks.
+Each clock is normalized at its anchor, the constants of the central shifts come from \eqref{eq:dsigma}, and the two overlaps use their own continuations of the input, as in Lemma~\ref{le:onesided}.
+A continued value of a lateral clock on the opposite anchor segment is read by finitely many horizontal Abel steps at a fixed large height, as in the proof of Lemma~\ref{le:recursion}.
+So each coefficient is a finite composition of analytic operations on the lower clocks over enlarged fixed compacta, chosen backwards from the outputs with a margin at each step.
+Truncating a mode sum beyond \(N\) costs \(O(\Theta_A^{N+1})\) by the bounds \(C\eul^{Cj}\).
+At each fixed depth and chosen pair of angles use a common strict lower subsector of opening greater than \(\pi\) for the lower clocks and the frozen lower spectral function, and a smaller radius.
+All coefficient operations on this sector use the same lower inputs evaluated on the enlarged spatial compacta, including the finitely continued values on the other overlap.
+Complex conjugation is used only to write the lower recursion, never as an operation on the lower inputs.
+Insert the result into the projected system of Theorem~\ref{th:allorders} and cancel successive coefficients with the inverse of the lower projected derivative, which is uniformly bounded.
+Evaluate the spectral output on the resulting data using the frozen lower readout. Proposition~\ref{pr:cylinder}(6), with the angles chosen above, bounds the error from replacing the upper frozen readout by the lower one at the same data by \(O(\Theta_A^{N+2})\).
+Finite analytic operations, differentiation on strict subsectors and uniformly bounded inverses preserve Gevrey-one estimates.
+This gives \eqref{eq:fixedAexp}.
+
+\emph{The order equation.}
+At a large real order \(d\) let \(l=L^-(d)\), so that \(l=\widehat L_-(2\nu l)\), and write \(L^+(d)=l+\nu v\), \(Z=\eul^{-t_*d}\) and \(\xi=dZ\).
+The upper root \(A_+=2\nu L^+\) is within \(O(A\Theta_A)\) of the real physical root, as in the proof of Theorem~\ref{th:stokes}.
+The remainder in \eqref{eq:fixedAexp} is bounded and holomorphic on a sector about the positive ray.
+Interpolate it at \(N+2\) real nodes from the real root with spacing \(A\Theta_A\).
+The nodal values are \(O(\Theta_A^{N+1})\), since the exponential ratios are \(1+O(\Theta_A/A)\), the Lagrange weights at \(A_+\) are bounded, and the Cauchy remainder on a circle of radius a fixed multiple of \(A\) is \(O(\Theta_A^{N+2})\).
+So \eqref{eq:fixedAexp} holds at \(A_+\) with error \(O(\Theta_A^{N+1})\).
+At \(A_+\),
+\[
+ \Theta_{A_+}=\nu\xi\,\mathsf k_d\exp\Bigl(\frac{\pi^2v}{l(l+\nu v)}\Bigr),\qquad\mathsf k_d=\exp\bigl\{d(t_*-\pi^2/l)\bigr\}\to\mathsf k .
+\]
+Subtract \(l=\widehat L_-(2\nu l)\) from \(L^+=\widehat L_+(A_+)\) and divide by \(\nu\).
+The term of degree zero in \(\xi\) is \((\widehat L_-(2\nu l+2\nu^2v)-l)/\nu=O(\nu v)\), and the term of degree \(j\) carries the factor \(\nu^{j-1}\xi^j\).
+After subtracting the limiting constant from \(1/l\) before dividing by \(\nu\), at the cost of one index in the Gevrey remainders, all coefficients are bounded and holomorphic on a common lower sector for small \(v\) and \(\xi\), with Gevrey-one estimates.
+The analytic implicit function theorem gives a solution on a fixed disk in \(\xi\), with zero constant term, and the actual \(v\) differs from it by \(O(dZ^{N+1})\).
+Treat \((\phi^+-\phi^-)/\nu\) in the same way.
+Its Taylor coefficients \(F_{\phi,n}\) in \(\xi\) are lower sectorial Gevrey-one functions of \(d\), and
+\[
+ \phi^+-\phi^-=\sum_{n=1}^NZ^nd^{n-1}F_{\phi,n}(d)+O(d^NZ^{N+1}).
+\]
+As \(d\to\infty\), \(\mathsf k_dc_{\phi,1}\to\mathsf J_\phi\) by Lemma~\ref{le:onesided}, and the terms with \(j\ge2\) carry a positive power of \(\nu\).
+So the limiting equations are \(v=\xi\mathsf J_L\eul^{\pi^2v/L_\infty^2}\), with output \(\xi\mathsf J_\phi\eul^{\pi^2v/L_\infty^2}=(\mathsf J_\phi/\mathsf J_L)v\).
+Lagrange inversion gives \(F_{\phi,n}(\infty)=K_{\phi,n}\).
+For \(|\alpha|=\eul^{\nu L}\) divide the difference by \(\nu^2\) instead.
+This replaces \(d^{n-1}\) by \(d^{n-2}\), with limiting coefficient \(K_{L,n}\).
+
+\emph{The banks.}
+The lateral sums of \(L\) and \(|\alpha|\) are analytic composites of those of \(q\), and by the inversion of Step~4 of the proof of Proposition~\ref{pr:cylinder} they are Laplace integrals of the continued Borel germs along the two rays.
+So for all five functions the function \(I(t)\) of the proof of Proposition~\ref{pr:lateral}(3) satisfies: \(I(t)-2\pi i\,\mathsf b_\phi(t)\) continues holomorphically along every path between the two rays, in particular along both banks.
+Split \(d^{n-1}F_{\phi,n}\), respectively \(d^{n-2}F_{|\alpha|,n}\), into its polynomial part and a remainder of order \(1/d\).
+The remainder is the Laplace integral of an analytic germ \(g\) along a small lower ray, by the inversion of Step~4.
+A monomial \(Z^nd^j\) contributes \(j!/(nt_*-t)^{j+1}\) to \(I\), modulo an entire function.
+After enlarging \(D\), the remainder contributes
+\[
+ \int_0^{\eul^{-i\theta'}\infty}\frac{g(v)\,\eul^{-D(nt_*+v-t)}}{nt_*+v-t}\,dv,\qquad0<\theta'<\pi/2,
+\]
+first for \(\Re t\) very negative, by Fubini.
+Its cut runs downward from \(nt_*\), so it continues along the whole upper bank.
+Near \(nt_*\), subtracting \(g(t-nt_*)\) on a short initial segment shows that it equals \(-g(t-nt_*)\log(nt_*-t)\) plus a holomorphic germ, and the cuts from the other multiples miss a small disk about \(nt_*\).
+The error term integrates to a function holomorphic on \(\Re t<(N+1)t_*\).
+Dividing by \(2\pi i\) gives (1) and the first assertion of (2), and reflection gives the lower bank.
+
+At \(n=1\) for \(|\alpha|\) there is no polynomial part, so the singularity at \(t_*\) is logarithmic.
+Its germ is \(-g/(2\pi i)\), where \(g\) is the Borel germ of the first coefficient of \(|\alpha|^+-|\alpha|^-\).
+To first order \(|\alpha|^+-|\alpha|^-=-\nu(|\alpha|^-/q^-)(q^+-q^-)\).
+By the case \(n=1\) for \(q\), the expansion of the first coefficient of \(q^+-q^-\) is \(-2\pi i(R_q+\widetilde B_q)\), since \(R_q=-\mathsf J_q/(2\pi i)\) and \(B_q=-\mathsf J(v)/(2\pi i)\).
+This gives the formula for \(B_{|\alpha|}\), and its constant term is \(-R_q|\alpha|_\infty/q_\infty=-R_q/q_\infty\).
+
+For (3), on the incoming disk \(\log(t_*-t)\) acquires the imaginary part \(-\pi\) along the upper path and \(+\pi\) along the lower one, and each positive circuit adds \(2\pi i\).
+So the continuation after \(k\) positive circuits is \(U+k(V-U)\) near \(t_*\), and this linear identity continues along \((t_*,2t_*)\).
+At \(2t_*\) the leading coefficient \(c\) of \(U\) is \(K_{\phi,2}/(2\pi i)\), or \(K_{L,2}/(2\pi i)\) for \(|\alpha|\).
+Since \(\mathsf J_\phi\) and \(\mathsf J_L\) are purely imaginary, \(K_{\phi,2}\) and \(K_{L,2}\) are real, so \(c\) is purely imaginary.
+By reflection the leading coefficient of \(V\) is \(\bar c=-c\), and that of \((1-k)U+kV\) is \((1-2k)c\ne0\).
+Finally \(B_\phi(t-t_*)=(V-U)/(2\pi i)\) on \((t_*,2t_*)\). Its leading term at \(2t_*\) is \(-2c/[2\pi i(2t_*-t)^p]\), with \(p=2\) for \(q,q^{-1},\delta\) and \(p=1\) for \(|\alpha|\).
+\end{proof}
+
+\subsection{The edge of the complex domain}\label{su:sharp}
+
+Theorem~\ref{th:logdomain} gives a domain of extension \(\Re d>C\log(2+|d|)\) for all sufficiently large \(C\).
+For such a domain the boundary carries no singularity.
+If \(C_0\) is admissible and \(C>C_0\), every finite boundary point of \(\{\Re d>C\log(2+|d|)\}\) satisfies \(\Re d=C\log(2+|d|)>C_0\log(2+|d|)\), so it lies in the domain for \(C_0\) and is a regular point.
+The right question is therefore the sharp logarithmic slope and offset of the actual edge.
+The Stokes coefficients answer it at large modulus.
+
+Use the independent multiplier coordinate \(\varpi=1/A\), so that \(d=2\varpi L\) on the physical branch, and put
+\[
+ \Theta=\eul^{-2\pi^2\varpi},\qquad\gamma=\frac{L_\infty}{\pi^2},\qquad\mu_1=\frac{L_1}{L_\infty},\qquad\kappa_q=\frac{\mathsf c_q}{q_\infty},\qquad
+ \Delta_*=\mu_1+\gamma\Bigl(1+\log\frac{\pi^2|\kappa_q|}{L_\infty^2}\Bigr).
+\]
+By Theorem~\ref{th:stokes}, \(\kappa_q\ne0\) and \(\mathsf c_\delta\ne0\), since their imaginary parts are nonzero.
+
+\begin{theorem}\label{th:sharpdomain}
+Let \(\phi\) denote any of \(q\), \(q^{-1}\), \(L\), \(|\alpha|\), \(\delta\), and \(G\) on a fixed complex neighborhood of \([0,1]\).
+\begin{enumerate}
+\item For every \(\epsilon>0\) there is \(R_\epsilon\) such that the physical functions of the final branch extend to single-valued holomorphic functions on the component containing the large positive reals of
+\[
+ \{|d|>R_\epsilon,\ \Re d>\gamma\log|d|+\Delta_*+\epsilon\},
+\]
+where they equal their limits plus \(O(1/|d|)\).
+\item There are conjugate sequences \(d_n\), \(\bar d_n\) of simple square-root branch points of all these functions on this determination, with
+\[
+ d_n=2L_\infty v_n+\mu_1+\gamma\Bigl(1+\log\frac{2\pi^2\kappa_qv_n}{L_\infty}\Bigr)+O\Bigl(\frac{\log n}n\Bigr),\qquad v_n=-\frac{in}\pi,
+\]
+for a fixed continuous choice of the logarithm along the negative imaginary axis.
+They satisfy \(\Re d_n=\gamma\log|d_n|+\Delta_*+o(1)\).
+Each \(d_n\) is reached from the domain of (1) along a horizontal segment from the right, which lies in \(\{\Re d>\gamma\log|d|+\Delta_*-\epsilon\}\) for large \(n\).
+In particular \(+\epsilon\) in (1) cannot be replaced by \(-\epsilon\), and the least admissible logarithmic slope at infinity is \(\gamma=(-\log q_\infty)/\pi^2=1/t_*\).
+\item For every \(M>0\), the same functions extend to the large-modulus part of \(\{\Re d>\gamma\log|d|+\Delta_*-M\}\) with the leftward horizontal rays from the points \(d_n\) and \(\bar d_n\), endpoints included, removed.
+\end{enumerate}
+\end{theorem}
+
+No assertion is made about a maximal domain at bounded complex orders.
+Near order one, Proposition~\ref{pr:celcont} gives continuations with unboundedly many determinations and square-root branch points accumulating at \(d=1\).
+The slits in (3) are choices of cuts, not natural boundaries.
+
+Two inputs are needed besides Theorem~\ref{th:stokes}: the analytic recovery of the straight clocks from the lateral ones with the exponential as an independent variable, and a version of the eigenvalue readout that is holomorphic on a half-plane in \(\varpi\).
+
+\begin{lemma}\label{le:frozen}
+There are \(K_0\) and a small ball of free data such that the induced spectral readout \(\mathsf D(A,x)\) of the proof of Theorem~\ref{th:allorders}, with its infinite forward tail and the return and scale held fixed, is holomorphic and bounded on \(\{\Re(1/A)>K_0\}\times\text{ball}\), together with its derivatives in \(x\) on a smaller ball, and \(\mathsf D(A,x)=\mathsf D(0,x)+O(|A|)\) there.
+\end{lemma}
+
+\begin{proof}
+Use the variable \(y=u^{-2}/(2\beta\eul^A)\) of Step~1 of the proof of Proposition~\ref{pr:cylinder}.
+One order further, \(y_{i+1}=E_A(y_i+1+c_1/y_i+O(|y_i|^{-3/2}))\) with \(E_A=\eul^{2A}\) and \(c_1\) bounded and common to both arms.
+Put \(\rho=|A|\), \(a_1=\Re A\), \(K=a_1/\rho^2=\Re(1/A)\), \(p_A=1-E_A^{-1}\), \(b_i=1+p_Ay_i\), \(h_i=y_i/b_i\) and \(v_i=y_i-c_1b_i\log h_i\).
+In the affine model \(b_{i+1}=E_Ab_i\) and \(h_{i+1}/h_i=1+1/y_i\).
+With \(\varepsilon_i=c_1/y_i+O(|y_i|^{-3/2})\), the multiplier of \(h\) is \((1+(1+\varepsilon_i)/y_i)/(1+p_A\varepsilon_i/b_i)\), and taking the small logarithm gives
+\begin{equation}\label{eq:signedcancel}
+ E_A^{-1}v_{i+1}-v_i-1=O\bigl(\rho+|y_i|^{-3/2}+\rho|y_i|^{-1}(1+|\log h_i|)\bigr).
+\end{equation}
+The factor \(b_i\) in \(v_i\) is essential: it removes the logarithmic loss per turn of the absolute estimate in the proof of Theorem~\ref{th:logdomain}.
+Let \(Y_i=y_0+(1-E_A^{-i})/p_A\) be the affine comparison.
+Take the entry modulus large in a narrow positive sector, then \(K\) large compared with its maximum.
+For \(i\le c_0/\rho\), \(|Y_i|\gtrsim|y_0|+i\).
+For later \(i\), \(\rho^{-1}\min(a_1i,1)\lesssim|Y_i|\lesssim1/\rho\), from \(|1-E_A^{-i}|\ge1-\eul^{-2a_1i}\).
+The points \(p_AY_i\) lie in the disk of radius one about \(1+p_Ay_0\), so \(\arg h_i\) has a single bounded lift, also for the true points under the induction hypothesis \(|E_A^{-i}y_i-Y_i|\le\eta_0|Y_i|\) with \(\eta_0\) small.
+So \(|b_i|\asymp\eul^{2a_1i}\), \(|\log h_i|\le C+\log|Y_i|\), and the last term of \eqref{eq:signedcancel} is \(O(\rho)\).
+On every block of \(\lceil1/\rho\rceil\) indices the sum of \(|Y_i|^{-3/2}\) is bounded.
+Before \(a_1i=1\) with \(|\Im A|\ge\rho/2\) this uses \(|1-E_A^{-i}|\gtrsim a_1i+\operatorname{dist}(i\Im A,\pi\Z)\), which grows linearly away from a bounded number of crossings per block.
+If \(|\Im A|<\rho/2\) then \(a_1\asymp\rho\), and after \(a_1i=1\), \(|Y_i|\gtrsim1/\rho\).
+So the weighted error up to \(j\) is \(O(1+\min(j\rho,\rho/a_1))\), and undoing the change of variable adds \(O(1+\log|y_0|+\log|Y_j|)\).
+Divided by \(|Y_j|\) the total is small after first deepening the entry and then increasing \(K\), which closes the induction.
+Consequently all induced words stay in the tube with a common margin for \(\Re(1/A)>K_0\), the reciprocal derivative products are \(O((1+\xi)^j)\), and the induced series converges uniformly.
+The bordered solve is uniformly close to its limit by a finite part and a uniform tail.
+This gives holomorphy and the bounds.
+The \(2m\)-word readouts are holomorphic on \(|A|<c/m\) and their successive differences there are \(O(\eul^{-\lambda m})\) on smaller disks, as in Step~1 of the proof of Proposition~\ref{pr:cylinder}.
+On the half-plane, the infinite readout and the \(2m\)-word readout differ by \(O(\eul^{-\lambda m})\) by the uniform orbit and reciprocal-product bounds.
+For \(m=\lfloor c/(2|A|)\rfloor\), telescope the finite readout down to a fixed index and apply Cauchy's estimate to each difference on its Taylor disk.
+The first and second derivative bounds are summable since \(\sum_jj^2\eul^{-\lambda j}<\infty\).
+The terminal tails at \(A\) and at zero, and the tail in the linear Taylor coefficient, are exponentially small.
+This gives \(\mathsf D(A,x)=\mathsf D(0,x)+A\mathsf D_1(x)+O(|A|^2)\) uniformly on a smaller free-data ball, and in particular the estimate in the lemma.
+The stronger expansion justifies differentiating the frozen term in the subsequent fold calculation on fixed-radius disks in \(\varpi\).
+\end{proof}
+
+\begin{lemma}\label{le:recover}
+Let \(\theta>0\) be small and nonresonant, and let \(\mathcal S^+\) be a reduced sector of opening greater than \(\pi\) about the direction of the upper sectorial solutions of Proposition~\ref{pr:cylinder}(5).
+There are \(r>0\) and functions \(x(A,\mathsf y)\), \(\widehat L(A,\mathsf y)\), holomorphic for small \(A\in\mathcal S^+\) and \(|\mathsf y|<r\), with the following properties.
+The data \(x(A,0)\) are the upper sectorial data, and \(x(A,\Theta_A)\) are the physical data for small real \(A>0\).
+Moreover \(\partial_{\mathsf y}\widehat L(A,0)=\kappa_q+O(|A|)\), \(\partial_{\mathsf y}\mathsf D(A,x(A,\mathsf y))|_{\mathsf y=0}=-\mathsf c_\delta+O(|A|)\) on the intersection with \(\Re(1/A)>K_0\).
+\end{lemma}
+
+\begin{proof}
+Fix small real \(A>0\) and the upper clocks \(\mathsf V_R\), \(\mathsf V_L\).
+In \eqref{eq:recursion} replace \(\Theta_A\) by an independent variable \(\mathsf y\) and solve for the straight clocks \(\mathsf U_R\), \(\mathsf U_L\).
+The Fourier coefficients on the right use the given lateral clocks and the straight clock on its own anchor band, which is needed only on a fixed compact rectangle of width several periods.
+For example \([\mathsf V_L:\mathsf U_R]_{-j}\) is extracted on a horizontal unit segment in the variable \(\mathsf U_R\) below the bend, by inverting \(\mathsf U_R\) there and evaluating the given \(\mathsf V_L\).
+The differences of constants are read from the anchor values by \eqref{eq:dsigma}.
+Use the supremum norm of functions holomorphic on the open anchor rectangles and continuous on their closures.
+On a small fixed ball about the limiting clocks, the inverse evaluations on strictly interior compacta are defined by Rouch\'e's theorem on small circles, and their derivatives in the functions are bounded.
+The Fourier functionals and the pointwise factors in \eqref{eq:recursion} have norms and first derivatives at most \(C\eul^{Cj}\) on the whole rectangles.
+So for \(|\mathsf y|<r\), with \(r\) independent of small \(A\), the right sides define an analytic map \(\mathsf U=\mathsf V+O(\mathsf y)\) with derivative \(O(\mathsf y)\) in \(\mathsf U\), and its unique fixed point is analytic in \(\mathsf y\).
+The actual straight clocks solve the equations at \(\mathsf y=\Theta_A\) and lie in the uniqueness ball.
+The projected data solve with these clocks has a uniform analytic disk in \(\mathsf y\), by bounded inversion on a smaller ball.
+
+Now replace the given lateral data by their holomorphic extensions to \(\mathcal S^+\).
+Only the analytic coefficient operations are extended, and the disk in \(\mathsf y\) is kept.
+This defines \(x(A,\mathsf y)\), holomorphic in both variables, with the stated value at \(\mathsf y=0\) and, by uniqueness, at \(\mathsf y=\Theta_A\) on the real ray.
+The linear term in \(\mathsf y\) of the right clock is \(-\eul^{2\pi id_{\sigma,A}}[\mathsf V_L:\mathsf U_{R,\mathrm{opp}}]_{-1}\eul^{-2\pi i\mathsf U_R}\) at \(\mathsf y=0\).
+By Lemma~\ref{le:transfer} it tends to the negative of the first-mode change \eqref{eq:leftforcing}.
+The data derivative in \(\mathsf y\) at \(0\) therefore tends to \(-\mathsf h\dot x\), where \(\dot x\) is the response defining \(\rho_q\) and \(\rho_\delta\).
+This gives the derivative of \(q\) as \(-\mathsf c_q\), of \(\widehat L=-\log q\) as \(\mathsf c_q/q_\infty=\kappa_q\), and of the readout as \(-\mathsf c_\delta\), in the limit \(A\to0\).
+These coefficients are bounded holomorphic on \(\mathcal S^+\) with Gevrey-one expansions, so the errors are \(O(|A|)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharpdomain}]
+The upper sector \(\mathcal S^+\) of \(A\) corresponds to a neighborhood at infinity of the closed fourth quadrant of \(\varpi\).
+For \(\Re\varpi>K\) with \(K\) large, \(|\Theta|<r\), so Lemma~\ref{le:recover} defines the analytic functions \(x(1/\varpi,\Theta)\) there.
+They agree with the physical data on the real axis, so they continue the physical germ.
+For the eigenvalue compose with the readout of Lemma~\ref{le:frozen}.
+With \(\widehat L(A,0)=L_\infty+\mu_1A/2+O(A^2)\), which follows from \(L=L_\infty+L_1\nu+O(\nu^2)\) and \(\nu=A/(2L)\), one obtains
+\begin{equation}\label{eq:edgeexp}
+\begin{aligned}
+ L(\varpi)&=L_\infty+\frac{\mu_1}{2\varpi}+O(\varpi^{-2})+\bigl(\kappa_q+O(\varpi^{-1})\bigr)\Theta+O(\Theta^2),\\
+ \delta(\varpi)&=\delta_\infty+O(\varpi^{-1})+\bigl(-\mathsf c_\delta+O(\varpi^{-1})\bigr)\Theta+O(\Theta^2),\\
+ G(\varpi)&=G_\infty+O(\varpi^{-1})+O(\Theta),
+\end{aligned}
+\end{equation}
+the last in the analytic norm on a fixed neighborhood of \([0,1]\).
+The estimates hold on a neighborhood of the closed fourth quadrant at infinity, also for derivatives on disks of fixed radius further inside, and the first quadrant follows by reflection.
+In the strip where \(|\varpi\Theta|\le C\), the order is
+\begin{equation}\label{eq:edgeorder}
+ d(\varpi)=2\varpi L(\varpi)=2L_\infty\varpi+\mu_1+2\kappa_q\varpi\,\eul^{-2\pi^2\varpi}+O(1/|\varpi|),
+\end{equation}
+and the error remains of this order under a fixed number of derivatives on smaller disks, by enlarging \(C\).
+
+For (1), let \(d\) lie in the lower half of the domain of (1).
+Put \(\zeta=(d-\mu_1)/(2L_\infty)\) and \(\mathsf u=2\pi^2(\varpi-\zeta)\).
+For \(|\mathsf u|\le1\), \(|\varpi\Theta|\) is bounded, and \eqref{eq:edgeorder} reduces \(d(\varpi)=d\), after division by \(\gamma=2L_\infty/(2\pi^2)\), to
+\[
+ \mathsf u+\frac{2\pi^2\kappa_q}{L_\infty}\,\zeta\,\eul^{-2\pi^2\zeta}\,\eul^{-\mathsf u}+O(1/|d|)=0 .
+\]
+Since \(2\pi^2\Re\zeta>\log|d|+(\Delta_*-\mu_1+\epsilon)/\gamma\) and \(|\zeta|=|d|(1+o(1))/(2L_\infty)\), the coefficient of \(\eul^{-\mathsf u}\) has modulus at most \(\eul^{-1-\epsilon/\gamma}(1+o(1))\).
+On \(|\mathsf u|=1\) the last two terms have modulus less than one, so Rouch\'e's theorem gives exactly one simple root in the disk, holomorphic by uniqueness.
+At large real \(d\) it is the positive real root, by \eqref{eq:edgeorder}.
+Reflection gives the upper half, and the two constructions glue on the real axis.
+Composing \eqref{eq:edgeexp} with this root, and using \(|\alpha|=\eul^{1/(2\varpi)}\) and \(|\Theta|=O(1/|\varpi|)\) there, gives the bounds.
+
+For (2), put \(\varpi_n^0=v_n'+(2\pi^2)^{-1}\log(2\pi^2\kappa_qv_n'/L_\infty)\) with \(v_n'=-in/\pi\), the logarithm chosen continuously along the sequence.
+Then \(\eul^{-2\pi^2\varpi_n^0}=L_\infty/(2\pi^2\kappa_qv_n')\), and on every fixed disk in \(\mathsf u\),
+\[
+ \frac{d(\varpi_n^0+\mathsf u/(2\pi^2))-2L_\infty\varpi_n^0-\mu_1}{\gamma}=\mathsf u+\eul^{-\mathsf u}+O\Bigl(\frac{\log n}n\Bigr),
+\]
+with the same estimate for derivatives by Cauchy's estimate.
+The derivative of \(\mathsf u+\eul^{-\mathsf u}\) has a simple zero at \(0\) and no other zero in \(|\mathsf u|<1\).
+Rouch\'e's theorem and the linear lower bound for the derivative near \(0\) give a unique simple critical point \(\varpi_n=\varpi_n^0+O(\log n/n)\), and the critical value \(d_n=d(\varpi_n)\) has the stated expansion with \(v_n=v_n'\).
+Taking real parts, and using \(|d_n|/(2L_\infty|v_n|)\to1\), gives \(\Re d_n=\gamma\log|d_n|+\Delta_*+o(1)\).
+At \(\varpi_n\) the readouts have nonzero derivatives in \(\varpi\).
+Indeed \(d'(\varpi_n)=0\) gives \(L'=-L/\varpi_n\ne0\), so \(q'\) and \((q^{-1})'\) are nonzero, and \((\eul^{1/(2\varpi)})'\ne0\).
+By \eqref{eq:edgeexp}, \(\delta'(\varpi_n)=2\pi^2\mathsf c_\delta\Theta(\varpi_n)+O(|\varpi_n|^{-2})\), and \(|\Theta(\varpi_n)|\asymp1/|\varpi_n|\), so \(\delta'(\varpi_n)\ne0\) for large \(n\).
+If the derivative of \(G\) in \(\varpi\) vanished identically in space, the fixed point \(c\) would have zero velocity, because its multiplier is near \(-1\).
+Then the multiplier would have zero velocity, contradicting \(G'(c)=-\eul^{-1/(2\varpi)}\).
+A simple critical point of \(d(\varpi)\) with nonzero readout derivative gives a nonzero square-root term in \(d-d_n\).
+
+For the access, put \(\Psi_n(\mathsf u)=(d(\varpi_n+\mathsf u/(2\pi^2))-d_n)/\gamma\).
+It converges normally on bounded disks to \(\Psi(\mathsf u)=\mathsf u+\eul^{-\mathsf u}-1\), with \(\Psi_n(0)=\Psi_n'(0)=0\) exactly.
+For \(t>0\) the inverse of \(\Psi\) with positive values is \(\mathsf u=1+t+W_0(-\eul^{-1-t})\), with \(W_0\) the principal Lambert function, as direct substitution shows, and \(|\mathsf u-(1+t)|<1\).
+At \(d=d_n+\gamma t\) the variable of (1) is \(2\pi^2(\varpi-\zeta)=\mathsf u-1-t+o(1)\).
+So at a large fixed \(t\), for which \(d_n+\gamma t\) lies in the domain of (1), the perturbed inverse is the root selected in (1).
+On compact positive \(t\)-intervals down to any small \(t>0\) the derivative of \(\Psi\) is nonzero, and the inverse persists by the implicit function theorem.
+Near \(0\) write \(\Psi_n(\mathsf u)=\mathsf u^2g_n(\mathsf u)\) with \(g_n(0)\to1/2\), and use the chart \(\mathsf u\sqrt{g_n(\mathsf u)}\) with the determination near the positive one.
+This reaches \(d_n\) along the segment \(\{d_n+\gamma t:t>0\}\), which lies in \(\{\Re d>\gamma\log|d|+\Delta_*-\epsilon\}\) for large \(n\).
+A holomorphic extension there would compose with \(d(\varpi)\) to a function with zero derivative at \(\varpi_n\), contradicting the nonzero readout derivatives.
+Reflection gives the conjugate sequence.
+
+For (3), cover the strip left uncovered by (1) with \(\epsilon=\gamma/2\) by the rectangles \(-M/\gamma-2\le\Re t\le3\), \(|\Im t|\le\pi+1/4\) in \(t=(d-d_n)/\gamma\).
+Successive centers are spaced \(2\pi+o(1)\) apart in these units, so adjacent rectangles overlap in a connected horizontal band that meets the domain of (1).
+On a rectangle slit along \(t\le0\), the model inverse \(1+t+W_0(-\eul^{-1-t})\) is holomorphic, since the principal Lambert cut has no other preimage in the rectangle: the other horizontal preimages lie at imaginary parts \(2\pi j\), \(j\ne0\).
+Away from a small disk about \(0\) it extends separately up to each bank, since the Lambert values stay finite, by the differential equation \(dW/dz=W/(z(1+W))\) on compact segments avoiding \(0\) and \(-1/\eul\), and the only critical preimage of a finite nonzero argument is the tip.
+So on the rectangle with the two banks separated and the small disk removed, the inverse is bounded and its implicit derivative is bounded away from zero.
+A finite cover by implicit neighborhoods gives a unique nearby inverse of \(\Psi_n\) there for large \(n\).
+The square-root charts above fill the slit disk and glue by agreement near positive \(t\).
+On the overlaps with each other and with the domain of (1) the inverses agree by the identity theorem, and reflection completes the construction.
+\end{proof}
+
+The proof uses three facts of different kinds.
+The nonvanishing of \(\kappa_q\) and \(\mathsf c_\delta\) is Theorem~\ref{th:stokes}.
+The recovery in Lemma~\ref{le:recover} turns the lateral expansion into an analytic function of an independent exponential.
+The eigenvalue is read out after the matching, by Lemma~\ref{le:frozen}, and not by extending tilted sums across the accumulating resonant directions.

@@ -832,6 +832,130 @@ Adding $e^{1+z}$, which is entire, changes neither circle.
 It adds an isolated essential singularity at $z=\infty$.
 \end{proof}
 
+Theorem~\ref{th:D} leaves open how the full diagonal behaves for the successful subseries.
+The next theorem decides it, and it extends the dichotomy of Theorem~\ref{th:D}(a) to independent complex weights on the blocks and to a background meromorphic in the plane.
+
+\begin{theorem}\label{th:Dw}
+Let $\varphi$ be meromorphic in $\C$ and regular at zero.
+Let $w_0,w_1,\ldots$ be complex numbers with $w_i=0$ or $(3/4)^{m_i}\le|w_i|\le1$ for each $i$, and put
+\[
+g(z)=\varphi(z)+\sum_{i\ge0}w_iF_i(1/z).
+\]
+\begin{enumerate}
+\item[(a)] A subsequence of the diagonal Pad\'e approximants of $g$ converges to $g$ in capacity on every compact subset of $\DD$ if and only if infinitely many $w_i$ vanish.
+\item[(b)] The full diagonal converges to $g$ in capacity on every compact subset of $\DD$ if and only if only finitely many $w_i$ are nonzero.
+\end{enumerate}
+\end{theorem}
+
+For the subseries $f_I$ and $f_I+e^{1+z}$ of Theorem~\ref{th:D}, part (b) says that the full diagonal converges in capacity on every compact subset of $\DD$ exactly when $I$ is finite.
+So an infinite set $I$ with infinite complement gives a germ with a convergent subsequence and a divergent full diagonal.
+The criterion is read off the weights of the representation.
+Proposition~\ref{pr:Pi2} below shows that no algorithm decides the existence of a subsequence from the Taylor coefficients alone.
+
+The proof uses a comparison with rational functions of lower type.
+
+\begin{lemma}\label{q:le-compare}
+Let $\varphi$ be meromorphic in $\C$ and regular at zero, let $g_0$ be analytic at zero, and put $g=g_0+\varphi$.
+Let $0<\delta<1$ and let $S$ be an infinite set of indices.
+For $n\in S$ let $A_n,V_n$ be polynomials of degree at most $(1-\delta)n$ with $V_n\ne0$ and $V_ng_0-A_n=O(z^{2n+1})$.
+Then there are compact sets $Y_n\subset\overline\DD$, $n\in S$, with $\capa Y_n\to0$, such that $Y_n$ contains the poles of $[n/n]_g$ and of $A_n/V_n$ in $\overline\DD$ and
+\[
+\sup_{K\setminus Y_n}\Bigl|[n/n]_g-\frac{A_n}{V_n}-\varphi\Bigr|\to0\qquad(n\to\infty,\ n\in S)
+\]
+for every compact set $K\subset\overline\DD$ that contains no pole of $\varphi$.
+\end{lemma}
+
+\begin{proof}
+Write $\varphi=\varphi_1/\varphi_0$ with entire $\varphi_0,\varphi_1$, where the zeros of $\varphi_0$ are the poles of $\varphi$ with their orders and $\varphi_0(0)=1$.
+Let $b=\lfloor\delta n\rfloor$ and let $\varphi_{0,b},\varphi_{1,b}$ be the Taylor polynomials of degree $b$ of $\varphi_0,\varphi_1$.
+Normalize $\|V_n\|_1=1$, and let $(P,Q)$ be a solution of~\eqref{q:eq-pade} for $g$ at $n$ with $\|Q\|_1=1$.
+Put $X=PV_n\varphi_{0,b}-Q(A_n\varphi_{0,b}+V_n\varphi_{1,b})$, of degree at most $2n$.
+Expanding,
+\[
+X=-V_n\varphi_{0,b}(Qg-P)+Q\varphi_{0,b}(V_ng_0-A_n)+QV_n(\varphi_{0,b}\varphi-\varphi_{1,b}).
+\]
+The first two terms are $O(z^{2n+1})$, so $X$ is the Taylor polynomial of degree $2n$ of $QV_n(\varphi_{0,b}\varphi-\varphi_{1,b})$.
+Now $\varphi_{0,b}\varphi-\varphi_{1,b}=(\varphi_1-\varphi_{1,b})-(\varphi_0-\varphi_{0,b})\varphi$.
+Let $\varphi$ be analytic on $|z|\le\rho_0$, and let $R'>1$.
+By Cauchy's estimates the coefficients of $\varphi_0,\varphi_1$ of order $k$ are $O(R'^{-k})$, and those of $\varphi$ are $O(\rho_0^{-k})$.
+So the coefficients of $\varphi_{0,b}\varphi-\varphi_{1,b}$ of order at most $2n$ have absolute sum at most $\epsilon_n=C_{R'}(2n+1)^2R'^{-b}\rho_0^{-2n}$.
+As $R'$ is arbitrary, we may take $\epsilon_n$ with $\epsilon_n^{1/n}\to0$, and then $\|X\|_1\le\|Q\|_1\|V_n\|_1\epsilon_n=\epsilon_n$.
+
+For a polynomial $\Pi$ let $\mathcal M(\Pi)$ be the geometric mean of $|\Pi|$ on the unit circle.
+As in the proof of Theorem~\ref{th:C}, $\mathcal M(\Pi)\le\|\Pi\|_1\le2^{\deg\Pi}\mathcal M(\Pi)$.
+Jensen's formula gives $\mathcal M(\varphi_{0,b})\ge|\varphi_{0,b}(0)|=1$.
+Hence $\|QV_n\varphi_{0,b}\|_1\ge\mathcal M(Q)\mathcal M(V_n)\ge2^{-2n}$, and $QV_n\varphi_{0,b}$ has degree at most $3n$.
+Let $Y_n=\{|z|\le1:\ |QV_n\varphi_{0,b}(z)|\le\epsilon_n^{1/2}\}$.
+Lemma~\ref{le:cap}(d), applied with the degree bound $3n$, gives $\capa Y_n\to0$.
+The set $Y_n$ contains the zeros of $Q$ and $V_n$ in $\overline\DD$, hence the poles of $[n/n]_g=P/Q$ and of $A_n/V_n$ there.
+Off $Y_n$ in $\overline\DD$,
+\[
+\Bigl|\frac PQ-\frac{A_n}{V_n}-\frac{\varphi_{1,b}}{\varphi_{0,b}}\Bigr|=\frac{|X|}{|QV_n\varphi_{0,b}|}\le\epsilon_n^{1/2}.
+\]
+Finally $\varphi_{1,b}/\varphi_{0,b}\to\varphi$ uniformly on every compact subset of $\overline\DD$ without poles of $\varphi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:Dw}]
+Put $g_0=\sum_iw_iF_i(1/z)$.
+By Lemma~\ref{q:le-C-block}(a) and~\eqref{q:eq-C-sum}, $g_0$ is holomorphic in $|z|<1/(1-r)$ and $|g_0|<1$ on $\overline\DD$.
+
+\emph{Success.}
+Suppose that for an infinite set $S$ of indices there are $A_n/V_n$ as in Lemma~\ref{q:le-compare}, without poles in $\overline\DD$, with $\sup_{\overline\DD}|g_0-A_n/V_n|\to0$ along $S$.
+Let $K\subset\DD$ be compact, $\epsilon>0$, and let $Z_\eta$ be the union of the closed $\eta$-disks about the poles of $\varphi$ in $K$, say $a'$ of them.
+Lemma~\ref{q:le-compare} with the compact set $K$ minus the open $\eta$-disks shows that, for large $n\in S$, the set of $z\in K$ where $g$ or $[n/n]_g$ has a pole or $|[n/n]_g-g|\ge\epsilon$ lies in $Y_n\cup Z_\eta$.
+If $a'=0$, the exceptional set is contained in $Y_n$ and its capacity tends to zero. If $a'>0$, the following bound applies.
+By Lemma~\ref{le:jet-union} below and Lemma~\ref{le:cap}(b) its capacity is at most $2(\max(\capa Y_n,2(2\eta)^{1/a'})/2)^{1/4}$.
+As $\eta$ is arbitrary, the entries converge in capacity on $K$ along $S$.
+
+If only finitely many $w_i$ are nonzero, $g_0$ is a rational function, and $A_n/V_n=g_0$ serves for all large $n$.
+This proves the sufficiency in (b).
+If infinitely many $w_i$ vanish, let $i\ge1$ be such an index, $n=2L_{i-1}$ and $A_n/V_n=\sum_{k<i}w_kF_k(1/z)$.
+As in the proof of Theorem~\ref{th:D}(a), its type is less than $\frac32L_{i-1}=\frac34n$, the remainder $g_0-A_n/V_n=\sum_{k>i}w_kF_k(1/z)$ is $O(z^{32L_{i-1}})=O(z^{16n})$, and it is at most $\sum_{k>i}(e^{5/4}/4)^{m_k}$ on $\overline\DD$.
+This proves the sufficiency in (a), with $\delta=1/4$.
+
+\emph{The full diagonal.}
+Suppose $w_i\ne0$, and put $m=m_i$ and $n=128m$.
+Let $A_n/V_n=\sum_{k<i}w_kF_k(1/z)+w_iJ_i(1/z)$.
+Its type is at most $\sum_{k<i}L_k+m<L_i/1023+m<34m<n/2$, and $g_0-A_n/V_n=w_i(F_i-J_i)(1/z)+\sum_{k>i}w_kF_k(1/z)=O(z^{2n+1})$, since $L_i=32^3m$ and $m_{i+1}=1024m$ exceed $2n$.
+Let $K_0$ be the compact set $K$ of the proof of Theorem~\ref{th:C}, and let $\mathcal A_i\subset K_0$ be the image under $z=1/t$ of $r/2\le|t-a_i|\le5r/2$, of area at least $3\pi r^2/8$.
+On $\mathcal A_i$, Lemma~\ref{q:le-ann} gives $|w_iJ_i|\ge(6/5)^m$ and $|w_iF_i+\sum_{k>i}w_kF_k|<1$, so $|A_n/V_n-g_0|\ge(6/5)^m-1$.
+Let $Z$ be a union of open disks about the poles of $\varphi$ in $K_0$ of total area less than $3\pi r^2/16$.
+By Lemma~\ref{q:le-compare} with $\delta=1/2$ and the compact set $K_0\setminus Z$, the error is at least $(6/5)^m-2$ on $\mathcal A_i\setminus(Z\cup Y_n)$ for large $i$.
+Since $\capa Y_n\to0$, Lemma~\ref{le:cap}(a) gives $\operatorname{area}(Y_n)\to0$.
+So for every $\epsilon>0$ the exceptional set on $K_0$ has area at least $3\pi r^2/32$ at these indices, hence capacity bounded below by Lemma~\ref{le:cap}(a), and the full diagonal does not converge in capacity on $K_0$.
+This proves the necessity in (b).
+
+\emph{No subsequence.}
+Suppose that $w_i\ne0$ for all $i\ge i_0$.
+We follow the part of the proof of Theorem~\ref{th:C} headed \emph{Estimates for $g$}, with the following changes.
+Let $n$ be large and choose $j$ and $L$ by~\eqref{q:eq-scale}.
+Give each change $C_k$ of~\eqref{q:eq-changes} the weight of its block, and let $S_j$, $U=S_jV$ and $C$ be formed with the weighted changes, keeping $V=V_j$.
+Then Lemma~\ref{q:le-table}(a) holds for the weighted sums, and $C=Y/(Vy^L)$ with $Y$ multiplied by the weight of the current block, so that $|\mathrm{lead}(Y)|\ge(3/4)^L(4r)^{L+1}$.
+The surviving phantom carries a nonzero weight, and Lemma~\ref{q:le-ann} gives $|w_vJ_v|\ge(6/5)^{m_v}$, $|S_j-w_vJ_v|<2$ and $|C|\le30^{-L}$ on $\mathcal A$, and $|g_0|<1$ on the disk $|t-a|\le5r/2$.
+With $\varphi=\varphi_1/\varphi_0$ as in the proof of Lemma~\ref{q:le-compare} and $\beta=\lfloor L/1024\rfloor$, put
+\[
+\mathcal W(t)=t^\beta\varphi_{0,\beta}(1/t),\quad\mathcal X(t)=t^\beta\varphi_{1,\beta}(1/t),\quad\tilde V=V\mathcal W,\quad\tilde U=U\mathcal W+V\mathcal X,\quad\tilde Y=Y\mathcal W,
+\]
+and $E(t)=\varphi(1/t)-\mathcal X(t)/\mathcal W(t)$.
+The polynomial $\mathcal W$ is monic, $\tilde U/\tilde V=S_j+\mathcal X/\mathcal W$, $C=\tilde Y/(\tilde Vy^L)$, and~\eqref{q:eq-dtilde} holds for $\tilde d=d+\beta$.
+The identity $g(1/t)=\tilde U/\tilde V+C+E+R_1$ holds with $R_1=O(t^{-32L})$.
+The polynomial parts of $q\tilde VE$ and $q\tilde Vy^LE$ involve only the coefficients of $\varphi_{0,\beta}\varphi-\varphi_{1,\beta}$ of order at most $n+\tilde d+L<12L$.
+By the proof of Lemma~\ref{q:le-compare} their absolute sum is at most $\epsilon'_L$ with $(\epsilon'_L)^{1/L}\to0$.
+So~\eqref{q:eq-negl} holds with $\eta_L=2\cdot3^{d+L}\|\mathcal W\|_1\epsilon'_L$, and $\eta_L^{1/L}\to0$.
+That proof uses $\eta_L$ only through $\eta_Le^{CL}\to0$ for fixed $C$.
+Since $\mathcal M(\mathcal W)\ge1$, the lower bounds for $\|\Delta\|_1$ and $\|\Delta_0\|_1$ acquire the factor $(3/4)^L$, which changes only the constants $C_1$, $C_2$ and $C_3$ there.
+The two cases of that proof, including a constant $\Delta_0$, now give a closed set $\Lambda_n\subset[r/2,5r/2]$ of length at least $c_0r$ such that, on every circle $|t-a|=u$ with $u\in\Lambda_n$, we have $q\mathcal W\ne0$ and $|p/q-\tilde U/\tilde V|\le2(28\cdot1.01/30)^L$.
+On such a circle,
+\[
+\frac pq-g(1/t)=\Bigl(\frac pq-\frac{\tilde U}{\tilde V}\Bigr)+\bigl(S_j-g_0(1/t)\bigr)-E,\qquad|S_j-g_0(1/t)|>(6/5)^{m_v}-3 .
+\]
+Let $Z$ be a union of open disks about the poles of $\varphi$ in $K_0$ of total area less than $\pi c_0r^2/32$.
+On the fixed compact union of the two inverted annuli with these open disks removed, $\varphi-\varphi_{1,\beta}/\varphi_{0,\beta}$ tends to zero uniformly.
+Hence the error is at least $(6/5)^{m_v}-5$ on the image of the selected circles minus $Z$, a set of area at least $\pi c_0r^2/32$, at every large $n$.
+Since $m_v>n/8192$, Lemma~\ref{le:cap}(a) shows that no subsequence converges in capacity on $K_0$.
+This proves the necessity in (a).
+\end{proof}
+
 \subsection{A finite-jet form of the whole-disk question}\label{su:jet}
 
 Theorem~\ref{th:D} shows that the singular set does not decide whether one diagonal subsequence converges in capacity on every compact subset of $\DD$.
@@ -1166,3 +1290,43 @@ For $m\ge1$ the polynomial $p_m=\sum_{i\le2m}c_iz^i$ has the same coefficients t
 By Lemma~\ref{le:reduced}(b) its diagonal entries equal $p_m$ for $n\ge2m$, so its full diagonal converges uniformly.
 So no condition on finitely many of the numbers $\sigma_{n,k}$ decides the question.
 \end{remark}
+
+The criterion of Proposition~\ref{pr:A} has the logical form \emph{for every $j$ there is $n$}, and this form cannot be improved.
+Consider Turing machines that compute, from $k\ge0$, the real and imaginary parts of the Taylor coefficient $c_k$ of a germ $g$ as exact rational numbers.
+We say that such a machine satisfies the promise if it halts on every input and $g$ is meromorphic in $\DD$ and regular at zero.
+Write $\Pi^0_2$ for the sets of natural numbers definable by a formula $\forall x\,\exists y\,\pi$ with a decidable predicate $\pi$.
+
+\begin{proposition}\label{pr:Pi2}
+\begin{enumerate}
+\item[(a)] There is a $\Pi^0_2$ set of machines that contains, among the machines satisfying the promise, exactly those whose germ has a diagonal subsequence converging in capacity on every compact subset of $\DD$.
+For each such machine a strictly increasing sequence of indices along which this holds is computable from the machine.
+\item[(b)] For every $\Pi^0_2$ set $X$ there is a computable map from $x$ to a machine $e_x$ satisfying the promise such that $x\in X$ exactly when the germ of $e_x$ has such a subsequence.
+The germ of $e_x$ is $f_{I_x}$ for a set $I_x$ that contains every index congruent to $1$ or $2$ modulo $4$.
+So all these germs are holomorphic in $|z|<1/(1-r)$ and have the two natural boundaries of Theorem~\ref{th:D}(b).
+\end{enumerate}
+In particular no algorithm decides, from a machine satisfying the promise, whether a convergent subsequence exists, even for germs holomorphic beyond $\overline\DD$ with the same natural boundaries.
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{pr:A}(d), a subsequence exists if and only if for every $j\ge2$ there is $n\ge j$ with $\sigma_n<1/j$.
+Given $c_0,\dots,c_{2n}$ as exact complex rationals, the comparison pair, the entry $R_n$ and the polynomials $\alpha_{n,k},\beta_{n,k}$ have complex rational coefficients and are computed by exact linear algebra and Euclid's algorithm.
+The inequality $\sigma_n<1/j$ holds exactly when, for each $2\le k\le n$, either $1/k<1/j$ or $\sigma_{n,k}<1/j$.
+By Proposition~\ref{pr:A}(a), $\sigma_{n,k}\ge1/j$ is an existential sentence over the real numbers with rational parameters, so it is decidable by Tarski's decision procedure for real closed fields.
+Hence the machines $e$ such that for every $j\ge2$ there are $n\ge j$ and a number of steps within which $e$ halts on the inputs $0,\dots,2n$ with a jet satisfying $\sigma_n<1/j$ form a $\Pi^0_2$ set.
+On the machines satisfying the promise it is the set described in (a).
+For such a machine with a convergent subsequence, search successively for $n_j>n_{j-1}$, $n_j\ge j$, with $\sigma_{n_j}<1/j$.
+The search terminates since $\liminf\sigma_n=0$, and Proposition~\ref{pr:A}(c) gives convergence along $\{n_j\}$.
+
+(b) Let $X=\{x:\forall k\ge1\ \exists l\ge1\ \pi(x,k,l)\}$ with $\pi$ decidable.
+For $s\ge1$ let $J_x(s)$ be the largest $J\le s$ such that every $k\le J$ has a witness $l\le s$, with $J_x(0)=0$.
+The function $J_x$ is nondecreasing, and it is unbounded exactly when $x\in X$.
+Let $I_x$ be the set of all block indices except the indices $4s$ with $J_x(s)>J_x(s-1)$.
+To compute the coefficient of $z^q$ in $f_{I_x}$ only the finitely many blocks with $m_i\le q$ contribute, by Lemma~\ref{q:le-C-block}(b), and membership of $i=4s$ in $I_x$ is decided by computing $J_x(s-1)$ and $J_x(s)$.
+All these coefficients are rational.
+So a machine $e_x$ for $f_{I_x}$ is computable from $x$, and it satisfies the promise.
+The set $I_x$ contains all indices congruent to $1$ or $2$ modulo $4$, so Theorem~\ref{th:D}(b) applies.
+Its complement is infinite exactly when $J_x$ is unbounded, that is when $x\in X$, and Theorem~\ref{th:D}(a) completes the proof.
+The last assertion follows, since there are $\Pi^0_2$ sets that are not decidable.
+\end{proof}
+
+A structural criterion for the existence of a convergent subsequence in broader classes of germs remains open.

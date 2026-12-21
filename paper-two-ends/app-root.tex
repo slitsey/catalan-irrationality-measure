@@ -1,0 +1,374 @@
+\section{The limiting return and the residue bounds}\label{ap:root}
+
+This appendix proves the bounds listed in Section~\ref{su:residuebounds}.
+They concern the limiting map at \(d=\infty\).
+
+\subsection{The limiting return as a constrained root}\label{su:root}
+
+We first construct the limiting map as the zero of an analytic equation near an explicit polynomial, with enough quantitative information for the estimates of Sections~\ref{su:responses} and~\ref{su:horn} of this appendix.
+The construction uses no numerical bound on the fixed point taken from the literature.
+Its identification with the limit of Proposition~\ref{pr:limit} is proved at the end of the subsection.
+
+\emph{Method.}
+The argument is a polynomial defect estimate in one Banach algebra, followed by the area theorem and a cone estimate.
+The finite inequalities are exact comparisons of integers, with coefficient truncation and rounding accounted for in the analytic error budgets.
+The signs of the two coefficients use these finite data.
+They are verified by the ancillary script \texttt{stokes.py}, which reads the polynomial witnesses \texttt{center.json} and \texttt{inverse-orbit.json} as integer numerators over \(2^{384}\) and checks every inequality stated below with integers.
+Its output is \texttt{stokes.out}.
+The witness \texttt{center.json} was obtained by floating-point Newton iteration from a collocation of the limiting problem, and \texttt{orbit.py} regenerates \texttt{inverse-orbit.json} from it, overwriting that file.
+Only the integer tests on the actual contents of the witnesses are used, so any witnesses passing the same tests would serve.
+The floating-point values that the script prints serve only for orientation.
+There is no interval arithmetic, no interval Newton step and no assumption on the accuracy of any earlier computation.
+Terminating decimals in inequalities below denote rational numbers.
+
+\emph{The equations.}
+Let \(\mathcal W\) be the algebra of power series in \(z=x-1/2\) with absolutely summable coefficients on \(|z|\le1\), with norm \(\|\sum a_jz^j\|=\sum|a_j|\), and let \(\mathcal X=\C^2\oplus\mathcal W\) with the sum norm.
+For \((q,c,\mathsf s)\in\mathcal X\) put
+\[
+ G=\exp(2\log q\,\mathsf s),\qquad\widehat G=G-\bigl(G(c)-c\bigr)-\bigl(G'(c)+1\bigr)(x-c),
+\]
+so that \(\widehat G(c)=c\) and \(\widehat G'(c)=-1\) for all data.
+Evaluation of \(\mathsf s\) at a spatial point \(x\) uses \(z=x-1/2\).
+Let \(n=256\) and let \(\Pi\) be the inverse of the relative time of \(\widehat G^{\circ2}\) on the left arm based at \(0\), so that \(\Pi(n+j)=\widehat G^{\circ2(n+j)}(0)\).
+The equations are
+\begin{equation}\label{eq:rootsys}
+ \mathcal R(q,c,\mathsf s)=\Bigl(G(c)-c,\ G'(c)+1,\ \frac{\Pi(n+\mathsf s)-\widehat G^{\circ2n}(qx)}{\tau}\Bigr)=0,
+\end{equation}
+with a fixed positive rational \(\tau\) chosen below.
+At a solution \(\widehat G=G\), and \(\mathsf s(x)\) is the relative time from \(0\) to \(qx\), so \(\mathsf s(x)=W(qx)\) and \(G(x)=\exp(-2L\,W(qx))=H(qx)\) with \(L=-\log q\).
+The inverse time is used only far inside the attracting petal, which avoids differentiating at the parabolic point.
+The normalization \(G(0)=1\) follows from \eqref{eq:rootsys} by local injectivity of \(\Pi\).
+Let \(\mathcal R_h\) be \(\mathcal R\) with \(\Pi\) replaced by the Lagrange interpolant through the samples \(\widehat G^{\circ2(n+j)}(0)\), \(|j|\le h=48\).
+
+\emph{Arithmetic.}
+Polynomials are lists of integer numerators over \(D_*=2^{384}\).
+The operations are addition, convolution, integer division of coefficients, with error below one unit, and deletion above degree \(84\) in products.
+For each group of products the script bounds the sum of the discarded absolute numerators, using the full integer convolution before truncation.
+So the error of one product is at most the discarded bound plus \(100/D_*\).
+The constants use \(2\log q=4\bigl(\operatorname{atanh}((32q-1)/(32q+1))-5\operatorname{atanh}(1/3)\bigr)\) and Machin's formula, with \(160\) terms of the odd series, whose tails are below \(2(1/3)^{321}\).
+Initial exponentials, sines and cosines have arguments of modulus below \(2\) and use \(180\) Taylor terms.
+So all scalar constants and initial values have errors below \(10^{-100}\).
+For polynomial exponentials we use the following bound.
+If \(p\) and \(u\) are in \(\mathcal W\), then
+\begin{equation}\label{eq:expdefect}
+ \|p-\eul^u\|\le\eul^{\|u-u(0)\|}\bigl(|p(0)-\eul^{u(0)}|+\|p'-u'p\|\bigr).
+\end{equation}
+Indeed \(p-\eul^u\) solves a linear equation of first order along each radius, with multiplier \(\eul^{u(z)-u(tz)}\), whose norm is at most \(\eul^{\|u-u(0)\|}\) since \(|1-t^j|\le1\), and integration costs at most one in the norm.
+
+\emph{The trial point.}
+The trial data \(X_*=(q_*,c_*,\mathsf s_*)\) are the contents of \texttt{center.json}, with \(\mathsf s_*\) a polynomial of degree \(64\).
+The script verifies \(\|\mathsf s_*\|<.644\), \(\|\mathsf s_*'\|<.548\) and \(6.799<-2\log q_*<6.800\).
+The full differential defects of the polynomial approximations to \(\eul^{2\log q\,\mathsf s}\), \(\eul^{-2\log q\,\mathsf s}\) and the two real components of \(\eul^{-2\pi i\mathsf s}\) are below \(10^{-64}\), \(10^{-55}\) and \(10^{-47}\), so by \eqref{eq:expdefect} their errors are below \(10^{-61}\), \(10^{-52}\) and \(10^{-44}\).
+On arguments of norm at most \(.6\) the first two derivatives of such an error cost at most a factor \(20\).
+The polynomial \(G_*\) has norms below \(3\), \(6\) and \(20\) through two derivatives, and its scalar constraint defects are below \(10^{-90}\).
+Iterate \(\widehat G_*\) from \(qx\) in \(\mathcal W\) for \(512\) steps and from \(0\) as a scalar for \(608\) steps, with arguments \(u_i\) and \(y_i\).
+The script verifies the following bounds on these polynomials.
+\begin{center}
+\begin{tabular}{ll}
+quantity & bound\\
+\(\|u_i-1/2\|\) at substitution & \(<.54\)\\
+\(\|\widehat G_*'(u_i)\|\) & \(<2.4\)\\
+\(\|\widehat G_*'(u_{2i})\|\,\|\widehat G_*'(u_{2i+1})\|\) & \(<.996\)\\
+discarded norm in an orbit product & \(<10^{-90}\)
+\end{tabular}
+\end{center}
+The scalar image \(y_{2n}\) lies in \((.3502,.3503)\), the even scalar images for times \(n-h\) through \(n+h\) lie in \((.34,.36)\), and \(\|u_{2n}-y_{2n}\|<.0001\).
+With argument norm below \(.55\) the Horner error is below three times the product error.
+On a neighborhood of radius \(10^{-5}\) of the trial arguments the derivative norms change by less than \(.0003\), so the derivative product of a pair stays below one.
+Hence a local error \(\epsilon\) per step gives an error below \(4000\epsilon\) along either orbit, by grouping pairs, and the same induction compares two arguments through the segment integral of the derivative.
+At the trial point \(\epsilon=10^{-59}\) suffices, including the affine correction and the exponential error.
+On the complex ball \(\|X-X_*\|<10^{-13}\) the change of \(2\log q\,\mathsf s\) is at most \(50\|X-X_*\|\), since \(|2/q|<61\), the change of \(G\) is at most \(160\|X-X_*\|\), and the change of \(\widehat G\) is at most \(2000\|X-X_*\|\), with derivative change below \(10^{-7}\) on arguments of norm below \(.55\).
+The initial motion is at most \(1.5\|X-X_*\|\).
+So both orbits stay within \(10^{-6}\) of the trial orbits, and all compositions are holomorphic on the ball.
+
+\emph{The interpolation and the Jacobian.}
+Put \(p_j=\widehat G^{\circ2(n+j)}(0)-1/2\) and use the cardinal polynomials
+\[
+ \mathsf L_0(w)=\prod_{i=1}^{48}\Bigl(1-\frac{w^2}{i^2}\Bigr),\qquad
+ \mathsf L_j(w)=\frac{(-1)^{|j|+1}}{j}\,\frac{\binom{96}{48+j}}{\binom{96}{48}}\,w\prod_{0<|i|\le48,\,i\ne j}\Bigl(1-\frac wi\Bigr)\quad(j\ne0),
+\]
+\(|j|\le48\).
+Set \(p=\sum_j\mathsf L_jp_j\) and \(p^{(1)}=\sum_j\mathsf L_j\,\mathsf v_j\), with the nodal derivatives
+\[
+ \mathsf v_i=\sum_{j\ne i}\frac{(-1)^{i-j}\binom{96}{48+j}}{\binom{96}{48+i}}\,\frac{p_j-p_i}{i-j} .
+\]
+This is exact differentiation of the interpolant, since the weights are the derivatives of the cardinal polynomials at the nodes, with the diagonal recovered from constants.
+Fix \(\tau\) to be the computed \(\mathsf v_0\) at the trial point.
+The script verifies
+\[
+\begin{gathered}
+ .000077<\tau<.000078,\qquad\sum_j\|\mathsf L_j(\mathsf s_*)\|<5,\qquad|\mathsf v_i|<.01,\\
+ \|p^{(1)}-\tau\|<.004\tau,\qquad\|p-(u_{2n}-1/2)\|<10^{-65}.
+\end{gathered}
+\]
+The discarded norm in any product of the cardinal computation is below \(10^{-60}\), and every subproduct propagates perturbations by at most \(\prod_{i=1}^{48}(1+1/i)^2=2401\) since \(\|\mathsf s_*\|<1\).
+So each cardinal has error below \(10^{-54}\).
+The weight ratios in nodal differentiation cost less than \(2^{96}\), and each scalar node has error below \(10^{-55}\).
+So the errors in \(p\) and \(p^{(1)}\) are below \(10^{-50}\) and \(10^{-22}\), and \(\|\mathcal R_h(X_*)\|<10^{-45}\).
+
+Let \(\mathsf M\) be the matrix of the computed columns of \(\mathcal R_h'(X_*)\) through degree \(64\), including both scalar rows and columns, and let \(\mathsf M_\infty\) contain the parts of the same columns in degrees above \(64\).
+Matrix norms are maximal absolute column sums.
+With \(\mathsf N\) the dyadic matrix supplied by the script, direct integer products give
+\begin{equation}\label{eq:jacobian}
+ \|\mathsf M\|<100,\qquad\|\mathsf M_\infty\|<.004,\qquad\|\mathsf N\|<10,\qquad\|\mathsf M\mathsf N-I\|<10^{-90}.
+\end{equation}
+The columns are computed as follows.
+Let \(A_i\) be the derivative product from just after step \(i\) to the final image on the orbit of \(qx\), and let \(w_i\) be the sum of the corresponding products on the scalar orbit from just after step \(i\) to each later sample, weighted by its cardinal polynomial.
+For a perturbation \(v\) of the uncorrected map put \(V_c(x)=v(x)-v(c)-(x-c)v'(c)\).
+The difference row before division by \(\tau\) is
+\begin{equation}\label{eq:column}
+ p^{(1)}\dot{\mathsf s}+\sum_iw_iV_c(y_i)-\sum_iA_iV_c(u_i)-\bigl(\widehat G^{\circ512}\bigr)'(qx)\,x\,\dot q .
+\end{equation}
+For a variation of \(c\) replace \(V_c\) by \(2-(x-c)G''(c)\), which is the derivative of the corrected map also off the constraint surface, since the two occurrences of \(G'(c)\) cancel.
+Its scalar rows are \(G'(c)-1\) and \(G''(c)\).
+For the other columns take \(v=2G\mathsf s/q\) or \(v=2\log q\,G\,z^j\), with scalar rows \(v(c)\) and \(v'(c)\).
+Any consecutive derivative product has norm below \(6\) by pairing, so \(\|w_i\|\le31\).
+The derivative values at the computed arguments differ from the true ones by less than \(10^{-51}\), and the errors of the reverse recursions are below \(10^{-44}\).
+So every computed column, including its high part, has error below \(10^{-15}\) in the full norm.
+For \(j>64\) the affine and scalar terms are bounded using \(|c-1/2|<.11\) and \(j(.11)^{j-1}\), and the direct terms by \(21(.55)^j\), so \(\|V_c(u_i)\|,|V_c(y_i)|<30(.55)^j\).
+Hence the whole column, except multiplication by \(p^{(1)}/\tau\), has norm below \(10^{-6}\), since \(608\cdot37\cdot30(.55)^{65}/.000077<10^{-6}\).
+This is the infinite-dimensional part of the argument: finite inverses alone would not give it.
+
+\emph{The inverse time.}
+On the whole ball write \(t=x-c\) and \(\widehat G^{\circ2}(c+t)-c=t-\beta t^3+t^4\mathcal Q(t)\).
+The script verifies \(1.102<\beta_*<1.103\) and a bound \(.73\) for the part of \(\mathcal Q\) through degree \(36\) at radius \(1/8\).
+The composed polynomial above degree \(36\) costs at most \(2\cdot2^{-37}8^4\), and moving the data within the ball costs less than \(.00001\).
+So \(|\beta-1.1025|<.002\) and \(\|\mathcal Q\|_{1/8}<.75\), where \(\|\cdot\|_r\) is the weighted norm \(\sum|a_j|r^j\).
+On the left arm put \(Y=1/(2\beta t^2)\), \(t=-(2\beta Y)^{-1/2}\).
+For \(\Re Y>80\) the square is \(\Phi(Y)=Y+1+\mathsf d(t)\) with \(\mathsf d(0)=0\) and \(\|\mathsf d\|_{1/8}<.125\).
+Indeed, with \(u=-\beta t^2+t^3\mathcal Q(t)\) one has \(\|u\|_{1/8}<.019\), the error in \((1+u)^{-2}-1\) after \(-2u\) is at most \(3.2\|u\|^2\), and so the step error is at most \(.75r/1.1+3.2(.019)^2/(2.2r^2)<.125\) with \(r=1/8\).
+Since \(|t|/r<.68\) and \(\sup_jj(.68)^{j-1}<1.4\), \(|\Phi'(Y)-1|\le.5|Y|^{-3/2}\), and the real increment exceeds \(.875\).
+So the products of derivatives along orbits converge locally normally to a function within \(.16\) of one, since \(\sum_{j\ge0}\frac12(80+.875j)^{-3/2}\le\frac12(80^{-3/2}+2/(.875\sqrt{80}))\).
+Its primitive \(\mathcal U\), normalized by \(\mathcal U(Y_n)=n\) at the image \(Y_n\) of \(\widehat G^{\circ2n}(0)\), solves \(\mathcal U\circ\Phi=\mathcal U+1\), is univalent by the segment inequality, and has derivative tending to one.
+It is the relative parabolic clock, since the clock of Lemma~\ref{le:abel} has the same limiting derivative and pullback forces equality of derivatives.
+The script gives \(\Re Y_n>260\), and the whole sample segment lies in \(\Re Y>80\).
+For the algebra argument at time \(n\), \(|Y-Y_n|<5\) pointwise.
+On the circle \(|Y-Y_n|=140\), \(|\mathcal U(Y)-n|\ge.84\cdot140\).
+Consequently \(\Pi(n+w)=c-(2\beta\,\mathcal U^{-1}(n+w))^{-1/2}\) is holomorphic and bounded by one on \(|w|\le100\), also holomorphically in the data.
+For \(|w|\le1\) the interpolation remainder is at most
+\[
+ \frac{100}{99}\cdot\frac1{100}\prod_{j=1}^{48}\frac{1+j^2}{100^2-j^2}<10^{-68},
+\]
+by Cauchy's formula with the nodal polynomial on \(|v|=100\).
+Taylor expansion on the unit circle gives an error below \(3\cdot10^{-68}\) in \(\mathcal W\) at \(\|\mathsf s\|\le.645\), and below \(10^{-67}\) for the derivative in \(w\).
+So \(\|\mathcal R-\mathcal R_h\|<10^{-62}\) on the ball, the derivatives differ by less than \(10^{-48}\) at its center, and \(\|\mathcal R\|<10^5\).
+All of this uses one attracting chart, with no exponentially small subtraction between sectorial clocks.
+
+\begin{lemma}\label{le:root}
+Equation \eqref{eq:rootsys} has a real solution \(X_\infty\) with \(\|X_\infty-X_*\|<10^{-43}\), and \(\|\mathcal R'(X_\infty)^{-1}\|<12\).
+On \([0,1]\), with \(\mathsf g=\log G\),
+\[
+\begin{gathered}
+ .03338<q<.03339,\quad .3911<c<.3912,\quad .069<G(1)<.071,\\
+ -3.21<\mathsf g'<-2.23,\quad -1.11<\mathsf g''<-.49,\quad|\mathsf g'''|<.51,\quad -2.67<\mathsf g\le0,\quad|G'|<2.31 .
+\end{gathered}
+\]
+In particular \(G\) is strictly decreasing and strictly convex, \(\mathsf SG<0\), \(G(0)=1\), \(G(c)=c\) and \(G'(c)=-1\).
+\end{lemma}
+
+\begin{proof}
+Let \(\mathsf D_0=\mathsf M\oplus I\) on the first \(67\) coordinates and the Taylor tail.
+By \eqref{eq:jacobian}, \(\|\mathsf D_0^{-1}\|<10.01\).
+On the head columns the difference from \(\mathcal R'(X_*)\) is at most \(.004\) plus the column and interpolation errors, and on the tail it is controlled by the bound \(10^{-6}\) above.
+So \(\|\mathcal R'(X_*)-\mathsf D_0\|<.005\) and \(\|\mathcal R'(X_*)^{-1}\|<11\), since \(10.01\cdot.005<1\).
+On the concentric ball of radius \(10^{-13}/2\), Cauchy's estimate in two variables with radii \(10^{-13}/4\) gives \(\|\mathcal R''\|\le2\cdot10^{32}\).
+On the ball of radius \(10^{-43}\) the Newton map with the fixed inverse has derivative below \(10^{-8}\) and moves the center by less than \(2\cdot10^{-44}\), using \(\|\mathcal R(X_*)\|<10^{-45}+10^{-62}\).
+So it has a unique fixed point, which is real by symmetry, with inverse norm below \(12\).
+The bounds follow from the tests of the script at \(X_*\), since evaluation through three derivatives on the half disk costs at most \(100\) times the norm.
+The lower bound on \(|\mathsf g'|\) uses \(\mathsf g''<0\) and the left endpoint.
+Then \(G''=(\mathsf g''+\mathsf g'^2)G>0\) and \(\mathsf SG=\mathsf g'''/\mathsf g'-\tfrac32(\mathsf g''/\mathsf g')^2-\tfrac12\mathsf g'^2<0\).
+\end{proof}
+
+At \(X_\infty\) the inverse-time identity gives \(W(qx)=\mathsf s(x)\) and \(W(0)=0\), so the return and the left profile satisfy the scale equation.
+The right profile is obtained by one reversing step with time increment \(1/2\).
+
+\begin{lemma}\label{le:identify}
+The data \(X_\infty\) are the limiting data \((q_\infty,c_\infty,G)\) of Proposition~\ref{pr:limit}.
+\end{lemma}
+
+\begin{proof}
+Replace \(1\) by \(\eul^{-A/2}\) in the second constraint and in the affine correction.
+For small real \(A\ge0\) take the relative Abel time of the new square, normalized at \(\widehat G^{\circ512}(0)\) to equal \(n\).
+On a fixed compact part of the left petal of the inverse disk these times converge holomorphically in the data as \(A\to0\), uniformly on a smaller data ball.
+To see this, iterate a fixed further number of times into the sector of Lemma~\ref{le:abel}, simultaneously for the base and the compact, which is possible at \(A=0\) by the translation estimates above and persists by continuity, and apply the summable construction of Lemma~\ref{le:abel}.
+So the inverse disk \(|w|\le1\) persists, substitution at \(\|\mathsf s\|<.65\) converges in \(\mathcal W\), and Cauchy's estimate gives convergence of the derivatives.
+The invertibility in Lemma~\ref{le:root} and the implicit function theorem then give real solutions for all small \(A>0\).
+
+For such a solution the relative time equals \(-\log E/A\) on the left for the normalized signed Koenigs coordinate \(E\) of \(G\) at \(c\), with \(E(0)=1\).
+It exists along \([0,1]\): \(((G^{\circ2})')^{-1/2}\) is strictly convex with minimum one at \(c\) at the limit, and at small \(A>0\) its minimum is \(\eul^{A/2}-O(A^2)>1\), since its derivative at \(c\) is \(O(A)\).
+So \((G^{\circ2})'<1\) on \([0,1]\), every real point enters the linearization disk, and \(E\) is decreasing with nonzero derivative.
+Then \(E(qx)>0\), \(G(x)=E(qx)^d\) with \(d=2L/A\), \(E(G)=-\eul^{-A/2}E\), \(E(1)=-\lambda\) with \(\lambda=\eul^{-A/2}\) and \(\lambda^d=q\).
+The Schwarzian chain rule gives \(\mathsf SE<0\), by summing the negative terms \(\mathsf SG(G^{\circ j})((G^{\circ j})')^2\), the terminal term tending to zero.
+The interval \([-1,1]\) maps into itself under \(E(|x|^d)\), its copy \([-\lambda,\lambda]\) maps into \([E(q),1]\), disjoint from it since \(G(1)>q\), and the second image lies in the copy by the signed identity.
+With \(U=E^{-1}\) on \([-\lambda,1]\), \(S_0(u)=-\lambda u\) and \(P_0(u)=U(S_0u)^{1/d}\), one has \(P_0(1)=1\), \(P_0'(1)=q<1\), \(P_0(-\lambda)>0\), and a small enlargement gives strict inclusions under \(P_0\) and \(S_0\).
+Now \(U=q^{-1}U\circ P_0\) and \(\mathsf SU>0\), which is exactly the input of the lens induction in the proof of Theorem~\ref{th:persist}.
+So these solutions are doubling Epstein fixed points of order \(d=2L/A\).
+By Proposition~\ref{pr:limit}, as \(A\to0\) they converge to the limit, and so \(X_\infty\) is the limiting data.
+No uniqueness for arbitrary solutions of \eqref{eq:rootsys} is needed.
+\end{proof}
+
+\subsection{The two responses}\label{su:responses}
+
+We compute \(\rho_q\) and bound \(\rho_\delta\) at \(X_\infty\).
+In the chart \eqref{eq:rootsys} the left clock perturbed at fixed data is \(W+\epsilon(\eta(W)-\eta(0))\) with \(\eta(W)=\eul^{-2\pi iW}\).
+Inverting at a prescribed time introduces a minus sign, and moving the term to the other side of \eqref{eq:rootsys} gives
+\begin{equation}\label{eq:response}
+ \mathcal R'(X_\infty)\dot X=\bigl(0,0,\Pi'(n+\mathsf s)\,\eta_1/\tau\bigr),\qquad\eta_1=\eul^{-2\pi i\mathsf s}-1 .
+\end{equation}
+On the constrained tangent the affine correction has zero variation.
+The two real right sides \(\cos(2\pi\mathsf s)-1\) and \(-\sin(2\pi\mathsf s)\) give the real and imaginary parts of the complex response.
+
+The response of \eqref{eq:response} is the response defining \(\rho_q\) and \(\rho_\delta\).
+Indeed the differential of the time row is the differential of \(\mathsf s-W(qx)\) multiplied by \(\Pi'(n+\mathsf s)/\tau\), which is nonzero on the actual orbit.
+In the first row of \eqref{eq:system} the corresponding factor is \(2\log q\,G\).
+The two maps of tangent variables are inverse to each other by \(\dot G=G(2\log q\,\dot{\mathsf s}+2\mathsf s\dot q/q)\) and \(\dot c=\dot G(c)/2\), with identical constrained tangent coordinates.
+Use the inverse of the first row of Lemma~\ref{le:firstrow} on functions vanishing at \(0\), with the second entry discarded.
+It is a left inverse of the combined derivative at \(A=0\), and the relative forcing vanishes at the base.
+The restriction of the solution of \eqref{eq:response} lies in its domain, so uniqueness identifies the two scalar responses.
+
+The proposed solutions of \eqref{eq:response} are the two vectors that the script obtains by multiplying \(\mathsf N\) by the first \(67\) entries of the right side, using the degree-\(84\) exponential test.
+They have norms below \(9\).
+Multiplication by \(\mathsf M\) leaves residuals below \(10^{-74}\), multiplication by \(\mathsf M_\infty\) leaves residuals below \(10^{-31}\) against the high part, and the discarded norm per product is below \(10^{-34}\).
+By the column estimates the matrix error on either vector is below \(10^{-13}\), and the forcing error is below \(10^{-12}\), by the bound on \(p^{(1)}\), \(\|\eta_1\|<100\) and the interpolation estimate.
+On the ball the true forcing has norm below \(10^7\), and its motion to the root is below \(10^{-21}\).
+The derivative of \eqref{eq:rootsys} moves by at most \(2\cdot10^{-11}\) between \(X_*\) and \(X_\infty\).
+With the inverse bound \(12\), each proposed solution has error below \(10^{-8}\).
+The script then gives
+\begin{equation}\label{eq:rhoq}
+ -.087<\Re\rho_q<-.0866,\qquad -.0167<\Im\rho_q<-.0163 .
+\end{equation}
+
+For the eigenvalue, write for each real response \(\mathsf p=2\log q\,\dot{\mathsf s}+2\mathsf s\dot q/q\), \(\mathsf r_1=\mathsf g'\mathsf p+\mathsf p'\), \(\mathsf u_1=(\mathsf r_1'-\mathsf r_1\mathsf g')\mathsf g'-2\mathsf r_1\mathsf g''\), so that \(\dot G=G\mathsf p\) and, for \(M=1/G'\), \(\dot M'=-\eul^{-\mathsf g}\mathsf u_1/(\mathsf g')^3\).
+The norm tests at radius \(1/2\) give \(\|G\mathsf p\|_{1/2}<5.8\), \(|(G\mathsf p)'(0)|<17\), and \(\|\eul^{-\mathsf g}\mathsf u_1\|_{1/2}<1800\) and \(<4300\) for the two real responses, using the degree-\(140\) test for \(\eul^{-\mathsf g}\).
+The response error changes \(\mathsf p\) by less than \(10^{-6}\), its first two derivatives by less than \(2\cdot10^{-6}\) and \(10^{-5}\), and the base by less than \(10^{-36}\) through three derivatives.
+With \(\|\mathsf g'\|_{1/2}<3.21\), \(\|\mathsf g''\|_{1/2}<1.11\) and \(\|\eul^{-\mathsf g}\|_{1/2}<16\), the error in the last numerator is below \(.1\).
+So, on the real interval,
+\begin{equation}\label{eq:respbounds}
+ |\dot q|<.09,\qquad\|\dot G\|_\infty<6,\qquad|\dot G'(0)|<18,\qquad\|\dot M'\|_\infty<170\text{ and }<400
+\end{equation}
+for the two real responses respectively.
+
+\begin{lemma}\label{le:cone}
+The response of the marked eigenvalue satisfies \(\Re\rho_\delta>62\) and \(|\Im\rho_\delta|<39\).
+\end{lemma}
+
+\begin{proof}
+Let \(T\) be the operator \eqref{eq:T} at the limit, \(v\) its cone eigenvector with \(v(0)=1\), and \(M=1/G'\).
+By Proposition~\ref{pr:cone}, \(0<v\le1\) and \(\delta_\infty\ge1/q+1/G'(0)>29\), by Lemma~\ref{le:root}.
+Also \(|M(0)|<.45\), \(\|M'\|_\infty<15\) and \(\|M''\|_\infty<55\).
+Indeed \(M'=-\eul^{-\mathsf g}(1+\mathsf g''/\mathsf g'^2)\) with the parenthesis in \((0,1)\) and \(\eul^{-\mathsf g}<\eul^{2.67}<14.5\), and \(M''=\mathsf g'\eul^{-\mathsf g}(1+\mathsf g''/\mathsf g'^2)-\eul^{-\mathsf g}(\mathsf g'''/\mathsf g'^2-2\mathsf g''^2/\mathsf g'^3)\) is bounded by \(14.5(3.21+.51/2.23^2+2\cdot1.11^2/2.23^3)<55\).
+Evaluating \(Tv=\delta v\) at \(0\) gives \(\delta=1/q+M(0)v(1)\), and differentiating gives \(\delta v'=v'(qx)+v'(G)+M'v(G)\).
+So \(\|v'\|_\infty\le15/27<.56\), and differentiating once more,
+\[
+ \|v''\|_\infty\le\frac{55+15\cdot2.31\cdot.56}{29-.034-2.31}<3 .
+\]
+The eigenvector is differentiable in the data as a \(C^1\) function: subtract the eigen-equations at two parameter values, divide by the difference, and note that the quotient vanishes at \(0\), so its sup norm is bounded by that of its derivative.
+The derivative equation for the quotient is then inverted by a geometric series of ratio at most \((2+\|M'\|)/\delta<1\), and strong continuity of the series gives the derivative, with the eigenvalue differentiated by the bordered solve.
+Let \(D_v=\|\dot v'\|_\infty\) and \(D_\delta=|\dot\delta+\dot q/q^2|\).
+Evaluating at \(0\) and differentiating the derivative equation give
+\[
+ D_\delta\le.45D_v+\frac{18}{(2.23)^2},\qquad
+ 12D_v\le.56|\dot\delta|+3(.09+6)+15\cdot.56\cdot6+\|\dot M'\|_\infty .
+\]
+The second inequality keeps the two terms in \(\dot v'\), \(M'\dot v(G)\), the two motions of the arguments of \(v'\), \(M'v'(G)\dot G\), and \(\dot M'v(G)\).
+For the two real responses substitute \(|\dot\delta|\le|\dot q|/q^2+.45D_v+18/2.23^2\) in the second inequality, with \(|\dot q|<.087\) and \(|\dot q|<.0167\) respectively, by \eqref{eq:rhoq}.
+With \eqref{eq:respbounds} this gives \(D_v<25\) and \(D_v<42\) for the two real responses, and then the first inequality gives \(D_\delta<15\) and \(D_\delta<23\).
+For the complex response \(\rho_\delta=\dot\delta\) this gives \(\Re\rho_\delta\ge-\Re\rho_q/q^2-15>.0866/.03339^2-15>62\) and \(|\Im\rho_\delta|\le|\Im\rho_q|/q^2+23<.0167/.03338^2+23<39\).
+Only the unperturbed eigenvector uses the cone, and no positivity of a complex perturbation is assumed.
+\end{proof}
+
+\subsection{The horn coefficient}\label{su:horn}
+
+The horn coefficient \(\mathsf h\) of \eqref{eq:horn} is the first nonconstant Fourier coefficient of an exponentially ill-conditioned transition.
+We extract it at an ordinary point by a coefficient estimate for schlicht functions.
+
+\emph{The disk normalization.}
+On the left arm, in the lower time quadrant \(\Re W>0\), \(\Im W<0\), the inverse logarithmic chart of Lemma~\ref{le:wings} gives the point with attracting time \(W\) in the lower spatial half-plane.
+Compose it with the repelling time \(\Psi\) there.
+The composition \(\mathsf t(W)\) is univalent, as a composition of univalent maps.
+The identity \(\mathsf t(W+1)=\mathsf t(W)+1\) extends \(\mathsf t\) to the lower half-plane by translation, and it stays injective, since two points can be translated together into the original quadrant.
+On the punctured unit disk put \(\mathsf F_0(\xi)=\exp(-2\pi i\,\mathsf t(W))\) with \(\xi=\exp(-2\pi iW)\).
+If two images agree, the values of \(\mathsf t\) differ by an integer, and injectivity after translation gives equal disk arguments.
+So \(\mathsf F_0\) is injective on the punctured disk, and its isolated singularity at \(0\) is not essential, by Picard's theorem.
+The loop \(W\mapsto W-1\) winds once positively about \(0\) in both the \(\xi\)-plane and the \(\mathsf F_0\)-plane, so \(\mathsf F_0\) has a simple zero at \(0\).
+The function \(\mathsf F=\mathsf F_0/\mathsf F_0'(0)\) is schlicht with \(\mathsf F'(0)=1\).
+By Lemma~\ref{le:halfstep} the first coefficient of \(\mathsf t-W\) on the left arm is \(-\mathsf h\), so
+\[
+ \mathsf F(\xi)=\xi+a_2\xi^2+\cdots,\qquad a_2=2\pi i\,\mathsf h .
+\]
+Also \(\xi\mathsf F'(\xi)/\mathsf F(\xi)=\mathsf t'(W)\).
+
+\begin{lemma}\label{le:area}
+Put \(\kappa=\mathsf t'(W)\) at a point with \(\xi=\eul^{-2\pi iW}\) in the unit disk and \(\kappa\ne0\).
+Then
+\[
+ \Bigl|a_2-\frac{\kappa-1}{\kappa\,\xi}\Bigr|\le\Bigl(\sum_{j\ge1}\frac{(1+j/|\kappa|)^2}{j}|\xi|^{2j}\Bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(1/\mathsf F(\xi)=1/\xi-a_2+\sum_{j\ge1}b_j\xi^j\).
+The map \(1/\mathsf F(1/\zeta)\) is injective on \(|\zeta|>1\) with pole coefficient one at infinity, so the area theorem gives \(\sum j|b_j|^2\le1\).
+From \(\kappa=\xi\mathsf F'/\mathsf F\) one gets \(\kappa Q=-\xi Q'\) for \(Q=1/\mathsf F\), that is,
+\(\kappa(1/\xi-a_2+\sum b_j\xi^j)=1/\xi-\sum jb_j\xi^j\).
+Solving for \(a_2\) and applying the Cauchy--Schwarz inequality with the area theorem gives the bound.
+\end{proof}
+
+The quotient \(\kappa\) is computed from the return.
+At a spatial point \(x\) of the lower half of the unit disk about \(1/2\) put \(W=\mathsf s(x)\), the time of \(qx\).
+The inverse logarithmic identity continues from the real interval, so \(\kappa=q\Psi'(qx)/\mathsf s'(x)\).
+The derivative \(\Psi'\) is transported by the identity of Lemma~\ref{le:halfstep}, \(\Psi'(G(a))G'(a)=\Psi'(a)\), along an inverse orbit.
+
+\begin{lemma}\label{le:horn}
+The horn coefficient satisfies \(\Re a_2>.34\) and \(|\Im a_2|<.22\), where \(a_2=2\pi i\mathsf h\).
+\end{lemma}
+
+\begin{proof}
+Use \(x_*=1/2-.99i\) and \(W=\mathsf s(x_*)\).
+Along the vertical segment to \(x_*\), \(\Re\mathsf s>0\), since the constant coefficient of \(\mathsf s\) exceeds \(.17\) and the part from degree two on has norm below \(.08\).
+The linear coefficient exceeds \(.389\) and the derivative tail has norm below \(.16\), so \(\Im W<0\).
+
+The file \texttt{inverse-orbit.json} contains \(203\) complex rationals \(a_j\).
+The script verifies that \(a_0\) is within \(10^{-89}\) of \(q_*x_*\), that \(.03<(-1)^{j+1}\Im a_j<.78\) and \(|a_j-1/2|<.85\), that \(G_*(a_j)\) is within \(10^{-54}\) of \(a_{j-1}\) for \(j\ge1\), and that \(|G_*'(a_j)|>.0099\).
+For the actual map the seed and step errors are below \(10^{-39}\), by Lemma~\ref{le:root}.
+The branch is the right one.
+On the disk of radius \(.85\) the real part of \(\mathsf s'\) is positive, and along the vertical segment from the real axis to each point \(|\Im\mathsf g|\le6.8\cdot.549\cdot.78<\pi\), so \(G\) exchanges the half-planes.
+On the real diameter \(G\) is positive and decreasing with nonzero derivative, so the inverse germ continues there and agrees on the adjacent half-plane with \(I\), and vertical continuation gives the assertion at the test points.
+
+Small defects in this orbit can be used without controlling a long numerical inverse trajectory.
+At a point at distance \(y\) from the boundary of its half-plane, a univalent time has the expansion \(\Psi(a+u)-\Psi(a)=\Psi'(a)(u+\sum_{j\ge2}d_ju^j/y^{j-1})\) with \(|d_j|\le j\), by the coefficient theorem for schlicht functions on the inscribed disk.
+So at distance below \(10^{-39}\) with \(y>.029\) the relative change of the derivative is below \(10^{-35}\).
+Transport the derivative identity directly at the test points, replacing \(G(a_j)\) by \(a_{j-1}\) in the argument of \(\Psi'\), and \(G'(a_j)\) by its polynomial value, at a relative cost below \(10^{-35}\) each, by Cauchy's estimate at radius \(.1\) and the derivative floor.
+Hence
+\[
+ \Psi'(q x_*)=\frac{\Psi'(a_{200})}{\prod_{j=1}^{200}G_*'(a_j)}(1+\vartheta_1),\qquad|\vartheta_1|<10^{-31}.
+\]
+Put \(t_1=a_{202}-a_{200}\), \(t_2=a_{198}-a_{200}\) and \(y=-\Im a_{200}\).
+The script verifies \(y>.068\), \(.005y<|t_1|,|t_2|<.006y\) and \(|t_1-t_2|>.01y\).
+The two time increments are \(-1\) and \(1\) up to errors below \(10^{-30}|\Psi'(a_{200})|\), by the exact square identity at \(a_{202}\) and \(a_{200}\), with the forward images replaced by their trial values.
+The derivative of the quadratic interpolant through the three times with exact unit increments is
+\[
+ D_*=\frac{t_1^2+t_2^2}{t_1t_2(t_1-t_2)} .
+\]
+Its two Lagrange weights have moduli at most \(120/y\), linear moment one, quadratic moment zero and cubic moment \(-t_1t_2\).
+So the relative error of \(D_*\) as an approximation to \(\Psi'(a_{200})\) is at most \(240\sum_{j\ge3}j(.006)^j+240\cdot10^{-30}/y<.00017\).
+Denote by \(\kappa_*\) and \(\xi_*\) the values obtained by substituting \(D_*\), \(\mathsf s_*'\), \(q_*\) and the polynomial exponential.
+The script verifies
+\[
+ .092<|\xi_*|<.094,\qquad|\kappa_*-(1.0365-.0374i)|<.0001,\qquad\Bigl|\frac{\kappa_*-1}{\kappa_*\xi_*}-(.542-.013i)\Bigr|<.001 .
+\]
+Complex Horner evaluation and each complex quotient lose at most two units per operation, the derivative product uses exact Gaussian integer multiplication with one rescaling, its modulus lies between \(1\) and \(10^6\), \(|\mathsf s_*'(x_*)|>.30\) and \(|t_1t_2(t_1-t_2)|>10^{-11}\).
+So the rescaling errors are below \(10^{-80}\), and \(|\kappa-\kappa_*|<.0002\), \(|\xi-\xi_*|<10^{-35}\).
+In particular \(|\kappa|>1\), the center \((\kappa-1)/(\kappa\xi)\) moves by less than \(.003\), and the right side of Lemma~\ref{le:area} is below \(2|\xi|/(1-|\xi|^2)<.192\), since \((1+j)^2/j\le4j\).
+The margins are \(.542-.001-.003-.192=.346\) and \(.013+.001+.003+.192=.209\).
+\end{proof}
+
+A transition with nonzero higher modes but zero first mode would violate this lower bound.
+The estimate concerns the first index only.
+
+\begin{remark}[Numerical values]\label{re:stokesnum}
+Collocation of the limiting problem, with the spatial degree raised from \(29\) to \(34\), gives the following estimates, which are not enclosures and are used in no proof.
+In the notation of Proposition~\ref{pr:lateral}, \(\mathsf h\approx-0.000392217-0.084493714\,i\), \(\mathsf c_q\approx-0.001356955+0.007342295\,i\), \(\mathsf c_\delta\approx1.0529468-6.8296431\,i\) and \(\mathsf k\approx1.58996\cdot10^{-6}\).
+The residues are then \(R_q\approx-3.716\cdot10^{-9}\) and \(R_\delta\approx3.456\cdot10^{-6}\).
+These very small residues explain why the first few dozen coefficients of the series show no clear sign of the singularity.
+\end{remark}

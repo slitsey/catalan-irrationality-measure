@@ -30,9 +30,11 @@ Since \(h(1)=0\), the function \(h\) is also a positive mixture
 \end{equation}
 Indeed \(h(0)=\int(1-\xi)^{-1}d\nu\), and
 \((1-\xi)^{-1}-y(1-\xi y)^{-1}=(1-y)(1-\xi)^{-1}(1-\xi y)^{-1}\).
-We use no other property of \(h\) from \cite{Hyper}
-than the following. The function \(h\) is univalent on
-\(\C\setminus((-\infty,q^{-1}]\cup[q^{-2},\infty))\).
+Beyond the following, we use the domain \(\Omega\) of \cite[Section~3]{Hyper}
+in Section~\ref{se:dilations}.
+The properties of \(h\) that we use are these. The function \(h\) is univalent on
+\(\C\setminus((-\infty,q^{-1}]\cup[q^{-2},\infty))\)
+\cite[Theorems~3 and~4, Corollary~1]{Buff}, see \cite[Section~3]{Hyper}.
 The two cuts begin at \(-1/a\) and \(1/Q\).
 
 \begin{proposition}\label{pr:numbers}
@@ -41,26 +43,41 @@ The following inequalities hold:
  .3995<a<.3996,\quad .1596<Q<.1597,\quad
  .69<\psi<.70,\quad .597<\beta<.70,\quad f(Q)>.75 .
 \]
-Hence \(S(1)=f(Q)^2>.56>a\).
+Hence \(S(1)=f(Q)^2>.56>a\). More precisely
+\(.39953528<a<.39953529\), \(.69283521<\psi<.69283522\) and
+\(.6544<\beta<.6549\). Moreover \(f'<-1\) on \([0,1]\).
 \end{proposition}
 
 \begin{proof}
 All the quantities are values of \(f\) or \(f'\) at real points,
-\(\psi\) being the zero of \(f\) and \(\beta=-1/f'(0)\). They are
-decided by the rigorous enclosure of \(f\) of
-Section~\ref{se:certificates}. The enclosure shows that
-\(f\) is within \(10^{-15}\) of an explicit polynomial on a disk
-containing the real points involved.
-The script \texttt{prop\_numbers.py} in the ancillary folder of the
-public repository named in Section~\ref{se:intro} evaluates the polynomial and its
-derivative with exact rational interval arithmetic, adds the error
-\(10^{-15}\) (and the derivative error of Cauchy's estimate), and prints
-enclosures of \(q\), \(a\), \(Q\), \(\psi\), \(\beta\), \(f(Q)\), \(S(1)\)
-and \(f'(0)\). All of them lie inside the stated brackets; for example
-\(a\in(.39953528,.39953529)\), \(\psi\in(.69283521,.69283522)\).
+\(\psi\) being the zero of \(f\) and \(\beta=-1/f'(0)\). Let
+\(P_f(t)=\sum_iP_it^i\) be the polynomial of degree \(53\) of
+Proposition~\ref{pr:enclosure}, so that \(\|f-P_f\|\le10^{-15}\) in the
+coefficient norm in \((t-1)/2.5\). For \(t\in[0,1]\) this gives
+\(|f(t)-P_f(t)|\le10^{-15}\), and Cauchy's estimate on the disk
+\(|t-1|\le2.5\) gives \(|f'(t)-P_f'(t)|\le10^{-15}/1.5\). The coefficients
+satisfy \(P_0=1\), \(-1.528<P_1<-1.527\),
+\[
+ \sum_{i\ge2}i\,|P_i|<.305,\qquad
+ \sum_{i\ge3}i(i-1)\,|P_i|<2P_2 .
+\]
+So on \([0,1]\) we have \(f'\le P_1+\sum_{i\ge2}i|P_i|+10^{-15}/1.5<-1\), and
+\(P_f''>0\). Next \(P_f(1)\) and the profile allowance give the bracket for
+\(a=-f(1)\), and squaring this positive bracket gives the bracket for \(Q\).
+The signs of \(P_f\) at \(.69283521\) and \(.69283522\) exceed the allowance
+in modulus and are opposite. Since \(f\) decreases, this gives the bracket for
+\(\psi\). The bracket for \(-f'(0)\), namely \(-P_1\pm10^{-15}/1.5\), gives
+the bracket for \(\beta\). Since \(P_f\) is convex on \([0,1]\) and \(Q<.1597\),
+\[
+ f(Q)\ge P_f(0)+P_1Q-10^{-15}>1-1.528(.1597)-10^{-15}>.75 .
+\]
+Finally \(f(Q)<f(0)=1\), so \(S(1)=f(Q)^2>.5625>a\). The finitely many
+scalar inequalities on the coefficients of \(P_f\) are checked with exact
+fractions by the script \texttt{reductions.py} in the ancillary folder of the
+public repository named in Section~\ref{se:intro}.
 \end{proof}
 
-Proposition~\ref{pr:numbers} is the only place where an enclosure is
+Proposition~\ref{pr:numbers} is the only place where the enclosure is
 used for these constants. The bounds on \(a\) and \(\delta\) that we
 need are also proved without computation in \cite{Hyper}, namely
 \(a<11/25\) and \(1/a<\delta<1/Q\).
@@ -174,7 +191,7 @@ It is the pole of smallest modulus.
 Let \(\mathcal C\) be the cone of nonnegative nonincreasing real
 functions on \([0,1]\) that extend to \(X\), as in Eckmann and Epstein
 \cite{EckmannEpstein}. For \(w\in\mathcal C\) we have \(Tw\ge0\), since
-\(S(t)>Qt\) and \(|S'(t)|>Q\) \cite[Lemma~2.1]{Hyper}. Also
+\(S(t)>Qt\) and \(|S'(t)|>Q\) \cite[Lemma~2.1 and the proof of Proposition~2.2]{Hyper}. Also
 \[
  (Tw)'(t)=w'(Qt)+w'(S(t))-\frac{S''(t)w(S(t))}{S'(t)^2}\le0,
 \]
@@ -201,7 +218,7 @@ The pole of smallest modulus is \(1/\delta\) because \(\delta\) is the
 spectral radius of \(T\).
 \end{proof}
 
-The eigenvalue \(1\) is visible and simple by the bordered certificate
-of Section~\ref{se:certificates}, which gives amplitude
-in \((.3228,.3239)\).
+The eigenvalue \(1\) is simple by Proposition~\ref{pr:spectral}. It is
+visible with a positive amplitude by Proposition~\ref{pr:one}, which is proved
+by a comparison on the real interval.
 All other poles come from the inverse coordinate of the next section.

@@ -1,0 +1,756 @@
+\section{Rough weights}\label{se:rough}
+
+The hypotheses of Theorem~\ref{th:T} fix the limiting density but not the microscopic behavior.
+This section shows that without the analytic hypothesis of Definition~\ref{de:H} no microscopic law holds near $aN$, even on the exact grids and with fixed shift.
+The constructions prescribe the weights on blocks of sites and change their logarithms by large amounts between adjacent sites.
+Theorem~\ref{th:fixedseq} shows that a different failure occurs even under ratio convergence.
+Subsection~\ref{su:between} shows that the exact formula of Theorem~\ref{th:envelope} in fact forces analytic weights, while an additive version holds under a pointwise condition and is characterized by a test on a mesh.
+
+\begin{theorem}\label{th:nolaw}
+Let $g_j=j^{-p}$ or $g_j=(\log(j+1))^{-p}$ with $p>0$, let $x_j=g_j$, fix $n\ge0$ and $\beta>0$, and let $a$ be the end of the saturated interval for the field $\beta u$.
+\begin{enumerate}
+\item[(i)] (Alternating behavior.)
+There are weights $w_j>0$ with $\log w_j=-\beta j+o(j)$, given by the explicit formula~\eqref{a:eq:weights}, and $c>0$, with the following property.
+Along one subsequence of degrees $N$, every site $j$ with $|j-aN|\le N^{1/2}$ has a reciprocal pole within $\exp(-cN^{3/4})$ of $x_j$.
+Along another subsequence, the closed interval between the extreme sites of the window, enlarged at each end by one quarter of the adjacent gap, contains at most one reciprocal pole.
+\item[(ii)] (All profiles.)
+Fix $\sigma>1$, $\epsilon_0>0$, and $L_N\to\infty$ with $L_N=o(N)$.
+Call the site $j$ failing if no reciprocal pole $y$ has $|j^\sigma(y/g_j-1)|<\epsilon_0$, and place mass $1/L_N$ at $(j-aN)/L_N$ for each failing site.
+As the weights range over the class of Theorem~\ref{th:T}, the vague subsequential limits of these measures are exactly the measures $h(s)\,ds$ with $h$ measurable and $0\le h\le1$.
+\end{enumerate}
+\end{theorem}
+
+Part~(ii) applies with $L_N=N^{1/3}$, the scale of Theorem~\ref{th:moving}.
+So under the hypotheses of Theorem~\ref{th:T} alone nothing can be said about the fraction of fine misses near $aN$ on any sublinear scale.
+The constructions use only the freedom in the weights and keep the exact grid.
+The constructions in Theorem~\ref{th:nolaw} first appeared in Section~12 of the original combined Pad\'e paper (Hexagon 2612.05210v1).
+
+\subsection{Weights prescribed on blocks}\label{a:su:presc}
+
+Let $m_i^0=e^{-\beta i}x_i^n$, and let $z_i=-(A_Nx_i+B_N)$ be the increasing coordinate of Section~\ref{su:equilibrium}.
+The degrees used are $N=N_l=2^{2^l}$, so that $N_{l+1}=N_l^2$.
+At such a degree choose a block $I_N$ of consecutive integers centered at $aN$ with half-width $o(N)$, partitioned into high indices $I_N^+$ and low indices $I_N^-$.
+For part~(i) the half-width is $\lfloor\sqrt N\rfloor$, and all indices are high for even $l$ and low for odd $l$.
+A block is discarded if it is not contained in $[aN/2,2aN]$, has at least $N/2$ elements, or $N\le8/a$.
+For all sufficiently large retained degrees the retained blocks are disjoint, and no later block meets $[1,N^2]$ except possibly the next, which lies in $[aN^2/2,2aN^2]$.
+
+Let $S_N$ be the lexicographically first maximizer of
+\[
+W^0(S)=\prod_{i\in S}m_i^0\prod_{\substack{i<k\\i,k\in S}}|z_i-z_k|^2
+\]
+over $N$-element subsets of $\{1,\dots,N^2\}$ containing every high index and no low index, and let $l_i$ be the cardinal polynomials on the nodes of $S_N$.
+Define, with an empty maximum taken as zero,
+\begin{equation}\label{a:eq:EF}
+E_N=\max\Bigl\{\log^+\Bigl(\frac{m_k^0}{m_i^0}|l_i(x_k)|^2\Bigr):i\in S_N,\ k\le N^2,\ k\notin S_N,\ i\in I_N^+\text{ or }k\in I_N^-\Bigr\},
+\end{equation}
+$F_N=\min\{E_N+4N^{3/4},\ \beta aN/8\}$, and
+\begin{equation}\label{a:eq:weights}
+w_j=e^{-\beta j}\times\begin{cases}e^{F_N},&j\in I_N^+,\\ e^{-F_N},&j\in I_N^-,\\ 1,&j\text{ in no retained block}.\end{cases}
+\end{equation}
+Each $w_j$ is a finite computation once $a$ is known, and no subsequence is chosen from the poles being tested.
+The cap gives $w_j\le e^{-3\beta j/4}$ for all $j$.
+
+\subsection{The cost is sublinear}\label{a:su:cost}
+
+We show $E_N=o(N)$, so that the cap is eventually inactive and $\log w_j=-\beta j+o(j)$.
+We use the estimates of Section~\ref{se:threshold} for the exact grid and the masses $m_i^0$.
+
+\emph{The constrained maximum.}
+Start from the rounded quantile sets of Lemma~\ref{s:le:limit}(2), insert the $o(N)$ high indices, delete the low ones, and adjust the size by free points in a fixed compact index interval.
+All changed indices lie in a fixed compact site interval.
+For each changed index the sum of negative log distances to the other $N-1$ indices is $O(N)$ by~\eqref{s:eq:spacing} and Stirling's formula.
+The positive part and log weight are $O(N)$ by compactness.
+So the constrained maximum is within $o(N^2)$ of the unconstrained one, and $\nu_{S_N}\to\rho\,du$ with bounded first moments by Proposition~\ref{s:pr:equilibrium}.
+
+\emph{One-row estimates and exchanges.}
+Put $H_N(i)=N^{-1}(\log m_i^0+2\sum_{v\in S_N,v\ne i}\log|z_i-z_v|)$.
+As in Lemma~\ref{s:le:exchange}, $H_N(i)=H(i/N)+o(1)$ on compact sets of $i/N$, $H_N(i)\to+\infty$ as $i/N\to0$, and $H_N(i)\le C-ci/N$.
+By Theorem~\ref{th:reg} every interval $(a,a+\epsilon)$ has positive limiting mass and vacancy, so there are occupied and unoccupied free indices with ratio tending to $a$.
+Maximality of $S_N$ under an exchange of free indices, with the change of log weight
+\begin{equation}\label{a:eq:exchange}
+N\bigl(H_N(k)-H_N(i)\bigr)-2\log|z_k-z_i| ,
+\end{equation}
+gives $H_N(i)\ge\ell-o(1)$ for free $i\in S_N$ and $H_N(k)\le\ell+o(1)$ for free $k\notin S_N$.
+For the prescribed indices both bounds follow from $H(a)=\ell$.
+So $S_N\subset[1,KN]$.
+Each term of~\eqref{a:eq:EF} equals the positive part of the exchange expression in~\eqref{a:eq:exchange}, with one index in the block and the logarithm $O(\log N)$, so it is $o(N)$.
+
+\subsection{Interpolation estimates and the alternating behavior}\label{a:su:interp}
+
+Let $m_i=w_ix_i^n$ be the actual masses.
+
+\begin{lemma}\label{a:le:interp}
+For all large block degrees $N$,
+\begin{equation}\label{a:eq:interp}
+\sum_{k\notin S_N}\frac{m_k}{m_i}|l_i(x_k)|^2\le e^{-2N^{3/4}}\quad(i\in I_N^+),\qquad
+\sum_{i\in S_N}\frac{m_k}{m_i}|l_i(x_k)|^2\le e^{-2N^{3/4}}\quad(k\in I_N^-).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k<aN^2/2$, earlier blocks change the weights by $e^{O(\sqrt N)}$, and the present block contributes the favorable factor $e^{-F_N}$.
+So each term is at most $e^{E_N-F_N+O(\sqrt N)}=e^{-4N^{3/4}+O(\sqrt N)}$, with at most $N^2$ terms.
+For $k\ge aN^2/2$ only the first sum has terms.
+There $|l_i(x_k)|\le e^{CN\log N}$, $m_i^{-1}\le e^{CN}$ on $S_N\subset[1,KN]$ and $m_k\le Ce^{-3\beta k/4}$, which bound their sum by $e^{-cN^2}$.
+\end{proof}
+
+Let $\mathcal Y$ be the space of vectors $(\sqrt{m_i}\,P(x_i))_{i\ge1}$ for polynomials $P$ of degree less than $N$, and $\mathsf X$ multiplication by $x_i$.
+The compression of $\mathsf X$ to $\mathcal Y$ has the reciprocal poles $y_1>\cdots>y_N$ as eigenvalues, by Proposition~\ref{s:pr:positive}(2).
+
+\begin{proof}[Proof of Theorem~\ref{th:nolaw}(i)]
+For $i\in I_N^+$ the vector $c_i=(\sqrt{m_k/m_i}\,l_i(x_k))_k\in\mathcal Y$ has $i$-th entry one and differs from the unit vector $e_i$ by at most $e^{-N^{3/4}}$.
+So $\|\cP_{\mathcal Y}(\mathsf X-x_i)c_i\|\le2e^{-N^{3/4}}$, with $\cP_{\mathcal Y}$ the orthogonal projection onto $\mathcal Y$, and the spectral theorem gives an eigenvalue within $2e^{-N^{3/4}}$ of $x_i$.
+High sites are more than $N^{-C}$ apart, so they give distinct eigenvalues, which proves the first assertion with any $c<1$.
+If the window is low, Cauchy--Schwarz and~\eqref{a:eq:interp} give $|v_k|\le e^{-N^{3/4}}\|v\|$ for $v\in\mathcal Y$ and $k\in I_N^-$.
+Removing the low coordinates is injective on $\mathcal Y$, commutes with $\mathsf X$, and changes Rayleigh quotients by at most $4\epsilon_N^2$ with $\epsilon_N=\sqrt{|I_N|}e^{-N^{3/4}}$.
+By the minimax principle the ordered eigenvalues are within $4\epsilon_N^2$ of the zeros of the orthogonal polynomial for the measure without the low masses.
+That polynomial has at most one zero in each gap of its support, since otherwise orthogonality against the quotient by two root factors fails, as in Lemma~\ref{le:counting}.
+The run of low sites, enlarged by a quarter of each outward gap, lies in such a gap with margins at least $N^{-C}\gg\epsilon_N^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:nolaw}(ii)]
+Sites carry mass $1/L_N$ at spacing $1/L_N$, so vague limits are at most Lebesgue measure.
+Conversely let $0\le h\le1$ be measurable.
+Use the prescription with half-width $\lfloor\sqrt{NL_N}\rfloor$, and split the block into runs of $M_N=\max(1,\lfloor\sqrt{L_N}\rfloor)$ sites.
+In each run mark as low an initial segment whose length is the integer nearest to $L_N\int_{\mathcal U}h$, where $\mathcal U$ is the union of the scaled cells of the run.
+The rest of the run is high.
+Every high site passes, by the first part of the proof of~(i).
+The tolerance intervals of distinct sites are disjoint subsets of the enlarged intervals of~(i), so at most one low site per run passes, by the second part of that proof applied to each run.
+On compact sets the rounding, the exceptional low sites and the boundary runs contribute $O(1/M_N+1/L_N+M_N/L_N)\to0$, and runs have scaled length $M_N/L_N\to0$.
+So the measures converge vaguely to $h(s)\,ds$.
+\end{proof}
+
+\subsection{Between analytic and rough weights}\label{su:between}
+
+Theorem~\ref{th:envelope} assumes analytic interpolation of the nodes and of the weights, and Theorem~\ref{th:nolaw} shows that some regularity is needed.
+We now show that for the exact formula~\eqref{eq:envelope} nothing weaker than analyticity of the weights suffices.
+On a fixed sequence of weights, the exact formula with the uniform bounds of Theorem~\ref{th:envelope} forces the analytic hypothesis of Definition~\ref{de:H}.
+An additive version of the formula, by contrast, survives when the logarithms of the weights differ from an analytic reference by $o(1/\log j)$.
+This condition is sharp for the size of the difference, but it is not necessary.
+Theorem~\ref{th:additivecriterion} below characterizes the weights that keep the additive version.
+
+\begin{theorem}\label{th:rigidity}
+Let the nodes have an interpolant $X$ as in Definition~\ref{de:H}, fix $n\ge0$, and let $w_j>0$ be one sequence with $\log w_j=-\beta j+o(j)$, $\beta>0$.
+Let $a$ be the threshold of Theorem~\ref{th:T}.
+Suppose that for all large $N$ there are numbers $a_N\to a$ and $\lambda_N\to\lambda>0$, real analytic functions $F_N$ and $d_N$ on a fixed complex disk about $a$, bounded uniformly in $N$, with $F_N(a_N)=0$ and $F_N'(a_N)=-\lambda_N$, and a real analytic function $\Omega_N$ without zeros for $|t-C_N|<\epsilon N$, where $C_N=Na_N+\frac12$, such that~\eqref{eq:envelope} holds there.
+Then there is a real function $w$ on some $[t_0,\infty)$ with $w(j)=w_j$ for large $j$ for which the data satisfy Definition~\ref{de:H}.
+\end{theorem}
+
+With Theorem~\ref{th:envelope} this is an equivalence: given analytic nodes, the exact envelope formula with these bounds holds for all large degrees exactly when the weights are analytic.
+The statement concerns one sequence of weights and all large degrees.
+It says nothing about a leading-order formula, about a shrinking disk, or about a sparse sequence of degrees.
+
+\begin{proof}
+\emph{Step 1: recovering the masses.}
+Take a short closed interval $I\subset[a-2\delta,a-\delta]$, with $\delta>0$ fixed below, choose $\sup I<l<a$ and put $L=\lfloor lN\rfloor$.
+For $u_j\in I$ write $d_j=z(y_j)-z_j>0$, where $z(y)=-(A_Ny+B_N)$ and $y_j$ is the $j$-th reciprocal pole.
+Let
+\[
+P_L(z)=\prod_{i\le L}(z-z_i),\qquad d\sigma=\sum_{k>L}m_kP_L(z_k)^2\,\delta_{z_k},
+\]
+and let $q$ be the monic orthogonal polynomial of degree $N-L$ for $\sigma$.
+We claim that, uniformly for $u_j\in I$,
+\begin{equation}\label{eq:massrecovery}
+m_jd_j=\frac{\int q(v)^2(v-z_j)^{-1}\,d\sigma(v)}{P_L'(z_j)^2\,q(z_j)^2}\,\bigl(1+O(e^{-cN})\bigr).
+\end{equation}
+For real $t<z_{L+1}$ let $C(t)$ be the $L\times L$ matrix of the minimal tail form
+\[
+v^tC(t)v=\min\Bigl\{\sum_{k>L}m_k(z_k-t)f(z_k)^2:\ \deg f<N,\ f(z_i)=v_i\ (i\le L)\Bigr\}.
+\]
+At $t=z(y_j)$ the tail weights $z_k-t$ are bounded below by a constant, because $z_{L+1}$ is a fixed distance to the right of $z_j$ and $d_j\le e^{-\kappa N}$ by Theorem~\ref{th:T}(2).
+The argument of Proposition~\ref{s:pr:positive}(4) splits the form $\sum_im_i(t-z_i)f(z_i)^2$ on $\Pi_N$ into $\operatorname{diag}(m_i(t-z_i))_{i\le L}-C(t)$ and a negative definite part.
+Since $t$ is a zero, the first matrix is singular.
+Let $D_m=\operatorname{diag}(m_i)_{i\le L}$ and $T=D_m^{-1/2}C(t)D_m^{-1/2}\ge0$.
+The cardinal polynomial of a maximizing set containing $[1,L]$, as in the proof of Lemma~\ref{le:deephead}, is a competitor with values $\delta_{ik}$ on the first $L$ nodes.
+With $z_k-t\le CN^{p+1}$ from Lemma~\ref{s:le:grid}(4) it gives $T_{ii}\le e^{-cN}$ for all $i\le L$, so $\|T\|\le\tr T\le e^{-c'N}$.
+For $i\ne j$ we have $|t-z_i|\ge c_0/N$ by~\eqref{s:eq:spacing}, so $\operatorname{diag}(t-z_i)_{i\ne j}-T_{\hat j\hat j}$, with $\hat j$ denoting the indices other than $j$, has an inverse of norm $O(N)$, whatever its signature.
+The Schur complement at $j$ vanishes:
+\[
+t-z_j=T_{jj}+T_{j\hat j}\bigl(\operatorname{diag}(t-z_i)_{i\ne j}-T_{\hat j\hat j}\bigr)^{-1}T_{\hat jj}.
+\]
+Since $\sum_iT_{ij}^2\le\|T\|T_{jj}$, this gives $d_j=T_{jj}(1+O(N\|T\|))=T_{jj}(1+O(e^{-cN}))$.
+Replacing $t$ by $z_j$ in the tail weights changes them by the relative amount $O(d_j)$, so $m_jd_j=C(z_j)_{jj}(1+O(e^{-cN}))$.
+A competitor for $C(z_j)_{jj}$ vanishes at $z_i$ for $i\le L$, $i\ne j$, and equals one at $z_j$, so it has the form
+\[
+f(v)=\frac{P_L(v)}{(v-z_j)P_L'(z_j)}\,\mathsf g(v),\qquad\deg\mathsf g\le N-L,\quad\mathsf g(z_j)=1,
+\]
+with cost $P_L'(z_j)^{-2}\int\mathsf g^2(v-z_j)^{-1}\,d\sigma$.
+The admissible variations are $(v-z_j)s(v)$ with $\deg s<N-L$, so the minimizer is orthogonal to these polynomials in $L^2(\sigma)$, that is $\mathsf g=q/q(z_j)$.
+Here $q(z_j)\ne0$ because the zeros of $q$ lie in the convex hull of the support of $\sigma$.
+This proves~\eqref{eq:massrecovery}.
+
+\emph{Step 2: local logarithms.}
+On a fixed complex neighborhood of $I$, with $z=Z_N(u)$, the logarithm of the right side of~\eqref{eq:massrecovery} without its error has a real holomorphic interpolation $h_N(u)$ with derivative $O(N)$ on a smaller neighborhood.
+For the numerator, $\Re(1/(v-z))>0$ and $|v-z|^{-2}\le C\Re(1/(v-z))$ for $v$ in the support of $\sigma$ and $z$ near $I$, so the integral does not vanish and its logarithmic derivative is bounded.
+For $q$ the logarithmic derivative is a sum of $N-L$ terms $1/(z-\zeta)$ over separated zeros $\zeta$, hence $O(N)$.
+For $P_L'$ split off the factors with $i\le m=\lfloor c_0N\rfloor$, where $0<c_0<\inf I$.
+These are separated from $z$ and contribute $O(N)$ to the logarithmic derivative.
+For $m<i\le L$ write $z_j-z_i=(u_j-u_i)\mathcal D_N(u_j,u_i)$ with the divided difference $\mathcal D_N$ of $Z_N$, and interpolate
+\begin{multline*}
+\log\Bigl|\prod_{m<i\le L,\,i\ne j}(z_j-z_i)\Bigr|=\log\Gamma(t-m)+\log\Gamma(L-t+1)-(L-m-1)\log N\\
++\sum_{m<i\le L}\log\mathcal D_N(u,u_i)-\log Z_N'(u)
+\end{multline*}
+at $t=Nu+\frac12=j$.
+On a thin convex neighborhood $\Re\mathcal D_N$ is bounded below by a positive constant, so the logarithms are holomorphic with bounded derivatives.
+The derivatives of the two gamma terms in $t$ combine to $\log((t-m)/(L-t+1))+O(1/N)$, since the terms $\log N$ cancel.
+So the derivative in $u$ is $O(N)$.
+
+\emph{Step 3: the displacement.}
+Uniform bounds on the fixed disk, $F_N(a_N)=0$ and $F_N'(a_N)=-\lambda_N$ put $F_N$ in a narrow sector about the positive axis, with modulus comparable to $\delta$, on a fixed complex neighborhood of $I$.
+Let $\mathcal R_N$ be the ratio of the $\Ai$ brace to the $\Bi$ brace in~\eqref{eq:envelope}.
+The expansions of $\Ai$, $\Ai'$, $\Bi$ and $\Bi'$ in the sector $|\arg\zeta|<\pi/3$~\cite[\S9.7]{DLMF} give
+\[
+\mathcal R_N(u)=\frac12e^{-\frac43NF_N(u)^{3/2}}\,\frac{1-d_N(u)\sqrt{F_N(u)}+O_\delta(N^{-1})}{1+d_N(u)\sqrt{F_N(u)}+O_\delta(N^{-1})} .
+\]
+Choose $\delta$ so small that $|d_N\sqrt{F_N}|<\frac13$.
+Then $\mathcal R_N$ is holomorphic and nonzero, and $\log\mathcal R_N$ is $O(N)$ with derivative $O(N)$ on a smaller neighborhood.
+Since $\Omega_N$ has no zeros, the zeros of the denominator near the site $j$ solve $\tan(\pi t)=\mathcal R_N((t-\frac12)/N)$.
+The pole $y_j$ has site coordinate $j+\epsilon_j$ with $0<\epsilon_j\le CNe^{-\kappa N}$, by Theorem~\ref{th:T}(2), and $\tan(\pi\epsilon_j)=\mathcal R_N(u_j+\epsilon_j/N)$.
+Taylor expansion of $\log\mathcal R_N$ and of $Z_N$ gives
+\[
+d_j=\frac{Z_N'(u_j)}{\pi N}\,\mathcal R_N(u_j)\bigl(1+O(e^{-cN})\bigr).
+\]
+
+\emph{Step 4: a local interpolant.}
+Combining Steps 1--3 with $\log w_j=\log m_j-n\log X(j)$, the real holomorphic function
+\[
+\mathcal L_N(u)=h_N(u)-\log Z_N'(u)+\log(\pi N)-\log\mathcal R_N(u)-n\log X(Nu+\tfrac12)
+\]
+satisfies $\mathcal L_N(u_j)=\log w_j+O(e^{-cN})$ for $u_j\in I$, and its derivative is $O(N)$ on a smaller neighborhood.
+The logarithm of $X$ is holomorphic there, since $|Z_N+B_N|$ is bounded below on the neighborhood.
+We claim that, on a fixed complex disk about an interior point $u_0$ of $I$,
+\begin{equation}\label{eq:localinterp}
+\mathcal L_N(u)+\beta(Nu+\tfrac12)=o(N)
+\end{equation}
+uniformly.
+Indeed $|\mathcal L_N|\le CN$ there, since one sample value is $O(N)$ and the derivative is $O(N)$.
+Every subsequential limit of $\mathcal L_N/N$ is holomorphic, and at every real point of $I$ it equals $-\beta u$, because the samples satisfy $\log w_j=-\beta j+o(j)$ and the derivative bound controls the values between samples.
+So $\mathcal L_N/N\to-\beta u$ uniformly on a smaller disk.
+
+\emph{Step 5: gluing.}
+In the variable $t=Nu+\frac12$ put $\mathcal G_N(t)=\mathcal L_N(u)+\beta t$, holomorphic on a disk of radius $r_1N$ about $t_N=Nu_0+\frac12$, with $\mathcal G_N(j)=\log w_j+\beta j+O(e^{-cN})$ and $\mathcal G_N=o(N)$.
+Choose $r<r_1$ with $\pi r<c/2$.
+Subtract the sum of the errors at the integers $j$ of the disk $|t-t_N|<rN$ times $\sin(\pi(t-j))/(\pi(t-j))$.
+This correction is $O(Ne^{-cN/2})$ on that disk, and the result $\tilde{\mathcal G}_N$ interpolates $\log w_j+\beta j$ exactly at these integers and is $o(N)$.
+Use the degrees $N_k=\lfloor(1+\epsilon)^k\rfloor$, with $\epsilon>0$ so small that consecutive centers are closer than $rN_k/10$.
+For a real point $x$ between consecutive centers the disk of radius $rN_k/2$ about $x$ lies in both disks.
+The difference $\tilde{\mathcal G}_{N_{k+1}}-\tilde{\mathcal G}_{N_k}$ is $o(N_k)$ there and vanishes at the integers of the concentric disk of radius $rN_k/8$.
+Divide by the Blaschke product of the larger disk with these zeros.
+The quotient keeps the bound $o(N_k)$, and on the smaller disk each factor has modulus at most $(\frac14+\frac14)/(1-\frac1{16})=\frac8{15}$.
+There are at least $cN_k$ factors, so the difference is $O(e^{-c_1N_k})$ on the smaller disk.
+Hence on the strip between consecutive centers, within $|\Im t|<\eta\Re t$ for a small fixed $\eta$, the difference is $O(e^{-c_1\Re t})$.
+Blend the two functions by a smooth cutoff in $\Re t$ that is constant near both centers and has derivative $O(1/N_k)$.
+The result $\mathcal G$ is smooth on a truncated sector, equals $\log w_j+\beta j$ at every large integer, is $o(|t|)$, and satisfies $\bar\partial\mathcal G=O(e^{-c_1\Re t})$.
+The difference of consecutive functions vanishes at the integers, so its quotient by $\sin\pi t$ is holomorphic and, by the maximum principle on circles of radius $\frac14$ about the integers, obeys the same bound on a slightly thinner sector.
+So $\mathsf f=e^{c_1t/2}\bar\partial\mathcal G/\sin(\pi t)$, extended by zero outside that sector, is bounded and integrable on $\C$.
+Its Cauchy transform $\mathsf V(t)=\pi^{-1}\int\mathsf f(\zeta)(t-\zeta)^{-1}\,d^2\zeta$ is bounded and continuous, by splitting the integral at distance one, and $\bar\partial\mathsf V=\mathsf f$ in the sense of distributions.
+Then $\mathcal G(t)-e^{-c_1t/2}\sin(\pi t)\mathsf V(t)$ is holomorphic on the sector and interpolates the same values.
+On the thinner sector $\pi|\Im t|<c_1\Re t/4$ the correction is exponentially small.
+Average with the reflected conjugate function and subtract $\beta t$.
+The exponential of the result is a positive real interpolant $w$ of the weights whose logarithm is $-\beta t+o(|t|)$ uniformly in a sector.
+For each compact $K\subset(0,\infty)$ the points $Nu+\frac12$ with $u$ in a thin complex neighborhood of $K$ lie in this sector, so $-\frac1N\log w(Nu+\frac12)\to\beta u$ there, while $\frac nN\log X(Nu+\frac12)\to0$.
+After normalization this is Definition~\ref{de:H}.
+\end{proof}
+
+The next example shows that the exact formula fails for weights whose logarithms differ from an affine function by less than every power of the site index.
+
+\begin{proposition}\label{pr:alternating}
+Let $x_j=1/j$ and $\log w_j=-\beta j+(-1)^je^{-\sqrt j}$.
+The weights satisfy the hypotheses of Theorem~\ref{th:T}, and $\log w_j+\beta j=O(j^{-K})$ for every $K$.
+There are no functions $F_N$, $d_N$, $\Omega_N$ as in Theorem~\ref{th:rigidity}.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{th:rigidity} it suffices to show that no interpolant satisfies Definition~\ref{de:H}.
+Suppose $w$ is one, and put $\varphi(t)=\log w(t)+\beta t$.
+Taking the degree $j$ in Definition~\ref{de:H}, $\varphi$ is holomorphic on the disk of radius $rj$ about a large integer $j$, for a fixed $r>0$, and its oscillation there is $O(j)$.
+Let $k=\lfloor\epsilon j\rfloor$ with $0<\epsilon<r/8$.
+The $k$-th forward difference of $\varphi$ at $j$ is the integral of $\varphi^{(k)}$ over $k$ unit steps, and Cauchy's estimate on disks of radius $rj/2$ bounds it by $Cj\,k!\,(2/(rj))^k\le Cj(2\epsilon/r)^k\le Cj\,4^{-k}$.
+The actual difference is
+\[
+\Bigl|\sum_{i=0}^k\binom ki(-1)^{k-i}(-1)^{j+i}e^{-\sqrt{j+i}}\Bigr|=\sum_{i=0}^k\binom kie^{-\sqrt{j+i}}\ge2^ke^{-\sqrt{j+k}} .
+\]
+For large $j$ this exceeds $Cj4^{-k}$, since $k$ is comparable to $j$.
+\end{proof}
+
+Algebraic accuracy on blocks of any size therefore does not give the exact formula.
+An additive version of the formula holds under a pointwise condition relative to an analytic reference.
+
+\begin{proposition}\label{pr:additive}
+Let $(x_j,w^0_j)$ be analytic data, and let $w_j>0$ satisfy $\log w_j-\log w^0_j=o(1/\log j)$.
+Let $C_N$, $\lambda_N$, $F_N$, $d_N$ and $\Omega_N$ be those of Theorem~\ref{th:envelope} for the reference weights $w^0$, and let $\tilde Q$ be the Pad\'e denominator for the weights $w$.
+Then, uniformly for $(t-C_N)/N^{1/3}$ in each compact set, and with any fixed number of derivatives in $t$,
+\[
+\begin{split}
+\Omega_N(t)\tilde Q(1/X(t))&=\cos(\pi t)\bigl\{\Ai(\zeta)+N^{-1/3}d_N(u)\Ai'(\zeta)\bigr\}\\
+&\quad-\sin(\pi t)\bigl\{\Bi(\zeta)+N^{-1/3}d_N(u)\Bi'(\zeta)\bigr\}+o(1).
+\end{split}
+\]
+More precisely, fix $0<c<a$ and put $\epsilon_N=\sup_{j>cN}|\log w_j-\log w^0_j|$.
+There is $\kappa>0$ such that the error term and each of its fixed derivatives are $O(\epsilon_N\log N+e^{-\kappa N})$ on each such set.
+If $\log w_j-\log w^0_j=O(j^{-\alpha})$ with $\alpha>0$, the error is therefore $O(N^{-\alpha}\log N)$.
+In particular, if $\log w_j-\log w^0_j=O(j^{-1/3-\epsilon})$ with $\epsilon>0$, the error is $O(N^{-\epsilon})$.
+One may take the affine reference $\log w^0_j=-\beta j$, with $\beta$ the input slope, provided $\log w_j+\beta j=o(1/\log j)$.
+\end{proposition}
+
+The slope alone is not enough: $\log w_j=-\beta j+\sqrt j$ has the input slope $\beta$ and fails the hypothesis for the affine reference.
+The weights of Proposition~\ref{pr:alternating} satisfy it with every $\alpha>0$ for the affine reference.
+So an additive error smaller than every power of $N$ is consistent with the failure of the exact formula.
+Proposition~\ref{pr:logsharp} below shows that the condition $o(1/\log j)$ cannot be replaced by $O(1/\log j)$, even for positive nonincreasing perturbations.
+
+\begin{proof}
+We use the notation of Section~\ref{se:defects} with the reference data as the background.
+So $m^0_i=w^0_ix_i^n$, the projection is $\cP=VV^t$ with rows $a_i^t$ of $V$, and $F=\mathsf Gf$ is the vector of ungauged samples $F_i=\gamma_N\sqrt{m^0_i}\,p_N(x_i)$.
+For the new weights let $\tilde p_N(y)=y^N\tilde Q(1/y)$, the monic orthogonal polynomial for the masses $w_ix_i^n$, and put $\tilde F_i=\gamma_N\sqrt{m^0_i}\,\tilde p_N(x_i)$.
+Let $D=\operatorname{diag}(w_i/w^0_i)$ and $\mathsf E=D-I$.
+Then $D$ and $D^{-1}$ are bounded, and $|\mathsf E_{ii}|\le C\epsilon_N$ for $i>cN$.
+Moreover $\epsilon_N\log N\to0$, since $\log j\ge\log(cN)$ for $j>cN$.
+Constants may depend on the data, the weights $w$, $c$, the window and the number of derivatives, and $\kappa>0$ may decrease from line to line.
+
+\emph{Two exact identities.}
+The difference $\tilde p_N-p_N$ has degree less than $N$, so $\tilde F-F$ lies in the range of $\cP$.
+Orthogonality for the two sets of masses gives $V^tF=0$ and $V^tD\tilde F=0$, hence $V^t\tilde F=-V^t\mathsf E\tilde F$.
+Let $b(t)$ be as in the proof of Corollary~\ref{co:smallmotion}, with the reference mass $m^0(t)$, and put $\cP(t,j)=b(t)^ta_j$, so that $\cP(i,j)=\cP_{ij}$.
+Put $\mathsf e_N(t)=\gamma_N\sqrt{m^0(t)}\,\tilde p_N(X(t))$ and $\mathsf e^0_N(t)=\gamma_N\sqrt{m^0(t)}\,p_N(X(t))$.
+The polynomial $\gamma_N(\tilde p_N-p_N)$ has the coefficient vector $V^t(\tilde F-F)=-V^t\mathsf E\tilde F$ in the orthonormal basis $\mathbf q$, so
+\begin{equation}\label{eq:addexact}
+\tilde F=F-\cP\mathsf E\tilde F,\qquad\mathsf e_N(t)-\mathsf e^0_N(t)=-\sum_j\cP(t,j)\,\mathsf E_{jj}\tilde F_j .
+\end{equation}
+This is the exact change, including the response of the polynomial itself.
+By the formula for $\Omega_N$ in the proof of Theorem~\ref{th:envelope} and the definition of $\gamma_N$, for every polynomial $P$
+\[
+\gamma_N\sqrt{m^0(t)}\,P(X(t))=\varpi_N(t)\,\Omega_N(t)X(t)^{-N}P(X(t)),\qquad\varpi_N(t)=\Bigl(\frac{U'(\mathcal A_N)}{U'(z)}\Bigr)^{1/2}\frac{\Re\mathsf U_N(z)}{\Re\mathsf U_N(\mathcal A_N)}.
+\]
+With $\tilde Q(1/y)=y^{-N}\tilde p_N(y)$ this gives $\Omega_N\tilde Q(1/X)=\mathsf e_N/\varpi_N$, and in the same way $\Omega_NQ(1/X)=\mathsf e^0_N/\varpi_N$.
+Since~\eqref{eq:envelope} is exact for $Q$, the error term of the proposition is $(\mathsf e_N-\mathsf e^0_N)/\varpi_N$.
+
+\emph{Global bounds.}
+For every index $i$ put $\mathbf y_i=e^{-N\ell\sigma_3/2}\sqrt{W_i}\,Y_1(z_i)$, with $W_i$ and $Y_1$ from Subsection~\ref{a:su:rhp}.
+Near the edge $\mathbf y_i=\mathbf y(z_i)$ in the notation of Proposition~\ref{pr:projection}.
+By~\eqref{eq:qN} and the definition of $\gamma_N$, $F_i$ equals $N^{-1/6}\mathbf y_{i,1}$ times $(-1)^N\sqrt{U'(\mathcal A_N)}/\Re\mathsf U_N(\mathcal A_N)$, which is bounded by Lemma~\ref{a:le:UV}.
+We show
+\begin{equation}\label{eq:addglobal}
+\sum_i\|\mathbf y_i\|^2\le CN,\qquad\|F\|\le CN^{1/3}.
+\end{equation}
+Fix $z_0$ between the two vertical lines of Subsection~\ref{a:su:lens} and so high in the upper half-plane that it lies outside the strips and at uniformly positive distance from $\Sigma$.
+There $\mathbf T=\mathbf R\mathbf O$ is bounded by Lemma~\ref{a:le:error}.
+For $r=1,2$ the polynomial $Y_{r1}$ is orthogonal for the masses $W_i$ to its divided difference at $z_0$, which has lower degree.
+With~\eqref{a:eq:Y} and~\eqref{a:eq:T} this gives
+\[
+\sum_i\frac{\mathbf y_{i,r}^2}{z_0-z_i}=-2\pi iN\,\mathbf T_{r1}(z_0)\mathbf T_{r2}(z_0),
+\]
+since the diagonal factors relating $Y$ and $\mathbf T$ cancel in the product.
+The squares $\mathbf y_{i,1}^2$ are nonnegative and the squares $\mathbf y_{i,2}^2$ are nonpositive.
+The imaginary part of $(z_0-z_i)^{-1}$ has a fixed sign and modulus comparable to $(1+z_i^2)^{-1}$.
+Taking imaginary parts row by row gives $\sum_i\|\mathbf y_i\|^2/(1+z_i^2)\le CN$.
+For $cN<i\le KN$, with $K$ fixed, the points $z_i$ are bounded by~\eqref{s:eq:T7}, so these indices obey the first bound of~\eqref{eq:addglobal}.
+
+For the indices beyond $KN$ we use an interpolation estimate.
+Let $Q$ be a polynomial of degree at most $N$ with $\sqrt{m^0_i}\,|Q(z_i)|\le e^{C_0N}$ for $N\le i\le2N$.
+We claim that there is $K$, depending only on $C_0$ and the data, with
+\begin{equation}\label{eq:addtail}
+\sqrt{m^0_j}\,|Q(z_j)|\le e^{-\beta j/4}\qquad(j>KN).
+\end{equation}
+Indeed the masses on $[N,2N]$ are at least $e^{-CN}$, so $|Q(z_i)|\le e^{C_1N}$ there.
+These nodes are bounded and have gaps at least $c_1/N$ by~\eqref{s:eq:spacing}.
+So the Lagrange denominator of the node $z_{N+r}$ is at least $(c_1/N)^Nr!\,(N-r)!\ge(c_1/(2e))^N$, and Lagrange interpolation gives $|Q(z)|\le e^{C_2N}(1+|z|)^N$.
+By~\eqref{s:eq:T7}, $\log(1+|z_j|)\le C_3(1+\log(j/N))$ for $j>N$, and $\log\sqrt{m^0_j}\le-3\beta j/8$ for large $j$.
+Since $N(1+\log(j/N))/j\to0$ as $j/N\to\infty$, this proves~\eqref{eq:addtail}.
+Each component of $\mathbf y_i$ is $\sqrt{m^0_i}$ times a polynomial of degree at most $N$ in $z_i$, and it is $O(\sqrt N)$ on $[N,2N]$ by the weighted bound.
+So~\eqref{eq:addtail} makes the indices $j>KN$ contribute $O(e^{-\kappa N})$ to $\sum_i\|\mathbf y_i\|^2$.
+
+For the head, the vector $(\mathbf y_{i,1})_i$ is a multiple of $(\sqrt{m^0_i}\,q_N(z_i))_i$, which is orthogonal to the range of $\cP$.
+The vector $(\mathbf y_{i,2})_i$ is a multiple of $(\sqrt{m^0_i}\,q_{N-1}(z_i))_i$, which is orthogonal to the range of the projection $\cP'$ defined as $\cP$ with degree less than $N-1$.
+The masses do not depend on $N$, so $\cP'$ is the background projection at degree $N-1$, and Lemma~\ref{le:deephead} applies to it with $\epsilon=(a-c)/2$.
+A vector $v$ orthogonal to the range of $\cP$ satisfies $|v_i|\le(1-\cP_{ii})^{1/2}\|v\|$, and similarly for $\cP'$.
+The weighted bound and Lemma~\ref{s:le:grid}(4) give $\|(\mathbf y_{i,r})_i\|\le CN^{p+2}$.
+So the indices $i\le cN$ contribute $O(e^{-\kappa N})$, which proves the first bound of~\eqref{eq:addglobal}.
+The second follows from the relation between $F$ and the first components.
+
+\emph{Local bounds.}
+Put $\varrho_i=1+|i-C_N|N^{-1/3}$.
+Choose a fixed $\delta_0>0$ so small that $\mathcal M_N=\{i:|i-C_N|\le2\delta_0N\}$ lies in $\{i>cN\}$ and that $z_i$ lies, for $i\in\mathcal M_N$, in the disk on which~\eqref{eq:column} holds with $M=M_0N^{\sigma_3/6}$.
+Let $\mathcal T_M$ be the set of complex $t$ at distance less than a fixed small $r_0$ from the real interval $|t-C_N|\le(M+1)N^{1/3}$, with $r_0$ so small that~\eqref{eq:sinckernel} holds there.
+For $t\in\mathcal T_M$ put $\varrho_t=1$, $z(t)=Z_N(\frac{t-1/2}N)$ and $\mathbf y(t)=\mathbf y(z(t))$.
+At a node $\cos(\pi t)=(-1)^i$ and $\sin(\pi t)=0$, so by~\eqref{eq:column}, for $i\in\mathcal M_N$,
+\[
+\mathbf y_i=(-1)^{N+i}(-i)\,U'(z_i)^{-1/2}M_0(z_i)\mathbf v_i,\qquad\mathbf v_i=\bigl(N^{1/6}\Ai(\zeta_i),\,N^{-1/6}\Ai'(\zeta_i)\bigr)^t,
+\]
+where $\zeta_i=N^{2/3}f_A(z_i)$ is real.
+Since $f_A(z)/(\mathcal A_N-z)$ is bounded above and below on the real diameter, $1+|\zeta_i|$ is comparable to $\varrho_i$.
+On the real line $|\Ai(x)|\le C(1+|x|)^{-1/4}$ and $|\Ai'(x)|\le C(1+|x|)^{1/4}$, with an extra factor $e^{-\frac23x^{3/2}}$ for $x\ge0$~\cite[\S9.7]{DLMF}.
+With $\varrho_i\le CN^{2/3}$ this gives, for $i\in\mathcal M_N$,
+\begin{equation}\label{eq:addsizes}
+|\mathbf v_{i,1}|\le CN^{1/6}\varrho_i^{-1/4},\quad|\mathbf v_{i,2}|\le CN^{-1/6}\varrho_i^{1/4},\quad\|\mathbf y_i\|\le CN^{1/6}\varrho_i^{-1/4},\quad|F_i|\le C\varrho_i^{-1/4}.
+\end{equation}
+For $i<C_N$, on the filled side, all four bounds may be multiplied by $Ce^{-c_2((C_N-i)N^{-1/3})^{3/2}}$.
+For $t\in\mathcal T_M$ the Airy argument and the trigonometric factors in~\eqref{eq:column} are bounded, so the same bounds hold for $\mathbf y(t)$ with $\varrho_t=1$.
+
+The Christoffel--Darboux formula in the proof of Proposition~\ref{pr:projection} holds for every $j$, with the actual $W_j$ in $\mathbf y_j$:
+\begin{equation}\label{eq:addCD}
+\cP(t,j)=\frac{\det[\mathbf y(t),\mathbf y_j]}{-2\pi iN(z(t)-z_j)}\quad(t\in\mathcal T_M),\qquad\cP_{ij}=\frac{\det[\mathbf y_i,\mathbf y_j]}{-2\pi iN(z_i-z_j)}\quad(i\ne j).
+\end{equation}
+For $i,j\in\mathcal M_N$ with $i\ne j$, factor $M_0(z_i)$ out of the determinant.
+The leading term $\det[\mathbf v_i,\mathbf v_j]$ pairs one component of each size in~\eqref{eq:addsizes}.
+Since $M_0'$ and $M_0^{-1}$ are bounded, the correction is at most $C|z_i-z_j|\,\|\mathbf v_i\|\|\mathbf v_j\|$.
+With $N|z_i-z_j|\ge c|i-j|$ from~\eqref{s:eq:spacing} this gives
+\begin{equation}\label{eq:addrow}
+|\cP_{ij}|\le\frac C{|i-j|}\Bigl[\Bigl(\frac{\varrho_j}{\varrho_i}\Bigr)^{1/4}+\Bigl(\frac{\varrho_i}{\varrho_j}\Bigr)^{1/4}\Bigr]+CN^{-2/3}(\varrho_i\varrho_j)^{-1/4}.
+\end{equation}
+The same bound holds for $\cP(t,j)$ with $t\in\mathcal T_M$, $j\in\mathcal M_N$ and $|t-j|\ge1$, with $|t-j|$ in place of $|i-j|$.
+Indeed $\Re Z_N'$ is bounded below near $a_N$, so $|z(t)-z_j|\ge c|t-j|/N$.
+For $|t-j|<1$,~\eqref{eq:sinckernel} gives $|\cP(t,j)|\le C$, and $|\cP_{ii}|\le1$.
+For $j<C_N$ the off-diagonal bound~\eqref{eq:addrow} and its evaluation version for $|t-j|\ge1$ keep the filled-side factor of $j$.
+We claim that, uniformly for $i\in\mathcal M_N$ and for $i=t\in\mathcal T_M$,
+\begin{equation}\label{eq:addlog}
+\sum_{j\in\mathcal M_N}\varrho_i^{1/4}\,|\cP(i,j)|\,\varrho_j^{-1/4}\le C\log N .
+\end{equation}
+After weighting, the first term of~\eqref{eq:addrow} becomes $C(1+(\varrho_i/\varrho_j)^{1/2})/|i-j|$.
+The harmonic sum over $\mathcal M_N$ is $O(\log N)$, and so is the part with $\varrho_j\ge\varrho_i/2$.
+If $\varrho_j<\varrho_i/2$, then $|i-j|\ge N^{1/3}\varrho_i/2$, while $\sum_{\varrho_j<\varrho_i/2}\varrho_j^{-1/2}\le CN^{1/3}\varrho_i^{1/2}$, so this part is bounded.
+The second term contributes $CN^{-2/3}\sum_{j\in\mathcal M_N}\varrho_j^{-1/2}=O(1)$.
+For $i=t$ the factor $(\varrho_t/\varrho_j)^{1/2}$ is at most one.
+The different sizes of the two components in~\eqref{eq:addsizes} are what make~\eqref{eq:addlog} hold with only a logarithmic loss.
+
+\emph{Closing the estimate.}
+The polynomial $\tilde p_N$ minimizes $\sum_iw_ix_i^nP(x_i)^2$ among monic $P$ of degree $N$.
+So $\sum_iD_{ii}\tilde F_i^2\le\sum_iD_{ii}F_i^2$, and $\|\tilde F\|\le C\|F\|\le CN^{1/3}$.
+The vector $D\tilde F$ is orthogonal to the range of $\cP$, so Lemma~\ref{le:deephead} gives $\|\mathbf 1_{\{i\le cN\}}\tilde F\|=O(e^{-\kappa N})$.
+Hence
+\begin{equation}\label{eq:addforce}
+\|\mathsf E\tilde F\|\le C\epsilon_NN^{1/3}+Ce^{-\kappa N}.
+\end{equation}
+Let $\psi_i=1$ for $|i-C_N|\le\delta_0N$, $\psi_i=0$ outside $\mathcal M_N$, and let $\psi_i$ be linear in $i$ in between.
+For $i\in\mathcal M_N$ and every $j$ we have $|\psi_i-\psi_j|\le C|z_i-z_j|$.
+The piecewise linear cutoff is Lipschitz in the site coordinate with constant $1/(\delta_0N)$. For $i,j\in\mathcal M_N$, use~\eqref{s:eq:spacing}. For $j$ outside $\mathcal M_N$, compare with the continuous endpoint $t=C_N\pm2\delta_0N$ on the side of $j$, where the cutoff is zero, and use the lower bound for $Z_N'$ inside the interval and monotonicity beyond it.
+Put $\psi_t=1$ for $t\in\mathcal T_M$.
+Then $|\psi_t-\psi_j|\le C|z(t)-z_j|$, because $\psi_j\ne1$ forces $|z(t)-z_j|$ to be bounded below.
+In~\eqref{eq:addCD} the factor $\psi_i-\psi_j$ cancels the denominator, and the diagonal term vanishes.
+So~\eqref{eq:addsizes}, \eqref{eq:addglobal} and~\eqref{eq:addforce} give, for $i\in\mathcal M_N$ and for $i=t\in\mathcal T_M$,
+\begin{equation}\label{eq:addcomm}
+\varrho_i^{1/4}\Bigl|\sum_j(\psi_i-\psi_j)\cP(i,j)\mathsf E_{jj}\tilde F_j\Bigr|\le\frac{C\varrho_i^{1/4}\|\mathbf y_i\|}N\Bigl(\sum_j\|\mathbf y_j\|^2\Bigr)^{1/2}\|\mathsf E\tilde F\|\le C(\epsilon_N+e^{-\kappa N}).
+\end{equation}
+Let $S=\max_{i\in\mathcal M_N}\varrho_i^{1/4}|\psi_i\tilde F_i|$.
+Multiply the first identity of~\eqref{eq:addexact} by $\psi_i$ and write $\psi_i=\psi_j+(\psi_i-\psi_j)$ inside the sum.
+The terms with $\psi_j$ involve only $j\in\mathcal M_N$, where $|\mathsf E_{jj}|\le C\epsilon_N$.
+By~\eqref{eq:addsizes}, \eqref{eq:addlog} and~\eqref{eq:addcomm},
+\[
+S\le C+C\epsilon_N\log N\,S+C(\epsilon_N+e^{-\kappa N}).
+\]
+Since $\epsilon_N\log N\to0$, this gives $S=O(1)$.
+The same split in the second identity of~\eqref{eq:addexact} gives
+\[
+|\mathsf e_N(t)-\mathsf e^0_N(t)|\le C(\epsilon_N\log N+e^{-\kappa N})\qquad(t\in\mathcal T_M).
+\]
+
+\emph{Conclusion.}
+The function $\Re\mathsf U_N$ continues analytically to a fixed complex disk about $\mathcal A_N$ by reflection, $\varpi_N(C_N)=1$, and $\varpi_N$ has bounded derivative in $z$ there by Lemma~\ref{a:le:UV}.
+Since $z(t)-\mathcal A_N=O(N^{-2/3})$ on $\mathcal T_M$, we have $\varpi_N=1+O(N^{-2/3})$ there.
+So the error term $(\mathsf e_N-\mathsf e^0_N)/\varpi_N$ is $O(\epsilon_N\log N+e^{-\kappa N})$ on $\mathcal T_M$.
+Cauchy's estimate on disks of radius $r_0/2$ about the real points with $|t-C_N|\le MN^{1/3}$ gives the same bound for every fixed derivative.
+Under $\log w_j-\log w^0_j=O(j^{-\alpha})$ we have $\epsilon_N=O(N^{-\alpha})$, which gives the last two assertions.
+\end{proof}
+
+Closeness of the weights to an analytic reference at the rate $o(j^{-1/3})$ is not necessary for the additive formula.
+
+\begin{proposition}\label{pr:quarter}
+Let $x_j=1/j$, $\beta>0$ and $\log w_j=-\beta j+(-1)^jj^{-1/4}$.
+For every fixed $n\ge0$ the conclusion of Proposition~\ref{pr:additive} holds with the affine reference.
+For no $n\ge0$ is there an analytic reference $w^0$ on these nodes with $\log w_j-\log w^0_j=o(j^{-1/3})$.
+\end{proposition}
+
+\begin{proof}
+The affine weights $e^{-\beta j}$ on $x_j=1/j$ are analytic data, and $|\log w_j+\beta j|=j^{-1/4}=o(1/\log j)$.
+So Proposition~\ref{pr:additive} applies.
+Suppose that $(x_j,w^0_j)$ are analytic data for the shift $n$, and put $\ell(t)=\log(w^0(t)X(t)^n)$.
+By~\eqref{eq:ZV}, $\ell(t)=-NV_N(u)+N\varkappa_N$ with $t=Nu+\frac12$.
+Take $N=j$.
+Since $V_N$ is holomorphic and bounded on a fixed neighborhood of $u=1$, Cauchy's estimate gives $\ell''(t)=-V_N''(u)/N=O(1/j)$ for $|t-j|\le2$.
+So the second forward difference of $\ell$ at $j$ is $O(1/j)$.
+The second forward difference of $n\log x_j$ is $O(j^{-2})$, and that of $\log w_j$ is
+\[
+(-1)^j\bigl((j+2)^{-1/4}+2(j+1)^{-1/4}+j^{-1/4}\bigr)=(-1)^j\bigl(4+o(1)\bigr)j^{-1/4}.
+\]
+Since $\ell(j)=\log(w^0_jx_j^n)$ for large $j$, the second forward difference of $\log w_j-\log w^0_j$ has modulus $(4+o(1))j^{-1/4}$.
+A sequence that is $o(j^{-1/3})$ has second differences $o(j^{-1/3})$, which is a contradiction.
+\end{proof}
+
+The condition of Proposition~\ref{pr:additive} is sharp among conditions on the size of the perturbation.
+The failure at the boundary is seen at the half-integers, between the sites.
+
+\begin{proposition}\label{pr:logsharp}
+Let $(x_j,w^0_j)$ be analytic data for the shift $n$, with $C_N$ and $\Omega_N$ as in Theorem~\ref{th:envelope}, and let $\tilde Q$ be the Pad\'e denominator for weights $w$.
+\begin{enumerate}
+\item For every $\eta>0$ there are weights $w_j=w^0_je^{\delta_j}$, with $\delta_j>0$ nonincreasing and $\eta/2\le\delta_j\log j\le2\eta$ for large $j$, degrees $N_k\to\infty$ and integers $m_k$ with $|m_k-C_{N_k}|\le1$, such that at $t_k=m_k+\frac12$
+\[
+\Omega_{N_k}(t_k)^2\,\tilde Q\bigl(1/X(t_k)\bigr)^2\longrightarrow\Bigl(\Bi(0)+\frac{\eta\Ai(0)}{3\pi}\Bigr)^2,
+\]
+whereas the square of the right side of the formula of Proposition~\ref{pr:additive} at $t_k$ tends to $\Bi(0)^2$.
+In particular the additive formula fails for these weights.
+\item Let $h_j\ge0$ be nonincreasing.
+The additive formula holds for every positive sequence $w$ with $|\log w_j-\log w^0_j|\le h_j$ for all large $j$ if and only if $h_j\log j\to0$.
+\end{enumerate}
+\end{proposition}
+
+So the optimal power threshold is zero.
+Perturbations $O(j^{-\alpha})$ keep the additive formula for every $\alpha>0$, and perturbations $o(1)$ need not keep it, even when they are positive and nonincreasing.
+
+\begin{proof}
+We keep the notation of the proof of Proposition~\ref{pr:additive}.
+For a vector $v$ let $v_{\le m}$ be its restriction to the indices $j\le m$, and let $\cP_{\le m}$ be the compression of $\cP$ to these indices.
+
+\emph{One step.}
+Let $m=m_N$ be integers with $|m-C_N|\le1$ and put $t=m+\frac12$.
+Consider the weights $w^0_je^u$ for $j\le m$ and $w^0_j$ for $j>m$, with real $u=u_N$ and $|u|\le\frac12$.
+Write $\mathsf e_{N,u}$ for the corresponding function $\mathsf e_N$, and put $\tau=e^u-1$, so that $\mathsf E_{jj}=\tau$ for $j\le m$ and $\mathsf E_{jj}=0$ otherwise.
+We claim that, uniformly in $u$,
+\begin{equation}\label{eq:stepresponse}
+(-1)^m\bigl(\mathsf e_{N,u}(t)-\mathsf e^0_N(t)\bigr)=-\frac{\Ai(0)}{3\pi}\,u\log N+O\bigl(|u|+u^2\log N\bigr).
+\end{equation}
+By~\eqref{eq:addsizes} with the filled-side factor, and by the head estimate in the proof of~\eqref{eq:addglobal}, $\|F_{\le m}\|\le CN^{1/6}$.
+Restricting the first identity of~\eqref{eq:addexact} gives $\tilde F_{\le m}=(I+\tau\cP_{\le m})^{-1}F_{\le m}$.
+Since $0\le\cP_{\le m}\le I$ and $\tau\ge e^{-1/2}-1$, the inverse has norm at most $e^{1/2}$, so $\|\tilde F_{\le m}\|\le CN^{1/6}$.
+For $j\le m$ the same identity reads
+\[
+(1+\tau)\tilde F_j=F_j+\tau\sum_{i\le m}(I-\cP)_{ji}\tilde F_i .
+\]
+If $m-j\le N^{1/3}$, then $\xi_j$ lies in a fixed compact set, and Proposition~\ref{pr:projection} gives $\sum_i(I-\cP)_{ji}^2=(I-\cP)_{jj}=H_{jj}=O(N^{-1/3})$.
+By the Cauchy--Schwarz inequality, $\tilde F_j=F_j+O(|u|)$ for these $j$.
+
+For $0\le k=m-j\le N^{1/3}$, \eqref{eq:sinckernel} and Proposition~\ref{pr:projection} give
+\[
+\cP(t,j)=\frac{(-1)^k}{\pi(k+\frac12)}+O(N^{-1/3}),\qquad F_j=(-1)^j\bigl(\Ai(0)+O((k+1)N^{-1/3})\bigr),
+\]
+the second by~\eqref{eq:mesh} and the bounded derivative of $\Ai$.
+The products of the leading terms all have the sign $(-1)^m$, and $\sum_{0\le k\le N^{1/3}}(k+\frac12)^{-1}=\frac13\log N+O(1)$.
+The error of the kernel, the variation of $\Ai$ and the change $\tilde F_j-F_j=O(|u|)$ contribute $O(1)$, $O(1)$ and $O(|u|\log N)$.
+So
+\[
+\sum_{0\le m-j\le N^{1/3}}\cP(t,j)\tilde F_j=(-1)^m\frac{\Ai(0)}{3\pi}\log N+O(1+|u|\log N).
+\]
+For the other $j\le m$ in $\mathcal M_N$, the bound~\eqref{eq:addrow} for $\cP(t,j)$ with the filled-side factor gives $\sum_j|\cP(t,j)|^2=O(N^{-1/3})$.
+With $\|\tilde F_{\le m}\|\le CN^{1/6}$ these indices contribute $O(1)$.
+For $j\le m$ outside $\mathcal M_N$, orthogonality of $D\tilde F$ to the range of $\cP$ and Lemma~\ref{le:deephead} make the sum of $|\tilde F_j|^2$ exponentially small, uniformly in $u$, while $\|\cP(t,\cdot)\|=\|b(t)\|=O(1)$ by~\eqref{eq:sinckernel}.
+Inserting the three parts into the second identity of~\eqref{eq:addexact}, which carries the factor $-\tau$, and using $\tau=u+O(u^2)$, proves~\eqref{eq:stepresponse}.
+
+\emph{A fixed staircase.}
+Let $N_k\to\infty$ and $m_k=\lfloor C_{N_k}\rfloor$ with $m_{k-1}/N_k\to0$ and $m_{k+1}/N_k\to\infty$.
+Let $d_k$ be bounded, positive and nonincreasing, with $(d_k-d_{k+1})\log N_k\to\eta>0$.
+For some $k_0$ put $\delta_j=d_k$ for $m_{k-1}<j\le m_k$ and $k>k_0$, and $\delta_j=d_{k_0+1}$ for $j\le m_{k_0}$.
+We claim that, for the weights $w^0_je^{\delta_j}$ and $t_k=m_k+\frac12$,
+\begin{equation}\label{eq:staircase}
+(-1)^{m_k}\mathsf e_{N_k}(t_k)\to-\Bi(0)-\frac{\eta\Ai(0)}{3\pi},\qquad(-1)^{m_k}\mathsf e^0_{N_k}(t_k)\to-\Bi(0).
+\end{equation}
+Fix $k$, put $N=N_k$, and divide all weights by $e^{d_{k+1}}$, which changes neither $\tilde p_N$ nor $\mathsf e_N$.
+The new relative diagonal $D$ agrees with the diagonal $D_u$ of the step with $m=m_k$ and $u=d_k-d_{k+1}$, except at $j\le m_{k-1}$ and $j>m_{k+1}$.
+Both are bounded above and below uniformly in $k$.
+Let $\tilde F^u$ be the samples for the step.
+Then $\tilde F-\tilde F^u=V\mathsf v$ for a vector $\mathsf v$, and subtracting $V^tD_u\tilde F^u=0$ from $V^tD\tilde F=0$ gives
+\[
+(V^tDV)\mathsf v=-V^t(D-D_u)\tilde F^u .
+\]
+For large $k$, $m_{k-1}<cN$, so the indices $j\le m_{k-1}$ contribute $O(e^{-\kappa N})$ to the right side by Lemma~\ref{le:deephead}, as above.
+Also $m_{k+1}>KN$, so the indices $j>m_{k+1}$ contribute $O(e^{-\kappa N})$ by~\eqref{eq:addtail} applied to $\tilde F^u$, whose norm is $O(N^{1/3})$ by extremality.
+Hence $\|\mathsf v\|=O(e^{-\kappa N})$, and $\mathsf e_N(t_k)-\mathsf e_{N,u}(t_k)=b(t_k)^t\mathsf v=O(e^{-\kappa N})$.
+Since $u\to0$ and $u\log N\to\eta$, \eqref{eq:stepresponse} gives the first limit in~\eqref{eq:staircase} once the second is known.
+For the second, Theorem~\ref{th:envelope} and the identity for $\varpi_N$ give $\mathsf e^0_N=\varpi_N$ times the right side of~\eqref{eq:envelope}.
+At $t=m+\frac12$ we have $\cos(\pi t)=0$, $\sin(\pi t)=(-1)^m$ and $\zeta=O(N^{-1/3})$, so the right side of~\eqref{eq:envelope} is $(-1)^{m+1}\Bi(0)+o(1)$, and $\varpi_N\to1$.
+
+\emph{Proof of~(1).}
+Take $N_k=2^{2^k}$ and $d_k=2\eta/\log m_k$.
+Since $C_N/N\to a$, we have $m_k\sim aN_k$, so $m_{k+1}/m_k\to\infty$ and $\log m_{k+1}/\log m_k\to2$.
+Hence $(d_k-d_{k+1})\log N_k=2\eta(1-\log m_k/\log m_{k+1})\log N_k/\log m_k\to\eta$.
+For $m_{k-1}<j\le m_k$ we have $\delta_j\log j\le2\eta$ and $\delta_j\log j\ge2\eta\log m_{k-1}/\log m_k\to\eta$.
+By~\eqref{eq:staircase} and $\Omega_N\tilde Q(1/X)=\mathsf e_N/\varpi_N$, after multiplication by $(-1)^{m_k}$ the left side at $t_k$ tends to $-\Bi(0)-\eta\Ai(0)/(3\pi)$ and the reference profile tends to $-\Bi(0)$.
+Since $\Ai(0)$ and $\Bi(0)$ are positive, the squares have different limits.
+
+\emph{Proof of~(2).}
+If $h_j\log j\to0$, every such $w$ satisfies the hypothesis of Proposition~\ref{pr:additive}.
+Otherwise there are $\eta_0>0$ and integers $J_k\to\infty$ with $h_{J_k}\log J_k\ge\eta_0$, and after thinning $\log J_{k+1}/\log J_k\to\infty$.
+Take $N_k=\lfloor J_k/(2a)\rfloor$ and $d_k=\eta_0/(2\log J_k)$.
+Then $m_k\sim J_k/2$, so $m_{k-1}/N_k\to0$, $m_{k+1}/N_k\to\infty$ and $(d_k-d_{k+1})\log N_k\to\eta_0/2$.
+For $m_{k-1}<j\le m_k$ we have $j<J_k$, so $h_j\ge h_{J_k}\ge\eta_0/\log J_k>\delta_j$ by monotonicity.
+By~\eqref{eq:staircase} the additive formula fails for the weights $w^0_je^{\delta_j}$, as in~(1).
+\end{proof}
+
+\begin{remark}\label{re:smoothlog}
+The logarithm in the rate of Proposition~\ref{pr:additive} is attained.
+The heights $d_k=m_k^{-\alpha}$ with $\alpha>0$ give $0<\delta_j\le j^{-\alpha}$.
+By~\eqref{eq:stepresponse} and the comparison above, $|\mathsf e_{N_k}(t_k)-\mathsf e^0_{N_k}(t_k)|=(\Ai(0)/(3\pi)+o(1))\,m_k^{-\alpha}\log N_k$.
+On the other hand, the failure in Proposition~\ref{pr:logsharp} comes from the jumps of the staircase, not from the size of the perturbation.
+Let $\log w_j-\log w^0_j=\eta/\log(j+1)+o(1/\log j)$.
+At each degree subtract the constant $\eta/\log(N+1)$ from $\log w_j$, which does not change $\tilde p_N$.
+The estimate~\eqref{eq:addtail} applied to $\tilde F$ controls the indices $j>KN$ in~\eqref{eq:addforce}.
+So the proof of Proposition~\ref{pr:additive} applies with $\epsilon_N$ replaced by $\max_{cN<j\le KN}|\log w_j-\log w^0_j-\eta/\log(N+1)|=o(1/\log N)$, and these weights keep the additive formula.
+\end{remark}
+
+Multiplying all weights by a positive constant does not change the monic orthogonal polynomials.
+So not even $\log w_j-\log w^0_j\to0$ is necessary.
+The next theorem characterizes the weights that keep the additive formula, by a test on a mesh of eighth-integers and one sign per degree.
+
+\begin{theorem}\label{th:additivecriterion}
+Let $(x_j,w^0_j)$ be analytic data for the shift $n$, with interpolants $X$ and $w^0$, and put $m^0(t)=w^0(t)X(t)^n$.
+Let $C_N$, $\lambda_N$, $F_N$, $d_N$, $\Omega_N$ and $\gamma_N$ be those of Theorem~\ref{th:envelope} and Subsection~\ref{su:projection} for the reference weights, and $\hbar=\lambda_NN^{-1/3}$.
+Allow every positive sequence $w_j$ with $\sum_jm_j<\infty$, where $m_j=w_jx_j^n$.
+For these data define $\tilde p_N$ as the degree-$N$ monic orthogonal polynomial for $\sum_jm_j\delta_{x_j}$ and put $\tilde Q(z)=z^N\tilde p_N(1/z)$.
+If $\sum_jw_j<\infty$, this is the normalized Pad\'e denominator of $[n+N-1/N]_F$.
+In the larger class the additive formula means the formula of Proposition~\ref{pr:additive} with additive error $o(1)$ and with this reversed monic polynomial.
+Let $\Delta_l[g]$ be the Hankel determinants of Subsection~\ref{su:padeprelim} for the functional $\mathcal L(g)=\sum_jm_jg(x_j)$, and put
+\[
+\begin{gathered}
+\mathsf Q_N(y)=\gamma_N^2\Bigl(\frac{\Delta_N[(y-s)^2]}{\Delta_N}-\frac{\Delta_{N+1}\,\Delta_{N-1}[(y-s)^2]}{\Delta_N^2}\Bigr),\\
+\mathsf W_N(t)=\cos(\pi t)\Ai\bigl(\hbar(C_N-t)\bigr)-\sin(\pi t)\Bi\bigl(\hbar(C_N-t)\bigr).
+\end{gathered}
+\]
+For each $N$ let $j_N$ be an integer nearest to $C_N$.
+Then the additive formula with error $o(1)$ holds, uniformly for $(t-C_N)/N^{1/3}$ in each compact set and with any fixed number of derivatives in $t$, if and only if the following two conditions hold.
+\begin{enumerate}
+\item For every $M>0$, uniformly for $t\in\frac18\Z$ with $|t-C_N|\le MN^{1/3}$,
+\[
+m^0(t)\,\mathsf Q_N(X(t))=\mathsf W_N(t)^2+o(1).
+\]
+\item For all large $N$, $\operatorname{sgn}\bigl(\gamma_N\Delta_N[X(j_N)-s]\bigr)=(-1)^{j_N}$.
+\end{enumerate}
+\end{theorem}
+
+By the Cauchy--Binet formula, $\Delta_k$ is the sum over $k$-element sets $S$ of indices of $\prod_{i<l\in S}(x_i-x_l)^2\prod_{i\in S}m_i$.
+The determinant $\Delta_{k-1}[(y-s)^2]$ is the same sum with the masses $(y-x_i)^2m_i$.
+So condition~(1) concerns positive sums of the masses on the mesh.
+Condition~(2) is one sign per degree. After accounting for the sign of $\gamma_N$, it prescribes the parity of the negative index of the matrix $(\sum_im_i(X(j_N)-x_i)x_i^{k+l})_{k,l<N}$, whose determinant is $\Delta_N[X(j_N)-s]$.
+Squared values on a mesh do not determine an arbitrary analytic function, since adding $\sin(8\pi t)$ is invisible on the mesh.
+The proof uses instead that $\tilde p_N$ has real zeros separated by the nodes.
+These force normality and exponential type $\pi$ for every local limit, and the mesh then determines the limit up to sign.
+
+\begin{proof}
+\emph{The statistic.}
+The moments of $\mathcal L$ are finite, since the nodes are bounded, and the Hankel matrices $\mathbb H_k=(\mathcal L(s^{i+l}))_{i,l<k}$ are positive definite, since the support is infinite.
+Let $\phi_l$ be the orthonormal polynomials of $\mathcal L$.
+Then $\tilde p_N=\|\tilde p_N\|\phi_N$ with $\|\tilde p_N\|^2=\mathcal L(s^N\tilde p_N(s))=\Delta_{N+1}/\Delta_N$, by Lemma~\ref{le:hankel}(a), whose proof uses only $\Delta_N\ne0$.
+Add a point mass $\varepsilon$ at a real point $y$, as a new atom even if $y$ is a node.
+The new Hankel matrix is $\mathbb H_k+\varepsilon vv^t$ with $v=(y^i)_{i<k}$, so its determinant is $\Delta_k(1+\varepsilon v^t\mathbb H_k^{-1}v)=\Delta_k(1+\varepsilon\sum_{l<k}\phi_l(y)^2)$.
+By the Cauchy--Binet formula, applied to finite truncations, the same determinant is $\Delta_k+\varepsilon\Delta_{k-1}[(y-s)^2]$.
+Here the second term collects the sets that contain the new atom.
+Hence $\Delta_{k-1}[(y-s)^2]/\Delta_k=\sum_{l<k}\phi_l(y)^2$.
+The difference of the cases $k=N+1$ and $k=N$, multiplied by $\gamma_N^2\|\tilde p_N\|^2$, gives $\gamma_N^2\tilde p_N(y)^2=\mathsf Q_N(y)$.
+Put
+\[
+\mathsf e_N(t)=\gamma_N\sqrt{m^0(t)}\,\tilde p_N(X(t)).
+\]
+Then $m^0(t)\mathsf Q_N(X(t))=\mathsf e_N(t)^2$.
+Since $\Delta_N[y-s]=\Delta_N\tilde p_N(y)$ by Lemma~\ref{le:hankel}(a), condition~(2) says that $\mathsf e_N(j_N)\ne0$ has the sign $(-1)^{j_N}$.
+
+\emph{Reduction.}
+By the identity for $\varpi_N$ in the proof of Proposition~\ref{pr:additive}, $\Omega_N(t)\tilde Q(1/X(t))=\mathsf e_N(t)/\varpi_N(t)$.
+On the window $|t-C_N|\le MN^{1/3}$ we have $z-\mathcal A_N=O(N^{-2/3})$ and $dz/dt=O(1/N)$.
+Since $\varpi_N(C_N)=1$ and $\varpi_N$ has bounded derivatives in $z$ on a fixed disk, by the bounds for $U'$ and $\Re\mathsf U_N$ in Section~\ref{se:edge}, $\varpi_N=1+O(N^{-2/3})$ on the window, and its $t$-derivatives of positive order are $O(N^{-1})$.
+With $u-a_N=(t-C_N)/N$, $F_N(a_N)=0$ and $F_N'(a_N)=-\lambda_N$, we have $\zeta=N^{2/3}F_N(u)=\hbar(C_N-t)+O(N^{-2/3})$ on the window and on fixed complex neighborhoods of its points.
+Since $d_N$ is bounded, the right side of the additive formula without its error term is $\mathsf W_N(t)+O(N^{-1/3})$, with every fixed $t$-derivative, by Cauchy's estimate.
+As $\mathsf W_N$ and its derivatives are bounded on the window, the additive formula is equivalent to
+\begin{equation}\label{eq:additivereduced}
+\mathsf e_N(t)=\mathsf W_N(t)+o(1)
+\end{equation}
+uniformly on each window, with every fixed number of $t$-derivatives.
+
+\emph{Necessity.}
+If~\eqref{eq:additivereduced} holds, then $\mathsf e_N^2-\mathsf W_N^2=o(1)$ on each window, which is~(1).
+Since $|j_N-C_N|\le\frac12$, $\mathsf W_N(j_N)=(-1)^{j_N}\Ai(\hbar(C_N-j_N))$ equals $(-1)^{j_N}(\Ai(0)+o(1))$, and $\Ai(0)>0$, which gives~(2).
+
+\emph{Sufficiency: the local form.}
+Assume~(1) and~(2), fix $M$, and let $l=l_N$ be integers with $|l-C_N|\le MN^{1/3}$.
+Pass to a subsequence along which the parity of $l$ is constant and $\hbar(C_N-l)\to\xi_*$.
+Then, uniformly on compact subsets of $\C$,
+\[
+\mathsf W_N(l+\upsilon)\to\mathsf w_*(\upsilon)=\pm\bigl(\Ai(\xi_*)\cos\pi\upsilon-\Bi(\xi_*)\sin\pi\upsilon\bigr),
+\]
+and the two coefficients do not both vanish, by the Wronskian $\Ai\Bi'-\Ai'\Bi=1/\pi$~\cite[(9.2.7)]{DLMF}.
+Use the local coordinate $v=(X(l+\upsilon)-X(l))/X'(l)$.
+By Definition~\ref{de:H} and Cauchy's estimate, $v=\upsilon+O(1/N)$ on compact subsets of $\C$.
+The first and second site derivatives of $\log m^0=-NV_N+N\varkappa_N$ are $O(1)$ and $O(1/N)$ there, so $\frac12\log(m^0(l+\upsilon)/m^0(l))=\mathsf b_Nv+o(1)$ with real bounded $\mathsf b_N$.
+Let $\mathsf y_k=(\tilde y_k-X(l))/X'(l)$, where $\tilde y_k$ are the zeros of $\tilde p_N$.
+Then, uniformly on compact sets,
+\[
+\mathsf e_N(l+\upsilon)=\mathsf F_N(v)\bigl(1+o(1)\bigr),\qquad\mathsf F_N(v)=\gamma_N\sqrt{m^0(l)}\,X'(l)^Ne^{\mathsf b_Nv}\prod_k(v-\mathsf y_k),
+\]
+a real polynomial with real zeros times a real exponential.
+
+\emph{Separation of zeros.}
+The zeros of $\tilde p_N$ are real and simple, as for every positive measure, and between two consecutive zeros $\tilde y_k>\tilde y_{k+1}$ there is a node.
+Otherwise the polynomial $\tilde p_N(y)^2/((y-\tilde y_k)(y-\tilde y_{k+1}))$ would be nonnegative at every node and positive at some node.
+But $\mathcal L$ vanishes on it, by orthogonality, since it is $\tilde p_N$ times a polynomial of degree $N-2$.
+The images of the nodes in the coordinate $v$ have spacings $1+o(1)$ at bounded distance, spacings bounded below for $|\upsilon|\le\delta N$ with a small fixed $\delta>0$, by Definition~\ref{de:H}, and the other nodes lie at $v$-distance at least $c_1N$, by monotonicity.
+So for each fixed $d$ and large $N$ an interval of length $d$ at bounded distance from $0$ contains at most $d+3$ of the points $\mathsf y_k$, and each unit interval within distance $c_1N$ contains at most $C$ of them.
+
+\emph{Normality.}
+At most four of the $32$ points $k/8$, $0\le k<32$, are zeros of $\mathsf w_*$.
+At each other point, condition~(1) gives $|\mathsf e_N(l+k/8)|\to|\mathsf w_*(k/8)|>0$.
+The images of these $32$ points span an interval of length less than $4$, which contains at most $6$ of the $\mathsf y_k$.
+So one of the at most $7$ complementary components contains three good points.
+After passing to a further subsequence these three are fixed, with images $v_-<v_0<v_+$ whose gaps are at least $\frac19$.
+The values of $\log|\mathsf F_N|$ at $v_-,v_0,v_+$ are bounded.
+For a zero $\mathsf y$ outside $[v_-,v_+]$, the function $\log|v-\mathsf y|$ is concave on $[v_-,v_+]$ with second derivative at most $-\max(|v_--\mathsf y|,|v_+-\mathsf y|)^{-2}$.
+So its value at $v_0$ exceeds the linear interpolation from $v_\pm$ by at least $(v_0-v_-)(v_+-v_0)/(2\max(|v_--\mathsf y|,|v_+-\mathsf y|)^2)$.
+The exponential factor and the constant contribute nothing to this deficit, and the total deficit of $\log|\mathsf F_N|$ is bounded.
+Since $\max(|v_--\mathsf y|,|v_+-\mathsf y|)\le C|v_0-\mathsf y|$, this gives $\sum_k|v_0-\mathsf y_k|^{-2}\le C$.
+By concavity of $\log|\mathsf F_N|$ on the component, its derivative $\mathsf b^*_N$ at $v_0$ lies between the two secant slopes, so it is bounded.
+Now
+\[
+\mathsf F_N(v_0+z)=\mathsf F_N(v_0)\,e^{\mathsf b^*_Nz}\prod_k(1-\mathsf q_k)e^{\mathsf q_k},\qquad \mathsf q_k=\frac z{\mathsf y_k-v_0},
+\]
+and $|(1-q)e^q|\le e^{|q|^2/2}$, since $\log|1-q|^2\le|1-q|^2-1$.
+So $\mathsf F_N(v_0+\cdot)$ is bounded on compact sets uniformly in $N$, and so is $\mathsf e_N(l+\cdot)$.
+Applying this to every sequence of centers, for every $M$, shows that $\mathsf e_N$ is bounded on $|t-C_N|\le MN^{1/3}$ uniformly in $N$.
+
+\emph{The local limit.}
+Pass to a further subsequence along which $\mathsf e_N(l+\upsilon)\to\mathsf e_*(\upsilon)$ locally uniformly and $\mathsf b^*_N\to \mathsf b_*$.
+Then $v_0\to \upsilon_0$, the point among $k/8$ chosen above, and $\mathsf e_*(\upsilon_0)\ne0$.
+By the separation step, the zeros with $|\mathsf y_k-v_0|>L$ contribute at most $C/L+C/N$ to $\sum_k|v_0-\mathsf y_k|^{-2}$.
+So for $L>2K$ the product of their factors is $1+O(K^2(L^{-1}+N^{-1}))$ on $|z|\le K$.
+The finitely many zeros within distance $L$ converge along a further subsequence, with multiplicity by Hurwitz's theorem.
+Letting $L\to\infty$,
+\[
+\mathsf e_*(\upsilon_0+z)=\mathsf e_*(\upsilon_0)\,e^{\mathsf b_*z}\prod_\rho\Bigl(1-\frac z{\rho-\upsilon_0}\Bigr)e^{z/(\rho-\upsilon_0)}
+\]
+with real zeros $\rho$ and real $\mathsf b_*$.
+No zero lies within distance $\frac19$ of $\upsilon_0$, and the number $\mathsf N(t)$ of zeros with $|\rho-\upsilon_0|\le t$ is at most $2t+3$ for every $t>0$.
+Each real point $l+\upsilon$ eventually lies in the window $|t-C_N|\le(M+1)N^{1/3}$, where $\mathsf e_N$ is uniformly bounded, so $\mathsf e_*$ is bounded on $\R$.
+
+\emph{Exponential type.}
+On $|z|=R\ge2$ bound $\log|(1-q)e^q|$ by $2|q|$ for the zeros with $|\rho-\upsilon_0|\le2R$ and by $|q|^2/2$ for the others.
+With $\mathsf N(t)\le2t+3$ this gives $\log|\mathsf e_*(\upsilon_0+z)|\le CR\log R$.
+On the line $z=iy$ the exponential factor has modulus one, and integration by parts gives
+\[
+\log\Bigl|\frac{\mathsf e_*(\upsilon_0+iy)}{\mathsf e_*(\upsilon_0)}\Bigr|=\frac12\sum_\rho\log\Bigl(1+\frac{y^2}{(\rho-\upsilon_0)^2}\Bigr)=\int_{1/9}^\infty\frac{\mathsf N(t)\,y^2}{t(t^2+y^2)}\,dt\le\pi|y|+O(\log(2+|y|)),
+\]
+since $\int_0^\infty2y^2/(t^2+y^2)\,dt=\pi|y|$.
+Fix $0<\epsilon<1$ and $\eta>0$.
+In the first quadrant consider $\mathsf e_*(\upsilon_0+z)e^{i(\pi+\epsilon)z}\exp(-\eta(e^{-i\pi/4}z)^{3/2})$ with the principal branch.
+It is bounded on the two boundary rays, by the bound on $\R$ and the bound on the imaginary axis.
+It tends to zero on large arcs, since $\Re(e^{-i\pi/4}z)^{3/2}\ge\cos(3\pi/8)|z|^{3/2}$ there.
+The maximum principle and $\eta\downarrow0$ give $|\mathsf e_*(\upsilon_0+z)|\le C_\epsilon e^{(\pi+\epsilon)\Im z}$ in the first quadrant.
+The second quadrant is treated in the same way, and the lower half-plane follows by reflection, since $\mathsf e_*$ is real on $\R$.
+So $|\mathsf e_*(\upsilon_0+z)|\le C_\epsilon e^{(\pi+\epsilon)|\Im z|}$.
+
+\emph{Identification.}
+For each fixed $k$ the point $l+k/8$ eventually lies in the mesh window of~(1), so the entire function $\mathsf e_*^2-\mathsf w_*^2$ vanishes on $\frac18\Z$.
+It is bounded by $C_\epsilon e^{(2\pi+2\epsilon)|\Im z|}$.
+Suppose that it is not identically zero, and choose a real $\upsilon_1$ where it does not vanish.
+The disk of radius $t$ about $\upsilon_1$ contains at least $16t-2$ points of $\frac18\Z$.
+Jensen's formula on the circle of radius $R$ about $\upsilon_1$ then gives
+\[
+16R-O(\log R)\le\frac1{2\pi}\int_0^{2\pi}(2\pi+2\epsilon)R|\sin\phi|\,d\phi+O_\epsilon(1)=\Bigl(4+\frac{4\epsilon}\pi\Bigr)R+O_\epsilon(1),
+\]
+which is impossible for large $R$.
+So $\mathsf e_*^2=\mathsf w_*^2$, and $\mathsf e_*=\mathsf w_*$ or $\mathsf e_*=-\mathsf w_*$.
+
+\emph{Signs and derivatives.}
+For integers $l$ with $|l-C_N|\le(M+1)N^{1/3}$ let $\delta_N(l)$ be the smaller of $\sup_{|\upsilon|\le1}|\mathsf e_N(l+\upsilon)\mp\mathsf W_N(l+\upsilon)|$, attained with the sign $\varsigma_l$.
+Every sequence of centers has a subsequence along which $\delta_N(l)\to0$, so $\max_l\delta_N(l)\to0$.
+For real $\upsilon$, $\mathsf W_N(l+\upsilon)=(-1)^l\bigl(\Ai(\hbar(C_N-l))\cos\pi\upsilon-\Bi(\hbar(C_N-l))\sin\pi\upsilon\bigr)+O(\hbar)$.
+By the Wronskian, its maximum modulus on $[0,1]$ is at least a constant $c_2>0$ for all such $l$ and large $N$.
+On the common interval $[l,l+1]$ this forces $\varsigma_l=\varsigma_{l+1}$ as soon as $2\max_l\delta_N(l)<c_2$.
+At $l=j_N$, condition~(2) and $(-1)^{j_N}\mathsf W_N(j_N)\to\Ai(0)$ give $\varsigma_{j_N}=1$.
+So $\mathsf e_N-\mathsf W_N\to0$ uniformly on $|t-C_N|\le(M+1)N^{1/3}$.
+The functions $\mathsf e_N(l+\upsilon)-\mathsf W_N(l+\upsilon)$ are bounded on $|\upsilon|\le1$ uniformly in $l$ and $N$, by the normality step, and their local limits vanish on $[-1,1]$, hence identically.
+Cauchy's estimate on $|\upsilon|\le\frac12$ then shows that every fixed $t$-derivative of $\mathsf e_N-\mathsf W_N$ tends to zero uniformly on $|t-C_N|\le MN^{1/3}$.
+This is~\eqref{eq:additivereduced}.
+\end{proof}

@@ -1,0 +1,685 @@
+\section{Entire summands with prescribed principal parts}\label{se:appentire}
+
+This appendix concerns subsequences of the diagonal of $F+E$, where $F$ is the function of Theorem~\ref{th:sharp} and $E$ is entire.
+The first five subsections prove Theorem~\ref{th:sharp}(b) and Corollary~\ref{co:entire-finite-order}.
+Subsection~\ref{su:entire-limits} records the limits of that comparison.
+The remaining subsections prove the results on polynomial, typical and lacunary summands, on long blocks of spurious poles, and on two fixed sites, which are summarized at the end of Section~\ref{se:sharp}.
+
+\subsection{Subsequences and compact avoidance}\label{su:avoid}
+
+
+We first reduce the existence of a convergent subsequence to a statement about the poles of the reduced approximants on compact sets.
+If it fails, a fixed compact set off the true poles contains a pole of every late reduced approximant.
+Together with the true poles this forces many zeros of every diagonal denominator inside each circle.
+We then compare the logarithmic errors of the diagonal pairs at different indices on a geometric sequence of radii.
+A one-sided estimate on annuli (Lemma~\ref{le:annular-comparison}) and a shortest-path argument (Proposition~\ref{pr:entire-multiscale}) bound the total change of the error between the indices $m$ and $N$ by $O((K+L)N)$, where $K$ is the number of radii and $L^{\lfloor K/2\rfloor}>N$.
+At the top index the error must pay about $N\log U$, where $U$ is a radius up to which $E$ is controlled.
+At a low index the fixed compact set keeps the error from being too small (Lemma~\ref{le:entire-first-endpoint}).
+Comparing the three estimates bounds $\log U$ by a constant times $\log N/\log\log N$, which is the growth inequality.
+
+In this section a Pad\'e pair of type $[n/n]$ for a function $G$ holomorphic at $0$ is a pair of polynomials $(P,Q)$ with $\deg P,\deg Q\le n$, $Q\ne0$ and $QG-P=O(z^{2n+1})$, as in Subsection~\ref{su:padeprelim}.
+The reduced approximant $[n/n]_G$ is $P/Q$ after cancellation of all common factors.
+For a polynomial or a bounded function $f$ on a disk we write $\|f\|_s=\max_{|z|\le s}|f(z)|$ in this section.
+
+\begin{proposition}[Compact avoidance]\label{pr:compact-avoidance}
+Let $G$ be meromorphic in $\C$ and holomorphic at zero, and write $\Omega_G$ for the complement of its poles.
+The diagonal Pad\'e approximants to $G$ have a subsequence converging to $G$ uniformly on compact subsets of $\Omega_G$ if and only if each compact subset of $\Omega_G$ is free of poles of the reduced approximant at arbitrarily large indices.
+\end{proposition}
+
+\begin{proof}
+If a subsequence converges uniformly on a compact set $K\subset\Omega_G$, then for its late terms $|G-[n/n]_G|<1$ on $K$, so these approximants have no pole on $K$.
+
+Conversely, suppose that every compact subset of $\Omega_G$ is free of poles of $[n/n]_G$ for arbitrarily large $n$.
+Choose compact sets $K_1\subset K_2\subset\cdots$ with union $\Omega_G$ and with $K_j$ contained in the interior of $K_{j+1}$.
+Choose indices $n_1<n_2<\cdots$ such that $[n_j/n_j]_G$ has no pole on $K_{j+1}$.
+
+Let $n=n_j$ and let $(P,Q)$ be a Pad\'e pair of type $[n/n]$.
+Write $P=gA'$ and $Q=gB'$ with $g$ the greatest common divisor, so that $[n/n]_G=A'/B'$ with $A',B'$ coprime.
+Write $g=z^{s}g_1$ with $g_1(0)\ne0$, and put $A=z^{s}A'$, $B=z^{s}B'$, scaled by a common constant so that $\max_{|z|=1}|B|=1$.
+Then $\deg A\le\deg P\le n$ and $\deg B\le n$, so $s\le n$.
+Moreover $BG-A$ is a constant multiple of $(QG-P)/g_1$, and since $g_1(0)\ne0$ it vanishes to order at least $2n+1$.
+So $(A,B)$ is a Pad\'e pair with full contact, and its quotient is the reduced approximant.
+No normality of the entry is used.
+
+Fix $T\ge1$ and choose $r_0\in(0,1)$ such that $G$ is holomorphic on $|z|\le r_0$, with $|G|\le M_0$ there.
+By the maximum principle $|B|\le1$ on $|z|\le r_0$.
+Since $\deg A\le n$ and $GB-A=O(z^{2n+1})$, the polynomial $A$ is the Taylor polynomial of degree $n$ of $GB$.
+Cauchy's estimate gives $|[z^k](GB)|\le M_0r_0^{-k}$.
+So for $R>1$, on $|z|=R$,
+\[
+|A|\le M_0(n+1)(R/r_0)^n,\qquad|B|\le R^n,
+\]
+the second by the maximum principle for $z^{-n}B$ on $|z|\ge1$.
+Let $R>T$ be such that no pole of $G$ lies on $|z|=R$, and let $D_R$ be the polynomial with the poles of $G$ in $|z|<R$ as zeros, with their orders, and $D_R(0)=1$.
+Then $D_RG$ is holomorphic on $|z|\le R$, and the function $D_R(GB-A)z^{-2n-1}$ is holomorphic there.
+Its modulus on $|z|=R$ is at most $C_R(n+1)(R/r_0)^nR^{-2n-1}$, since $R^n\le(R/r_0)^n$.
+By the maximum principle,
+\begin{equation}\label{eq:avoid-res}
+\max_{|z|\le T}|D_R(GB-A)|\le C_R(n+1)\Bigl(\frac R{r_0}\Bigr)^n\Bigl(\frac TR\Bigr)^{2n+1}.
+\end{equation}
+
+Let $K\subset\Omega_G$ be compact with $0\notin K$ and $K\subset\{|z|\le T\}$.
+Choose $\varepsilon\in(0,1)$ such that $K^\varepsilon=\{z:\operatorname{dist}(z,K)\le\varepsilon\}$ lies in $\Omega_G$ and does not contain $0$.
+Then $K^\varepsilon\subset K_{j_0}$ for some $j_0$, and for $j\ge j_0$ the polynomial $B'$ has no zero on $K^\varepsilon$.
+So no zero $\xi$ of $B=z^sB'$ lies in $K^\varepsilon$.
+Write $B=C'\prod_\xi(z-\xi)$.
+For $|z|=1$ we have $|B(z)|\le|C'|\prod_\xi(1+|\xi|)$, so $|C'|\prod_\xi(1+|\xi|)\ge1$.
+For $z\in K$, a zero with $|\xi|\le2T$ satisfies $|z-\xi|/(1+|\xi|)\ge\varepsilon/(1+2T)$.
+A zero with $|\xi|>2T$ satisfies $|z-\xi|\ge|\xi|/2$, so $|z-\xi|/(1+|\xi|)\ge1/4$.
+Hence $|B|\ge c_K^n$ on $K$ with $c_K=\varepsilon/(4+8T)$, which does not depend on $R$.
+Also $|D_R|\ge c'_{K,R}>0$ on $K$.
+By~\eqref{eq:avoid-res},
+\[
+\sup_K\Bigl|G-\frac{A'}{B'}\Bigr|=\sup_K\frac{|D_R(GB-A)|}{|D_R|\,|B|}\le C_{K,R}(n+1)\Bigl(\frac{T^2}{r_0Rc_K}\Bigr)^n.
+\]
+Choose $R$ with $T^2/(r_0Rc_K)<1/2$.
+Then the right-hand side tends to zero along $n=n_j$.
+
+If $0\in K$, choose $r_1>0$ such that $|z|\le r_1$ lies in $\Omega_G$.
+For large $j$ the reduced approximant has no pole on this disk, and by the maximum principle its error on the disk is bounded by its error on $|z|=r_1$, which tends to zero by the case just proved.
+The rest of $K$ is a compact set avoiding $0$.
+\end{proof}
+
+\subsection{A one-sided comparison on an annulus}\label{su:entire-annular}
+
+For a nonzero polynomial $f$ and $s>0$ we write $m_s(f)=(2\pi)^{-1}\int_0^{2\pi}\log|f(se^{i\theta})|\,d\theta$ and $Z_s(f)$ for the number of zeros of $f$ in $|z|\le s$, counted with multiplicity.
+By Jensen's formula $m_s(f)$ is a continuous function of $\log s$, and its derivative is $Z_s(f)$ except at the moduli of the zeros.
+If $f=C\prod_\xi(z-\xi)$, then $m_s(f)=\log|C|+\sum_\xi\log\max(s,|\xi|)$ and $\log\|f\|_s\le\log|C|+\sum_\xi\log(s+|\xi|)$.
+Hence
+\begin{equation}\label{eq:normmean}
+m_s(f)\le\log\|f\|_s\le m_s(f)+(\deg f)\log2 .
+\end{equation}
+
+The next lemma bounds the mean of $\log|A/B|$ from above when $A$ and $A-B$ have different zero counts.
+A zero count on a large disk alone does not control the means on smaller circles.
+For instance $A=1-e^{M(z-R)}$ and $B=-e^{M(z-R)}$ satisfy $A-B=1$, the function $A$ has one zero in $|z|\le R$ and $B$ has none, and yet the mean of $\log|A/B|$ on $|z|=R/2$ is $MR+\log(1-e^{-MR})$, unbounded as $M\to\infty$ at fixed $R$.
+For polynomials the lemma shows that the excess is controlled by the zeros in a fixed annulus.
+
+\begin{lemma}[One-sided annular comparison]\label{le:annular-comparison}
+Let $R>0$, let $A,B$ be nonzero polynomials, and put $W=A-B\ne0$.
+Fix $0<\lambda\le1$.
+Suppose that on an interval $J\subset[R,2R]$ of length at least $\lambda R$, each circle $|z|=s$, $s\in J$, avoiding the zeros of $A,B,W$ contains a point with $|A/B|\le2$.
+If $\nu$ is the total zero count of $A,B,W$ in $R/4<|z|<8R$, then
+\[
+\int_1^2\bigl(m_{rR}(A)-m_{rR}(B)\bigr)\,dr\le C_\lambda(1+\nu).
+\]
+The small-value hypothesis holds if $Z_s(A)>Z_s(W)$ for all $s\in J$.
+\end{lemma}
+
+\begin{proof}
+For the last assertion, suppose that $|A|>2|B|$ on a circle $|z|=s$ avoiding the zeros.
+Then $|A-W|=|B|<|A|$ there, and Rouch\'e's theorem gives $Z_s(A)=Z_s(W)$.
+
+Replacing $A(z),B(z)$ by $A(Rz),B(Rz)$ we may assume $R=1$.
+Put $V=A/B$.
+If $V$ is a constant $\kappa$, then $\kappa\ne1$ since $W\ne0$, and the hypothesis gives $|\kappa|\le2$, so the integral is at most $\log2$.
+Let $V$ be nonconstant.
+A zero of $V$ of local degree $d$ is a zero of $A$ of order at least $d$, a pole of $V$ of order $d$ is a zero of $B$ of order at least $d$, and a point where $V$ takes the value $1$ with local degree $d$ is a zero of $W=B(V-1)$ of order at least $d$.
+So the preimages of $0,1,\infty$ in $\{1/4<|z|<8\}$ number at most $\nu$, also counted with local degree.
+
+In this proof $\Delta$ denotes the Laplacian.
+On $\C\setminus\{0,1\}$ put
+\[
+\sigma(w)=\frac{(1+|w|^{1/2})^{1/4}(1+|w-1|^{1/2})^{1/4}}{|w|^{3/4}|w-1|^{3/4}} .
+\]
+For the radial function $\log(1+\varrho^{1/2})$ of $\varrho=|w|$ one computes
+\[
+\Delta\log(1+|w|^{1/2})=\frac{|w|^{-3/2}}{4(1+|w|^{1/2})^2},
+\]
+and $\log|w|$, $\log|w-1|$ are harmonic.
+So $\Delta\log\sigma$ is positive and continuous on $\C\setminus\{0,1\}$.
+Near $0$ and near $1$ both $\Delta\log\sigma$ and $\sigma^2$ have the order $|w|^{-3/2}$, respectively $|w-1|^{-3/2}$, and near infinity both have the order $|w|^{-5/2}$.
+By compactness on the rest of the plane,
+\begin{equation}\label{eq:sigma}
+\Delta\log\sigma\ge c_1\sigma^2,\qquad\sigma(w)\ge\frac{c_1}{1+|w|^2}\qquad(w\ne0,1),
+\end{equation}
+with an absolute $c_1>0$, the second inequality because $\sigma(w)\asymp|w|^{-5/4}$ at infinity and $\sigma\to\infty$ at $0$ and $1$.
+
+Let $S$ be the finite set of points of $\{1/4<|z|<8\}$ where $V$ takes one of the values $0,1,\infty$ or where $V'=0$.
+Off $S$ put $\phi=\log(\sigma(V)|V'|)$.
+Since $\log|V'|$ is harmonic and $\Delta(g\circ V)=(\Delta g)(V)|V'|^2$ for smooth $g$,
+\[
+\Delta\phi=(\Delta\log\sigma)(V)\,|V'|^2\ge c_1\sigma(V)^2|V'|^2=c_1e^{2\phi}.
+\]
+Put $v=\max(0,\phi)$.
+Let $\chi_\varepsilon$ be convex with $\chi_\varepsilon'(x)=\min(1,\max(0,x/\varepsilon))$ and $\chi_\varepsilon(0)=0$.
+Then $\Delta\chi_\varepsilon(\phi)\ge\chi_\varepsilon'(\phi)\Delta\phi\ge c_1\chi'_\varepsilon(\phi)e^{2\phi}$ off $S$.
+Letting $\varepsilon\to0$, with monotone convergence on the right, gives $\Delta v\ge c_1\mathbf 1_{v>0}e^{2v}$ in the sense of distributions off $S$.
+
+Now let $u_0\in S$.
+If $V(u_0)\notin\{0,1,\infty\}$, then $V'$ vanishes at $u_0$, so $\phi\to-\infty$ there and $v=0$ near $u_0$.
+If $V(u_0)=0$ with local degree $d$, then $\sigma(V)=|V|^{-3/4}g(V)$ with $g$ continuous and positive near $0$, and $V'\sim d\alpha(z-u_0)^{d-1}$ where $V\sim\alpha(z-u_0)^d$.
+So $\phi=(d/4-1)\log|z-u_0|+\beta(z)$ with $\beta$ bounded near $u_0$.
+The same holds at a point where $V=1$, and at a pole of order $d$, where $\sigma(V)\asymp|V|^{-5/4}\asymp|z-u_0|^{5d/4}$ and $|V'|\asymp|z-u_0|^{-d-1}$.
+If $d\ge5$, then $\phi\to-\infty$ and $v=0$ near $u_0$.
+If $d=4$, then $v$ is bounded and subharmonic on a punctured disk about $u_0$, so it extends to a subharmonic function across $u_0$, and its Laplacian there is a positive measure whose restriction to the punctured disk is the one already found.
+If $d\le3$, then $v=\phi$ near $u_0$, and $\beta=v-(d/4-1)\log|z-u_0|$ is bounded and subharmonic on the punctured disk, hence subharmonic across $u_0$.
+Since $\Delta\log|z-u_0|=2\pi\delta_{u_0}$ and $-3/4\le d/4-1<0$, we get $\Delta v\ge c_1\mathbf 1_{v>0}e^{2v}-2\pi\delta_{u_0}$ near $u_0$.
+Here $e^{2v}\asymp|z-u_0|^{d/2-2}$ is integrable because $d/2-2>-2$.
+So, as distributions on $\{1/4<|z|<8\}$,
+\begin{equation}\label{eq:vineq}
+\Delta v\ge c_1\mathbf 1_{v>0}e^{2v}-2\pi\sum_{u_0}\delta_{u_0},
+\end{equation}
+the sum over the at most $\nu$ points where $V\in\{0,1,\infty\}$.
+
+Fix a smooth $\psi$ with $0\le\psi\le1$, compactly supported in $\{1/4<|z|<8\}$ and equal to $1$ on $U=\{1/2<|z|<4\}$.
+Since $\Delta(\psi^4)=4\psi^3\Delta\psi+12\psi^2|\nabla\psi|^2$, we have $|\Delta\psi^4|\le C_2\psi^2$.
+Test~\eqref{eq:vineq} against $\psi^4$.
+As $v\ge0$,
+\[
+c_1\int\mathbf 1_{v>0}e^{2v}\psi^4\,dA\le\int v\,\Delta(\psi^4)\,dA+2\pi\nu\le C_2\int_{\{v>0\}}v\psi^2\,dA+2\pi\nu .
+\]
+Where $v>0$ we have $C_2v\psi^2\le C_2e^v\psi^2\le(c_1/2)e^{2v}\psi^4+C_2^2/(2c_1)$.
+The support of $\psi$ has area at most $64\pi$, so
+\[
+\int_U\mathbf 1_{v>0}e^{2v}\,dA\le C(1+\nu).
+\]
+Let $V^\#=|V'|/(1+|V|^2)$ be the spherical derivative.
+By the second inequality in~\eqref{eq:sigma}, $V^\#\le c_1^{-1}\sigma(V)|V'|=c_1^{-1}e^\phi$.
+Where $v>0$ this is at most $c_1^{-1}e^v$, and where $v=0$ it is at most $c_1^{-1}$.
+Therefore
+\begin{equation}\label{eq:sphericalarea}
+\int_U(V^\#)^2\,dA\le C(1+\nu).
+\end{equation}
+
+Put $u=\frac12\log(1+|V|^2)$, let $\alpha=\pi^{-1}(V^\#)^2\,dA$ on $U$, and let $\beta$ be the sum of the point masses $d\,\delta_{u_0}$ over the poles $u_0$ of $V$ in $U$, with their orders $d$.
+For a holomorphic function $f$ one has $\Delta\log(1+|f|^2)=4|f'|^2/(1+|f|^2)^2$, and the spherical derivative is unchanged when $V$ is replaced by $1/V$.
+Near a pole $u=\log|V|+\frac12\log(1+|V|^{-2})$, and $\log|V|$ is $-d\log|z-u_0|$ plus a harmonic function.
+Hence $\Delta u=2\pi(\alpha-\beta)$ on $U$.
+For a positive measure $\gamma$ on $U$ put
+\[
+p_\gamma(z)=\int_U\log\frac8{|z-w|}\,d\gamma(w).
+\]
+For $z,w\in U$ we have $|z-w|<8$, so $p_\gamma\ge0$ on $U$, and $\Delta p_\gamma=-2\pi\gamma$.
+So $h=u+p_\alpha-p_\beta$ is harmonic on $U$.
+By~\eqref{eq:sphericalarea}, $\alpha(U)\le C(1+\nu)$, and $\beta(U)\le\nu$.
+
+We bound $h$ from below on $\{3/4<|z|<3\}$.
+For such $z$ the disk $D(z,1/4)$ lies in $U$.
+By the mean value property and $u\ge0$, $p_\alpha\ge0$,
+\[
+h(z)\ge-\frac{16}{\pi}\int_{D(z,1/4)}p_\beta\,dA\ge-\frac{16}\pi\,\beta(U)\sup_{w}\int_{|z'-w|<8}\log\frac8{|z'-w|}\,dA(z')\ge-C_3\nu .
+\]
+
+Next, for $|z|=r$ we have $|z-w|\ge|r-|w||$.
+Since $\int_1^2\log(8/|r-t|)\,dr$ is bounded uniformly in $0\le t\le4$, Fubini's theorem gives
+\begin{equation}\label{eq:potsup}
+\int_1^2\sup_{|z|=r}p_\gamma(z)\,dr\le C_4\gamma(U).
+\end{equation}
+By~\eqref{eq:potsup} with $\gamma=\alpha$ there is $s\in J$ such that the circle $|z|=s$ avoids the zeros of $A,B,W$ and $\sup_{|z|=s}p_\alpha\le2C_4\alpha(U)/\lambda$.
+Indeed, if $\alpha(U)=0$, the potential $p_\alpha$ vanishes identically.
+Otherwise, by~\eqref{eq:potsup}, the bound holds on a subset of $J$ of measure at least $\lambda/2$, so excluding the finitely many radii of zeros is possible.
+By hypothesis there is a point $z_0$ on this circle with $|V(z_0)|\le2$.
+Then $u(z_0)\le\frac12\log5$ and $p_\beta(z_0)\ge0$, so $h(z_0)\le\frac12\log5+C(1+\nu)/\lambda$.
+The function $h+C_3\nu+1$ is positive and harmonic on $\{3/4<|z|<3\}$.
+By Harnack's inequality on the compact connected set $\{1\le|z|\le2\}$, which contains $z_0$,
+\[
+\sup_{1\le|z|\le2}h\le C_5\bigl(h(z_0)+C_3\nu+1\bigr)\le C_\lambda(1+\nu).
+\]
+Finally $\log|V|\le u=h-p_\alpha+p_\beta\le h+p_\beta$.
+For almost every $r\in[1,2]$ the mean $m_r(A)-m_r(B)$ is the mean of $\log|V|$ on $|z|=r$, which is at most $C_\lambda(1+\nu)+\sup_{|z|=r}p_\beta$.
+Integrating over $r$ and using~\eqref{eq:potsup} with $\gamma=\beta$ proves the lemma.
+\end{proof}
+
+\subsection{Comparison across radii}\label{su:multiscale}
+
+We now compare the errors of Pad\'e pairs at different indices.
+In the application the rational function $\mathcal T/D$ below agrees with $F+E$ to high order, and $D$ cancels the true poles on a large disk.
+For indices $i<j$ the cross product of two pairs is a polynomial of degree less than $j-i$ after division by $z^{2i+1}$.
+Lemma~\ref{le:annular-comparison} turns this into a bound on the change of the error from $i$ to $j$ whenever the denominators have enough zeros.
+A backward comparison from $j$ to $i$ is always available, because of the extra factor $z^{2(j-i)}$.
+
+\begin{proposition}[Comparison across radii]\label{pr:entire-multiscale}
+Let $D(0)=1$ and suppose all zeros of $D$ are simple and lie in $\{2^j:j\ge0\}$.
+Let $\mathcal T$ be a polynomial.
+For integers $0\le a<b\le N$, let $(P_i,Q_i)$, $a\le i\le b$, be Pad\'e pairs of type $[i/i]$ for $\mathcal T/D$, with
+\[
+S_i=\mathcal TQ_i-DP_i=z^{2i+1}H_i,\qquad H_i\ne0,\qquad\deg H_i\le C_0N.
+\]
+Take $R_0=\sqrt2\,2^{t_0}$, where $t_0\ge1$ is an integer, and put $R_k=64^kR_0$ for $0\le k\le K$.
+Assume
+\begin{equation}\label{eq:counthyp}
+Z_s(Q_i)\ge Z_s(D)\quad(R_0/2\le s\le2R_K),\qquad Z_{2R_k}(Q_i)\ge Z_{2R_k}(D)+1\quad(0\le k\le K).
+\end{equation}
+Define $X_i(k)=\int_1^2[m_{rR_k}(Q_i)-m_{rR_k}(S_i)]\,dr$.
+If $K,L\ge2$ are integers with $L^{\lfloor K/2\rfloor}>N$, then
+\[
+X_b(k)-X_a(k)\le C(1+C_0)(K+L)N\qquad(k=0,K)
+\]
+for an absolute $C$.
+\end{proposition}
+
+The quantity $X_i(k)$ measures the accuracy of the quotient $P_i/Q_i$ near the circles of radius about $R_k$, after the true poles are cleared by $D$.
+It does not depend on the choice of the pair at the index $i$, since two pairs differ by a common polynomial factor, which cancels in $m_s(Q_i)-m_s(S_i)$.
+
+\begin{proof}
+Every interval $(s_1,s_2]$ with $s_2/s_1\le2^{11}$ contains at most $11$ zeros of $D$.
+The radii $2R_k=\sqrt2\,2^{t_0+6k+1}$ are not powers of $2$, and the interval $[2R_k,\frac94R_k]$ contains no power of $2$, since $\frac98\sqrt2<2$.
+So $Z_s(D)=Z_{2R_k}(D)$ for $s\in[2R_k,\frac94R_k]$.
+
+\emph{Counts.}
+For $0\le k\le K$ put
+\[
+p_i(k)=Z_{2R_k}(H_i),\qquad q_i(k)=Z_{2R_k}(Q_i)-Z_{2R_k}(D),
+\]
+so that $q_i(k)\ge1$, $q_i(k)\le\deg Q_i\le N$ and $p_i(k)\le C_0N$.
+For an integer interval $I\subset[a,b]$ of positive length $|I|$ put
+\[
+\omega(I,k)=|I|+\max_{i\in I}\bigl(p_i(k)+q_i(k)\bigr).
+\]
+Let $k<K$ and $i\in I$.
+For $R_k/2\le s\le2R_{k+1}$ the hypothesis~\eqref{eq:counthyp} and the count of zeros of $D$ give
+\begin{equation}\label{eq:excess}
+0\le Z_s(Q_i)-Z_s(D)\le Z_{2R_{k+1}}(Q_i)-Z_{R_k/2}(D)\le q_i(k+1)+11,
+\end{equation}
+and $Z_{2R_{k+1}}(Q_i)-Z_{R_k/2}(Q_i)\le q_i(k+1)+11$.
+Also $Z_s(H_i)\le p_i(k+1)$ for $s\le2R_{k+1}$.
+
+\emph{The cross identity.}
+Let $i<j$ in $I$ and $h=j-i$.
+As power series, $Q_iP_j-P_iQ_j=(Q_jS_i-Q_iS_j)/D$ vanishes to order at least $2i+1$.
+It has degree at most $i+j=2i+h$.
+So $W_{ij}=(Q_iP_j-P_iQ_j)/z^{2i+1}$ is a polynomial of degree at most $h-1$, or zero.
+With
+\[
+A=H_iQ_j,\qquad B=z^{2h}H_jQ_i
+\]
+we have $A-B=DW_{ij}$.
+Since $m_s(S_i)=(2i+1)\log s+m_s(H_i)$, for every radius $R$
+\begin{equation}\label{eq:ABmean}
+\int_1^2\bigl(m_{rR}(A)-m_{rR}(B)\bigr)dr=\int_1^2\bigl([m_{rR}(Q_j)-m_{rR}(S_j)]-[m_{rR}(Q_i)-m_{rR}(S_i)]\bigr)dr .
+\end{equation}
+If $W_{ij}=0$, then $A=B$ and the accuracies at $i$ and $j$ agree on every circle.
+
+\emph{The slope.}
+Put $\Delta_{ij}(s)=[m_s(Q_j)-m_s(S_j)]-[m_s(Q_i)-m_s(S_i)]$ for any $i,j\in I$.
+By Jensen's formula, for almost every $s$,
+\begin{equation}\label{eq:slope}
+\frac{d\Delta_{ij}}{d\log s}=\bigl[Z_s(Q_j)-Z_s(D)\bigr]-\bigl[Z_s(Q_i)-Z_s(D)\bigr]-Z_s(H_j)+Z_s(H_i)-2(j-i).
+\end{equation}
+For $R_k\le s\le2R_{k+1}$, by~\eqref{eq:excess}, the modulus of the right-hand side is at most $C\omega(I,k+1)$.
+
+\emph{Edges.}
+At a level $k<K$ we say that $i\to j$ is an edge in $I$ if $i,j\in I$ and either $j<i$, or $0<j-i\le p_i(k)+q_j(k)$.
+Since $q_j(k)\ge1$, every step $i\to i+1$ is an edge.
+We claim that for every edge $i\to j$ in $I$ at level $k$,
+\begin{equation}\label{eq:edge}
+X_j(k)-X_i(k)\le C\omega(I,k+1),
+\end{equation}
+and that for any $i,j\in I$,
+\begin{equation}\label{eq:levelchange}
+\bigl|[X_j(k+1)-X_i(k+1)]-[X_j(k)-X_i(k)]\bigr|\le C\omega(I,k+1).
+\end{equation}
+The second claim follows from~\eqref{eq:slope}, since the two quantities are integrals of $\Delta_{ij}$ over circles whose radii differ by the factor $64$ and lie in $[R_k,2R_{k+1}]$.
+
+For the first claim let $\varsigma<\varsigma'$ be the two vertices of the edge, put $h=\varsigma'-\varsigma$ and $W=W_{\varsigma\varsigma'}$, and form $A,B$ for this pair, so that $A-B=DW$.
+We may assume $W\ne0$.
+Take $R=2R_k$ and $J=[2R_k,\frac94R_k]$ in Lemma~\ref{le:annular-comparison}, with $\lambda=1/8$.
+For a forward edge $\varsigma\to\varsigma'$ and $s\in J$,
+\[
+Z_s(A)\ge Z_{2R_k}(H_\varsigma)+Z_{2R_k}(Q_{\varsigma'})=p_\varsigma(k)+q_{\varsigma'}(k)+Z_s(D)\ge h+Z_s(D)>Z_s(DW).
+\]
+The lemma applied to $A,B$ bounds the left side of~\eqref{eq:ABmean} at $R=2R_k$ from above.
+For a backward edge $\varsigma'\to\varsigma$ we apply the lemma to $B,A$ and $B-A=-DW$.
+For $s\in J$ the hypothesis~\eqref{eq:counthyp} gives
+\[
+Z_s(B)\ge2h+Z_s(Q_\varsigma)\ge2h+Z_s(D)>Z_s(DW).
+\]
+In both cases the zeros of $A$, $B$ and $DW$ in $R_k/2<|z|<16R_k$ number at most $p_\varsigma(k+1)+p_{\varsigma'}(k+1)+q_\varsigma(k+1)+q_{\varsigma'}(k+1)+33+h$, since the factor $z^{2h}$ has no zero there.
+This is at most $3\omega(I,k+1)+33$.
+So the lemma gives the bound~\eqref{eq:edge} at the radius $2R_k$ instead of $R_k$.
+The change from $2R_k$ to $R_k$ costs at most $C\omega(I,k+1)$ by~\eqref{eq:slope}, which proves~\eqref{eq:edge}.
+
+\emph{Shortest paths.}
+Let $I=[u,v]$ be an integer interval and $1\le k\le K$.
+Take a shortest path $v_0=u,v_1,\dots,v_\mu=v$ from $u$ to $v$ along edges in $I$ at level $k-1$.
+It exists because the unit steps are edges.
+It has no repeated vertex.
+If $\tau-\tau'\ge2$, then $v_{\tau'}<v_\tau$, since otherwise the backward edge $v_{\tau'}\to v_\tau$ would shorten the path.
+Let $s_0<s_1<\dots<s_\mu$ be the vertices in increasing order, so $s_0=u$ and $s_\mu=v$.
+The rank of $v_\tau$ in this order is $\tau-1+\epsilon_-+\epsilon_+$ with $\epsilon_\pm\in\{0,1\}$, because all vertices at path distance at least two before $v_\tau$ are smaller and all at distance at least two after are larger.
+So the path position of $s_\varrho$ differs from $\varrho$ by at most one.
+
+The intervals $J_\varrho=[s_\varrho,s_{\varrho+1}]$, $0\le\varrho<\mu$, are the \emph{children} of $I$, at level $k-1$.
+Let $\tau$ be the first position with $v_{\tau+1}\ge s_{\varrho+1}$.
+Then $v_\tau\le s_\varrho$, since no vertex lies strictly between $s_\varrho$ and $s_{\varrho+1}$, and $v_\tau\to v_{\tau+1}$ is a forward edge.
+The backward edge $s_\varrho\to v_\tau$, this forward edge and the backward edge $v_{\tau+1}\to s_{\varrho+1}$, omitting steps of length zero, join $s_\varrho$ to $s_{\varrho+1}$.
+By~\eqref{eq:edge},
+\begin{equation}\label{eq:child}
+X_{s_{\varrho+1}}(k-1)-X_{s_\varrho}(k-1)\le3C\omega(I,k).
+\end{equation}
+By telescoping and~\eqref{eq:levelchange},
+\begin{equation}\label{eq:telescopechild}
+X_v(k)-X_u(k)\le C\omega(I,k)+\sum_{\varrho<\mu}\bigl(X_{s_{\varrho+1}}(k-1)-X_{s_\varrho}(k-1)\bigr).
+\end{equation}
+
+Call the child $J_\varrho$ \emph{interior} if $\varrho\ge5$ and $\varrho+6\le\mu$.
+We claim that for every integer $x\in J_\varrho$ of an interior child,
+\[
+p_x(k-1)<s_{\varrho+6}-x,\qquad q_x(k-1)<x-s_{\varrho-5}.
+\]
+The vertex $s_{\varrho+1}$ has path position at most $\varrho+2$, and $s_{\varrho+6}$ has position at least $\varrho+5$.
+If $p_x(k-1)\ge s_{\varrho+6}-x$, then $x\to s_{\varrho+6}$ is a forward edge, and $s_{\varrho+1}\to x$ is a backward edge or $x=s_{\varrho+1}$.
+So $s_{\varrho+6}$ could be reached from $s_{\varrho+1}$ in at most two steps instead of at least three, contradicting minimality.
+Similarly $s_{\varrho-5}$ has position at most $\varrho-4$ and $s_\varrho$ has position at least $\varrho-1$.
+If $q_x(k-1)\ge x-s_{\varrho-5}$, then $s_{\varrho-5}\to x$ is a forward edge, followed by the backward edge $x\to s_\varrho$ unless $x=s_\varrho$, again a shortcut.
+Consequently $\omega(J_\varrho,k-1)<|J_\varrho|+s_{\varrho+6}-s_{\varrho-5}$.
+Each elementary length $|J_\tau|$ occurs in at most eleven of the differences $s_{\varrho+6}-s_{\varrho-5}$, so
+\begin{equation}\label{eq:interior}
+\sum_{\text{interior }J}\omega(J,k-1)\le12|I| .
+\end{equation}
+At most ten children are not interior.
+
+\emph{The tree.}
+Start from the root $[a,b]$ at level $K$ and form the children of every node of level $k\ge1$ as above.
+Continue only through interior children.
+At each level the nodes of this tree have disjoint interiors and total length at most $N$.
+By~\eqref{eq:interior} the sum of $\omega$ over the nodes at any level below the root is at most $12N$.
+The root has $\omega([a,b],K)\le(2+C_0)N$.
+So the sum of $\omega(I,k)$ over all nodes $I$ of the tree, each at its own level $k$, is at most $(2+C_0)N+12KN$.
+
+Put $K_*=\lfloor K/2\rfloor\ge1$, and call a child $J$ of $I$ \emph{large} if $|J|\ge|I|/L$.
+A node has at most $L$ large children.
+Along a branch of the tree from the root to level $0$ there are $K$ steps, and each step to a child that is not large divides the length by more than $L$.
+A branch with fewer than $K_*$ large steps would therefore end with a length below $N/L^{K_*}<1$, which is impossible for an integer interval of positive length.
+
+Fix $j\in\{1,\dots,K_*\}$.
+Apply~\eqref{eq:telescopechild} at the root, and again at every interior child that is not the $j$-th large child on its branch, for as long as the level is at least one.
+Stop at every child that is not interior, and at every interior child that is the $j$-th large child on its branch, and bound its difference by~\eqref{eq:child}.
+By the preceding paragraph no branch reaches level $0$ without being stopped.
+This expresses $X_b(K)-X_a(K)$ as a sum of at most the following terms.
+For each expanded node $I$ at level $k$ there is the term $C\omega(I,k)$ of~\eqref{eq:telescopechild} and at most ten terms $3C\omega(I,k)$ for its children that are not interior.
+For each stopped large child there is a term $3C\omega(I,k)$ for its parent $I$.
+The expanded nodes belong to the tree, so the first two kinds sum to at most $31C((2+C_0)N+12KN)$.
+A large child of a node of the tree is the $j$-th large step on its branch for exactly one value of $j$.
+Averaging the bound over $j=1,\dots,K_*$, the third kind contributes at most
+\[
+\frac1{K_*}\sum_{I}3CL\,\omega(I,k)\le\frac{3CL}{K_*}\bigl((2+C_0)N+12KN\bigr)\le C'(1+C_0)LN,
+\]
+since $K_*\ge K/3$.
+This proves the bound at $k=K$.
+Applying~\eqref{eq:levelchange} on the root interval for the $K$ level changes costs at most $CK(2+C_0)N$ and gives the bound at $k=0$.
+The arguments use signed differences only in the telescoping identities, so they are valid whatever the signs of the individual terms.
+\end{proof}
+
+\subsection{The true poles and the low endpoint}\label{su:entire-lemmas}
+
+From now on $F$ is the function of Theorem~\ref{th:sharp}.
+Its poles are the points $2^j$, $j\ge0$, each with residue $-1$, since $F(z)=\sum_{j\ge0}1/(2^j-z)$.
+Let $E$ be entire and $G=F+E$.
+We assume that for some compact set $K_*\subset\Omega$ and some integer $a_0\ge1$ the reduced approximant $[i/i]_G$ has a pole in $K_*$ for every $i\ge a_0$.
+Fix an integer $t_0\ge1$ such that $K_*\subset\{|z|<R_0/2\}$ with $R_0=\sqrt2\,2^{t_0}$, and fix $\eta\in(0,1/100)$ such that the disks $|z-t|\le2\eta t$ about the poles $t=2^j$ are disjoint from $K_*$.
+These disks are pairwise disjoint.
+
+Let $N$ be large, let $U$ be a number with $64\le U\le N$, and put $m=\lfloor N^{1/3}\rfloor$.
+Put
+\[
+D(z)=\prod_{t=2^j\le2U}\Bigl(1-\frac zt\Bigr),\qquad\mathcal T(z)=T_{4N}(DG)(z)+\Bigl(\frac zU\Bigr)^{4N+1},
+\]
+where $T_{4N}$ is the Taylor polynomial of degree $4N$ at $0$.
+Then $D(0)=1$, the zeros of $D$ are simple, and $\deg D=O(1+\log U)\le m$ for large $N$.
+The function $DG$ is holomorphic on $|z|\le2U$.
+For $a_0\le i\le N$ let $(P_i,Q_i)$ be a Pad\'e pair of type $[i/i]$ for $G$.
+Since $\mathcal T\equiv DG$ modulo $z^{4N+1}$ and $2i+1\le4N+1$, we have $\mathcal TQ_i-DP_i\equiv D(GQ_i-P_i)$ modulo $z^{4N+1}$.
+So $(P_i,Q_i)$ is also a Pad\'e pair for $\mathcal T/D$, and $S_i=\mathcal TQ_i-DP_i=z^{2i+1}H_i$ with a polynomial $H_i$.
+The degree of $\mathcal TQ_i$ is $4N+1+\deg Q_i$, which exceeds $\deg D+i\ge\deg DP_i$.
+So $H_i\ne0$ and $\deg H_i\le5N$.
+Let $X_i(k)$ be defined as in Proposition~\ref{pr:entire-multiscale} with these data.
+
+\begin{lemma}\label{le:entire-norms}
+Suppose that $\log^+M(U,E)\le N^{1/4}$.
+Then $\|\mathcal T\|_U\le e^{o(m)}$, $|\mathcal T-DG|\le e^{o(m)}2^{-4N}$ on $|z|\le U/2$, and, if $\|Q_i\|_U=1$,
+\begin{equation}\label{eq:Sbound}
+\|S_i\|_r\le e^{o(m)}\Bigl(\frac rU\Bigr)^{2i+1}\qquad(0<r\le U,\ m\le i\le N).
+\end{equation}
+The terms $o(m)$ are uniform in $i$ and $r$.
+\end{lemma}
+
+\begin{proof}
+On $|z|\le U$ we have $\|D\|_U\le\prod_{t\le2U}(1+U/t)\le(1+U)^{O(1+\log U)}=e^{O(1+\log^2U)}$.
+For a pole $t\le2U$ the function $D(z)/(t-z)=t^{-1}\prod_{t'\ne t}(1-z/t')$ is a polynomial with the same bound.
+For $t>2U$ we have $|t-z|\ge t/2$ on $|z|\le U$, and $\sum_{t>2U}2/t\le2$.
+So $\|DF\|_U\le e^{O(1+\log^2U)}$, and $\|DG\|_U\le e^{O(1+\log^2U)}(1+M(U,E))$.
+Since $\log U\le\log N$ and $\log^+M(U,E)\le N^{1/4}$, this is $e^{o(m)}$.
+Cauchy's estimate gives $|[z^k](DG)|\le\|DG\|_UU^{-k}$.
+Hence $\|T_{4N}(DG)\|_U\le(4N+1)\|DG\|_U$ and $\|\mathcal T\|_U\le e^{o(m)}$.
+On $|z|\le U/2$ the Taylor tail is at most $\|DG\|_U\sum_{k>4N}2^{-k}$, and the added monomial is at most $2^{-4N-1}$.
+
+Since $\deg(DP_i)\le\deg D+i\le2i$ and $\mathcal TQ_i-DP_i=O(z^{2i+1})$, the polynomial $DP_i$ is the Taylor polynomial of degree $2i$ of $\mathcal TQ_i$.
+So $S_i$ consists of the terms of degree between $2i+1$ and $5N+1$ of $\mathcal TQ_i$, whose coefficients are at most $\|\mathcal T\|_UU^{-k}$ by Cauchy's estimate and $\|Q_i\|_U=1$.
+Hence $\|S_i\|_U\le(5N+1)\|\mathcal T\|_U=e^{o(m)}$.
+The maximum principle for $S_i/z^{2i+1}$ on $|z|\le U$ gives~\eqref{eq:Sbound}.
+\end{proof}
+
+\begin{lemma}[The true poles]\label{le:entire-truepoles}
+Let $U=U_N\to\infty$ as $N\to\infty$, suppose that $\log^+M(U,E)\le N^{1/4}$, and let $K\ge1$ with $R_K=64^KR_0\le U^{1/2}$.
+For all large $N$, every $i$ with $m\le i\le N$ and every pole $t=2^j\le4R_K$, the polynomial $Q_i$ has a zero in $|z-t|<2\eta t$.
+Consequently, for $m\le i\le N$ the pairs $(P_i,Q_i)$ satisfy~\eqref{eq:counthyp}.
+\end{lemma}
+
+\begin{proof}
+Scale the pair so that $\|Q_i\|_U=1$.
+Write $Q_i=C\prod_\xi(z-\xi)$ with $\deg Q_i=d_i\le i$.
+Since $\|Q_i\|_U\le|C|\prod_\xi(U+|\xi|)$, we have $|C|\prod_\xi(U+|\xi|)\ge1$, so $|Q_i(z)|\ge\prod_\xi|z-\xi|/(U+|\xi|)$.
+Let $t\le4R_K\le4U^{1/2}\le U/2$, and let $z$ lie on the circle $|z-t|=st$ with $\eta\le s\le2\eta$.
+A zero with $|\xi|\le3t$ gives a factor at least $t\,|s-v_\xi|/(U+3t)$ with $v_\xi=|\xi-t|/t$.
+A zero with $|\xi|>3t$ satisfies $|z-\xi|\ge|\xi|/2$, so its factor is at least $\min(1/4,3t/(4U))\ge t/(4U)$.
+For every $v\ge0$ we have $\eta^{-1}\int_\eta^{2\eta}\log|s-v|\,ds\ge\log(\eta/2)-1$.
+Averaging the logarithm of the lower bound over $s\in[\eta,2\eta]$ and using $d_i\le i$ and $c_\eta t/U<1$, we obtain a radius $s$ such that on the whole circle
+\[
+|Q_i|\ge(c_\eta t/U)^i,\qquad c_\eta=\eta e^{-1}/10 .
+\]
+On the same circle $|1-z/t|=s\ge\eta$.
+For a pole $t'\le t/4$ we have $|1-z/t'|\ge(1-2\eta)t/t'-1\ge1$, for $t'=t/2$ we have $|1-z/t'|\ge1-4\eta$, and for $t'=2^lt$, $l\ge1$, the factors have product at least $\prod_{l\ge1}(1-(1+2\eta)2^{-l})>0$.
+So $|D|\ge c'_\eta>0$ on the circle.
+
+Suppose $Q_i$ has no zero in the closed disk $|z-t|\le st$.
+By~\eqref{eq:Sbound} with $r=(1+2\eta)t$, on the circle
+\[
+\Bigl|\frac{\mathcal T}D-\frac{P_i}{Q_i}\Bigr|=\frac{|S_i|}{|D||Q_i|}\le\frac{e^{o(m)}}{c'_\eta}\Bigl(\frac{(1+2\eta)t}U\Bigr)^{2i+1}\Bigl(\frac U{c_\eta t}\Bigr)^i\le e^{o(m)}C_\eta^{\,i+1}\Bigl(\frac tU\Bigr)^{i+1}.
+\]
+Since $t/U\le4U^{-1/2}$ and $i\ge m$, this is at most $(t/U)\,e^{o(m)}(4C_\eta U^{-1/2})^m$ for large $U$, and $t/U\le16/t$.
+Since $U\to\infty$, the bound is $o(1/t)$ uniformly, and the contour integral of the difference divided by $2\pi i$ is $o(1)$.
+Inside the circle $P_i/Q_i$ is holomorphic, and $\mathcal T/D$ has the single simple pole $t$, with residue $\mathcal T(t)/D'(t)$.
+Writing $D(z)=(1-z/t)D_t(z)$, we have $(DG)(t)=D_t(t)/t=-D'(t)$, because only the term $1/(t-z)$ of $F$ is singular at $t$.
+Also $t|D'(t)|=\prod_{t'\ne t}|1-t/t'|\ge\prod_{l\ge1}(1-2^{-l})$, since the factors with $t'<t$ are at least one.
+By Lemma~\ref{le:entire-norms}, $|\mathcal T(t)-(DG)(t)|\le e^{o(m)}2^{-4N}$, so $\mathcal T(t)/D'(t)=-1+o(1)$.
+This contradicts the bound on the integral.
+So $Q_i$ has a zero in $|z-t|<st\le2\eta t$.
+
+For the counts, the reduced denominator of $[i/i]_G$ divides $Q_i$, so $Q_i$ also has a zero in $K_*$, which lies in $|z|<R_0/2$ and outside the disks about the poles.
+Let $R_0/2\le s\le2R_K$.
+The zeros of $D$ in $|z|\le s$ are the poles $t\le s$.
+Each pole $t\le s/(1+2\eta)$ contributes a zero of $Q_i$ in $|z|\le s$, and these zeros are distinct.
+At most one pole lies in $(s/(1+2\eta),s]$, since $1+2\eta<2$.
+With the zero in $K_*$ this gives $Z_s(Q_i)\ge Z_s(D)$.
+For $s=2R_k=\sqrt2\,2^{t_0+6k+1}$ no pole lies in $(s/(1+2\eta),s]$, since $\sqrt2/(1+2\eta)>1$, so $Z_s(Q_i)\ge Z_s(D)+1$.
+\end{proof}
+
+The next lemma is the low endpoint.
+It uses only the fixed compact set $K_*$ and the fact that every late entry has a genuine reduced pole there.
+
+\begin{lemma}[First endpoint]\label{le:entire-first-endpoint}
+Let $G=F+E$, and suppose that a fixed compact set $K_*\subset\Omega$ contains a pole of every reduced diagonal approximant at index $i\ge a_0$.
+Let $R_0$ be as in Proposition~\ref{pr:entire-multiscale} with $K_*\subset\{|z|<R_0/2\}$.
+For $U=U_N\to\infty$ let $D=\prod_{2^j\le2U}(1-z/2^j)$, and suppose $\mathcal T$ has degree $4N+1$ and agrees with $DG$ through degree $4N$.
+Assume $\deg D\le N$.
+For the Pad\'e pairs of type $[i/i]$ of $G$ let $X_i(0)$ be as in Proposition~\ref{pr:entire-multiscale}.
+For all sufficiently large $N$ and $a_0\le m\le N$,
+\[
+X_m(0)\le C_{G,K_*,R_0}(m^2+N).
+\]
+\end{lemma}
+
+\begin{proof}
+As before, $(P_i,Q_i)$ is a Pad\'e pair for $\mathcal T/D$, and $S_i=z^{2i+1}H_i$ with $H_i\ne0$ and $\deg H_i\le5N$, since $\deg D+i<4N+1$.
+Fix a pair at the index $a_0$ independent of $N$, and arbitrary pairs at the other indices.
+
+The finite products $D$ converge locally uniformly to $\prod_{j\ge0}(1-z/2^j)$ as $U\to\infty$.
+This entire function does not vanish on $K_*$.
+So for large $N$ we have $|D|\ge c_*>0$ on $K_*$ and $\|D\|_{2R_0}\le C_*$.
+
+Let $a_0\le i<m$.
+The cross polynomial $W_{i,i+1}$ of the proof of Proposition~\ref{pr:entire-multiscale} has degree at most zero, so it is a constant $c_i$, and
+\[
+H_iQ_{i+1}-z^2H_{i+1}Q_i=c_iD .
+\]
+Let $\xi\in K_*$ be a pole of $[i+1/i+1]_G$.
+It is a zero of $Q_{i+1}$, so $c_iD(\xi)=-\xi^2H_{i+1}(\xi)Q_i(\xi)$.
+For $R_0\le s\le2R_0$ the maximum principle gives $|c_i|\le c_*^{-1}s^2\|H_{i+1}Q_i\|_s$, and therefore
+\[
+\|H_iQ_{i+1}\|_s\le(1+C_*/c_*)s^2\|H_{i+1}Q_i\|_s,
+\]
+also when $c_i=0$.
+Put $Y_i(s)=\log\|H_iQ_i\|_s-2m_s(Q_i)$, which is unchanged when the pair at $i$ is multiplied by a constant.
+Let $V=Q_i/Q_{i+1}$, and let $|z|=s$ avoid the zeros of $Q_i$ and $Q_{i+1}$.
+Then $\|H_iQ_i\|_s\le\|H_iQ_{i+1}\|_s\sup_{|z|=s}|V|$ and $\|H_{i+1}Q_i\|_s\le\|H_{i+1}Q_{i+1}\|_s\sup_{|z|=s}|V|$.
+Taking logarithms and subtracting $2m_s(Q_i)-2m_s(Q_{i+1})=2m_s(V)$,
+\[
+Y_i(s)-Y_{i+1}(s)\le\log\bigl((1+C_*/c_*)s^2\bigr)+2\Bigl(\sup_{|z|=s}\log|V|-m_s(V)\Bigr)\le C+2\operatorname*{osc}_{|z|=s}\log|V| .
+\]
+The oscillation of $\log|V|$ on the circle is at most the sum, over the zeros $\xi$ of $Q_i$ and $Q_{i+1}$, of the oscillation of $\log|z-\xi|$, which is $\log((s+|\xi|)/|s-|\xi||)$.
+With $s=rR_0$ and $v=|\xi|/R_0$, the integral $\int_1^2\log((r+v)/|r-v|)\,dr$ is bounded uniformly in $v\ge0$.
+For $v\le4$ the singularity is integrable, and for $v>4$ the integrand is at most $\log3$.
+There are at most $2i+1$ zeros, so
+\[
+\int_1^2\bigl(Y_i(rR_0)-Y_{i+1}(rR_0)\bigr)\,dr\le C(1+i).
+\]
+
+At the index $a_0$ the germ $Q_{a_0}G-P_{a_0}$ is not zero, because $G$ has infinitely many poles.
+Let $\gamma z^\omega$ be its first nonzero term.
+Since $S_{a_0}=D(Q_{a_0}G-P_{a_0})+(\mathcal T-DG)Q_{a_0}$, $D(0)=1$ and $\mathcal T-DG=O(z^{4N+1})$, for $4N+1>\omega$ the first term of $S_{a_0}$ is $\gamma z^\omega$.
+So the first nonzero coefficient of $H_{a_0}Q_{a_0}$ and its order are fixed and independent of $N$, even if $Q_{a_0}(0)=0$.
+Cauchy's estimate bounds $\|H_{a_0}Q_{a_0}\|_s$ from below on $R_0\le s\le2R_0$, and $m_s(Q_{a_0})\le\log\|Q_{a_0}\|_s$ is bounded above.
+Hence $Y_{a_0}\ge-C$ there, and summing the increments gives
+\[
+\int_1^2Y_m(rR_0)\,dr\ge-C_{G,K_*}\,m^2 .
+\]
+Finally, since $m_s(S_m)=(2m+1)\log s+m_s(H_m)$,
+\[
+m_s(Q_m)-m_s(S_m)=-Y_m(s)-(2m+1)\log s+\bigl(\log\|H_mQ_m\|_s-m_s(H_mQ_m)\bigr).
+\]
+By~\eqref{eq:normmean} the last bracket lies between $0$ and $6N\log2$, since $\deg(H_mQ_m)\le6N$.
+As $(2m+1)\log s\ge0$ for $s\ge R_0\ge1$, integrating over $s=rR_0$ gives $X_m(0)\le C_{G,K_*}m^2+6N\log2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:sharp}(b)}\label{su:entire-proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}(b)]
+Let $E$ be entire and $G=F+E$.
+The poles of $G$ are those of $F$, so $\Omega_G=\Omega$.
+Suppose that no subsequence of the reduced diagonal approximants converges to $G$ uniformly on compact subsets of $\Omega$.
+By Proposition~\ref{pr:compact-avoidance} there are a compact set $K_*\subset\Omega$ and an integer $a_0$ such that $[i/i]_G$ has a pole in $K_*$ for every $i\ge a_0$.
+Fix $t_0$, $R_0$ and $\eta$ as in Subsection~\ref{su:entire-lemmas}.
+
+\emph{Step 1: a bound on $\log U$.}
+Let $N\to\infty$ and let $U=U_N$ satisfy $U\to\infty$, $U\le N$ and $\log^+M(U,E)\le N^{1/4}$.
+Put $m=\lfloor N^{1/3}\rfloor$,
+\[
+K=\Bigl\lceil\frac{6\log N}{\log\log N}\Bigr\rceil,\qquad L=\bigl\lceil(\log N)^{1/2}\bigr\rceil .
+\]
+Then $\lfloor K/2\rfloor\log L\ge(3\log N/\log\log N-1)\cdot\frac12\log\log N>\log N$ for large $N$, so $L^{\lfloor K/2\rfloor}>N$.
+We claim that for large $N$
+\begin{equation}\label{eq:logUbound}
+\log U\le C_*\frac{\log N}{\log\log N}
+\end{equation}
+with an absolute constant $C_*$.
+If $R_K>U^{1/2}$, then $\log U<2\log R_0+2K\log64$, which implies~\eqref{eq:logUbound} for large $N$.
+Let $R_K\le U^{1/2}$.
+By Lemma~\ref{le:entire-truepoles} the pairs at the indices $m\le i\le N$ satisfy the hypotheses of Proposition~\ref{pr:entire-multiscale} with $a=m$, $b=N$ and $C_0=5$.
+So
+\[
+X_N(0)-X_m(0)\le6C(K+L)N .
+\]
+For the top index, scale $Q_N$ so that $\|Q_N\|_U=1$ and write $Q_N=C'\prod_\xi(z-\xi)$, with $|C'|\prod_\xi(U+|\xi|)\ge1$.
+For $R_0\le r\le2R_0$ Jensen's formula gives
+\[
+m_r(Q_N)\ge-\sum_\xi\log\frac{U+|\xi|}{\max(r,|\xi|)}\ge-N\log\Bigl(1+\frac Ur\Bigr),
+\]
+and~\eqref{eq:Sbound} gives $m_r(S_N)\le\log\|S_N\|_r\le o(m)+(2N+1)\log(r/U)$.
+Since $\log(1+U/r)\le\log2+\log U-\log r$ for $r\le U$, we obtain
+\[
+X_N(0)\ge N\log U-C_{K_*}N .
+\]
+By Lemma~\ref{le:entire-first-endpoint}, $X_m(0)\le C_{G,K_*}(m^2+N)\le2C_{G,K_*}N$.
+Combining the three estimates,
+\[
+\log U\le6C(K+L)+C_{G,K_*}'.
+\]
+Since $K+L\le7\log N/\log\log N$ for large $N$, this proves~\eqref{eq:logUbound}, with the fixed constants absorbed for large $N$.
+
+\emph{Step 2: the growth.}
+For large $r$ put $U=r$ and $N=\lceil\max(r,(1+\log^+M(r,E))^4)\rceil$.
+Then $U\le N$, $\log^+M(U,E)\le N^{1/4}$ and $U\to\infty$, so~\eqref{eq:logUbound} holds for all large $r$.
+If $N=\lceil r\rceil$ along an unbounded set of radii, then~\eqref{eq:logUbound} reads $\log r\le C_*\log(r+1)/\log\log r$ there, which is false for large $r$.
+So for all large $r$ we have $N=\lceil(1+\log^+M(r,E))^4\rceil>r$.
+In particular $E$ is not constant, and $M(r,E)\to\infty$.
+Then $\log\log N\ge\log\log r$ and $\log N\le4\log(1+\log M(r,E))+1\le4\log\log M(r,E)+5$ for large $r$.
+By~\eqref{eq:logUbound},
+\[
+\log r\,\log\log r\le C_*\bigl(4\log\log M(r,E)+5\bigr),
+\]
+which gives $\log\log M(r,E)\ge c\log r\log\log r$ for large $r$, with $c=1/(8C_*)$.
+The last assertion of Theorem~\ref{th:sharp}(b) is the contrapositive.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:entire-finite-order}]
+Constant summands are covered by Theorem~\ref{th:sharp}(b).
+If $E$ is nonconstant of finite order $\varrho$, then $\log M(r,E)\le r^{\varrho+1}$ for large $r$, so $\log\log M(r,E)\le(\varrho+1)\log r$ and the lower limit in Theorem~\ref{th:sharp}(b) is zero.
+
+For the example put $\varphi(x)=\log(x+16)/\sqrt{\log\log(x+16)}$ for $x\ge1$.
+With $y=x+16\ge17$,
+\[
+\frac{d}{dy}\frac{\log y}{\sqrt{\log\log y}}=\frac{\log\log y-\frac12}{y(\log\log y)^{3/2}}>0,
+\]
+since $\log\log17>1/2$, so $\varphi$ is increasing, and $\varphi(x)\to\infty$.
+The coefficients are $e^{-n\varphi(n)}$, so $E$ is entire.
+They are positive, so $M(r,E)=E(r)$.
+For $A>0$ and $x=\exp(As\sqrt{\log s})$ one has $\log(x+16)=As\sqrt{\log s}+o(1)$ and $\log\log(x+16)=\log s\,(1+o(1))$, so $\varphi(x)=As(1+o(1))$ as $s\to\infty$.
+
+Let $s=\log r$ be large.
+Put $n_1=\lceil\exp(4s\sqrt{\log s})\rceil$.
+For $n\ge n_1$ we have $\varphi(n)\ge2s$, so the terms satisfy $e^{-n\varphi(n)}r^n\le e^{-ns}$, with sum at most one.
+The terms with $n<n_1$ are at most $r^{n_1}$ each.
+So $\log E(r)\le\log n_1+n_1s+1\le2n_1s$ and $\log\log E(r)\le4s\sqrt{\log s}+\log s+2$.
+Put $n_2=\lfloor\exp(s\sqrt{\log s}/2)\rfloor$.
+Then $\varphi(n_2)\le3s/4$, and the single term of index $n_2$ gives $\log E(r)\ge n_2(s-\varphi(n_2))\ge n_2s/4$.
+So $\log\log E(r)\ge s\sqrt{\log s}/2-\log2+\log(s/4)$.
+Hence $\log\log M(r,E)\asymp\log r\sqrt{\log\log r}$.
+In particular $E$ has infinite order, and the ratio in Theorem~\ref{th:sharp}(b) is $O((\log\log r)^{-1/2})$, which tends to zero.
+\end{proof}
+
+\subsection{Limits of the comparison}\label{su:entire-limits}
+
+The open problem for arbitrary entire summands (Section~\ref{se:open}) concerns summands growing faster than Theorem~\ref{th:sharp}(b) allows.
+The following remark records why the inequalities used above cannot by themselves reach them, and an exact three-index identity that supplies additional information under pointwise relative-error bounds.
+
+\begin{remark}\label{re:entire-limits}
+(a) In the proof, the cost $O((K+L)N)$ of Proposition~\ref{pr:entire-multiscale} is compared with the gain $N\log U$.
+With $L=\lfloor N^{1/\lfloor K/2\rfloor}\rfloor+1$, the minimum order of $K+L$ is $\log N/\log\log N$.
+The choice of $K,L$ in the proof gives the upper order, and $L^{\lfloor K/2\rfloor}>N$ implies $K\log(K+L)>2\log N$, giving the lower order.
+This order cannot be improved by using only the inequalities~\eqref{eq:edge} and~\eqref{eq:levelchange} together with the edge rule.
+For large $N$ take $K=\lfloor\log N/(2\log\log N)\rfloor$, $d=\lceil100K\rceil$, and for $\lceil N/2\rceil\le i\le N$ and $0\le k\le K$ put
+\[
+p_i(k)=q_i(k)=d^k,\qquad X_i(k)=\bigl(1+2(K-k)\log64\bigr)i .
+\]
+Since $K\log d=(\frac12+o(1))\log N$, all counts are at most $N^{3/4}<\lceil N/2\rceil$ for large $N$, and they are nondecreasing in $k$ with $q_i(k)\ge1$.
+A forward edge at level $k<K$ has length at most $2d^k$, so it raises $X(k)$ by at most $2d^k(1+2K\log64)\le d^{k+1}\le\omega(I,k+1)$.
+Backward edges lower $X(k)$.
+A change of level changes a difference $X_j-X_i$ by $2|j-i|\log64\le2\log64\,\omega(I,k+1)$.
+Yet $X_N(0)-X_{\lceil N/2\rceil}(0)=(1+2K\log64)(N-\lceil N/2\rceil)\asymp N\log N/\log\log N$.
+These data concern only the inequalities, and no Pad\'e pairs or Taylor series realizing them are asserted.
+So an extension to faster growth needs a further relation between the pairs.
+
+(b) One such relation is exact.
+For the pairs of Proposition~\ref{pr:entire-multiscale} put $e_i=\mathcal T/D-P_i/Q_i$ and $W_{li}=(Q_lP_i-P_lQ_i)/z^{2l+1}$ for $l<i$.
+If $l<i<j$ and $W_{li}W_{lj}\ne0$, then meromorphically
+\[
+\frac{Q_i}{Q_j}=\frac{W_{li}}{W_{lj}}\cdot\frac{1-e_j/e_l}{1-e_i/e_l}.
+\]
+Indeed $e_l-e_j=P_j/Q_j-P_l/Q_l=z^{2l+1}W_{lj}/(Q_lQ_j)$, and the same holds with $i$ in place of $j$, so the quotient of the two identities is the displayed one.
+On a circle on which both $|e_i/e_l|$ and $|e_j/e_l|$ are at most $1/2$, the last fraction has modulus between $1/3$ and $3$, so the logarithm of its modulus has oscillation at most $2\log3$.
+The polynomials $W_{li},W_{lj}$ have degrees less than $j-l$, and as in the proof of Lemma~\ref{le:entire-first-endpoint} the integral in the scaled radius of the oscillation of $\log|W_{li}/W_{lj}|$ over a fixed-factor annulus is $O(j-l)$.
+This controls the angular variation of $Q_i/Q_j$ without zero counts on a larger annulus.
+It requires pointwise bounds on the relative errors on the same circles, and bounds on their logarithmic means, which is what the comparison above provides, do not imply such pointwise bounds.
+\end{remark}

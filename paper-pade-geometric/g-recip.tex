@@ -1,0 +1,387 @@
+\section{Reciprocal partial fractions}\label{se:recip}
+
+This section proves Theorem~\ref{th:recip}.
+The entries of the table on and above $r=m+\ell+1$, after Taylor deflation, are governed by the reciprocal $1/F$.
+We show that, after a finite Taylor deflation, the reciprocal is again a function of the class of Subsection~\ref{su:setting}.
+Its poles are the zeros of $F$.
+The large zeros are located by a scaling limit on the annuli between consecutive poles of $F$.
+When the weights decay slowly compared with the nodes, the limit is a bilateral sum, and its zeros come from a theta quotient.
+When the weights decay fast, the limit is governed by an inverse moment of the weights or by its partial sums.
+Throughout the section we assume Hypothesis~\ref{hy:H}, and condition~\eqref{eq:C} when $|b_\ell|=a$.
+We use the notation of Subsection~\ref{su:tablethm}.
+
+\subsection{Vanishing inverse moments}\label{su:shift}
+
+\begin{lemma}\label{le:shift}
+\begin{enumerate}
+\item[(a)] The integer $\ell$ is finite, and $0<|b_\ell|<1$.
+\item[(b)] If $|b_\ell|<a$, the series $S_\infty=\sum_iv_i/x_i$ converges absolutely and $S_\infty\ne0$.
+\item[(c)] For $z$ off the poles of $F$,
+\[
+F_\ell(z):=z^\ell F(z)=\sum_{i\ge1}\frac{v_i}{1-x_iz},
+\]
+and the series converges normally on compact sets free of poles.
+The function $F_\ell$ satisfies the hypotheses of Subsection~\ref{su:setting} with empty head, node ratio $q$ and weight ratio $b_\ell$.
+It has a zero of order exactly $\ell$ at $0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each increment of $\ell$ multiplies $|b/q^\ell|$ by $1/a>1$.
+An increment requires $|b/q^\ell|<a$, so only finitely many increments occur.
+If $\ell=0$ then $|b_\ell|=|b|<1$.
+If $\ell\ge1$, the last increment was made from $\ell-1$ with $|b_{\ell-1}|<a$, so $|b_\ell|=|b_{\ell-1}|/a<1$.
+
+(b) The terms $w_i/x_i^{\ell+1}=v_i/x_i$ have successive ratios tending to $b_\ell/q$, of modulus less than one.
+So the series converges absolutely.
+If $S_\infty=0$, the rule would have incremented $\ell$ once more.
+
+(c) We argue by induction on the number of increments.
+Suppose that $z^{\ell'}F=\sum_iw_ix_i^{-\ell'}/(1-x_iz)$ for some $\ell'<\ell$, with normal convergence.
+The rule made an increment at $\ell'$, so $|b_{\ell'}|<a$ and $\sum_iw_i/x_i^{\ell'+1}=0$, the series converging absolutely by the argument of (b).
+The identity
+\[
+\frac z{1-xz}=\frac1x\Bigl(\frac1{1-xz}-1\Bigr)
+\]
+gives, after multiplication by $w_ix_i^{-\ell'}$ and summation,
+\[
+z^{\ell'+1}F(z)=\sum_i\frac{w_ix_i^{-\ell'-1}}{1-x_iz}-\sum_i\frac{w_i}{x_i^{\ell'+1}}=\sum_i\frac{w_ix_i^{-\ell'-1}}{1-x_iz}.
+\]
+All series converge absolutely, so the rearrangement is valid.
+On a compact set free of poles we have $|x_iz|\le1/2$ for large $i$, and the weights $v_i$ are absolutely summable because $|b_\ell|<1$.
+This gives normal convergence.
+The nodes and the node ratio are those of $F$, and $v_{i+1}/v_i=(w_{i+1}/w_i)(x_i/x_{i+1})^\ell\to b_\ell$.
+Finally $F(0)\ne0$, so the zero at the origin has order exactly $\ell$.
+\end{proof}
+
+\subsection{The function between two poles}\label{su:annular}
+
+For $j\ge1$ put
+\[
+\mathcal V_j(t)=F_\ell(t/x_j)=\sum_{i\ge1}\frac{v_i}{1-tx_i/x_j}.
+\]
+Its poles are the points $x_j/x_i$, and the $j$-th term has its pole at $t=1$.
+For the offset $h=i-j$ the ratio $x_i/x_j$ tends to $q^h$, so the poles accumulate on the lattice $q^{\mathbb Z}$.
+Fix $\varepsilon_1\in(0,(1-a)/2)$, let $B_1$ be the closed disk $|t-1|\le\varepsilon_1$, and put
+\[
+\tilde{\mathcal V}_j(t)=\mathcal V_j(t)-\frac{v_j}{1-t}.
+\]
+The disk $B_1$ contains no lattice point other than $1$.
+We fix $\rho_1\in(a,1)$ and $i_1>1$ such that $|x_{i+1}/x_i|\le\rho_1$ for $i\ge i_1$.
+Then for $i_1\le i\le k$ we have $|x_k/x_i|\le\rho_1^{k-i}$.
+
+We use the standard notation of basic hypergeometric series for the theta product
+\[
+\theta(t;q)=(t;q)_\infty(q/t;q)_\infty\qquad(t\ne0).
+\]
+Both products converge normally on compact subsets of $\C^*=\C\setminus\{0\}$.
+The zeros of $\theta(\,\cdot\,;q)$ are the points of $q^{\mathbb Z}$, and they are simple, since the zeros $q^{-k}$, $k\ge0$, of the first factor and $q^{k+1}$, $k\ge0$, of the second are distinct and each is simple.
+Replacing $t$ by $qt$ moves the factor $1-t$ from the first product to the second as $1-1/t$, so
+\begin{equation}\label{eq:thetaq}
+\theta(qt;q)=-\frac{\theta(t;q)}t .
+\end{equation}
+
+\begin{lemma}[The bilateral regime]\label{le:bilateral}
+Suppose $|b_\ell|>a$ and put
+\[
+\Upsilon(t)=\sum_{h\in\mathbb Z}\frac{b_\ell^{\,h}}{1-tq^h}\qquad(t\in\C^*\setminus q^{\mathbb Z}).
+\]
+\begin{enumerate}
+\item[(a)] The series converges absolutely and locally uniformly, and
+\begin{equation}\label{eq:Upsilon}
+\Upsilon(t)=\frac{(q;q)_\infty^2\,\theta(b_\ell t;q)}{\theta(b_\ell;q)\,\theta(t;q)} .
+\end{equation}
+The zeros of $\Upsilon$ are the points $q^h/b_\ell$, $h\in\mathbb Z$, and they are simple.
+\item[(b)] On every compact subset of $\C^*\setminus q^{\mathbb Z}$ we have $\mathcal V_j/v_j\to\Upsilon$ uniformly, and on $B_1$ we have $(1-t)\mathcal V_j(t)/v_j\to(1-t)\Upsilon(t)$ uniformly.
+\end{enumerate}
+\end{lemma}
+
+The identity~\eqref{eq:Upsilon} is a special case of Ramanujan's ${}_1\psi_1$ summation~\cite[(17.8.2)]{DLMF}, with numerator parameter $t$, denominator parameter $tq$ and argument $b_\ell$.
+We include the short proof.
+
+\begin{proof}
+(a) For $h\ge0$ the terms are $O(|b_\ell|^h)$.
+For $h=-k<0$ they are $b_\ell^{-k}/(1-tq^{-k})=O(|q/b_\ell|^k/|t|)$ locally uniformly, and $a/|b_\ell|<1$.
+This proves convergence.
+Since $a<|b_\ell|<1$, the number $b_\ell$ is not in $q^{\mathbb Z}$, so $\theta(b_\ell;q)\ne0$.
+Denote the right-hand side of~\eqref{eq:Upsilon} by $\Upsilon^*$.
+Reindexing the absolutely convergent sum gives $\Upsilon(qt)=\sum_hb_\ell^{\,h}/(1-tq^{h+1})=\Upsilon(t)/b_\ell$.
+By~\eqref{eq:thetaq},
+\[
+\frac{\Upsilon^*(qt)}{\Upsilon^*(t)}=\frac{\theta(b_\ell qt;q)/\theta(b_\ell t;q)}{\theta(qt;q)/\theta(t;q)}=\frac{-1/(b_\ell t)}{-1/t}=\frac1{b_\ell}.
+\]
+Both functions are meromorphic on $\C^*$ with at most simple poles on $q^{\mathbb Z}$.
+At $t=1$ we have $(1-t)\Upsilon(t)\to1$.
+Also $\theta(t;q)/(1-t)=(qt;q)_\infty(q/t;q)_\infty\to(q;q)_\infty^2$, so $(1-t)\Upsilon^*(t)\to1$ as well.
+Hence the difference $\Upsilon-\Upsilon^*$ is holomorphic near $1$.
+It satisfies the same equation $X(qt)=X(t)/b_\ell$, so it is holomorphic near every point of $q^{\mathbb Z}$, hence on $\C^*$.
+Write its Laurent series as $\sum_hc_ht^h$.
+The functional equation gives $c_h(q^h-1/b_\ell)=0$.
+Since $1<|1/b_\ell|<1/a$, no $q^h$ equals $1/b_\ell$, so every $c_h$ vanishes and $\Upsilon=\Upsilon^*$.
+The zeros of $\Upsilon^*$ are those of $\theta(b_\ell t;q)$, namely the simple zeros $q^h/b_\ell$, and none of them lies on $q^{\mathbb Z}$.
+
+(b) Let $K\subset\{l\le|t|\le R\}$ be compact and free of lattice points.
+Fix $\gamma_1\in(|b_\ell|,1)$ and $\lambda_1\in(a/|b_\ell|,1)$, and enlarge $i_1$ so that $|v_{i+1}/v_i|\le\gamma_1$ and $|(x_{i+1}/v_{i+1})/(x_i/v_i)|\le\lambda_1$ for $i\ge i_1$.
+Let $j$ be large and consider the term with index $i$ divided by $v_j$.
+\begin{itemize}
+\item If $i=j+h$ with $h\ge1$ and $R\rho_1^h\le1/2$, then $|tx_i/x_j|\le1/2$ and the term is at most $2|v_{j+h}/v_j|\le2\gamma_1^h$.
+\item If $i=j-h$ with $i\ge i_1$ and $l\rho_1^{-h}\ge2$, then $|tx_i/x_j|\ge2$, so $|1-tx_i/x_j|\ge|tx_i/x_j|/2$, and the term is at most
+\[
+\frac2l\Bigl|\frac{v_i}{v_j}\Bigr|\Bigl|\frac{x_j}{x_i}\Bigr|=\frac2l\Bigl|\frac{x_j/v_j}{x_i/v_i}\Bigr|\le\frac2l\lambda_1^h.
+\]
+\item If $i<i_1$, then $|tx_i/x_j|\ge2$ for large $j$, and the term is at most $2|v_i||x_j/x_i|/(l|v_j|)=O(|x_j/v_j|)$.
+This tends to zero, since $x_j/v_j$ has successive ratios tending to $q/b_\ell$, of modulus less than one.
+\item For each of the finitely many remaining offsets $h$, the term tends to $b_\ell^{\,h}/(1-tq^h)$ uniformly on $K$, because $v_{j+h}/v_j\to b_\ell^{\,h}$, $x_{j+h}/x_j\to q^h$, and $|1-tq^h|$ is bounded below on $K$.
+\end{itemize}
+The first two bounds are summable majorants independent of $j$, and the third covers finitely many terms.
+Dominated convergence of the series gives $\mathcal V_j/v_j\to\Upsilon$ uniformly on $K$.
+On $B_1$ the term $i=j$ of $(1-t)\mathcal V_j/v_j$ equals one.
+For every other offset $h$ the point $q^{-h}$ lies outside $B_1$ at distance at least $(1-a)/2$, and the same bounds apply with $l=1-\varepsilon_1$ and $R=1+\varepsilon_1$.
+This gives the second assertion.
+\end{proof}
+
+Suppose now that $|b_\ell|\le a$.
+Put $\mathcal M_j=S_\infty$ if $|b_\ell|<a$ and $\mathcal M_j=S_j$ if $|b_\ell|=a$.
+
+\begin{lemma}[The moment regimes]\label{le:moment}
+Suppose $|b_\ell|\le a$.
+\begin{enumerate}
+\item[(a)] For large $j$ we have $\mathcal M_j\ne0$, and
+\[
+\frac{v_j}{x_j\mathcal M_j}\to0,\qquad\frac{\mathcal M_{j+1}}{\mathcal M_j}\to1 .
+\]
+\item[(b)] On every compact subset of $\C^*\setminus q^{\mathbb Z}$ we have $\mathcal V_j(t)/(x_j\mathcal M_j)\to-1/t$ uniformly.
+On $B_1$ we have $\tilde{\mathcal V}_j(t)/(x_j\mathcal M_j)\to-1/t$ uniformly, and $\tilde{\mathcal V}_j'=O(|x_j\mathcal M_j|)$ uniformly on the disk $|t-1|\le\varepsilon_1/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|b_\ell|<a$, then $\mathcal M_j=S_\infty\ne0$ by Lemma~\ref{le:shift}(b), and $v_j/x_j\to0$ because its successive ratios tend to $b_\ell/q$.
+If $|b_\ell|=a$, condition~\eqref{eq:C} states that $v_j/(x_jS_j)\to0$.
+In particular $S_j\ne0$ for large $j$, and $S_{j+1}/S_j=1+v_j/(x_jS_j)\to1$.
+
+(b) Let $K\subset\{l\le|t|\le R\}$ be compact and free of lattice points.
+Division by $x_j$ gives
+\[
+\frac{\mathcal V_j(t)}{x_j}=\sum_i\frac{v_i}{x_i}\cdot\frac1{x_j/x_i-t}.
+\]
+We first show that the multipliers $1/(x_j/x_i-t)$ are bounded on $K$, uniformly in $i$, for large $j$.
+If $|x_j/x_i|<l/2$, then $|x_j/x_i-t|\ge l/2$.
+If $|x_j/x_i|>2R$, then $|x_j/x_i-t|\ge R$.
+For $i\ge i_1$ the remaining indices satisfy $l/2\le\rho_1^{|j-i|}$ when $i<j$, or $2R\ge\rho_1^{-(i-j)}$ when $i>j$, so they have bounded offsets.
+For $i<i_1$ we have $x_j/x_i\to0$, so these indices fall under the first case for large $j$.
+For each of the finitely many bounded offsets $h=i-j$ the point $x_j/x_i$ tends to $q^{-h}$, and $|q^{-h}-t|$ is bounded below on $K$.
+This proves the bound.
+
+\emph{The strict regime $|b_\ell|<a$.}
+The numbers $v_i/x_i$ are absolutely summable, and for each fixed $i$ the multiplier tends to $-1/t$ uniformly on $K$.
+Dominated convergence gives $\mathcal V_j/x_j\to-S_\infty/t$ uniformly on $K$.
+On $B_1$ omit the term $i=j$.
+The other offsets have $x_j/x_i\to q^{-h}$ with $h\ne0$, at distance at least $(1-a)/2$ from $B_1$, and the same argument gives $\tilde{\mathcal V}_j/x_j\to-S_\infty/t$ uniformly on $B_1$.
+
+\emph{The critical regime $|b_\ell|=a$.}
+For $i<j$ put $u=x_j/x_i$.
+The term with index $i$ is $v_iu/(u-t)$, and
+\[
+\frac u{u-t}+\frac ut=\frac{u^2}{t(u-t)} .
+\]
+The sum of the terms $-v_iu/t$ over $i<j$ is $-x_jS_j/t$.
+By the bound on the multipliers the error is at most $C\sum_{i<j}|v_i||x_j/x_i|^2$.
+The numbers $x_i^2/v_i$ have successive ratios tending to $q^2/b_\ell$, of modulus $a$.
+Fix $\lambda_2\in(a,1)$ and enlarge $i_1$ so that these ratios have modulus at most $\lambda_2$ for $i\ge i_1$.
+For $i_1\le i<j$ this gives $|v_i/v_j||x_j/x_i|^2\le\lambda_2^{j-i}$, with sum at most $1/(1-\lambda_2)$.
+For $i<i_1$ the terms are $O(|x_j|^2)$, and $|x_j|^2/|v_j|\to0$ because its successive ratios tend to $a^2/a=a$.
+The terms with $i\ge j$ have bounded multipliers on $K$, and $\sum_{i\ge j}|v_i|=O(|v_j|)$ by the ratio limit $|b_\ell|<1$.
+Hence $\mathcal V_j(t)=-x_jS_j/t+O(|v_j|)$ uniformly on $K$.
+On $B_1$ the same argument, with the term $i=j$ omitted, gives $\tilde{\mathcal V}_j(t)=-x_jS_j/t+O(|v_j|)$.
+By~\eqref{eq:C} the error is $o(|x_jS_j|)$.
+
+In both regimes the derivative bound follows from Cauchy's estimate on circles of radius $\varepsilon_1/2$ about the points of $|t-1|\le\varepsilon_1/2$.
+\end{proof}
+
+\subsection{The zeros of $F$}\label{su:zeros}
+
+Let $\iota=0$ if $|b_\ell|>a$ and $\iota=1$ if $|b_\ell|\le a$.
+Fix $\varkappa\in(a,1)$, with $\varkappa>a/|b_\ell|$ in the bilateral case.
+For large $j$ put $\Gamma_j=\{|z|=\varkappa/|x_j|\}$.
+Since $|x_{j+1}/x_j|\le\rho_1$ for $j\ge i_1$, the radii increase strictly to infinity.
+In the coordinate $t=x_jz$ the region between $\Gamma_j$ and $\Gamma_{j+1}$ is the annulus
+\[
+\mathcal Y_j=\{\varkappa\le|t|\le\varkappa|x_j/x_{j+1}|\},
+\]
+whose outer radius tends to $\varkappa/a$.
+
+\begin{proposition}\label{pr:zeros}
+There is $j_0$ such that for every $j\ge j_0$ the following hold.
+\begin{enumerate}
+\item[(a)] $F$ has no zero on $\Gamma_j$ and exactly one zero $z_j$ between $\Gamma_j$ and $\Gamma_{j+1}$.
+It is simple.
+Put $\tilde t_j=x_jz_j$.
+Then $\tilde t_j\to1/b_\ell$ if $|b_\ell|>a$, and $1-\tilde t_j\sim v_j/(x_j\mathcal M_j)$ if $|b_\ell|\le a$.
+\item[(b)] Inside $\Gamma_j$ the function $F$ has exactly $j-1$ poles and exactly $j-1-\ell-\iota$ zeros, counted with multiplicity.
+\item[(c)] The reciprocal $1/F$ has a simple pole at $z_j$, and with $\hat x_{(j)}=1/z_j$,
+\[
+\hat w_{(j)}:=\lim_{z\to z_j}\frac{1-\hat x_{(j)}z}{z^{\ell+2}F(z)}=-\frac{x_j^2}{\tilde t_j^{\,3}\,\mathcal V_j'(\tilde t_j)} .
+\]
+\item[(d)] As $j\to\infty$,
+\[
+\hat w_{(j)}\sim-\frac{x_j^2\,b_\ell^{\,3}}{v_j\,\Upsilon'(1/b_\ell)}\quad(|b_\ell|>a),\qquad
+\hat w_{(j)}\sim-\frac{v_j}{\mathcal M_j^2}\quad(|b_\ell|\le a),
+\]
+and
+\[
+\frac{\hat x_{(j+1)}}{\hat x_{(j)}}\to q,\qquad\frac{\hat w_{(j+1)}}{\hat w_{(j)}}\to\hat b,\qquad 0<|\hat b|<1 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose $\varkappa'<\varkappa$ and $\varkappa''>\varkappa/a$ such that the closed annulus $\mathcal Y'=\{\varkappa'\le|t|\le\varkappa''\}$ contains the lattice point $1$ and no other lattice point.
+This is possible because $a<\varkappa$ and $\varkappa/a<1/a$.
+In the bilateral case we also require that $1/b_\ell$ is the only zero of $\Upsilon$ in $\mathcal Y'$.
+The zeros of $\Upsilon$ have moduli $a^h/|b_\ell|$.
+The value $h=0$ gives $1/|b_\ell|$, which lies strictly between $\varkappa$ and $\varkappa/a$, because $|b_\ell|<1$ and $\varkappa>a/|b_\ell|$.
+The neighbors $a/|b_\ell|<\varkappa$ and $1/(a|b_\ell|)>1/a>\varkappa/a$ lie strictly outside, so the requirement can be met.
+For large $j$ the annulus $\mathcal Y_j$ lies in $\mathcal Y'$.
+
+For large $j$ the only pole of $\mathcal V_j$ in $\mathcal Y'$ is $t=1$.
+Indeed, the pole $x_j/x_i$ with $i=j+h$ tends to $q^{-h}$ for each fixed $h$, which lies outside $\mathcal Y'$ for $h\ne0$.
+For $i\ge i_1$ with $|i-j|$ large the bound $|x_k/x_i|\le\rho_1^{k-i}$ puts the pole outside $\mathcal Y'$, and for $i<i_1$ the pole tends to $0$.
+
+Put $\Xi_j(t)=(1-t)\mathcal V_j(t)/v_j$ in the bilateral case and $\Xi_j(t)=(1-t)\mathcal V_j(t)/(x_j\mathcal M_j)$ otherwise.
+In the second case $\Xi_j=v_j/(x_j\mathcal M_j)+(1-t)\tilde{\mathcal V}_j/(x_j\mathcal M_j)$ on $B_1$.
+By Lemmas~\ref{le:bilateral} and~\ref{le:moment}, applied on $B_1$ and on the compact set $\mathcal Y'\setminus\{|t-1|<\varepsilon_1\}$, $\Xi_j$ converges uniformly on $\mathcal Y'$ to
+\[
+\Xi(t)=(1-t)\Upsilon(t)\quad(|b_\ell|>a),\qquad\Xi(t)=-\frac{1-t}t\quad(|b_\ell|\le a).
+\]
+Each limit has exactly one zero in $\mathcal Y'$, at $t_\infty=1/b_\ell$ or $t_\infty=1$ respectively, and it is simple.
+The zeros of $\Xi_j$ in $\mathcal Y'$ are the zeros of $\mathcal V_j$ there, because the value of $(1-t)\mathcal V_j(t)$ at $t=1$ is $v_j\ne0$.
+
+(a) The point $t_\infty$ lies strictly between the circles $|t|=\varkappa$ and $|t|=\varkappa/a$.
+Choose a closed disk $B_\infty$ about $t_\infty$ inside this open annulus, so small that $\Xi$ has no other zero in it.
+For large $j$ it lies inside $\mathcal Y_j$.
+By Rouch\'e's theorem $\Xi_j$ has exactly one zero in $B_\infty$, and it is simple.
+On the compact set $\mathcal Y'\setminus B_\infty^\circ$ the limit $\Xi$ has a positive minimum modulus, so $\Xi_j$ has no zero there for large $j$.
+So $\mathcal V_j$ has exactly one zero $\tilde t_j$ in $\mathcal Y_j$, none on its boundary, and $\tilde t_j\to t_\infty$.
+The zeros of $F$ away from the origin are those of $F_\ell=z^\ell F$, so $z_j=\tilde t_j/x_j$ is the only zero of $F$ between $\Gamma_j$ and $\Gamma_{j+1}$, and none lies on $\Gamma_j$.
+In the moment regimes the equation $\mathcal V_j(\tilde t_j)=0$ reads $1-\tilde t_j=-v_j/\tilde{\mathcal V}_j(\tilde t_j)$.
+By Lemma~\ref{le:moment}(b), $\tilde{\mathcal V}_j(\tilde t_j)=-x_j\mathcal M_j(1+o(1))$, which gives the asymptotic for $1-\tilde t_j$.
+
+(b) A pole $1/x_i$ lies inside $\Gamma_j$ exactly when $|x_j/x_i|<\varkappa$.
+For large $j$ this holds for every $i<j$, by the argument used above for the poles of $\mathcal V_j$, and it fails for every $i\ge j$.
+So there are $j-1$ poles inside.
+The circle $\Gamma_j$ corresponds to $|t|=\varkappa$, on which $\mathcal V_j/v_j\to\Upsilon$ or $\mathcal V_j/(x_j\mathcal M_j)\to-1/t$ uniformly.
+Both limits have no zero on this circle.
+So the winding number of $F_\ell$ along $\Gamma_j$ equals that of the limit along $|t|=\varkappa$.
+For $-1/t$ it is $-1$.
+For $\Upsilon$ it is $0$.
+Indeed, by~\eqref{eq:Upsilon} it suffices to show that $t\mapsto\theta(t;q)$ and $t\mapsto\theta(b_\ell t;q)$ have winding number zero along $|t|=\varkappa$.
+The arguments $t$ and $b_\ell t$ have moduli $\varkappa$ and $|b_\ell|\varkappa$, both in $(a,1)$, the latter because $\varkappa>a/|b_\ell|$.
+For $|u|\in(a,1)$ every factor $1-uq^i$ and $1-q^{i+1}/u$ of $\theta(u;q)$ has the form $1-w$ with $|w|<1$, so it has a continuous logarithm on the circle, given by the principal branch.
+The sum of these logarithms converges uniformly, so the infinite product has a continuous logarithm, and its winding number is zero.
+By the argument principle the number of zeros of $F_\ell$ inside $\Gamma_j$ minus the number of poles is $-\iota$.
+The zeros of $F_\ell$ inside $\Gamma_j$ are the zeros of $F$ together with the zero of order $\ell$ at the origin.
+Hence $F$ has $j-1-\ell-\iota$ zeros inside $\Gamma_j$.
+
+(c) Since $z_j$ is a simple zero of $F$, the function $1/F$ has a simple pole there.
+In the coordinate $t=x_jz$ we have $1-\hat x_{(j)}z=-(t-\tilde t_j)/\tilde t_j$ and $z^{\ell+2}F(z)=z^2F_\ell(z)=t^2\mathcal V_j(t)/x_j^2$.
+Letting $t\to\tilde t_j$ gives the formula.
+
+(d) In the bilateral case $1/b_\ell$ is not a lattice point.
+Cauchy's estimate on a small circle about $1/b_\ell$ turns the uniform convergence of Lemma~\ref{le:bilateral}(b) into $\mathcal V_j'/v_j\to\Upsilon'$ uniformly near $1/b_\ell$.
+Hence $\mathcal V_j'(\tilde t_j)/v_j\to\Upsilon'(1/b_\ell)$, which is nonzero because the zero is simple.
+This gives the first asymptotic.
+In the moment regimes, $\mathcal V_j'(t)=v_j/(1-t)^2+\tilde{\mathcal V}_j'(t)$.
+At $\tilde t_j$ the first term is asymptotic to $(x_j\mathcal M_j)^2/v_j$ by (a), and the second is $O(|x_j\mathcal M_j|)$ by Lemma~\ref{le:moment}(b).
+Their ratio is $O(|v_j/(x_j\mathcal M_j)|)\to0$.
+So $\mathcal V_j'(\tilde t_j)\sim(x_j\mathcal M_j)^2/v_j$, and with $\tilde t_j\to1$ this gives the second asymptotic.
+Since $\tilde t_j$ has a nonzero limit, $\hat x_{(j+1)}/\hat x_{(j)}=(x_{j+1}/x_j)(\tilde t_j/\tilde t_{j+1})\to q$.
+In the bilateral case $\hat w_{(j+1)}/\hat w_{(j)}\to q^2/b_\ell$, of modulus $a^2/|b_\ell|<a$.
+In the moment regimes $\hat w_{(j+1)}/\hat w_{(j)}\to b_\ell$ by Lemma~\ref{le:moment}(a), and $0<|b_\ell|\le a$.
+\end{proof}
+
+\subsection{Closure and the canonical products}\label{su:closure}
+
+\begin{proof}[Proof of Theorem~\ref{th:recip}]
+Let $j_0$ be as in Proposition~\ref{pr:zeros}.
+By Proposition~\ref{pr:zeros}(a),(b), the zeros of $F$ inside $\Gamma_{j_0}$ are finitely many, and for $k\ge j_0$ the zero $z_k$ is the only one between $\Gamma_k$ and $\Gamma_{k+1}$.
+Inside $\Gamma_k$ there are $k-1-\ell-\iota$ zeros, so in the listing by nondecreasing modulus $z_k$ occupies the position $j=k-\ell-\iota$.
+This proves (a), with $j_1=j_0-\ell-\iota$ and $\hat x_j=\hat x_{(j+\ell+\iota)}$, and $|\hat x_{j+1}|<|\hat x_j|$ for $j\ge j_1$.
+
+(b) The function $\hat F$ is holomorphic at $0$, since $1/F$ is holomorphic there and its Taylor polynomial $\mathcal K$ of degree $\ell+1$ has been subtracted before division by $z^{\ell+2}$.
+Its other poles are the zeros of $F$, with the same orders, and at each of them $\hat F$ has the principal part of $1/(z^{\ell+2}F)$.
+At $z_j$ with $j\ge j_0$ this principal part is $\hat w_{(j)}/(1-\hat x_{(j)}z)$ by Proposition~\ref{pr:zeros}(c).
+
+We bound $\hat F$ on $\Gamma_j$.
+The term $\mathcal K(z)/z^{\ell+2}$ is $O(1/|z|)=O(|x_j|)$ there.
+By the proof of Proposition~\ref{pr:zeros}(b), $|\mathcal V_j|\ge c|v_j|$ or $|\mathcal V_j|\ge c|x_j\mathcal M_j|$ on $|t|=\varkappa$, with some $c>0$.
+Since $z^{\ell+2}F(z)=t^2\mathcal V_j(t)/x_j^2$,
+\[
+\sup_{\Gamma_j}|\hat F|=O(|x_j|)+O\Bigl(\frac{|x_j|^2}{|v_j|}\Bigr)\quad(|b_\ell|>a),\qquad
+\sup_{\Gamma_j}|\hat F|=O(|x_j|)+O\Bigl(\frac{|x_j|}{|\mathcal M_j|}\Bigr)\quad(|b_\ell|\le a).
+\]
+The sequence $|x_j|^2/|v_j|$ has successive ratios tending to $a^2/|b_\ell|<1$, and $|x_j/\mathcal M_j|$ has successive ratios tending to $a$ by Lemma~\ref{le:moment}(a).
+Hence $\sup_{\Gamma_j}|\hat F|\to0$.
+
+Let $z$ be a point that is not a pole of $\hat F$, let $\varsigma_j=\varkappa/|x_j|$ be the radius of $\Gamma_j$, and let $j$ be so large that $\varsigma_j>|z|$.
+By the residue theorem,
+\[
+\frac1{2\pi i}\int_{\Gamma_j}\frac{\hat F(\zeta)}{\zeta-z}\,d\zeta=\hat F(z)+\sum_w\operatorname{Res}_{\zeta=w}\frac{\hat F(\zeta)}{\zeta-z},
+\]
+the sum over the poles $w$ of $\hat F$ inside $\Gamma_j$.
+Let $\pi_w$ be the principal part of $\hat F$ at $w$, a rational function vanishing at infinity.
+Then $\hat F-\pi_w$ is holomorphic at $w$, so the residue at $w$ equals that of $\pi_w(\zeta)/(\zeta-z)$.
+This rational function is $O(|\zeta|^{-2})$ at infinity and has poles only at $w$ and $z$.
+So its residues add up to zero, and the residue at $w$ is $-\pi_w(z)$.
+The integral is at most $\varsigma_j\sup_{\Gamma_j}|\hat F|/(\varsigma_j-|z|)\to0$.
+Hence $\hat F(z)=\lim_j\sum_{w\text{ inside }\Gamma_j}\pi_w(z)$.
+For $j\ge j_0$ the poles between $\Gamma_{j_0}$ and $\Gamma_j$ contribute $\sum_{j_0\le k<j}\hat w_{(k)}/(1-\hat x_{(k)}z)$.
+By Proposition~\ref{pr:zeros}(d) the weights decay geometrically and $\hat x_{(k)}z\to0$, so this series converges normally on compact sets free of poles.
+Therefore
+\[
+\hat F(z)=\sum_{w\text{ inside }\Gamma_{j_0}}\pi_w(z)+\sum_{j\ge j_1}\frac{\hat w_j}{1-\hat x_jz},\qquad\hat w_j=\hat w_{(j+\ell+\iota)} .
+\]
+A pole $w=1/\xi$ inside $\Gamma_{j_0}$ of order $h$ has $\pi_w(z)=\sum_{e=1}^hc_e(1-\xi z)^{-e}$ with $c_h\ne0$.
+Since $(1-\xi z)^{-e}=\sum_k\binom{k+e-1}{e-1}\xi^kz^k$, its Taylor coefficients are $P_\xi(k)\xi^k$ with
+\[
+P_\xi(k)=\sum_{e=1}^hc_e\binom{k+e-1}{e-1},
+\]
+a polynomial of degree exactly $h-1$ in $k$, with leading coefficient $c_h/(h-1)!$.
+The tail nodes $\hat x_j$, $j\ge j_1$, are distinct, smaller in modulus than every head node, and have ratio limit $q$.
+The weights are nonzero and have ratio limit $\hat b$, with $0<|\hat b|<1$.
+Exchanging the summations near $0$ by absolute convergence, the Taylor coefficients of $\hat F$ have the form~\eqref{eq:moments}.
+The asymptotics of $\hat w_j$ are Proposition~\ref{pr:zeros}(d).
+
+(c) The product $\mathcal D(z)=\prod_i(1-x_iz)$ converges normally since $\sum_i|x_i|<\infty$.
+For $z$ off the poles,
+\[
+\mathcal B(z)=F(z)\mathcal D(z)=\sum_iw_i\prod_{p\ne i}(1-x_pz).
+\]
+On $|z|\le R$ the $i$-th term is at most $|w_i|\prod_p(1+|x_p|R)$, so the series converges normally on compact sets.
+Hence $\mathcal B$ is entire.
+At the pole $1/x_i$ only the $i$-th term survives, and $\mathcal B(1/x_i)=w_i\prod_{p\ne i}(1-x_p/x_i)\ne0$, since the nodes are distinct.
+So the zeros of $\mathcal B$ are exactly the zeros of $F$, with the same multiplicities.
+
+We show that $\mathcal B$ has order zero.
+By Lemma~\ref{le:nodes}(a),(c) there are $C\ge1$ and $\rho<1$ with $|x_p|\le C\rho^p$ for all $p$.
+Let $R\ge1$ and let $N_R$ be the least integer with $\rho^{N_R}\le1/(1+CR)$.
+Then
+\[
+\prod_p(1+|x_p|R)\le(1+CR)^{N_R}\exp\Bigl(\sum_{p>N_R}CR\rho^p\Bigr)\le(1+CR)^{N_R}\exp\Bigl(\frac\rho{1-\rho}\Bigr).
+\]
+Since $N_R=O(\log(2+R))$, we get $\log\max_{|z|\le R}|\mathcal B(z)|=O(\log^2(2+R))$.
+So $\mathcal B$ is an entire function of order zero.
+By Hadamard's factorization theorem it equals $\mathcal B(0)$ times the canonical product of genus zero over its zeros, with multiplicity.
+This product is $\prod_j(1-\hat x_jz)=\hat{\mathcal D}(z)$, which converges because $\sum_j|\hat x_j|<\infty$.
+Since $\mathcal B(0)=F(0)$, we obtain $\mathcal B=F(0)\hat{\mathcal D}$.
+\end{proof}
+
+Theorem~\ref{th:recip}(c) has two consequences that we use below.
+The entire functions $\mathcal B$ and $\mathcal D$ have no common zero.
+Off the zeros and poles of $F$,
+\begin{equation}\label{eq:Drecip}
+\mathcal D=\frac{\mathcal B}F=F(0)\hat{\mathcal D}\Bigl(\mathcal K+z^{\ell+2}\hat F\Bigr)=F(0)\Bigl(\mathcal K\hat{\mathcal D}+z^{\ell+2}\hat{\mathcal B}\Bigr),\qquad\hat{\mathcal B}=\hat F\hat{\mathcal D},
+\end{equation}
+and by continuation this identity of entire functions holds on $\C$.
+
+\input{g-recip-x}

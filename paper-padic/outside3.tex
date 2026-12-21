@@ -1,12 +1,14 @@
 \subsection{Finite determination and residue tables}\label{su:tables}
 
 Theorems~\ref{th:strict} and~\ref{th:zerofree} give closed formulas in two sectors.
-This subsection describes all \(\sigma\)-fixed profiles with \(s^2\ge|q|\), including those whose extracted root has a critical point, by non-effective tables of finite residue computations.
-The price is that each entry of a table is the limit of a decreasing sequence of finite sets, with no bound on when it stabilizes.
+This subsection proves that every \(\sigma\)-fixed profile is determined by finitely many of its coefficients, computes its radius of convergence from its coefficients, and defines finite residue tables that approximate the profiles with prescribed norm data.
+Section~\ref{se:rows} uses these tools to decide every table.
 
 A \emph{row} is a tuple \(\nu=(Q,\varrho,s,M,J,T)\) of positive rational powers of \(p\) with \(Q,\varrho,s<1\), \(s^2\ge Q\), \(1<T\le Q^{-d}\) and \(J\le M\).
 A \(\sigma\)-fixed profile \(f=1+\sum_{i\ge1}c_it^i\) has \emph{data} \(\nu\) if \(|q|=Q\), \(\|U-1\|=\varrho\), \(\|S-1\|=s\), \(\|f\|=M\), \(|f'(0)|=J\), and the Taylor series of \(f\) has radius of convergence \(T\).
 Put \(R=Q^d=|r|\).
+The condition \(s^2\ge Q\) only separates the rows from the range of Theorem~\ref{th:strict}.
+Every statement and proof below applies verbatim to six-coordinate data without that condition.
 
 \begin{theorem}\label{th:tables}
 Fix \(p\), \(d\) and \(\sigma\).
@@ -14,25 +16,14 @@ Fix \(p\), \(d\) and \(\sigma\).
 \item For every \(\sigma\)-fixed profile, the radius of convergence of \(f\) is the unique \(T\) in \((1,R^{-1}]\) with \(\max_{i\ge1}|c_i|(RT)^i=T^{1/d}\).
 It is a rational power of \(p\), the series diverges at every point of \(|t|=T\), and \(g(z)=f(z^d)\) has radius \(T^{1/d}\).
 \item For every row \(\nu\) there is an explicit \(n=n(\nu)\) such that a profile with data \(\nu\) is determined by its prefix \(y=(q,c_1,\ldots,c_n)\).
-Its coefficient field is the closure in \(\Cp\) of the ring \(\mathbb Q[y]\) of rational polynomials in \(y\).
-It is also the closure of the union of the finite extensions \(\Qp(\alpha)\), over the algebraic \(\alpha\) for which some element of \(\mathbb Q[y]\) is closer to \(\alpha\) than every other \(\Qp\)-conjugate of \(\alpha\), and these finite extensions form a directed family.
+Its coefficient field is the closed field generated over \(\Qp\) by the coordinates of \(y\).
 \item For every finite extension \(K'\subset\Cp\) of \(\Qp\) and every \(\ell\ge1\) there is a decreasing sequence of finite sets of balls of radius \(p^{-\ell}\) in \(K'^{n+1}\), each obtained by finitely many exact computations in \(K'\), whose eventual value \(\mathcal E_\ell(K',\nu)\) is the set of these balls that contain the prefix of a profile with data \(\nu\) and coefficients in \(K'\).
-A profile with data \(\nu\) exists over \(\Cp\) if and only if \(\mathcal E_1(K',\nu)\ne\emptyset\) for some finite \(K'\).
-In particular the valuations \(v(q)\) of the profiles with \(s^2\ge|q|\) are exactly the numbers \(-\log_pQ\) over the rows with some nonempty first entry.
-\item Pool, at each depth \(\ell\), the balls of \(\mathcal E_\ell(K',\nu)\) over all finite \(K'\), as balls in \(\Cp^{n+1}\).
-The nested sequences \(B_1\supset B_2\supset\cdots\) of pooled balls, with \(B_\ell\) of radius \(p^{-\ell}\), are in bijection with the profiles with data \(\nu\), the profile being the limit of the centers.
-Every pooled ball contains a pooled ball of the next depth.
-\item For finite \(K'\) and \(\ell_0\ge1\), the \emph{separated row} \((K',\nu,\ell_0)\) consists of the profiles with data \(\nu\), coefficient field exactly \(K'\), and \(\ell_0\) least with \(\operatorname{dist}(y,(K'_0)^{n+1})>p^{-\ell_0}\) for every proper subfield \(\Qp\subset K'_0\subsetneq K'\).
-Its number of elements is the supremum over \(\ell>\ell_0\) of the number of balls of radius \(p^{-\ell}\) that contain prefixes of its members, if this supremum is finite, and it has the cardinality of the continuum otherwise.
-\item A complete infinite subfield \(F\subset\Cp\) is the coefficient field of a profile with data \(\nu\) if and only if \(F\) contains a finite \(K'\) for which some separated row \((K',\nu,\ell_0)\) is unbounded.
-In that case there are continuum many profiles with data \(\nu\) and coefficient field exactly \(F\).
-\item The set of \(\sigma\)-fixed profiles of order \(d\) is countably infinite if every separated row is bounded, and has the cardinality of the continuum otherwise.
 \end{enumerate}
 \end{theorem}
 
-The sets in (3) and (5) are defined explicitly in the proof.
-Each fixed entry stabilizes, but the proof gives no way to recognize stabilization, and it does not decide whether any separated row is unbounded.
-Section~\ref{se:open} lists these questions.
+The sets in (3) are defined explicitly below.
+By Theorem~\ref{th:rows} and Corollary~\ref{co:countable}, every coefficient field is a finite extension of \(\Qp\), so a profile with data \(\nu\) exists over \(\Cp\) if and only if \(\mathcal E_1(K',\nu)\ne\emptyset\) for some finite \(K'\).
+By Theorem~\ref{th:rowdecide}, every row contains finitely many profiles, every set \(\mathcal E_\ell(K',\nu)\) is computable, and the stage at which the decreasing sequence in (3) reaches it can be recognized.
 
 \subsubsection*{The radius and the coefficient bounds}
 
@@ -104,33 +95,11 @@ For such \(y\) let \(f_y\) be the series with prefix \(y\) and tail the fixed po
 Then \(f_y(S_y)-qf_y\) has no terms of degree above \(n\), and \(\Psi_0(y)=f_y(1)-q\), since \(S_y(0)=1\) and \(f_y(0)=1\).
 So \(y\) is the prefix of a profile with data \(\nu\) if and only if it passes the prefix tests and \(\Psi(y)=0\).
 In particular the equation \(\Psi_0=0\) is the condition \(f(1)=q\) that ties the scale coordinate to the series.
-On a small closed polydisc around a point passing the tests, with center and radius in a finite extension \(K'\), the functions \(\Psi_i\) are analytic over \(K'\), that is, restricted power series in the scaled coordinates with coefficients in \(K'\).
 
 \begin{proof}[Proof of Theorem~\ref{th:tables}(2)]
-By Lemma~\ref{le:tail}, \(f\) is determined by \(y\), and its coefficients lie in every complete field containing \(y\).
+By Lemma~\ref{le:tail}, \(f\) is determined by \(y\), and its coefficients lie in every complete field containing \(\Qp\) and the coordinates of \(y\), since the contraction can be run there.
 Conversely the coordinates of \(y\) are coefficients of \(f\), and \(q=f(1)\).
 So the coefficient field is the closed field generated by \(y\) over \(\Qp\).
-The closure \(\mathcal R\) of \(\mathbb Q[y]\) is a ring containing \(\Qp\).
-Let \(u\in\mathcal R\), \(u\ne0\).
-Choose integers \(N>0\) and \(k\) with \(|u^Np^k|=1\).
-The residue of \(w=u^Np^k\) lies in \(\overline{\mathbb F}_p^\times\), so a power \(w^{N'}\) has residue \(1\), and \(w^{-N'}=\sum_i(1-w^{N'})^i\) lies in \(\mathcal R\).
-Hence \(u^{-1}=u^{N-1}p^kw^{N'-1}w^{-N'}\in\mathcal R\), so \(\mathcal R\) is a field, the closed field generated by \(y\).
-If \(\alpha\) is algebraic and some \(P(y)\in\mathbb Q[y]\) is closer to \(\alpha\) than every other \(\Qp\)-conjugate of \(\alpha\), then \(\alpha\) lies in the complete field \(\mathcal R\) by Krasner's lemma over \(\mathcal R\).
-Conversely every algebraic \(\alpha\in\mathcal R\) passes this test, because \(\mathbb Q[y]\) is dense in \(\mathcal R\).
-Given two such fields, a primitive element of their compositum lies in \(\mathcal R\) and passes the test, so the family is directed.
-Algebraic elements are dense in every complete subfield \(F\subset\Cp\) containing \(\Qp\).
-This follows from the theorem of Ax \cite[Theorem, p.~417]{Ax}.
-In characteristic zero it says that for a closed subgroup \(H\) of \(\operatorname{Gal}(\overline{\mathbb Q}_p/\Qp)\), acting on \(\Cp\) by continuity, the elements of \(\Cp\) fixed by \(H\) form the completion of the field of algebraic elements fixed by \(H\).
-Let \(E=F\cap\overline{\mathbb Q}_p\) and \(H=\operatorname{Gal}(\overline{\mathbb Q}_p/E)\), so that the algebraic fixed field of \(H\) is \(E\).
-We claim that \(H\) fixes \(F\) pointwise.
-Let \(x\in F\), \(\gamma\in H\) and \(\varepsilon>0\), and choose an algebraic \(\alpha\) with \(|x-\alpha|<\varepsilon\).
-The absolute value of the complete field \(F\) extends uniquely to \(F(\alpha)\), so every root \(\alpha'\) of the minimal polynomial \(m\) of \(\alpha\) over \(F\) satisfies \(|x-\alpha'|=|x-\alpha|\).
-The coefficients of \(m\) are algebraic and lie in \(F\), hence in \(E\).
-So \(\gamma(\alpha)\) is a root of \(m\), and \(|\gamma(x)-x|\le\max(|\gamma(x-\alpha)|,|\gamma(\alpha)-x|)<\varepsilon\).
-Hence \(\gamma(x)=x\).
-By Ax's theorem \(F\) lies in the completion \(\widehat E\), and \(\widehat E\subset F\) because \(F\) is closed.
-So \(F=\widehat E\).
-Applied to \(F=\mathcal R\), this shows that the union of the finite fields above is dense in \(\mathcal R\).
 \end{proof}
 
 \subsubsection*{The finite tables}
@@ -172,12 +141,11 @@ All these series satisfy \(|c_i|\le\widehat Ml^{-i}\), and their coordinates lie
 A diagonal subsequence converges coefficientwise, hence in the Gauss norm because of the uniform bound on the tails, and its scales converge.
 By Lemma~\ref{le:perturb} the limit has residual zero.
 The prefix tests and the coefficient bounds are closed conditions, so the limit is a profile with data \(\nu\), with coefficients in \(K'\) and prefix in \(B\).
-
-If a profile with data \(\nu\) exists over \(\Cp\), Lemma~\ref{le:descent} below gives one with coefficients in a finite extension, so some first entry is nonempty.
-The converse and the statement on valuations follow.
 \end{proof}
 
-\subsubsection*{Local graphs and descent}
+\subsubsection*{A lemma on local analytic graphs}
+
+The following standalone lemma, which does not depend on the classification of Section~\ref{se:rows}, concerns arbitrary analytic equations on a polydisc and an arbitrary subset of their common zeros.
 
 \begin{lemma}\label{le:graph}
 Let \(K'\) be a finite extension of \(\Qp\), let \(P\) be a closed polydisc in \(\Cp^{n+1}\) with center and radius in \(K'\), and let \(\Psi_0,\ldots,\Psi_n\) be analytic over \(K'\) on \(P\).
@@ -198,7 +166,7 @@ Fix \(\eta\in|K'^\times|\) so small that \(P_\eta\subset P\) and \(\gamma_0=\kap
 Then the derivative variation \(\chi_z(x)-\chi_z(x_0)\) stays strictly below the inverse-matrix bound \(\kappa^{-1}\) on all of \(P_\eta\).
 So \(\chi_z(x)\) is invertible for every \(x\in P_\eta\), with \(\|\chi_z(x)^{-1}\|=\kappa\), by the geometric series.
 Let \(\kappa_1\) be a Lipschitz constant of \(\chi\) on \(P_\eta\), and fix \(\delta\in|K'^\times|\) with \(\delta\le\eta\) and \(\kappa\kappa_1\delta\le\eta\).
-Algebraic elements are dense in \(F\) by the theorem of Ax, as shown in the proof of Theorem~\ref{th:tables}(2).
+Algebraic elements are dense in \(F\) by the theorem of Ax \cite[Theorem, p.~417]{Ax}, as recalled below.
 So there is a point \(c\) with coordinates algebraic and in \(F\) and \(\|c-x_0\|\le\delta\).
 Put \(K''=K'(c)\), or \(c=x_0\) and \(K''=K'\) if \(x_0\) is \(K'\)-rational.
 Let \(B_w\) be the closed ball of radius \(\delta\) about \(w(c)\), which contains \(w(x_0)\), and consider \(\Phi_w(z)=z-\chi_z(c)^{-1}\chi(z,w)\) on the ball \(\|z-z(c)\|\le\eta\).
@@ -230,78 +198,11 @@ This applies to \(g=\Psi_i\in I\).
 For \(r_0=0\) the same argument uses \(\partial g/\partial w_i\in I\) directly.
 \end{proof}
 
-\begin{lemma}\label{le:descent}
-Let \(y_0\) be the prefix of a profile with data \(\nu\) and coefficient field \(F\).
-Then \(y_0\) is a limit of prefixes of profiles with data \(\nu\) whose coefficients lie in finite subextensions of \(F\).
-If \(F\) is infinite, there are a finite \(K'''\subset F\) and \(\ell_0\) for which the separated row \((K''',\nu,\ell_0)\) contains a set of profiles of the cardinality of the continuum.
-\end{lemma}
-
-\begin{proof}
-By density of algebraic elements in \(F\), choose a polydisc \(P\) about \(y_0\) with center and radius in a finite \(K'\subset F\), so small that the prefix tests are constant on \(P\) and the \(\Psi_i\) are analytic over \(K'\) there.
-Apply Lemma~\ref{le:graph} with \(X=\{y_0\}\).
-If \(r_0=n+1\), then \(y_0\) has coordinates in a finite \(K''\subset F\).
-Otherwise, choose the free coordinates in finite subextensions of \(F\) close to \(w(y_0)\); the corresponding points of \(\Gamma\) have coordinates in finite subextensions of \(F\) and are prefixes of profiles with data \(\nu\).
-If \(F\) is infinite, then \(r_0<n+1\).
-By density of algebraic elements in \(F\), choose a point \(w'\in B_w\) with algebraic coordinates in \(F\), and a finite \(K'''\subset F\) containing \(K''\) and the coordinates of \(w'\).
-The finitely many proper subfields of \(K'''\) containing \(\Qp\) are proper \(\Qp\)-subspaces, hence closed with empty interior in \(K'''\).
-So we may perturb the first coordinate of \(w'\) inside \(K'''\) and inside the ball \(B_w\) to a primitive element of \(K'''\).
-Call the resulting point \(w_c\).
-By Krasner's lemma, every element of \(K'''\) close enough to that coordinate also generates \(K'''\).
-So on a small ball of free coordinates in \(K'''\) about \(w_c\), the points of \(\Gamma\) are prefixes of profiles with coefficient field exactly \(K'''\), and after shrinking, all with the same separation index \(\ell_0\), because the separation condition is open and closed.
-A ball in \(K'''\) has the cardinality of the continuum.
-\end{proof}
-
-\subsubsection*{Counting}
-
-\begin{proof}[Proof of Theorem~\ref{th:tables}(4)]
-If \(f\) is a profile with data \(\nu\) and prefix \(y\), Lemma~\ref{le:descent} shows that the ball of radius \(p^{-\ell}\) about \(y\) is pooled for every \(\ell\), which gives a nested sequence converging to \(y\).
-Conversely the centers of a nested sequence converge to some \(y\), and each \(B_\ell\) contains the prefix \(y_\ell\) of a profile, so \(y_\ell\to y\).
-The prefix tests are closed, and \(\Psi\) is continuous by the uniform contraction of Lemma~\ref{le:tail}, so \(y\) passes the tests and \(\Psi(y)=0\).
-Distinct sequences differ at some depth, where their balls are disjoint, so their limits differ.
-A pooled ball contains a profile prefix, and the ball of the next depth about that prefix is pooled.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{th:tables}(5)]
-For \(\ell>\ell_0\), the separation conditions defining the row are constant on balls of radius \(p^{-\ell}\), so the balls containing prefixes of members are those of \(\mathcal E_\ell(K',\nu)\) that pass them.
-Distinct members separate at some depth, so the number of members is the supremum of the numbers of balls, when this supremum is finite.
-
-Suppose the supremum is infinite, so the row has infinitely many members.
-Their prefixes lie in a compact box of \(K'^{n+1}\), so one closed polydisc \(P\) with center and radius in \(K'\), on which the prefix tests and the separation conditions are constant and the \(\Psi_i\) are analytic over \(K'\), contains infinitely many of them.
-The ring of functions analytic over \(K'\) on \(P\) is, in scaled coordinates, the Tate algebra \(K'\langle X_1,\ldots,X_{n+1}\rangle\), and it is Noetherian \cite{Tate}, \cite[Theorem~1.1.5(1)]{Conrad}.
-For finite \(K'\) this has a short proof.
-With \(\varpi_{K'}\) a uniformizer, the ring \(\mathcal O_{K'}\langle X_1,\ldots,X_{n+1}\rangle\) is the \(\varpi_{K'}\)-adic completion of the Noetherian ring \(\mathcal O_{K'}[X_1,\ldots,X_{n+1}]\), hence Noetherian.
-Inverting \(\varpi_{K'}\) gives \(K'\langle X_1,\ldots,X_{n+1}\rangle\), and a localization of a Noetherian ring is Noetherian.
-Among the infinite subsets of these prefixes choose one, \(X\), whose vanishing ideal \(I\) is maximal.
-If \(x\in X\) has gradient rank \(n+1\) for \(I\), the maximal ideal \(\mathbf p_x\) of functions vanishing at \(x\) is a minimal prime over \(I\).
-Indeed \(\mathbf p_x\) is generated by the coordinate functions centered at \(x\), the elements of \(I\) with independent gradients generate \(\mathbf p_x\) modulo its square, and by Nakayama's lemma they generate the maximal ideal of the localization at \(\mathbf p_x\); so every prime between \(I\) and \(\mathbf p_x\) equals \(\mathbf p_x\).
-A Noetherian ring has finitely many minimal primes over \(I\), so only finitely many points of \(X\) have rank \(n+1\).
-Removing them leaves an infinite subset with the same vanishing ideal, by maximality, on which the maximal rank is at most \(n\).
-Lemma~\ref{le:graph} at a point \(x_1\) of maximal rank, with \(K''=K'\), gives a graph over \(K'\) with at least one free coordinate, consisting of prefixes of profiles with data \(\nu\).
-Its points with free coordinates in \(K'\) near \(w(x_1)\) have coefficients in \(K'\), field exactly \(K'\) and separation index \(\ell_0\), since these conditions are open and closed.
-There are continuum many of them, and \(\Cp^{n+1}\) has the cardinality of the continuum.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{th:tables}(6) and (7)]
-If a profile has infinite coefficient field \(F\), Lemma~\ref{le:descent} gives a finite \(K'''\subset F\) with an unbounded separated row.
-
-Conversely, let \(K'\subset F\) with \((K',\nu,\ell_0)\) unbounded.
-The proof of (5) gives a graph \(\Gamma\) over \(K'\) with a free ball \(B_w\) with center and radius in \(K'\).
-Keep all free coordinates but the first fixed in \(K'\), and let the first range over \(B'=B_{w,1}\cap F\), a nonempty open subset of \(F\).
-For such a point the coordinates lie in the closed field generated by \(K'\) and the first free coordinate \(w_1\), which is contained in \(F\), and the coefficient field contains \(w_1\).
-So it suffices to find continuum many \(w_1\in B'\) whose closed field \(\overline{\Qp(w_1)}\) is \(F\).
-The finite extensions of \(\Qp\) in \(\Cp\) are countable, because each is generated by an element algebraic over \(\mathbb Q\).
-Indeed, approximate the minimal polynomial of a primitive element \(\alpha\) by a polynomial of the same degree with rational coefficients.
-By continuity of roots it has a root \(\alpha'\) closer to \(\alpha\) than every other \(\Qp\)-conjugate of \(\alpha\), so \(\Qp(\alpha)\subseteq\Qp(\alpha')\) by Krasner's lemma, and the degrees force equality.
-Enumerate the finite subextensions of \(\Qp\) in \(F\) and take successive composita \(K'_1\subset K'_2\subset\cdots\).
-Their union is the algebraic part \(F_{\rm alg}=F\cap\overline{\mathbb Q}_p\), which is dense in \(F\) by Ax's theorem, as shown in the proof of Theorem~\ref{th:tables}(2).
-Let \(O_m\) be the union, over algebraic \(\alpha\in F\) with \(\Qp(\alpha)\supseteq K'_m\), of the balls in \(F\) about \(\alpha\) of radius less than the distance from \(\alpha\) to its other conjugates.
-By Krasner's lemma every element of \(O_m\) generates a closed field containing \(K'_m\).
-Each \(O_m\) is open, and it is dense: approximate a point of \(F\) by an algebraic \(\beta\in F\), and then \(\beta\) by a primitive element of the finite field \(\Qp(\beta)K'_m\subset F\), which exists in every neighborhood because the finitely many proper subfields are closed with empty interior.
-By Baire's theorem in the complete space \(F\), choosing at each step two disjoint closed balls inside \(B'\cap O_1\cap\cdots\cap O_m\) with radii tending to zero produces continuum many limits in \(B'\cap\bigcap_mO_m\).
-Each such \(w_1\) generates a closed field containing every \(K'_m\), hence equal to \(F\).
-After shrinking \(B'\) the prefix tests hold, so these are continuum many profiles with data \(\nu\) and coefficient field exactly \(F\).
-
-For (7), the rows \(\nu\) are countable, and so are the finite extensions of \(\Qp\) in \(\Cp\), as shown above.
-If every separated row is bounded, every profile with \(s^2\ge|q|\) has a finite coefficient field by (6) and lies in one of countably many finite separated rows, and Theorem~\ref{th:strict} gives finitely many profiles with \(s^2<|q|\). So there are countably many profiles, and there are infinitely many by Corollary~\ref{co:infinite}.
-Otherwise some row has continuum many members, and there are at most continuum many profiles in all.
-\end{proof}
+The density of the algebraic elements used in the proof is the following standard consequence of Ax's theorem.
+For a complete subfield \(F\subset\mathbb C_p\) containing \(\mathbb Q_p\), put \(E=F\cap\overline{\mathbb Q}_p\) and \(H=\mathrm{Gal}(\overline{\mathbb Q}_p/E)\).
+For \(x\in F\) and \(\epsilon>0\), choose algebraic \(b\) with \(|x-b|<\epsilon\).
+Every root of the minimal polynomial of \(b\) over \(F\) lies at distance \(|x-b|\) from \(x\), by uniqueness of the extended absolute value over \(F\).
+Its coefficients lie in \(E\) because they are algebraic and in \(F\).
+Hence \(|\tau(x)-x|<\epsilon\) for all \(\tau\in H\).
+Thus \(F\) is fixed pointwise by \(H\), and Ax's fixed-field theorem \cite[Theorem, p.~417]{Ax} identifies its fixed field in \(\mathbb C_p\) with the completion of \(E\).
+Since \(F\) is closed, \(F\) is that completion; in particular \(E\) is dense in \(F\).

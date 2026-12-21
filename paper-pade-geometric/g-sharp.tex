@@ -1,0 +1,91 @@
+\section{Entire summands}\label{se:sharp}
+
+This section proves Theorem~\ref{th:sharp}(a), the whole-diagonal counterexample.
+Part~(b), the growth theorem for subsequences, is proved in Appendix~\ref{se:appentire}.
+The construction freezes, one stage at a time, a finite Taylor jet of $F+E$ that agrees with a rational function having a pole at $-1$.
+The jets are frozen by polynomial additions that are small on growing disks, so that their sum converges to an entire function.
+Such finite-jet constructions of spurious poles are classical, see~\cite{Lubinsky18}.
+The point here is that every pole and every principal part of $F$ is kept, and that the bad entries have full degrees and exact contact.
+
+For a polynomial $f(z)=\sum_ic_iz^i$ and $\varrho>0$ put $\|f\|_\varrho=\sum_i|c_i|\varrho^i$, so that $\max_{|z|\le\varrho}|f(z)|\le\|f\|_\varrho$.
+For a function $g$ holomorphic at $0$ let $T_Ng$ be its Taylor polynomial of degree $N$.
+Let $F$ be as in Theorem~\ref{th:sharp}, with nodes $x_i=2^{1-i}$, so that its poles are the points $2^{i-1}$.
+For $k\ge1$ let $F_k=\sum_{i\le k}x_i/(1-x_iz)$ and $V_k=F-F_k$, which is holomorphic in $|z|<2^k$.
+Put $z_0=-1$.
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}(a)]
+We construct polynomials $L_0=0,L_1,L_2,\dots$ and integers $0=\sigma_0<\sigma_1<\sigma_2<\cdots$ such that, for $k\ge1$, the polynomial $L_k-L_{k-1}$ has no terms of degree at most $\sigma_{k-1}$, $\|L_k-L_{k-1}\|_k<2^{-k}$, and the following holds with $\sigma_k=2N_k+1$.
+There is a coprime pair $(P_k,Q_k)$ with $\deg P_k=\deg Q_k=N_k$, $Q_k(0)=1$ and $Q_k(z_0)=0$, such that
+\begin{equation}\label{eq:frozen}
+F+L_k-\frac{P_k}{Q_k}=\eta_kz^{2N_k+1}+O(z^{2N_k+2}),\qquad\eta_k\ne0 .
+\end{equation}
+
+\emph{Stage $k$.}
+Let $L=L_{k-1}$ and $\sigma=\sigma_{k-1}$ be given.
+Fix $R_k$ with $k<R_k<2^k$ and put $M_k=\max_{|z|=R_k}|V_k|$.
+Choose an integer $N$ so large that $J=N-k-1$ satisfies $J>\max(\sigma,\deg L)$ and
+\[
+M_k\frac{(k/R_k)^{J+1}}{1-k/R_k}\le\frac{2^{-k}}4 .
+\]
+Then choose $\varepsilon\ne0$ with $|\varepsilon|\sum_{i=J+1}^{2N+1}k^i\le2^{-k}/4$, and put
+\[
+R^{(0)}=F_k+L+T_JV_k+\frac{\varepsilon z^{J+1}}{1-z/z_0} .
+\]
+We have $R^{(0)}-F-L=T_JV_k-V_k+\varepsilon z^{J+1}/(1-z/z_0)=O(z^{J+1})$.
+By Cauchy's estimate the coefficients of $V_k$ satisfy $|[z^i]V_k|\le M_kR_k^{-i}$.
+The coefficients of $\varepsilon z^{J+1}/(1-z/z_0)$ have modulus $|\varepsilon|$, since $|z_0|=1$.
+Hence
+\[
+\bigl\|T_{2N+1}\bigl(R^{(0)}-F-L\bigr)\bigr\|_k\le M_k\sum_{i>J}\Bigl(\frac k{R_k}\Bigr)^i+|\varepsilon|\sum_{i=J+1}^{2N+1}k^i\le\frac{2^{-k}}2 .
+\]
+
+Put $Q^{(0)}(z)=(1-z/z_0)\prod_{i\le k}(1-x_iz)$, of degree $k+1$, and $P^{(0)}=Q^{(0)}R^{(0)}$.
+The products of $Q^{(0)}$ with $F_k$, $L$, $T_JV_k$ and $\varepsilon z^{J+1}/(1-z/z_0)$ are polynomials of degrees at most $k$, $\deg L+k+1<N$, $J+k+1=N$ and $J+1+k=N$.
+So $P^{(0)}$ is a polynomial of degree at most $N$.
+At each zero $1/x_i$, $i\le k$, of $Q^{(0)}$ the function $R^{(0)}$ has the pole of $F_k$, with nonzero residue, because the other three summands are holomorphic there.
+At $z_0$ it has the pole of the last summand, with nonzero residue, because $F_k$ has its poles at positive points.
+So $R^{(0)}$ has $k+1$ simple poles, and $P^{(0)}$ and $Q^{(0)}$ are coprime.
+
+If $\deg P^{(0)}<N$, put $P=P^{(0)}+\tau z^N$ with $\tau\ne0$, avoiding the finitely many values for which $P$ vanishes at a zero of $Q^{(0)}$.
+If $\deg P^{(0)}=N$, put $P=P^{(0)}$.
+Then put $Q=Q^{(0)}(1+\delta z^J)$ with $\delta\ne0$, avoiding the values $\delta=-w^{-J}$ for the nonzero zeros $w$ of $P$ and for $w=z_0$.
+Then $\deg P=\deg Q=N$, $Q(0)=1$, $Q(z_0)=0$, and $P,Q$ are coprime.
+The changes from $(P^{(0)},Q^{(0)})$ to $(P,Q)$ alter the Taylor coefficients of the quotient only in degrees at least $J>\sigma$.
+The Taylor coefficients of $P/Q$ up to degree $2N+1$ are polynomials in $\tau$, $\delta$ and the coefficients of $P^{(0)}$ and $Q^{(0)}$, since $Q(0)=1$.
+So we may choose $\tau$ and $\delta$ so small that $\|T_{2N+1}(P/Q-R^{(0)})\|_k\le2^{-k}/4$.
+Finally choose $\eta\ne0$ with $|\eta|k^{2N+1}<2^{-k}/4$ and put
+\[
+L_k=L+T_{2N+1}\Bigl(\frac PQ-F-L\Bigr)+\eta z^{2N+1},\qquad(P_k,Q_k)=(P,Q),\quad N_k=N,\quad\eta_k=\eta .
+\]
+The increment $L_k-L$ has no terms of degree at most $\sigma$, because $P/Q-F-L=O(z^J)$ and $J>\sigma$.
+Its norm is less than $2^{-k}/2+2^{-k}/4+2^{-k}/4=2^{-k}$.
+By construction $F+L_k-P/Q=\eta z^{2N+1}+O(z^{2N+2})$, which is~\eqref{eq:frozen}.
+Also $\sigma_k=2N+1>J>\sigma_{k-1}$.
+
+\emph{The limit.}
+Let $\varrho>0$.
+For $k\ge\varrho$ we have $\max_{|z|\le\varrho}|L_k-L_{k-1}|\le\|L_k-L_{k-1}\|_k<2^{-k}$.
+So $L_k$ converges uniformly on compact sets to an entire function $E$.
+For $k'>k$ the increment $L_{k'}-L_{k'-1}$ has no terms of degree at most $\sigma_{k'-1}\ge\sigma_k$.
+Hence $E-L_k=O(z^{2N_k+2})$, and~\eqref{eq:frozen} holds with $E$ in place of $L_k$.
+Multiplying by $Q_k$, which has $Q_k(0)=1$, gives $Q_k(F+E)-P_k=\eta_kz^{2N_k+1}+O(z^{2N_k+2})$.
+So $(P_k,Q_k)$ is a normalized pair of type $[N_k/N_k]$ for $F+E$ with contact of exact order $2N_k+1$.
+By the cross multiplication in the proof of Proposition~\ref{pr:glue}, every normalized pair of this type defines the same quotient, and since $(P_k,Q_k)$ is coprime with full degrees, it is the normalized pair.
+Its quotient has a pole at $z_0=-1$, because $Q_k(z_0)=0$ and $P_k(z_0)\ne0$.
+
+The function $E$ is entire, so $F+E$ has the poles and principal parts of $F$, and it is holomorphic at $-1$.
+Along the infinitely many indices $N_k$ the diagonal takes the value $\infty$ at $-1$, while $(F+E)(-1)$ is finite.
+So the diagonal does not converge at $-1$ in the chordal metric.
+\end{proof}
+
+Theorem~\ref{th:sharp}(a) and the growth theorem of Theorem~\ref{th:sharp}(b) together mark the boundary of the hypothesis that $F$ is the sum of its principal parts.
+Part~(a) shows that the whole diagonal can fail once an entire summand is allowed.
+Part~(b) shows that subsequences survive unless the summand grows very fast.
+Its proof, the proof of Corollary~\ref{co:entire-finite-order} and the further results on entire summands with the principal parts of $F$ prescribed are given in Appendix~\ref{se:appentire}.
+The proof of part~(b) first reduces the existence of a convergent subsequence to the avoidance of fixed compact sets by the poles of the reduced approximants (Proposition~\ref{pr:compact-avoidance}).
+It then compares the errors of the diagonal pairs across a geometric sequence of radii (Lemma~\ref{le:annular-comparison} and Proposition~\ref{pr:entire-multiscale}).
+The appendix also proves that the whole diagonal converges for nonconstant polynomial summands $L$ with $F(0)+L(0)\ne0$ (Proposition~\ref{pr:polyadd}).
+A dense $G_\delta$ set of summands gives a convergent subsequence while the bad indices have upper density one (Propositions~\ref{pr:category} and~\ref{pr:badblocks}).
+Entire summands whose positive Taylor support $d_j$ satisfies $\liminf_{j\to\infty}d_{j+1}/d_j>2$ give a convergent subsequence with no growth condition (Proposition~\ref{pr:entire-support-gaps}).
+If the diagonal Hankel determinants are eventually nonzero, the normalized denominators cannot alternate between two fixed regular sites at every sufficiently late index (Proposition~\ref{pr:twosite}).
+The necessity of condition~\eqref{eq:C} in the critical regime is shown in Subsection~\ref{su:alternating}.

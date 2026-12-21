@@ -1,0 +1,220 @@
+\section{The exact geometric grid}\label{se:model}
+
+On the exact grid $x_i=q^{i-1}$, $w_i=b^{i-1}$ everything can be computed.
+This section proves Theorem~\ref{th:main} for this grid in a form that is then transferred to general data.
+The key identity is a finite version of~\eqref{eq:connection}, which writes the scaled denominator near the slot $j$ as a sum whose $l$-th term carries the explicit factor $N_l$.
+At the center the first surviving finite term is $-B_{r,j}L_d$.
+The difference between the finite and infinite center series after their respective normalizations is $O(a^r)$.
+
+\subsection{The finite model and its limit}\label{su:finitemodel}
+
+Recall that the moments of the exact grid at shift $n$ are $1/(1-cq^k)$ with $c=bq^n$.
+The notation $\mathcal P_r(u)=p(x_ru)/p(0)$ is used for general data, and $\mathcal P_r^\circ(u)=p^\circ(q^{r-1}u)/p^\circ(0)$ for the exact grid.
+
+\begin{lemma}[The finite model]\label{le:model}
+For every $r\ge1$ and $n\ge0$ the Hankel determinants of the exact grid are nonzero, $p^\circ$ exists, $p^\circ(0)\ne0$, and
+\begin{equation}\label{eq:model}
+\mathcal P_r^\circ(u)=\sum_{k=0}^rA_{r,k}(c)\,u^k,\qquad
+A_{r,k}(c)=\frac{(-1)^kq^{k(k-1)/2}}{(q;q)_k(c;q)_k}\,(q^{r-k+1};q)_k\,(cq^r;q)_k.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The determinants are nonzero by~\eqref{eq:cauchy}, so $p^\circ$ exists by Lemma~\ref{le:hankel}, and $p^\circ(0)\ne0$ by Lemma~\ref{le:hankel}(b) at shift $n+1$.
+Write $p^\circ(t)/p^\circ(0)=\sum_kA_kt^k$ and $\mathcal S(v)=\sum_kA_k/(1-vq^k)=\mathcal N(v)/\prod_{k\le r}(1-vq^k)$ with a polynomial $\mathcal N$ of degree at most $r$.
+Since $\mathcal S(cq^i)=\Lambda^\circ(X^ip^\circ)/p^\circ(0)=0$ for $i<r$, we get $\mathcal N(v)=K\prod_{i<r}(v-cq^i)$ for a constant $K$.
+Taking the residue at $v=q^{-k}$ gives $A_k=K\,q^{-kr}(cq^k;q)_r(-1)^kq^{k(k+1)/2}/((q;q)_k(q;q)_{r-k})$, and $A_0=1$ fixes $K$.
+With $(cq^k;q)_r/(c;q)_r=(cq^r;q)_k/(c;q)_k$ and $(q;q)_r/(q;q)_{r-k}=(q^{r-k+1};q)_k$, the coefficient $A_kq^{(r-1)k}$ is $A_{r,k}(c)$.
+\end{proof}
+
+In the notation of basic hypergeometric series $\mathcal P_r^\circ(u)={}_2\phi_1(q^{-r},cq^r;c;q,q^ru)$.
+So $p^\circ$ is a little $q$-Jacobi polynomial; the usual orthogonality for the little $q$-Jacobi specialization holds for positive real parameters, and the coefficient formula extends to the complex parameters here.
+The limit $\mathcal P_r^\circ\to E_c$ for fixed positive real parameters is~\cite[Proposition~A.1]{KoornwinderSwarttouw}, with their parameters $c/q$ and $1$.
+We need the limit with a rate, uniformly in $c$.
+
+\begin{lemma}\label{le:modelEc}
+For every $U>0$ there is $C_U$ with $|\mathcal P_r^\circ(u)-E_c(u)|\le C_Ua^r$ for $|u|\le U$, $|c|\le|b|$ and $r\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $k\le r$ the coefficient $A_{r,k}(c)$ is the coefficient of $E_c$ times $(q^{r-k+1};q)_k(cq^r;q)_k$.
+By~\eqref{eq:prodineq} this factor differs from one by at most $C(a^{r-k+1}+a^r)$.
+For $k>r$ the coefficient of $E_c$ is missing, and we bound the missing multiplier $1$ by $a^{r-k}$.
+The coefficients of $E_c$ are at most $Ca^{k(k-1)/2}$, so
+$|\mathcal P_r^\circ(u)-E_c(u)|\le Ca^r\sum_{k\ge0}(U/a)^ka^{k(k-1)/2}$.
+\end{proof}
+
+\begin{lemma}[A finite connection formula]\label{le:finiteconn}
+For $r\ge1$, $n\ge0$ and $u\in\C$,
+\begin{equation}\label{eq:finiteconn}
+(c;q)_r\,\mathcal P_r^\circ(u)=\sum_{l=0}^r\chi_l(c)\,\frac{(q;q)_r}{(q;q)_{r-l}}\,(uq^l;q)_r .
+\end{equation}
+Moreover, with $t=q^{r-1}u$,
+\begin{equation}\label{eq:Ptopi}
+\frac{\mathcal P_r^\circ(u)}{(u;q)_r}=\frac{(cq^r;q)_r}{(c;q)_r}\cdot\frac{p^\circ(t)}{\pi_r^\circ(t)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:model} the coefficient of $(-u)^kq^{k(k-1)/2}$ in $(c;q)_r\mathcal P_r^\circ(u)$ is
+\[
+\frac{(c;q)_r(cq^r;q)_k}{(c;q)_k}\cdot\frac{(q^{r-k+1};q)_k}{(q;q)_k}=\genfrac{[}{]}{0pt}{}{r}{k}_q(cq^k;q)_r ,
+\]
+since $(c;q)_r(cq^r;q)_k=(c;q)_{r+k}=(c;q)_k(cq^k;q)_r$.
+Expand $(cq^k;q)_r$ by~\eqref{eq:qbinom} and sum over $k$ first, using~\eqref{eq:qbinom} again with $x=uq^l$:
+\[
+\begin{split}
+(c;q)_r\mathcal P_r^\circ(u)&=\sum_{l=0}^r\genfrac{[}{]}{0pt}{}{r}{l}_q(-c)^lq^{l(l-1)/2}\sum_{k=0}^r\genfrac{[}{]}{0pt}{}{r}{k}_q(-uq^l)^kq^{k(k-1)/2}\\
+&=\sum_{l=0}^r\genfrac{[}{]}{0pt}{}{r}{l}_q(-c)^lq^{l(l-1)/2}(uq^l;q)_r ,
+\end{split}
+\]
+which is~\eqref{eq:finiteconn}.
+For~\eqref{eq:Ptopi}, note that $1-t/x_i^\circ=1-uq^{r-i}$, so $(u;q)_r=\pi_r^\circ(t)/\prod_{i\le r}(-x_i^\circ)$ and $\prod_{i\le r}(-x_i^\circ)=(-1)^rq^{r(r-1)/2}$.
+The leading coefficient of $\mathcal P_r^\circ$ is $q^{r(r-1)}/p^\circ(0)$, since $p^\circ$ is monic, and by~\eqref{eq:model} it equals $A_{r,r}(c)=(-1)^rq^{r(r-1)/2}(cq^r;q)_r/(c;q)_r$.
+Hence $\prod_{i\le r}(-x_i^\circ)/p^\circ(0)=(cq^r;q)_r/(c;q)_r$, which gives~\eqref{eq:Ptopi}.
+\end{proof}
+
+\subsection{The displacement on the exact grid}\label{su:modeldisp}
+
+Fix a slot $1\le j\le r$ and put $d=r-j$ and $v=q^du$, so that $t=q^{r-1}u=x_j^\circ v$.
+Dividing~\eqref{eq:finiteconn} by $(u;q)_r$ and using $(uq^l;q)_r/(u;q)_r=(uq^r;q)_l/(u;q)_l$, $uq^r=vq^j$ and $u=vq^{-d}$, we obtain
+\begin{equation}\label{eq:Sr}
+\mathcal S_r(v):=\frac{(1-v)(c;q)_r\mathcal P_r^\circ(q^{-d}v)}{(q^{-d}v;q)_r}=(1-v)\sum_{l=0}^r\frac{\chi_l(c)N_l(v)}{(vq^{-d};q)_l},\qquad
+N_l(v)=\frac{(q;q)_r}{(q;q)_{r-l}}(vq^j;q)_l .
+\end{equation}
+In the same way~\eqref{eq:quotient} gives
+\begin{equation}\label{eq:S}
+\mathcal S(v):=\frac{(1-v)(c;q)_\infty E_c(q^{-d}v)}{E_0(q^{-d}v)}=(1-v)\sum_{l\ge0}\frac{\chi_l(c)}{(vq^{-d};q)_l}.
+\end{equation}
+The factor $1-v$ removes the zero of the denominators at the lattice point $v=1$.
+
+Fix $\eta$ with $0<\eta\le1/4$, $(1+\eta)a<1$ and $a<1-\eta$, and let $\overline B=\{|v-1|\le\eta\}$.
+Constants in this subsection depend on $q$, $b$ and $\eta$ only.
+
+\begin{lemma}\label{le:regular}
+For $l\ge1$ and $d\ge0$ the function $(1-v)/(vq^{-d};q)_l$ is holomorphic on a neighborhood of $\overline B$ and bounded there by $C_\eta a^d$.
+For $1\le l\le r$, $|N_l(v)|\le C$ and $|N_l(v)-1|\le C(a^{r-l+1}+a^j)$ on $\overline B$.
+The functions $(q^{-d}v;q)_r/(1-v)$, for $d<r$, and $E_0(q^{-d}v)/(1-v)$ have no zero on $\overline B$.
+\end{lemma}
+
+\begin{proof}
+The factors of $(vq^{-d};q)_l$ are $1-vq^e$ with $e=h-d$, $0\le h<l$.
+For $e=-m<0$ and $v\in\overline B$ we have $|vq^{-m}|\ge(1-\eta)a^{-m}>1$ and $|1-vq^{-m}|\ge|vq^{-m}|\bigl(1-a^m/(1-\eta)\bigr)$.
+The factor with $h=0$ is present when $d\ge1$ and contributes $|vq^{-d}|\ge(1-\eta)a^{-d}$, and the other factors $|vq^{-m}|$ are at least one.
+For $e>0$ we have $|1-vq^e|\ge1-(1+\eta)a^e$.
+The factor with $e=0$ is $1-v$, present when $l>d$, and it cancels the numerator.
+Hence on $\overline B$
+\[
+\Bigl|\frac{1-v}{(vq^{-d};q)_l}\Bigr|\le\frac{\max(1,\eta)\,a^d}{(1-\eta)\bigl(a/(1-\eta);a\bigr)_\infty\bigl((1+\eta)a;a\bigr)_\infty}=C_\eta a^d .
+\]
+The same factor bounds show the last assertion.
+For $N_l$, \eqref{eq:prodineq} gives $|(q;q)_r/(q;q)_{r-l}-1|\le Ca^{r-l+1}$ and $|(vq^j;q)_l-1|\le Ca^j$, and both factors are bounded.
+\end{proof}
+
+We use the following elementary device twice.
+
+\begin{lemma}[Zeros on a chord]\label{le:chord}
+Let $f,g$ be holomorphic on a neighborhood of $\overline B_{1/2}=\{|v-1|\le\eta/2\}$ with $|f'-\sigma|\le1/4$ and $|g'-\sigma|\le1/4$ there for some $\sigma\in\{1,-1\}$, and with $|f''|\le C''$ there.
+Let $f(z_f)=0=g(z_g)$ with $|z_f-1|,|z_g-1|\le\eta/4$, and put $I(f,z)=\int_0^1f'(z+\tau(1-z))\,d\tau$.
+Then $|I(f,z_f)|\ge3/4$, $1-z_f=f(1)/I(f,z_f)$,
+\[
+|z_f-z_g|\le\tfrac43\sup_{\overline B_{1/2}}|f-g|,\qquad
+|I(f,z_f)-I(g,z_g)|\le\sup_{\overline B_{1/2}}|f'-g'|+C''|z_f-z_g| .
+\]
+The same holds with the roles of $f$ and $g$ exchanged if $|g''|\le C''$.
+\end{lemma}
+
+\begin{proof}
+All chords between points of $\{|v-1|\le\eta/4\}$ lie in that disk.
+The average of $f'$ over a chord lies within $1/4$ of $\sigma$, so it has modulus at least $3/4$.
+Integrating $f'$ along the chord from $z_f$ to $1$ gives $f(1)=(1-z_f)I(f,z_f)$.
+Integrating along the chord from $z_f$ to $z_g$ gives $|f(z_g)|\ge\frac34|z_g-z_f|$, and $|f(z_g)|=|f(z_g)-g(z_g)|$.
+Finally $|I(f,z_f)-I(f,z_g)|\le C''|z_f-z_g|$ and $|I(f,z_g)-I(g,z_g)|\le\sup|f'-g'|$.
+\end{proof}
+
+\begin{proposition}[The exact grid]\label{pr:modeldisp}
+There are $M_0$ and $C$ such that for all $r\ge1$, $n\ge0$ and $1\le j\le r$ with $d+n\ge M_0$ the following hold.
+\begin{enumerate}
+\item[(a)] On $\overline B$, $|\mathcal S-(1-v)|+|\mathcal S_r-(1-v)|\le Ca^{d+n}$ and $|\mathcal S_r-\mathcal S|\le Ca^r$.
+On $\overline B_{1/2}$ the same bounds hold for the first derivatives, $|\mathcal S'+1|\le1/4$, $|\mathcal S_r'+1|\le1/4$, and $|\mathcal S''|,|\mathcal S_r''|\le C$.
+\item[(b)] $\mathcal S$ and $\mathcal S_r$ have exactly one zero each in $|v-1|<\eta$, say $z$ and $z_r$.
+Both are simple and satisfy $|z-1|,|z_r-1|\le\eta/8$.
+\item[(c)] $u_d=q^{-d}z$ is the only zero of $E_c$ in $|q^du-1|<\eta$, it is simple, and $|K_d(c)-1|\le Ca^{d+n}$.
+\item[(d)] $x_j^\circ z_r$ is the only zero of $p^\circ$ in $|t/x_j^\circ-1|<\eta$, it is simple, $|z_r-q^du_d|\le Ca^r$, and
+\[
+\Bigl|\frac{1-z_r}{D_{rj}^\circ}-K_d(c)\Bigr|\le Ca^r .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By~\eqref{eq:S} and Lemma~\ref{le:regular}, on $\overline B$
+\[
+|\mathcal S(v)-(1-v)|\le C_\eta a^d\sum_{l\ge1}|\chi_l(c)|\le Ca^{d+n},
+\]
+because $|\chi_l(c)|\le|c|\,|b|^{l-1}a^{l(l-1)/2}/(a;a)_\infty$ and $|c|=|b|a^n$.
+The same argument applies to $\mathcal S_r$, since $|N_l|\le C$.
+For the difference, the terms $l=0$ agree, and
+\[
+|\mathcal S_r-\mathcal S|\le C_\eta a^d\Bigl[\sum_{l=1}^r|\chi_l(c)|\,C(a^{r-l+1}+a^j)+\sum_{l>r}|\chi_l(c)|\Bigr]
+\le Ca^d(a^r+a^j)\le 2Ca^r,
+\]
+using $\sum_l|\chi_l(c)|a^{-l}\le C$, $a^{r-l+1}\le a^{r+1}a^{-l}$, $|\chi_l(c)|\le a^ra^{-l}|\chi_l(c)|$ for $l>r$, and $d+j=r$.
+Cauchy's estimates on circles of radius $\eta/2$ about the points of $\overline B_{1/2}$ give the derivative bounds with an extra factor $2/\eta$ for first and $8/\eta^2$ for second derivatives.
+Choosing $M_0$ with $(2/\eta+1)Ca^{M_0}\le\min(1/4,\eta/8)$ gives the bounds $1/4$.
+
+(b) On $|v-1|=\eta$ we have $|\mathcal S-(1-v)|\le\eta/8<|1-v|$, so by Rouch\'e's theorem $\mathcal S$ has exactly one zero $z$ in the disk, and it is simple.
+At the zero, $|1-z|=|\mathcal S(z)-(1-z)|\le\eta/8$.
+The same holds for $\mathcal S_r$.
+
+(c) By~\eqref{eq:S} and Lemma~\ref{le:regular}, the zeros of $\mathcal S$ in $\overline B$ are the points $v$ with $E_c(q^{-d}v)=0$, with the same multiplicities, since $(c;q)_\infty\ne0$.
+So $u_d=q^{-d}z$ is the only zero of $E_c$ in $|q^du-1|<\eta$, and it is simple.
+
+We evaluate $\mathcal S(1)$.
+For $l\le d$ the $l$-th term of~\eqref{eq:S} vanishes at $v=1$.
+For $l=d+1+t$ with $t\ge0$ the factors of $(vq^{-d};q)_l$ other than $1-v$ are $1-q^{-m}$, $1\le m\le d$, and $1-q^m$, $1\le m\le t$.
+So
+\[
+\mathcal S(1)=\sum_{t\ge0}\frac{\chi_{d+1+t}(c)}{\prod_{m=1}^d(1-q^{-m})\,(q;q)_t}.
+\]
+Since $\prod_{m=1}^d(1-q^{-m})=(-1)^dq^{-d(d+1)/2}(q;q)_d$ and $(q;q)_{d+1}=(q;q)_d(1-q^{d+1})$, the term $t=0$ equals
+\[
+\frac{(-c)^{d+1}q^{d(d+1)/2}}{(q;q)_{d+1}}\cdot\frac{(-1)^dq^{d(d+1)/2}}{(q;q)_d}=-L_d(c).
+\]
+Relative to it, the term $t$ equals $(-c)^tq^{(d+1)t+t(t-1)/2}(q;q)_{d+1}/((q;q)_{d+1+t}(q;q)_t)$, whose modulus is at most $C|c|^ta^{(d+1)t+t(t-1)/2}$ by~\eqref{eq:qqlower} and $|(q;q)_{d+1}|\le(-a;a)_\infty$.
+Hence
+\begin{equation}\label{eq:Scenter}
+\frac{\mathcal S(1)}{L_d(c)}=-1+O\bigl(|c|a^{d+1}\bigr)=-1+O\bigl(a^{d+n+1}\bigr).
+\end{equation}
+By Lemma~\ref{le:chord} with $f=\mathcal S$, $\sigma=-1$, we have $1-z=\mathcal S(1)/I(\mathcal S,z)$ and $|I(\mathcal S,z)+1|\le\sup_{\overline B_{1/2}}|\mathcal S'+1|\le Ca^{d+n}$.
+Dividing,
+$K_d(c)=(1-z)/L_d(c)=\bigl(\mathcal S(1)/L_d\bigr)/I(\mathcal S,z)=1+O(a^{d+n})$.
+
+(d) By~\eqref{eq:Sr} and Lemma~\ref{le:regular}, the zeros of $\mathcal S_r$ in $\overline B$ are the points $v$ with $\mathcal P_r^\circ(q^{-d}v)=0$, that is $p^\circ(x_j^\circ v)=0$, with multiplicities.
+This gives the first assertion.
+
+At $v=1$ only the terms $l=d+1+t$ with $0\le t\le j-1$ survive, and $N_{d+1+t}(1)=\bigl((q;q)_r/(q;q)_{j-1-t}\bigr)\bigl((q;q)_{r+t}/(q;q)_{j-1}\bigr)$.
+At $t=0$ this is $B_{r,j}$.
+Relative to $B_{r,j}$ the factor is $\bigl((q;q)_{j-1}/(q;q)_{j-1-t}\bigr)\bigl((q;q)_{r+t}/(q;q)_r\bigr)=(q^{j-t};q)_t\,(q^{r+1};q)_t$, which differs from one by at most $C(a^{j-t}+a^{r+1})$ by~\eqref{eq:prodineq}.
+The terms with $t\ge j$ are absent from $\mathcal S_r(1)$, and for them we bound the missing relative factor $1$ by $a^{j-t}$.
+So
+\[
+\Bigl|\frac{\mathcal S_r(1)}{B_{r,j}L_d(c)}-\frac{\mathcal S(1)}{L_d(c)}\Bigr|\le C\sum_{t\ge1}|c|^ta^{(d+1)t+t(t-1)/2}\bigl(a^{j-t}+a^{r+1}\bigr)\le Ca^r,
+\]
+since $(d+1)t+j-t=dt+j\ge r$ for $t\ge1$.
+By Lemma~\ref{le:chord}, applied to $f=\mathcal S_r$ and $g=\mathcal S$ and with (a),
+$|z_r-z|\le Ca^r$ and $|I(\mathcal S_r,z_r)-I(\mathcal S,z)|\le Ca^r$, and both averages have modulus at least $3/4$.
+The numerators $\mathcal S_r(1)/(B_{r,j}L_d)$ and $\mathcal S(1)/L_d$ are bounded by~\eqref{eq:Scenter}.
+Dividing,
+\[
+\frac{1-z_r}{B_{r,j}L_d(c)}=\frac{\mathcal S_r(1)/(B_{r,j}L_d)}{I(\mathcal S_r,z_r)}=\frac{\mathcal S(1)/L_d}{I(\mathcal S,z)}+O(a^r)=K_d(c)+O(a^r).
+\]
+Lemma~\ref{le:Dfactor}(b) gives $B_{r,j}L_d(c)=D^\circ_{rj}$.
+\end{proof}
+
+The proof shows why the boundary factor matters.
+If $j$ is fixed and $r\to\infty$, then $B_{r,j}\to(q;q)_\infty^2/(q;q)_{j-1}^2$, which need not equal one, and replacing $D^\circ_{rj}$ by $L_d(c)$ would change the answer at the first slots by a fixed factor.
+
+\input{g-model-x}
+
+\input{g-qone-s}

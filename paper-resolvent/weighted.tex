@@ -27,22 +27,20 @@ band for every \(0\le t\le1\). Finally
 absolute implied constant.
 \end{proposition}
 
-Let \(m\ge15\). For \(m\ge16\) the real zero belongs to the window by
-\eqref{eq:zeta} and the band bound. At \(m=15\) the coordinate eigenvalue
-\(Q^7=q^{14}\) of Lemma~\ref{le:conj} and uniqueness in
-Proposition~\ref{pr:elim} give \(\zeta_{15}=1\). Thus the second line of
-\eqref{eq:dual} applies at the real zero for every \(m\ge15\). The argument
-below gives invertibility on the band, the bound \(|[\KK U]_{15}|<.0674\) and the
-two scalar tests at \(m=15\). Section~\ref{se:finite} treats every \(m\le15\)
-separately, and the statement at \(15\) is not used there.
+For \(m\ge16\) the real zero belongs to the real window
+\(1/1.05\le\zeta\le1.05\), by \eqref{eq:zeta} and the band bound. So the real
+line of \eqref{eq:dual} applies at the real zero. Section~\ref{se:finite}
+treats every \(m\le15\).
 
-The proof uses numerical inequalities of two kinds. The first kind concerns
-the geometry of \(h\), the local solution and the shifted inverses. These are
-certified by computer in Sections~\ref{se:certificates} and~\ref{su:ca2}, and
-we state them where they are used. The second kind are closed inequalities
-among rational numbers and elementary exponentials. Each is the evaluation of a
-displayed formula at the stated constants. No mesh or search enters the second
-kind.
+The proof uses numerical inequalities of three kinds. The first kind concerns
+the geometry of \(h\) and of the continued local solution. It is collected in
+Lemma~\ref{le:geometry} and proved in Section~\ref{su:geomproof}, by real
+convexity, the mixture, a two-step return on the slit and global polynomial
+comparisons on the circle. The second kind is the local inverse and the
+shifted inverses, certified in Section~\ref{su:ca4}. The third kind are closed
+inequalities among rational numbers and elementary exponentials. Each is the
+evaluation of a displayed formula at the stated constants. No mesh or search
+enters any of them.
 
 \subsection{Three masses and the kernel}\label{su:masses}
 
@@ -202,8 +200,8 @@ nonnegative powers, and \(b/s_i<1\).
 \end{proof}
 
 Write \(\tau=\sqrt{-h(s)}\) for \(1\le s\le2\), so that \(u(s\pm i0)=\mp i\tau\).
-The next lemma collects the geometric facts that the computer certifies in
-Section~\ref{su:ca2}.
+The next lemma collects the geometric facts that we use. It is proved in
+Section~\ref{su:geomproof}.
 
 \begin{lemma}\label{le:geometry}
 \begin{enumerate}
@@ -309,8 +307,8 @@ weight \(2|u\varrho|<2(.55)/.599<1.84\) on a point of \(D_0\), so costs
 at most \(1.84\,Vz\). The weight at \(y\) is below \(2.68\).
 \end{proof}
 
-From now on a row without an argument is evaluated at a fixed cutoff
-\(m_{\rm cut}\ge15\). We write \(\varpi=m_{\rm cut}-.27\), \(x_0=r=.178\), \(x_1=\log1.3\) and
+From now on a row without an argument is evaluated at the cutoff
+\(m_{\rm cut}=16\). We write \(\varpi=m_{\rm cut}-.27\), \(x_0=r=.178\), \(x_1=\log1.3\) and
 \(x_2=\log2\). Note that \(.262<x_1<.2624\). Put
 \[
  \omega^+(v)=.85\,\frac{e^{-\varpi v}}{\varpi}\Bigl(\sqrt v+\frac1{2\varpi\sqrt v}\Bigr),
@@ -350,13 +348,12 @@ modulus in the disk. Use the angular weight
 weighted integral of \((B_t/2)^{m_{\rm cut}}\). For the singular term of the kernel let
 \(\iota_{{\rm circ},i}\) be the corresponding bound with the extra factor given by the disk
 average of \(|1-y/t'|^{-1}\), uniformly in the source point \(t'\) of the piece
-\(i\). The singularity is simple, so it is area integrable. The program
-\texttt{geo4.js} of Section~\ref{su:ca2} accumulates these integrals. In
-the order printed in \texttt{geo4.out}, which is \(\iota_{\rm circ},\iota_{{\rm circ},2},\iota_{{\rm circ},3},\iota_{{\rm circ},1}\),
-the values at \(m_{\rm cut}=15\) are \(.02028\), \(.639\), \(.0938\), \(.0761\), and at
-\(m_{\rm cut}=16\) they are \(.01571\), \(.521\), \(.074\), \(.060\). Since
-\(B_t\le1.646\), every one of them decreases at least by the factor
-\(.823\) when \(m_{\rm cut}\) increases by one.
+\(i\). The singularity is simple, so it is area integrable. At
+\(m_{\rm cut}=16\) we may take \(\iota_{\rm circ}=.01571\),
+\(\iota_{{\rm circ},1}=.060\), \(\iota_{{\rm circ},2}=.521\) and
+\(\iota_{{\rm circ},3}=.074\), by Lemma~\ref{le:moments}. Since
+\(B_t\le1.646\), every one of these integrals decreases at least by the factor
+\(.823\) when the exponent increases by one.
 
 The regular terms of the kernel on the disk have the majorant
 \(B_t^m(1,X_1^{\rm circ},X_2^{\rm circ},X_3^{\rm circ})z\), where
@@ -379,12 +376,11 @@ For \(\delta_{\rm src}=1\) the baseline on the circle is defined with the same a
 of the continued \(W_*\), separately on each side of the cut. Only \(Y\) needs
 the analytic mean value identity.
 
-\emph{Constants.} At the cutoffs \(15\) and \(16\), the constants of the
-slit integrals and of the circle are as follows.
+\emph{Constants.} At the cutoff \(16\), the constants of the slit integrals
+and of the circle are as follows.
 \begin{equation}\label{eq:tab}
 \begin{array}{c|ccc|rrrr}
 m_{\rm cut}&\ell_0&\ell_1&\ell_2&\iota_{\rm circ}&\iota_{{\rm circ},1}&\iota_{{\rm circ},2}&\iota_{{\rm circ},3}\\ \hline
-15&.01157&.00149&.000704&.02028&.0761&.639&.0938\\
 16&.01070&.00119&.000504&.01571&.060&.521&.074
 \end{array}
 \end{equation}
@@ -430,8 +426,6 @@ row vector. The numbers in \eqref{eq:dual} are strict upper bounds for
 \begin{equation}\label{eq:dual}
 \begin{array}{c|c|c|rrrr}
  m_{\rm cut}&\text{domain}&\mathbf e&\mathbf e\mathbf p_{\rm cut}&(\mathbf eM_{\rm cut})_1&(\mathbf eM_{\rm cut})_2&(\mathbf eM_{\rm cut})_3\\ \hline
- 15&\text{band}&(1.90,3.25,2.04)&.0674&.894&2.225&1.029\\
- 15&\text{real}&(1.43,2.26,1.44)&.0483&.426&1.252&.430\\
  16&\text{band}&(1.5017,2.3565,1.5972)&.0381&.5016&1.3562&.5971\\
  16&\text{real}&(1.266,1.880,1.284)&.0310&.2659&.8796&.2838
 \end{array}
@@ -462,9 +456,9 @@ first entry of the band line at \(16\).
 
 \subsection{Invertibility and the first decay rate}\label{su:invert}
 
-\emph{Invertibility.} Let \(m\ge15\) and let \(\zeta\) be in the band. Take
-\(\alpha=\delta_{\rm src}=0\) and \(\JJ Y=0\). Then \(n\le M_{\rm cmp}n\le M_{\rm cut}n\) by \eqref{eq:comp}, with
-\(m_{\rm cut}=15\). By \eqref{eq:supers}
+\emph{Invertibility.} Let \(m\ge16\) and let \(\zeta\) be in the band. Take
+\(\alpha=\delta_{\rm src}=0\) and \(\JJ Y=0\). Then \(n\le M_{\rm cmp}n\le M_{\rm cut}n\) by \eqref{eq:comp},
+with the band line of \eqref{eq:dual}. By \eqref{eq:supers}
 \[
  \mathbf e n\le\mathbf eM_{\rm cut}n\le(\mathbf e-\mathbf1^t)n,
 \]
@@ -493,11 +487,10 @@ band.
  |[\KK U]_m|\le\mathbf1^tn\le\mathbf e\mathbf p(m)
  \le\mathbf e\mathbf p_{\rm cut}\,(.89)^{m-m_{\rm cut}}.
 \end{equation}
-With the band lines of \eqref{eq:dual} this gives
-\(|[\KK U]_m|<.0674(.89)^{m-15}\) for \(m\ge15\), and
-\(<.0381(.89)^{k}\) for \(m\ge16\). Since \(.0674<.9^{15}\) and \(.89<.9\),
+With the band line of \eqref{eq:dual} this gives
+\(|[\KK U]_m|<.0381(.89)^{k}\) for \(m\ge16\). Since \(.0381<.9^{16}\) and \(.89<.9\),
 \[
- .0674\,(.89)^{m-15}<\min(.2,\,.9^m),
+ .0381\,(.89)^{m-16}<\min(.2,\,.9^m),
 \]
 and \eqref{eq:A} holds. By Proposition~\ref{pr:elim}, \(s\) has exactly one
 zero \(\zeta_m\) in the band. It is simple and real. At the zero
@@ -512,35 +505,39 @@ We sharpen the base from \(.89\) to \(.823\) in Section~\ref{su:signed}.
 
 \subsection{The endpoint test \(U(q)>0\)}\label{su:endpoint}
 
-Let \(m\ge15\). The zero \(\zeta_m\) is real and in the window, by the remark
-after Proposition~\ref{pr:weighted}. We use the second line of
-\eqref{eq:dual}, valid for all \(m\ge15\). Put
-\(v=(.0145,.0025,.0325)^t\). Direct substitution in
-\eqref{eq:Phi}--\eqref{eq:circrow} at \(m_{\rm cut}=15\) gives
+Let \(m\ge16\). The zero \(\zeta_m\) is real and in the real window, by the
+remark after Proposition~\ref{pr:weighted}. We use the real line of
+\eqref{eq:dual}. As in \eqref{eq:first}, \(n=n(U)\le(I-M_{\rm cut})^{-1}\mathbf p(m)\),
+and so \(\mathbf1^tn\le\mathbf e\mathbf p_{\rm cut}<.0310\). The rows at
+\(m\) are bounded by the rows at the cutoff, by Lemma~\ref{le:mono}. Direct
+substitution in \eqref{eq:Phi} at \(m=16\), with the real multipliers, gives
 \begin{gather*}
- \mathbf p_{\rm cut}+M_{\rm cut}v<(.01420,.00236,.03191)^t<v,\\
- E(1,v)^t<.796,\quad N(1,v)^t<3.35,\quad
- \Phi^{(15)}(.4;\mathbf1)(1,v)^t<.0027 .
+ E_0<.3861,\quad \max_iE_i<5.89,\qquad N_0<1.835,\quad \max_iN_i<27.6,\\
+ \Phi^{(16)}_0(.4;\mathbf1)<5\cdot10^{-7},\qquad \max_i\Phi^{(16)}_i(.4;\mathbf1)<.0598 .
 \end{gather*}
-Here \((1,v)^t\) is the column obtained by putting \(1\) before \(v\). Iterating
-\eqref{eq:comp} gives \(n(U)\le v\), because \(M_{\rm cut}\) is a strict
-contraction in the weighted sum norm by \eqref{eq:supers}. In particular
-\(|q^m+F(q)|<.0027\), since \(|q|<.4\).
+Hence, with \(z=(1,n)^t\),
+\[
+ Ez<.3861+5.89(.0310)<.5687,\quad Nz<1.835+27.6(.0310)<2.69,\quad
+ \Phi^{(16)}(.4;\mathbf1)z<.0019 .
+\]
+In particular \(|q^m+F(q)|<.0019\), since \(|q|<.4\).
 
 At \(y=1\) we have \(\KK U(1)=0\), since \(u(1)=0\). So \(U(1)-1=F(1)\).
 The regular factors of the kernel at \(y=1\) are at most \(\Xi_{\rm ker}(t_i)+\Xi_{\rm ker}(1/s_i)\),
 and the singular factor on the circle is at most \(2\). Their combined cost is
-below \((1.64,4.48,6.30)v\). On the slit the singular factor is
+below \((1.64,4.48,6.30)n\le6.30(.0310)<.1954\). On the slit the singular factor is
 \((1-e^{-x})^{-1}\), which is at most \(1+1/x\), and at most \(7\) for
-\(x\ge r\). With \(\varpi=14.73\), that is \(m_{\rm cut}=15\), the integrable majorant gives
+\(x\ge r\). With \(\varpi=15.73\), that is \(m_{\rm cut}=16\), the integrable
+majorant gives
 \[
- |U(1)-1|\le(1.64,4.48,6.30)v
- +.85(.796)\Bigl(\frac{1.773}{\sqrt\varpi}+\frac{.887}{\varpi^{3/2}}\Bigr)
- +7(3.35)\,\omega^+(r)<.7 .
+ |U(1)-1|\le.1954
+ +.85(.5687)\Bigl(\frac{1.773}{\sqrt\varpi}+\frac{.887}{\varpi^{3/2}}\Bigr)
+ +7(2.69)\,\omega^+(r)<.45 .
 \]
-The majorant is integrable, so \(F(y)\to F(1)\) as \(y\to1\) radially. Hence
-\(U(1)>.3\). At \(y=q\) we have \(u(q)=1\) and \(2\varrho(q)=-1/a\). So
-\eqref{eq:YF} gives \(U(q)=q^m+F(q)+U(1)/a>.3/a-.0027>0\).
+Here the second term is below \(.2230\) and the third below \(.0308\). The
+majorant is integrable, so \(F(y)\to F(1)\) as \(y\to1\) radially. Hence
+\(U(1)>.55\). At \(y=q\) we have \(u(q)=1\) and \(2\varrho(q)=-1/a\). So
+\eqref{eq:YF} gives \(U(q)=q^m+F(q)+U(1)/a>.55/a-.0019>0\).
 
 \subsection{The forcing test \([\KK W]_m<0\)}\label{su:forcing}
 
@@ -580,15 +577,15 @@ Let \(v'\) denote the three absolute masses of the difference of \(\KK W\) from
 the baseline, with the circle difference bounded under the area mean. Then
 \(n(W)\le b+v'\), with \(b=(b_1,b_2,b_3)^t\), and
 \(v'\le M_{\rm cmp}(b+v')\le M_{\rm cut}(b+v')\) by \eqref{eq:comp}. Here
-\(M_{\rm cut}\) and \(\mathbf e\) are the real ones at \(m_{\rm cut}=15\).
-By \eqref{eq:supers}
+\(m\ge16\), and \(M_{\rm cut}\) and \(\mathbf e=(1.266,1.880,1.284)\) are the
+real ones at \(m_{\rm cut}=16\). By \eqref{eq:supers}
 \[
  \mathbf1^tv'\le\mathbf eM_{\rm cut}b\le(\mathbf e-\mathbf1^t)b,
 \]
 so
 \[
- \mathbf1^tv'+b_3\le\mathbf eb-S=\Bigl(.43+.83\,\frac{b_2}S+1.44\,\frac{b_3}S\Bigr)S
- <\Bigl(.43+.83\,\frac{.024}{.090}+1.44\,\frac{.0094}{.066}\Bigr)S<S .
+ \mathbf1^tv'+b_3\le\mathbf eb-S=\Bigl(.266+.614\,\frac{b_2}S+1.284\,\frac{b_3}S\Bigr)S
+ <\Bigl(.266+.614\,\frac{.024}{.090}+1.284\,\frac{.0094}{.066}\Bigr)S<S .
 \]
 The signed coefficient is therefore at most \(-S+b_3+\mathbf1^tv'<0\). So
 \([\KK W]_m<0\). Together with \(U(q)>0\), the scalar tests \eqref{eq:scalar}
@@ -821,89 +818,449 @@ they absorb the factor \(m+1\). The sum of the three pieces is \(O(.94^m)\)
 with an absolute implied constant. This proves the last statement of
 Proposition~\ref{pr:weighted}, and with it the proposition. \qed
 
-\subsection{Computer-assisted: geometry, shifted inverses and the numbers}\label{su:ca2}
-% CA-PART 2: geometry (G1)-(G5), moments, closed inequalities.
+\subsection{Proof of the geometry lemma}\label{su:geomproof}
 
-We describe what is checked by computer and why it suffices. The program
-\texttt{geo4.js} certifies the geometry and accumulates the circle moments.
-Section~\ref{su:ca4} certifies the shifted inverse norms. The other numerical statements of this section are
-closed inequalities, and are evaluated from the displayed formulas.
+We now prove Lemma~\ref{le:geometry}. Each part combines a structural
+argument with finitely many inequalities among the saved coefficients
+\(\hat h_j\) of the inverse (Section~\ref{su:ca1}), the saved polynomial of the
+local solution (Section~\ref{su:ca4}) and explicit trial polynomials. These
+inequalities are checked in exact rational arithmetic by the programs listed
+in Section~\ref{su:ca2}.
 
-\emph{The profile near the origin.} The program \texttt{cones5.js} of
-Section~\ref{su:ca1} writes the first \(100\) Taylor coefficients of \(h\) at
-scale \(10^{94}\) to a file that \texttt{geo4.js} reads. The program
-\texttt{low5.js} of Section~\ref{su:ca4} writes the polynomial of the local
-solution \(W_*\) to another file that \texttt{geo4.js} reads. The mixture gives
-\(|h_j|\le.7\,(1.4)(.4)^{j-1}\) for \(j\ge1\). So at radius \(2\) the tails
-beyond \(100\), with the coefficient errors of Section~\ref{su:ca1}, cost less
-than \(10^{-6}\), \(10^{-5}\) and \(.01\) for the orders \(0\), \(1\) and
-\(2\) of differentiation. In the norm \(\sum|c_j|(7/4)^j\) the errors are below
-\(2\cdot10^{-15}(8/7)^{99}\), and for the derivative of order \(j\) the factor
-is at most \(50^j\). Hence \(|h''|<2\) on \(|t|\le2\). The program checks that the
-coefficient norms of \(h'\) and \(h''\) at radius \(2\) are \(1.6098\) and \(1.6291\),
-below \(1.7\) and \(1.8\), and that the norm of the local solution is
-\(.7177<1\).
+\emph{Profile data.} The true coefficients \(h_j\) satisfy
+\(\sum_{j<120}|h_j-\hat h_j|(7/4)^j\le2\cdot10^{-15}\) and
+\(|h_j-\hat h_j|\le1.1\cdot10^{-15}\), by Section~\ref{su:ca1}. By
+\eqref{eq:pick}, \(h_n=-\int\xi^{n-1}\,d\nu\) for \(n\ge1\). Since the support
+lies in \([-a,Q]\subset(-.4,.4)\), this gives
+\begin{equation}\label{eq:htail2}
+ |h_{n+k}|\le.4^k\,|h_n|\quad(n\text{ odd}),\qquad
+ |h_n|\le.4^{n-1}\nu_0,\quad \nu_0=-h_1<.75 .
+\end{equation}
+For odd \(n\) the coefficient \(h_n\) is minus an even moment, which is why the
+first bound holds. For the polynomial \(h_{\le99}\) formed by the first \(100\)
+saved coefficients, and for \(|t|\le2\), the derivatives of order
+\(j=0,1,2\) of \(h-h_{\le99}\) are below \(10^{-6}\), \(10^{-5}\) and \(.01\).
+Indeed the retained modes cost at most \(2\cdot10^{-15}(8/7)^{99}50^j\), and
+by \eqref{eq:htail} the omitted ones cost at most
+\(2.45\sum_{n\ge100}(n)_j(.8)^n/2^j\), where \((n)_j\) is the falling
+factorial.
 
-\emph{The geometric grid.} The program \texttt{geo4.js} works with integers at
-scale \(10^{50}\). The real slope grid has spacing \(.001\). The slit is
-covered by centers \(j/1000\) on the imaginary axis, \(0\le j\le800\), with
-radius \(.000501\). The circle is covered by cells centered at
-\(v=(j+1/2)/4000\), \(0\le j<4000\), on each half of the upper semicircle,
-parametrized by \((\pm2(1-v^2),4v)/(1+v^2)\). Real symmetry reflects the signs.
-For a disk of radius \(b'\) about a point \(z\) the change of \(h\) is at most
-\((|h'_{\rm poly}(z)|+10^{-5}+b')b'\). For the image \(u\) of a cell, a proposed
-root in the reflected first quadrant is certified by adding the center residual
-and \(10^{-6}\), and dividing by a lower bound for its modulus. This works
-because the sum of the proposed and the true reflected roots has modulus at
-least that of the proposal. The derivative lower bound on each initial cell is
-the center modulus rounded down, minus twice the radius and \(10^{-5}\). Its
-minimum exceeds \(.599\), so the maximum principle for \(1/h'\) gives
-\(|\varrho|\le1/.599\) on the disk. The slope grid for real \(s\) uses the
-interval \((.612,.658)\) before the allowance for the mesh. Area averaging
-enlarges the first image on the circle by \(.004\).
+\emph{(G1) on the slit.} Put \(g=-h'\) on \([1,2]\). By \eqref{eq:pick},
+\[
+ g(s)=\int\frac{d\nu(\xi)}{(1-\xi s)^2},\qquad
+ g''(s)=6\int\frac{\xi^2\,d\nu(\xi)}{(1-\xi s)^4}\ge0,
+\]
+and the denominators are positive since \(\xi\le Q<1/2\). The polynomial
+gives \(g(2)>.6155-10^{-5}>.615\) and \(g'(2)<-.021+.01<0\). Since \(g'\) does
+not decrease, \(g'<0\) on \([1,2]\), and \(g\) decreases. So
+\(.615<g(s)\le g(1)=\beta<.655\) by Proposition~\ref{pr:numbers}. Also \(h\)
+decreases on \([1,2]\), so \(\tau^2=-h(s)\le-h(2)<.63199+10^{-6}<.632<.8^2\).
 
-\emph{Results.} The grid verifies (G1)--(G3) with the printed maxima. On the
-circle, upper bounds for the first image disk and the subsequent images computed
-before entry are \(1.645910,\ .9396,\ .9077,\ .5001\), against \(1.646\),
-\(.94\), \(.94\) and \(.55\). For a point \(y=\pm i\tau\) of
-the slit the first image lies in \(D_0\), or the second image has modulus below
-\(.55\) and lies in \(D_0\). The enclosure of \(W_*\) at a reflected center uses
-the local polynomial on entry, with error \(10^{-9}\) plus its absolute
-derivative majorant times four radii. On unwinding, the product of the
-reflected image and its value is conjugated. The quotient by \(h'\) has radius
-\((e+|z|f)/\inf|h'|\) plus rounding, and the allowance \(10^{-5}\) for
-\(Q\approx.15963\) covers the error of the scale. This gives (G4). Along the
-slit the program prints the values of \(\operatorname{Re}W_*\), from
-approximately \(-.1087\) at \(\tau=0\) to approximately \(-.9669\) at
-\(\tau=.8\), with errors from \(.0023\) to \(.0115\). The printed extremes over
-the whole slit are approximately \(-.9784\) and \(-.1064\). The circle baseline
-weight is below \(5.255\), hence below \(5.3\), as (G5) requires.
+\emph{(G1) on the circle.} Let \(D_j=(j+1)2^j\hat h_{j+1}\) for \(j<44\). On
+\(|y|=2\), with \(y=2e^{i\theta}\) and \(x=(1+\cos\theta)/2\), the squared
+modulus of \(\sum_jD_je^{ij\theta}\) is the polynomial
+\[
+ P_{\rm G1}(x)=\sum_{k=0}^{43}(2-\mathbf1_{k=0})\,T_k(2x-1)\sum_{j<44-k}D_jD_{j+k},
+\]
+where \(T_k\) are the Chebyshev polynomials of the first kind. Its Bernstein
+coefficients of degree \(176\),
+\(\sum_{j\le\min(i,43)}[x^j]P_{\rm G1}\binom ij/\binom{176}j\) for
+\(0\le i\le176\), all exceed \(.36012\). Since the Bernstein basis polynomials
+are nonnegative and sum to one, \(P_{\rm G1}>.36012\) on \([0,1]\), so the
+truncated derivative has modulus above \(.60009\) on the circle. The retained
+coefficient errors cost at most \(2\cdot10^{-15}\cdot44\cdot2^{43}/(7/4)^{44}<10^{-9}\).
+By \eqref{eq:htail2} with \(n=45\), the omitted part of \(h'\) is at most
+\[
+ \bigl(|\hat h_{45}|+2\cdot10^{-15}(4/7)^{45}\bigr)2^{44}\sum_{k\ge0}(45+k)(.8)^k<.000018,
+\]
+the sum being \(245\). So \(|h'|>.60007\) on \(|y|=2\). The function \(h'\) has
+no zeros in the disk, by univalence, and the maximum principle for \(1/h'\)
+gives \(|\varrho|<1/.599\) on \(|y|\le2\).
 
-\emph{The moments.} Over the circle the program accumulates the integrals that
-define \(\iota_{\rm circ}\) and \(\iota_{{\rm circ},i}\), for \(m=10,\dots,20\). Each angular weight
-before the factor \(2|u\varrho|\) is at most \(200N/[314(N^2+j^2)]\) with
-\(N=4000\). The three source pieces use the distances
-\(1.3/\max(x-d'-1.3,y-d')\), \(\min(1000,2/(y-d'))\) and \(2/(2-B_t)\), where
-\(x+iy\) and \(d'\) are the center and the enlarged radius of the image, and
-\(B_t=\max(1.1,|x+iy|+d')\). The cap \(1000\) follows from the disk average of
-\(|t'|/|y-t'|\), which is at most \(2|t'|/.004\le1000\) by centering the disk at
-the singularity for the radial decreasing kernel. The reciprocal distance is used
-when \(y-d'>.002\). The program prints, in the order
-\(\iota_{\rm circ},\iota_{{\rm circ},2},\iota_{{\rm circ},3},\iota_{{\rm circ},1}\), the values \(.02028\), \(.63829\),
-\(.09379\), \(.07609\) at \(m=15\), and \(.01571\), \(.52024\),
-\(.07352\), \(.05967\) at \(m=16\), rounded up. The program asserts the four
-integer ceilings at \(m=16\). The \(m=15\) ceilings are read by rounding up the
-printed integer-derived upper bounds. All eight are below the constants of
-\eqref{eq:tab}.
+\emph{(G2), the first image.} For \(y=\pm i\tau\) put \(v=\tau^2<.632\). The
+mixture \eqref{eq:mixture} gives
+\(|h(y)|\le\sqrt{1+v}\int(1+v\xi^2)^{-1/2}\,d\mu\), and \(v\xi^2<.632(.4)^2<.102\).
+On \([0,.102]\) we have \((1+x)^{-1/2}\le1-.45x\), since after squaring this is
+\(x(.1-.6975x+.2025x^2)\ge0\). Expanding the mixture,
+\(h_0=\int d\mu\), \(h_1=\int(\xi-1)\,d\mu\) and \(h_2=\int(\xi^2-\xi)\,d\mu\),
+so \(\int\xi^2\,d\mu=h_0+h_1+h_2>.012\). Hence
+\(|h(y)|\le\sqrt{1+v}\,(.69284-.0054v)\). The square of this bound has
+derivative with the sign of \(.69284-.0108-.0162v>0\), and at \(v=.632\) the
+square is below \(.94^4\). So \(|u(y)|<.94\).
 
-\emph{The closed inequalities.} The remaining numbers of this section are
-the slit columns \(\ell_0,\ell_1,\ell_2\) of \eqref{eq:tab}, the entries of
-\eqref{eq:dual} and \eqref{eq:forcing}, the constants of
-Lemma~\ref{le:return}, and the quantities of Section~\ref{su:signed}. Each is a finite evaluation of a displayed formula
-at rational constants, together with elementary exponential inequalities. The
-inputs of these formulas are the brackets of Proposition~\ref{pr:numbers}, the
-shifted inverse norms of Section~\ref{su:ca4}, the envelope (G4) and the
-numbers above. The circle columns of \eqref{eq:tab} are not closed
-inequalities. They are checked by the grid of \texttt{geo4.js}, as described
-above. No inverse of a block of Taylor rows of the eigenvalue problem
-and no further mesh is used.
+\emph{(G2), the second image.} The saved coefficients and the unit error give
+\[
+ h_2<.0614,\quad h_4>.00359,\quad h_6<.00031,\quad h_8>.000031,\quad -h_9<.000011 .
+\]
+Put \(z=y/q\) and \(v=|z|^2=\tau^2/Q<3.96\). By \eqref{eq:pick},
+\(\operatorname{Re}h(z)=\psi+v\int\xi(1+v\xi^2)^{-1}\,d\nu\), and
+\(\int\xi^{n-1}\,d\nu=-h_n\). Expand \(\xi/(1+v\xi^2)\) through \(\xi^5\). In
+the integral the remainder is \(-v^3\) times
+\(\int\xi^7(1+v\xi^2)^{-1}\,d\nu\le-h_8+.4v(-h_9)<0\), by subtracting
+\(\xi^7\) and using \(|\xi|^9\le.4\xi^8\) and \(.4(3.96)(.000011)<.000031\).
+Hence
+\[
+ \operatorname{Re}h(z)>.6928-.0614v+.00359v^2-.00031v^3>.486 .
+\]
+The cubic decreases on \([0,3.96]\), and its value at \(3.96\) exceeds \(.4867\).
+By convexity and the values at the ends, \((1+x)^{-1/2}\le1-.33x\) on
+\([0,.64]\), and \(v\xi^2<.64\). The mixture then gives
+\(|h(z)|^2\le(1+v)(.69284-.33(.012)v)^2<2.275\), the bound increasing in \(v\).
+So \(.486\le r=|h(z)|<1.51\).
+
+The relation \(h(u(y))=Qh(z)\) holds near \(y=0\) by Lemma~\ref{le:conj}. It
+continues along the segment, because \(u(y)\) stays in the unit disk and
+\(h(z)\) stays in the right half-plane. Taking the root that is positive at
+\(y=0\),
+\begin{equation}\label{eq:tworeturn}
+ u(u(y))=a\,u(z) .
+\end{equation}
+Its squared modulus is \(Qr<.1597(1.51)<.492^2\). Its squared distance to
+\(.56\) is at most
+\[
+ .1597\,r+.56^2-1.12(.3995)\sqrt{(r+.486)/2},
+\]
+since \(\operatorname{Re}\sqrt{h(z)}=\sqrt{(r+\operatorname{Re}h(z))/2}\). This
+is convex in \(r\), and it is below \(.108<.33^2\) at both ends. So
+\(u(u(y))\in D_0\), with modulus below \(.492<.55\). This proves (G2).
+
+\emph{(G3), the first image.} On \(|y|=\rho\) with \(\rho=2\), the squared
+modulus of the kernel \((1-y)/(1-\xi y)\) is
+\((1+\rho^2-2x)/(1+\xi^2\rho^2-2\xi x)\), with \(x=\operatorname{Re}y\). Its
+derivative in \(x\) is
+\(-2(1-\xi)(1-\rho^2\xi)/(1+\xi^2\rho^2-2\xi x)^2<0\), since \(\xi\le Q<.16\).
+Every kernel is largest at \(y=-\rho\), where it is positive. So
+\(\max_{|y|=\rho}|h|=h(-\rho)\). At \(\rho=2\) the polynomial gives
+\(h(-2)<2.695\), so \(|u|+.004<\sqrt{2.695001}+.004<1.646\) on \(|t|=2\). This
+preserves the base \(1.646/2=.823\).
+
+\emph{(G3), the further images.} By conjugation it suffices to treat the
+upper semicircle, \(t=2i(1+ix)/(1-ix)\) with \(-1\le x\le1\). There are
+polynomials \(P_0,\dots,P_4\) of degree \(42\) in \(x\), with complex
+coefficients in the Chebyshev basis, and an approximation \(\hat h_{\le80}\)
+formed by the first \(81\) saved coefficients, such that on \([-1,1]\)
+\begin{gather*}
+ |(1-ix)P_0-2i(1+ix)|<10^{-12},\qquad
+ |P_{j+1}^2-\hat h_{\le80}(P_j)|<10^{-9}\quad(0\le j<4),\\
+ .6319<|P_1|^2<2.6943,\quad .387<|P_2|^2<.8766,\\
+ .1641<|P_3|^2<.837,\quad .1641<|P_4|^2<.458,\\
+ |P_4-.56|^2<.091,\quad \operatorname{Im}P_2>.30,\quad
+ \operatorname{Re}P_3,\operatorname{Re}P_4>.30,\quad \operatorname{Re}P_1(1)>1 .
+\end{gather*}
+Polynomials \(D_j\) approximate \(\hat h_{\le80}'(P_j)\) within \(10^{-8}\), and
+\(|D_j|^2<.531\) for \(j=1,2,3\). A real polynomial lies between its constant
+coefficient plus or minus the sum of its other coefficients, and the moduli
+for \(P_1,P_2\) are checked by Bernstein coefficients of degree \(240\).
+
+For \(|y|\le2\) the function \(h\) differs from \(\hat h_{\le80}\) by less
+than \(2\cdot10^{-7}\), and \(h'\) from its derivative by less than
+\(7\cdot10^{-6}\). This uses the weighted error and, by \eqref{eq:htail2},
+the tails \(.75\cdot2\cdot.8^{80}/(1-.8)\) and \(.75\cdot425\cdot.8^{80}\). On
+\(|y|\le1.65\) both errors are below \(10^{-9}\), with \(.66\) in place of
+\(.8\). On the radii \(2\), \(1.65\) and \(.94\) we have \(|h''|<1.7\), \(.73\)
+and \(.28\), from the coefficient sums of \(\hat h_{\le80}''\) and the tail.
+
+Put \(y_1=u(t)\). The residual gives \(|y_1-P_1|<10^{-6}\), where the root
+close to \(P_1\) is the right one by continuity from \(x=1\), at which
+\(t=-2\) and \(u(-2)>0\). Take a point of the disk of radius \(.004\) about
+\(y_1\). The point \(y_1\) lies in the closed lower half-plane, and reflecting
+the point into the lower half-plane does not increase its distance to
+\(y_1\). Reflection commutes with \(h\) and \(u\), so it preserves all the
+moduli below. A point \(w\) of the lower half-plane has
+\(\operatorname{Im}h(w)\ge0\) by \eqref{eq:pick}, so \(u(w)\), which has
+positive real part, lies in the closed first quadrant. Hence the next image is
+the root near \(P_2\), because \(\operatorname{Im}P_2>.30\). The two
+subsequent images are the roots near \(P_3\) and \(P_4\), because their real
+parts are positive. We show that they lie in the disks about
+\(P_1,\dots,P_4\) of radii
+\[
+ .004001,\quad .0024,\quad .0023,\quad .0022 .
+\]
+Let \(w\) be within \(\rho\) of \(P_j\). Then
+\(|h(w)-P_{j+1}^2|\le.730\rho+.85\rho^2+3\cdot10^{-9}\), since
+\(|h'(P_j)|<.730\). For \(|y-P_{j+1}|=\rho'\) we have
+\(|y^2-P_{j+1}^2|\ge\rho'(2|P_{j+1}|-\rho')\). For the three successive pairs
+\((\rho,\rho')\),
+\[
+ .730\rho+.85\rho^2+3\cdot10^{-9}<\rho'(2|P_{j+1}|-\rho'),
+\]
+by the lower bounds \(.622\), \(.405\), \(.405\) for \(|P_2|,|P_3|,|P_4|\). By
+Rouch\'e's theorem exactly one root of \(y^2=h(w)\) lies in the disk of radius
+\(\rho'\) about \(P_{j+1}\). The images then have moduli below
+\(\sqrt{.8766}+.0024\), \(\sqrt{.837}+.0023\) and \(\sqrt{.458}+.0022\), all
+below \(.94\), and the last has distance below \(\sqrt{.091}+.0022<.305\) from
+\(.56\). So it lies in \(D_0\). This proves (G3). For the centers
+\(u(t)\) themselves the same comparison works with the radii
+\((1,2,3,4)\cdot10^{-6}\).
+
+\emph{(G4).} Let \(|y|\le\sqrt{.632}\) on the imaginary axis and \(z=y/q\).
+Iterating \(W_*=-Q\varrho-\KK W_*\) gives \(W_*=-Q\varrho+\KK(Q\varrho)+\KK^2W_*\).
+By \eqref{eq:source}, \(\KK(Q\varrho)(y)=q\varrho(z)\). Differentiating
+\eqref{eq:tworeturn} gives \((u\circ u)'(y)=-u'(z)\), and \(1/u'=2u\varrho\).
+So the weight of \(\KK^2\) at \(y\) is \(-2u(z)\varrho(z)\), and
+\begin{equation}\label{eq:paired}
+ W_*(y)=-\frac{Q}{h'(y)}+\frac{-a-2u(z)\,W_*(a\,u(z))}{h'(z)} .
+\end{equation}
+Here \(W_*\) is continued by its equation along the segment, and the right
+side uses \(W_*\) only at the point \(a\,u(z)=u(u(y))\in D_0\), where it is
+the local solution of Section~\ref{su:ca4}. The intermediate value
+\(W_*(u(y))\) does not appear.
+
+Put \(A=.3995352805235\), let \(\hat h_{\le64}\) be formed by the saved
+coefficients through degree \(64\), and let \(\hat d\) be its derivative.
+Let \(w_0\) be the first \(17\) terms of the saved local solution, in the
+variable \(X=(y-.56)/.33\). Parametrize \(z=2i\mathsf t\) with
+\(-1\le\mathsf t\le1\), so that \(y=qz\). There are polynomials \(\mathsf X\)
+and \(\mathsf Y\) of degree \(26\) in the basis \(i^jT_j(\mathsf t)\), with
+real coefficients, such that, with \(p=.56+.33\mathsf X\),
+\(d=\hat d(z)\) and \(b=\hat d(-Az)\),
+\[
+ \|p^2-A^2\hat h_{\le64}(z)\|<10^{-8},\qquad
+ \|(\mathsf Yb+A^2)d+(A+2p\,w_0(\mathsf X)/A)\,b\|<.000012 .
+\]
+The norm is the sum of the absolute coefficients after the substitution
+\(z=s-1/s\), \(|s|=1\), under which \(i^jT_j(\mathsf t)\) becomes
+\((s^j+(-1)^js^{-j})/2\). It dominates the supremum on the segment. Also
+\(\operatorname{Re}p>.332\), and the even coefficients of \(\mathsf Y\)
+satisfy
+\[
+ \mathsf Y_{2j}\ge0\ (j\ge1),\qquad
+ -.10869<\sum_j\mathsf Y_{2j}<-.10868,\qquad
+ \sum_j2j^2\mathsf Y_{2j}<1.007 .
+\]
+
+These comparisons transfer to the true functions. On \(|z|\le2\), by
+\eqref{eq:htail2} with \(n=65\), the omitted part of \(h'\) is below
+\((|\hat h_{65}|+2\cdot10^{-15}(4/7)^{65})2^{64}(65\cdot5+20)<1.7\cdot10^{-7}\),
+the retained derivative error is below \(10^{-9}\), and the function error is
+below \(2\cdot10^{-8}\). On \(|y|\le.81\), \eqref{eq:pick} gives
+\(|h''|\le2(.4)(.75)/(1-.4(.81))^3<2\). Since \(|a-A|<10^{-12}\), the errors of \(d\) and \(b\) against \(h'(z)\) and \(h'(y)\)
+are below \(2\cdot10^{-7}\). Both denominators exceed \(.599\) in modulus by
+(G1). The first comparison gives \(|p-a\,u(z)|<5\cdot10^{-8}\), after division
+by \(|p+a\,u(z)|>.332\). So the error in \(\mathsf X\) is below
+\(2\cdot10^{-7}\), and \(|\mathsf X|<1.001\). The coefficient sums of \(w_0\)
+and \(w_0'\) at radius \(1.001\) are below \(1\) and \(.611\), the omitted
+coefficients of the saved polynomial sum to less than \(.000025\), and the
+local solution has error below \(1.7\cdot10^{-11}\). Hence
+\(|w_0(\mathsf X)-W_*(a\,u(z))|<.000026\). Also
+\(|p/A-u(z)|<2\cdot10^{-7}\) and \(|u(z)|<1.23\). Dividing the second
+comparison by \(.599^2\) costs less than \(.000034\). Replacing the numerator
+costs less than \(.000065\) before division. Replacing the two reciprocals
+costs at most \((.16+3)\cdot2\cdot10^{-7}/.599^2\), and the scale less than
+\(10^{-11}\). In all, \(|\mathsf Y-W_*(y)|<.00015\)
+on the segment.
+
+Finally \(i^{2j}T_{2j}(\mathsf t)=\cos(2j\arcsin\mathsf t)\), and
+\(0\le1-\cos(2j\theta)\le2j^2\sin^2\theta\). The odd terms are imaginary. With
+\(\mathsf t^2=\tau^2/(4a^2)\) this gives
+\begin{equation}\label{eq:G4}
+ .10853<-\operatorname{Re}W_*(\pm i\tau)<.10884+\frac{1.007\,\tau^2}{4Q}<.12+1.7\tau^2 .
+\end{equation}
+This proves (G4). The signed step uses all even coefficients together. It
+needs neither a sampling of the slit nor a difference of two separately
+estimated bank values.
+
+\emph{(G5).} On the upper semicircle as above there are polynomials
+\(B,W_1,\dots,W_4\) of degree \(50\) in \(x\), with squared moduli below
+\(43\), \(5.68\), \(1.12\), \(.277\) and \(.243\), such that, with
+\(.1596284403825\) in place of \(A^2\),
+\[
+ |D_jW_j+A^2+2P_{j+1}W_{j+1}|<2\cdot10^{-9}\quad(1\le j\le3),\qquad
+ |D_0B-2P_1W_1|<2\cdot10^{-7}.
+\]
+Here \(D_0\) approximates \(\hat h_{\le80}'(P_0)\). At \(P_4\) the
+polynomial \(W_4\) differs from the saved local solution at
+\((P_4-.56)/.33\) by less than \(10^{-8}\), using \(40\) coefficients and the
+remaining absolute mass. That argument has modulus below \(.92\). These are
+the values of the continued \(W_*\) along the orbit of the centers, by
+\eqref{eq:Wstar}: \(W_*\) at the first image is \(W_1\), and \(B\) is the
+outer integrand \(2u\varrho W_*(u)\) at the center.
+
+Along the orbit of the centers the error of \(W_4\) is below \(.000013\), by
+the local solution error and the derivative sum of the saved polynomial. With
+\(\epsilon_j=j\cdot10^{-6}\) the center errors, the errors \(e_j\) of
+\(W_3,W_2,W_1\) satisfy
+\[
+ e_j\le\frac{2\cdot10^{-9}+(.73\epsilon_j+2\cdot10^{-8})|W_j|+2\epsilon_{j+1}|W_{j+1}|+2(.94)e_{j+1}}{.599},
+\]
+which gives \(.00006\), \(.00022\) and \(.0008\). So the error of \(B\) at the
+center is below \(.005\), using the derivative error \(7\cdot10^{-6}+10^{-8}\)
+and division by \(.599\).
+
+To pass from the centers to the disks we differentiate the equation. From
+\(h'W_*=-Q-2uW_*(u)\) and \(2uu'=h'\),
+\[
+ W_*'(y)=-W_*'(u(y))-\frac{W_*(u(y))}{u(y)}-\frac{h''(y)}{h'(y)}\,W_*(y).
+\]
+On the fourth disk the normalized coordinate has modulus below \(.925\). The
+saved derivative sum and Cauchy's estimate for the solution error give
+\(|W_*'|<3.1\) and \(|W_*|<.51\) there. On the third, second and first disks
+we claim the derivative bounds \(5\), \(7\), \(12\) and the value bounds
+\(.55\), \(1.09\), \(2.45\). With the lower bounds \(.402\), \(.402\), \(.619\)
+for the next image and the bounds for \(|h''|\),
+\[
+ 3.1+\frac{.51}{.402}+\frac{.28(.55)}{.599}<5,\qquad
+ 5+\frac{.55}{.402}+\frac{.28(1.09)}{.599}<7,\qquad
+ 7+\frac{1.09}{.619}+\frac{.73(2.45)}{.599}<12 .
+\]
+Start at the true center and continue along straight segments, of lengths at
+most \(.002304\), \(.002402\) and \(.004002\). Multiplying by the derivative
+bounds and adding the center values gives strictly less than the value bounds.
+So the bounds hold up to the first exit, and hence on the whole disks.
+Reflection preserves absolute values. Replacing the center by the disk
+therefore costs at most \(12(.004)\cdot2(1.642)/.599<.264\) in the outer
+weight.
+
+The normalized angular measure on the circle, folded onto the upper
+semicircle, is \(2\,dx/(\pi(1+x^2))\). With \(\mathsf g=(1-x^2)/2\in[0,1/2]\),
+\[
+ \frac1{1+x^2}=\frac{1/2}{1-\mathsf g}\le\frac12\sum_{j=0}^8\mathsf g^j+\mathsf g^9 .
+\]
+Multiplying by \(|B|^2\), integrating with \(\int_{-1}^1T_k=2/(1-k^2)\) for
+even \(k\) and zero for odd \(k\), and multiplying by \(2/3.14\) gives less
+than \(24.09\). By the Cauchy--Schwarz inequality the normalized absolute
+integral is below \(\sqrt{24.09}+.005+.264<5.3\). This proves (G5), with the
+area mean, including the disks that meet the cut. This completes the proof of
+Lemma~\ref{le:geometry}.
+
+\subsection{The circle moments}\label{su:moments}
+
+It remains to bound the four circle integrals of \eqref{eq:tab}.
+
+\begin{lemma}\label{le:moments}
+At the exponent \(16\) the integrals of Section~\ref{su:comparison} satisfy
+\(\iota_{\rm circ}<.01565\), \(\iota_{{\rm circ},1}<.060\),
+\(\iota_{{\rm circ},2}<.495\) and \(\iota_{{\rm circ},3}<.0731\).
+\end{lemma}
+
+\begin{proof}
+Use the parametrization and the polynomials \(P_1\), \(D_0\) of the proof of
+(G3) and (G5). Put \(\mathsf r=|u(t)|\), \(\mathsf d=|h'(t)|\) and
+\(\mathsf e=|u(t)-1.3|\). Before the floor \(1.1\) is imposed, the angular
+density of \(\iota_{\rm circ}\) and two auxiliary densities are
+\[
+ \mathsf j=\frac{4\mathsf r}{\pi\mathsf d(1+x^2)}\Bigl(\frac{\mathsf r+.004}2\Bigr)^{16},\qquad
+ \mathsf j_3=\frac{2\mathsf j}{1.996-\mathsf r},\qquad
+ \mathsf j_1=\frac{1.3\mathsf j}{\mathsf e-.004} .
+\]
+For a source \(t'\) on the circle the disk average of \(|1-y/t'|^{-1}\) is at
+most \(2/(1.996-\mathsf r)\), which gives \(\mathsf j_3\). The density
+\(\mathsf j_1\) is used where \(\operatorname{Re}u(t)\ge1.3\).
+
+There are real polynomials \(\mathsf R,\mathsf D,\mathsf E,\mathsf J,\mathsf J_3,\mathsf J_1\)
+of degree \(64\) in \(x\) with
+\[
+ |\mathsf R^2-|P_1|^2|<10^{-9},\quad |\mathsf D^2-|D_0|^2|<10^{-8},\quad
+ |\mathsf E^2-|P_1-1.3|^2|<10^{-9},
+\]
+and such that the three formulas for \(\mathsf j,\mathsf j_3,\mathsf j_1\),
+with capitals substituted, the displayed denominators cleared and \(\pi\)
+replaced by \(3.14159265358979\), hold within \(10^{-10}\). Bernstein
+coefficients of degree \(180\), or \(320\) for \(\mathsf D\) and \(\mathsf J\),
+give \(\mathsf R>.79\), \(\mathsf D>.6003\), \(\mathsf E>.34\),
+\(0<\mathsf J<.03030\), and \(\mathsf R>1.21\) on \([0,1]\). Hence
+\(|\mathsf R-\mathsf r|,|\mathsf E-\mathsf e|<2\cdot10^{-6}\) and
+\(|\mathsf D-\mathsf d|<8\cdot10^{-6}\). Taking ratios of the positive
+expressions,
+\[
+ \mathsf j\le1.0001\mathsf J+10^{-9},\qquad
+ \mathsf j_3\le1.0001\mathsf J_3+10^{-8},\qquad
+ \mathsf j_1\le1.0001\mathsf J_1+10^{-8}.
+\]
+Indeed the first relative factor is at most
+\((1+.000002/.789)^{17}(1+.000008/.599)\) times the ratio of the two values of
+\(\pi\), which is below \(1.000058\). In particular \(\mathsf j<.03031\).
+
+The Chebyshev integration rule gives \(\int\mathsf J<.015516\),
+\(\int\mathsf J_3<.072691\) and \(\int\mathsf J_1<.052292\). On \([-1,.5]\)
+the integral of \(\mathsf J\) is below \(.002941\) and that of \(\mathsf J_1\)
+is above \(.007193\), by the primitive \(T_{k+1}/(2k+2)-T_{k-1}/(2k-2)\) of
+\(T_k\). The floor can only act where \(\mathsf r+.004<1.1\), hence only for
+\(x<0\), which has angular probability \(1/2\). Its extra mass is below
+\((1.1/.599)(.55)^{16}<.000129\). This gives \(\iota_{\rm circ}<.01565\) and
+\(\iota_{{\rm circ},3}<.0731\), the floor costing at most \(2/.9\) times as much in
+the latter. The floored mass on \([-1,.5]\) is below \(.003072\).
+
+For \(\iota_{{\rm circ},1}\), Bernstein comparisons of degree \(180\) give
+\(-\operatorname{Im}P_1>.437\) on \([-1,.5]\) and \(\operatorname{Re}P_1>1.41\)
+on \([.5,1]\). On the first part the disk has distance above \(.432\) from the
+real axis. On the second part its distance from \([1,1.3]\) is at least
+\(\mathsf e-.004\). Hence
+\[
+ \iota_{{\rm circ},1}<\frac{1.3(.003072)}{.432}+1.0001(.052292-.007193)+10^{-8}<.060 .
+\]
+
+For \(\iota_{{\rm circ},2}\) the disk average matters. For a disk of radius
+\(\mathsf b=.004\) whose center is at distance \(\mathsf D_*\) from the
+source, the average of the reciprocal distance is at most \(2/\mathsf b\), by
+integrating over concentric level sets. When \(\mathsf D_*>\mathsf b\) it is
+also at most \(1/\sqrt{\mathsf D_*^2-\mathsf b^2}\). Indeed the angular mean
+of the squared reciprocal distance on the circle of radius \(\rho\) about the
+center is \(1/(\mathsf D_*^2-\rho^2)\), by the geometric series, and the
+Cauchy--Schwarz inequality gives the claim. The source multiplier \(|t'|\) is
+at most \(2\). The part \(x\le.5\) costs at most \(2(.003072)/.432\). Write
+\(v=1-x\) on the rest. Bernstein comparisons of \(-\operatorname{Im}P_1\) with
+\(.86v\) on \([.5,1]\) and with \(.97v\) on \([.85,1]\) give differences above
+\(-10^{-7}\). So \(\mathsf D_*\ge.86v-.000002\) on the first interval and
+\(\mathsf D_*\ge.97v-.000002\) on the second. On \(.15\le v\le.5\) we have
+\(\sqrt{\mathsf D_*^2-\mathsf b^2}\ge.85v\), and this part costs less than
+\(.03031(2/.85)\log(10/3)<.086\). For \(0\le v\le.15\) use the cap \(1000\)
+until \(.97v-.000002=\mathsf b\), and then integrate the square-root bound.
+The cost is below
+\[
+ \frac{.03031}{.97}\bigl\{4.002+2\operatorname{arcosh}(.1455/.004)\bigr\}<.394,
+\]
+using \(\operatorname{arcosh}w\le\log(2w)\). So \(\iota_{{\rm circ},2}<.495\).
+\end{proof}
+
+The four bounds are below the entries \(.01571\), \(.060\), \(.521\) and
+\(.074\) of \eqref{eq:tab}. The comparison at \(16\) avoids the loss of a full
+disk radius in the logarithmic integral.
+
+\subsection{Computer-assisted: the polynomial comparisons}\label{su:ca2}
+% CA-PART 2: polynomial comparisons for (G1)-(G5) and the circle moments.
+
+We describe what is checked by computer and why it suffices. Three programs
+read the saved inverse \(\hat h\) of Section~\ref{su:ca1} and, where needed,
+the saved local solution of Section~\ref{su:ca4}. They use exact fractions or
+integers. Floating-point cosine projections only choose the trial
+coefficients, and no truth value depends on their accuracy.
+
+\emph{The program} \texttt{reductions.py} checks the scalar inequalities
+used for Proposition~\ref{pr:numbers} and for the slit part of (G1), the first
+image in (G2) and the first image in (G3): the values \(h(\pm2)\), \(h'(2)\),
+\(h''(2)\), the moment \(h_0+h_1+h_2\), the unit norm of \(\hat h\), and the
+three radius-two derivative errors of the profile data above.
+
+\emph{The program} \texttt{comparisons.py} checks the five coefficient
+inequalities for \(h_2,\dots,h_9\) of (G2), the Bernstein test of degree
+\(176\) and the tail bound of (G1), and all the comparisons of (G4): the two
+residual norms, \(\operatorname{Re}p>.332\), the three conditions on the even
+coefficients of \(\mathsf Y\), the tails at \(65\) and \(17\) and the sums of
+\(w_0,w_0'\) at \(1.001\). The program also checks further polynomial
+comparisons for the local operator that this paper does not use.
+
+\emph{The program} \texttt{circle\_return.py} checks, for (G3), the residuals
+and modulus bounds of \(P_0,\dots,P_4\) and \(D_0,\dots,D_3\), with the
+composition errors accumulated by the rule below; for (G5), the residuals and
+squared moduli of \(B,W_1,\dots,W_4\), the comparison with the saved local
+solution and the integral \(24.09\); and for Lemma~\ref{le:moments}, the
+squared-modulus and density identities, the Bernstein bounds and the integrals.
+Products of Laurent polynomials, with \(x=(s+s^{-1})/2\), are computed with
+integers at scale \(10^{42}\) per real component. Each product coefficient
+costs at most \(2\cdot10^{-42}\). In Horner composition the program adds this
+cost and the exact discarded mass outside degrees \(\pm100\) to the previous
+error times the radius bound \(2.001\), \(1.643\), \(.94\) or \(.92\) of the
+argument. The bounds for \(P_j\) are established before they are used as
+radii.
+
+The saved outputs are \texttt{reductions.out}, \texttt{comparisons.out} and
+\texttt{circle\_return.out}. The other numerical statements of this section
+are closed inequalities: the slit columns \(\ell_0,\ell_1,\ell_2\) of
+\eqref{eq:tab}, the entries of \eqref{eq:dual} and \eqref{eq:forcing}, the
+constants of Lemma~\ref{le:return}, of the endpoint test and of
+Section~\ref{su:signed}, and the sums and products displayed in
+Sections~\ref{su:geomproof} and~\ref{su:moments}. Each is a finite evaluation
+of a displayed formula at rational constants, together with elementary
+exponential inequalities. No inverse of a block of Taylor rows of the
+eigenvalue problem and no mesh is used in this section.

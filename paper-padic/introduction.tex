@@ -5,13 +5,18 @@ We study the period-doubling renormalization equation \(f(f(a^dt)^d)=-af(t)\), \
 For even \(d\) it is the \(p\)-adic Cvitanovi\'c--Feigenbaum equation for the spatial map \(f(z^d)\), and for odd \(d\) it describes a spatial map folded by a sign.
 Under a natural normalization, equivalent to \(\|f(a^dt)^d-1\|\le|a|\) for the Gauss norm, fixed points exist exactly when \(p\) divides \(d\).
 There are then \(p-1\) of them, permuted simply transitively by the Galois group of \(\mathbb Q_p(\zeta_p)\), and each scale \(a\) has valuation \(v_p(d)+1/(p-1)\).
-Outside the normalized class we classify the fixed points in a strictly larger range and find infinitely many for every \(p\) and \(d\).
-The remaining ones are described by non-effective tables of finite residue computations.
+For each primitive period \(m\ge3\), each prime \(p\ge m\), and each sufficiently large multiple \(d\) of \(p\), we classify simple fixed points in an explicit residue chart and give their coefficient fields by radicals.
+For period doubling we also classify the fixed points outside the normalized class, for both signs of the equation.
+They are countably infinite for every \(p\) and \(d\) and are indexed by finite combinatorial labels.
+Each label contributes one Galois orbit of \(L\) fixed points with a totally ramified coefficient field of degree \(L\), and reduced profiles with critical points occur for every multiplicity.
+The fixed points with given six norm invariants form a finite, computable union of Galois orbits; over an effectively presented finite extension their residue tables are computable.
+Membership in the set of scale valuations is decidable.
 At a normalized fixed point the derivative of renormalization has exactly two expanding eigenvalues \(\delta\) and \(\lambda\), of valuations \(-d\,v_p(a)\) and \(-v_p(d)\), and \(\lambda^m\ne\delta\) for all \(m\ge2\).
 The rest of the spectrum lies in the disc of radius \(p^{-1/(2(p-1))}\).
 The scale and both eigenvalues generate \(\mathbb Q_p(\zeta_p)\).
 In the family \(f+ct\) the fast eigenvalue governs a cascade of superstable parameters of periods \(2^{n+1}\), converging at the rate \(\delta\).
-The closure of the critical orbit is a binary adding machine, with sharp H\"older exponent \(v_p(a)\log_2p\).
+Outside the normalized class we determine the expanding spectrum and the cascades at the fixed points whose reduced profile has no critical point, and we exhibit fixed points with critical points whose closest superstable parameters have no limiting gap ratio.
+For a normalized fixed point, the closure of the critical orbit of the spatial map is a binary adding machine, with sharp H\"older exponent \(v_p(a)\log_2p\).
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -51,6 +56,7 @@ So the derivative normalization reduces to the Artin--Schreier polynomial.
 
 \begin{maintheorem}[Fixed points]\label{th:A}
 Let \(d\ge2\).
+Here fixed points satisfy \(f'(0)\ne0\), \(f(0)=1\), and the domain conditions for \(R\) above.
 \begin{enumerate}
 \item Normalized fixed points of \(R\) over \(\mathbb C_p\) exist if and only if \(p\mid d\).
 There are then exactly \(p-1\) of them.
@@ -60,24 +66,29 @@ They are permuted simply transitively by \(\operatorname{Gal}(K/\mathbb Q_p)\), 
 This is equivalent to two strict inequalities, and each is sharp separately. One of the witnesses is a quadratic fixed point over \(\mathbb Q_2\) that fails both normalization conditions.
 \item All fixed points with \(\|S-1\|^2<|a|\) are classified: there is one for each primitive \(p^j\)-th root of unity, for the indices \(1\le j\le e\) singled out by an explicit inequality, and \(j=1\) is retained when \(p\mid d\). Its coefficient field and its scale field are \(\mathbb Q_p(\zeta_{p^j})\).
 \item For every \(p\) and every \(d\) there are infinitely many fixed points, with scale valuations accumulating at a finite value and coefficient fields of unbounded degree.
-Every fixed point is an \(m\)-th power of a fixed point of order \(md\) with a simple zero at the fixed point of its inner map, and those whose root has a zero-free derivative are classified explicitly.
-\item All fixed points with \(\|S-1\|^2\ge|a|\) are described by non-effective tables of finite residue computations, indexed by rational norm data and finite extensions of \(\mathbb Q_p\).
-Each fixed point is determined by finitely many of its coefficients and its scale.
-The exact coefficient fields and the numbers of fixed points with given data are read off from the separated rows of the tables.
-The table entries are eventual values of decreasing sequences of finite sets, and the description supplies no known stopping rule.
-The total number is countably infinite or of the cardinality of the continuum according to whether the separated rows are bounded.
+Every fixed point is an \(m\)-th power of a fixed point of order \(md\) with a simple zero at the fixed point of its inner map.
+\item All fixed points are classified.
+They correspond bijectively to pairs of a finite label and a zero of an explicit scalar equation on a circle.
+The label records the multiplicity \(m\), the cycles of critical points of the reduced inner series under return maps with their orders, and a cyclotomic tie.
+Each label gives one Galois orbit of \(L\) fixed points, whose coefficient fields are totally ramified of degree \(L\).
+The set of fixed points is countably infinite, every coefficient field is finite over \(\Qp\), and reduced profiles with critical points occur for every multiplicity.
+Each fixed point is determined by finitely many coefficients and its scale.
+The fixed points with prescribed norm invariants form a finite, computable union of Galois orbits, and it is decidable whether a given rational number is the valuation of a scale.
 \end{enumerate}
 \end{maintheorem}
 
-Parts (1) and (2) are Theorems~\ref{th:class} and~\ref{th:spatial}, and parts (3)--(6) are Theorems~\ref{th:test}, \ref{th:strict}, \ref{th:extract}, \ref{th:zerofree} and~\ref{th:tables} and Corollary~\ref{co:infinite}.
-Section~\ref{se:outside} treats both signs in \eqref{eq:cf}.
-The classification is thus complete within the normalized class.
-Outside it the set of fixed points is infinite. Its structure is given by closed formulas in the range of part (4) and in the zero-free sector of part (5).
-In general it is reduced to residue tables with finite determination.
-The tables do not decide whether fixed points with a critical extracted root exist, or whether the set of fixed points is countable (Section~\ref{se:open}).
+Parts (1) and (2) are Theorems~\ref{th:class} and~\ref{th:spatial}, parts (3)--(5) are Theorems~\ref{th:test}, \ref{th:strict} and~\ref{th:extract} and Corollary~\ref{co:infinite}, and part (6) is Theorems~\ref{th:tables}, \ref{th:rows}, \ref{th:rowdecide} and~\ref{th:membership} and Corollary~\ref{co:countable}.
+Sections~\ref{se:outside} and~\ref{se:rows} treat both signs in \eqref{eq:cf}.
+Within the normalized class the classification is Theorem~\ref{th:class}.
+The same method classifies fixed points with returns of any primitive period \(m\ge3\) for \(p\ge m\), \(p\mid d\), and \((d-1)(v_p(d)+1/(p-1))/(m-1)>2v_p(d)+1/(p-1)\).
+In each of the specified residue charts there are \((p-1)(m-1)d^{m-2}\) fixed points, all simple, with coefficient fields given by explicit radicals over \(\Qp(\zeta_p)\) (Theorem~\ref{th:primitive} below).
+Outside the normalized class for period doubling, closed formulas cover the range of part (4) and the fixed points whose reduced root has no critical point (Theorem~\ref{th:zerofree}).
+For the others, the reduced inner series factors through centered powers at its cycles of critical points, separated by analytic isometries (Theorem~\ref{th:normalform}).
+The six norm invariants of every fixed point, its reduced degree and its radius are given by explicit rational formulas in the label (Theorem~\ref{th:rowdata}).
+Critical points are located by finite addresses, but the scale valuation does not determine these addresses (Theorem~\ref{th:membership}).
 Section~\ref{se:radii} also computes the radius of the scale-free solution of the equation, which is \(p^{-e-1/N}\) if \(p\mid d\) and \(1\) otherwise (Theorem~\ref{th:free}).
 It diverges at the branches, which is the first difficulty listed in Section~\ref{su:needed}.
-A side computation for \(d=p=2\) gives the radius of the corresponding scalar (Theorem~\ref{th:scalar}). It is not used elsewhere.
+A side computation for \(d=p=2\) gives the radius of the corresponding scalar (Theorem~\ref{th:scalar}), and for \((d,p)=(2,3)\) we compute the effect of every dyadic spatial degree on the scalar (Theorem~\ref{th:cutoff}). Neither is used elsewhere.
 
 From now on \(p\mid d\) and \(f\) is a normalized fixed point, called a \emph{branch}.
 Write \(x=a^d\) and \(C=-1/f'(0)\).
@@ -131,7 +142,12 @@ There is no integral conjugacy of the centered return to Lubin--Tate multiplicat
 
 These are Theorems~\ref{th:marker}, \ref{th:lattice}, \ref{th:generation}, \ref{th:markedfields} and~\ref{th:fieldformula} and Proposition~\ref{pr:formal}.
 The generation statements are the main content.
-The field formula for individual points (Theorem~\ref{th:fieldformula}) refines them and is not used elsewhere.
+The field formula for individual points (Theorem~\ref{th:fieldformula}) refines them.
+For \(p\ge7\), and for \(p=5\) with \(d\) odd, every nonzero point of the critical orbit other than \(1\), every point of a marked repelling cycle, and every point of a center cycle at a time whose odd part exceeds one, generates \(K\) (Theorem~\ref{th:fullfield}).
+The prefixes \(r\) for which some coordinate \(q^ry\), with \(y\) a nonzero unit-valued factor in the three marked families, lies in a proper subfield are sparse: at most \(O((N_0+1)^{\log_p(2)/k})\) of them lie in \([0,N_0]\).
+For \(p=3\) and \(d=6\), the field of every coordinate in an explicit infinite family of addresses is decided at the precision \(17/2\) (Theorem~\ref{th:ternarydescent}).
+On a normalized branch at any odd prime, for a fixed prefix and continuation, every logarithm coordinate of a small tail with \(s\) zero digits is nonzero and decided at an explicit precision linear in \(s\) outside a sparse set of gap lengths.
+At most \(O_{p,d}(1+\log^*T)\) gap lengths \(s\le T\) give a vanishing coordinate (Proposition~\ref{pr:longgaps} below).
 For \(p=2\) all these objects lie in \(\mathbb Q_2\).
 
 \begin{maintheorem}[Addresses]\label{th:E}
@@ -142,6 +158,28 @@ For odd \(p\) its forward differences at \(0\) are units. For \(p=2\) its Mahler
 
 This is Theorem~\ref{th:addresses}.
 
+The last theorem returns to the fixed points outside the normalized class.
+Write \(f=F^m\) as in Theorem~\ref{th:A}(5), with \(\mu\) the scale of \(F\), \(q=\mu^m\) and \(r=\sigma q^d\).
+
+\begin{maintheorem}[Outside the normalized class]\label{th:F}
+Let \(f\) be a fixed point of either sign outside the normalized class.
+\begin{enumerate}
+\item The Fredholm determinant of the derivative of renormalization at \(f\) is an explicit convergent sum of minors, and passing from \(F\) to \(f=F^m\) adds exactly the eigenvalues \(\mu^{i-m}\), \(0\le i\le m-2\).
+\item If \(F\) has no critical point, with label \((m,\upsilon,j)\), where \(\upsilon\) is the time of the tie, the derivative has exactly \(\upsilon+m+1\) eigenvalues outside the closed unit disc, with explicit norms, and none on its boundary.
+In the family \(f+ct\) in the signed shell chart, for every \(n\ge1\) the disc \(|c|\le|q||m||r|^n\) contains exactly \(m\) simple superstable parameters of period \(2^{n+1}\), all on the boundary.
+At depth zero the unique period-two parameter is \(-q\).
+For any selection of one center at each positive depth, the ratios of consecutive gaps tend to the eigenvalue of norm \(1/|r|\).
+\item For every fixed point, the closest superstable parameters of period \(2^n\) lie on circles of strictly decreasing radii, computable at each depth, and these radii tend to zero for \(m>1\) and in several critical sectors.
+For the \(14\) ternary fixed points of sign \(\sigma=-1\) in Example~\ref{ex:ternary} the closest parameter is unique at each depth, and the valuations of the ratios of consecutive gaps alternate between \(-72/14\) and \(-66/14\).
+\item For a zero-free label, the exact powered scale-field degree is given by Theorem~\ref{th:powerfields}.
+At \(\upsilon=0\) every positive power has full scale field.
+At odd \(p\) the support rule is applied after raising to the \(p\)-part of \(m\); the degree stays full if the prime-to-\(p\) part of \(m\) is coprime to \([\Qp(\mu):\Qp]\).
+\end{enumerate}
+\end{maintheorem}
+
+These are Theorems~\ref{th:fredout}, \ref{th:spectrumout}, \ref{th:cascadeout}, \ref{th:critcascade}, \ref{th:gapcounter} and~\ref{th:powerfields}.
+Part (3) contrasts with Theorem~\ref{th:C} and part (2): at a critical fixed point the gap ratios of the closest superstable parameters need not converge.
+
 Nothing in this paper bears on the arithmetic of the real Feigenbaum constants \(\delta\) and \(\alpha\).
 The \(p\)-adic fixed points share the functional equation with the real one, not its solution.
 
@@ -149,7 +187,7 @@ The \(p\)-adic fixed points share the functional equation with the real one, not
 Four features of the results make the \(p\)-adic equation worth solving.
 First, the two families have different superstable-parameter behavior.
 For \(z^d+c\) with \(p\mid d\), superstable parameters of different periods are at distance one, and along a sequence with pairwise distinct periods the ratios of consecutive gaps do not converge (Proposition~\ref{pr:polynomial}).
-For \(f+ct\), the superstable centers form a cascade whose consecutive gap ratios converge to \(\delta\) in the convention of Theorem~\ref{th:C}.
+For \(f+ct\) at a normalized fixed point, in the normalized fold of Theorem~\ref{th:C}, the superstable centers form a cascade whose consecutive gap ratios converge to \(\delta\); the signed shell chart is reserved for the general \(\sigma\)-fixed case (Theorem~\ref{th:F}).
 Second, the solutions are arithmetic objects of a recognizable kind.
 At a branch \(G\equiv t^p-t\) modulo \(\theta\) (Remark~\ref{re:Gmodtheta}).
 The branch field \(K=\Qp(\zeta_p)\) from Theorem~\ref{th:class} is the first Lubin--Tate division field for the uniformizer \(p\) (Section~\ref{su:formal}, \cite{LubinTate}).
@@ -162,7 +200,7 @@ In both cases the spatial map expands a pair of points of the orbit closure (Sec
 Fourth, some features have no real counterpart.
 At a branch there are two expanding directions, with \(v(\lambda)=-v(d)\) for the slower one (Theorem~\ref{th:B}).
 Lanford's real quadratic fixed point has a one-dimensional expanding subspace in his normalized even analytic space \cite{Lanford}.
-Normalized solutions exist exactly when \(p\mid d\), and there are infinitely many unnormalized solutions for every \(p\) and \(d\) (Theorems~\ref{th:class} and~\ref{th:powers}).
+Normalized solutions exist exactly when \(p\mid d\), and there are countably infinitely many unnormalized solutions for every \(p\) and \(d\), classified by finite labels (Theorems~\ref{th:class}, \ref{th:powers} and~\ref{th:rows}).
 
 \subsection{Earlier work}\label{su:history}
 
@@ -170,7 +208,8 @@ Feigenbaum \cite{F78,F79} and, independently, Coullet and Tresser \cite{CT} disc
 Collet, Eckmann and Lanford \cite{CEL} studied maps of the interval with this behavior, and Lanford \cite{Lanford} gave a computer-assisted proof of the existence and hyperbolicity of the quadratic fixed point.
 Epstein \cite{Epstein} gave proofs of existence for all even orders.
 Sullivan \cite{Sullivan}, McMullen \cite{McMullen} and Lyubich \cite{Lyubich} developed the conceptual theory, and Avila and Lyubich \cite{AL11} treated all even orders.
-The author's companion papers concern the real quadratic fixed point: its hypertranscendence \cite{Hyper}, the poles of the resolvent of its linearization \cite{Resolvent}, and how many renormalization levels determine it \cite{Inverse}.
+The author's companion papers concern real period doubling: its hypertranscendence \cite{Hyper}, the poles of the resolvent of its linearization \cite{Resolvent}, how many renormalization levels determine it \cite{Inverse}, and the behavior of the fixed point near the two ends of the critical-order range \cite{TwoEnds}.
+The physical specialization \(E=a^{d-1}\) of the free-scale equation in \cite[Section~8]{Hyper} is the equation studied here, in the corresponding coordinates. That paper studies the free-scale germ and its derivatives in Theorems~3--6, including the local-prime argument in Section~9. The classification of fixed profiles over \(\mathbb C_p\) for integer \(d\ge2\) is the subject of the present paper.
 
 Dynamics over nonarchimedean fields is a large subject.
 We mention the books of Silverman \cite{Silverman}, Baker and Rumely \cite{BakerRumely} and Benedetto \cite{Benedetto}.
@@ -221,6 +260,7 @@ The problem has its own difficulties.
 \item The derivative of \(R\) is an infinite-rank operator whose spectrum must be found without numerical diagonalization, uniformly in \(p\) and \(d\).
 \item For odd \(d\) the operator \(R\) does not correspond to iterating a single analytic map.
 \item The Galois action on the branches is visible only in corrections far below the leading digits.
+\item Outside the normalized class the reduced inner series may have critical points, which travel along infinitely many return maps, so the contraction and the counting on a circle of the zero-free case do not apply directly.
 \end{enumerate}
 
 \subsection{The new ideas}\label{su:ideas}
@@ -249,6 +289,21 @@ The second digit is what separates the inversion automorphism.
 \item \emph{Logarithms of conjugate ratios.}
 Field generation for the marked repelling points and their multipliers reduces to nonvanishing of logarithms of Galois ratios, decided at the first digit where the critical correction is visible.
 The formula for the field of an individual point combines such logarithms with a tame contribution, from the power of \(\theta\), and a torsion contribution, from the \(p\)-th root of unity digit.
+\item \emph{Charts at critical cycles.}
+The cyclic critical points of the reduced inner series form finitely many cycles of return maps.
+The remaining critical points have finite incoming addresses.
+The images of return words of equal length are disjoint.
+Koenigs charts at these cycles turn the expansion of the inner series along return words into a composition of centered powers and analytic isometries.
+\item \emph{A forced cyclotomic tie.}
+Comparing the image of a return disc with the distance between two orbits shows that a shell of roots of unity must be met after the last critical stage.
+This fixes the norm of the remaining parameter as \(p^{-1/L}\).
+\item \emph{Updating only the isometries.}
+Keeping the powers exact and updating the isometries by normalized divided differences gives a contraction.
+The remaining scalar has reduction of width \(L\) on its circle, which forces a single simple Galois orbit.
+\item \emph{An identity for the scale valuation.}
+The scale valuation is an identity in the increments of integer stage exponents, and a pruned backward search, together with the realization of records by cyclic words through a finite graph, decides the set of valuations.
+\item \emph{A single winning perturbation.}
+In the ternary square-mark example, on the parameter line of the critical fixed point, a unique largest perturbation along the return words determines the closest superstable parameter, which gives the alternating gap ratios.
 \end{enumerate}
 
 \subsection{What is new and what is known}\label{su:new}
@@ -257,21 +312,28 @@ Several ingredients are standard, and we use them as such.
 The local stable and unstable graphs follow the usual sequence-space proof of the stable manifold theorem, in the ultrametric form of Gl\"ockner \cite{Glockner}. What is new is the spectral input that fixes their dimensions.
 The branch field is the first Lubin--Tate division field \cite{LubinTate}, and the inner power is multiplication by \(d\) in the multiplicative formal group. What is new is the marked scale correction, the field of \(\delta\) and \(\lambda\), the lattices of the actual scale, and the obstruction to a formal-group model of the critical dynamics.
 Binary time on critical orbits is classical in real dynamics \cite{BuescuStewart,McMullen,Buescu,DSV09}, and Mahler's theorem \cite{Mahler} gives the continuity criterion. What is new is the conjugacy for the \(p\)-adic branches, the exact exponent, and the sharp decay of the Mahler coefficients.
+The Koenigs linearization at attracting fixed points is classical, and we include the short proof we need.
 The classification, the radii, the spectral split, the absence of resonance, the cascade, the fold and the results on profiles outside the normalized class are new as far as we know.
 
 No step of the proofs uses a computer.
+One exact finite computation is quoted in Section~\ref{se:open}, and no proof uses it.
 
 \subsection{Organization and notation}\label{su:org}
 
 Section~\ref{se:setup} collects facts on Tate algebras and roots of unity and defines the normalized class.
-Section~\ref{se:class} classifies the normalized fixed points, and Section~\ref{se:radii} computes the three radii.
-Section~\ref{se:outside} treats the profiles outside the normalized class.
+The paper has two parts.
+Sections~\ref{se:setup}--\ref{se:addresses} treat the normalized class and its branches.
+Section~\ref{se:class} classifies the normalized fixed points and the fixed points with primitive returns of period \(m\ge3\) in a residue chart, and Section~\ref{se:radii} computes the three radii.
 Section~\ref{se:spectrum} proves hyperbolicity and computes the corrections of the eigenvalues.
 Section~\ref{se:arith} studies the branch field and proves the absence of resonance.
 Section~\ref{se:graphs} constructs the invariant graphs and the eigen-curves.
 Section~\ref{se:cascade} proves the cascade theorem.
-Section~\ref{se:fields} determines the fields of the marked points and compares the dynamics with formal groups.
-Section~\ref{se:addresses} treats the binary addresses, and Section~\ref{se:open} lists open problems.
+Section~\ref{se:fields} determines the fields of the marked points, decides them effectively for restricted addresses, proves generation of the branch field by marked points, and compares the dynamics with formal groups.
+Section~\ref{se:addresses} treats the binary addresses.
+Sections~\ref{se:outside}--\ref{se:arithout} treat all fixed profiles.
+Section~\ref{se:outside} treats the profiles outside the normalized class: the normalization test, the strict range, root extraction, delayed returns and finite determination.
+Section~\ref{se:rows} classifies all fixed profiles and proves the finite decisions, Section~\ref{se:dynout} studies the derivative and the cascades outside the normalized class, and Section~\ref{se:arithout} treats the scale fields of powers.
+Section~\ref{se:open} lists open problems.
 
 Throughout, \(|x|=p^{-v(x)}\), norms of series are Gauss norms on the closed unit disc unless a radius is named, and \(O(y)\) denotes a quantity of norm at most \(|y|\), also for operators.
 We write \(h=1/(p-1)\), \(N=p-1\), \(e=v(d)\), \(k=v(a)\), \(q=-a\), \(x=a^d\), \(b_*=a^{d-1}\), \(C=-1/f'(0)\), \(G=Cf\), \(u=-G'(1)\), \(U(t)=f(xt)\) and \(S=U^d\).
@@ -297,11 +359,15 @@ c_n & the superstable parameters of the family \(f+ct\) (Theorem~\ref{th:C})\\
 \end{center}
 
 A few letters also have a local meaning, fixed where it is introduced.
+In Section~\ref{su:primitive}, \(f\), \(q\), \(C\) and \(G\) refer to the operator \(R_m\) of primitive period \(m\), and \(s\), \(b\), \(D\) and \(y_i\) are local.
 In Section~\ref{se:outside}, \(\sigma\in\{1,-1\}\) is the sign of the equation, \(r=\sigma q^d\) is the inner argument, and \(E=v(D)\) for the order \(D=md\) of an extracted root.
 In Theorem~\ref{th:zerofree} the letter \(k\) is the delay and \(L\) is the number of profiles in an orbit.
+In Theorem~\ref{th:F} and Section~\ref{se:dynout} the delay is written \(\upsilon\); it is the time of the tie, denoted \(k\) in Definition~\ref{de:label} and Theorem~\ref{th:zerofree}.
 In Section~\ref{su:tables}, \(K'\) is an arbitrary finite extension of \(\Qp\) and \(T\) is a radius of convergence.
 The letter \(\beta\) is the residue label of a branch in Sections~\ref{se:class} and~\ref{se:arith}, and a contraction ratio in the proof of Theorem~\ref{th:cascade}.
 The letter \(T\) is the update map in Section~\ref{se:class}, and \(T=\zeta^{-1}\) in Sections~\ref{se:arith} and~\ref{se:fields}.
 The letter \(r\) is a radius in Section~\ref{se:spectrum}, and \(r(z)\) is the sign retraction of Section~\ref{se:cascade}.
 In Section~\ref{se:radii}, \(E\) is the free scalar.
+Sections~\ref{se:rows}--\ref{se:arithout} fix further local notation at their beginnings.
+In particular \(\mathsf T_i\) are return maps, \(\beta_l\) are norms attached to critical cycles, and \(L\) is the size of a Galois orbit in Section~\ref{se:rows}, while \(L(w)\) is a logarithm in Sections~\ref{su:descentrestricted} and~\ref{su:fullfield}.
 In Theorem~\ref{th:addresses}(4), \(c_n\) are Mahler coefficients.

@@ -1,18 +1,14 @@
-\section{Finite certificates and the comparison with numerics}\label{se:certificates}
+\section{Finite certificates, the eigenvalue \texorpdfstring{\(1\)}{1} and the comparison with numerics}\label{se:certificates}
 
-Three groups of facts used above are finite computations. They are the
-enclosure of the fixed point, the local inverse with the local solution
-\(W_*\) and the shifted inverses, and four bordered systems at the largest
-eigenvalues. Each is in its own subsection. Each bound is verified
-by integer comparisons before decimals are printed. Some programs use
-floating-point proposals whose bounds are checked by integer arithmetic. The
-program for this section is \texttt{low5.js}. The programs for
-Sections~\ref{se:finite} and~\ref{se:weighted} are \texttt{cones5.js} and
-\texttt{geo4.js}. The profile constants of Proposition~\ref{pr:numbers} are
-evaluated with exact rational interval arithmetic by
-\texttt{prop\_numbers.py}.
-The sign of \(W_*(0)\), treated in Section~\ref{su:W0}, is read from the slit
-envelope that \texttt{geo4.js} certifies in Section~\ref{su:ca2}.
+Two groups of facts used above are finite computations. They are the
+enclosure of the fixed point, and the local inverse with the local solution
+\(W_*\) and the shifted inverses. Each is in its own subsection. Each bound is
+verified by integer comparisons before decimals are printed. The program for
+both is \texttt{low5.js}, which uses floating-point proposals whose bounds are
+checked by integer arithmetic. The section also proves the sign of
+\(W_*(0)\) from the paired forcing identity of Section~\ref{su:geomproof}, and
+it proves by a real comparison that the eigenvalue \(1\) is visible with a
+positive amplitude. It ends with the comparison with Varin's table.
 
 \subsection{Computer-assisted: the fixed-point enclosure}\label{su:ca3}
 % CA-PART 3: rigorous enclosure of the fixed point.
@@ -33,7 +29,7 @@ In \(\mathcal L(1,2.5)\) there is exactly one fixed point \(F\) of
 \(\mathcal R\) with \(\|F-P_f\|_1\le10^{-15}\). It is real and equals \(f\).
 \end{proposition}
 
-The proof has five parts. Only the radius \(10^{-15}\) is used below.
+The proof has five parts. Below we use the radius \(10^{-15}\), and Section~\ref{se:finite} also uses the displacement and the contraction constant of part~(2).
 
 \emph{(1) Analytic estimates on a ball.} On the complex ball
 \(\|F-P_f\|_1\le.001\) the normalized norms of the two inner arguments
@@ -148,30 +144,22 @@ This is the input of Lemma~\ref{le:local}. The saved output is \texttt{low5.out}
 
 \subsection{The sign of \(W_*(0)\)}\label{su:W0}
 
-The sign of \(W_*(0)\) fixes the sign of the amplitudes, and
-\(W_*(0)\ne0\) is the reason for the exponent \(3/2\). It is part of the
-slit envelope (G4) of Lemma~\ref{le:geometry}, which is needed in any case for
-the weighted estimate and is certified by \texttt{geo4.js}.
+The sign of \(W_*(0)\) fixes the sign of the amplitudes for large \(m\), and
+\(W_*(0)\ne0\) is the reason for the exponent \(3/2\).
 
 \begin{proposition}\label{pr:W0}
-\(-.12<W_*(0)<-.105\). In particular \(W_*(0)<0\).
+\(-.10884<W_*(0)<-.10853\). In particular \(W_*(0)<0\).
 \end{proposition}
 
 \begin{proof}
 The point \(\tau=0\) belongs to the slit: it corresponds to \(s=1\), where
-\(h(1)=0\), and \(y=\pm i\tau=0\). It is the center \(j=0\) of the grid of
-Section~\ref{su:ca2}, with a disk of radius \(.000501\) about the origin. The
-function \(W_*\) is real on the real axis, so \(W_*(0)=\operatorname{Re}W_*(0)\).
-At this center the program \texttt{geo4.js} encloses \(\operatorname{Re}W_*\) by
-\(-.1087\) with error at most \(.0023\), so \(W_*(0)\) lies in
-\((-.1110,-.1064)\), and it checks, as an integer comparison at scale
-\(10^{50}\), the two inequalities of (G4) for the whole disk. Thus
-\(-W_*(0)>.105\) and \(-W_*(0)<.12\). The margin is \(.0014\) over the bound
-\(-.105\), and \(.1064\) over zero. \(\square\)
+\(h(1)=0\), and \(y=\pm i\tau=0\). The function \(W_*\) is real on the real
+axis, so \(W_*(0)=\operatorname{Re}W_*(0)\). The estimate \eqref{eq:G4} at
+\(\tau=0\) gives the claim.
 \end{proof}
 
 \begin{remark}
-The sign has a structural explanation, which we do not use. Put \(g(x)=f(x^2)\).
+A different explanation of the sign, which we do not use, is the following. Put \(g(x)=f(x^2)\).
 The equation for \(W_*\) at the points \(g(x)\) and \(x\) is a first order
 relation, with a coefficient of absolute value \(|g'(x)|\), along the orbit
 of the inverse branch \(u\) of \(g\) that starts at \(u(0)\). The orbit is
@@ -186,121 +174,347 @@ The comparison needs only the profile, but we have not carried it through
 as a proof.
 \end{remark}
 
-\subsection{Computer-assisted: the largest eigenvalues}\label{su:ca6}
-% CA-PART 6: small bordered systems.
+\subsection{The eigenvalue \texorpdfstring{\(1\)}{1}}\label{su:one}
 
-Let \(M\) be the operator \(\mathcal L\) of Section~\ref{se:setting} in the
-form
-\[
- Mw=q^{-1}\{w(S)+2f(A)f'(S)w(A)\},\qquad M(f'v)=f'Tv .
-\]
-The two forms of \(\mathcal L\) agree. Indeed differentiating \(f(S)=qf\) gives
-\[
- f'(t)=f'(S)\,\frac{2Qf(Qt)f'(Qt)}q .
-\]
-Both branch maps carry each disk used below strictly into itself, as
-checked by their normalized norms, and they preserve \([0,1]\).
-By Schwarz contraction in the disk metric every long enough word carries
-the disk into the analytic neighborhood of \([0,1]\) on which \(T\)
-is defined. The argument of Lemma~\ref{le:spaces}, with an inverse power
-on each nonzero generalized eigenspace, then identifies the spectra with
-algebraic multiplicities on the disk and on \(X\). The function \(1\) of
-\(T\) corresponds to \(f'\), and the evaluation at \(t=1\) of \(v\) to the
-evaluation of \(f'v\) divided by \(f'(1)\).
+The eigenvalue \(1\) is simple by Proposition~\ref{pr:spectral}, and its
+eigenfunction is \(G=-V_0=f\Upsilon+2t\) of \eqref{eq:modes}, where
+\(\Upsilon=-1/f'\). Its amplitude is
+\(\mathbf a=[\Pi_11](1)\). We show that it is positive by a comparison on the
+real interval. The alternation of signs of Proposition~\ref{pr:finite} would
+predict the opposite sign at this index, so some argument specific to the
+eigenvalue \(1\) is needed. We first derive the properties of the profile
+that the comparison uses. They follow from the representation
+\eqref{eq:mixture} of \(h\) and the numbers of Proposition~\ref{pr:numbers}.
 
-\emph{Bordered systems.} Let \(\lambda\ne0\) and let \(e\) be a vector.
-Define on \(\mathcal L(c,r)\oplus\mathbb C\), with the sum norm,
-\[
- \mathcal B_\lambda(w,s)=\bigl((I-\lambda^{-1}M)w+se,\ w(1)\bigr).
-\]
-The program checks that \(\|I-L\mathcal B_\lambda\|\le\kappa_0<1\), where
-\(L\) is the approximate inverse of the retained block and the identity on the
-omitted columns. The bound includes the omitted columns, which carry the
-factors \(|(1-c)/r|^n\) of the border row and the \(n\)th powers of the
-two normalized branch arguments. Then \(\mathcal B_\lambda\) is invertible.
+We note the form of \(T\) on \([0,1]\). Put \(s=S(t)\) and
+\(l(t)=-S'(t)\). Then
+\begin{equation}\label{eq:Treal}
+ (Tv)(t)=\frac{v(Qt)}Q-\frac{v(s)}{l(t)} .
+\end{equation}
 
-\begin{lemma}\label{le:border}
-Suppose that \(\mathcal B_\lambda\) is invertible, that \(\lambda\) is an
-algebraically simple eigenvalue of \(M\), and let \(e\) be the border vector. Let \((w,s)=\mathcal B_\lambda^{-1}(f',0)\). If \(s\ne0\), then
-\(f'\) is not in the range of \(I-\lambda^{-1}M\), and every eigenfunction
-\(w_0\) of \(\lambda\) has \(w_0(1)\ne0\). So the pole of \(R\) at
-\(1/\lambda\) is visible.
+The function \(\Upsilon=-1/f'\) is positive on \([0,1]\). Put
+\[
+ \mathcal G=\Upsilon^2,\qquad
+ \Sigma=-\operatorname{Sch}f,\qquad
+ \gamma=\Upsilon'/\Upsilon,\qquad Z=\mathcal G\,\Sigma,
+\]
+where \(\operatorname{Sch}f=f'''/f'-\tfrac32(f''/f')^2\). Since \(h'(y)=1/f'(h(y))\),
+\begin{equation}\label{eq:Ups}
+ \Upsilon(h(y))=-h'(y),\qquad \Upsilon(0)=\beta,\qquad
+ \Upsilon(1)=-h'(-a)=2a .
+\end{equation}
+By Proposition~\ref{pr:numbers}, \(f(Q)>.75\), so \(S\) is decreasing on
+\([0,1]\) from \(S(0)=1\) to \(S(1)=f(Q)^2>.56\). Thus
+\(s=S(t)\in(.56,1]\) for \(0\le t\le1\).
+
+\begin{lemma}\label{le:chain}
+For \(0\le t\le1\),
+\begin{align}
+ l&=\frac{2Q\sqrt s}{\Upsilon(Qt)}, \qquad l^2\,\mathcal G(t)=Q\,\mathcal G(s),
+ \label{eq:l}\\
+ \Sigma(t)&=l^2\,\Sigma(s)+Q^2\Sigma(Qt)+\frac{3l^2}{8s^2},
+ \label{eq:Sigma}\\
+ 2s\theta&=1+\sqrt s\,\Upsilon'(Qt),\qquad \theta:=S''/l^2=(1/l)'.
+ \label{eq:theta}
+\end{align}
+Moreover
+\(\Upsilon''=\Sigma\,\Upsilon+(\Upsilon')^2/(2\Upsilon)\) and
+\(\gamma'=\Sigma-\gamma^2/2\), where \(\Upsilon'/\Upsilon=\gamma\).
 \end{lemma}
 
 \begin{proof}
-Suppose \(f'=(I-\lambda^{-1}M)w_1\). Let \(w_0\) be an eigenvector of
-\(\lambda\). Then \(w_0(1)\ne0\), since \(\mathcal B_\lambda\) is injective.
-Adding a multiple of \(w_0\) to \(w_1\) we may take \(w_1(1)=0\). Now
-\((w_1,0)\) solves the system, so \(s=0\). Hence \(s\ne0\) implies that
-\(f'\) is not in the range. Since \(\lambda\) is algebraically simple, the
-space is the direct sum of the kernel of \(I-\lambda^{-1}M\), which is the
-range of the Riesz projection \(\Pi\), and the range of \(I-\lambda^{-1}M\),
-which is the kernel of \(\Pi\). So \(\Pi f'\ne0\), that is \(\Pi f'=cw_0\) with
-\(c\ne0\). By Lemma~\ref{le:principal}, applied to \(M\) and the
-function \(f'\) in place of \(T\) and \(1\), the coefficient of
-\((1-\lambda z)^{-1}\) in \(R\) is \(cw_0(1)/f'(1)\ne0\), since
-\(R(z)=[(I-zM)^{-1}f'](1)/f'(1)\). The argument does not use the border
-vector \(e\).
+Since \(S(t)=f(Qt)^2\) and \(f(Qt)=\sqrt s>0\), we have
+\(S'=2Qf(Qt)f'(Qt)=-2Q\sqrt s/\Upsilon(Qt)\), which is the first formula
+in \eqref{eq:l}. Differentiating \(f(S)=qf\) gives
+\(f'(s)S'(t)=qf'(t)\), that is \(l/\Upsilon(s)=a/\Upsilon(t)\), and
+\(a^2=Q\) gives the second. For \eqref{eq:Sigma} apply the chain rule
+for the Schwarzian derivative to \(f\circ S=qf\):
+\(\operatorname{Sch}f(s)\,l^2+\operatorname{Sch}S(t)=\operatorname{Sch}f(t)\).
+Write \(S=\rho^2\) with \(\rho(t)=f(Qt)=\sqrt s\). The Schwarzian of
+\(x\mapsto x^2\) is \(-3/(2x^2)\), so
+\(\operatorname{Sch}S=-\tfrac32\rho'^2/\rho^2+Q^2\operatorname{Sch}f(Qt)\).
+Since \(l=-2\rho\rho'\) we have \(\rho'^2/\rho^2=l^2/(4s^2)\), and
+\eqref{eq:Sigma} follows. For \eqref{eq:theta}, \(S''=2Q^2(f'^2+ff'')(Qt)\) and
+\(l^2=4Q^2f^2f'^2(Qt)\), so \(\theta=(1+f\,\Upsilon')/(2f^2)\)
+at \(Qt\), with \(\Upsilon'=f''/f'^2\). Finally \(l'=-S''=-\theta l^2\), so
+\((1/l)'=\theta\). The two formulas for \(\Upsilon''\) and \(\gamma'\) follow by
+differentiating \(\Upsilon'=f''/f'^2\).
 \end{proof}
 
-\begin{proposition}\label{pr:coordinate}
-Let \(j\in\{0,2\}\). Suppose that \(Q^j\) is algebraically simple. Then its
-pole is visible, and the amplitude is positive for \(j=0\) and negative for
-\(j=2\).
+We represent \(\Upsilon\) by moments. Put \(w=(y+a)/(1+a)\) for
+\(-a\le y\le1\), so that \(h(-a)=1\) is the value at \(w=0\) and \(h(1)=0\)
+the value at \(w=1\).
+
+\begin{lemma}\label{le:moment}
+There is a probability measure on a set of values of
+\(\Xi\in[d_-,d_+]\), where
+\[
+ d_-=\frac{1-Q}{1+a^3}>.78,\qquad d_+=\frac1{1-a}<1.67,
+\]
+such that, with \(\mathbb E\) the expectation and
+\(D=1-w+w\Xi\),
+\begin{equation}\label{eq:momentrep}
+ h(y)=(1-w)\,\Ex\frac1D,\qquad
+ -h'(y)=\Upsilon(h(y))=\frac1{1+a}\,\Ex\frac{\Xi}{D^2}.
+\end{equation}
+Moreover \(\Ex\Xi=2a(1+a)\) and \(\Ex\Xi^{-1}=(1+a)\beta\). On \([0,1]\)
+the function \(\Upsilon\) is convex, \(.6387<\Upsilon\le2a\), and
+\(\Sigma\ge0\). In particular \(\beta/(2a)>.799\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:mixture}, \(h(y)=\int\frac{1-y}{1-\xi y}\,d\mu(\xi)\), with
+\(\xi\) in \([-a,Q]\). At \(y=-a\) the integrand is
+\((1+a)/(1+a\xi)\), and \(h(-a)=1\). So
+\(d\pi=\frac{1+a}{1+a\xi}d\mu\) is a probability measure.
+Put \(\Xi=(1-\xi)/(1+a\xi)\). A direct computation, with
+\(1-y=(1+a)(1-w)\) and \(1-\xi y=(1+a\xi)(1-w+w\Xi)\), shows that
+the integrand divided by its value at \(-a\) is \((1-w)/D\). This
+gives the first formula of \eqref{eq:momentrep}. Since \(dw/dy=1/(1+a)\) and
+\(\frac{d}{dw}\big[(1-w)/D\big]=-\Xi/D^2\), the second follows.
+The function \(\xi\mapsto\Xi\) decreases, which gives the range of \(\Xi\).
+The values follow from \(a<.3996\) and \(Q<.1597\).
+
+At \(w=0\), \eqref{eq:momentrep} and \(h'(-a)=-2a\) give
+\(\Ex\Xi=2a(1+a)\). At \(w=1\) they give \(\Ex\Xi^{-1}=(1+a)\Upsilon(0)=(1+a)\beta\).
+Since \(\beta<.70\) and \(a<.3996\), we get \(\Ex\Xi^{-1}<.98<1<1.118<\Ex\Xi\).
+
+\emph{Convexity and the upper bound.} Each function \(y\mapsto\Xi/D^2\) is
+convex, since \(x\mapsto x^{-2}\) is convex and \(D\) is affine in \(y\).
+So \(\Upsilon\circ h\) is convex in \(y\) on \([-a,1]\),
+and bounded by the larger endpoint value, \(\max(2a,\beta)=2a\). Moreover \(\Sigma\ge0\), as follows.
+Write \(F=\Ex\,\Xi D^{-2}\), so that \(F'/F=-2\Ex_\nu X\) and
+\(F''/F=6\Ex_\nu X^2\) in the derivatives with respect to \(w\), where
+\(X=(\Xi-1)/D\) and \(\nu\) is the probability
+measure with density proportional to \(\Xi D^{-2}\) with respect to
+the measure of \(\Xi\). Since \(h'=-F/(1+a)\),
+\[
+ \operatorname{Sch}h=\frac{F''/F-\tfrac32(F'/F)^2}{(1+a)^2}
+ =\frac{6\operatorname{Var}_\nu X}{(1+a)^2}\ge0 .
+\]
+Because \(f=h^{-1}\), \(\operatorname{Sch}f(t)=-\operatorname{Sch}h(y)f'(t)^2\) at
+\(t=h(y)\). So \(\Sigma\ge0\). Since
+\(\Upsilon''=\Sigma\Upsilon+(\Upsilon')^2/(2\Upsilon)\ge0\) by
+Lemma~\ref{le:chain}, \(\Upsilon\) is convex in \(t\) as well.
+
+\emph{The lower bound.} By the Cauchy--Schwarz inequality,
+\[
+ \Ex\frac{\Xi}{D^2}\cdot\Ex\frac{D^2}{\Xi}\ge1,\qquad
+ \Ex\frac{D^2}\Xi=(1-w)^2\Ex\Xi^{-1}+2w(1-w)+w^2\Ex\Xi\le\Ex\Xi,
+\]
+because the three weights add to one and the three expectations are
+at most \(\Ex\Xi\). So \(\Upsilon\ge1/((1+a)\Ex\Xi)=1/(2a(1+a)^2)>.6387\).
+In particular \(\beta>.6387\), and \(\beta/(2a)>.6387/.7992>.799\).
+\end{proof}
+
+We now sharpen the bounds on \(\Upsilon\) and \(\Sigma\) using \eqref{eq:Sigma}.
+
+\begin{lemma}\label{le:shape}
+For \(0\le t\le1\) we have
+\begin{gather*}
+ .09<\Sigma(t)<\min(.201,\,.176+.066t),\qquad 0<\gamma'\le\Sigma,\qquad
+ .09<\gamma<.321,\\
+ \gamma(0)<.18,\qquad \gamma(Qt)<.211,\qquad
+ \Upsilon(Qt)<.725,\\
+ .42\sqrt s<l<.513\sqrt s,\qquad
+ 1-.2502\,t\le\sqrt s\le1-.21\,t,\qquad
+ .69<\psi<.70 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound for \(\Upsilon(Qt)\).} By convexity, for \(0\le x\le Q\),
+\(\Upsilon(x)\le(1-x)\beta+x\cdot2a\le.70+x(.7992-.70)<.72\).
+
+\emph{A first bound for \(\Sigma\).}
+Let \(t_*\) maximize \(\Sigma\) on \([0,1]\) and put \(\Sigma_+=\Sigma(t_*)\). By
+\eqref{eq:Sigma}, \((1-l^2-Q^2)\Sigma_+\le3l^2/(8s^2)\) at \(t_*\).
+By \eqref{eq:l} and Lemma~\ref{le:moment}, \(l^2=4Q^2s/\mathcal G(Qt)\le4Q^2s/.6387^2\).
+So \(1-l^2-Q^2\ge1-4Q^2s/.6387^2-Q^2>0\) and
+\[
+ \Sigma_+\le\frac{3l^2/(8s^2)}{1-l^2-Q^2}
+ \le\frac{1.5\,Q^2}{.6387^2\,s\,(1-Q^2)-4Q^2s^2}.
+\]
+The right side decreases in \(s\) on \(s\le1\), since the
+denominator has positive derivative there, and it increases in \(Q\).
+Using \(s>.56\) and \(Q<.1597\) it is at most \(.2008\).
+So \(\Sigma<.201\).
+
+\emph{A lower bound for \(\Sigma\).}
+Let \(t_*\) minimize \(\Sigma\), \(\Sigma_-=\Sigma(t_*)\). Dropping the
+term \(Q^2\Sigma(Qt)\ge0\) in \eqref{eq:Sigma} gives
+\((1-l^2)\Sigma_-\ge3l^2/(8s^2)\), that is
+\[
+ \Sigma_-\ge\frac{1.5\,Q^2}{s\,(\mathcal G(Qt)-4Q^2s)}
+ \ge\frac{1.5\,Q^2}{.725^2-4Q^2}>.0901,
+\]
+since the middle expression decreases in \(\mathcal G(Qt)<.72^2<.725^2\) and in \(s\le1\)
+(the derivative of \(s(\mathcal G-4Q^2s)\) is positive), and the last is increasing in \(Q\), with \(Q>.1596\).
+So \(\Sigma>.09\).
+
+\emph{The endpoint relation.} From \eqref{eq:Ups}, \(\Upsilon'(h(y))=-P'(y)/P(y)\) with
+\(P=-h'\). Put \(\varphi(y)=u(qy)\). The identity \(h(u(qy))=Qh(y)\)
+gives \(h(\varphi(y))=Qh(y)\), and \(\varphi(1)=1\),
+\(\varphi'(1)=Q\), \(\varphi''(1)=-Q\,P'(-a)/2-Q^2\)
+(use \(\varphi'=qh'(qy)/(2\varphi)\), \(h(-a)=1\), \(h'(-a)=-2a\)). Differentiating
+the identity twice at \(y=1\) gives
+\(P'(1)(Q-Q^2)=P(1)\varphi''(1)\). By \eqref{eq:Ups},
+\(P'(1)=-\gamma(0)\beta^2\) and \(P'(-a)=-4a^2\gamma(1)\), so that
+\(\varphi''(1)=2Q^2\gamma(1)-Q^2\) and the relation reads
+\((1-Q)\beta\,\gamma(0)=Q-2Q\gamma(1)\), that is
+\begin{equation}\label{eq:endpoint}
+ \gamma(1)+B\gamma(0)=\tfrac12,\qquad B=\frac{(1-Q)\beta}{2Q}.
+\end{equation}
+Here \(1.68<B<1.85\), by the bounds \(.6387<\beta<.70\) and
+\(.1596<Q<.1597\).
+
+\emph{Bounds for \(\gamma\).}
+Since \(\gamma'=\Sigma-\gamma^2/2\le\Sigma<.201\), we have
+\(\gamma(1)\le\gamma(0)+.201\), and \eqref{eq:endpoint} gives
+\(\gamma(1)\le(.5+.201B)/(1+B)<.32\). Suppose that \(\gamma\ge.4\) somewhere on
+\([0,1]\), and let \(t_2\) be the largest point with \(\gamma(t_2)=.4\).
+Then \(\gamma'(t_2)\le0\), whereas \(\gamma'=\Sigma-.08>.01\) there,
+a contradiction. So \(\gamma<.4\) and \(\gamma'>\Sigma-.08>0\)
+throughout. In particular \(\gamma(0)>0\) by \eqref{eq:endpoint}, and
+\(\gamma\) is increasing and positive, so
+\(\Upsilon\) is increasing.
+
+\emph{Bounds for \(l\) and \(s\).}
+Since \(\Upsilon\) is increasing, \(.6387<\beta\le\Upsilon(Qt)<.72\). By \eqref{eq:l},
+\(l/\sqrt s=2Q/\Upsilon(Qt)\in(2Q/.72,2Q/.6387)\subset(.44,.5002)\), which gives
+the bounds on \(l\). Also \((\sqrt s)'=Qf'(Qt)=-Q/\Upsilon(Qt)\in(-.2502,-.2216)\).
+With \(\sqrt s=1\) at \(t=0\) this gives \(1-.2502t\le\sqrt s\le1-.2216t\).
+The assertions on \(\psi\) are in Proposition~\ref{pr:numbers}.
+
+\emph{The linear bound for \(\Sigma\).}
+From the bounds just obtained, \(s\le(1-.2216t)^2\le1-.39t\) and
+\(1/s\le(1-.2502t)^{-2}\le1+.78t\) for \(0\le t\le1\), the second by convexity in \(t\).
+Also \(l^2\le4Q^2s/.6387^2\le.2502\,s\). By \eqref{eq:Sigma} and \(\Sigma<.201\),
+\[
+ \Sigma(t)\le.2502\Bigl[.201(1-.39t)+\tfrac38(1+.78t)\Bigr]+Q^2\cdot.201
+ <.1493+.0536\,t<.176+.066t .
+\]
+
+\emph{The remaining bounds.}
+We have \(\int_0^1\gamma'\le\int_0^1\Sigma<.176+.033=.209\).
+From \eqref{eq:endpoint}, \((1+B)\gamma(0)=.5-\int_0^1\gamma'>.291\), so
+\(\gamma(0)>.291/2.85>.1\). Hence \(\gamma>.09\) as \(\gamma\) is increasing, and the same
+relation gives \(\gamma(1)=.5-B\gamma(0)\le(.5+.209B)/(1+B)<.3177\) for
+\(B>1.68\), since the middle quantity decreases in \(B\). So
+\(\gamma<.321\). Next, \(\gamma'>\Sigma-\gamma^2/2>.09-.321^2/2>.038\), and
+\((1+B)\gamma(0)=.5-\int\gamma'<.462\) gives \(\gamma(0)<.462/2.68<.18\).
+Finally for \(0\le t\le1\), \(\gamma(Qt)\le\gamma(0)+\int_0^Q\Sigma<.18+.176Q+.033Q^2<.211\).
+\end{proof}
+
+We now turn to the amplitude, with \(s=S(t)\), \(l=-S'\),
+\(\theta=(1/l)'\) and \(\gamma=\Upsilon'/\Upsilon\) as above. We have \(TG=G\),
+\(G(0)=\beta\) and \(G(1)=2(1-Q)\) by \eqref{eq:modeval}. Since
+\(f'\Upsilon=-1\),
+\[
+ k:=G'(0)=1+\Upsilon'(0)>1,\qquad G''=f\Upsilon''-\gamma .
+\]
+Define a positive operator on \(C[0,1]\) and two functions by
+\[
+ Nw=l\,w(s)+\theta l\int_s^1w(x)\,dx+\theta'\int_s^1(x-s)\,w(x)\,dx,\qquad
+ n=N1,\qquad C=\theta l+\theta'(1-s).
+\]
+
+\begin{lemma}\label{le:one}
+On \([0,1]\) we have \(C<.693\), \(n<.613\) and \(C-2n>-.752\). On
+\([0,Q]\) we have \(C<.330\) and \(n<.51\). If \(v\in X\) is real with
+\(v(1)=0\) and \(F=(T-I)v\), then \(v'(1)=F'(0)\) and
+\begin{equation}\label{eq:volterra}
+ v''(t)=Q\,v''(Qt)-Nv''(t)+C(t)\,F'(0)-F''(t)\qquad(0\le t\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{le:chain}, \(l=2Q\sqrt s/\Upsilon(Qt)\) and
+\(2s\theta=1+\sqrt s\,\Upsilon'(Qt)\). Lemma~\ref{le:moment} gives
+\(\Upsilon>.6387\), so \(l<.501\sqrt s\). By Lemma~\ref{le:shape},
+\(\Upsilon'(Qt)=\gamma(Qt)\Upsilon(Qt)<.211(.725)\), and
+\(\Upsilon''=\Upsilon(\Sigma+\gamma^2/2)\) lies between \(0\) and
+\(.8(.201+.321^2/2)<.203\), since \(\Upsilon\le2a<.8\). Differentiating the
+formula for \(\theta\), with \(ds/dt=-l\),
+\[
+ \theta'=\frac{l}{2s^2}\Bigl(1+\frac{\sqrt s\,\Upsilon'(Qt)}2\Bigr)
+ +\frac{Q\,\Upsilon''(Qt)}{2\sqrt s} .
+\]
+Hence \(\theta\ge1/(2s)\), \(\theta l<.29/\sqrt s\) and
+\(l/(2s^2)\le\theta'<.29/s^{3/2}\), using \(s\le1\) and
+\(.501(1+.211(.725)/2)/2+.1597(.203)/2<.29\). Integration gives
+\(n=l+\theta l(1-s)+\theta'(1-s)^2/2\). Therefore
+\[
+ C\le\frac{.29}{s^{3/2}}<.693,\qquad
+ n\le.501\sqrt s+.145\bigl(s^{-3/2}-\sqrt s\bigr)<.613 ,
+\]
+because \(s>.56\) and the bound for \(n\) decreases in \(s\). For \(t\le Q\)
+we have \(s\ge1-.501Q>.9199\), which gives \(C<.330\) and \(n<.51\). Next
+\[
+ C-2n=\theta l(2s-1)+\theta's(1-s)-2l\ge
+ \frac{l(2s-1)}{2s}+\frac{l(1-s)}{2s}-2l=-\frac{3l}2>-.752 ,
+\]
+where the lower bounds for \(\theta\) and \(\theta'\) enter with the positive
+coefficients \(2s-1\) and \(s(1-s)\).
+
+By \eqref{eq:Treal}, \((Tv)'=v'(Qt)+v'(s)-\theta v(s)\). At \(t=0\), where
+\(s=1\) and \(v(1)=0\), this gives \(F'(0)=v'(1)\). Differentiating once more,
+\[
+ F''=Q\,v''(Qt)-l\,v''(s)-\theta'v(s)+\theta l\,v'(s)-v''(t).
+\]
+Insert \(v'(s)=v'(1)-\int_s^1v''\) and
+\(v(s)=-(1-s)v'(1)+\int_s^1(x-s)v''(x)\,dx\). This gives \eqref{eq:volterra}.
+\end{proof}
+
+The linear part of \eqref{eq:volterra} has norm at most \(Q+\sup n<.773\) on
+\(C[0,1]\).
+
+\begin{proposition}\label{pr:one}
+The eigenvalue \(1\) is visible, and its amplitude is positive. More
+precisely, \(\Pi_11=G/b\) for a real number \(b>\beta\), and
+\(\mathbf a=[\Pi_11](1)=2(1-Q)/b\).
 \end{proposition}
 
-\begin{proof}[Description of the certificate]
-For \(\lambda=Q^j\) take \(e=f'V_j\), which is an eigenvector by
-\eqref{eq:modes}, with \(e(1)\ne0\) by \eqref{eq:modeval}. The program uses
-the disk \((.65,1.45)\) and \(6\) and \(16\) Taylor rows for
-\(j=0\) and \(j=2\). It checks \(\kappa_0<.9\) in each case, and the
-printed values are \(.696\) and \(.664\). The inverse norms are \(2.78\) and
-\(33.8\). Then the scalar \(s\) of Lemma~\ref{le:border} is enclosed with its
-error, and its interval excludes zero. The amplitude is \(s\,e(1)/f'(1)\).
-Its centers are \(.32336\) with error \(4.7\cdot10^{-4}\) for \(j=0\) and
-\(-.0016503\) with error \(2.6\cdot10^{-9}\) for \(j=2\).
-Lemma~\ref{le:border} gives visibility once simplicity is known.
-Simplicity is proved in Section~\ref{se:census}.
+\begin{proof}
+Let \(v\in X\) be real and suppose that \(F=(T-I)v\) is constant. Subtracting a
+multiple of \(G\) does not change \(F\), so we may assume \(v(1)=0\). Then
+\(F'(0)=0\) and \(F''=0\), so \eqref{eq:volterra} and the contraction give
+\(v''=0\). With \(v(1)=0\) and \(v'(1)=F'(0)=0\) this gives \(v=0\), and
+\(F=0\). So the only constant in the range of \(T-I\) is zero. Since \(1\) is
+a simple eigenvalue, \(X\) is the direct sum of \(\C G\) and the range of
+\(T-I\). Hence \(\Pi_11=G/b\) for a unique number \(b\ne0\), and \(G-b\) lies
+in the range. The number \(b\) is real, by conjugation.
+
+Take \(v\) real with \((T-I)v=G-b\) and \(v(1)=0\), and put \(w=v''/k\). Then
+\(F'(0)=k\) and \(F''=G''\), and \eqref{eq:volterra} becomes
+\[
+ w=Q\,w(Qt)-Nw+C+\frac{\gamma-f\Upsilon''}{k}.
+\]
+This is an affine contraction on \(C[0,1]\). The last term lies between
+\(-.113\) and \(.403\), because \(-.4\le f\le1\) on \([0,1]\),
+\(.09<\gamma<.321\) and \(0\le\Upsilon''<.203\). For \(t\le Q\) it is at most
+\(.211\), because \(f(t)>0\) there and \(\gamma(t)<.211\). Let \(K\) be the
+closed set of \(w\) with \(-1.05\le w\le2\) on \([0,1]\) and \(w\le1.5\) on
+\([0,Q]\). The contraction maps \(K\) into itself. Indeed, since \(N\) is
+positive, for \(w\in K\) the right side is at least
+\(-.16(1.05)+(C-2n)-.113>-1.05\). It is at most
+\(.16(1.5)+1.05(.613)+.693+.403<2\) on \([0,1]\), and at most
+\(.16(1.5)+1.05(.51)+.330+.211<1.5\) on \([0,Q]\). Iterating from zero, the
+fixed point, which is \(v''/k\), lies in \(K\).
+
+By Taylor's formula at \(1\),
+\[
+ v(0)=-v'(1)+\int_0^1x\,v''(x)\,dx=k\Bigl(-1+\int_0^1x\,w(x)\,dx\Bigr)<0,
+\]
+strictly because \(w\le1.5\) on \([0,Q]\). At \(t=0\), \eqref{eq:Treal} gives
+\(F(0)=v(0)/Q-v(1)/l(0)-v(0)=(1/Q-1)v(0)\). Since \(F(0)=G(0)-b=\beta-b\),
+we get \(b>\beta>0\). By Lemma~\ref{le:principal} the amplitude is
+\([\Pi_11](1)=G(1)/b=2(1-Q)/b>0\).
 \end{proof}
 
-The saved output is \texttt{low5.out}. The visibility of \(Q\) is proved
-without a computer in Section~\ref{se:visQ}.
-
-\begin{proposition}\label{pr:negative}
-For \(m=2,4\) let \(I_m\) be the interval of Table~\ref{ta:varin}.
-For every \(\lambda\) in \(I_m\), \(\mathcal B_\lambda\) with \(e=1\) is
-invertible. The scalar \(s(\lambda)\) of the solution of
-\(\mathcal B_\lambda(w,s)=(0,1)\) has opposite signs at the two ends of
-\(I_m\). The scalar of the solution of \(\mathcal B_\lambda(w,s)=(f',0)\)
-excludes zero for every \(\lambda\) in \(I_m\). Consequently \(I_m\)
-contains an eigenvalue of \(T\), and if it is algebraically simple, its
-pole is visible.
-\end{proposition}
-
-\begin{proof}[Description of the certificate]
-The program uses the disk \((.65,1.45)\) with \(19\) and \(20\) Taylor
-rows for \(m=2,4\). The half-width of \(I_m\) is \(10^{-12}\). For the
-center \(\lambda_0\) the program encloses the bordered operator for all
-\(\lambda\) in \(I_m\) at once. It checks that
-\(\|I-L\mathcal B_\lambda\|<.95\) for one approximate inverse \(L\) at the
-center. The printed values of this bound are about \(.020\) and \(.014\).
-So \(\mathcal B_\lambda\) is invertible on the whole interval, and
-\((w(\lambda),s(\lambda))=\mathcal B_\lambda^{-1}(0,1)\) is
-continuous in \(\lambda\).
-
-The program solves the system at the two endpoints and verifies that \(s\)
-has opposite signs there, each beyond its error. The printed values are
-\(\mp3.114\cdot10^{-10}\) with error \(2.70\cdot10^{-10}\) for \(m=2\) and
-\(\mp4.768\cdot10^{-10}\) with error \(2.47\cdot10^{-10}\) for \(m=4\).
-At a zero of \(s\) the function \(w\) satisfies \(Mw=\lambda w\) and
-\(w(1)=1\). So \(\lambda\) is an eigenvalue. The program also solves
-\(\mathcal B_\lambda(w,s)=(f',0)\) over the whole interval and verifies that
-\(s\) excludes zero. The enclosures of this scalar are \(-.5435\) and
-\(-.5747\) for \(m=2,4\), with errors below \(4\cdot10^{-9}\).
-Lemma~\ref{le:border} gives the visibility.
-\end{proof}
-
-The saved output is \texttt{low5.out}.
+The estimate \(C-2n>-.752\) is what permits a one-sided bound for the second
+derivative despite the negative branch of \(T\). The same normalization is
+used for the input and for the endpoint.
 
 \subsection{Comparison with numerical tables}\label{su:varin}
 
@@ -311,9 +525,11 @@ Table~1 are numbered by decreasing modulus. The entries
 \(Q\). The entry \(\delta_9=0.025481238\) is \(Q^2\). The three entries that
 are not related to powers of the scaling constant are
 \(\delta_6=-0.123652712\), \(\delta_8=-0.057307021\) and
-\(\delta_{11}=-0.010145805\). The first two agree to all the digits that Varin gives with the
-centers of the intervals \(I_2\) and \(I_4\) of Table~\ref{ta:varin}. The
-third lies in the interval \((-.01060,-.00976)\) that Theorem~\ref{th:census}\,(c)
-gives for \(\lambda_6\), and equals \(.9966\,q^5\). This agreement of decimals
-is a numerical check. We have not proved that the spectrum of his operator in
+\(\delta_{11}=-0.010145805\). The first two displayed entries differ from the certified centers of \(I_2\)
+and \(I_4\) by \(5.52687\cdot10^{-10}\) and \(6.66818\cdot10^{-11}\),
+respectively. The third lies in \(I_6\) of Proposition~\ref{pr:finite};
+Table~\ref{ta:varin} prints an outward-rounded enclosure of \(I_6\). This agreement of decimals
+is a numerical check. Thurlby \cite[Table~2.1]{Thurlby} lists
+\(-0.12365271\) and \(-0.05730702\) for the same two eigenvalues, which agree
+with Varin's entries to the digits displayed. We have not proved that the spectrum of his operator in
 his space equals the nonzero spectrum of \(T\).

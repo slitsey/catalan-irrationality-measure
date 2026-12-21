@@ -1,0 +1,404 @@
+\section{The rate calculations}\label{se:apprate}
+
+This appendix proves Propositions~\ref{pr:ratefail} and~\ref{pr:rateattained} and the formula of Remark~\ref{re:latticedrift}.
+We keep the notation of Subsection~\ref{su:rate}.
+The first two subsections give the two tools: an expansion of the exact grid to second order in $q^r$, and an expansion of the reversed denominator over subsets of nodes.
+
+\subsection{The exact grid to second order}\label{su:exactcoef}
+The next lemma expands $\Psi_r^\circ$ in powers of $q^r$.
+The coefficient of $q^r$ is the quantity that survives in the comparisons below.
+
+\begin{lemma}\label{le:exactcoef}
+There are $c_1\in(0,|b|]$, $\delta_0>0$, $r_1$ and $C$, and functions $K_*$ and $\mathcal J$ analytic on $|c|<c_1$, with the following properties.
+For $|c|\le c_1$ and $r\ge r_1$ the polynomial $\mathcal P_r^\circ$ has exactly one zero $z_r(c)$ in $|u-1|<\delta_0$, it is simple, and $z_r(c)$ is analytic in $c$.
+For $0<|c|\le c_1/2$ and $r\ge r_1$, the quotient $\Psi^\circ_r(c)=(1-z_r(c))/D^\circ_{rr}$ satisfies
+\begin{equation}\label{eq:exactcoef}
+\bigl|\Psi_r^\circ(c)-K_*(c)-\mathcal J(c)\,q^r\bigr|\le Ca^{2r} .
+\end{equation}
+Moreover
+\[
+K_*(c)=1-\frac{qc}{(1-q)(1-q^2)}+O(c^2),\qquad\mathcal J(c)=\frac{2c}{(1-q)(1-q^2)}+O(c^2).
+\]
+If $c=bq^n$ with $n\ge M_0$ and $|c|\le c_1$, then $z_r(c)$ is the zero of Proposition~\ref{pr:modeldisp}(d) with $j=r$, and $K_*(c)=K_0(c)$.
+\end{lemma}
+
+\begin{proof}
+\emph{The zeros.}
+The function $E_0(u)=(u;q)_\infty$ has a simple zero at $u=1$, and its other zeros $q^{-h}$, $h\ge1$, satisfy $|q^{-h}-1|\ge a^{-1}-1$.
+Choose $\delta_0\in(0,\min(\eta,(a^{-1}-1)/2))$ so small that $|E_0'|\ge2\mu$ on $|u-1|\le2\delta_0$ for some $\mu>0$.
+By Lemma~\ref{le:Ec}(a) and Cauchy's estimates, $E_c$ and $E_c'$ depend continuously on $c$, uniformly on $|u-1|\le2\delta_0$.
+So there is $c_1\in(0,|b|]$ such that for $|c|\le c_1$ we have $|E_c'|\ge\mu$ on $|u-1|\le\delta_0$ and $|E_c-E_0|<\frac12\min_{|u-1|=\delta_0}|E_0|$.
+By Rouch\'e's theorem $E_c$ has exactly one zero $u_0(c)$ in $|u-1|<\delta_0$, it is simple, and it is analytic in $c$, as the integral of $u\,\partial_uE_c/(2\pi iE_c)$ over $|u-1|=\delta_0$ shows.
+By Lemma~\ref{le:modelEc} the same holds for $\mathcal P_r^\circ$ when $r\ge r_1$, with a zero $z_r(c)$.
+The second derivatives of $E_c$ are bounded on $|u-1|\le\delta_0/2$, uniformly in $|c|\le c_1$.
+So Taylor's formula at $u_0(c)$ gives $|E_c(u)|\ge(\mu/2)|u-u_0(c)|$ for $|u-u_0(c)|\le\delta_1$, with some $\delta_1>0$.
+Since $|\mathcal P_r^\circ-E_c|\le C a^r$ by Lemma~\ref{le:modelEc}, Rouch\'e's theorem on the circle $|u-u_0(c)|=K_1a^r$ with $K_1=4C/\mu$ shows $|z_r(c)-u_0(c)|\le K_1a^r$.
+
+At $c=0$ all three of $u_0$, $z_r$ and $\mathcal E_0(u_0)$ are explicit.
+By~\eqref{eq:model}, $A_{r,k}(0)=(-1)^kq^{k(k-1)/2}\genfrac{[}{]}{0pt}{}{r}{k}_q$, so~\eqref{eq:qbinom} gives $\mathcal P_r^\circ(u)=(u;q)_r$ at $c=0$.
+Hence $z_r(0)=u_0(0)=1$.
+By~\eqref{eq:calE}, $\mathcal E_0(1)=qE_0(1/q)-qE_0(1)=q(q^{-1};q)_\infty=0$.
+
+\emph{The first-order term.}
+Write $u_0=u_0(c)$ and $\zeta=z_r(c)$.
+By Lemma~\ref{le:firstorder} with $U=2$,
+\[
+0=\mathcal P_r^\circ(\zeta)=E_c(\zeta)-\frac{q^r}{1-q}\mathcal E_c(\zeta)+O(a^{2r}).
+\]
+Since $|\zeta-u_0|\le K_1a^r$, Taylor's formula gives $E_c(\zeta)=E_c'(u_0)(\zeta-u_0)+O(a^{2r})$ and $\mathcal E_c(\zeta)=\mathcal E_c(u_0)+O(a^r)$, uniformly in $|c|\le c_1$.
+Put $\phi(c)=\mathcal E_c(u_0(c))/((1-q)E_c'(u_0(c)))$, analytic on $|c|<c_1$ with $\phi(0)=0$.
+Then
+\[
+\Phi_r(c):=\bigl(1-z_r(c)\bigr)-\bigl(1-u_0(c)\bigr)+q^r\phi(c)
+\]
+is analytic on $|c|<c_1$, satisfies $|\Phi_r|\le Ca^{2r}$ on $|c|\le c_1$, and vanishes at $c=0$.
+By Schwarz's lemma $|\Phi_r(c)|\le Ca^{2r}|c|/c_1$ for $|c|\le c_1$.
+
+Define $K_*(c)=(1-q)(1-u_0(c))/c$ and $\mathcal J(c)=2K_*(c)-(1-q)\phi(c)/c$.
+Both have removable singularities at $c=0$, because $u_0(0)=1$ and $\phi(0)=0$.
+For $0<|c|\le c_1/2$,
+\[
+\Psi_r^\circ(c)=\frac{(1-q)(1-z_r(c))}{c(1-q^r)^2}=(1-q^r)^{-2}\Bigl(K_*(c)-q^r\frac{(1-q)\phi(c)}c+\frac{(1-q)\Phi_r(c)}c\Bigr).
+\]
+With $(1-q^r)^{-2}=1+2q^r+O(a^{2r})$ and the boundedness of $K_*$ and $\phi(c)/c$ on $|c|\le c_1/2$, this gives~\eqref{eq:exactcoef}.
+
+\emph{The coefficients at $c=0$.}
+Fix $r\ge r_1$ and write $Q=q^r$.
+The quotient $\Psi_r^\circ$ extends analytically to $c=0$.
+Indeed $w(c)=1-z_r(c)$ is analytic with $w(0)=0$, and we now compute its first two Taylor coefficients.
+By Lemma~\ref{le:regular} and the proof of Proposition~\ref{pr:modeldisp}(d), the zero $z_r(c)$ is the zero near $1$ of the function $\mathcal S_r$ of~\eqref{eq:Sr} with $d=0$, $j=r$.
+Its terms with $l=0,1,2$ are
+\[
+1-v,\qquad-\frac{c(1-Q)(1-vQ)}{1-q},\qquad\frac{c^2q\,(1-Q)(1-Q/q)(1-vQ)(1-vqQ)}{(1-q)(1-q^2)(1-vq)} ,
+\]
+since $N_1(v)=(1-Q)(1-vQ)$ and $N_2(v)=(1-Q)(1-Q/q)(1-vQ)(1-vqQ)$.
+The terms with $l\ge3$ are $O(|c|^3)$ on $|v-1|\le\delta_0$, by Lemma~\ref{le:regular} and $|\chi_l(c)|\le C|c|^l$.
+Substituting $v=1-w$ with $w=O(c)$ into $\mathcal S_r(v)=0$, and evaluating the term $l=2$ at $v=1$ at the cost $O(|c|^3)$, gives
+\[
+w=\frac{c(1-Q)(1-Q+wQ)}{1-q}-\frac{c^2q(1-Q)^2(1-Q/q)(1-qQ)}{(1-q)^2(1-q^2)}+O(|c|^3).
+\]
+Hence $w=c(1-Q)^2/(1-q)+O(c^2)$, and inserting this into the term $wQ$ gives
+\[
+\Psi_r^\circ(c)=\frac{(1-q)w}{c(1-Q)^2}=1+c\,\mathsf h(Q)+O(c^2),\qquad\mathsf h(Q)=\frac{Q(1-Q)}{1-q}-\frac{q(1-Q/q)(1-qQ)}{(1-q)(1-q^2)} .
+\]
+On the other hand $R_r=\Psi_r^\circ-K_*-\mathcal Jq^r$ is analytic on $|c|<c_1/2$ and bounded there by $Ca^{2r}$, so its Taylor coefficients of order $0$ and $1$ at $c=0$ are $O(a^{2r})$ by Cauchy's estimates.
+Comparing coefficients gives, for every $r\ge r_1$,
+\[
+1=K_*(0)+\mathcal J(0)Q+O(a^{2r}),\qquad\mathsf h(Q)=K_*'(0)+\mathcal J'(0)Q+O(a^{2r}).
+\]
+Letting $r\to\infty$ gives $K_*(0)=1$ and then $\mathcal J(0)=0$.
+Likewise $K_*'(0)=\mathsf h(0)=-q/((1-q)(1-q^2))$, and then $\mathcal J'(0)=\mathsf h'(0)$.
+A direct computation gives
+\[
+\mathsf h'(0)=\frac1{1-q}+\frac{1+q^2}{(1-q)(1-q^2)}=\frac2{(1-q)(1-q^2)} .
+\]
+
+\emph{Identification.}
+If $c=bq^n$ with $n\ge M_0$, Proposition~\ref{pr:modeldisp}(c),(d) gives zeros $u_0$ of $E_c$ and $z_r$ of $\mathcal P_r^\circ$ within $\eta/8$ of $1$, each the only zero in $|u-1|<\eta$.
+Since $\delta_0<\eta$, the zeros $u_0(c)$ and $z_r(c)$ lie in $|u-1|<\eta$, so they are these zeros, and $K_*(c)=(1-u_0(c))/L_0(c)=K_0(c)$.
+Since both sides are analytic in $c$, we write $K_0$ for $K_*$ on $|c|<c_1$.
+\end{proof}
+
+In particular $\mathcal J(c)\ne0$ and $K_0'(c)\ne0$ for all sufficiently small $c\ne0$.
+
+\subsection{An expansion over subsets}\label{su:subsets}
+For positive data the reversed denominator is an average of products over subsets of the nodes, with positive weights.
+This classical formula of Heine type makes the dependence on individual nodes explicit.
+
+In the rest of this subsection the data are real with $x_1>x_2>\cdots>0$ and $w_i>0$, and there are $\rho,\gamma\in(0,1)$, an integer $k_w\ge1$ and $C_w\ge1$ with
+\begin{equation}\label{eq:subsethyp}
+\frac{x_{i+1}}{x_i}\le\rho,\qquad\frac{w_i}{w_k}\le\gamma^{i-k}\ (i\ge k\ge k_w),\qquad\frac{w_i}{w_k}\le C_w\gamma^{i-k}\ (i\ge k,\ k<k_w).
+\end{equation}
+Then $\Lambda(f)=\sum_iw_ix_i^nf(x_i)$ is positive on nonzero real polynomials, so every $\Delta_r$ is positive and $p$ exists.
+For a set $I=\{i_1<\dots<i_r\}$ of positive integers put $s_k=i_k-k$, $I_0=\{1,\dots,r\}$, $\mathsf V(I)=\prod_{k<k'}(x_{i_k}-x_{i_{k'}})$,
+\[
+\mathsf W(I)=\prod_{k=1}^r\frac{w_{i_k}x_{i_k}^n}{w_kx_k^n}\cdot\frac{\mathsf V(I)^2}{\mathsf V(I_0)^2},\qquad F_I(u)=\prod_{k=1}^r\frac{x_{i_k}-x_ru}{x_k},
+\]
+and let $p_I$ be the number of elements of $I\setminus I_0$.
+The map $I\mapsto(s_1,\dots,s_r)$ is a bijection onto the nondecreasing sequences of nonnegative integers.
+
+\begin{lemma}[Subset expansion]\label{le:subsets}
+Assume~\eqref{eq:subsethyp} and let $r\ge1$, $n\ge0$.
+\begin{enumerate}
+\item[(a)] $\mathsf W(I)\le C_w^{k_w}C_1^{p_I}\gamma^{\sum_ks_k}\rho^{2\sum_k(r-k)s_k}$, with $C_1=(\rho;\rho)_\infty^{-4}$.
+\item[(b)] For every $U>0$ there is $C_U$, depending only on $\rho$, $\gamma$, $k_w$, $C_w$ and $U$, with
+\[
+\sum_I\mathsf W(I)\,|F_I(u)|\,\gamma^{-\frac12\sum_ks_k}\rho^{-\sum_k(r-k)s_k}\le C_U\qquad(|u|\le U),
+\]
+the sum over all $r$-element sets $I$.
+\item[(c)] The series $\mathsf G_r(u)=\sum_I\mathsf W(I)F_I(u)$ converges absolutely and locally uniformly, $\mathsf G_r(0)\ge1$, and $\mathsf G_r(u)=\mathsf G_r(0)\,p(x_ru)/p(0)$.
+\item[(d)] Let $L\le r$ and $N>r$ be integers.
+The terms of $\mathsf G_r$ with $I\not\supset\{1,\dots,r-L\}$ have sum at most $C_U\rho^{L(L+1)/2}$ in modulus on $|u|\le U$, and those with $i_r\ge N$ have sum at most $C_U\gamma^{(N-r)/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $k<k'$ factor the larger node from each difference, $x_{i_k}-x_{i_{k'}}=x_{i_k}(1-x_{i_{k'}}/x_{i_k})$.
+Then
+\[
+\frac{\mathsf V(I)}{\mathsf V(I_0)}=\prod_{k=1}^r\Bigl(\frac{x_{i_k}}{x_k}\Bigr)^{r-k}\cdot\frac{\prod(1-x_j/x_i)}{\prod(1-x_j/x_i)},
+\]
+where the products in the last quotient run over the pairs $i<j$ of elements of $I$, respectively of $I_0$.
+The first product is at most $\rho^{\sum_k(r-k)s_k}$, since $x_{i_k}/x_k\le\rho^{s_k}$.
+In the quotient the pairs contained in $I\cap I_0$ cancel.
+Every factor $1-x_j/x_i$ with $i<j$ lies in $[1-\rho^{j-i},1)$.
+The remaining factors of the numerator are therefore at most one.
+The remaining factors of the denominator belong to pairs in $I_0$ that contain one of the $p_I$ elements of $I_0\setminus I$.
+Their product is at least the product, over these elements $e$, of $\prod_{j\ne e}(1-\rho^{|j-e|})\ge(\rho;\rho)_\infty^2$, because all factors lie in $(0,1)$.
+So the quotient is at most $(\rho;\rho)_\infty^{-2p_I}$, and its square at most $C_1^{p_I}$.
+Finally $x_{i_k}\le x_k$, so the factors $(x_{i_k}/x_k)^n$ are at most one, and~\eqref{eq:subsethyp} gives $\prod_kw_{i_k}/w_k\le C_w^{k_w}\gamma^{\sum_ks_k}$.
+
+(b) For $|u|\le U$ each factor of $F_I$ satisfies $|x_{i_k}-x_ru|/x_k\le1+U\rho^{r-k}$, so $|F_I(u)|\le P_U=\prod_{h\ge0}(1+U\rho^h)$.
+The elements of $I\setminus I_0$ are the $p_I$ largest elements of $I$, and they exceed $r$.
+So $s_k\ge p_I$ for $k>r-p_I$, and $\sum_ks_k\ge p_I^2$.
+By (a) the summand in (b) is at most
+\[
+C_w^{k_w}P_U\,C_1^{p_I}\gamma^{\frac12\sum_ks_k}\le C_w^{k_w}P_U\,\Bigl(\sup_{p\ge0}C_1^p\gamma^{p^2/4}\Bigr)\gamma^{\frac14\sum_ks_k}.
+\]
+A nondecreasing sequence of $r$ nonnegative integers with sum $S$ is a partition of $S$ into at most $r$ parts.
+Hence $\sum_I\gamma^{\frac14\sum_ks_k}\le\prod_{h\ge1}(1-\gamma^{h/4})^{-1}$.
+
+(c) Absolute and locally uniform convergence follows from (b).
+For a function $g$ the matrix $(\Lambda(X^{i+k}g))_{i,k<r}$ is the absolutely convergent sum over $\nu$ of the rank-one matrices $w_\nu x_\nu^ng(x_\nu)\,a_\nu a_\nu^{\mathsf T}$, with $a_\nu=(x_\nu^i)_{i<r}$.
+By multilinearity of the determinant in the columns,
+\[
+\Delta_r[g]=\sum_I\prod_{i\in I}w_ix_i^ng(x_i)\,\mathsf V(I)^2 ,
+\]
+since a choice of columns with a repeated index gives zero and the determinant of $(a_{i_1},\dots,a_{i_r})$ is $\pm\mathsf V(I)$.
+The series converges absolutely for $g=t-X$ by (b).
+With $g=t-X$ and $t=x_ru$, Lemma~\ref{le:hankel}(a) gives
+\[
+p(x_ru)=\frac{\Delta_r[x_ru-X]}{\Delta_r}=\frac{(-1)^r\prod_{k\le r}w_kx_k^{n+1}\,\mathsf V(I_0)^2}{\Delta_r}\,\mathsf G_r(u).
+\]
+So $\mathsf G_r$ is a constant multiple of $p(x_ru)$.
+All terms of $\mathsf G_r(0)=\sum_I\mathsf W(I)\prod_kx_{i_k}/x_k$ are positive, and the term $I=I_0$ equals one.
+So $\mathsf G_r(0)\ge1$, hence $p(0)\ne0$, and $\mathsf G_r(u)=\mathsf G_r(0)p(x_ru)/p(0)$.
+
+(d) If $I\not\supset\{1,\dots,r-L\}$, let $e\le r-L$ be the least element of $\{1,\dots,r\}$ not in $I$.
+Then $i_e>e$, so $s_e\ge1$, and $s_k\ge1$ for all $k\ge e$ by monotonicity.
+Hence $\sum_k(r-k)s_k\ge\sum_{h=0}^Lh=L(L+1)/2$.
+If $i_r\ge N$, then $\sum_ks_k\ge s_r\ge N-r$.
+In both cases (b) gives the bound.
+\end{proof}
+
+The last node $x_r$ in $F_I$ may be replaced by any fixed reference node.
+Multiplying all nodes by a constant $\lambda>0$ and all weights by a constant $\mu>0$ multiplies $\Lambda$ by $\mu\lambda^n$ and replaces $p(t)$ by $\lambda^rp(t/\lambda)$.
+So the scaled polynomial $p(x_ru)/p(0)$, the zeros $y/x_r$ and the scale $D_{rr}$ do not change.
+We use this to compare degree $r$ with degree $r+1$ on the exact grid.
+
+\subsection{Proof of Proposition~\ref{pr:ratefail}}\label{su:ratefailproof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:ratefail}]
+\emph{The data.}
+The consecutive node ratios are $q$, $q/(1+\varepsilon_l)$ or $q(1+\varepsilon_l)$, so~\eqref{eq:norm} holds with empty head, $\lambda=1/3$, $\rho=3/5$ and $\gamma=1/2$, and~\eqref{eq:subsethyp} holds with $k_w=1$.
+The ratios tend to $q$ and $b$.
+Choose $n_0\ge M$ such that $c=bq^n$ satisfies $0<c\le c_1/2$, $n\ge M_0$ and $\mathcal J(c)\ne0$ for $n\ge n_0$, by Lemma~\ref{le:exactcoef}.
+Fix such an $n$, and let $l$ be large.
+Write $m=m_l$, $r=2m+4$, $L=\lfloor m/4\rfloor$ and $\omega=\omega_l$.
+The node $x_r$ is unperturbed, since $m<r<10m$.
+For a perturbed index $e=m_{l'}\le m$ we have $1/x_e-1/x_e^\circ=\varepsilon_{l'}q^{1-e}$, so
+\[
+\omega=\sum_{l'\le l}q^{r-m_{l'}/2},
+\]
+and the terms with $l'<l$ are $o(q^{r-m/2})$ because $m_{l'}\le m/10$.
+The drift $\delta_r$ involves only indices $i\ge m+2$, and the first perturbed index there is $10m$, so $\delta_r\le2q\varepsilon_{l+1}=O(q^{5m})$.
+
+\emph{Three grids.}
+Besides the actual data and the exact grid we use the \emph{augmented grid}, the exact grid with one more node $x_0=q^{-1}$ of weight $w_0=b^{-1}$ in front, at degree $r+1$.
+It is the exact grid with all nodes multiplied by $q^{-1}$ and all weights by $b^{-1}$.
+By the remark after Lemma~\ref{le:subsets}, its scaled polynomial at degree $r+1$, formed with its $(r+1)$-st node $x_r$, is $\mathcal P_{r+1}^\circ$, and its scale at the last slot is $D^\circ_{r+1,r+1}$.
+We apply Lemma~\ref{le:subsets} to all three grids, for the augmented one with the indices shifted by one.
+Its sets $I^+$ have $r+1$ elements, its base set is $\{0,\dots,r\}$, and $F_{I^+}$ is formed with $x_r$.
+Symbols for the exact and the augmented grid carry the superscripts $\circ$ and $+$.
+
+\emph{Removing sets.}
+Call $I$ \emph{retained} if $I\supset\{1,\dots,r-L\}$ and $i_r<10m$, and $I^+$ retained if $I^+=\{0\}\cup I$ with $I$ retained.
+Put
+\[
+\Pi(u)=\prod_{i\le r-L}\Bigl(1-\frac{x_ru}{x_i}\Bigr),
+\]
+and define $\Pi^\circ$ in the same way and $\Pi^+=(1-qx_ru)\Pi^\circ$.
+Let $B_0=\{|u-1|\le\eta/2\}$.
+Since $x_r/x_i\le\rho^{r-i}$ and $r-i\ge L$, each of the three products is $1+O(\rho^L)$ on $B_0$.
+For retained $I$ the factors of $F_I$ with $k\le r-L$ multiply to $\Pi(u)$, so $F_I=\Pi\,F_I'$ with
+\[
+F_I'(u)=\prod_{r-L<k\le r}\frac{x_{i_k}-x_ru}{x_k} .
+\]
+All indices in $(r-L,10m)$ are unperturbed, so $F_I'$ is the same for the three grids.
+By Lemma~\ref{le:subsets}(d) the sets that are not retained contribute $O(\rho^{L(L+1)/2}+\gamma^{(10m-r)/2})=o(q^r)$ on $B_0$, for each grid.
+Hence, uniformly on $B_0$,
+\begin{equation}\label{eq:retained}
+\begin{gathered}
+\frac{\mathsf G_r}{\Pi}=\sum_{I\text{ ret}}\mathsf W(I)F_I'+o(q^r),\qquad
+\frac{\mathsf G_r^\circ}{\Pi^\circ}=\sum_{I\text{ ret}}\mathsf W^\circ(I)F_I'+o(q^r),\\
+\frac{\mathsf G^+_{r+1}}{\Pi^+}=\sum_{I\text{ ret}}\mathsf W^+(\{0\}\cup I)F_I'+o(q^r).
+\end{gathered}
+\end{equation}
+
+\emph{The weights of retained sets.}
+Let $I$ be retained, and put $I'=I\setminus\{1,\dots,r-L\}$ and $I_0'=\{r-L+1,\dots,r\}$.
+In $\mathsf W(I)$ the weights and the mutual differences of the indices $i\le r-L$ cancel against those of $I_0$.
+The weights and mutual differences of $I'$ and $I_0'$ are the same on the actual and the exact grid.
+So $\mathsf W(I)/\mathsf W^\circ(I)$ is the product, over the perturbed indices $e\le m$, of
+\[
+\prod_{i\in I'}\frac{(1-x_i/x_e)^2}{(1-x_i/x_e^\circ)^2}\Big/\prod_{i\in I_0'}\frac{(1-x_i/x_e)^2}{(1-x_i/x_e^\circ)^2},
+\]
+where we factored $x_e$ or $x_e^\circ$ out of each difference and used that $I'$ and $I_0'$ have $L$ elements each.
+For $i>r-L$ the numbers $y=x_i/x_e$ and $y^\circ=x_i/x_e^\circ$ are at most $4q^{r-L-m}\le1/2$.
+So
+\[
+\log(1-y)-\log(1-y^\circ)=-(y-y^\circ)(1+\vartheta),\qquad|\vartheta|\le2\max(y,y^\circ)\le Cq^{r-L-m},
+\]
+and $y-y^\circ=x_i(1/x_e-1/x_e^\circ)>0$.
+Summing over $e$ and over $i$, and using $\sum_{i>r-L}x_i\le2x_{r-L+1}\le Cq^{-L}x_r$, we obtain
+\[
+\log\frac{\mathsf W(I)}{\mathsf W^\circ(I)}=-2\omega\,\sigma_I+O\bigl(\omega q^{r-m-2L}\bigr),\qquad\sigma_I=\sum_{i\in I'}\frac{x_i}{x_r}-\sum_{i\in I_0'}\frac{x_i}{x_r},
+\]
+with $|\sigma_I|\le Cq^{-L}$.
+Here $\omega q^{-L}\to0$, since $r-m/2-L\ge3m/2$.
+Exponentiating,
+\[
+\frac{\mathsf W(I)}{\mathsf W^\circ(I)}=1-2\omega\sigma_I+\tau_I,\qquad|\tau_I|\le C\omega\bigl(q^{r-m-2L}+\omega q^{-2L}\bigr)=o(\omega),
+\]
+uniformly in retained $I$, because $r-m-2L\ge m/2$ and $\omega q^{-2L}\le q^{m}$.
+
+The augmented grid is treated in the same way.
+In $\mathsf W^+(\{0\}\cup I)/\mathsf W^\circ(I)$ the weight $w_0x_0^n$ cancels, and only the differences of $x_0$ with the elements of $I'$ and of $I_0'$ remain.
+With $y=x_i/x_0=qx_i$ and $y^\circ=0$ the same computation gives
+\[
+\frac{\mathsf W^+(\{0\}\cup I)}{\mathsf W^\circ(I)}=1-2q^r\sigma_I+\tau_I^+,\qquad|\tau_I^+|\le Cq^r\,q^{r-2L}=o(q^r),
+\]
+because $qx_r=q^r$.
+
+\emph{The polynomials.}
+Put $g=\mathsf G_r/\Pi$, $g^\circ=\mathsf G_r^\circ/\Pi^\circ$ and $g^+=\mathsf G_{r+1}^+/\Pi^+$.
+By Lemma~\ref{le:subsets}(b) for the exact grid, $\sum_{I\text{ ret}}\mathsf W^\circ(I)|F_I'|\le C$ on $B_0$, since $|\Pi^\circ|\ge1/2$ there.
+By~\eqref{eq:retained}, uniformly on $B_0$,
+\[
+g-g^\circ=\sum_{I\text{ ret}}\mathsf W^\circ(I)(-2\omega\sigma_I+\tau_I)F_I'+o(q^r),\qquad g^+-g^\circ=\sum_{I\text{ ret}}\mathsf W^\circ(I)(-2q^r\sigma_I+\tau_I^+)F_I'+o(q^r).
+\]
+The main terms differ only by the factors $\omega$ and $q^r$.
+Since $q^r\le\omega$, this gives
+\begin{equation}\label{eq:polycomp}
+\frac{g-g^\circ}{\omega}=\frac{g^+-g^\circ}{q^r}+o(1),\qquad\sup_{B_0}|g-g^\circ|\le C\omega q^{-L},\qquad\sup_{B_0}|g^+-g^\circ|\le Cq^{r-L},
+\end{equation}
+uniformly on $B_0$.
+
+\emph{The zeros.}
+By Lemma~\ref{le:subsets}(c), $g^\circ=\mathsf G_r^\circ(0)\mathcal P_r^\circ/\Pi^\circ$ with $1\le\mathsf G_r^\circ(0)\le C$.
+The zero $z^\circ=z_r$ of $\mathcal P_r^\circ$ near $1$ is simple, and by Proposition~\ref{pr:modeldisp} and Lemma~\ref{le:modelEc} it tends to the simple zero $u_0$ of $E_c$, with $|u_0-1|\le\eta/8$.
+Since $\mathcal P_r^\circ\to E_c$ and $\Pi^\circ\to1$ uniformly on $B_0$, Cauchy's estimates give $|g^{\circ\prime}(z^\circ)|\ge c_0>0$ and $|g^{\circ\prime\prime}|\le C$ near $z^\circ$, for large $l$.
+Let $\Delta=g-g^\circ$ and $\beta=C\omega q^{-L}$, so that $|\Delta|\le\beta$ on $B_0$, and $|\Delta'|\le C\beta$ on a smaller disk by Cauchy's estimate.
+On the circle $|u-z^\circ|=4\beta/c_0$ we have $|g^\circ(u)|\ge c_0|u-z^\circ|-C|u-z^\circ|^2>\beta\ge|\Delta(u)|$ for large $l$.
+By Rouch\'e's theorem $g$ has exactly one zero $z$ in this disk.
+The zeros of $g$ in $B_0$ are the points $y/x_r$ for the zeros $y$ of $p$, and $p$ has only the zero $y_r$ in $|t/x_r-1|<\eta$ by Theorem~\ref{th:main}(c).
+So $z=y_r/x_r$.
+Taylor's formula at $z^\circ$ gives
+\[
+0=g(z)=g^{\circ\prime}(z^\circ)(z-z^\circ)+\Delta(z^\circ)+O(|z-z^\circ|^2+\beta|z-z^\circ|),
+\]
+so $z-z^\circ=-\Delta(z^\circ)/g^{\circ\prime}(z^\circ)+O(\beta^2)$.
+In the same way the zero $z^+$ of $g^+$ near $z^\circ$ satisfies $z^+-z^\circ=-(g^+-g^\circ)(z^\circ)/g^{\circ\prime}(z^\circ)+O(q^{2r-2L})$.
+By the scaling remark $z^+=z_{r+1}$, the zero of $\mathcal P^\circ_{r+1}$ near $1$.
+Since $\beta^2/\omega\le C\omega q^{-2L}\to0$ and $q^{2r-2L}/q^r\to0$, \eqref{eq:polycomp} gives
+\begin{equation}\label{eq:zerocomp}
+\frac{z-z^\circ}{\omega}=\frac{z_{r+1}-z_r}{q^r}+o(1).
+\end{equation}
+
+\emph{The scales.}
+By Lemma~\ref{le:Dfactor}(a) with $j=r$,
+\[
+D_{rr}=\frac{w_{r+1}}{w_r}\Bigl(\frac{x_{r+1}}{x_r}\Bigr)^n\Bigl(1-\frac{x_{r+1}}{x_r}\Bigr)U_-^2,\qquad U_-=\prod_{i<r}\frac{1-x_{r+1}/x_i}{1-x_r/x_i}.
+\]
+The first three factors are the same on the actual and the exact grid.
+In $U_-/U_-^\circ$ only the perturbed indices $e\le m$ contribute, and by the logarithmic estimate above
+\[
+\log\frac{U_-}{U_-^\circ}=-(x_{r+1}-x_r)\sum_e\Bigl(\frac1{x_e}-\frac1{x_e^\circ}\Bigr)\bigl(1+O(q^{r-m})\bigr)=(1-q)\,\omega\bigl(1+O(q^{r-m})\bigr).
+\]
+Hence $D_{rr}/D_{rr}^\circ=1+2(1-q)\omega+o(\omega)$.
+On the exact grid $D^\circ_{r+1,r+1}/D^\circ_{rr}=(1-q^{r+1})^2/(1-q^r)^2=1+2(1-q)q^r+O(q^{2r})$.
+
+\emph{Conclusion.}
+We have $D_{rr}^\circ=c(1-q^r)^2/(1-q)$, which is bounded and bounded away from zero, and $\Psi_r^\circ$ is bounded.
+So
+\[
+\Psi_r-\Psi_r^\circ=\frac{1-z}{D_{rr}}-\frac{1-z^\circ}{D_{rr}^\circ}=-\frac{z-z^\circ}{D_{rr}^\circ}-2(1-q)\,\omega\,\Psi_r^\circ+o(\omega),
+\]
+and in the same way
+\[
+\Psi_{r+1}^\circ-\Psi_r^\circ=-\frac{z_{r+1}-z_r}{D_{rr}^\circ}-2(1-q)q^r\Psi_r^\circ+o(q^r).
+\]
+With~\eqref{eq:zerocomp} this gives $(\Psi_r-\Psi_r^\circ)/\omega=(\Psi_{r+1}^\circ-\Psi_r^\circ)/q^r+o(1)$.
+By~\eqref{eq:exactcoef}, $\Psi_{r+1}^\circ-\Psi_r^\circ=\mathcal J(c)(q^{r+1}-q^r)+O(q^{2r})$.
+Hence $(\Psi_r-\Psi_r^\circ)/\omega\to(q-1)\mathcal J(c)$.
+
+Finally $|\Psi_r^\circ-K_0(c)|\le Cq^r$ by~\eqref{eq:exactcoef}, so
+\[
+|\Psi_r-K_0(c)|\ge\tfrac12(1-q)|\mathcal J(c)|\,\omega-Cq^r
+\]
+for large $l$.
+Since $\omega/q^r\ge q^{-m/2}\to\infty$ and $\delta_r=O(q^{5m})=o(q^r)$, the ratio $|\Psi_r-K_0(c)|/(a^r+\delta_r)$ tends to infinity.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{pr:rateattained}}\label{su:rateattainedproof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:rateattained}]
+\emph{The data.}
+For $i\ge2$ the weight ratio is $(i+1)b/i\le3/4$.
+So~\eqref{eq:norm} holds with the head node $\xi=1$, $m_\xi=1$, $\kappa=1$, $\rho=\lambda=1/2$ and $\gamma=3/4$.
+Moreover $\delta_r=\sup_{i\ge\lfloor r/2\rfloor}b/i=b/\lfloor r/2\rfloor$, and $s^r=o(1/r)$, so $e_r=(2b/r)(1+o(1))$.
+For $i\ge k\ge2$ we have $i/k\le(1+1/k)^{i-k}\le(3/2)^{i-k}$, so $w_i/w_k\le(3/4)^{i-k}$, and $w_i/w_1=i2^{1-i}\le C_w(3/4)^{i-1}$.
+So~\eqref{eq:subsethyp} holds with $\rho=1/2$, $\gamma=3/4$ and $k_w=2$.
+
+\emph{The model.}
+Put $b_r=b(1+1/r)$ and $c_r=b_rq^n$.
+We compare with the exact grid with node ratio $q$ and weight ratio $b_r$, that is $x_i$ and $w_i^{(r)}=b_r^{i-1}$, at degree $r$.
+For $r\ge2$ it satisfies~\eqref{eq:subsethyp} with $\rho=1/2$, $\gamma=3/4$ and $k_w=1$.
+Choose $n_1\ge\max(M,1)$ such that $bq^n\le c_1/4$ and $K_0'(c)\ne0$ for $n\ge n_1$, by Lemma~\ref{le:exactcoef}.
+Fix such an $n$.
+Then $0<c_r\le2c\le c_1/2$, and $c_r\le b$.
+By Lemma~\ref{le:exactcoef}, the model has the simple zero $z_r(c_r)$ in $|u-1|<\delta_0$, and $\Psi_r^\circ(c_r)=K_0(c_r)+O(a^r)$.
+The derivative of $\mathcal P_r^\circ(\cdot\,;c_r)$ at $z_r(c_r)$ is bounded away from zero, uniformly in $r$, since $|E_{c'}'|\ge\mu$ on $|u-1|\le\delta_0$ for $|c'|\le c_1$ and $\mathcal P_r^\circ\to E_{c'}$ uniformly in $c'$ by Lemma~\ref{le:modelEc}.
+
+\emph{The comparison.}
+Let $L=\lceil C_*\log r\rceil$ with $C_*$ so large that $\gamma^{L/2}\le r^{-2}$ and $\rho^{L(L+1)/2}\le r^{-2}$.
+Call $I$ retained if $I\supset\{1,\dots,r-L\}$ and $i_r\le r+L$.
+By Lemma~\ref{le:subsets}(d) for both grids, the other sets contribute $O(r^{-2})$ to $\mathsf G_r$ and to $\mathsf G_r^{(r)}$ on $|u|\le2$.
+The nodes of the two grids coincide, so $F_I$ and the Vandermonde factors coincide, and
+\[
+\frac{\mathsf W(I)}{\mathsf W^{(r)}(I)}=\frac{\prod_{i\in I\setminus I_0}\varphi(i)}{\prod_{i\in I_0\setminus I}\varphi(i)},\qquad\varphi(i)=\frac{w_i}{w_i^{(r)}}=i\Bigl(1+\frac1r\Bigr)^{-(i-1)} .
+\]
+The two difference sets have the same number of elements, so we may divide each factor by $\varphi(r)$.
+For a retained set all their elements satisfy $|i-r|\le L$, and
+\[
+\log\frac{\varphi(i)}{\varphi(r)}=\log\frac ir-(i-r)\log\Bigl(1+\frac1r\Bigr)=O\Bigl(\frac{L^2}{r^2}\Bigr),
+\]
+because both terms equal $(i-r)/r$ up to $O(L^2/r^2)$.
+There are at most $2L$ such factors, so $\mathsf W(I)/\mathsf W^{(r)}(I)=1+O(L^3/r^2)$ uniformly in retained $I$.
+By Lemma~\ref{le:subsets}(b) for the model, $\sum_I\mathsf W^{(r)}(I)|F_I|\le C$ on $|u|\le2$.
+Hence $|\mathsf G_r-\mathsf G_r^{(r)}|\le\beta_r=C(L^3/r^2+r^{-2})=o(1/r)$ on $|u|\le2$.
+
+By Lemma~\ref{le:subsets}(c), $\mathsf G_r^{(r)}=\mathsf G_r^{(r)}(0)\mathcal P_r^\circ(\cdot\,;c_r)$ with $\mathsf G_r^{(r)}(0)\ge1$, and $\mathsf G_r=\mathsf G_r(0)p(x_r\cdot)/p(0)$.
+As in the proof of Proposition~\ref{pr:ratefail}, Rouch\'e's theorem and Taylor's formula show that $\mathsf G_r$ has exactly one zero $z$ within $C\beta_r$ of $z_r(c_r)$, and that $z=y_r/x_r$ by Theorem~\ref{th:main}(c), since $n\ge M$.
+So $|y_r/x_r-z_r(c_r)|=o(1/r)$.
+
+\emph{The scales.}
+By Lemma~\ref{le:Dfactor}(a) with $j=r$, $D_{rr}$ depends on the weights only through $w_{r+1}/w_r=(1+1/r)b=b_r$, which is also the weight ratio of the model.
+So $D_{rr}$ equals the scale of the model, $c_r(1-q^r)^2/(1-q)$, which is bounded away from zero.
+Hence
+\[
+\Psi_r=\frac{1-y_r/x_r}{D_{rr}}=\Psi_r^\circ(c_r)+o\Bigl(\frac1r\Bigr)=K_0(c_r)+o\Bigl(\frac1r\Bigr).
+\]
+Since $c_r-c=c/r$ and $K_0$ is analytic, $K_0(c_r)=K_0(c)+cK_0'(c)/r+O(r^{-2})$.
+This proves the expansion, and $cK_0'(c)\ne0$ by the choice of $n_1$.
+\end{proof}
+
+\subsection{The lattice zero of Remark~\ref{re:latticedrift}}\label{su:latticedriftproof}
+
+The proof is that of Proposition~\ref{pr:rateattained} in Subsection~\ref{su:rateattainedproof}, with the model of weight ratio $b_r=b(1+1/r)$, the simple zero $u=1$ of $E_c$ in place of $u_0(c)$, and a small disk about $1$ in place of $|u-1|<\delta_0$.
+Here $c_r=b_r$ may exceed $b$, but the proof of Lemma~\ref{le:modelEc} applies without change on every disk $|c'|\le c''$ with $c''<1$, so $\mathcal P_r^\circ(\cdot\,;c')\to E_{c'}$ uniformly near $1$ for $c'$ near $c$.
+The zero $z_\infty(c')$ is simple and analytic in $c'$ near $c$, with $z_\infty(c)=1$, and the zero of the model near $1$ is $z_\infty(c_r)+O(a^r)$.
+The derivative $z_\infty'(c)$ is nonzero by Proposition~\ref{pr:latticeexample}(c) and the simplicity of the zero $u=1$.
+The weight hypothesis~\eqref{eq:subsethyp} holds with some $\gamma<1$, a finite $k_w$ and the node ratio $\rho=q$.
+The scale is $D_{rr}=c_r(1-q^r)^2/(1-q)$ for both grids, as above.
+Hence $(1-y/x_r)/D_{rr}=(1-q)(1-z_\infty(c_r))/c+o(1/r)$, and $1-z_\infty(c_r)=-z_\infty'(c)\,c/r+O(r^{-2})$.

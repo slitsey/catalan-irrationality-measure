@@ -3,9 +3,9 @@
 This section connects the two ends of the doubling slice.
 We set up a local analytic chart at every finite order, prove compactness and the persistence of the Epstein class, show that all solutions near order one are the germ of Section~\ref{se:small}, and assemble a proper real analytic curve.
 Its order map may fold, at finitely many points.
-We then show that the differential independence of Theorem~\ref{th:diffindep} holds on every arc of the curve on which the order is a coordinate.
-The last subsection uses the curve to study the Borel transform of the scalars at infinite order.
-Section~\ref{se:counting} counts algebraic points on its image.
+Up to order slightly beyond \(2\) the curve is a single regular graph, and it carries every solution of these orders.
+We give tests for regularity at a single solution, and then show that the differential independence of Theorem~\ref{th:diffindep} holds on every arc of the curve on which the order is a coordinate.
+Section~\ref{se:borel} uses the curve to study the Borel transform of the scalars at infinite order, and Section~\ref{se:counting} counts algebraic points on its image.
 
 \subsection{Local charts at a finite order}\label{su:chart}
 
@@ -180,37 +180,38 @@ So the correction \(g\) of \eqref{eq:celf} has norm \(O(\cCEL)\), and the unique
 Finally \(q=\lambda^d=\lambda(1+O(\varepsilon\log\lambda))\).
 \end{proof}
 
-\subsection{An explicit initial interval}\label{su:initial}
+\subsection{Regularity and uniqueness through the quadratic order}\label{su:initial}
 
-\begin{theorem}\label{th:initial}
-The regular analytic branch of doubling Epstein solutions from order one, with simple marked eigenvalue, contains \(1<d\le1+\eul^{-11}/10\) and extends past this endpoint.
+This subsection proves that the initial branch is the whole solution set up to order slightly beyond \(2\), and that it is regular there.
+The local input is Proposition~\ref{pr:nounit} of Appendix~\ref{ap:initial}: no doubling Epstein solution of order \(1<d\le2\) has a unit mode.
+Its proof works with the inverse profile in an affine coordinate on the unit interval.
+In that coordinate the renormalization equation becomes an equation for the nonlinearity of a Pick function, with one branch that is nearly affine.
+Herglotz kernels give distortion bounds that couple the value and the derivative of the profile.
+These bounds hold for every Epstein solution, so no prior identification of the profile is needed.
+A unit mode, normalized against an affine envelope, then lands strictly inside that envelope.
+The global argument below turns this local statement into uniqueness, using properness and persistence.
+
+
+\begin{theorem}\label{th:initial}\label{th:quadraticinterval}
+There is an \(\varepsilon_2>0\) such that, for each \(1<d<2+\varepsilon_2\), the full doubling Epstein solution set has exactly one element over \(d\).
+At this solution the normalized derivative of \(\mathcal R_2\) has no eigenvalue \(1\).
+The solution forms a real analytic graph over the order, and the marked scalars \(\alpha\) and \(\delta\) are real analytic on the same interval.
 \end{theorem}
 
-This interval is sufficient only.
-
 \begin{proof}
-In \eqref{eq:celT} take the disk algebra on \(|t|\le2\), \(0\le w\le1/10\), and suppress \(w\).
-For complex \(|c|\le1/50\) and \(\|g\|\le1/2\), with \(\log2<7/10\), \(\eul^v-1\le v/(1-v)\) for \(0\le v<1\) and \(-\log(1-r)\le r+r^2/(2(1-r))\), one finds
-\(|\lambda|\le1.5|c|\), \(|\log(1-g(1))|\le\log2\), \(|E-1|<1.199|c|\), \(|xt|<0.06336\) and \(|\eta_1-1|\le2.7463|c|\).
-Writing \(\eta_2=\eta_1(1+cw)\int_0^1(1-\varsigma\lambda t\eta_1)^{cw}\,d\varsigma\), the logarithm in the integrand has modulus below \(0.067\), so \(|\eta_2-1|<2.913|c|\) and \(|Q|\le0.0636\).
-Cauchy's estimate on the segment from \(1\) to \(1-Q\) bounds \(\mathcal Dg\) by \(0.5/(1-0.064)\).
-Substitution gives \(\|T_c\|<4.193\le5\) on this ball, including removable values.
-For \(0\le c\le2\cdot10^{-5}\) the geometric Cauchy sum gives \(\|T_c-T_0\|\le5/999\) on the half-unit ball and \(\|D_g(T_c-T_0)\|\le(5/999)/0.4\) on the tenth-unit ball.
-Let \(M=D_gT_0(0)\), with functional \(g(0)+(1+w)g(1)+g'(1)\) of norm at most \(3.1\).
-Since \(M^2=(2+w)M\), \((I-M)^{-1}=I-M/(1+w)\) has norm at most \(4.1\).
-On the tenth-unit ball \(\|D_gT_0(g)-M\|\le w/9\), from the logarithm in \eqref{eq:T0}.
-So \(g\mapsto g-(I-M)^{-1}(g-T_c(g))\) has derivative norm at most \(4.1(5/(999\cdot0.4)+1/90)<0.097\) and moves \(0\) by at most \(4.1\cdot5/999<0.02053\).
-This gives a unique fixed point of norm below \(0.023\), depending analytically on \(c\), with invertible derivative.
-These comparisons were checked in exact rational arithmetic.
-The physical path up to the stated order has \(u\ge10\), \(w\le0.1\) and \(c\le\eul^{-11}<2\cdot10^{-5}\), and \(u=10\) gives exactly \(d-1=\eul^{-11}/10\).
+\emph{No unit mode.}
+By Proposition~\ref{pr:nounit}, the normalized derivative has no eigenvalue \(1\) at any solution with \(1<d\le2\).
 
-Near order one this is the solution of Theorem~\ref{th:uniqueone}.
-The Epstein property persists by Theorem~\ref{th:persist} and is relatively closed by Proposition~\ref{pr:compact}.
-The two inner maps \(\lambda Et\) and \(1-Q\) send the disk into \(|t|<1.1\), with derivative norms below \(0.064/0.9\) there, so long words enter any neighborhood of the interval.
-A germ mode with eigenvalue one extends to the disk by finite substitution, and division by \(ct\) is removable.
-This contradicts invertibility, so the branch is regular.
-Theorem~\ref{th:chart} gives simplicity and analyticity of the marked eigenvalue.
-All inequalities have slack, so the branch extends past the endpoint.
+\emph{All solutions.}
+By Theorems~\ref{th:chart} and~\ref{th:persist}, near each solution with \(1<d\le2\) the full solution set is an analytic graph over the order.
+By Proposition~\ref{pr:compact} the projection to the order is proper over compact subintervals of \((1,2]\).
+A compact discrete fiber is finite.
+No further solution can approach a given fiber outside its finitely many disjoint graph neighborhoods, by sequential compactness.
+So the number of solutions over \(d\) is locally constant on \((1,2]\).
+By Theorem~\ref{th:uniqueone} it equals one near order one, so it equals one on \((1,2]\).
+At \(d=2\) the solution has an implicit graph neighborhood, and by compactness every solution of order slightly above \(2\) lies in it.
+This gives \(\varepsilon_2\).
+The marked eigenvalue is simple and analytic by Theorem~\ref{th:chart}, and \(\alpha=-1/\lambda\) is analytic along the graph.
 \end{proof}
 
 \subsection{Finite endpoints}\label{su:puiseux}
@@ -261,7 +262,7 @@ Every regular value of the order map has an odd number of preimages.
 \end{theorem}
 
 Distinct points of \(\mathcal M\) may carry the same data.
-The final branch extends to the logarithmic domain of Theorem~\ref{th:logdomain}, and the initial branch contains the interval of Theorem~\ref{th:initial}.
+The final branch extends to the logarithmic domain of Theorem~\ref{th:logdomain}, and by Theorem~\ref{th:initial} the part of \(\mathcal M\) over \((1,2+\varepsilon_2)\) is a single regular arc carrying all solutions of these orders.
 
 \begin{proof}
 Take the closure, in the space of real Epstein solutions, of the locus where the normalized derivative has no unit mode, with the topology given by the profile on \([0,1]\), the order and the scale.
@@ -296,6 +297,17 @@ At a primitive critical chart with \(\mathsf m>1\), the profile coordinates cann
 For the two scalars along \(\mathcal M\) the test is weaker: at every critical point both Taylor series in the local parameter must contain only degrees divisible by \(\mathsf m\).
 This is necessary by composition, and sufficient because the local factorizations glue along the line by uniqueness of real analytic continuation, even across a backtracking segment.
 
+\subsection{Tests at a single solution}\label{su:gaptests}
+
+Theorems~\ref{th:initial} and~\ref{th:chart} give regular graphs on an initial and a final interval of orders.
+On the compact range between them the order map of Theorem~\ref{th:joining} may have critical points.
+Appendix~\ref{ap:gaptests} gives sufficient conditions, at one solution, for the absence of a unit mode.
+They are energy inequalities for the derivative of a tangent in logarithmic coordinates, with a weight that makes the two branches of the renormalization equation jointly contracting, and moments over the gap between the branches that pay for the boundary terms (Proposition~\ref{pr:gapunit}).
+The scale-preserving form of the test also shows that \(\alpha\) fails to descend through a ramified chart at a solution where it holds.
+These are sufficient tests at individual fixed points.
+Proposition~\ref{pr:gapweightlimit} shows that the weight inequality and the positivity hypothesis cannot hold together at large orders on the final branch, which is regular there.
+So failure of these hypotheses does not detect a unit mode.
+
 \subsection{Differential independence along the curve}\label{su:diffjoin}
 
 A differential relation in the order on any arc of \(\mathcal M\) propagates along \(\mathcal M\) to the germ at order one, so Theorem~\ref{th:diffindep} holds on every arc on which the order is a coordinate, including the final branch.
@@ -324,93 +336,3 @@ By the proof of Theorem~\ref{th:joining} and Theorem~\ref{th:uniqueone}, for sma
 So the relation holds for the constants of Theorem~\ref{th:diffindep} near order one, and that theorem gives \(P=0\).
 The end of \(\mathcal M\) at infinity is a regular arc carrying the final branch, by Theorem~\ref{th:chart}.
 \end{proof}
-
-\subsection{The Borel transform of the scalars}\label{su:borel}
-
-We return to the final branch of Section~\ref{se:large}.
-The Borel transform of its scalars is defined through the logarithmic domain of Theorem~\ref{th:logdomain}.
-Some of its properties use Theorem~\ref{th:joining} to carry information from order one, which is why it is treated here.
-
-For \(\phi=\delta,q,q^{-1}\) let \(\phi_0\) be its limit and \(\Phi(d)=\phi(d)-\phi_0\), a function of the order.
-Write \(\phi=\phi_0+\sum_{n\ge1}\phi_n\nu^n\) formally.
-By \eqref{eq:factorial} the Borel germ
-\[
- \mathsf b_\phi(t)=\sum_{n\ge1}\phi_n\frac{t^{n-1}}{(n-1)!}
-\]
-converges near \(t=0\).
-
-\begin{theorem}\label{th:borel}
-For each \(\phi=\delta,q,q^{-1}\) there is a real distribution \(\mathcal T_\phi\), supported on \([0,\infty)\), of order at most \(C(1+R)\) on \((-1,R)\), defined from the continued function \(\Phi\), with the following properties.
-\begin{enumerate}
-\item Near \(0\), \(\mathcal T_\phi\) is the zero extension from the right of \(\mathsf b_\phi\).
-\item For every smooth compactly supported \(\chi\) equal to one near \([0,r]\), \(r>0\), and every \(0<a<r\),
-\(\Phi(x)=\langle\mathcal T_\phi,\chi(t)\eul^{-xt}\rangle+O_{a,\chi}(\eul^{-ax})\) as \(x\to+\infty\).
-\item If \(\Phi\) is \(O(\eul^{-ax})\) on the positive axis, then \(\mathcal T_\phi\) vanishes on \((-\infty,a)\).
-\item The support of \(\mathcal T_\phi\) is unbounded.
-\item Suppose the power series \(\sum_{n\ge1}\phi_n\nu^n\) converges, and let \(S\) be its sum, that is, the sum of the formal series of \(\phi\) minus \(\phi_0\). The comparison is between \(S\) and \(\Phi\). If the difference of \(S\) from \(\Phi\) is nonzero, its transform has a strictly positive first support point, equal to the supremum of the real exponential decay rates of the difference, and the difference cannot decay faster than every exponential.
-If the formal series of \(\phi\) is algebraic over \(\R(\nu)\), such a difference exists, so the ordinary Borel sum of the formal series is not \(\phi\).
-If the formal series converges to \(\phi\), its radius in \(1/d\) is at most one.
-\item The function \(\phi\) is the Laplace integral of a continuation of \(\mathsf b_\phi\) analytic near \([0,\infty)\) with at most exponential growth if and only if \(\mathcal T_\phi\) is the zero extension of such a density.
-\item The Borel germs of \(q\) and \(q^{-1}\) have the same radius of convergence.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Use the upward contour \(\Gamma\colon z=K_0+D_0\log(2+\sqrt{1+y^2})+iy\), \(y\in\R\), inside the domain of Theorem~\ref{th:logdomain} together with its right side, choosing \(D_0\) and then \(K_0\) large.
-Define
-\[
- \langle\mathcal T_\phi,\psi\rangle=\frac1{2\pi i}\int_\Gamma\Phi(z)\int_\R\eul^{zt}\psi(t)\,dt\,dz .
-\]
-For a test function supported below \(R\), integration by parts \(m\) times bounds the inner integral by \(|z|^{-m}\eul^{R\Re z}\|\psi^{(m)}\|_1\), and \(\eul^{R\Re z}\le C|z|^{D_0R}\) on \(\Gamma\).
-With \(\Phi=O(1/|z|)\), any \(m>D_0\max(R,0)+2\) suffices, which gives the order bound.
-Reflection gives reality.
-Shifting the contour to the right by a constant tending to infinity shows that \(\mathcal T_\phi\) vanishes on test functions supported in \((-\infty,0)\).
-
-For (2) put \(J_x(z)=\int\eul^{(z-x)t}\chi(t)\,dt\) and compare with \(1/(x-z)\), whose integral against \(\Phi\) over \(\Gamma\) is \(\Phi(x)\) by closing to the right.
-Integration by parts gives \(J_x(z)-1/(x-z)=\bigl(\int\eul^{(z-x)t}\chi'(t)\,dt-1\bigr)/(x-z)\).
-The part of \(\chi'\) on the negative axis has integral one, so its contribution is entire in \(z\) and vanishes on closing to the right.
-For the positive part integrate by parts further.
-On \(\Gamma\), \(|z-x|\gtrsim x+|y|\), and the numerator is at most \(C_m|z-x|^{-m}\eul^{-rx}\eul^{R\Re z}\).
-
-For (3), if \(\Phi=O(\eul^{-ax})\) on the axis, then \(\eul^{az}\Phi(z)/(1+z)^m\) is bounded on \(\Gamma\) and on the axis for \(m>D_0a+2\), hence between them by the Phragm\'en--Lindel\"of principle.
-Shifting the contour with this bound shows that \(\mathcal T_\phi\) vanishes below \(a\).
-
-For (1) take a cutoff \(\mathsf h\) of \(\mathsf b_\phi\), equal to it near \(0\), supported in its disk of convergence on the right, and zero on the left.
-Its Laplace transform is \(O(1/|z|)\) on the right half-plane, and its distribution by the contour formula is \(\mathsf h\), by deformation to a vertical line and Fourier inversion.
-Its Laplace transform has the same factorial expansion as \(\Phi\), since the Taylor remainder of degree \(N-1\) of \(\mathsf h\) is at most \(CA_0^Nt^N\) on the whole ray.
-Optimal truncation makes the difference from \(\Phi\) exponentially small, and (3) gives (1).
-
-For (5), subtract from \(\Phi\) the sum of the convergent series near infinity.
-The transform of that sum is the zero-extended entire Borel function, of exponential type.
-The transform of a nonzero difference vanishes near \(0\) by (1).
-Its support is nonempty: an empty support would give decay at every exponential rate by (2), and a bounded nonzero holomorphic function on the logarithmic domain cannot do this.
-So the first support point is finite, and it is positive by the gap at \(0\).
-To see the latter, pull back by \(z=w+D'\log(1+w)+K'\) to the right half-plane and normalize the bound to one.
-In the disk \(|w|<2R\) in the right half-plane slit along \([R,3R/2]\), the harmonic measure of the slit at a fixed \(w_0>0\) is at least \(cw_0/R\).
-The two-constants theorem with the bound \(C_a\eul^{-aR}\) on the slit gives \(\log|\Phi|\le-cw_0a\) at \(w_0\) for every \(a\), so the function vanishes.
-By (2) and (3), the first support point is the supremum of the decay rates.
-An algebraic formal series converges by the Newton--Puiseux theorem.
-None of the three physical functions is algebraic over \(\R(d)\): by Theorem~\ref{th:joining} an algebraic identity would propagate to order one, where \(\delta-2\sim1/u\) and \(q\sim(d-1)\log(1/(d-1))\) by Theorems~\ref{th:cel} and~\ref{th:uniqueone}.
-Neither is compatible with a Puiseux expansion.
-So the difference is nonzero, and the ordinary Borel sum, which equals the convergent sum, differs from \(\phi\).
-Likewise convergence with radius greater than one would propagate along the joining curve to analyticity at order one.
-
-For (4), if the support were bounded, a cutoff covering it would represent \(\Phi\) up to a flat error by an entire function of \(d\).
-Pairings with longer cutoffs are identical, and on the logarithmic contour the pairing is polynomially bounded, using left cutoffs of width \(1/(1+|z|)\).
-Dividing by a power of \(1+z\) and applying the harmonic measure argument identifies \(\phi\) with an entire function of \(d\), contrary to the singularity at order one.
-
-For (6), in the forward direction use Fourier inversion on a vertical line right of the growth rate.
-In the reverse direction (2) gives a difference flat at all exponential rates and bounded on a far logarithmic domain, which vanishes by the argument above.
-
-For (7), multiplication of series without constant term becomes convolution of Borel germs.
-On a closed disk inside the disk of convergence of \(\mathsf b_q\), with supremum \(M\), the \(j\)-fold convolution is at most \(M^j|t|^{j-1}/(j-1)!\), by integration along segments.
-Since \(q_0\ne0\), the geometric series for \(1/q\) continues \(\mathsf b_{1/q}\) throughout that disk.
-Reversing the roles gives equality.
-\end{proof}
-
-A finite Borel radius would imply exact Gevrey order one and divergence of the scalar series, by the Cauchy--Hadamard formula.
-Unbounded distributional support alone does not imply finite radius.
-For example \(1/(d+1)\) has density \(\eul^{-t}\), and adding \(\eul^{-ad}/(d+1)\) with \(a>0\) changes no coefficient and preserves the conclusions of Theorems~\ref{th:allorders} and~\ref{th:logdomain} for a scalar, while adding a translated density from \(a\).
-Adding \(\eul^{-ad}\) on a narrow logarithmic domain adds a point mass at \(a\).
-These examples are not solutions of the doubling equations.
-They show that factorial remainders and logarithmic continuation alone cannot identify the sum.

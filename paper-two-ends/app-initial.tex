@@ -1,0 +1,262 @@
+\section{No unit mode up to order two}\label{ap:initial}
+
+This appendix proves Proposition~\ref{pr:nounit}, the local statement used in Theorem~\ref{th:initial}.
+The proof works with the inverse profile in an affine coordinate on the unit interval, where the renormalization equation becomes an equation for the nonlinearity of a Pick function.
+
+At a doubling Epstein solution put
+\[
+ \Psi(x)=U\bigl(1-(1+\lambda)x\bigr),\qquad r=1-\lambda x,\qquad \tau(x)=\frac{1-\Psi(r)^{1/d}}{1+\lambda},\qquad \bar\varepsilon=1-\frac1d=\frac\varepsilon d .
+\]
+The affine map \(x\mapsto1-(1+\lambda)x\) carries \([0,1]\) onto \(I=[-\lambda,1]\).
+Thus \(\Psi(0)=U(1)=0\), \(\Psi(1)=U(-\lambda)=1\), and \(\Psi\) is increasing.
+Since \(-\lambda(1-(1+\lambda)x)=1-(1+\lambda)r\), the identity \eqref{eq:UP} becomes
+\begin{equation}\label{eq:Psitau}
+ \Psi(\tau(x))=q\Psi(x),\qquad \tau(0)=0,\qquad \tau'(0)=q,\qquad A:=\Psi'(1)=(1+\lambda)d\lambda^{d-1},
+\end{equation}
+the last value by \(U'(-\lambda)=-dq/\lambda\).
+Write \(N=\Psi''/\Psi'\) and \(\Delta=\Psi'/\Psi\).
+Since \(\tau'=\lambda\Psi(r)^{-\bar\varepsilon}\Psi'(r)/(d(1+\lambda))\), logarithmic differentiation of \(\Psi'(\tau)\tau'=q\Psi'\) gives
+\begin{equation}\label{eq:Nrec}
+ N(x)=\tau'(x)N(\tau(x))-\lambda N(r)+\lambda\bar\varepsilon\Delta(r),\qquad \frac{\tau''}{\tau'}=\lambda\bigl(\bar\varepsilon\Delta(r)-N(r)\bigr).
+\end{equation}
+At \(x=0\) and \(x=1\) this reads
+\begin{equation}\label{eq:Nends}
+ (1-q)N(0)=\lambda\bigl(\bar\varepsilon A-N(1)\bigr),\qquad N(1)=\tau'(1)N(\tau(1))-\lambda N(1-\lambda)+\lambda\bar\varepsilon\Delta(1-\lambda).
+\end{equation}
+Since \(\Psi(1-\lambda)=U(\lambda^2)=G(1)>q=\Psi(\tau(1))\), we have \(\tau(1)<1-\lambda\).
+
+The map \(x\mapsto1-(1+\lambda)x\) exchanges the half-planes, and \(U\) maps the lower half-plane to the upper one.
+So \(\Psi\) is a Pick function.
+By the continuation of \(U\) to \((-1/\lambda,1)\) in Section~\ref{su:epstein}, \(\Psi\) is real analytic on an interval \((x_-,1/\lambda)\) with \(x_-<0\).
+The Schwarzian \(\mathsf S\Psi=(1+\lambda)^2\,\mathsf SU(1-(1+\lambda)x)\) is positive on \([0,1]\) by the composition identity in the proof of Theorem~\ref{th:persist}.
+Hence \(N'=\mathsf S\Psi+N^2/2>0\) on \([0,1]\).
+
+\begin{lemma}\label{le:quadraticdistortion}
+At a doubling Epstein solution, on \(0<x\le1\),
+\begin{equation}\label{eq:distortion}
+ \Delta(x)-\frac1x\le A-1,\qquad 2\Bigl(\Delta(x)-\frac1x\Bigr)\le N(x).
+\end{equation}
+For \(1<d\le2\) one furthermore has
+\[
+\begin{gathered}
+ \lambda<.425,\qquad q<.19,\qquad 1<A<\min(1.21,1+.415\bar\varepsilon),\\
+ 0<N(x)\le N(1)<.83\bar\varepsilon\quad(0\le x\le1).
+\end{gathered}
+\]
+For arbitrary \(d>1\) the function \(M=\bar\varepsilon\Delta-N\) satisfies
+\begin{equation}\label{eq:Mmono}
+ -M'=\mathsf S\Psi+\tfrac12M^2+\tfrac12\bar\varepsilon(2-\bar\varepsilon)\Delta^2>0 .
+\end{equation}
+\end{lemma}
+
+All numerical constants in this appendix stand for exact rationals.
+The finitely many comparisons between them are checked in exact rational arithmetic by the ancillary script \texttt{quadratic\_bounds.py}.
+
+\begin{proof}
+\emph{Distortion.}
+Since \(\Psi(0)=0\), the Herglotz representation of \(\Psi\) gives
+\[
+ \frac{\Psi(x)}x=\int\frac{d\nu(b)}{1-bx},
+\]
+with a positive measure \(\nu\) on \(b\le\lambda\).
+Indeed a Herglotz mass at \(y\) outside the interval of regularity contributes \(x/(y(y-x))\) to \(\Psi(x)-\Psi(0)\), and we put \(b=1/y\), so \(b\le\lambda\) or \(b<0\).
+The linear term is the mass at \(b=0\).
+For \(0<x\le1\) all kernels are positive, since \(bx\le\lambda<1\).
+Write \(\mathsf m=\Psi/x\).
+Then \(\Delta-1/x=\mathsf m'/\mathsf m\), and by the Cauchy--Schwarz inequality \(\log\mathsf m\) is convex, so \(\Delta-1/x\) increases.
+Its value at \(1\) is \(A-1\), which gives the first inequality.
+Next \(\Psi'=\int(1-bx)^{-2}d\nu\) and \(\Psi''=\int2b(1-bx)^{-3}d\nu\).
+So \(N/2\) is the mean of \(b/(1-bx)\) for the weights \((1-bx)^{-2}d\nu\), and \(\Delta-1/x\) is its mean for the weights \((1-bx)^{-1}d\nu\).
+The ratio of the two weights, \((1-bx)^{-1}\), increases with \(b\), and so does \(b/(1-bx)\).
+Chebyshev's inequality for two increasing functions gives the second inequality.
+
+\emph{The identity \eqref{eq:Mmono}.}
+Insert \(N'=\mathsf S\Psi+N^2/2\) and \(\Delta'=\Delta(N-\Delta)\) in \(-M'=N'-\bar\varepsilon\Delta'\) and complete the square.
+Positivity follows from \(\mathsf S\Psi>0\) and \(0<\bar\varepsilon<1\).
+
+\emph{Orders up to two.}
+Let \(1<d\le2\), and write \(l=\lambda\), \(r_0=1-l\), \(n=N(1)\).
+Since \(q<1/3\) by \eqref{eq:EEineq} and \(1/d\ge1/2\), \(l=q^{1/d}<1/\sqrt3\).
+Put \(k=l^2/(1-q)\), so \(k<1/2\).
+If \(n\le0\), the first identity in \eqref{eq:Nends} gives \(N(0)>0\ge N(1)\), contrary to \(N'>0\).
+So \(n>0\).
+The function \(\log(d\,l^{d-1})\) is concave in \(d\), so \(d\,l^{d-1}\ge\min(1,2l)\) on \([1,2]\), and
+\begin{equation}\label{eq:Alower}
+ A\ge(1+l)\min(1,2l)\ge\frac l{1-l}.
+\end{equation}
+The last inequality is \(l^2+l\le1\) when \(l\ge1/2\), and \(2(1-l^2)\ge1\) when \(l<1/2\).
+
+Suppose \(N(r_0)<0\).
+Then \(N(0)<0\) and \(N(\tau(1))<0\), since \(N\) increases and \(\tau(1)<r_0\).
+By \eqref{eq:distortion}, \(\Delta(r_0)<1/r_0\).
+In the second identity of \eqref{eq:Nends} drop the negative first term and use \(N(r_0)\ge N(0)=l(\bar\varepsilon A-n)/(1-q)\).
+This gives \((1-k)n<l\bar\varepsilon/r_0-k\bar\varepsilon A\).
+Since \(N(0)<0\) means \(n>\bar\varepsilon A\), we get \(A<l/r_0\), contrary to \eqref{eq:Alower}.
+Hence \(N(r_0)\ge0\).
+Then \(N\ge0\) on \([r_0,1]\), so \(\Psi'(r_0)\le A\).
+As \(\Psi(r_0)=G(1)>q\),
+\[
+ \tau'(1)=\frac{l\,\Psi'(r_0)\Psi(r_0)^{-\bar\varepsilon}}{d(1+l)}<\frac{l\,A\,q^{-\bar\varepsilon}}{d(1+l)}=l .
+\]
+Since \(N(\tau(1))\le N(r_0)\) and \(N(r_0)\ge0\), the two terms of \eqref{eq:Nends} containing \(N\) have a nonpositive sum.
+With \eqref{eq:distortion} at \(r_0\), and \(1/r_0-1=l/(1-l)\),
+\begin{equation}\label{eq:nbound}
+ 0<n\le l\bar\varepsilon\Delta(r_0)\le l\bar\varepsilon\Bigl(A+\frac l{1-l}\Bigr).
+\end{equation}
+The second inequality of \eqref{eq:distortion} at \(x=1\) gives \(A\le1+n/2\).
+With \(\bar\varepsilon\le1/2\) this yields
+\[
+ A\le\mathsf e(l):=\frac{1+l^2/(4(1-l))}{1-l/4},
+\]
+an increasing function of \(l\).
+Now \(\mathsf e(1/\sqrt3)<1.41\), while \(A\ge1+l\ge1.5\) for \(l\ge1/2\) by \eqref{eq:Alower}.
+So \(l<1/2\).
+Next \(\mathsf e(1/2)=9/7<2(.45)(1.45)\le2l(1+l)\le A\) for \(l\ge.45\), so \(l<.45\).
+The comparisons \(\mathsf e(.45)<2(.434)(1.434)\), \(\mathsf e(.434)<2(.428)(1.428)\) and \(\mathsf e(.428)<2(.425)(1.425)\) give successively \(l<.434\), \(l<.428\) and \(l<.425\).
+Then \(A\le\mathsf e(.425)<1.21\), and \eqref{eq:nbound} gives \(n<.425(1.21+.425/.575)\bar\varepsilon<.83\bar\varepsilon\).
+Hence \(A\le1+n/2<1+.415\bar\varepsilon\).
+For \(l<.45\) one has \(2l(1+l)>(l/(1-l))^2\), since \(2(1+l)(1-l)^2-l\) decreases on \([0,.45]\) and is positive at \(.45\).
+So \(A>(l/(1-l))^2\), which is equivalent to \(l(A+l/(1-l))<A\).
+By \eqref{eq:nbound}, \(n<\bar\varepsilon A\), and \(N(0)>0\) by \eqref{eq:Nends}.
+Thus \(N>0\) on \([0,1]\).
+Then \(\Psi\) is strictly convex with \(\Psi(0)=0\) and \(\Psi(1)=1\), so \(A>1\).
+
+Finally suppose \(q\ge.19\).
+Since \(A=dq(1+q^{-1/d})\) increases with \(q\), and \(\eul^{1.66}<100/19\),
+\[
+ A\ge.19\,d\,\bigl(1+\eul^{1.66/d}\bigr)\ge.19\Bigl[d+2.82\Bigl(\bigl(1-\tfrac{83}{80}\bigr)d+1.66\Bigr)\Bigr].
+\]
+The second inequality uses the tangent to the exponential at \(83/80\), the bound \(\eul^{83/80}>2.82\), and \(1.66/d\ge.83\), which keeps the tangent factor positive.
+The affine lower bound exceeds the tangent line of the concave function \(1+.415(1-1/d)\) at \(d=8/5\), at both \(d=1\) and \(d=2\), hence on \([1,2]\).
+This contradicts \(A<1+.415\bar\varepsilon\).
+\end{proof}
+
+The proof of Proposition~\ref{pr:nounit} below uses the following bounds.
+Put \(\lambda_*=.425\), \(\theta=\lambda/\lambda_*\le1\), \(\mathsf R(x)=1-\lambda_*x\) and \(\mathsf P_0(x)=.19+.061x\), and let \(C(x)=M(r)=\bar\varepsilon\Delta(r)-N(r)\).
+By \eqref{eq:Mmono}, \(C\) increases on \([0,1]\).
+Since \(C(0)=\bar\varepsilon A-N(1)>0\), \(C\) is positive.
+By \eqref{eq:Nrec},
+\begin{equation}\label{eq:NC}
+ N=\tau'N(\tau)+\lambda C,\qquad \tau''=\lambda C\tau' .
+\end{equation}
+
+\begin{lemma}\label{le:quadraticaux}
+For \(1<d\le2\), on \([0,1]\),
+\[
+ \tau'\le\mathsf P_0,\qquad \tau(x)\le.251\,x,\qquad 0<C\le\frac{\bar\varepsilon}r\le\frac1{2\mathsf R},\qquad 0\le C'\le\lambda\Bigl(N'(r)+\frac{\bar\varepsilon}{r^2}\Bigr),
+\]
+and
+\begin{equation}\label{eq:Nsmall}
+ N(\tau)\le.57\,\theta\bar\varepsilon,\qquad \|N'\|\le.80\,\theta^2\bar\varepsilon,\qquad N'(\tau)\le.46\,\theta^2\bar\varepsilon,
+\end{equation}
+where \(\|\cdot\|\) is the supremum on \([0,1]\).
+Moreover \(K=(1+\lambda)^{-1}+(d-1)/\lambda\) satisfies \(\bar\varepsilon/K<.178\).
+\end{lemma}
+
+\begin{proof}
+Since \(N>0\), \(\Psi'\le A\) on \([0,1]\).
+For \(r\ge1-\lambda\) we have \(\Psi(r)\ge G(1)>q\), so \(\tau'<l A q^{-\bar\varepsilon}/(d(1+l))=\lambda\) as in the proof of Lemma~\ref{le:quadraticdistortion}.
+By \eqref{eq:distortion}, \(\Delta\le1/x+N/2\), so \(C\le\bar\varepsilon/r-(1-\bar\varepsilon/2)N(r)\le\bar\varepsilon/r\).
+Since \(\Delta-1/x\) increases, \(\Delta'\ge-1/x^2\), and \(C'=\lambda(N'(r)-\bar\varepsilon\Delta'(r))\) gives the bound on \(C'\).
+Integrating \(\tau''/\tau'=\lambda C\le\lambda\bar\varepsilon/(1-\lambda x)\) from \(\tau'(0)=q\) gives \(\tau'\le q\,r^{-\bar\varepsilon}\le.19\,\mathsf R^{-1/2}\).
+The last function is convex, and its chord on \([0,1]\) lies below \(\mathsf P_0\), because \(.19^2<.575\cdot.251^2\).
+Integration gives \(\tau(x)\le.251\,x\), and \(r\ge\mathsf R\).
+
+Since \(\tau'\le\lambda\), \(N\ge0\) and \(\tau(x)<1-\lambda\le r\), \eqref{eq:Nrec} gives \(N(x)\le\lambda\bar\varepsilon\Delta(r)\).
+At the argument \(\tau(x)\le.251\) one has \(r\ge1-.251\lambda_*\), and \(\Delta\le1/r+N/2\le1/r+.21\).
+So \(N(\tau)\le\lambda\bar\varepsilon(1/(1-.251\lambda_*)+.21)\le.57\theta\bar\varepsilon\).
+Differentiating \eqref{eq:NC} gives \(N'=\tau''N(\tau)+\tau'^2N'(\tau)+\lambda C'\).
+Use \(\tau''=\lambda C\tau'\le\lambda(\bar\varepsilon/(1-\lambda_*))\cdot.251\), \(\bar\varepsilon\le1/2\) in one factor, and \(N'>0\).
+Moving \(\lambda^2\|N'\|\le\lambda_*^2\|N'\|\) to the left gives
+\[
+ \|N'\|\le\theta^2\bar\varepsilon\,\frac{.251\lambda_*\cdot.57/(2(1-\lambda_*))+\lambda_*^2/(1-\lambda_*)^2}{1-.251^2-\lambda_*^2}<.80\,\theta^2\bar\varepsilon .
+\]
+At arguments \(x\le.251\) the same formula, with \(r\ge1-.251\lambda_*\), gives
+\[
+ \frac{N'(x)}{\theta^2\bar\varepsilon}\le\frac{.251\lambda_*\cdot.57}{2(1-.251\lambda_*)}+(.251^2+\lambda_*^2)\cdot.80+\frac{\lambda_*^2}{(1-.251\lambda_*)^2}<.46 .
+\]
+Finally, with \(d-1=\bar\varepsilon/(1-\bar\varepsilon)\),
+\[
+ \frac{\bar\varepsilon}K=\frac{\lambda(1+\lambda)\bar\varepsilon(1-\bar\varepsilon)}{\lambda+\bar\varepsilon} .
+\]
+In \(\bar\varepsilon\) this has its maximum at \(\bar\varepsilon=\sqrt{\lambda(1+\lambda)}-\lambda\), with value \((1+\lambda)(\sqrt{\lambda(1+\lambda)}-\lambda)^2\).
+At fixed \(\bar\varepsilon\) it increases with \(\lambda\), so its value at \(\lambda_*\) bounds it, and that value is below \(.178\).
+\end{proof}
+
+\begin{proposition}\label{pr:nounit}
+At every doubling Epstein solution with \(1<d\le2\), the normalized derivative of \(\mathcal R_2\) has no eigenvalue \(1\).
+\end{proposition}
+
+\begin{proof}
+\emph{Variations.}
+Fix a solution with \(1<d\le2\), and suppose the normalized derivative has eigenvalue \(1\).
+Its real or imaginary part is a real eigenvector, so we may take it real.
+By Lemma~\ref{le:tangent} and the chart of Theorem~\ref{th:chart}, it is a first-order solution of the equations at fixed order, with a varied scale.
+In the coordinate of this appendix it is a variation of \(\Psi\) and \(\lambda\) with \(\Psi(0)=0\) and \(\Psi(1)=1\) preserved.
+Write \(h=\dot N\), \(\mathsf m=(\log\Psi')^{\cdot}\) and \(g=(\log\Psi)^{\cdot}\) at fixed argument, and \(Y=\dot\lambda\).
+Since \(\Psi'(x)=\exp(\int_0^xN)/\int_0^1\exp(\int_0^yN)\,dy\), Fubini's theorem and an integration by parts give
+\begin{equation}\label{eq:mJ}
+ \mathsf m(r)=\int_0^r\Psi h-\int_r^1(1-\Psi)h,\qquad J_r:=\mathsf m(r)-g(r)=\int_0^r\frac{\Psi(x)}{\Psi(r)}h(x)\,dx .
+\end{equation}
+Differentiating \(\log A\) gives \(KY=\mathsf m(1)=\int_0^1\Psi h\), with \(K\) as in Lemma~\ref{le:quadraticaux}.
+The variation of \(\log\tau'\) includes the motion \(\dot r=-xY\) of its argument:
+\begin{equation}\label{eq:taudot}
+ \dot\tau'=\tau'\Bigl\{\Bigl[\frac1{\lambda(1+\lambda)}+xC\Bigr]Y+\frac{\mathsf m(r)}d+\bar\varepsilon J_r\Bigr\},
+\end{equation}
+using \(\mathsf m-\bar\varepsilon g=\mathsf m/d+\bar\varepsilon J_r\).
+Since \(\tau(0)=0\) for all data, \(\dot\tau(x)=\int_0^x\dot\tau'\).
+The variation of \eqref{eq:NC} uses \(\dot\Delta=\Delta J_r\) at fixed argument and \(\lambda(\bar\varepsilon\Delta'-N')(r)\dot r=xC'Y\):
+\begin{equation}\label{eq:hvar}
+ h(x)=\tau'h(\tau)-\lambda h(r)+\lambda\bar\varepsilon\Delta(r)J_r+N(\tau)\dot\tau'+\tau'N'(\tau)\dot\tau+(C+xC')Y .
+\end{equation}
+
+\emph{Normalization.}
+Reverse the tangent if necessary so that \(Y\ge0\).
+If \(h=0\), then \(Y=\mathsf m(1)/K=0\), \(\mathsf m=0\), and the normalization gives a zero tangent.
+Otherwise rescale by a positive factor so that
+\[
+ -.68\le h(x)\le\mathsf w(x):=.73+.27x\qquad(0\le x\le1),
+\]
+with equality somewhere in one of the two inequalities.
+Put \(\bar u=\int_0^1x\,\mathsf w(x)\,dx=.455\).
+Since \(\Psi\) is convex with \(\Psi(0)=0\), we have \(\Psi(x)\le x\), \(\Psi(x)/\Psi(r)\le x/r\) for \(x\le r\), and \(1-\Psi(x)\le A(1-x)\).
+With \(1-r=\lambda x\le\lambda_*x\), \(A<1.21\) and the monotonicity of \(\mathsf w\), \eqref{eq:mJ} and Lemma~\ref{le:quadraticaux} give
+\[
+\begin{gathered}
+ 0\le\bar\varepsilon Y\le.178\,\bar u,\qquad -.34\,r\le J_r\le r\bar u,\\
+ -.34-\mathsf H\le\mathsf m(r)\le\bar u+.68\mathsf H,\qquad \mathsf H(x)=\tfrac12\,1.21(\lambda_*x)^2 .
+\end{gathered}
+\]
+The same bounds hold for \(\mathsf m(r)/d+\bar\varepsilon J_r\), a convex combination of \(\mathsf m(r)\) and \(J_r\).
+Also \(r\Delta(r)=1+r(\Delta(r)-1/r)\le A<1.21\) by \eqref{eq:distortion}.
+
+\emph{The two inequalities.}
+Put
+\[
+ \mathsf Z=.57+.46\cdot.251\,x,\qquad \mathsf M=\lambda_*+\tfrac12\mathsf P_0\mathsf Z\mathsf H,\qquad
+ \mathsf V=\frac1{\mathsf R}+\lambda_*x\Bigl(.80+\frac1{\mathsf R^2}\Bigr)+\mathsf P_0\mathsf Z\Bigl(\frac1{\lambda_*}+\frac x{2\mathsf R}\Bigr).
+\]
+We bound the six terms of \eqref{eq:hvar}.
+First, \(\tau'h(\tau)\le\mathsf P_0\mathsf w(.251x)\) and \(-\tau'h(\tau)\le.68\mathsf P_0\).
+Second, \(-\lambda h(r)\le.68\lambda_*\), and \(\lambda h(r)\le\lambda\mathsf w(r)=\lambda-.27\lambda^2x\le\lambda_*-.27\lambda_*^2x\).
+Third, \(\lambda\bar\varepsilon\Delta(r)J_r\) lies between \(-.68\cdot1.21\lambda_*/4\) and \(1.21\lambda_*\bar u/2\).
+For the fourth and fifth terms split the braces in \eqref{eq:taudot} into the part with \(Y\) and the part \(\mathsf m(r)/d+\bar\varepsilon J_r\).
+The bounds above for each part are increasing functions of \(x\), and the multipliers \(N(\tau)\) and \(\tau'N'(\tau)\) are nonnegative.
+Since \(\int_0^x\tau'=\tau(x)\le.251x\), the combined multiplier of a part is at most \(\tau'(N(\tau)+.251x\,N'(\tau))\le\mathsf P_0\theta\bar\varepsilon\mathsf Z\) by \eqref{eq:Nsmall}.
+So the profile part contributes at most \(\mathsf P_0\mathsf Z(\bar u+.68\mathsf H)/2\) above and \(\mathsf P_0\mathsf Z(.34+\mathsf H)/2\) below.
+The part with \(Y\) is nonnegative.
+Using \(\theta/(\lambda(1+\lambda))\le1/\lambda_*\), \(xC\le x/(2\mathsf R)\) and \(\bar\varepsilon Y\le.178\bar u\), it contributes at most \(.178\bar u\,\mathsf P_0\mathsf Z(1/\lambda_*+x/(2\mathsf R))\).
+The sixth term is nonnegative and at most \(.178\bar u(1/\mathsf R+\lambda_*x(.80+1/\mathsf R^2))\) by Lemma~\ref{le:quadraticaux}.
+Adding up,
+\begin{equation}\label{eq:twosided}
+\begin{aligned}
+ h(x)&\le\mathsf P_0\mathsf w(.251x)+\tfrac12(1.21\lambda_*+\mathsf P_0\mathsf Z)\bar u+.68\mathsf M+.178\bar u\mathsf V,\\
+ -h(x)&\le.68\bigl[\mathsf P_0+\tfrac14(1.21\lambda_*+\mathsf P_0\mathsf Z)\bigr]+\mathsf M-.27\lambda_*^2x .
+\end{aligned}
+\end{equation}
+Both right sides are power series in \(x\) with nonnegative coefficients from degree two on, convergent for \(|x|<1/\lambda_*\), so they are convex on \([0,1]\).
+In exact arithmetic the first right side is below \(.672\) at \(x=0\) and below \(.971\) at \(x=1\), and the second is below \(.662\) and \(.675\).
+By convexity the first is strictly below \(\mathsf w\) and the second strictly below \(.68\) on \([0,1]\).
+This contradicts the attainment of one of the bounds.
+So the normalized derivative has no eigenvalue \(1\) at any solution with \(1<d\le2\).
+\end{proof}

@@ -1,0 +1,398 @@
+\section{The ordinary Pad\'e tables of the \texorpdfstring{$q$}{q}-harmonic series and of \texorpdfstring{$\zeta_q(2)$}{zeta\_q(2)}}\label{se:qharm}
+
+We now apply the pivots to the simplest contracting grid, $x_i=w_i=a^{-i}$ with an integer $a\ge2$, and compare their prediction with the actual arithmetic of the approximants.
+Subsections~\ref{q:su:pair}--\ref{q:su:displaced} treat the $q$-harmonic series, and Subsection~\ref{q:su:qzeta} treats $\zeta_q(2)$, whose moments are $a^j/(a^j-1)^2$.
+Throughout this section put
+\[
+F(z)=\sum_{k\ge0}\frac{z^k}{a^{k+1}-1}=\sum_{i\ge1}\frac{a^{-i}}{1-za^{-i}},\qquad
+S_m=\sum_{i=1}^m\frac1{a^i-1},\qquad E=F(1)=\sum_{i\ge1}\frac1{a^i-1}.
+\]
+The two expansions agree for $|z|<a$ by absolute convergence, since $\sum_ia^{-i}/(1-|z|a^{-i})<\infty$.
+The number $E$ is the $q$-harmonic series $\zeta_q(1)$ at $q=1/a$, and at $a=2$ it is the Erd\H{o}s--Borwein constant.
+Put $L=\prod_{j\ge1}(1-a^{-j})>0$.
+
+For integers $1\le r\le N$ let $(P,Q)=(P_{N,r},Q_{N,r})$ be a Pad\'e pair of type $[N-1/r]_F$, that is, of shift $n=N-r$ in the notation of Subsection~\ref{su:padeprelim}.
+The grid satisfies the hypotheses of Section~\ref{su:setting} with no head and $q=b=1/a$, and Proposition~\ref{h:pr:markov} applies with $c=1/a$.
+Its pivot is $S_{n,r+1}=a^{-(r+1)(n+1)-r(r+1)}=a^{-K}$ with $K=(N+1)(r+1)$.
+So the error $E-P(1)/Q(1)$ has size $a^{-K}$ up to a factor $e^{O(r)}$, by Proposition~\ref{h:pr:markov} and Theorem~\ref{h:th:det}.
+We compute the error exactly, and we compute the reduced denominator of $P(1)/Q(1)$.
+
+\begin{theorem}[Fixed evaluation]\label{q:th:fixed}
+Let $1\le r\le N$, write $A_{N,r}=P(1)/Q(1)=u/v$ in lowest terms with $v>0$, and put $K=(N+1)(r+1)$.
+Then
+\begin{gather}
+A_{N,r}=S_N+S_r-\sum_{i=1}^N\sum_{j=1}^ra^{-ij},\qquad E-A_{N,r}=\sum_{i>N,\ j>r}a^{-ij},\label{q:eq:rectangle}\\
+v=a^{Nr}\operatorname{den}(S_N+S_r).\notag
+\end{gather}
+Uniformly throughout the triangle $1\le r\le N$,
+\begin{gather}
+a^{-K}\le E-A_{N,r}\le(1-a^{-1})^{-2}a^{-K},\label{q:eq:fixed}\\
+\log_av=Nr+\frac{3N^2}{\pi^2}+O_a(N\log(2N)),\qquad
+\log_a(vE-u)=\frac{3N^2}{\pi^2}+O_a(N\log(2N)).\notag
+\end{gather}
+The primitive integral denominator $Q$ has $h(Q)=Nr\log a+O_a(1)$, and the primitive integral pair has $h(P,Q)=(Nr+3N^2/\pi^2)\log a+O_a(N\log(2N))$.
+\end{theorem}
+
+So the integer linear form $vE-u$ attached to the reduced value grows like $a^{(3/\pi^2+o(1))N^2}$, although $A_{N,r}$ converges to $E$ at the rate $a^{-K}$.
+This holds on the whole triangle, including the diagonal $N=r+1$, the edge $N=r$, fixed $r$, and $N/r\to\infty$, so no subsequence of these values gives integer forms tending to zero.
+Every other integral representation $u'/v'$ of the same rational number with $v'>0$ is a positive integer multiple of $u/v$ and has a larger form.
+The reduction is exact: the bound for $v$ is attained by the actual reduced fraction.
+The theorem says nothing about the irrationality measure of $E$, and nothing about approximants evaluated at other points or corrected by other rational numbers.
+Proposition~\ref{q:pr:moving} shows that such a change succeeds.
+
+The analytic factor $a^{-K}$ is the pivot.
+The arithmetic factor $a^{3N^2/\pi^2}$ is the reduced denominator of the two Lambert strips in~\eqref{q:eq:rectangle}, which Theorem~\ref{l:th:signed} measures.
+The denominator polynomial alone has height $Nr\log a+O_a(1)$, with optimal leading term for detection at the rational node $1/a$ when the coefficient-field degree is bounded (Proposition~\ref{q:pr:detect}).
+So the ordinary table spends its extra cost in the evaluation, not in the polynomial.
+
+\subsection{The explicit pair}\label{q:su:pair}
+
+For $0\le i\le r$ put
+\begin{equation}\label{q:eq:ci}
+c_i=(-1)^ia^{i(i-1)/2}{r\brack i}_a{N+r-i\brack r}_a,\qquad Q(z)=\sum_{i=0}^rc_iz^i,
+\end{equation}
+and let $P$ be the truncation of $QF$ below degree $N$.
+
+\begin{lemma}\label{q:le:pair}
+\begin{enumerate}
+\item[(a)] The numbers $c_i$ are integers with no common prime factor, $(P,Q)$ is a Pad\'e pair of type $[N-1/r]_F$, and it is the only one up to a scalar factor.
+\item[(b)] Put $R(X)=\prod_{j=1}^r(X-a^{N+j})\big/\prod_{i=0}^r(X-a^i)$.
+Then $R(X)=\sum_{i=0}^rc_i/(Xa^{-i}-1)$, and $[z^k](QF)=R(a^{k+1})$ for $k\ge r$.
+\item[(c)] $Q(1)=a^{Nr}$ and $Q(a)=1$.
+\item[(d)] $a^{Nr}\le c_0\le\|Q\|_1\le L^{-2}a^{Nr}\sum_{i\ge0}a^{-i(i+1)/2}$, so $h(Q)=Nr\log a+O_a(1)$.
+\item[(e)] For every $r\ge1$ and $N\ge r$, the pivot satisfies $\Delta_{n,r+1}/\Delta_{n,r}=R(a^{N+r+1})/c_0\asymp_aa^{-K}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) The rational function $R$ has simple poles at $a^0,\dots,a^r$ and vanishes at infinity, so it is the sum of its principal parts.
+The residue of $c_i/(Xa^{-i}-1)$ at $a^i$ is $a^ic_i$, so we must check that the residue of $R$ at $a^i$ is $a^ic_i$.
+In the product for this residue the $r$ numerator factors give $\prod_j(a^i-a^{N+j})=(-1)^ra^{ir}G_{N+r-i}/G_{N-i}$.
+The denominator factors below $i$ give $a^{i(i-1)/2}G_i$, and those above $i$ give $(-1)^{r-i}a^{i(r-i)}G_{r-i}$.
+The quotient is $a^ic_i$ by the definition of the Gaussian binomials.
+For $k\ge r$ every term $c_iu_{k-i}$ is present in $[z^k](QF)$, and $u_{k-i}=1/(a^{k+1-i}-1)$, which gives $[z^k](QF)=R(a^{k+1})$.
+
+(a) The Gaussian binomials are integers by the recurrence ${m\brack j}_a={m-1\brack j-1}_a+a^j{m-1\brack j}_a$, which follows from $(a^j-1)+a^j(a^{m-j}-1)=a^m-1$.
+By~(b), $[z^k](QF)=R(a^{k+1})=0$ for $N\le k<N+r$, since $R$ vanishes at $a^{N+1},\dots,a^{N+r}$.
+So $QF-P=O(z^{N+r})$, with $\deg P\le N-1$ and $\deg Q\le r$.
+The grid has positive weights and distinct positive nodes, so by Lemma~\ref{h:le:heine} the Hankel determinants are positive and Lemma~\ref{le:hankel} gives uniqueness up to scalars.
+A common prime factor of the $c_i$ divides $Q(1)=a^{Nr}$ by~(c), hence divides $a$.
+But $c_0={N+r\brack r}_a$, and both products in it consist of $r$ factors $a^{i}-1\equiv-1$ modulo every prime of $a$, so $c_0$ is a unit modulo those primes.
+
+(c) At $X=0$, $R(0)=-\sum_ic_i=-Q(1)$, while the product gives
+\[
+R(0)=\frac{(-1)^ra^{Nr+r(r+1)/2}}{(-1)^{r+1}a^{r(r+1)/2}}=-a^{Nr}.
+\]
+At infinity $XR(X)\to1$, while $X\sum_ic_i/(Xa^{-i}-1)\to\sum_ic_ia^i=Q(a)$.
+
+(d) For $0\le j\le m$, ${m\brack j}_a=a^{j(m-j)}\prod_{l=1}^j(1-a^{-(m-j+l)})/(1-a^{-l})$, and the product lies in $[1,L^{-1}]$, since each factor is at least one and the denominators multiply to at least $L$.
+So $|c_i|\le L^{-2}a^{i(i-1)/2+i(r-i)+r(N-i)}=L^{-2}a^{Nr-i(i+1)/2}$, and $c_0\ge a^{Nr}$.
+The vector $(c_i)$ is primitive, so $h(Q)=\log\max_i|c_i|$.
+
+(e) The monic reversed denominator is $p(X)=X^rQ(1/X)/c_0$.
+By Lemma~\ref{le:hankel}(a) and orthogonality, $\Delta_{n,r+1}/\Delta_{n,r}=\Lambda(X^rp)$, which is the coefficient of $z^{n+2r}=z^{N+r}$ in $QF$ divided by $c_0$, that is $R(a^{N+r+1})/c_0$ by~(b).
+Factoring $a^{N+r+1}$ out of every factor of $R(a^{N+r+1})$ leaves $a^{-(N+r+1)}$ times $\prod_{j=1}^r(1-a^{j-r-1})\big/\prod_{i=0}^r(1-a^{i-N-r-1})$, which lies in $[L,L^{-1}]$.
+With~(d) this gives $\Delta_{n,r+1}/\Delta_{n,r}\asymp_aa^{-(N+r+1)-Nr}=a^{-K}$.
+\end{proof}
+
+Part~(e) checks the pivot of Theorem~\ref{h:th:det} at every order, not only as $r\to\infty$.
+The pair itself is classical.
+On the diagonal it is the Pad\'e pair of Borwein~\cite{Borwein88} for the $q$-logarithm, and the denominator is a little $q$-Jacobi polynomial~\cite{VanAssche01}.
+
+\subsection{The neighbor identity and the missing quadrant}\label{q:su:neighbor}
+
+\begin{lemma}\label{q:le:neighbor}
+For $1\le r\le N$,
+\[
+A_{N+1,r}-A_{N,r}=\frac{a^{-r(N+1)}}{a^{N+1}-1},\qquad E-A_{N,r}=\sum_{i>N}\frac{a^{-ri}}{a^i-1}=\sum_{i>N,\ j>r}a^{-ij}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $(P_+,Q_+)$ for the pair at $N+1$ and the same $r$.
+The polynomial $P_+Q-PQ_+=(QF-P)Q_+-(Q_+F-P_+)Q$ has degree at most $N+r$ and vanishes to order $N+r$ at $0$, so it is a monomial $\kappa z^{N+r}$.
+The coefficient comes from the first term only, since the second vanishes to order $N+r+1$, and it is $R(a^{N+r+1})c_{0,+}$, where $c_{0,+}={N+r+1\brack r}_a$.
+Factoring as in Lemma~\ref{q:le:pair}(e),
+\[
+R(a^{N+r+1})=\frac{\prod_{j=1}^r(a^{N+r+1}-a^{N+j})}{\prod_{i=0}^r(a^{N+r+1}-a^i)}=\frac{a^{Nr}G_rG_N}{G_{N+r+1}},
+\qquad c_{0,+}=\frac{G_{N+r+1}}{G_rG_{N+1}},
+\]
+so $\kappa=a^{Nr}/(a^{N+1}-1)\ne0$.
+Dividing by $Q(1)Q_+(1)=a^{Nr}a^{(N+1)r}$ at $z=1$ gives the first formula.
+Since $Q(0)\ne0$ and $P_+Q-PQ_+$ is a nonzero monomial, the pairs are coprime.
+
+For fixed $r$ and $k\ge N+r$, factoring $a^{k+1}$ out of every factor of $R(a^{k+1})$ gives $La^{-k-1}\le R(a^{k+1})\le L^{-1}a^{-k-1}$.
+So by Lemma~\ref{q:le:pair}(b) the tail $Q(1)F(1)-P(1)=\sum_{k\ge N+r}R(a^{k+1})$ is at most $L^{-1}a^{-N-r}/(a-1)$, and $E-A_{N,r}\to0$ as $N\to\infty$ with $r$ fixed.
+Summing the increments over $N'\ge N$ gives
+\[
+E-A_{N,r}=\sum_{i>N}\frac{a^{-ri}}{a^i-1}=\sum_{i>N}\sum_{j>r}a^{-ij}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{q:th:fixed}]
+\emph{The rectangle and the error.}
+The full quadrant $\sum_{i,j\ge1}a^{-ij}=\sum_i1/(a^i-1)$ equals $E$.
+Its parts with $i\le N$ or $j\le r$ are $S_N+S_r-\sum_{i\le N,j\le r}a^{-ij}$ by inclusion and exclusion, so Lemma~\ref{q:le:neighbor} gives the first two identities of~\eqref{q:eq:rectangle}.
+In the quadrant $i=N+1+s$, $j=r+1+t$ with $s,t\ge0$, the exponent is $K+(r+1)s+(N+1)t+st\ge K+s+t$.
+The corner $s=t=0$ gives the lower bound and the geometric series gives the upper bound in~\eqref{q:eq:fixed}.
+
+\emph{The reduced denominator.}
+Write $S_N+S_r=b/d$ in lowest terms and $J=\sum_{i\le N,\ j\le r}a^{Nr-ij}$, an integer.
+Then $A_{N,r}=(a^{Nr}b-dJ)/(a^{Nr}d)$.
+The denominator $d$ divides $\prod_{j\le N}(a^j-1)$, so $\gcd(a,d)=1$.
+Modulo a prime $p\mid d$ the numerator is $a^{Nr}b\not\equiv0$.
+Modulo a prime $p\mid a$ the numerator is $-dJ$, and $J\equiv1$, since the only exponent $Nr-ij$ equal to zero is at $(i,j)=(N,r)$.
+So the fraction is reduced, and $v=a^{Nr}d$.
+
+\emph{The size of $d$.}
+For $N\ge2$ apply Theorem~\ref{l:th:signed} with $C=1$ and $b_j=1+\mathbf 1_{j\le r}$, which satisfy $|b_j|\le2\le N$.
+Every $h_d$ is positive, so $I=\{1,\dots,N\}$ and $\log_ad=W(N)+O_a(N\log(2N))=3N^2/\pi^2+O_a(N\log(2N))$, by the estimate for $W$ in the proof of Corollary~\ref{l:co:random}.
+At $N=r=1$, $S_1+S_1=2/(a-1)$, so $v=a(a-1)/\gcd(2,a-1)$ directly, and this finite case is absorbed in the error term.
+So $\log_av=Nr+3N^2/\pi^2+O_a(N\log(2N))$.
+Finally $vE-u=v(E-A_{N,r})$, so $\log_a(vE-u)=\log_av-K+O_a(1)=3N^2/\pi^2-(N+r+1)+O_a(N\log(2N))$, and $N+r+1\le2N+1$.
+
+\emph{Heights.}
+The bound for $h(Q)$ is Lemma~\ref{q:le:pair}(d).
+Put $D_N=\prod_{d\le N}\Phi_d(a)$.
+Each coefficient of $P$ is $\sum_ic_iu_{k-i}$ with $k-i\le N-1$, and every $a^{k-i+1}-1$ divides $D_N$, so $D_N(P,Q)$ is integral.
+Each coefficient of $P$ is at most $\|Q\|_1/(a-1)\le\|Q\|_1E$ in modulus.
+So $h(P,Q)\le\log D_N+\log\|Q\|_1+\log\max(1,E)$, and $\log_aD_N=W(N)+O_a(N)$ by the main-term computation in the proof of Theorem~\ref{l:th:signed}.
+For the lower bound let $(P',Q')$ be the primitive integral multiple of $(P,Q)$.
+Then $Q'(1)\ne0$ and $P'(1)/Q'(1)=u/v$, so $v$ divides $Q'(1)$, and $|Q'(1)|\le(r+1)e^{h(P,Q)}$.
+Hence $h(P,Q)\ge\log v-\log(r+1)$.
+\end{proof}
+
+The quadrant identity can also be obtained by a Heine transformation of the error series, and the error bound alone also follows from Proposition~\ref{h:pr:markov} up to a factor $e^{O(r)}$.
+What the analytic arguments cannot see is the gcd, which is computed exactly here.
+
+\subsection{Detection at the first node}\label{q:su:detect}
+
+The polynomial $Q$ is cheap compared with the evaluated pair.
+At the rational node $x=1/a$ its leading height is optimal among detecting polynomials with bounded coefficient-field degree.
+
+\begin{proposition}[Sharp detection at $1/a$]\label{q:pr:detect}
+Let $p=p_{n,r}$ be the monic reversed denominator, $x=1/a$, and $0<\vartheta_0<1$.
+Then $p(x)=a^{-r}/c_0$, so $-\log_a|p(x)|=Nr+r+O_a(1)$.
+Every monic $V$ of degree $r$ whose coefficients generate a field of degree $D$ and that satisfies $\|V-p\|_1\le\vartheta_0|p(x)|$ has $V(x)\ne0$ and
+\[
+Dh(V)\ge(Nr+r)\log a-\log(1+\vartheta_0)-D\bigl(r\log a+\log(r+1)\bigr).
+\]
+For bounded $D$ this is $Nr\log a\,(1-o(1))$ as $N\to\infty$, and $V=p$ has $h(p)=Nr\log a+O_a(1)$ with $D=1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{q:le:pair}(c), $p(1/a)=a^{-r}Q(a)/c_0=a^{-r}/c_0$, and $c_0\in[a^{Nr},L^{-1}a^{Nr}]$.
+Since $|x|<1$, $|V(x)-p(x)|\le\|V-p\|_1\le\vartheta_0|p(x)|$, so $0<|V(x)|\le(1+\vartheta_0)|p(x)|$.
+Proposition~\ref{h:pr:algnode} with $h(1/a)=\log a$ gives the inequality.
+The height of $p$ is that of $Q$.
+\end{proof}
+
+The same holds at every fixed slot $x=a^{-j}$, $j\ge1$.
+The node is rational, so~\eqref{h:eq:algnodeT3} with Proposition~\ref{h:pr:fixed}(a) gives $Dh(V)\ge Nr\log a\,(1-o(1))$ for bounded $D$, and $V=p$ attains it, since $h(p)=Nr\log a+O_a(1)$ and $L_0r(n+r)=Nr\log a$.
+By contrast, the unstructured nodes of Proposition~\ref{h:pr:nested}, whose ratios tend to $1/2$, admit rational detectors of height $O(r^2)$ at shifts $n\ge r^t$, and Proposition~\ref{h:pr:edge} gives cheap detectors at the last slot of the exact half grid.
+So the cost $Nr\log a$ at the first node comes from the arithmetic of that node and not from the ratio limits.
+
+\subsection{A moving evaluation}\label{q:su:moving}
+
+Theorem~\ref{q:th:fixed} concerns the fixed point $z=1$.
+Shifting the evaluation point along the grid and correcting by a partial sum changes the arithmetic completely.
+This is the construction of Van Assche~\cite{VanAssche01}, and we recover it from the pivot and a direct integrality argument.
+
+For $N=r$ and an integer $t\ge0$ put $z_t=a^{-t}$ and
+\[
+C_{r,t}=S_t+z_t\frac{P(z_t)}{Q(z_t)} .
+\]
+Shifting the index of summation by $t$ gives $E=S_t+z_tF(z_t)$, so $E-C_{r,t}=z_t(F(z_t)-P(z_t)/Q(z_t))$.
+
+\begin{proposition}[Moving evaluation]\label{q:pr:moving}
+\begin{enumerate}
+\item[(a)] Uniformly in $r\ge1$ and $t\ge0$, $E-C_{r,t}\asymp_aa^{-r^2-2r-1-t(2r+1)}$.
+\item[(b)] Let $t=r-1$ and $D_r=\prod_{d\le r}\Phi_d(a)$, and put $V_r=D_ra^{\binom r2}Q(z_{r-1})$ and $U_r=V_rC_{r,r-1}$.
+Then $U_r$ and $V_r$ are integers, and with $\alpha=3/2+3/\pi^2$ and $\beta=3/2-3/\pi^2$,
+\[
+\log_aV_r=\alpha r^2+O_a(r\log(2r)),\qquad\log_a(V_rE-U_r)=-\beta r^2+O_a(r\log(2r)).
+\]
+\item[(c)] Consequently $E$ is irrational and $\mu(E)\le1+\alpha/\beta=2\pi^2/(\pi^2-2)$.
+\end{enumerate}
+\end{proposition}
+
+The bound in~(c) is that of~\cite[p.~178]{BundschuhVaananen}, obtained by Pad\'e approximation in~\cite[Theorem~1]{VanAssche01}, and stronger bounds are known (Subsection~\ref{su:literature}).
+We include the proof because it uses a sufficient integral multiplier, $V_r$, which need not be the reduced denominator.
+A sufficient multiplier suffices for an upper bound on the irrationality measure.
+A lower bound on the cost, as in Theorem~\ref{q:th:fixed}, needs the reduced fraction itself.
+
+\begin{proof}
+(a) On $[0,1]$ the polynomial $Q(z)/c_0$ is the reversal of $p$, a product of factors $1-z\xi$ with $\xi\in(0,1/a)$ by Proposition~\ref{h:pr:markov}, so it decreases, and $a^{r^2}=Q(1)\le Q(z_t)\le c_0\le L^{-1}a^{r^2}$.
+By Lemma~\ref{q:le:pair}(b), $Q(z)F(z)-P(z)=\sum_{k\ge2r}R(a^{k+1})z^k$ with $La^{-k-1}\le R(a^{k+1})\le L^{-1}a^{-k-1}$.
+At $z=z_t$ the first term is $\asymp a^{-2r-1}z_t^{2r}$ and the series is geometric with ratio at most $z_t/a\le1/2$.
+Dividing by $Q(z_t)$ and multiplying by $z_t$ gives~(a).
+
+(b) \emph{Integrality of $V_r$ and of $V_rS_{r-1}$.}
+By~\eqref{q:eq:ci},
+\[
+a^{\binom r2}c_iz_{r-1}^i=(-1)^ia^{\binom r2+i(i-1)/2-(r-1)i}{r\brack i}_a{2r-i\brack r}_a,
+\]
+and $\binom r2+i(i-1)/2-(r-1)i=\binom{r-i}2\ge0$.
+So $a^{\binom r2}Q(z_{r-1})$ is an integer, and so is $V_r$.
+The denominators of $S_{r-1}$ divide $D_r$, so $V_rS_{r-1}$ is an integer.
+
+\emph{Integrality of $D_ra^{\binom r2}z_{r-1}P(z_{r-1})$.}
+Write $P=\sum_{m<r}P_mz^m$, so that $D_ra^{\binom r2}z_{r-1}P(z_{r-1})=\sum_{m=1}^rD_ra^{\binom r2-(r-1)m}P_{m-1}$.
+Each $P_{m-1}=\sum_{i\le m-1}c_i/(a^{m-i}-1)$ has denominators dividing $D_r$, so $D_rP_{m-1}$ is $p$-integral at every prime $p\nmid a$.
+Let $p\mid a$.
+We show that $P_{m-1}/a^{\binom m2}$ is $p$-integral.
+Since $(X-a^m)R(X)$ takes the nonzero value $a^mc_m$ at $X=a^m$, the regular part of $R$ at $a^m$ is its logarithmic derivative there times $a^mc_m$:
+\[
+\sum_{i\ne m}\frac{c_i}{a^{m-i}-1}=c_m\Bigl(\sum_{j=1}^r\frac{a^m}{a^m-a^{r+j}}-\sum_{0\le i\le r,\ i\ne m}\frac{a^m}{a^m-a^i}\Bigr).
+\]
+For $k>m$, $a^m/(a^m-a^k)=1/(1-a^{k-m})$, and for $k<m$, $a^m/(a^m-a^k)=a^{m-k}/(a^{m-k}-1)$, both $p$-integral.
+So the left side has valuation at least $v_p(c_m)\ge\binom m2v_p(a)$.
+The terms with $i>m$ on the left are $c_ia^{i-m}/(1-a^{i-m})$, of valuation at least $(\binom i2+i-m)v_p(a)\ge\binom m2v_p(a)$.
+The remaining terms, $i<m$, add up to $P_{m-1}$.
+So $v_p(P_{m-1})\ge\binom m2v_p(a)$, and since $\binom r2+\binom m2-(r-1)m=\binom{r-m}2\ge0$, every term $D_ra^{\binom r2-(r-1)m}P_{m-1}$ is $p$-integral.
+Hence $U_r=V_rS_{r-1}+D_ra^{\binom r2}z_{r-1}P(z_{r-1})$ is an integer.
+
+\emph{Sizes.}
+By the main-term computation in the proof of Theorem~\ref{l:th:signed}, $\log_aD_r=W(r)+O_a(r)=3r^2/\pi^2+O_a(r\log(2r))$.
+Also $\binom r2=r^2/2+O(r)$, and $\log_aQ(z_{r-1})=r^2+O_a(1)$ by the proof of~(a).
+So $\log_aV_r=\alpha r^2+O_a(r\log(2r))$.
+By~(a) with $t=r-1$ the error is $\asymp a^{-3r^2-r}$, which gives the second estimate.
+
+(c) The errors $E-C_{r,r-1}$ are positive, and by~(a) their consecutive ratios are $O_a(a^{-6r})$, so the values $C_{r,r-1}$ are distinct for large $r$.
+Fix $0<\epsilon<\beta$ and a large integer $s$, and let $r$ be the least integer with $a^{-(\beta-\epsilon)r^2}\le1/(2s)$.
+By~(b), $s|V_jE-U_j|\le1/2$ for $j=r,r+1$ once $s$ is large.
+For an integer $l$, one of the two distinct numbers $U_j/V_j$ differs from $l/s$, and then
+\[
+1\le|sU_j-lV_j|\le s|U_j-V_jE|+V_j|sE-l|\le\frac12+sV_j\Bigl|E-\frac ls\Bigr| .
+\]
+So $|E-l/s|\ge1/(2sV_j)$, which is positive, and $E\ne l/s$.
+Since $V_j\le a^{(\alpha+\epsilon)(r+1)^2}$ and $(r-1)^2<\log_a(2s)/(\beta-\epsilon)$, we get $V_j\le s^{(\alpha+\epsilon)/(\beta-\epsilon)+o(1)}$.
+Letting $\epsilon\to0$ gives $\mu(E)\le1+\alpha/\beta$, and $1+\alpha/\beta=3/\beta=2\pi^2/(\pi^2-2)$.
+\end{proof}
+
+In Van Assche's normalization the evaluation point is $a^r$ on the nodes $a^{-k}$, $k\ge0$, which is $t=r-1$ here, and his integral pair agrees with $(U_r,V_r)$ up to sign.
+The comparison of Proposition~\ref{q:pr:moving} with Theorem~\ref{q:th:fixed} shows where the arithmetic is spent.
+At $z=1$ the evaluated rational number carries the full denominator $a^{3N^2/\pi^2}$ of two Lambert strips, which exceeds the analytic gain.
+At $z=a^{1-r}$ the base power $a^{\binom r2}$ and the cyclotomic product $D_r$ suffice, and the gain $3r^2$ of the pivot and the evaluation point dominates.
+
+\subsection{Fixed displacements of the evaluation point}\label{q:su:displaced}
+
+Proposition~\ref{q:pr:moving} moves the evaluation point with the order, and we now keep the displacement fixed.
+For an integer $t\ge0$ the identity $E=S_t+a^{-t}F(a^{-t})$ suggests the corrected values
+\[
+A^{(t)}_{N,r}=S_t+a^{-t}\frac{P(a^{-t})}{Q(a^{-t})},\qquad1\le r\le N,
+\]
+with $A^{(0)}_{N,r}=A_{N,r}$.
+The prime-to-$a$ part of the reduced denominator is controlled by comparison with $S_N+S_r$. When $r>t$, its complementary prime-power part is exactly $a^{(N-t)(r-t)}$.
+
+\begin{theorem}[Fixed displacements]\label{q:th:displaced}
+Fix an integer $t\ge0$, and write $A^{(t)}_{N,r}=u_t/v_t$ in lowest terms with $v_t>0$.
+Uniformly for $1\le r\le N$,
+\begin{gather}
+E-A^{(t)}_{N,r}\asymp_aa^{-K-t(N+r+1)},\label{q:eq:displaced}\\
+\log_av_t=Nr+\frac{3N^2}{\pi^2}+O_{a,t}(N\log(2N)),\qquad
+\log_a(v_tE-u_t)=\frac{3N^2}{\pi^2}+O_{a,t}(N\log(2N)),\notag
+\end{gather}
+and the constants in~\eqref{q:eq:displaced} do not depend on $t$.
+If $r>t$, then $v_p(v_t)=(N-t)(r-t)v_p(a)$ for every prime $p\mid a$.
+For $0\le t<r$ the last two estimates hold with the error $O_a(N\log(2N)+tN)$, uniformly in $t$.
+\end{theorem}
+
+So no fixed displacement gives integer linear forms tending to zero, and neither does a displacement $t=o(N)$ with $t<r$.
+The moving construction has $t=r-1$ and $N=r$, so the uniform error term $O_a(N\log(2N)+tN)$ can be of order $N^2$ there, and Proposition~\ref{q:pr:moving} uses a different integral multiplier.
+
+We treat the base as an indeterminate $\xi$, so that the coefficients $c_i(\xi)$ of~\eqref{q:eq:ci} lie in $\mathbb Z[\xi]$, by the recurrence in the proof of Lemma~\ref{q:le:pair}(a).
+Write $Q_t(\xi)=\sum_ic_i(\xi)\xi^{-ti}$, a Laurent polynomial with integer coefficients, so that $Q(a^{-t})=Q_t(a)$.
+At a primitive $d$-th root of unity $\zeta$ we use the $q$-Lucas formula
+\begin{equation}\label{q:eq:lucas}
+{Ad+B\brack ld+w}_\zeta=\binom Al{B\brack w}_\zeta\qquad(0\le B,w<d),
+\end{equation}
+with ${B\brack w}=0$ for $w>B$.
+To prove it, compare the coefficients of $Y^{ld+w}$ in $\prod_{j<Ad+B}(1+Y\zeta^j)=(1-(-Y)^d)^A\prod_{j<B}(1+Y\zeta^j)$ by the $q$-binomial theorem $\prod_{j<m}(1+Yq^j)=\sum_kq^{\binom k2}{m\brack k}_qY^k$.
+This gives $\zeta^{\binom{ld+w}2}{Ad+B\brack ld+w}_\zeta=(-1)^{l(d+1)}\binom Al\zeta^{\binom w2}{B\brack w}_\zeta$, and $\zeta^{\binom{ld+w}2-\binom w2}=\zeta^{ld(ld-1)/2}=(-1)^{l(d-1)}$ by a parity check for $d$ odd and $d$ even.
+
+\begin{lemma}\label{q:le:displaced}
+Put $b_t=Nr-t(N+r)+\binom t2$ if $t\le r$, and $b_t=\binom r2-rt$ if $t>r$.
+For a prime $p\mid a$ put $\nu=v_p/v_p(a)$.
+\begin{enumerate}
+\item[(a)] $Q_t=\xi^{b_t}F_t$ with $F_t\in\mathbb Z[\xi]$ and $F_t(0)=\pm1$.
+So $Q(a^{-t})=a^{b_t}F_t(a)$, where $F_t(a)$ is a positive integer prime to $a$, with $\log F_t(a)\le(t(N+r)-\binom t2)\log a+\log(1/L)$ if $t\le r$.
+\item[(b)] If $r>t$, then $\nu(P(a^{-t}))=-\binom t2$ and $\nu(v_t)=(N-t)(r-t)$.
+\item[(c)] Let $S_m(\xi)=\sum_{i\le m}1/(\xi^i-1)$ and form $P$ with the base $\xi$.
+Then $J_t(\xi)=\xi^{-t}P(\xi^{-t})-Q_t(\xi)\bigl(S_N(\xi)+S_r(\xi)\bigr)$ lies in $\mathbb Z[\xi,\xi^{-1}]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Lemma~\ref{q:le:pair}(b) holds identically in the base.
+Expanding $c_i/(Xa^{-i}-1)=-c_i\sum_kX^ka^{-ik}$ gives $R(X)=-\sum_kQ(a^{-k})X^k$ at $X=0$.
+Factoring $-a^{N+j}$ and $-a^i$ out of the factors of $R$, we get, as Laurent polynomials in $\xi$,
+\[
+Q_t=\xi^{Nr}\,[Y^t]\,\frac{\prod_{j=1}^r(1-Y\xi^{-N-j})}{\prod_{i=0}^r(1-Y\xi^{-i})} .
+\]
+A monomial of $[Y^t]$ chooses $t'$ distinct numerator indices $N+j$ and a multiset of $t-t'$ denominator indices $i$, and its exponent of $\xi$ is minus the sum of the chosen indices.
+Every numerator index exceeds every denominator index, since $N+j>r\ge i$.
+For $t\le r$ the most negative exponent therefore comes only from the indices $N+r,\dots,N+r-t+1$, with coefficient $(-1)^t$.
+For $t>r$ it comes only from all $r$ numerator indices and $t-r$ copies of $r$, with coefficient $(-1)^r$.
+This gives $b_t$ and $F_t(0)=\pm1$, so $F_t(a)\equiv\pm1$ modulo every prime of $a$.
+Finally $F_t(a)=a^{-b_t}Q(a^{-t})>0$, and $Q(a^{-t})\le c_0\le L^{-1}a^{Nr}$ by Lemma~\ref{q:le:pair}(d) and the monotonicity of $Q$ on $[0,1]$ from the proof of Proposition~\ref{q:pr:moving}(a).
+
+(b) For $t\le s\le N$ let $(P_s,Q_s)$ be the pair~\eqref{q:eq:ci} of type $[N-1/s]_F$, with $N$ fixed, and $c^{(s)}_i$ its coefficients.
+The coefficient of $z^{m-1}$ in $P_s$ is $\sum_{i\le m-1}c^{(s)}_i/(a^{m-i}-1)$.
+For $m\le s$ the argument in the proof of Proposition~\ref{q:pr:moving}(b), with the numerator factors $a^m/(a^m-a^{N+j})=1/(1-a^{N+j-m})$, gives $\nu\ge\binom m2$.
+For $s<m\le N$ all terms are present, and the coefficient is $R_s(a^m)=\prod_{j=1}^s(a^m-a^{N+j})/\prod_{i=0}^s(a^m-a^i)$, with $\nu=sm-\binom{s+1}2$.
+After multiplication by $a^{-t(m-1)}$ the first bound becomes $\binom{m-t}2-\binom t2\ge-\binom t2$, and the second agrees with it at $m=s+1$ and increases in $m$ with slope $s-t\ge0$.
+So $\nu(P_s(a^{-t}))\ge-\binom t2$.
+The cross product $P_{s+1}Q_s-P_sQ_{s+1}=(Q_sF-P_s)Q_{s+1}-(Q_{s+1}F-P_{s+1})Q_s$ has degree at most $N+s$ and vanishes to order $N+s$.
+Its coefficient of $z^{N+s}$ is $R_s(a^{N+s+1})c^{(s+1)}_0=a^{Ns}/(a^{s+1}-1)$, by the factorizations in the proof of Lemma~\ref{q:le:neighbor}.
+Take $s=r-1\ge t$ and $z=a^{-t}$, where the cross product has $\nu=Ns-t(N+s)$.
+By~(a), $\nu(Q_s(a^{-t}))=Ns-t(N+s)+\binom t2$, so $\nu(P_rQ_s)\ge Ns-t(N+s)$ at $a^{-t}$, while $\nu(P_sQ_r)\ge Nr-t(N+r)=Ns-t(N+s)+(N-t)$ is larger.
+So $\nu(P_r(a^{-t})Q_s(a^{-t}))=Ns-t(N+s)$ exactly, and $\nu(P(a^{-t}))=-\binom t2$.
+Then $\nu(a^{-t}P(a^{-t})/Q(a^{-t}))=-t-\binom t2-b_r=-(N-t)(r-t)<0$.
+The correction $S_t$ is $p$-integral, so $\nu(v_t)=(N-t)(r-t)$.
+
+(c) Since $\xi^{-t}P(\xi^{-t})=\sum_ic_i\xi^{-ti}\sum_{j=1}^{N-i}\xi^{-tj}/(\xi^j-1)$, the function $J_t$ is a Laurent polynomial with integer coefficients divided by $\prod_{d\le N}\Phi_d(\xi)$.
+It suffices to show that $J_t$ is regular at every primitive $d$-th root of unity $\zeta$ with $d\le N$, since division by these monic polynomials keeps the coefficients integral.
+The poles are simple, $(\xi^d-1)/(\xi^{kd}-1)\to1/k$ at $\zeta$, and $1/(\xi^j-1)$ is regular for $d\nmid j$.
+Write $N=Md+\nu_1$ and $r=Rd+\nu_2$ with $0\le\nu_1,\nu_2<d$, and $H_k=\sum_{l\le k}1/l$.
+The limit of $(\xi^d-1)J_t$ at $\zeta$ is $\sum_ic_i(\zeta)\zeta^{-ti}H_{\lfloor(N-i)/d\rfloor}-Q_t(\zeta)(H_M+H_R)$.
+Write $i=ld+w$ with $0\le w<d$, so that $N+r-i=(M+R-l)d+(\nu_1+\nu_2-w)$.
+By~\eqref{q:eq:ci}, \eqref{q:eq:lucas} and $(-1)^{ld}\zeta^{\binom{ld+w}2}=(-1)^l\zeta^{\binom w2}$,
+\[
+c_{ld+w}(\zeta)=(-1)^l\binom Rl\binom{M+R-l}R\,\gamma_w,\qquad\gamma_w=(-1)^w\zeta^{\binom w2}{\nu_2\brack w}_\zeta{\nu_1+\nu_2-w\brack\nu_2}_\zeta,
+\]
+when $w\le\min(\nu_1,\nu_2)$ and $\nu_1+\nu_2-w<d$.
+Otherwise $c_{ld+w}(\zeta)=0$, since for $\nu_1+\nu_2-w\ge d$ the residue $\nu_1+\nu_2-w-d$ is less than $\nu_2$.
+For the surviving terms $\zeta^{-ti}=\zeta^{-tw}$ and $\lfloor(N-i)/d\rfloor=M-l$.
+So the limit is $\Gamma_t(\Lambda_1-(H_M+H_R)\Lambda_0)$, and $Q_t(\zeta)=\Gamma_t\Lambda_0$, where
+\[
+\Gamma_t=\sum_w\gamma_w\zeta^{-tw},\qquad\Lambda_0=\sum_l(-1)^l\binom Rl\binom{M+R-l}R,
+\]
+and $\Lambda_1$ is $\Lambda_0$ with the extra factor $H_{M-l}$ in the $l$-th term.
+At $t=0$, Theorem~\ref{q:th:fixed} gives $P(1)-Q(1)(S_N+S_r)=-Q(1)\sum_{i\le N,j\le r}a^{-ij}$ at every integer base $a\ge2$, hence as an identity of rational functions of $\xi$ whose right side is a Laurent polynomial.
+So the limit vanishes at $t=0$.
+Also $\Gamma_0\Lambda_0=Q_0(\zeta)=\zeta^{Nr}\ne0$ by Lemma~\ref{q:le:pair}(c), so $\Lambda_1=(H_M+H_R)\Lambda_0$.
+This relation does not involve $t$, so the limit vanishes for every $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{q:th:displaced}]
+\emph{The error.}
+By Lemma~\ref{q:le:pair}(b), $Q(z)F(z)-P(z)=\sum_{k\ge N+r}R(a^{k+1})z^k$ with $La^{-k-1}\le R(a^{k+1})\le L^{-1}a^{-k-1}$, as in the proof of Lemma~\ref{q:le:neighbor}.
+At $z=a^{-t}$ the series is positive and geometric with ratio at most $1/2$, so it is $\asymp_aa^{-(N+r+1)-t(N+r)}$.
+Also $a^{Nr}=Q(1)\le Q(a^{-t})\le L^{-1}a^{Nr}$, and $E-A^{(t)}_{N,r}=a^{-t}(F-P/Q)(a^{-t})$, which gives~\eqref{q:eq:displaced} with constants independent of $t$.
+
+\emph{The denominator.}
+By Lemma~\ref{q:le:displaced}(a),(c),
+\[
+A^{(t)}_{N,r}=S_N+S_r+S_t+\frac{J_t(a)}{a^{b_t}F_t(a)},\qquad J_t(a)\in\mathbb Z[1/a].
+\]
+Write $\operatorname{den}'$ for the part of a denominator prime to $a$.
+The difference $A^{(t)}_{N,r}-(S_N+S_r)$ has $\operatorname{den}'$ dividing $\operatorname{den}(S_t)F_t(a)$.
+Applying $\operatorname{den}x\mid\operatorname{den}(x+y)\operatorname{den}y$ in both directions, $\log\operatorname{den}'(A^{(t)}_{N,r})$ and $\log\operatorname{den}(S_N+S_r)$ differ by at most $\log F_t(a)+\log\operatorname{den}S_t$.
+This is $O_a(1+tN)+O_a(t^2)$ by Lemma~\ref{q:le:displaced}(a) and $\operatorname{den}S_t\mid D_t$. For $t>r$, the same bound follows from $F_t(a)=a^{-b_t}Q(a^{-t})$, $b_t=\binom r2-rt$ and $Q(a^{-t})\le L^{-1}a^{Nr}$, since $r<t$.
+In the proof of Theorem~\ref{q:th:fixed} we found $\log_a\operatorname{den}(S_N+S_r)=3N^2/\pi^2+O_a(N\log(2N))$.
+For the primes of $a$ we use Lemma~\ref{q:le:displaced}(b) if $r>t$.
+If $r\le t$, the coefficients of $P$ are integral at $p$, so $\nu(a^{-t}P(a^{-t}))\ge-tN$ and $\nu(v_t)\le tN+|b_t|=O_t(N)$, and $Nr=O_t(N)$ as well.
+Together, $\log_av_t=Nr+3N^2/\pi^2+O_{a,t}(N\log(2N))$, and for $t<r$ the error is $O_a(N\log(2N)+tN)$, since $(N-t)(r-t)=Nr-t(N+r)+t^2$ and $t^2\le tN$.
+Finally $v_tE-u_t=v_t(E-A^{(t)}_{N,r})$, and~\eqref{q:eq:displaced} gives $\log_a(v_tE-u_t)=\log_av_t-Nr-(N+r+1)-t(N+r+1)+O_a(1)$.
+\end{proof}

@@ -1,0 +1,195 @@
+\subsection{The drift of the reciprocal grid}\label{su:recipdrift}
+
+Theorem~\ref{th:recip} gives the ratio limits of the reciprocal nodes and weights.
+The error $e_m$ in Theorem~\ref{th:tablepoles}(b) is computed from the drift of these ratios, so it is useful to bound that drift by the drift of the data.
+The proof of Proposition~\ref{pr:zeros} gives such a bound once each limit in it is made quantitative.
+In the moment regimes the answer contains an inverse-moment term, and an example shows that this term cannot be dropped.
+
+We keep the notation of Subsections~\ref{su:annular} and~\ref{su:zeros} and write $\beta=b_\ell$.
+For $i\ge1$ and $j\ge j_1$ put
+\[
+\delta(i)=\Bigl|\frac{x_{i+1}}{x_i}-q\Bigr|+\Bigl|\frac{w_{i+1}}{w_i}-b\Bigr|,\qquad
+\hat\delta(j)=\Bigl|\frac{\hat x_{j+1}}{\hat x_j}-q\Bigr|+\Bigl|\frac{\hat w_{j+1}}{\hat w_j}-\hat b\Bigr|,
+\]
+and $\delta^*(N)=\sup_{i\ge N}\delta(i)$.
+Then $\delta_r=\delta^*(\lfloor r/2\rfloor)$ in the notation of~\eqref{eq:er}, and the corresponding drift of $\hat F$ is $\hat\delta_m=\sup\{\hat\delta(j):j\ge\lfloor m/2\rfloor,\ j\ge j_1\}$.
+Let $\hat e_m=\hat s^m+\hat\delta_m$ be the number $e_m$ of~\eqref{eq:er} for $\hat F$, with a number $\hat s<1$ chosen for $\hat F$ as in~\eqref{eq:er}.
+
+\begin{proposition}\label{pr:recipdrift}
+Assume Hypothesis~\ref{hy:H}, and~\eqref{eq:C} if $|\beta|=a$.
+For $j\ge j_1$ put $k=j+\ell+\iota$.
+Let $\sigma<1$ satisfy $\sigma>\max(|\beta|,a/|\beta|)$ in the bilateral regime and $\sigma>\max(a,|\beta|/a)$ in the strict moment regime.
+\begin{enumerate}
+\item[(a)] There is $C$ such that for all large $j$ the following hold.
+If $|\beta|>a$, then $\hat\delta(j)\le C\bigl(\sigma^k+\sum_{i\ge1}\sigma^{|k-i|}\delta(i)\bigr)$.
+If $|\beta|<a$, then $\hat\delta(j)\le C\bigl(\delta(k)+\sigma^k\bigr)$.
+If $|\beta|=a$, then $\hat\delta(j)\le C\bigl(\delta(k)+|v_k/(x_kS_k)|\bigr)$.
+\item[(b)] Put $N=\lfloor m/2\rfloor+\ell+\iota$.
+For all large $m$ the number $\hat e_m-\hat s^m$ is at most a constant times
+\[
+\delta^*(\lfloor N/2\rfloor)+\sigma^{N/2},\qquad\delta^*(N)+\sigma^N,\qquad\delta^*(N)+\sup_{k\ge N}\Bigl|\frac{v_k}{x_kS_k}\Bigr|
+\]
+in the bilateral, the strict moment and the critical regime, respectively.
+\item[(c)] Let $0<q<1$ and $x_i=w_i=q^{i-1}$.
+Then $\ell=0$, the regime is critical,~\eqref{eq:C} holds, and $\delta(i)=0$ for every $i$.
+Nevertheless
+\[
+\frac{\hat w_{j+1}}{\hat w_j}=q\Bigl(1-\frac2{k-1}+O(k^{-2})\Bigr),
+\]
+so that $\hat\delta(j)\ge q/j$ and $\hat e_m\ge q/m$ for all large $j$ and $m$.
+\end{enumerate}
+\end{proposition}
+
+All three bounds in (b) use only the data of $F$.
+The example in (c) is the function of Proposition~\ref{pr:positive} when $q=1/2$.
+Its data have no drift at all, but the zeros of $F$ feel the slowly growing partial sums $S_k=k-1$, and the reciprocal grid drifts at the rate $1/m$.
+So the inverse-moment term in the critical bound cannot be omitted, and no bound by the drift of the data alone holds in that regime.
+
+\begin{proof}
+Throughout, $j$ is large and $k=j+\ell+\iota$.
+By the proof of Theorem~\ref{th:recip}, $\hat x_j=1/z_k$ and $\hat w_j=\hat w_{(k)}$ in the notation of Proposition~\ref{pr:zeros}, so by Proposition~\ref{pr:zeros}(c)
+\begin{equation}\label{eq:recipexact}
+\hat x_j=\frac{x_k}{\tilde t_k},\qquad\hat w_j=-\frac{x_k^2}{\tilde t_k^{\,3}\,\mathcal V_k'(\tilde t_k)} .
+\end{equation}
+The ratios $x_{i+1}/x_i$ and $w_{i+1}/w_i$ stay in a compact set that avoids zero.
+So the ratios of consecutive values of $v_i=w_i/x_i^\ell$, of $x_i/v_i$ and of $x_i^2/v_i$ differ from their limits $\beta$, $q/\beta$ and $q^2/\beta$ by at most $C\delta(i)$.
+
+\emph{The bilateral regime.}
+Fix $\sigma_0$ with $\max(|\beta|,a/|\beta|)<\sigma_0<\sigma$.
+Then $\sigma_0>a$, since $a/|\beta|>a$.
+Enlarge $i_1$ so that for $i\ge i_1$ the consecutive ratios of $x_i$, of $v_i$ and of $x_i/v_i$ have modulus at most $\sigma_0$.
+Let $B$ be a closed disk about $1/\beta$, and $B'$ the concentric closed disk of twice its radius, so small that $B'$ contains no point of $q^{\mathbb Z}$ and no zero of $\Upsilon$ other than $1/\beta$.
+Put $\mathrm{Br}_k=\sigma_0^k+\sum_{i\ge1}\sigma_0^{|k-i|}\delta(i)$.
+We claim that
+\begin{equation}\label{eq:Vdrift}
+\sup_{t\in B'}\bigl|\mathcal V_k(t)/v_k-\Upsilon(t)\bigr|\le C\,\mathrm{Br}_k .
+\end{equation}
+Write $i=k+h$.
+For $h\ge1$ compare the term $(v_{k+h}/v_k)/(1-tx_{k+h}/x_k)$ of $\mathcal V_k/v_k$ with $\beta^h/(1-tq^h)$.
+For $h\le-1$ and $i\ge1$ write the term as
+\[
+\frac{(x_k/v_k)/(x_i/v_i)}{x_k/x_i-t}
+\]
+and compare it with $\beta^h/(1-tq^h)=(q/\beta)^{-h}/(q^{-h}-t)$.
+In both cases the numerator and the node ratio are products of $|h|$ consecutive ratios.
+If all indices involved are at least $i_1$, then by~\eqref{eq:telescope} each product differs from its limit by at most $C\sigma_0^{|h|-1}\sum_p\delta(p)$, the sum over the $|h|$ intervening indices $p$, and the limits have modulus at most $\sigma_0^{|h|}$.
+The denominators are bounded away from zero on $B'$, uniformly in $h$ and $k$.
+For large $|h|$ this holds because $|tx_{k+h}/x_k|\le1/2$, respectively $|x_k/x_i|\le1/2$, while $|t|\ge1$ on $B'$.
+For bounded $|h|$ it holds because the node ratios tend to $q^h$ and $B'$ has positive distance from $q^{\mathbb Z}$.
+Hence each such term differs from its limit by at most $C\sigma_0^{|h|-1}\sum_p\delta(p)$.
+The terms with $i<i_1$ are $O(|x_k/v_k|)=O(\sigma_0^k)$.
+The limit terms with $k+h\le0$ have total modulus $O((a/|\beta|)^k)=O(\sigma_0^k)$.
+Summing first over the lengths $|h|$ of the products that contain a given index $p$ gives
+\[
+\sum_{h\ge1}\sigma_0^{h-1}\sum_{p=k}^{k+h-1}\delta(p)+\sum_{h\ge1}\sigma_0^{h-1}\sum_{p=k-h}^{k-1}\delta(p)\le\frac{2}{\sigma_0(1-\sigma_0)}\sum_{p\ge1}\sigma_0^{|k-p|}\delta(p).
+\]
+This proves~\eqref{eq:Vdrift}.
+Cauchy's estimate on $B'$ gives the same bound for $(\mathcal V_k/v_k)'-\Upsilon'$ on $B$.
+
+Since $1/\beta$ is a simple zero of $\Upsilon$, there is $c>0$ with $|\Upsilon(t)|\ge c|t-1/\beta|$ on $B$.
+The zero $\tilde t_k$ tends to $1/\beta$ by Proposition~\ref{pr:zeros}(a), so it lies in $B$, and $|\Upsilon(\tilde t_k)|=|\Upsilon(\tilde t_k)-\mathcal V_k(\tilde t_k)/v_k|\le C\mathrm{Br}_k$.
+Hence $|\tilde t_k-1/\beta|\le C\mathrm{Br}_k$, and $\mathcal V_k'(\tilde t_k)/v_k=\Upsilon'(1/\beta)(1+O(\mathrm{Br}_k))$ with $\Upsilon'(1/\beta)\ne0$.
+By~\eqref{eq:recipexact},
+\[
+\hat x_j=\beta x_k\bigl(1+O(\mathrm{Br}_k)\bigr),\qquad\hat w_j=-\frac{x_k^2\beta^3}{v_k\,\Upsilon'(1/\beta)}\bigl(1+O(\mathrm{Br}_k)\bigr).
+\]
+A shift of the convolution by one index costs at most the factor $1/\sigma_0$, so $\mathrm{Br}_{k+1}\le\sigma_0^{-1}\mathrm{Br}_k$, and $\delta(k)\le\mathrm{Br}_k$.
+Taking ratios,
+\[
+\frac{\hat x_{j+1}}{\hat x_j}=\frac{x_{k+1}}{x_k}\bigl(1+O(\mathrm{Br}_k)\bigr),\qquad
+\frac{\hat w_{j+1}}{\hat w_j}=\Bigl(\frac{x_{k+1}}{x_k}\Bigr)^2\frac{v_k}{v_{k+1}}\bigl(1+O(\mathrm{Br}_k)\bigr),
+\]
+and $\hat b=q^2/\beta$.
+So $\hat\delta(j)\le C\mathrm{Br}_k$, and $\mathrm{Br}_k$ is at most the bound in (a) since $\sigma_0<\sigma$.
+
+\emph{The moment regimes.}
+Put $M_k=\mathcal M_k$, $\alpha_k=v_k/(x_kM_k)$ and
+\[
+R_k(t)=\frac{\tilde{\mathcal V}_k(t)}{x_kM_k}=\frac1{M_k}\sum_{i\ne k}\frac{v_i}{x_i}\cdot\frac1{x_k/x_i-t}.
+\]
+Let $\varepsilon_k=\sigma^k$ in the strict regime and $\varepsilon_k=|\alpha_k|$ in the critical regime.
+We claim that, uniformly on $B_1$,
+\begin{equation}\label{eq:Rk}
+R_k(t)=-\frac1t+O(\varepsilon_k),\qquad|\alpha_k|=O(\varepsilon_k).
+\end{equation}
+By the proof of Lemma~\ref{le:moment}, the multipliers $1/(x_k/x_i-t)$ with $i\ne k$ are bounded on $B_1$, uniformly in $i$, for large $k$.
+For $i<k$ put $u=x_k/x_i$.
+Then
+\[
+\frac1{u-t}+\frac1t=\frac{u}{t(u-t)},
+\]
+so the term of index $i$ differs from $-(v_i/x_i)/t$ by at most $C|v_i/x_i|\,|x_k/x_i|$.
+For $i>k$ the multiplier satisfies $|1/(x_k/x_i-t)|\le C|x_i/x_k|$.
+Indeed, it is at most $2|x_i/x_k|$ when $|x_k/x_i|\ge2|t|$, and for the finitely many other offsets it is bounded while $|x_i/x_k|\ge\lambda^{i-k}$ is bounded below.
+
+In the strict regime fix $\sigma_0$ with $\max(a,|\beta|/a)<\sigma_0<\sigma$.
+The numbers $v_i/x_i$ have ratios tending to $\beta/q$, of modulus less than $\sigma_0$, and $|x_k/x_i|\le C\sigma_0^{k-i}$ for $i\le k$.
+So $\sum_{i<k}|v_i/x_i||x_k/x_i|\le Ck\sigma_0^k$, and $\sum_{i\ge k}|v_i/x_i|=O(\sigma_0^k)$.
+Comparing with $-S_\infty/t=-\sum_i(v_i/x_i)/t$, which also contains the term $i=k$, we get $\tilde{\mathcal V}_k(t)/x_k=-S_\infty/t+O(k\sigma_0^k)$.
+Division by $S_\infty\ne0$ gives~\eqref{eq:Rk}, and $\alpha_k=O(\sigma_0^k)$.
+
+In the critical regime, $S_k=\sum_{i<k}v_i/x_i$.
+As in the proof of Lemma~\ref{le:moment}, $\sum_{i<k}|v_i||x_k/x_i|^2=O(|v_k|)$, so $\sum_{i<k}|v_i/x_i||x_k/x_i|=O(|v_k/x_k|)$.
+For $i>k$ the bound on the multiplier gives at most $C\sum_{i>k}|v_i|/|x_k|=O(|v_k/x_k|)$, since $|\beta|<1$.
+So $\tilde{\mathcal V}_k(t)/x_k=-S_k/t+O(|v_k/x_k|)$, and division by $S_k$ gives~\eqref{eq:Rk}.
+
+By Cauchy's estimate, $R_k'(t)=1/t^2+O(\varepsilon_k)$ on $|t-1|\le\varepsilon_1/2$.
+The zero $\tilde t_k$ of $\mathcal V_k=v_k/(1-t)+x_kM_kR_k$ satisfies
+\begin{equation}\label{eq:zeroeq}
+(1-\tilde t_k)\,R_k(\tilde t_k)=-\alpha_k .
+\end{equation}
+By~\eqref{eq:Rk}, $R_k(\tilde t_k)=-1/\tilde t_k+O(\varepsilon_k)$, so $1-\tilde t_k=O(\varepsilon_k)$ and then $1-\tilde t_k=\alpha_k(1+O(\varepsilon_k))$.
+Using~\eqref{eq:zeroeq} in $\mathcal V_k'=v_k/(1-t)^2+x_kM_kR_k'$, and $v_k/\alpha_k^2=x_k^2M_k^2/v_k$, we obtain the exact identity
+\[
+\mathcal V_k'(\tilde t_k)=\frac{x_k^2M_k^2}{v_k}\Bigl(R_k(\tilde t_k)^2+\alpha_kR_k'(\tilde t_k)\Bigr).
+\]
+With~\eqref{eq:recipexact} this gives
+\begin{equation}\label{eq:wPhi}
+\hat w_j=-\frac{v_k}{M_k^2}\,\Phi_k^{-1},\qquad\Phi_k=\tilde t_k^{\,3}\Bigl(R_k(\tilde t_k)^2+\alpha_kR_k'(\tilde t_k)\Bigr)=1+O(\varepsilon_k).
+\end{equation}
+In both moment regimes $\hat b=\beta$.
+We have $M_{k+1}/M_k=1$ in the strict regime and $M_{k+1}/M_k=1+\alpha_k$ in the critical regime.
+Also $\varepsilon_{k+1}=O(\varepsilon_k)$, since $|\alpha_{k+1}/\alpha_k|=|v_{k+1}x_k/(v_kx_{k+1})|\,|S_k/S_{k+1}|\to1$ in the critical regime.
+Hence
+\[
+\frac{\hat w_{j+1}}{\hat w_j}=\frac{v_{k+1}}{v_k}\Bigl(\frac{M_k}{M_{k+1}}\Bigr)^2\frac{\Phi_k}{\Phi_{k+1}}=\frac{v_{k+1}}{v_k}\bigl(1+O(\varepsilon_k)\bigr),\qquad
+\frac{\hat x_{j+1}}{\hat x_j}=\frac{x_{k+1}}{x_k}\cdot\frac{\tilde t_k}{\tilde t_{k+1}}=\frac{x_{k+1}}{x_k}\bigl(1+O(\varepsilon_k)\bigr).
+\]
+So $\hat\delta(j)\le C(\delta(k)+\varepsilon_k)$, which is (a) in the two moment regimes.
+
+(b) For $j\ge\lfloor m/2\rfloor$ we have $k\ge N$.
+In the bilateral regime split the sum in (a) at $\lfloor N/2\rfloor$.
+The ratios of the data are bounded, so $\delta(i)\le C$, and the indices $i<\lfloor N/2\rfloor$ contribute at most $C\sigma^{k-N/2}/(1-\sigma)\le C\sigma^{N/2}$.
+The other indices contribute at most $2\delta^*(\lfloor N/2\rfloor)/(1-\sigma)$.
+In the moment regimes take the supremum of (a) over $k\ge N$.
+
+(c) The rule defining $\ell$ makes no increment, since $|b|=q=a$.
+So $\ell=0$, $v_i=w_i$, $|\beta|=a$, $v_i/x_i=1$ and $S_k=k-1$, and~\eqref{eq:C} holds.
+Also $F(0)=1/(1-q)\ne0$ and $\delta(i)=0$.
+Here $\alpha_k=1/(k-1)$, and with $h=k-i$ or $h=i-k$,
+\[
+R_k(t)=\alpha_k\Bigl(\sum_{h=1}^{k-1}\frac1{q^h-t}+\sum_{h\ge1}\frac{q^h}{1-tq^h}\Bigr)
+=-\frac1t+\alpha_kU(t)+\alpha_kE_k(t),
+\]
+where
+\[
+U(t)=\sum_{h\ge1}\Bigl(\frac{q^h}{t(q^h-t)}+\frac{q^h}{1-tq^h}\Bigr),\qquad E_k(t)=-\sum_{h\ge k}\frac{q^h}{t(q^h-t)} .
+\]
+On $B_1$ we have $|q^h-t|\ge1-a-\varepsilon_1>0$, so $U$ is holomorphic on $B_1$ and $E_k=O(q^k)$ there, with the same bounds for the derivatives on $|t-1|\le\varepsilon_1/2$.
+Let $G(t,\alpha)=(1-t)(-1/t+\alpha U(t))+\alpha$.
+Then $G(1,0)=0$ and $\partial_tG(1,0)=1$.
+By the analytic implicit function theorem there are $\delta_0,\epsilon'>0$ and a holomorphic function $\tau$ on $|\alpha|<\delta_0$ with $\tau(0)=1$, such that $G(\tau(\alpha),\alpha)=0$ and $|\partial_tG(t,\alpha)-1|\le1/2$ for $|t-1|\le\epsilon'$ and $|\alpha|<\delta_0$.
+By~\eqref{eq:zeroeq}, $G(\tilde t_k,\alpha_k)=-(1-\tilde t_k)\alpha_kE_k(\tilde t_k)=O(\alpha_kq^k)$.
+Integrating $\partial_tG$ along the segment from $\tau(\alpha_k)$ to $\tilde t_k$ gives $|\tilde t_k-\tau(\alpha_k)|\le2|G(\tilde t_k,\alpha_k)|=O(\alpha_kq^k)$.
+Substituting into~\eqref{eq:wPhi} gives $\Phi_k=\Phi(\alpha_k)+O(\alpha_kq^k)$ with the holomorphic function
+\[
+\Phi(\alpha)=\tau(\alpha)^3\Bigl(\bigl(-1/\tau(\alpha)+\alpha U(\tau(\alpha))\bigr)^2+\alpha\bigl(1/\tau(\alpha)^2+\alpha U'(\tau(\alpha))\bigr)\Bigr),\qquad\Phi(0)=1 .
+\]
+Hence $\Phi_k^{-1}=1+C_1\alpha_k+O(\alpha_k^2)$ with $C_1=-\Phi'(0)$, since $q^k=o(\alpha_k)$.
+By~\eqref{eq:wPhi},
+\[
+\frac{\hat w_{j+1}}{\hat w_j}=q\Bigl(\frac{k-1}{k}\Bigr)^2\frac{1+C_1/k+O(k^{-2})}{1+C_1/(k-1)+O(k^{-2})}=q\Bigl(1-\frac2{k-1}+O(k^{-2})\Bigr).
+\]
+Since $\hat b=q$ and $k=j+1$, this gives $\hat\delta(j)\ge2q/(k-1)+O(k^{-2})\ge q/j$ for large $j$.
+Finally $\hat e_m\ge\hat\delta(\lfloor m/2\rfloor)\ge q/m$.
+\end{proof}

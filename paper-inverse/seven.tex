@@ -1,0 +1,296 @@
+\section{Seven powers at four levels}\label{se:seven}
+
+This section proves partial results on the first case left open by Theorem~\ref{th:bmin}.
+The question is whether some support of seven powers has local scale interior at four levels.
+None of the results below decides it.
+Seven powers aligned at the third site never suffice, with no condition on gaps or phases (Theorem~\ref{th:inverse-third}).
+Neither do seven powers of which six are aligned at both nonreal sites (Theorem~\ref{th:inverse-aligned-six}).
+Alignment at a site forces the physical angle there to be a rational multiple of \(\pi\).
+This is not known (Section~\ref{su:7tools}), so these two theorems may have empty content.
+The last two theorems are unconditional.
+A support whose first four gaps exceed a large multiple of \(\log(2e_7)\) never suffices (Theorem~\ref{th:inverse-log-spacing}).
+At most \(O(H^5(1+\log H)^{56})\) of the seven-subsets of \(\{1,\ldots,H\}\) can succeed (Theorem~\ref{th:inverse-four-count}).
+The open problem is restated in Section~\ref{se:open}.
+
+The proofs use the moving equations of Section~\ref{su:moving} at second and higher order.
+Three mechanisms recur.
+First, at an aligned pair the two real equations factor exactly into a derivative branch and an angular branch, and on the intersection of the two branches the defect has a double zero at the critical point (Lemma~\ref{le:inverse-branches}).
+Cutting a hypothetical surface of solutions by such conditions gives real analytic curves, along which jets can be computed.
+Second, the curvature of the fourth baseline sees the second derivative of the defect at the third site through the reflected chart, and the fourth node sees the cubic term of the transported baseline.
+These give nonreal coefficients that the remaining terms cannot cancel.
+Third, along rays in the rank-loss cosets of Theorem~\ref{th:rankloss} the extreme terms of exponential sums force rigidity, and a sampling lemma for oscillatory sums bounds the number of exceptional powers.
+This section states the results with their scope, proves the lemmas and collects the inputs that underlie them, and describes each proof.
+The complete proofs are long jet computations, and they are given in Appendix~\ref{ap:seven}.
+
+\subsection{Notation and tools}\label{su:7tools}
+
+We work at four levels, \(N=4\), except in Lemma~\ref{le:inverse-rankfive}.
+Write \(D=t\,d/dt\), \(u=Y_1\), \(v=Y_2\), \(z=Y_3\), \(y=Y_4\), \(R=|z|\), \(r=|y|\), \(\varrho=r/R\), \(J_j=h_jY_j^2\) and \(\theta_j=\arg Y_j\).
+Thus \(\varrho\) is the ratio \(\varrho_{43}\) of the proof of Theorem~\ref{th:sixfour}, and \(r=r_4\), \(R=r_3\) in the notation of Section~\ref{su:inputs4}.
+A support is written \(e_1<e_2<\cdots\), and the defect as \(E=\sum_ic_it^{e_i}\).
+A support is \emph{aligned} at \(j\ge3\) if the powers have a common argument modulo \(\pi\) on evaluation at \(Y_j\), that is, \((e_i-e_1)\theta_j\in\pi\mathbb Z\) for all \(i\).
+Equivalently, the two real evaluation rows at that pair are proportional.
+This is the proportionality of Theorem~\ref{th:mixed}.
+Alignment at \(j\) forces \(\theta_j/\pi\) to be rational.
+It is not known whether \(\theta_3/\pi\) or \(\theta_4/\pi\) is rational.
+By Appendix~\ref{su:Hinputs} a rational value has reduced denominator above \(10^5\).
+So Theorem~\ref{th:inverse-third} has content only if \(\theta_3/\pi\) is rational, and Theorem~\ref{th:inverse-aligned-six} only if both \(\theta_3/\pi\) and \(\theta_4/\pi\) are rational.
+Theorems~\ref{th:inverse-log-spacing} and~\ref{th:inverse-four-count} are unconditional.
+Theorems~\ref{th:inverse-third} and~\ref{th:inverse-aligned-six} are used in their proofs as the rational cases.
+Write \(V_e\in\R^6\) for the four-level observation column at the exponent \(e\), formed by the rows \(P(v),P(u),\Re P(z),\Im P(z),\Re P(y),\Im P(y)\).
+For a real direction \(P\) write
+\[
+ W_j(P)=\Im\big(\dot{\tilde Y}_j[P]/Y_j\big)
+\]
+for the angular velocity of the moving node.
+Every assertion about interior refers to the image under \(L_A\) of the zero germ of \(M_A\).
+We put
+\[
+ C_*=\frac{\bar z}{yS_*'(y)},\qquad L_*=\frac1{zS_*'(z)} .
+\]
+The number \(C_*\) is the one of \eqref{eq:R1}.
+It is the derivative at \(\bar z\) of the logarithmic transport from the third site to the fourth.
+Its imaginary part is the source of the nonreal coefficients mentioned above.
+
+\emph{Physical inputs.}
+Besides \eqref{eq:G4}, \eqref{eq:N3} and \eqref{eq:R1} we use the following.
+\begin{equation}\label{eq:sv-phys}
+\begin{gathered}
+ \Re C_*>0.58,\quad|\Im C_*|>0.14,\quad|C_*|<0.62,\quad|\Im L_*|>0.03,\quad|L_*|<0.25,\\
+ |\Im(C_*\overline{L_*})|>0.01,\qquad1<|J_z|,\ |J_y|<10^5 .
+\end{gathered}
+\end{equation}
+The bounds for \(C_*\) follow from its enclosure in Appendix~\ref{su:Afour}, within \(0.001\) of \(0.58961-0.14619i\).
+The bounds for \(L_*\) follow from \(|\Im(zS_*'(z))|>4\) and \(|zS_*'(z)|<11\) in \eqref{eq:G4}.
+The bound for \(\Im(C_*\overline{L_*})\) is a finite certified computation.
+Since \(C_*\overline{L_*}=Q_*/(w_4\widehat S'(w_4)\overline{\widehat S'(w_3)})\) in the scaled plane, it is evaluated on the center disks of Appendix~\ref{su:Hinputs} by the ancillary script \texttt{seven\_inputs.py}, in \(160\)-bit ball arithmetic.
+It gives \(\Im(C_*\overline{L_*})=-0.02143\ldots\).
+The same value follows by hand from Table~\ref{ta:centers}.
+The denominator is \(-2.4372+0.9084i\) up to a relative error \(0.03\), from the center errors below \(0.0002\) and the derivative errors below \(0.003\) given by \eqref{eq:Tbounds} and the table residuals, and \(Q_*>0.15\).
+For the curvatures, \(|h_j|>0.03\) by \eqref{eq:hbounds} and \(|Y_j|>8\) give \(|J_z|,|J_y|>1\).
+In the other direction \(|h_3|<9\), as in the proof of Theorem~\ref{th:sixfour}, and the recursion \eqref{eq:hrec} gives \(|h_4|<9\cdot3^2\cdot2.51<204\).
+With \(|Y_j|<11\) this gives \(|J_z|,|J_y|<10^5\).
+
+The matched third baseline in the logarithmic coordinate is
+\(\mathcal G_3(w)=H_3(ze^w)-H_3(z)\) at \(E=0\).
+Its quadratic coefficient is \(J_z/2\), and \(\mathcal G_3\) is the function \(H\) of \eqref{eq:J1}, because \(S_*^3(z)=0\).
+Hence \eqref{eq:J1} gives
+\begin{equation}\label{eq:sv-J1}
+ \mathcal G_3(w)=\tfrac12J_zw^2\big(1+\kappa_1w+O(w^2)\big),\qquad|\Im\kappa_1|>1.5,\quad|\kappa_1|<50 .
+\end{equation}
+In particular the ratio \(\mathcal G_3'''(0)/\mathcal G_3''(0)=3\kappa_1\) has imaginary part of modulus above \(4.5\) and modulus below \(150\).
+
+We also use exponential margins such as \(7(1+x)(0.987)^x<10^{-500}\), \(5(1+x)^3(0.945)^x<10^{-1500}\) and \((1+x)^5(0.946)^x<10^{-1800}\) for \(x\ge10^5\).
+Each follows from the value at \(x=10^5\) and the decrease of the left side.
+
+\emph{The first velocities.}
+For a real direction \(P\in\mathcal P_A\), differentiate \(S(u_j)=\overline{\hat Y_{j-1}}\) and use \eqref{eq:C1b}, as in the proof of Theorem~\ref{th:real}.
+Since \(\hat Y_1\) and \(\hat Y_2\) are real, this gives
+\begin{equation}\label{eq:sv-vel}
+\begin{gathered}
+ A(P):=\dot{\hat Y}_2[P]=\frac{P'(u)}{h_1S_*'(v)}+\frac{\dot u_1[P]-\dot S[P](v)}{S_*'(v)}+\frac{P'(v)}{h_2},\\
+ U(P):=\frac{\dot u_3[P]}z=L_*\big(A(P)-\dot S[P](z)\big),\qquad
+ W_3(P)=\Im\Big(U(P)+\frac{DP(z)}{2J_z}\Big),\\
+ W_4(P)=\Im\Big(C_*\overline{\Big(U(P)+\frac{DP(z)}{J_z}\Big)}-\frac{\dot S[P](y)}{yS_*'(y)}+\frac{DP(y)}{2J_y}\Big).
+\end{gathered}
+\end{equation}
+By \eqref{eq:C6} and \eqref{eq:N6}, \(|\dot u_1|,|\dot S(v)|,|\dot S(z)|\le10^4L_P\) and \(|\dot S(y)|\le10^{10}L_P\).
+The kick of a moving node is the coefficient \(a\) in Lemma~\ref{le:inverse-node}, the first-order coefficient of the derivative of the perturbation in the logarithmic chart at the node.
+At the third site the part of it due to the defect is \(DP(z)/J_z\).
+The fourth angular velocity sees the full preceding kick \(DP(z)/J_z\), while the third sees half of its own.
+For complex directions the bar in \eqref{eq:sv-vel} conjugates coefficients, so that the formulas are complex linear.
+
+The following lemma is the expansion of a moving node to second order.
+It is used at the third and fourth sites, in the logarithmic coordinate centered at the moving critical point of the baseline.
+The signed-root construction commutes with local changes of variable, so this coordinate may be used.
+
+\begin{lemma}\label{le:inverse-node}
+Let \(\mathcal G_s(w)\) and \(\mathcal V_s(w)\) be analytic in \((s,w)\) near zero, with \(\mathcal G_s(0)=\mathcal G_s'(0)=0\), \(\mathcal G_s''(0)=1+ks+O(s^2)\), \(\mathcal G_0'''(0)=h\), \(\mathcal V_0=0\), \(\mathcal V_s'(0)=sa+s^2b+O(s^3)\) and \(\mathcal V_s''(0)=sc+O(s^2)\).
+Let \(w_c(s)\) be the critical point of \(\mathcal G_s-\mathcal V_s\) near \(0\), and \(\nu(s)\) the zero near \(0\) of the sum of the two square roots, as in Lemma~\ref{le:moving}.
+Then
+\[
+ w_c=sa+s^2\big(b+ca-ka-\tfrac12ha^2\big)+O(s^3),\qquad
+ \nu=\tfrac12sa+s^2\Big(\frac{b-ka}2+\frac38ca-\frac16ha^2\Big)+O(s^3).
+\]
+\end{lemma}
+
+\begin{proof}
+The equation \(\mathcal G_s'(w)=\mathcal V_s'(w)\) reads \((1+ks)w+\tfrac12hw^2+\cdots=sa+s^2b+scw+\cdots\), which gives \(w_c\).
+As in the proof of Lemma~\ref{le:moving}, the node satisfies \(\mathcal V_s(\nu)=\mathcal V_s(w_c)-\mathcal G_s(w_c)\).
+Suppose first \(a\ne0\).
+Divided by \(s\), this equation tends to \(\mathcal V_1(\nu)=\mathcal V_1(0)\) with \(\mathcal V_1=\lim\mathcal V_s/s\), whose root at \(0\) is simple since \(\mathcal V_1'(0)=a\).
+So the node is its unique root near \(0\).
+Put \(\nu=s\nu_1+s^2\nu_2+O(s^3)\) and \(w_c=sa+s^2w_2+O(s^3)\).
+The coefficient of \(s^2\) gives \(a(\nu_1-a)=-a^2/2\), so \(\nu_1=a/2\).
+The coefficient of \(s^3\) gives
+\[
+ a(\nu_2-w_2)+b(\nu_1-a)+\tfrac12c(\nu_1^2-a^2)=-aw_2-\tfrac12ka^2-\tfrac16ha^3,
+\]
+and so \(\nu_2=b/2+3ca/8-ka/2-ha^2/6\).
+Both sides are polynomials in the jets, so the identity also holds at \(a=0\).
+\end{proof}
+
+The next lemma describes the two real equations at an aligned pair.
+
+\begin{lemma}\label{le:inverse-branches}
+Let \(A\) be aligned at \(j\ge3\), and let \(\omega\) be a unit with \(Y_j^e/\omega\in\R\) for \(e\in A\).
+Put \(w=\log(\tilde Y_j/Y_j)\) and \(F(X)=E(Y_je^X)/\omega\), a series with real coefficients, and
+\[
+ F[w,\bar w]=\int_0^1F'(\bar w+\sigma(w-\bar w))\,d\sigma .
+\]
+\begin{enumerate}
+\item The equation \(E(\tilde Y_j)=0\) is equivalent to \(\Re F(w)=0\) and \((\Im w)\,F[w,\bar w]=0\), where \(F[w,\bar w]\) is real and real analytic in the coefficients.
+Its first-order part is the real form \(D_j(P)=DP(Y_j)/\omega\), and the first-order part of \(\Im w\) is \(W_j(P)\).
+\item If \(E(\tilde Y_j)=0\), \(\Im w=0\) and \(F[w,\bar w]=0\), then \(E\) has a double zero at \(\tilde Y_j\), and \(\tilde Y_j=u_j=\hat Y_j\).
+Conversely, if \(E\) has a double zero at a point \(t_0\) of the ray \(Y_j\R_{>0}\) near \(Y_j\) and \(t_0\) is the critical point \(u_j\) of the baseline, then \(t_0=\hat Y_j=\tilde Y_j\).
+\end{enumerate}
+\end{lemma}
+
+The two analytic sets \(\{\Im w=0\}\) and \(\{F[w,\bar w]=0\}\), intersected with \(\{\Re F(w)=0\}\), are the \emph{angular branch} and the \emph{derivative branch} at \(j\).
+They are actual analytic branches of the zero set, not only components of its tangent cone.
+
+\begin{proof}
+Since \(E\) has real coefficients, \(F(\bar X)=\overline{F(X)}\).
+Hence \(2i\Im F(w)=F(w)-F(\bar w)=(w-\bar w)F[w,\bar w]=2i(\Im w)F[w,\bar w]\).
+The integral is symmetric in \(w,\bar w\), so it is real.
+At \(E=0\) both \(F\) and \(F[w,\bar w]\) vanish, so the first-order part of \(F[w,\bar w]\) is that of \(F'(0)=DE(Y_j)/\omega\).
+This proves the first item.
+For the second, on the real axis \(F[w,\bar w]=F'(w)\), so \(F(w)=F'(w)=0\) and \(E\) has a double zero at \(\tilde Y_j\).
+In the notation of Lemma~\ref{le:moving}, \(C_j^2-\tilde C_j^2=E+q\xi_j-\overline{\xi_{j-1}}\), and \(C_j=-\tilde C_j\) at the node.
+Differentiating, \(E'(\tilde Y_j)=2C_j(\tilde Y_j)\big(C_j'+\tilde C_j'\big)(\tilde Y_j)\).
+The second factor is close to \(2C_j'(Y_j)\ne0\).
+So \(C_j(\tilde Y_j)=0=\tilde C_j(\tilde Y_j)\), which says \(\tilde Y_j=u_j=\hat Y_j\).
+Conversely, a double zero of \(E\) at the baseline critical point \(u_j\) makes \(u_j\) a critical point of \(H_j-E\), hence \(u_j=\hat Y_j\) by local uniqueness.
+Then both \(C_j\) and \(\tilde C_j\) vanish at \(t_0\), so \(t_0\) is the zero of \(C_j+\tilde C_j\).
+\end{proof}
+
+On \(b=2N-1\) powers the observation differential has \(b-1\) rows.
+If its rank is \(b-1\), Lemma~\ref{le:fullrank} excludes interior.
+At rank \(b-2\) the following condition is necessary.
+
+\begin{lemma}\label{le:inverse-rankfive}
+Let \(N\ge2\), let \(A\) have \(b\) powers, and suppose the observation differential has rank \(b-2\), with kernel \(K\subset\R^b\).
+Write its real row relation in complex form as \(\sum_i\lambda_iP(y_i)=0\) for all \(P\in\mathcal P_A\), where \(y_i\) runs over \(u,v,Y_j,\overline{Y_j}\) and the coefficient at \(\overline{Y_j}\) is the conjugate of the coefficient at \(Y_j\).
+If \(A\) has local scale interior, then
+\[
+ q_\lambda(P)=\sum_i\lambda_i\,DP(y_i)\,\frac{\dot{\tilde y}_i[P]}{y_i}=0\qquad(P\in K),
+\]
+where \(\dot{\tilde y}_i\) at \(\overline{Y_j}\) is the conjugate of \(\dot{\tilde Y}_j\).
+Moreover \(\sum_i\lambda_iDP(y_i)=0\) for every \(P\in\mathcal P_A\).
+\end{lemma}
+
+\begin{proof}
+Choose \(b-2\) independent real components of \(M_A\).
+By the implicit function theorem their zero set is a graph \(x=\kappa+\mathcal Q(\kappa)+O(|\kappa|^3)\) over \(\kappa\in K\), with \(\mathcal Q\) quadratic.
+For the given row relation, the corresponding \(\lambda\)-combination of the components is a real analytic function on this plane.
+If it is not identically zero, its zero set has area zero, and so has its image under the Lipschitz map \(L_A\), as in the reduction step of the proof of Theorem~\ref{th:three}.
+So interior forces it to vanish identically.
+At second order \(E(\tilde y_i)=\kappa(y_i)+\mathcal Q(\kappa)(y_i)+\kappa'(y_i)\dot{\tilde y}_i[\kappa]+O(3)\), where a polynomial is identified with its coefficient vector.
+The relation \(\lambda\) annihilates every evaluation vector, in particular those of \(\kappa\) and \(\mathcal Q(\kappa)\).
+What remains is \(q_\lambda(\kappa)\), since \(\kappa'(y_i)=D\kappa(y_i)/y_i\).
+The last assertion holds because \(D\) maps \(\mathcal P_A\) to itself.
+\end{proof}
+
+At an aligned pair \(j\) with unit \(\omega\) as in Lemma~\ref{le:inverse-branches}, the rotated imaginary row \(\Im(P(Y_j)/\omega)\) contributes \(D_j(P)W_j(P)\) to \(q_\lambda\).
+This is the product of the two first-order factors of Lemma~\ref{le:inverse-branches}.
+The test is necessary but not sufficient, as the following model shows.
+
+\begin{remark}\label{re:inverse-model}
+Take the six nodes \(3,-1,-7\pm3i,6\pm9i\) in place of the physical ones, with the same order of moduli and the same signs of the real parts.
+Their node polynomial is
+\[
+ \begin{aligned}\chi(X)&=(X-3)(X+1)(X^2+14X+58)(X^2-12X+117)\\&=X^6+922X^3+4881X^2-16398X-20358 .\end{aligned}
+\]
+On the powers \(\{1,2,3,4,5,7,8\}\) the evaluation matrix has rank five, with kernel spanned by \(X\chi\) and \(X^2\chi\).
+Neither conjugate pair is aligned, since the first two exponents are consecutive, and any five rows are independent on the first five columns.
+With fixed nodes the equations are linear, and reading the coefficients of \(X^7\) and \(X^8\) gives the identity on the kernel.
+With moving nodes \(t+E'(t)\) and the same linear part, the quadratic of Lemma~\ref{le:inverse-rankfive} on \(P=X\chi\) is, up to a nonzero factor, the coefficient of \(X^5\) in \((P')^2/X\) modulo \(\chi\).
+It equals \(8\,383\,644\).
+So the same radii, signs and corank give interior for fixed nodes and none for moving ones.
+These integer computations are carried out by the same script \texttt{seven\_inputs.py}.
+In the physical problem this support is excluded by Theorem~\ref{th:rankloss}\,(1), since its width is seven.
+\end{remark}
+
+\subsection{Alignment}\label{su:7align}
+
+\begin{theorem}\label{th:inverse-third}
+At four levels, a support of seven positive powers that is aligned at the third site has empty local scale interior.
+No assumption is made on \(\theta_4\), on any gap or sine at the fourth site, or on the phases of the curvatures.
+\end{theorem}
+
+This removes, at four levels, the phase hypothesis of Theorem~\ref{th:mixed} when the third pair is proportional.
+The contradiction comes from the first derivative of the transport from the third site to the fourth, seen at fifth order.
+A real quadratic model of the third chart misses it.
+
+The proof is in Appendix~\ref{su:Bthird}, and it runs as follows.
+Alignment makes \(\theta_3/\pi\) rational, so every gap exceeds \(10^5\) by the denominator bound of Appendix~\ref{su:Hinputs}.
+Impose the two real equations, the angle of the third baseline critical point \(u_3\), and a double zero of the defect at the point \(z'\) of the ray through \(z\) with \(|z'|=|u_3|\).
+By interpolation estimates, these five equations can be solved for five amplitudes in terms of the fourth and the fifth.
+If interior held, the area argument and Lemma~\ref{le:inverse-branches}\,(2) would give a real analytic curve of exact solutions along which both third factors vanish and \(z'=u_3\).
+Along it \(E\) has a double zero at \(u_3\), where also \(H_3'\) vanishes.
+Since \(H_4=F_3^{\rm ref}\circ S\) and \(F_3=(H_3-E)/q\), the logarithmic curvature of the fourth baseline at the solution \(u_4^0\) near \(y\) of \(S(u_4^0)=\overline{u_3}\) is
+\begin{equation}\label{eq:sv-curv}
+ (u_4^0)^2H_4''(u_4^0)=\frac1q\Big(\frac{u_4^0S'(u_4^0)}{\overline{u_3}}\Big)^2\,\overline{u_3^2H_3''(u_3)-D^2E(u_3)} .
+\end{equation}
+So the first variation of this curvature, relative to \(J_y\), contains the term \(-\overline{D^2P(z)/J_z}\) along the curve with tangent \(P\).
+On the curve this second derivative is huge, of size \(M\ge(e_6-e_5)(e_7-e_5)\varrho^{-e_5}/(10^9(e_5-e_4))\), because the top two columns are eliminated against a double zero at \(z\).
+The third derivative of the transported defect enters the fourth node through the factor \(1/C_*\).
+After the radial terms are removed, the imaginary part of the coefficient of \(X^5\) in the scaled fourth equation must be below \(10^{-88}\Sigma\), where \(\Sigma=e_5+e_6+e_7\).
+Its main term is a fixed nonzero multiple of \(\Sigma\,\Im(1/C_*)\), and this is a contradiction.
+
+\begin{theorem}\label{th:inverse-aligned-six}
+At four levels every seven-power support containing six powers aligned at both nonreal sites has empty local scale interior.
+\end{theorem}
+
+There is no spacing hypothesis on any power, and the statement applies at each translation separately.
+The proof is in Appendix~\ref{su:Bsix}.
+The gaps of the six aligned powers exceed \(10^6\), so interpolation on them is controlled.
+If the seventh power keeps the alignment at the third site, Theorem~\ref{th:inverse-third} applies.
+If it breaks both alignments, cut by the two real equations, the two rotated values and the derivative factor at the fourth site.
+This gives a curve on the six columns on which the angle of the third node must vanish identically.
+The expansion of a moving node to second order (Lemma~\ref{le:inverse-node}) shows that its second coefficient has imaginary part \(-\tfrac12\Im(\kappa_1\alpha^2)\) up to \(10^{-900}\).
+Here \(\kappa_1\) is the nonreal cubic coefficient of the matched third baseline, and the kick \(\alpha\) is nearly real.
+If the seventh power breaks only the third alignment, the fourth angular identity fails at second order.
+Its main term \(\tfrac12\Im(\beta\bar c)\) has modulus above \(0.04\,|c|\), where \(c=D^2P(z)/J_z\), and the exponential growth of \(|c|\) beats the error.
+No estimate depends on the size of the seventh exponent.
+
+\subsection{Spacing and counting}\label{su:7spacing}
+
+\begin{theorem}\label{th:inverse-log-spacing}
+There exists \(C>0\) such that a seven-power support \(1\le e_1<\cdots<e_7=H\) has empty local scale interior at four levels whenever
+\[
+ \min_{1\le i\le4}(e_{i+1}-e_i)\ge C\log(2H).
+\]
+There is no additional condition on the last two gaps.
+\end{theorem}
+
+No rationality hypothesis on the angles is made, and \(C\) is not effective.
+The proof is in Appendix~\ref{su:Blog}.
+It uses a necessary condition on every successful support, Proposition~\ref{pr:inverse-phases}.
+The four upper phases at the third site and a corrected phase at the fourth site satisfy a necessary estimate that decays exponentially in the smaller of the two gaps adjacent to the fourth power, up to a polynomial in the largest exponent.
+Along a hypothetical sequence of successful supports on which the minimum of the first four gaps divided by \(\log(2e_7)\) tends to infinity, the top gaps are multiples of one integer \(q\) and \(\theta_3\) is superpolynomially close to \(\pi p/q\).
+If \(\theta_3/\pi\) is irrational, rank loss forces alignment at the fourth site.
+The derivative branch there is excluded by a rank computation, and the angular branch by comparing two quadratic forms on the zero set of the remaining third equation.
+If \(\theta_3/\pi\) is rational and \(\theta_4/\pi\) irrational, the extreme frequency of the six-row minors along a rank-loss ray gives a contradiction.
+If both angles are rational, rank loss forces four corrected points onto an affine line.
+A Galois average shows that three positive values \(\rho^j|\sin(j\theta+\psi)|\) at rational angles cannot agree when \(0<\rho<0.945\) and the last two indices differ by more than \(10^5\) (Lemma~\ref{le:inverse-cyclotomic-sine}).
+What remains is alignment at the fourth site, excluded as before, or six powers aligned at both sites, excluded by Theorem~\ref{th:inverse-aligned-six}.
+
+\begin{theorem}\label{th:inverse-four-count}
+Among the seven-subsets of \(\{1,\ldots,H\}\), those with local scale interior at four levels number \(O(H^5(1+\log H)^{56})\).
+The same bound holds for the seven-subsets aligned at the fourth site, and the bound improves to \(O(H^5)\) when neither nonreal pair is aligned.
+The spacing test of Theorem~\ref{th:inverse-log-spacing} alone gives \(O(H^6\log(2H))\).
+\end{theorem}
+
+Alignment at the fourth site forces \(\theta_4/\pi\) to be rational, which is not known.
+The count itself makes no rationality assumption.
+The count is uniform over the interval, not only along sequences with growing gaps.
+It allows isolated successful supports, and the constants are not effective.
+The proof is in Appendix~\ref{su:Bcount}.
+For a support aligned at the fourth site, interior requires one of two six-row matrices to be deficient, by Lemma~\ref{le:inverse-branches}.
+Fixing a basis of its columns fixes a real relation, which every further column must satisfy.
+On each residue class this relation is an exponential sum in the exponent, and the angular row contains the fixed-argument variation of the profile.
+That variation is not an exponential polynomial, but the transported kick from the first real site gives it a fixed nonzero slope at the radius \(u\).
+A sampling lemma for oscillatory sums with polynomial coefficients (Lemma~\ref{le:inverse-sparse-sampling}) then bounds the zeros by \(O((1+\log H)^{28})\).
+Without alignment, the rank-loss cosets of Theorem~\ref{th:rankloss} leave affine families of dimension at most five, or progressions on which both angles are rational.
+The latter reduce to Theorem~\ref{th:inverse-aligned-six} and to a bound for five doubly aligned powers (Proposition~\ref{pr:inverse-aligned-five}).

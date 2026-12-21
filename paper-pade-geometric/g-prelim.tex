@@ -1,0 +1,257 @@
+\section{Preliminaries}\label{se:prelim}
+
+This section fixes the notation, recalls the facts on Pad\'e approximants and Hankel determinants that we use, and states the hypotheses on the function.
+It ends with an exact factorization of the displacement scale $D_{rj}$, which appears in every later section.
+
+\subsection{Notation and $q$-series}\label{su:notation}
+
+Throughout, $q$ is a complex number with $0<|q|<1$, and we write $a=|q|$.
+For $z\in\C$ and $0\le k\le\infty$ put $(z;q)_k=\prod_{s=0}^{k-1}(1-zq^s)$.
+Since $|1-q^s|\ge1-a^s$, we have
+\begin{equation}\label{eq:qqlower}
+|(q;q)_k|\ge(a;a)_\infty>0\qquad(0\le k\le\infty).
+\end{equation}
+The Gaussian binomial coefficient is $\genfrac{[}{]}{0pt}{}{r}{l}_q=(q;q)_r/((q;q)_l(q;q)_{r-l})$ for $0\le l\le r$.
+The $q$-binomial theorem of Cauchy states that
+\begin{equation}\label{eq:qbinom}
+(x;q)_r=\sum_{l=0}^r\genfrac{[}{]}{0pt}{}{r}{l}_q(-x)^lq^{l(l-1)/2}\qquad(r\ge0).
+\end{equation}
+It follows by induction on $r$ from $(x;q)_r=(x;q)_{r-1}(1-xq^{r-1})$ and the Pascal rule $\genfrac{[}{]}{0pt}{}{r}{l}_q=\genfrac{[}{]}{0pt}{}{r-1}{l}_q+q^{r-l}\genfrac{[}{]}{0pt}{}{r-1}{l-1}_q$.
+Letting $r\to\infty$ gives Euler's identity
+\begin{equation}\label{eq:euler}
+(x;q)_\infty=\sum_{l\ge0}\frac{(-x)^lq^{l(l-1)/2}}{(q;q)_l},
+\end{equation}
+which also follows by comparing coefficients in $\Phi(x)=(1-x)\Phi(qx)$, $\Phi(0)=1$.
+We often use the elementary inequality
+\begin{equation}\label{eq:prodineq}
+\Bigl|\prod_{i}(1+z_i)-1\Bigr|\le\exp\Bigl(\sum_i|z_i|\Bigr)-1\le\Bigl(\sum_i|z_i|\Bigr)\exp\Bigl(\sum_i|z_i|\Bigr),
+\end{equation}
+valid for every finite or absolutely convergent product.
+If $a_t,b_t$ are complex numbers with $|a_t|,|b_t|\le A_0$ for $1\le t\le h$, then telescoping gives
+\begin{equation}\label{eq:telescope}
+\Bigl|\prod_{t=1}^ha_t-\prod_{t=1}^hb_t\Bigr|\le A_0^{h-1}\sum_{t=1}^h|a_t-b_t|.
+\end{equation}
+
+For a finite matrix $U$ let $\|U\|_\Sigma$ be the sum of the moduli of its entries.
+
+\begin{lemma}\label{le:det}
+For square matrices $U,U'$ of the same size,
+\begin{equation}\label{eq:detdiff}
+|\det(I+U)|\le\exp\|U\|_\Sigma,\qquad
+|\det(I+U)-\det(I+U')|\le\|U-U'\|_\Sigma\exp\bigl(\|U\|_\Sigma+\|U'\|_\Sigma\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Hadamard's inequality $|\det(I+U)|$ is at most the product of the Euclidean norms of the columns of $I+U$.
+The $k$-th column has norm at most $1+\|U_k\|_1$, where $U_k$ is the $k$-th column of $U$, and $\prod_k(1+\|U_k\|_1)\le\exp\|U\|_\Sigma$.
+For the difference, replace the columns of $I+U'$ by those of $I+U$ one at a time.
+By multilinearity the $k$-th step changes the determinant by a determinant whose $k$-th column is $U_k-U'_k$ and whose other columns are columns of $I+U$ or $I+U'$.
+Hadamard's inequality bounds it by $\|U_k-U'_k\|_1\exp(\|U\|_\Sigma+\|U'\|_\Sigma)$, and we sum over $k$.
+\end{proof}
+
+\subsection{Pad\'e approximants and Hankel determinants}\label{su:padeprelim}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ be a power series.
+For integers $m,r\ge0$ a Pad\'e pair of type $[m/r]$ is a pair of polynomials $(P,Q)$ with $\deg P\le m$, $\deg Q\le r$, $Q\ne0$ and $QF-P=O(z^{m+r+1})$.
+Such pairs exist, and all of them define the same rational function $[m/r]_F=P/Q$, the Pad\'e approximant~\cite{BakerGM}.
+A pair is \emph{normalized} if $Q(0)=1$.
+The poles of $[m/r]_F$ are counted after common factors of $P$ and $Q$ are cancelled.
+
+We study the rows $[n+r-1/r]_F$ with $n\ge0$ and $r\ge1$.
+The integer $n$ is the \emph{shift} and $r$ the \emph{degree}, and the diagonal $[r/r]_F$ is the case $n=1$.
+For a fixed shift let $\Lambda$ be the linear functional on polynomials with $\Lambda(X^k)=u_{n+k}$.
+For a function $g$ for which the entries make sense put
+\[
+\Delta_s[g]=\det\bigl(\Lambda(X^{i+k}g)\bigr)_{0\le i,k<s},\qquad\Delta_s=\Delta_s[1].
+\]
+We write $\Delta_s^{(n)}$ when the shift matters.
+Thus $\Delta_s[X]=\Delta_s^{(n+1)}$.
+For $Q(z)=z^rp(1/z)$ with $p(t)=\sum_kp_kt^k$, the coefficient of $z^{n+r+i}$ in $QF$ is $\sum_kp_ku_{n+i+k}=\Lambda(X^ip)$.
+
+\begin{lemma}\label{le:hankel}
+Let $r\ge1$.
+\begin{enumerate}
+\item[(a)] If $\Delta_r\ne0$, there is a unique monic polynomial $p$ of degree $r$ with $\Lambda(X^ip)=0$ for $0\le i<r$, and
+\begin{equation}\label{eq:pdet}
+p(t)=\frac{\Delta_r[t-X]}{\Delta_r},\qquad Q(z)=z^rp(1/z)=\frac{\Delta_r[1-zX]}{\Delta_r}.
+\end{equation}
+The normalized pair of type $[n+r-1/r]$ exists and is unique.
+Its denominator is $Q$, its numerator is the truncation of $QF$ at degree $n+r-1$, and $QF-P=\sum_{i\ge r}\Lambda(X^ip)z^{n+r+i}$ with $\Lambda(X^rp)=\Delta_{r+1}/\Delta_r$.
+\item[(b)] If moreover $\Delta_r[X]\ne0$, then $p(0)=(-1)^r\Delta_r[X]/\Delta_r\ne0$, $\deg Q=r$, and $P,Q$ are coprime.
+\item[(c)] If moreover $\Delta_{r+1}\ne0$, then $QF-P$ vanishes at $0$ to order exactly $n+2r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions on $p=\sum_kp_kt^k$ with $p_r=1$ form a linear system with matrix $H=(\Lambda(X^{i+k}))_{i,k<r}$.
+Let $H_1=(\Lambda(X^{i+k+1}))_{i,k<r}$.
+In the monomial basis $H^{-1}H_1$ is the matrix of the map sending $\phi$, of degree less than $r$, to the unique $\tilde\phi$ of degree less than $r$ with $\Lambda(f\tilde\phi)=\Lambda(fX\phi)$ for all $f$ of degree less than $r$.
+This map sends $X^k$ to $X^{k+1}$ for $k<r-1$ and $X^{r-1}$ to $X^r-p$.
+So it is a companion matrix with characteristic polynomial $p$, and $\Delta_r[t-X]=\det(tH-H_1)=\Delta_rp(t)$.
+The formula for $Q$ follows in the same way.
+By the remark before the lemma, a polynomial $Q$ of degree at most $r$ with $Q(0)=1$ is the denominator of a normalized pair exactly when $t^rQ(1/t)$ satisfies the conditions, so the normalized pair is unique.
+Replacing the last column of $(\Lambda(X^{i+k}))_{i,k\le r}$ by $\sum_kp_k$ times column $k$ gives $\Delta_{r+1}=\Delta_r\Lambda(X^rp)$.
+(b) $p(0)=(-1)^r\det(H^{-1}H_1)$, so $\deg Q=r$.
+A common factor $\varsigma$ of $P$ and $Q$ has $\varsigma(0)\ne0$, and dividing by it gives a normalized pair whose denominator has degree less than $r$, contrary to uniqueness.
+(c) follows from (a).
+\end{proof}
+
+The exact geometric grid leads to the functional $\Lambda^\circ(X^k)=1/(1-cq^k)$ with $|c|<1$.
+Its Hankel determinants are Cauchy determinants: for $s\ge1$,
+\begin{equation}\label{eq:cauchy}
+\det\Bigl(\frac1{1-cq^{i+k}}\Bigr)_{0\le i,k<s}
+=\frac{c^{s(s-1)/2}\prod_{0\le i<k<s}(q^k-q^i)^2}{\prod_{0\le i,k<s}(1-cq^{i+k})}.
+\end{equation}
+This is Cauchy's evaluation of $\det(1/(1-\alpha_i\beta_k))$ with $\alpha_i=q^i$ and $\beta_k=cq^k$.
+
+\subsection{The setting}\label{su:setting}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ with
+\begin{equation}\label{eq:moments}
+u_k=\sum_\xi P_\xi(k)\xi^k+\sum_{i>\kappa}w_ix_i^k,\qquad
+\frac{x_{i+1}}{x_i}\to q,\qquad \frac{w_{i+1}}{w_i}\to b,\qquad 0<|q|,|b|<1.
+\end{equation}
+The finite \emph{head} consists of distinct nonzero nodes $\xi$ and nonzero polynomials $P_\xi$.
+Each head node $\xi$ is listed in the first $\kappa$ slots with multiplicity $m_\xi=1+\deg P_\xi$.
+For a simple head slot $j$, that is one with $m_{x_j}=1$, we write $w_j$ for the constant $P_{x_j}$.
+The \emph{tail} nodes $x_i$, $i>\kappa$, are distinct and different from the head nodes, and all nodes and weights are nonzero.
+We call $i$ a \emph{slot} and $x_i$ its node.
+A slot is \emph{simple} if it is a tail slot or a simple head slot.
+The head may be empty, and then every statement about it is void.
+With an empty head, $F(z)=\sum_iw_i/(1-x_iz)$.
+
+Absorbing finitely many tail terms into the head changes neither $F$ nor any quantity below.
+So we may and do assume that there are $0<\lambda\le\rho<1$ and $0<\gamma<1$ with
+\begin{equation}\label{eq:norm}
+t_0:=|x_{\kappa+1}|<\xi_0:=\min_\xi|\xi|,\qquad
+\lambda\le\Bigl|\frac{x_{i+1}}{x_i}\Bigr|\le\rho,\qquad \Bigl|\frac{w_{i+1}}{w_i}\Bigr|\le\gamma\qquad(i>\kappa).
+\end{equation}
+Then $\lambda\le a\le\rho$ and $|b|\le\gamma$.
+Put $\xi_1=\max_\xi|\xi|$ and $\theta=t_0/\xi_0<1$.
+For $f$ analytic near a point write $f^{[e]}=f^{(e)}/e!$.
+
+\begin{lemma}\label{le:mero}
+The function $F$ is meromorphic in $\C$ with poles at the points $1/x_i$, of order $m_\xi$ at $1/\xi$ and simple otherwise.
+There are numbers $c_{\xi,e}$, $0\le e<m_\xi$, with $c_{\xi,m_\xi-1}\ne0$, such that the functional
+\[
+L(f)=\sum_\xi\sum_{e<m_\xi}c_{\xi,e}f^{[e]}(\xi)+\sum_{i>\kappa}w_if(x_i)
+\]
+satisfies $L(X^k)=u_k$ for $k\ge0$, and $F(z)=L\bigl((1-zX)^{-1}\bigr)$ off the poles.
+\end{lemma}
+
+\begin{proof}
+Write $P_\xi(k)=\sum_{e<m_\xi}\beta_{\xi,e}\binom ke$ and put $c_{\xi,e}=\beta_{\xi,e}\xi^e$.
+Since $(X^k)^{[e]}(\xi)=\binom ke\xi^{k-e}$, we get $L(X^k)=u_k$.
+Summing $\sum_k\binom ke w^k=w^e/(1-w)^{e+1}$ gives $F(z)=\sum_\xi\sum_e\beta_{\xi,e}(\xi z)^e(1-\xi z)^{-e-1}+\sum_{i>\kappa}w_i/(1-zx_i)$ near $0$.
+The tail sum converges normally on compact sets off its poles, since $|w_i|\le|w_{\kappa+1}|\gamma^{i-\kappa-1}$ and $|zx_i|\le1/2$ for large $i$.
+\end{proof}
+
+\begin{lemma}\label{le:nodes}
+There are $C_0\ge1$ and $c_1\in(0,1)$ with the following properties.
+\begin{enumerate}
+\item[(a)] $|x_k/x_i|\le C_0\rho^{k-i}$ for $i\le k$, and $|x_k/x_i|\ge\lambda^{k-i}$ for $\kappa<i\le k$.
+\item[(b)] $|x_i-x_k|\ge c_1\max(|x_i|,|x_k|)$ whenever $x_i\ne x_k$.
+\item[(c)] $|x_i|\le t_0\rho^{i-\kappa-1}$ and $|w_i|\le|w_{\kappa+1}|\gamma^{i-\kappa-1}$ for $i>\kappa$.
+\item[(d)] $\log|x_i|=i\log a+o(i)$ and $\log|w_i|=i\log|b|+o(i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Multiply the ratios in~\eqref{eq:norm}. The constant $C_0=\rho^{-\kappa}\max(1,\xi_1/\xi_0)$ covers head slots.
+For (b), the head nodes are finitely many, $|\xi-x_i|\ge(1-\theta)|\xi|$ for tail slots, and $|x_i-x_k|\ge(1-\rho)|x_i|$ for tail slots $i<k$.
+Part (d) follows from the ratio limits.
+\end{proof}
+
+\begin{lemma}\label{le:prod}
+Let $|a_h^{(\nu)}|\le C'\rho^h$ with $a_h^{(\nu)}\to a_h$ for each $h\ge1$, and let $H_\nu\to\infty$ in $\mathbb N\cup\{\infty\}$.
+Then $\prod_{h=1}^{H_\nu}(1+a_h^{(\nu)})\to\prod_{h\ge1}(1+a_h)$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:prodineq} the products over $h>K$ differ from one by at most $\exp(C'\rho^{K+1}/(1-\rho))-1$, uniformly in $\nu$, and the finite products over $h\le K$ converge.
+\end{proof}
+
+For $n\ge0$ and $r\ge1$ let $P/Q=[n+r-1/r]_F$ be given by the normalized pair, when it exists, and put
+\[
+p(t)=t^rQ(1/t),\qquad \pi_r(t)=\prod_{i=1}^r(t-x_i),\qquad t_*=x_{r+1},\qquad h^0=w_{r+1}t_*^{\,n}\pi_r(t_*)^2\quad(r>\kappa),
+\]
+with products over slots counted with multiplicity.
+When $P/Q$ is reduced, the zeros $y$ of $p$ are the reciprocals of the poles of $P/Q$, with multiplicity, and we call them \emph{reciprocal poles}.
+We also write $\mathcal D_s(z)=\prod_{i=1}^s(1-zx_i)$ and $\mathcal D(z)=\prod_{i\ge1}(1-zx_i)$.
+
+The following quantities describe the answer.
+Put $c=bq^n$, so that $|c|\le|b|<1$, and for a slot $j\le r$ put $d=r-j$.
+Define
+\begin{equation}\label{eq:Ec}
+E_c(u)=\sum_{k\ge0}\frac{(-u)^kq^{k(k-1)/2}}{(q;q)_k(c;q)_k},\qquad
+L_d(c)=\frac{c^{d+1}q^{d(d+1)}(1-q^{d+1})}{(q;q)_{d+1}^2},
+\end{equation}
+and, for a simple slot $j\le r$,
+\begin{equation}\label{eq:Drj}
+D_{rj}=\frac{h^0}{x_j\,w_jx_j^n\,(x_j-t_*)\,\pi_r'(x_j)^2}.
+\end{equation}
+The function $E_c$ is entire in $u$ (Lemma~\ref{le:Ec}).
+In the notation of basic hypergeometric series $E_c(u)={}_1\phi_1(0;c;q,u)$, the Hahn--Exton $q$-Bessel function up to normalization~\cite{KoornwinderSwarttouw,KoelinkSwarttouw}.
+For a zero $u$ of $E_c$ we put
+\begin{equation}\label{eq:Kd}
+K_d(c;u)=\frac{1-q^du}{L_d(c)},
+\end{equation}
+and write $K_d(c)$ when $u=u_d$ is the zero singled out in the statement at hand.
+Finally fix a number $s$ with $\rho^{1/8}<s<1$ and put
+\begin{equation}\label{eq:er}
+\delta_r=\sup_{i\ge\lfloor r/2\rfloor,\ i>\kappa}\Bigl(\Bigl|\frac{x_{i+1}}{x_i}-q\Bigr|+\Bigl|\frac{w_{i+1}}{w_i}-b\Bigr|\Bigr),\qquad e_r=s^r+\delta_r .
+\end{equation}
+Then $e_r\to0$, and $a^r\le s^r\le e_r$ because $a\le\rho<s^8$.
+
+The \emph{exact geometric grid} is $x_i=q^{i-1}$, $w_i=b^{i-1}$ with empty head.
+It satisfies~\eqref{eq:norm} with $\kappa=0$, $\lambda=\rho=a$ and $\gamma=|b|$, and its moments at shift $n$ are $u_{n+k}=1/(1-cq^k)$.
+A circle over a symbol, as in $x_i^\circ$, $p^\circ$ or $D_{rj}^\circ$, denotes the corresponding object for the exact grid with the same $q$, $b$, $n$, $r$ and slot.
+
+\subsection{The displacement scale}\label{su:scale}
+
+The scale $D_{rj}$ looks like a ratio of products of $r$ factors.
+The next lemma shows that it is an explicit product of bounded factors and a Gaussian power.
+
+\begin{lemma}\label{le:Dfactor}
+Let $r>\kappa$ and let $j\le r$ be a simple slot, $d=r-j$.
+\begin{enumerate}
+\item[(a)] With products over slots counted with multiplicity,
+\begin{equation}\label{eq:Dfactor}
+D_{rj}=\frac{w_{r+1}}{w_j}\Bigl(\frac{t_*}{x_j}\Bigr)^n\Bigl(1-\frac{t_*}{x_j}\Bigr)U_-^2U_+^2,\qquad
+U_-=\prod_{i<j}\frac{1-t_*/x_i}{1-x_j/x_i},
+\end{equation}
+\[
+U_+=(-1)^d\prod_{h=1}^d\frac{x_{j+h}}{x_j}\cdot\frac{\prod_{h=1}^d(1-t_*/x_{j+h})}{\prod_{h=1}^d(1-x_{j+h}/x_j)} .
+\]
+\item[(b)] On the exact grid, $D^\circ_{rj}=B_{r,j}\,L_d(c)$ with $B_{r,j}=\bigl((q;q)_r/(q;q)_{j-1}\bigr)^2$.
+\item[(c)] There is $C$, depending only on the setting, with $|D_{rj}|\le C\gamma^{d+1}\rho^{(d+1)(d+n)}$ for every tail slot $j$ and every $n\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For a simple slot, $\pi_r'(x_j)=\prod_{i\ne j}(x_j-x_i)$ and $\pi_r(t_*)=(t_*-x_j)\prod_{i\ne j}(t_*-x_i)$, the products over $i\le r$.
+Hence
+\[
+D_{rj}=\frac{w_{r+1}}{w_j}\Bigl(\frac{t_*}{x_j}\Bigr)^n\frac{(t_*-x_j)^2}{x_j(x_j-t_*)}\prod_{i\le r,\,i\ne j}\Bigl(\frac{t_*-x_i}{x_j-x_i}\Bigr)^2,
+\]
+and $(t_*-x_j)^2/(x_j(x_j-t_*))=1-t_*/x_j$.
+For $i<j$ the factor is $(1-t_*/x_i)/(1-x_j/x_i)$.
+For $i=j+h$ with $1\le h\le d$ it is $-(x_{j+h}/x_j)(1-t_*/x_{j+h})/(1-x_{j+h}/x_j)$.
+This gives~\eqref{eq:Dfactor}.
+
+(b) On the exact grid $t_*/x_j=q^{d+1}$ and $w_{r+1}/w_j=b^{d+1}$.
+With $h=j-i$ we have $t_*/x_i=q^{d+1+h}$ and $x_j/x_i=q^h$, so $U_-=(q^{d+2};q)_{j-1}/(q;q)_{j-1}=(q;q)_r/((q;q)_{d+1}(q;q)_{j-1})$.
+In $U_+$ the numbers $t_*/x_{j+h}=q^{d+1-h}$ and $x_{j+h}/x_j=q^h$ run over the same set $\{q,\dots,q^d\}$, so $U_+=(-1)^dq^{d(d+1)/2}$.
+Hence $D_{rj}^\circ=b^{d+1}q^{(d+1)n}(1-q^{d+1})q^{d(d+1)}(q;q)_r^2/((q;q)_{d+1}^2(q;q)_{j-1}^2)$, which is $B_{r,j}L_d(c)$ since $c^{d+1}=b^{d+1}q^{(d+1)n}$.
+
+(c) By~\eqref{eq:norm}, $|w_{r+1}/w_j|\le\gamma^{d+1}$, $|t_*/x_j|^n\le\rho^{(d+1)n}$ and $|1-t_*/x_j|\le2$.
+By Lemma~\ref{le:nodes}(a), $|t_*/x_i|\le C_0\rho^{r+1-i}$, so the numerator of $U_-$ is at most $\prod_{h\ge1}(1+C_0\rho^h)$.
+Its denominator has the factors $|1-x_j/x_i|\ge1-\rho^{j-i}$ for tail slots $i<j$ and $|1-x_j/\xi|\ge1-\theta$ for the $\kappa$ head slots.
+So $|U_-|\le C$.
+In $U_+$, $\prod_{h\le d}|x_{j+h}/x_j|\le\rho^{d(d+1)/2}$, the numerator is at most $\prod_h(1+\rho^h)$ and the denominator at least $\prod_h(1-\rho^h)$.
+Multiplying gives $|D_{rj}|\le C\gamma^{d+1}\rho^{(d+1)n+d(d+1)}$.
+\end{proof}
+
+Lemma~\ref{le:Dfactor}(b) shows that $D_{rj}^\circ$ differs from $L_d(c)$ by the factor $B_{r,j}$, which tends to one as $j\to\infty$, while its limit for fixed $j$ need not equal one.
+Theorem~\ref{th:main} measures every displacement in units of the actual scale $D_{rj}$, and the factor $B_{r,j}$ is what makes this possible at both ends of the row (Proposition~\ref{pr:modeldisp}).

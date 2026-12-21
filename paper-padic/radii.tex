@@ -218,3 +218,60 @@ So the two solutions coincide, and they have the same quantities \(C\) and \(u\)
 For the branch, Lemma~\ref{le:derivative} gives \(C=2a_0u\).
 Since \([a^n]E=\pi^{-5n}[z^n]E\), the value of the series \(E\) at \(a_0\) is the evaluation of \(E=C/(2u)\) at \(z_0\).
 Therefore \(E(a_0)=C/(2u)=a_0\).
+
+\subsection{The ternary quadratic scalar}\label{su:ternaryscalar}
+
+For \((d,p)=(2,3)\) the free scalar \(E=C/(2u)\) has integral coefficients, by the proof of Theorem~\ref{th:free}.
+Whether they tend to zero is open (Section~\ref{se:open}).
+We show here that every dyadic spatial degree affects \(E\) at an explicit order.
+Write \(f^{\rm fr}=1-\mathsf L\phi\) with \(\phi=t-D=t+\sum_{i\ge2}\phi_it^i\), so that \(\mathsf L=(1+a)/\phi(1)=1/C\) and \(E=\phi(1)/(2(1+a)\phi'(1))\).
+Taking the coefficients of positive degree in \(f^{\rm fr}(f^{\rm fr}(aEt)^2)=-af^{\rm fr}(t)\) gives
+\begin{equation}\label{eq:phirec}
+ \phi_i=-a^{i-1}E^i\,[t^i]\,\phi\big((1-\mathsf L\phi)^2\big),\qquad i\ge2 .
+\end{equation}
+For \(N\ge1\) let \(E_{\le N}\) be the scalar obtained by imposing \eqref{eq:phirec} only for \(2\le i\le N\), with \(\phi_i=0\) for \(i>N\), and with \(\mathsf L\) and \(E\) computed from the truncated \(\phi\).
+The right side of \eqref{eq:phirec} carries the factor \(a\), so the truncated system has a unique solution in \(\mathbb Z_3[[a]]\).
+We reduce modulo \(3\) and write \(\nu\) for the \(a\)-adic valuation on \(\mathbb F_3[[a]]\).
+
+\begin{theorem}\label{th:cutoff}
+Let \((d,p)=(2,3)\) and \(I=2^j\), \(j\ge1\).
+Then
+\[
+ \nu\big(E-E_{\le I-1}\big)=\begin{cases}2I-j-2,& j\ \text{odd},\\ 2I-j-1,& j\ \text{even}.\end{cases}
+\]
+\end{theorem}
+
+For \(I=2,4,8,16\) the orders are \(1,5,11,27\).
+The theorem compares two separately normalized solutions; it does not bound the coefficients of \(E_{\le I-1}\) itself.
+
+\begin{proof}
+By induction on \eqref{eq:phirec}, \(\nu(\phi_i)\ge i-1\) for \(i\ge2\), and \(\mathsf L\) is a unit.
+Work over the complete field \(\mathbb F_3((a))\), and for a rational \(w>0\) let \(\mathsf M(w)\) be the maximum of \(iw-\nu(f_i)\) over the coefficients \(f_i\) of \(f=f^{\rm fr}\bmod3\), so that \(\|f\|_{|a|^{-w}}=|a|^{-\mathsf M(w)}\).
+For \(0<w<1\) only the linear term attains \(\mathsf M(w)=w\), since \(iw-(i-1)<w\) for \(i\ge2\).
+For \(1<w<2\), \(f(aEt)-1\) has strictly dominant linear term on radius \(|a|^{-w}\), of exponent \(w-1>0\), since \(i(w-2)+1<w-1\) for \(i\ge2\).
+So \(f(aEt)^2\) has a monomial reduction of degree \(2\) and exponent \(2w-2<w\).
+If \(f\) converges on radius \(|a|^{-(2w-2)}\), Lemma~\ref{le:compose}(2) after rescaling shows that \(f(f(aEt)^2)\) converges on radius \(|a|^{-w}\), with exponent \(\mathsf M(2w-2)\) and twice the dominant degree.
+The formal identity equates it with \(-af\), so \(f\) converges on radius \(|a|^{-w}\) and \(\mathsf M(w)=1+\mathsf M(2w-2)\).
+Starting from \(\mathsf M(w)=w\) on \((0,1)\) and iterating, on \(2-2^{1-j}<w<2-2^{-j}\) the unique dominant degree is \(I=2^j\), with coefficient of valuation \(\mathsf b=2I-j-2\), because \(\mathsf b_j=2^j-1+\mathsf b_{j-1}\) with \(\mathsf b_0=0\).
+Strict dominance gives \(\nu(f_i)>\mathsf b+(i-I)w\) for \(i>I\), hence \(\nu(\phi_i)\ge\mathsf b+2\) for \(i>I\), taking \(w\) close to \(2-2^{-j}\ge3/2\).
+
+Compare the truncated solution with the true one.
+Removing the degrees \(i\ge I\) of the true \(\phi\) changes the retained update by terms of order at least \(\mathsf b+1\), because the update gains one order.
+So the retained coefficients of the two solutions agree modulo \(a^{\mathsf b+1}\).
+Put \(\epsilon=[a^{\mathsf b}]\phi_I\ne0\).
+At order \(\mathsf b\), the difference of the scalars comes only from the direct dependence of \(E\) on \(\phi(1)\) and \(\phi'(1)\):
+\[
+ E-E_{\le I-1}\equiv\epsilon a^{\mathsf b}\,\frac{\phi'(1)-I\phi(1)}{2(1+a)\phi'(1)^2}\equiv\frac{(1-I)\epsilon}2a^{\mathsf b}\pmod{a^{\mathsf b+1}},
+\]
+since \(\phi=t+O(a)\).
+For odd \(j\), \(I\equiv2\pmod3\), so the coefficient is nonzero.
+
+For even \(j\), \(I\equiv1\pmod3\) and the direct term vanishes at order \(\mathsf b\), so we compute order \(\mathsf b+1\).
+Among the retained coefficients only \(\phi_2\) responds at this order, since \(\phi_i\) for \(i\ge3\) carries the factor \(a^{i-1}\).
+At \(a=0\), \(\phi=t\), the differential of \([t^2]\phi((1-\mathsf L\phi)^2)\) in the direction \(t^I\) is \(-2+\binom{2I}2=-1\) in \(\mathbb F_3\), and the differential of \(E\) is \((1-I)/2=0\).
+Since \(E(0)=1/2\), the tail changes \(\phi_2\) by \(\epsilon a^{\mathsf b+1}/4\).
+Also \(\phi_2=-a/4+O(a^2)\).
+The direct term contributes \(\epsilon a^{\mathsf b}\cdot[a](\phi'(1)-I\phi(1))\cdot a/2=\epsilon a^{\mathsf b+1}(-1/4)(1/2)\), the change of \(\phi_2\) contributes \((\epsilon a^{\mathsf b+1}/4)\cdot\partial E/\partial\phi_2=(\epsilon a^{\mathsf b+1}/4)(-1/2)\), and the coefficient \([a^{\mathsf b+1}]\phi_I\) contributes the factor \(1-I=0\).
+Terms quadratic in the tail have order at least \(2\mathsf b>\mathsf b+1\).
+So \([a^{\mathsf b+1}](E-E_{\le I-1})=-\epsilon/4\ne0\).
+\end{proof}

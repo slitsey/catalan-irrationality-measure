@@ -1,0 +1,312 @@
+\section{Ratios tending to one}\label{se:appqone}
+
+The main theorems concern a fixed node ratio $q$ with $|q|<1$.
+This appendix treats grids whose node ratio tends to one, summarized in Subsection~\ref{su:qone}.
+It proves Proposition~\ref{pr:noendlaw}, which shows that the ratio limit alone determines no law at the end of the row on the scale $x_r$, already for positive data.
+For the exact geometric grid with $q\uparrow1$ there are local laws.
+In the bulk of the parameter range the smallest reciprocal poles follow the zeros of the Airy function (Proposition~\ref{pr:airy}).
+When $c=q^\nu$ with fixed $\nu>0$, a hard-edge scaling gives the zeros of a Bessel-type function ${}_0F_1$ (Proposition~\ref{pr:hardedge}).
+The two scalings are different, so the ratio limit does not select a scaling.
+
+\subsection{No law from the ratio limit}\label{su:noendlaw}
+For positive data with shift $n=0$ the functional $\Lambda(f)=\sum_iw_if(x_i)$ is positive on nonzero real polynomials, so $\Delta_r>0$ and $\Delta_r[X]>0$.
+By Lemma~\ref{le:hankel} the normalized pair of type $[r-1/r]$ is coprime, and its reciprocal poles are the zeros of $p$.
+They are real, by the next lemma.
+
+\begin{lemma}\label{le:rayleigh}
+Let $x_1>x_2>\cdots>0$ with $x_i\to0$, let $w_i>0$ with $\sum_iw_i<\infty$, and let $n=0$.
+Then the zeros of $p$ are real, and the least zero $y_{\min}$ of $p$ satisfies
+\[
+y_{\min}=\min_{P}\frac{\sum_iw_ix_i|P(x_i)|^2}{\sum_iw_i|P(x_i)|^2}\le x_r,
+\]
+the minimum over nonzero real polynomials $P$ of degree less than $r$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_r$ be the space of real polynomials of degree less than $r$, with the inner product $\langle f,g\rangle=\Lambda(fg)$.
+By the proof of Lemma~\ref{le:hankel}(a), the map sending $\phi\in\Pi_r$ to the unique $\tilde\phi\in\Pi_r$ with $\langle f,\tilde\phi\rangle=\langle f,X\phi\rangle$ for all $f\in\Pi_r$ has characteristic polynomial $p$.
+This map is the orthogonal projection of multiplication by $X$, so it is self-adjoint.
+Hence its eigenvalues, the zeros of $p$, are real, and the least one is the minimum of $\langle X\phi,\phi\rangle/\langle\phi,\phi\rangle$ over $\phi\ne0$.
+This is the displayed quotient.
+For $P=\prod_{i<r}(X-x_i)$ the terms with $i<r$ vanish, and the quotient is a weighted mean of the numbers $x_i$ with $i\ge r$, hence at most $x_r$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:noendlaw}]
+We define the nodes in stages $l=3,4,\dots$, and all consecutive ratios chosen at stage $l$ lie in $[1-1/l,1)$.
+Put $x_1=1$, and suppose that at the start of stage $l$ the nodes $x_1>\dots>x_r$ are defined, where $r$ is the current length.
+
+\emph{First part of stage $l$.}
+For a real polynomial $P$ of degree less than $r$, Lagrange interpolation at the distinct points $x_1,\dots,x_r$ and the Cauchy--Schwarz inequality give
+\[
+\max_{0\le t\le x_r}|P(t)|^2\le C_r\sum_{i\le r}w_i|P(x_i)|^2,\qquad C_r=\max_{0\le t\le x_r}\sum_{i\le r}\frac{\ell_i(t)^2}{w_i},
+\]
+where $\ell_i$ are the Lagrange basis polynomials.
+Let $J>r$ be the least integer with $C_r\sum_{i>J}w_i<1/l$.
+Define $x_{r+1},\dots,x_J$ by the constant ratio $(1-1/l)^{1/(J-r)}$, so that $x_J=(1-1/l)x_r$.
+Whatever the later nodes are, they lie in $(0,x_r)$.
+So for every $P$ of degree less than $r$,
+\[
+\sum_iw_ix_i|P(x_i)|^2\ge x_J\sum_{i\le J}w_i|P(x_i)|^2,\qquad
+\sum_iw_i|P(x_i)|^2\le\Bigl(1+\frac1l\Bigr)\sum_{i\le J}w_i|P(x_i)|^2 .
+\]
+By Lemma~\ref{le:rayleigh}, $y_{\min}(r)/x_r\ge(1-1/l)/(1+1/l)$ at this degree $r$.
+
+\emph{Second part of stage $l$.}
+Put $x_*=x_J$ and $\vartheta=1-1/l$, and let $K\ge1$ be the least integer with $\vartheta^K<1/l$.
+The nodes $x_{J+1}>\dots>x_{J+K+1}$ will be inserted in $(\vartheta x_*,x_*)$, and then we put $x_{J+K+1+k}=x_*\vartheta^k$ for $1\le k\le K$.
+Let $r'=J+K+1$ and
+\[
+P(X)=\prod_{i\le J}\Bigl(1-\frac X{x_i}\Bigr)\prod_{k=1}^{K-1}\Bigl(1-\frac X{x_*\vartheta^k}\Bigr),
+\]
+of degree $J+K-1<r'$.
+It vanishes at the nodes $x_1,\dots,x_J$ and at the first $K-1$ nodes of the descent, and $P(x_*\vartheta^K)\ne0$.
+The node $x_*\vartheta^K$ has the index $J+2K+1$ whatever the inserted nodes are, so $\pi_0=w_{J+2K+1}P(x_*\vartheta^K)^2>0$ is fixed.
+Since $P(x_*)=0$, continuity allows us to take the inserted nodes so close to $x_*$ that their contribution $S_{\rm ins}=\sum_{J<i\le r'}w_iP(x_i)^2$ is less than $\pi_0/l$.
+For definiteness take $x_{J+k}=x_*(1-k2^{-h})$, $1\le k\le K+1$, with the least integer $h$ for which $(K+1)2^{-h}<1/l$ and $S_{\rm ins}<\pi_0/l$.
+Let $S_{\rm rest}$ be the sum of $w_iP(x_i)^2$ over $i\ge J+2K+1$, including all later nodes.
+Then $S_{\rm rest}\ge\pi_0$, and all these nodes are at most $x_*\vartheta^K<x_*/l$.
+So
+\[
+\frac{\sum_iw_ix_iP(x_i)^2}{\sum_iw_iP(x_i)^2}\le\frac{x_*S_{\rm ins}+(x_*/l)S_{\rm rest}}{S_{\rm rest}}\le\frac{2x_*}l .
+\]
+The node $x_{r'}$ is the last inserted node, and it exceeds $\vartheta x_*$.
+By Lemma~\ref{le:rayleigh}, $y_{\min}(r')/x_{r'}\le2/(l\vartheta)=2/(l-1)$, whatever the later nodes are.
+Stage $l+1$ starts with the current length $J+2K+1$.
+
+\emph{The properties.}
+Within the second part the consecutive ratios among $x_*$ and the inserted nodes are $1-2^{-h}/(1-(k-1)2^{-h})$ for $1\le k\le K+1$.
+Since $(K+1)2^{-h}<1/l\le1/3$ and $K+1\ge2$, they lie in $(1-\tfrac32 2^{-h},1)\subset(1-1/l,1)$.
+All inserted nodes exceed $x_*(1-(K+1)2^{-h})>\vartheta x_*$, so the next ratio $x_*\vartheta/x_{r'}$ lies in $(\vartheta,1)$, and the remaining ratios equal $\vartheta$.
+So all ratios chosen at stage $l$ lie in $[1-1/l,1)$, and $x_{i+1}/x_i\to1$.
+The sequence is strictly decreasing, and each stage multiplies the last node by at most $\vartheta^K<1/l$, so $x_i\to0$.
+The weights are summable.
+The first parts give degrees $r$ with $y_{\min}(r)/x_r\ge(l-1)/(l+1)$, and $y_{\min}(r)\le x_r$ always by Lemma~\ref{le:rayleigh}.
+The second parts give degrees $r'$ with $y_{\min}(r')/x_{r'}\le2/(l-1)$.
+\end{proof}
+
+\subsection{The Airy law on the exact grid}\label{su:airy}
+For the exact grid with real parameters the reversed denominators satisfy an explicit three-term recurrence, and the smallest zeros can be studied through the associated Jacobi matrix.
+In this part $0<q<1$ and $0<c<1$ are real, and $P_i(t)=p_i^\circ(t)/p_i^\circ(0)$, where $p_i^\circ$ is the reversed denominator of degree $i$ of the exact grid at the shift in question.
+So $P_i(t)=\mathcal P_i^\circ(t/q^{i-1})$, and the zeros of $P_r$ are the reciprocal poles of degree $r$.
+Put
+\[
+\mathsf a_i=\frac{q^i(1-cq^i)^2}{(1-cq^{2i})(1-cq^{2i+1})}\quad(i\ge0),\qquad
+\mathsf c_0=0,\qquad\mathsf c_i=\frac{cq^{i-1}(1-q^i)^2}{(1-cq^{2i-1})(1-cq^{2i})}\quad(i\ge1),
+\]
+so that $\mathsf a_i,\mathsf c_{i+1}>0$.
+
+\begin{lemma}\label{le:threeterm}
+For $i\ge0$, with $P_{-1}=0$,
+\[
+tP_i(t)=\mathsf a_i\bigl(P_i(t)-P_{i+1}(t)\bigr)+\mathsf c_i\bigl(P_i(t)-P_{i-1}(t)\bigr).
+\]
+The zeros of $P_r$ are real and simple, and they are the eigenvalues of the real symmetric tridiagonal $r\times r$ matrix with diagonal entries $\mathsf a_i+\mathsf c_i$ and off-diagonal entries $-\mathsf t_i$ in the positions $(i,i+1)$ and $(i+1,i)$, $0\le i<r-1$, where $\mathsf t_i=\sqrt{\mathsf a_i\mathsf c_{i+1}}$ for $i\ge0$.
+\end{lemma}
+
+\begin{proof}
+The functional $\Lambda^\circ$ is given by the positive measure $\sum_{i\ge1}c^{i-1}\delta_{q^{i-1}}$, so the polynomials $P_i$ are orthogonal for a positive measure and satisfy a three-term recurrence $tP_i=\alpha_iP_{i+1}+\beta_iP_i+\gamma_iP_{i-1}$.
+Evaluation at $t=0$ gives $\beta_i=-\alpha_i-\gamma_i$, which is the displayed form with $\mathsf a_i=-\alpha_i$ and $\mathsf c_i=-\gamma_i$.
+We compute these coefficients from~\eqref{eq:model}.
+The leading coefficient of $P_i$ is $A_{i,i}(c)q^{-i(i-1)}=(-1)^iq^{-i(i-1)/2}(cq^i;q)_i/(c;q)_i$.
+Comparing the coefficients of $t^{i+1}$ gives $\mathsf a_i$ as minus the ratio of the leading coefficients of $P_i$ and $P_{i+1}$, which is the stated value.
+The coefficient of $t$ in $P_i$ is $\varsigma_i=A_{i,1}(c)q^{1-i}=-q^{1-i}(1-q^i)(1-cq^i)/((1-q)(1-c))$.
+Comparing the coefficients of $t$ gives $1=\mathsf a_i(\varsigma_i-\varsigma_{i+1})+\mathsf c_i(\varsigma_i-\varsigma_{i-1})$ for $i\ge1$, and solving for $\mathsf c_i$ gives the stated value after simplification.
+For $i=0$ the recurrence reads $t=\mathsf a_0(1-P_1(t))$, which holds since $P_1(t)=1+\varsigma_1t$ and $\mathsf a_0\varsigma_1=-1$.
+
+Let $\mathbf J_k$ be the tridiagonal $k\times k$ matrix with diagonal entries $\mathsf a_i+\mathsf c_i$, superdiagonal entries $-\mathsf a_i$ and subdiagonal entries $-\mathsf c_{i+1}$, $0\le i<k$, and put $D_k(t)=\det(t-\mathbf J_k)$ and $R_k=(-1)^k\mathsf a_0\cdots\mathsf a_{k-1}P_k$.
+Expansion along the last row gives $D_{k+1}=(t-\mathsf a_k-\mathsf c_k)D_k-\mathsf a_{k-1}\mathsf c_kD_{k-1}$.
+Multiplying the recurrence by $(-1)^k\mathsf a_0\cdots\mathsf a_{k-1}$ shows that $R_k$ satisfies the same relation.
+Since $D_0=R_0=1$ and $D_1=t-\mathsf a_0=R_1$, we get $D_r=R_r$, so the zeros of $P_r$ are the eigenvalues of $\mathbf J_r$.
+Conjugation by a positive diagonal matrix turns $\mathbf J$ into the symmetric matrix of the statement.
+A real symmetric tridiagonal matrix with nonzero off-diagonal entries has real simple eigenvalues.
+\end{proof}
+
+The quadratic form of the symmetric matrix of Lemma~\ref{le:threeterm} on $v=(v_0,\dots,v_{r-1})$ is, with $v_r=0$ and $\mathsf t_{-1}=0$,
+\begin{equation}\label{eq:jacobiform}
+\sum_{i=0}^{r-1}\mathsf t_i|v_i-v_{i+1}|^2+\sum_{i=0}^{r-1}\mathsf w_i|v_i|^2,\qquad\mathsf w_i=\mathsf a_i+\mathsf c_i-\mathsf t_i-\mathsf t_{i-1}.
+\end{equation}
+Indeed the diagonal coefficient of $|v_i|^2$ is $\mathsf t_i+\mathsf t_{i-1}+\mathsf w_i=\mathsf a_i+\mathsf c_i$, the term $i=r-1$ of the first sum contributes $\mathsf t_{r-1}|v_{r-1}|^2$ to it, and the off-diagonal coefficients are $-\mathsf t_i$ for $i<r-1$.
+
+The limiting coefficients are functions of $x=q^i$.
+For $0\le x\le1$ put
+\[
+\mathsf a(x)=\frac{x(1-cx)^2}{(1-cx^2)^2},\qquad\mathsf c(x)=\frac{cx(1-x)^2}{(1-cx^2)^2},\qquad\mathsf t(x)=\sqrt{\mathsf a(x)\mathsf c(x)},
+\]
+\[
+\mathsf v(x)=\bigl(\sqrt{\mathsf a(x)}-\sqrt{\mathsf c(x)}\bigr)^2=\frac{x(1-\sqrt c)^2}{(1-\sqrt c\,x)^2},
+\]
+where the last identity follows from $(1-cx)-\sqrt c(1-x)=(1-\sqrt c)(1+\sqrt cx)$ and $1-cx^2=(1-\sqrt cx)(1+\sqrt cx)$.
+Let $0<\alpha_1<\alpha_2<\cdots$ be the numbers with $\operatorname{Ai}(-\alpha_j)=0$, where $\operatorname{Ai}$ is the Airy function~\cite[Chapter~9]{DLMF}.
+
+\begin{proposition}[The Airy law]\label{pr:airy}
+Let $\mathcal K\subset(0,1)$ be compact.
+Consider the exact grid with $q=e^{-\epsilon}$ and $c=bq^n\in\mathcal K$, where $b$ and $n$ may vary.
+Let $\epsilon\to0$ and $r\to\infty$ in any relation.
+Put $\tau=q^r$ and
+\[
+\vartheta=\epsilon\tau\mathsf v'(\tau),\qquad\Theta=\Bigl(\frac{\mathsf t(\tau)}{\vartheta}\Bigr)^{1/3},\qquad\mathsf e=\vartheta\Theta=\frac{\mathsf t(\tau)}{\Theta^2},
+\]
+and let $y_{(1)}<y_{(2)}<\cdots$ be the zeros of $P_r$.
+Then $\Theta\to\infty$, $\mathsf e/\mathsf v(\tau)\to0$, and for each fixed $j\ge1$
+\[
+y_{(j)}=\mathsf v(\tau)+\mathsf e\,\bigl(\alpha_j+o(1)\bigr),
+\]
+uniformly in $c\in\mathcal K$.
+In particular, for fixed $b\in(0,1)$ and fixed $n$, $y_{(1)}/x_r\to1$ if $r\epsilon\to0$, and $y_{(1)}/x_r\to(1-\sqrt b)^2$ if $r\epsilon\to\infty$.
+\end{proposition}
+
+The center of the law keeps $q^r$, and the scale $\mathsf e$ is of order $\tau(1-\tau)^{1/3}\epsilon^{2/3}$.
+So the local law at the end of the row is the Dirichlet Airy spectrum, but its position relative to $x_r$ depends on how $r\epsilon$ behaves.
+
+\begin{proof}
+All constants below depend only on $\mathcal K$.
+On $[0,1]$ we have $\mathsf t(x)=\sqrt cx(1-x)(1-cx)/(1-cx^2)^2$, so $\mathsf t(x)$ is comparable to $x(1-x)$.
+Also $\mathsf v'(x)=(1-\sqrt c)^2(1+\sqrt cx)/(1-\sqrt cx)^3$ lies between two positive constants, and $\mathsf v''$ is bounded.
+
+\emph{The coefficients.}
+We claim that, uniformly in $i\ge0$,
+\begin{equation}\label{eq:coefapprox}
+\mathsf t_i=\mathsf t(q^i)+O(\epsilon q^i),\qquad\mathsf w_i=\mathsf v(q^i)+O(\epsilon q^i).
+\end{equation}
+Indeed $\mathsf a_i=\mathsf a(q^i)(1-cq^{2i})/(1-cq^{2i+1})$, and the last quotient is $1+O(\epsilon q^{2i})$, so $\mathsf a_i=\mathsf a(q^i)+O(\epsilon q^i)$.
+In the same way $\mathsf c_i=\mathsf c(q^i)(1+O(\epsilon))=\mathsf c(q^i)+O(\epsilon q^i)$.
+Next
+\[
+\mathsf t_i=\frac{\sqrt c\,q^i(1-cq^i)(1-q^{i+1})}{\sqrt{(1-cq^{2i})(1-cq^{2i+1})^2(1-cq^{2i+2})}} ,
+\]
+where we took the factor $1-q^{i+1}$ out of the square root.
+Replacing $1-q^{i+1}$ by $1-q^i$ changes it by $q^i(1-q)\le\epsilon q^i$, and replacing the denominator by $(1-cq^{2i})^2$ costs a relative error $O(\epsilon q^{2i})$.
+This gives the first claim, and also $\mathsf t_{i-1}=\mathsf t(q^{i-1})+O(\epsilon q^i)=\mathsf t(q^i)+O(\epsilon q^i)$ for $i\ge1$, since $\mathsf t'$ is bounded.
+Hence $\mathsf w_i=\mathsf a(q^i)+\mathsf c(q^i)-2\mathsf t(q^i)+O(\epsilon q^i)=\mathsf v(q^i)+O(\epsilon q^i)$ for $i\ge1$.
+For $i=0$ we have $\mathsf c_0=0$, $\mathsf t_{-1}=0$, $\mathsf t_0=O(\epsilon)$ and $\mathsf c(1)=\mathsf t(1)=0$, so $\mathsf w_0=\mathsf a(1)+O(\epsilon)=\mathsf v(1)+O(\epsilon)$.
+
+\emph{The scales.}
+Since $1-\tau=1-e^{-r\epsilon}\le r\epsilon$ and $1-e^{-x}\ge\min(x,1)/2$, the number $(1-\tau)/\epsilon$ tends to infinity and is at most $r$.
+Now $\Theta^3=\mathsf t(\tau)/(\epsilon\tau\mathsf v'(\tau))$ is comparable to $(1-\tau)/\epsilon$.
+Hence $\Theta\to\infty$, $\Theta/r\to0$ and $\epsilon\Theta/(1-\tau)\to0$, the last because it is comparable to $(\epsilon/(1-\tau))^{2/3}$.
+Moreover $\mathsf e/\mathsf v(\tau)$ is comparable to $\epsilon\Theta\to0$.
+
+\emph{The rescaled form.}
+Reverse the indices by $k=r-i$, so that $k$ runs from $1$ to $r$ and the boundary value $v_r=0$ sits at $k=0$.
+Write $\hat v_k=v_{r-k}$.
+Subtracting $\mathsf v(\tau)$ times the squared norm and dividing by $\mathsf e$, the zeros $y$ of $P_r$ correspond to the eigenvalues $\lambda=(y-\mathsf v(\tau))/\mathsf e$ of the form
+\[
+\mathsf q(\hat v)=\sum_{k=1}^r\frac{\mathsf t_{r-k}}{\mathsf e}|\hat v_k-\hat v_{k-1}|^2+\sum_{k=1}^r\mathsf p_k|\hat v_k|^2,\qquad\mathsf p_k=\frac{\mathsf w_{r-k}-\mathsf v(\tau)}{\mathsf e},\qquad\hat v_0=0,
+\]
+relative to $\sum_k|\hat v_k|^2$.
+Here $\mathsf t_{r-k}/\mathsf e=\Theta^2\,\mathsf t_{r-k}/\mathsf t(\tau)$.
+We claim that, for every fixed $B>0$, uniformly for $k\le B\Theta$,
+\begin{equation}\label{eq:localcoef}
+\frac{\mathsf t_{r-k}}{\mathsf t(\tau)}\to1,\qquad\mathsf p_k=\frac k\Theta+o(1),
+\end{equation}
+and that there are constants $c_3>0$ and $C_3$ with
+\begin{equation}\label{eq:coercive}
+\mathsf p_k\ge c_3\frac k\Theta-\frac{C_3}\Theta\qquad(1\le k\le r).
+\end{equation}
+We have $q^{r-k}=\tau e^{\epsilon k}$, and $\epsilon k\le\epsilon B\Theta$, which is $o(1-\tau)$.
+So $q^{r-k}-\tau=\tau(e^{\epsilon k}-1)$ is $o(\tau(1-\tau))$, and $\mathsf t(q^{r-k})/\mathsf t(\tau)\to1$ because $\mathsf t(x)$ is comparable to $x(1-x)$ with bounded derivative relative to it on the relevant range.
+The error $O(\epsilon q^{r-k})/\mathsf t(\tau)$ is $O(\epsilon/(1-\tau))\to0$.
+This gives the first part of~\eqref{eq:localcoef}.
+For the second, Taylor's formula gives
+\[
+\mathsf v(\tau e^{\epsilon k})-\mathsf v(\tau)=\mathsf v'(\tau)\tau(e^{\epsilon k}-1)+O\bigl(\tau^2(e^{\epsilon k}-1)^2\bigr)=\mathsf v'(\tau)\tau\epsilon k\bigl(1+O(\epsilon k)\bigr)+O\bigl((\tau\epsilon k)^2\bigr).
+\]
+Dividing by $\mathsf e=\epsilon\tau\mathsf v'(\tau)\Theta$ gives $(k/\Theta)(1+O(\epsilon k))+O(\tau\epsilon\Theta(k/\Theta)^2)$, which is $k/\Theta+o(1)$ for $k\le B\Theta$.
+The error $O(\epsilon q^{r-k})$ in~\eqref{eq:coefapprox}, divided by $\mathsf e$, is $O(e^{\epsilon k}/\Theta)=O(1/\Theta)$ there.
+For~\eqref{eq:coercive}, let $x=q^{r-k}=\tau e^{\epsilon k}$.
+Since $\mathsf v'\ge c_2>0$, we have $\mathsf v(x)-\mathsf v(\tau)\ge c_2(x-\tau)$.
+The error in~\eqref{eq:coefapprox} is at most $C\epsilon x=C\epsilon(x-\tau)+C\epsilon\tau$, and $C\epsilon\le c_2/2$ for small $\epsilon$.
+So $\mathsf w_{r-k}-\mathsf v(\tau)\ge(c_2/2)(x-\tau)-C\epsilon\tau\ge(c_2/2)\tau\epsilon k-C\epsilon\tau$, using $e^{\epsilon k}-1\ge\epsilon k$.
+Dividing by $\mathsf e$, which is comparable to $\epsilon\tau\Theta$, gives~\eqref{eq:coercive}.
+
+\emph{The limiting operator.}
+Let $\mathsf H$ be the space of $\psi\in H^1(0,\infty)$ with $\psi(0)=0$ and $\int_0^\infty s|\psi|^2\,ds<\infty$, with the form $\mathsf q_\infty(\psi)=\int_0^\infty(|\psi'|^2+s|\psi|^2)\,ds$.
+Smooth functions with compact support in $(0,\infty)$ are dense in $\mathsf H$ for the norm $(\mathsf q_\infty(\psi)+\|\psi\|^2)^{1/2}$, by cutting off at infinity and smoothing, which preserves the zero boundary value.
+The embedding of $\mathsf H$ into $L^2(0,\infty)$ is compact, by Rellich's theorem on bounded intervals and the bound $\int_B^\infty|\psi|^2\le B^{-1}\mathsf q_\infty(\psi)$.
+So the associated self-adjoint operator has a discrete spectrum $\lambda_1<\lambda_2<\cdots$, given by the min--max principle.
+An eigenfunction solves $-u''+su=\lambda u$, so it is a combination of $\operatorname{Ai}(s-\lambda)$ and $\operatorname{Bi}(s-\lambda)$, and square integrability excludes $\operatorname{Bi}$~\cite[Chapter~9]{DLMF}.
+The condition $u(0)=0$ gives $\operatorname{Ai}(-\lambda)=0$, so $\lambda_j=\alpha_j$, and each eigenvalue is simple.
+
+\emph{Upper bounds.}
+Let $\mu_j$ be the $j$-th smallest eigenvalue of $\mathsf q$.
+Let $\psi_1,\dots,\psi_J$ be smooth with compact support in $(0,B)$ and linearly independent, and put $\hat v_k=\Theta^{-1/2}\psi(k/\Theta)$ for $\psi$ in their span.
+Since $\Theta\to\infty$ and $B\Theta\le r$ eventually, Riemann sums give $\sum_k|\hat v_k|^2\to\|\psi\|^2$ and, by~\eqref{eq:localcoef},
+\[
+\sum_k\frac{\mathsf t_{r-k}}{\mathsf e}|\hat v_k-\hat v_{k-1}|^2=\sum_k\frac{\mathsf t_{r-k}}{\mathsf t(\tau)}\cdot\frac1\Theta\Bigl|\frac{\psi(k/\Theta)-\psi((k-1)/\Theta)}{1/\Theta}\Bigr|^2\to\int_0^\infty|\psi'|^2,
+\]
+\[
+\sum_k\mathsf p_k|\hat v_k|^2\to\int_0^\infty s|\psi|^2 ,
+\]
+uniformly on the unit sphere of the span, by polarization.
+The min--max principle gives $\limsup\mu_J\le\max\mathsf q_\infty(\psi)/\|\psi\|^2$ over the span.
+By density this maximum can be taken arbitrarily close to $\alpha_J$, so $\limsup\mu_J\le\alpha_J$.
+
+\emph{Lower bounds.}
+Fix $J$, pass to a subsequence along which $\mu_J$ tends to its lower limit $\mu_*\le\alpha_J$, and let $\hat v^{(1)},\dots,\hat v^{(J)}$ be orthonormal eigenvectors for $\mu_1,\dots,\mu_J$.
+Every unit vector $\hat v$ in their span has $\mathsf q(\hat v)\le\mu_J\le\alpha_J+1$.
+The gradient terms are nonnegative, so~\eqref{eq:coercive} gives $\sum_k(k/\Theta)|\hat v_k|^2\le C$, hence $\sum_{k>B\Theta}|\hat v_k|^2\le C/B$.
+Let $\psi_{\hat v}$ be the continuous function on $[0,r/\Theta]$ that is linear on each interval $[(k-1)/\Theta,k/\Theta]$, with $\psi_{\hat v}(k/\Theta)=\Theta^{1/2}\hat v_k$ and $\psi_{\hat v}(0)=0$.
+By~\eqref{eq:localcoef}, for large indices along the subsequence,
+\[
+\int_0^B|\psi_{\hat v}'|^2=\Theta^2\sum_{k\le B\Theta}|\hat v_k-\hat v_{k-1}|^2\le2\sum_k\frac{\mathsf t_{r-k}}{\mathsf e}|\hat v_k-\hat v_{k-1}|^2\le C,
+\]
+up to the last partial interval.
+So the functions $\psi_{\hat v}$ are bounded in $H^1(0,B)$ for every $B$, and $\int_0^B|\psi_{\hat v}|^2$ differs from $\sum_{k\le B\Theta}|\hat v_k|^2$ by $O_B(1/\Theta)$.
+By Rellich's theorem and a diagonal argument over $B=1,2,\dots$ we may assume that $\psi_{\hat v^{(m)}}$ converges in $L^2(0,B)$ for every $B$ and weakly in $H^1(0,B)$ to a limit $\psi^{(m)}$, for $1\le m\le J$.
+The tail bound shows $\psi^{(m)}\in L^2(0,\infty)$ and that the limits are orthonormal, and $\psi^{(m)}(0)=0$.
+For a unit coefficient vector $(\beta_m)$ put $\hat v=\sum_m\beta_m\hat v^{(m)}$ and $\psi=\sum_m\beta_m\psi^{(m)}$.
+The bound in $H^1(0,B)$ makes the convergence uniform on $[0,B]$.
+Weak lower semicontinuity of the derivative norm, this uniform convergence and~\eqref{eq:localcoef} give
+\[
+\int_0^B\bigl(|\psi'|^2+s|\psi|^2\bigr)\,ds\le\liminf\Bigl(\sum_{k\le B\Theta}\frac{\mathsf t_{r-k}}{\mathsf e}|\hat v_k-\hat v_{k-1}|^2+\sum_{k\le B\Theta}\mathsf p_k|\hat v_k|^2\Bigr)\le\mu_*,
+\]
+because the omitted terms with $k>B\Theta$ are at least $-C_3/\Theta$ by~\eqref{eq:coercive}.
+Letting $B\to\infty$ gives $\mathsf q_\infty(\psi)\le\mu_*$ for every unit $\psi$ in the $J$-dimensional span of $\psi^{(1)},\dots,\psi^{(J)}$.
+By the min--max principle $\alpha_J\le\mu_*$.
+Together with the upper bound, $\mu_J\to\alpha_J$ along every sequence, which is the law.
+All estimates are uniform in $c\in\mathcal K$.
+
+\emph{The two limits.}
+We have $x_r=q^{r-1}=\tau/q$.
+If $r\epsilon\to0$, then $\tau\to1$, $\mathsf v(\tau)\to1$ and $\mathsf e\to0$.
+If $r\epsilon\to\infty$ with $b$ and $n$ fixed, then $\tau\to0$, $c\to b$, $\mathsf v(\tau)/\tau\to(1-\sqrt b)^2$ and $\mathsf e/\tau\to0$.
+This gives the two limits of $y_{(1)}/x_r$.
+\end{proof}
+
+\subsection{A hard edge}\label{su:hardedge}
+When $c=q^\nu$ the parameter $c$ tends to one with $q$, and the law at the end of the row changes.
+
+\begin{proposition}[A hard edge]\label{pr:hardedge}
+Let $\nu>0$ be fixed, and consider the exact grid with $0<q<1$ and $c=q^\nu$, for example $b=q^\nu$ and $n=0$.
+Let $q\uparrow1$ and $r\to\infty$ in any relation, and put
+\[
+u=\frac{(1-q)^2}{(1-q^r)(1-cq^r)}\,z .
+\]
+Then $\mathcal P_r^\circ(u)\to{}_0F_1(;\nu;-z)=\sum_{k\ge0}(-z)^k/(k!\,(\nu)_k)$ locally uniformly in $z\in\C$.
+Consequently, on every bounded domain whose boundary avoids the zeros of ${}_0F_1(;\nu;-z)$, the numbers $z=u(1-q^r)(1-cq^r)/(1-q)^2$ for the scaled reciprocal poles $u=y/x_r$ eventually have as many points as ${}_0F_1(;\nu;-z)$ has zeros there, counted with multiplicity.
+\end{proposition}
+
+\begin{proof}
+Write $\epsilon=-\log q\to0$.
+By~\eqref{eq:model} the term of degree $k\le r$ of $\mathcal P_r^\circ(u)$ in the variable $z$ is
+\[
+\frac{(-z)^kq^{k(k-1)/2}(1-q)^{2k}}{(q;q)_k(q^\nu;q)_k}\cdot\frac{(q^{r-k+1};q)_k}{(1-q^r)^k}\cdot\frac{(q^{\nu+r};q)_k}{(1-q^{\nu+r})^k} .
+\]
+For fixed $k$ we have $(q;q)_k/(1-q)^k\to k!$, $(q^\nu;q)_k/(1-q)^k\to(\nu)_k$ and $q^{k(k-1)/2}\to1$.
+For fixed $m$ and $x=r$ or $x=\nu+r$, the ratio $(1-q^{x-m})/(1-q^x)$ differs from one by $q^{x-m}(1-q^m)/(1-q^x)\le m\epsilon/(1-e^{-x\epsilon})\le2m\max(1/x,\epsilon)$, which tends to zero.
+So each term tends to $(-z)^k/(k!(\nu)_k)$.
+
+The ratio of the moduli of the terms $k+1$ and $k$, for $0\le k<r$, is
+\[
+|z|\,\frac{q^k(1-q)^2}{(1-q^{k+1})(1-q^{\nu+k})}\cdot\frac{1-q^{r-k}}{1-q^r}\cdot\frac{1-q^{\nu+r+k}}{1-q^{\nu+r}} .
+\]
+By $1-e^{-x}\ge xe^{-x/2}$ the first fraction is at most $q^{-(1+\nu)/2}/((k+1)(k+\nu))\le C_\nu/((k+1)(k+\nu))$ for $q$ near one.
+The second fraction is at most one.
+The third is at most two, because $x\mapsto1-e^{-x}$ is concave and increasing and $k<r$, so that $(1-e^{-(x+y)})/(1-e^{-x})\le(x+y)/x\le2$ with $x=(\nu+r)\epsilon$ and $y=k\epsilon$.
+Multiplying these bounds, the term of degree $k$ has modulus at most $(2C_\nu|z|)^k/(k!\,(\nu)_k)$, which is a summable majorant, uniformly for $|z|\le Z$.
+Dominated convergence gives the locally uniform limit.
+The zeros of $\mathcal P_r^\circ$ are the scaled reciprocal poles, so Hurwitz's theorem gives the last assertion.
+\end{proof}
+
+Proposition~\ref{pr:airy} centers the smallest poles at $\mathsf v(q^r)$ with the Airy scale, whereas Proposition~\ref{pr:hardedge} rescales them by $(1-q)^2/((1-q^r)(1-cq^r))$ near zero.
+Both concern grids whose ratio tends to one, so the ratio limit alone does not select either scaling.
