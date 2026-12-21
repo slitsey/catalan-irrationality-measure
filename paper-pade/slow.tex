@@ -1,0 +1,474 @@
+\section{Slow grids}\label{se:slow}
+
+On a slow grid the ratio $x_{i+1}/x_i$ tends to $1$, the poles $1/x_i$ are not separated on the scale of the nodes, and the displacement law~\eqref{eq:displacement} and the count of Theorem~\ref{th:resol} have no analogue.
+Subsection~\ref{su:positive} gives, for positive data, a variational test for the position of each reciprocal pole and a formula for its displacement.
+Theorem~\ref{th:T} gives the macroscopic transition on power and logarithmic grids: a fraction $a$ of the slots is resolved with an error exponentially small in the degree, and beyond $a$ a positive fraction fails, where $a$ is the end of the saturated interval of a constrained equilibrium problem.
+Subsection~\ref{su:airy} describes the transition microscopically on the grid $x_j=1/j$, Subsection~\ref{su:nolaw} shows that no microscopic law holds in general, and Subsections~\ref{su:S} and~\ref{su:W} treat complex data.
+
+\subsection{Positive grids}\label{su:positive}
+
+Let $x_1>x_2>\cdots>0$ decrease to zero and let $w_i>0$ be summable.
+Put
+\[
+F(z)=\sum_{i\ge1}\frac{w_i}{1-x_iz},\qquad u_k=\sum_{i\ge1}w_ix_i^k .
+\]
+Then $F$ is meromorphic in $\C$ with simple poles at the points $1/x_i$.
+Fix $n\ge0$ and $r\ge1$, let $[n+r-1/r]_F=P/Q$ with $Q(0)=1$, and put $p(y)=y^rQ(1/y)$ and $m_i=w_ix_i^n$.
+We work in the Hilbert space $\ell^2(m)$ of functions on the nodes with $\langle \phi,\psi\rangle=\sum_im_i\phi(x_i)\overline{\psi(x_i)}$.
+The polynomials of degree less than $r$ form an $r$-dimensional subspace $\Pi_r$, with orthogonal projection $P_r$.
+Let $X$ be multiplication by $x$, so $0\le X\le x_1$, and $A_r=P_rXP_r$ on $\Pi_r$.
+For $j\le r$ and $x_{j+1}<t\le x_j$ define two $j\times j$ forms by
+\begin{equation}\label{s:eq:C}
+v^*C_j(t)v=\min_{\substack{f\in\Pi_r\\ f(x_i)=v_i,\ i\le j}}\ \sum_{k>j}m_k(t-x_k)|f(x_k)|^2,
+\qquad
+\Lambda_j(t)=\operatorname{diag}_{i\le j}\bigl(m_i(x_i-t)\bigr).
+\end{equation}
+The minimum is a finite linear problem: if $V$ is the matrix of the first $j$ evaluations and $G$ the Gram matrix of the tail form in the monomial basis, then $C_j(t)=(VG^{-1}V^*)^{-1}$.
+
+\begin{proposition}\label{s:pr:positive}
+Let the data be positive as above.
+\begin{enumerate}
+\item For every $n\ge0$ and $r\ge1$ the normalized pair $(P,Q)$ exists and is unique, $P$ and $Q$ are coprime, $\deg Q=r$, and $QF-P$ vanishes to order exactly $n+2r$.
+\item The polynomial $p$ is the characteristic polynomial of $A_r$.
+Its zeros $y_1>y_2>\cdots>y_r$ are simple and satisfy $0<y_j<x_j$ for $1\le j\le r$.
+\item For $z$ off the poles of the right side,
+\begin{equation}\label{s:eq:resolvent}
+\frac{P(z)}{Q(z)}=\sum_{k<n}u_kz^k+z^n\bigl\langle(I-zA_r)^{-1}1,1\bigr\rangle .
+\end{equation}
+As $r\to\infty$ with $n$ fixed, $P/Q\to F$ uniformly on compact subsets of $\C\setminus\{1/x_i:i\ge1\}$.
+\item For $j\le r$ and $x_{j+1}<t\le x_j$, with $t\ne y_i$ for all $i$,
+\begin{equation}\label{s:eq:inertia}
+\#\{i:y_i>t\}=\operatorname{ind}_+\bigl(\Lambda_j(t)-C_j(t)\bigr),
+\end{equation}
+where $\operatorname{ind}_+$ is the number of positive eigenvalues.
+In particular $y_j>t$ if and only if $\Lambda_j(t)-C_j(t)$ is positive definite.
+\item Fix $0<\eta\le1$.
+At $t=x_j$ write $C=C_j(x_j)$, let $I=\{1,\dots,j-1\}$, put $\Lambda_I=\operatorname{diag}_{i<j}m_i(x_i-x_j)$, and let $\Gamma$ be the smaller of the two gaps $x_{j-1}-x_j$ and $x_j-x_{j+1}$, or the second one if $j=1$.
+Consider a sequence of data, degrees and indices $j\le r$ along which
+\begin{equation}\label{s:eq:isolation}
+C_{II}\le(1-\eta)\Lambda_I\quad\text{and}\quad C_{jj}/m_j=o(\Gamma).
+\end{equation}
+Then eventually $p$ has exactly one zero in the disk of radius $\eta\Gamma/4$ about $x_j$.
+It is $y_j$, and
+\begin{equation}\label{s:eq:S6}
+x_j-y_j=\frac{C_{jj}+C_{jI}(\Lambda_I-C_{II})^{-1}C_{Ij}}{m_j}\,(1+o(1)).
+\end{equation}
+If moreover $C_{II}\le o(1)\Lambda_I$, then $x_j-y_j=(C_{jj}/m_j)(1+o(1))$.
+\end{enumerate}
+\end{proposition}
+
+Part~(5) is the tool for every pointwise statement below.
+The tail form retains the whole omitted tail of the grid, and $C_{jj}$ is the least cost of a polynomial of degree less than $r$ that vanishes at the first $j-1$ nodes and equals one at $x_j$.
+
+\begin{proof}
+(1) The contact conditions say that $\tilde p(y)=y^rQ(1/y)$ is orthogonal to $\Pi_r$ in $\ell^2(m)$, by the remark before Lemma~\ref{le:hankel}.
+No nonzero polynomial vanishes at all nodes, so the Gram matrix of $1,\dots,x^r$ is positive definite and there is a unique monic $p$ of degree $r$ orthogonal to $\Pi_r$. A solution with $\tilde p$ of degree less than $r$ would be orthogonal to itself.
+The coefficient of $z^{n+2r}$ in $QF$ is $\langle p,p\rangle>0$.
+By (2), $p(0)\ne0$, and coprimality follows from uniqueness as in Lemma~\ref{le:hankel}(b).
+
+(2) The vectors $A_r^k1=x^k$, $k<r$, span $\Pi_r$, and $\chi(A_r)1=P_r\chi$ for monic $\chi$ of degree $r$.
+By Cayley--Hamilton the characteristic polynomial is orthogonal to $\Pi_r$, hence equals $p$.
+A self-adjoint operator with a cyclic vector has simple eigenvalues, and $A_r>0$.
+For $y_j<x_j$ apply the Courant--Fischer principle to $V=\{f\in\Pi_r:f(x_1)=\dots=f(x_{j-1})=0\}$, of dimension $r-j+1$, on which the Rayleigh quotient is at most $x_j$, with equality only if $f$ vanishes at all $x_k$, $k>j$. By compactness the maximum is below $x_j$.
+
+(3) $\langle A_r^k1,1\rangle=\sum_im_ix_i^k$ for $k\le2r-1$, so $\langle(I-zA_r)^{-1}1,1\rangle=N_r(z)/Q(z)$ with $\deg N_r<r$ has contact $2r$ with $\sum_im_i/(1-x_iz)$, and uniqueness gives~\eqref{s:eq:resolvent}.
+Polynomials are dense in $\ell^2(m)$, because each indicator of a node is a uniform limit of polynomials on $[0,x_1]$.
+So $P_r\to I$ strongly, and since $X$ is compact, $P_rXP_r\to X$ in norm, which gives the convergence.
+
+(4) By Sylvester's law of inertia the left side is the positive index of $B_t(f)=\sum_im_i(x_i-t)|f(x_i)|^2$ on $\Pi_r$.
+Write $B_t(f)=v^*\Lambda_j(t)v-T_t(f)$ with $v=(f(x_i))_{i\le j}$ and $T_t$ positive definite.
+Splitting $\Pi_r=U\oplus\ker E$ orthogonally for $T_t$, with $E$ the evaluation at the first $j$ nodes, shows that the minimum in~\eqref{s:eq:C} is attained on $U$ and that $B_t$ is the orthogonal sum of $\Lambda_j(t)-C_j(t)$ on $U\cong\C^j$ and $-T_t$ on $\ker E$.
+This proves~\eqref{s:eq:inertia}, and shows that $\Lambda_j(t)-C_j(t)$ is singular exactly at the zeros of $p$ in $(x_{j+1},x_j]$.
+
+(5) Let $u=|t-x_j|<\Gamma$.
+Since $x_j-x_k\ge\Gamma$ for $k>j$, comparison of the minima gives
+\begin{equation}\label{s:eq:compare}
+(1-u/\Gamma)\,C\le C_j(t)\le(1+u/\Gamma)\,C ,\qquad
+(1-u/\Gamma)\,\Lambda_I\le\operatorname{diag}_{i<j}m_i(x_i-t)\le(1+u/\Gamma)\,\Lambda_I .
+\end{equation}
+At $t=x_j+\eta\Gamma/4$, using~\eqref{s:eq:inertia} for $j-1$ and the value $f(x_j)=0$ in the minimization, $C_{j-1}(t)\le(1+\eta/4)(1-\eta)\Lambda_I$, so $\Lambda_{j-1}(t)-C_{j-1}(t)\ge(\eta/2)\Lambda_I$ and $y_{j-1}>x_j+\eta\Gamma/4$.
+For $t=x_j-u$, $0<u\le\eta\Gamma/4$, write $M(t)=\Lambda_j(t)-C_j(t)$.
+Its block $M_{II}\ge(\eta/2)\Lambda_I$, so by Haynsworth's inertia additivity $\operatorname{ind}_+M=(j-1)+\operatorname{ind}_+s(t)$ with the Schur complement
+\[
+s(t)=m_ju-\mathcal E(t),\qquad
+\mathcal E(t)=C_j(t)_{jj}+C_j(t)_{jI}\bigl(\operatorname{diag}_{i<j}m_i(x_i-t)-C_j(t)_{II}\bigr)^{-1}C_j(t)_{Ij}.
+\]
+Scaling the coordinates by $\Lambda_I^{-1/2}$ and $C_{jj}^{-1/2}$, the scaled $C$ is positive semidefinite with norm at most $2$ and $\tilde C_{II}\le(1-\eta)I$, and~\eqref{s:eq:compare} gives
+\begin{equation}\label{s:eq:Eperturb}
+\mathcal E(t)=\mathcal E+O_\eta\bigl((u/\Gamma)\,C_{jj}\bigr),\qquad\mathcal E=\mathcal E(x_j).
+\end{equation}
+With $A=\tilde C_{II}$ and $b=\tilde C_{Ij}$, positivity gives $b^*A^+b\le1$, and $(1-\lambda)^{-1}\le(1-\eta)/(\eta\lambda)$ on $(0,1-\eta]$ gives
+\begin{equation}\label{s:eq:Esize}
+C_{jj}\le\mathcal E\le C_{jj}/\eta .
+\end{equation}
+At $u_1=2C_{jj}/(\eta m_j)=o(\Gamma)$ we get $s(x_j-u_1)>0$, so $y_j>x_j-u_1$, and $y_{j+1}<x_{j+1}\le x_j-\Gamma$.
+At $y_j$ the matrix $M$ is singular while $M_{II}$ is not, so $s(y_j)=0$, that is $m_j(x_j-y_j)=\mathcal E(1+o(1))$.
+If $C_{II}\le o(1)\Lambda_I$, then $|b|^2\le\|A\|=o(1)$ and $\mathcal E=C_{jj}(1+o(1))$.
+\end{proof}
+
+\subsection{Power and logarithmic grids}\label{su:Tstatement}
+
+Let $p>0$ and let $g_i$ be one of the two profiles
+\begin{equation}\label{s:eq:profiles}
+\begin{array}{c|c|c|c}
+g_i&A_r&B_r&f(u)\\\hline
+i^{-p}&r^p&0&u^{-p}\\
+(\log(i+1))^{-p}&(\log r)^{p+1}/p&-(\log r)/p&-\log u
+\end{array}
+\end{equation}
+so that in the affine coordinate $A_rx+B_r$ the node with index $i=ur$ tends to $f(u)$.
+Take
+\[
+x_i=g_i\bigl(1+\alpha i^{-\sigma}+o(i^{-\sigma})\bigr)\ \text{positive and strictly decreasing},\qquad \sigma>1,\ \alpha\in\R,
+\]
+and $w_i>0$ with $\log w_i=-\beta i+o(i)$ for some $\beta>0$.
+Let the shift $n\ge0$ be fixed, and keep the notation of Subsection~\ref{su:positive}.
+The equilibrium problem is posed on the class $\mathcal A$ of measurable $\rho$ on $(0,\infty)$ with $0\le\rho\le1$, $\int\rho=1$ and $\int u\rho(u)\,du<\infty$:
+\begin{equation}\label{s:eq:J}
+\mathcal J(\rho)=\iint\log|f(u)-f(v)|\,\rho(u)\rho(v)\,du\,dv-\beta\int u\rho(u)\,du ,
+\end{equation}
+which converges absolutely by Lemma~\ref{s:le:fint}.
+
+\begin{theorem}[The transition]\label{th:T}
+The functional $\mathcal J$ has a unique maximizer $\rho$ in $\mathcal A$, up to null sets.
+Put
+\[
+H(u)=2\int\log|f(u)-f(v)|\,\rho(v)\,dv-\beta u,
+\]
+\[
+a=\sup\{s:\rho=1\text{ a.e. on }(0,s)\},\qquad \ell=H(a).
+\]
+Then $0<a<1$, the potential $H$ is continuous, and $H>\ell$ on $(0,a)$.
+\begin{enumerate}
+\item Let $j/r\to u\in(0,a)$.
+For a sufficiently small constant $c>0$, eventually exactly one reciprocal pole lies within $c$ times the smaller gap adjacent to $x_j$.
+It is $y_j$, and
+\begin{equation}\label{eq:T3}
+x_j-y_j\sim\frac{C_j(x_j)_{jj}}{m_j},\qquad
+\frac1r\log\bigl(A_r(x_j-y_j)\bigr)\longrightarrow\ell-H(u)<0 .
+\end{equation}
+\item For each $\epsilon>0$ there is $\kappa>0$ with $A_r(x_j-y_j)\le e^{-\kappa r}$ for all $j\le(a-\epsilon)r$ and all large $r$.
+\item If $j/r\to u\in(a,1]$, then $\liminf A_r(x_j-y_j)>0$.
+\item Fix $\epsilon_0>0$, and call the slot $j$ passed if some reciprocal pole $y$ satisfies
+\begin{equation}\label{eq:T5}
+\bigl|j^\sigma(y/g_j-1)-\alpha\bigr|<\epsilon_0 .
+\end{equation}
+There is $J_0$ such that for every $v<a$ all slots $J_0\le j\le vr$ pass when $r$ is large.
+For every $a<v\le1$, at least $\bigl(v-\int_0^v\rho-o(1)\bigr)r$ of the first $\lfloor vr\rfloor$ slots fail.
+The largest $e$ such that all slots $J_0\le j\le e$ pass satisfies $e/r\to a$.
+\end{enumerate}
+\end{theorem}
+
+The ordered poles recover the coefficient $\alpha$ on the first side, and their scaled error stays of the order of the profile on the other.
+Part~(4) is a one-sided count that accepts any pole, at a precision finer than the spacing, and individual decisions beyond $a$ are made by Proposition~\ref{s:pr:positive}(4).
+Constrained equilibrium measures go back to Dragnev and Saff~\cite{DragnevSaff}.
+Baik, Kriecherbauer, McLaughlin and Miller proved exponential confinement of zeros in saturated regions for finite discrete weights~\cite[Corollary~2.4]{BKMM}, and Van Assche and Van Baelen found the zero distribution on positive geometric lattices~\cite{VanAsscheVanBaelen}.
+Our grids are infinite and their fields are singular at both ends, so we give a direct proof.
+The new points are the use of the cost $C_j(x_j)_{jj}$ of the omitted tail for one pole, the exact exponential rate for that pole, and the count of misses that accepts any pole.
+
+Growing shifts enter on two scales: put $s_r=r$ for the power profile and $s_r=r\log r$ for the logarithmic profile.
+
+\begin{proposition}\label{s:pr:shift}
+Keep the hypotheses of Theorem~\ref{th:T}, except that the shift $n=n_r$ may depend on $r$.
+\begin{enumerate}
+\item If $n/s_r\to\gamma\in[0,\infty)$, then Theorem~\ref{th:T} holds after the field $\beta u$ is replaced by $\beta u+p\gamma\log u$ in $\mathcal J$ and in $H$.
+\item If $n/s_r\to\infty$, then for $j/r\to u\in(0,1)$ the equivalent $x_j-y_j\sim C_j(x_j)_{jj}/m_j$ holds, with exactly one reciprocal pole within a small fixed fraction of the adjacent gaps, and
+\begin{equation}\label{eq:T14}
+\log\bigl(A_r(x_j-y_j)\bigr)=n\log\frac{x_{r+1}}{x_j}+O(r)\ \sim\ p\,\frac{nr}{s_r}\,\log u .
+\end{equation}
+For each $\epsilon>0$ the error $A_r(x_j-y_j)$ is smaller than every power of $r$, uniformly for $j\le(1-\epsilon)r$.
+For the test~\eqref{eq:T5} the end $e$ of the initial run of passes satisfies $e/r\to1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}\label{s:re:sigma}
+The hypothesis $\sigma>1$ is used only through the spacing estimate~\eqref{s:eq:spacing} and the disjointness of the test intervals in part~(4).
+If $\sigma>0$ and $x_i-x_{i+1}\sim g_i-g_{i+1}$, parts~(1)--(3) of Theorem~\ref{th:T} and Proposition~\ref{s:pr:shift} hold with the same proofs, since the scaled perturbation is $O(r^{-\sigma}(1+\log r))$ on compact sets.
+The gap hypothesis holds for $x_i=g_i(1+\alpha i^{-\sigma})$ with any $\sigma>0$ once $i$ is large.
+\end{remark}
+
+\subsection{The equilibrium problem}\label{su:equilibrium}
+
+Put $z_i=A_rx_i+B_r$ and $u_i=i/r$. The $z_i$ decrease strictly in $i$.
+
+\begin{lemma}\label{s:le:grid}
+With constants independent of $r\ge2$ and $i\ge1$:
+(1) on compact subintervals of $(0,\infty)$, uniformly,
+\begin{equation}\label{s:eq:compact}
+z_i=f(u_i)+o(1);
+\end{equation}
+(2) for every $K$ there is $c_K>0$ with, for large $r$ and $1\le i<k\le Kr+1$,
+\begin{equation}\label{s:eq:spacing}
+z_i-z_k\ge c_K(k-i)/r ;
+\end{equation}
+(3)
+\begin{equation}\label{s:eq:T7}
+\log(1+|z_i|)\le C(1+|\log u_i|),\qquad \log m_i=-\beta i+o(i);
+\end{equation}
+(4) $|z_i|\le Cr^{p+1}$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Write $x_i=g_i(1+\varepsilon_i)$.
+(1) For the power profile $A_rg_i=u_i^{-p}$, and for the logarithmic profile $\log(i+1)=\log r+\log u_i+o(1)$ gives $A_rg_i+B_r=-\log u_i+o(1)$. The perturbation is $o(1)$ on compact sets.
+(2) The mean value theorem gives $g_i-g_{i+1}\ge cg_i/(i\log(i+1))$, while the perturbation changes the gap by $O(g_ii^{-\sigma})=o(g_i-g_{i+1})$ since $\sigma>1$. Scaling by $A_r$ gives $A_r(x_i-x_{i+1})\ge c_K/r$ for $i\le Kr+1$.
+(3) For the power profile $0<z_i\le C(r/i)^p$.
+For the logarithmic profile and $i\le r$ the mean value theorem gives $|z_i|\le C(1+\log(r/i))^{p+1}$, and for $i>r$, $-z_i\le\log(i+1)-\log r+o(1)$.
+Also $n\log x_i=O(\log i)$.
+(4) $B_r\le z_i\le z_1$.
+\end{proof}
+
+\begin{lemma}\label{s:le:fint}
+For both profiles and all $u,v>0$,
+\begin{equation}\label{s:eq:flower}
+|f(u)-f(v)|\ge c\,\frac{|u-v|}{(1+u+v)^{p+1}},\qquad
+\log(1+|f(u)|)\le C(1+|\log u|),
+\end{equation}
+and $|f(u)-f(v)|\ge c|u-v|$ for $u,v\le1$.
+Consequently, for every $K$, the integrals $\iint|\log|f(u)-f(v)||\rho(u)\rho'(v)\,du\,dv$ are bounded uniformly over measurable $\rho,\rho'$ with values in $[0,1]$, mass at most one and first moment at most $K$.
+Also $\sup_u\int_{|v-u|<\eta}|\log|f(u)-f(v)||\,dv\to0$ as $\eta\to0$, uniformly for $u$ in a compact subset of $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+The mean value theorem gives~\eqref{s:eq:flower}, hence $\log^-|f(u)-f(v)|\le C+\log^+(1/|u-v|)+(p+1)(u+v)$ and $\log^+|f(u)-f(v)|\le C(2+|\log u|+|\log v|)$.
+Since $\rho'\le1$, $\int\log^+(1/|u-v|)\rho'(v)\,dv\le2$, and $|\log u|$ is integrable against $\rho$.
+\end{proof}
+
+For an $r$-element set $S$ of positive integers put
+\[
+W(S)=\prod_{i\in S}m_i\prod_{\substack{i<k\\ i,k\in S}}|z_i-z_k|^2,\qquad
+\nu_S=\frac1r\sum_{i\in S}\delta_{u_i}.
+\]
+A maximizing set maximizes $W$ among $r$-element sets, possibly avoiding a given index $\phi$.
+
+\begin{lemma}\label{s:le:T8}
+There are $C,c>0$ such that for large $r$ and all $r$-element sets $S$,
+\begin{equation}\label{s:eq:T8}
+\log W(S)\le Cr^2-c\sum_{i\in S}i ,
+\end{equation}
+while $\log W(\{r+1,\dots,2r\})\ge-Cr^2$.
+So maximizing sets exist, also avoiding one index, and every $S$ with $\log W(S)\ge\max\log W-Cr^2$ has $\sum_{i\in S}i\le K_0r^2$.
+\end{lemma}
+
+\begin{proof}
+Using $\log|z_i-z_k|\le\log(1+|z_i|)+\log(1+|z_k|)$ and~\eqref{s:eq:T7}, the indices $i\le r$ contribute $O(r^2)$ since $\sum_{i\le r}\log(r/i)\le r$, and for $i>r$ the inequality $\log x\le\delta x+\log(1/\delta)$ gives at most $\frac\beta4i+Cr$ per index, against $\log m_i\le-\frac34\beta i+C$.
+The lower bound follows from~\eqref{s:eq:spacing} and Stirling's formula.
+\end{proof}
+
+\begin{lemma}\label{s:le:limit}
+\leavevmode
+\begin{enumerate}
+\item Let $S_r$ be $r$-element sets with $\sum_{i\in S_r}i\le Kr^2$.
+Then every subsequence has a further subsequence along which $\nu_{S_r}$ converges weakly to a measure $\nu=\rho_\nu(u)\,du$ with $\rho_\nu\in\mathcal A$.
+Along it
+\[
+\limsup\frac1{r^2}\log W(S_r)\le\mathcal J(\rho_\nu).
+\]
+\item Let $\rho\in\mathcal A$ vanish outside a compact subinterval of $(0,\infty)$, and let $\phi_r$ be any indices.
+There are $r$-element sets $S_r\not\ni\phi_r$ with $\nu_{S_r}\to\rho\,du$ weakly and $r^{-2}\log W(S_r)\to\mathcal J(\rho)$.
+\item For every $\rho\in\mathcal A$ with $\mathcal J(\rho)>-\infty$ and every $\epsilon>0$ there is $\tilde\rho\in\mathcal A$ vanishing outside a compact subinterval of $(0,\infty)$ with $\mathcal J(\tilde\rho)>\mathcal J(\rho)-\epsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The measures are tight, and $\nu_{S_r}(I)\le|I|+1/r$ for intervals, so every weak limit has a density at most one and first moment at most $K$.
+The weight term is $-\beta\int u\,d\nu_{S_r}+o(1)$ and is upper semicontinuous.
+For the interaction, the pairs with $u_i$ or $u_k$ outside $[\delta,K']$ contribute at most $\eta(\delta,K')+o(1)$ with $\eta\to0$ as $\delta\to0$, $K'\to\infty$, by~\eqref{s:eq:T7}.
+On $[\delta,K']^2$ replace $\log|\cdot|$ by $\max(\log|\cdot|,-M)$, use~\eqref{s:eq:compact} and weak convergence of $\nu_{S_r}\otimes\nu_{S_r}$ off the diagonal (the limit has no atoms), and let $M\to\infty$, $\delta\to0$, $K'\to\infty$ with Lemma~\ref{s:le:fint}.
+
+(2) Let $\rho$ vanish outside $[\delta,K]$, define the quantiles $q_k$ by $\int_0^{q_k}\rho=(k-\frac12)/r$, put $i_k=\lceil rq_k\rceil$ and shift the indices from $\phi_r$ on by one if needed.
+Then $|u_{i_k}-q_k|\le2/r$, and by part~(1) only the lower bound is needed.
+Pairs with $|q_k-q_l|\ge\eta$ converge to the corresponding part of the integral, and pairs with $|q_k-q_l|<\eta$ contribute at least $-C\eta(1+|\log\eta|)-o(1)$ by~\eqref{s:eq:spacing}, while the continuum counterpart is small by Lemma~\ref{s:le:fint}.
+
+(3) Restrict $\rho$ to $[\delta,K]$, of mass $b_0$, and dilate by $b_0$. The kernel changes by at most $O(|\log b_0|)$, and dominated convergence applies as $b_0\to1$.
+\end{proof}
+
+\begin{lemma}\label{s:le:concave}
+Let $\sigma=\rho_1-\rho_0$ with $\rho_0,\rho_1\in\mathcal A$ and $\sigma\ne0$ on a set of positive measure.
+Then
+\[
+I(\sigma)=\iint\log|f(u)-f(v)|\,\sigma(u)\sigma(v)\,du\,dv<0 .
+\]
+Consequently $\mathcal J$ is strictly concave on $\mathcal A$.
+\end{lemma}
+
+\begin{proof}
+Transport $\sigma\,du$ by $u\mapsto f(u)$ to a signed measure $\tau\ne0$ of mass zero on $\R$, and then by the Cayley map $s\mapsto(s-i)/(s+i)$ to a measure $\hat\tau$ on the circle.
+Since $\log|s-t|=\log|\zeta(s)-\zeta(t)|-\log2+\log|s+i|+\log|t+i|$ and $\tau$ has mass zero, $I(\sigma)$ is the energy of $\hat\tau$.
+For $s<1$, $\iint\log|1-se^{i(\theta-\varphi)}|\,d\hat\tau\,d\hat\tau=-\sum_{k\ge1}s^k|c_k|^2/k$ with the Fourier coefficients $c_k$ of $\hat\tau$, and dominated convergence as $s\uparrow1$ gives $I(\sigma)=-\sum_k|c_k|^2/k<0$.
+Strict concavity follows from $E(\rho_t)=(1-t)E(\rho_0)+tE(\rho_1)-t(1-t)I(\sigma)$ for the double integral $E$.
+\end{proof}
+
+\begin{proposition}\label{s:pr:equilibrium}
+The functional $\mathcal J$ has a unique maximizer $\rho\in\mathcal A$.
+Moreover
+\begin{equation}\label{s:eq:T9}
+\frac1{r^2}\max_S\log W(S)\to\mathcal J(\rho),
+\end{equation}
+and for any $r$-element sets $S_r$ with $\log W(S_r)\ge\max\log W-o(r^2)$, possibly all avoiding given indices $\phi_r$, the measures $\nu_{S_r}$ converge weakly to $\rho\,du$.
+The same holds for the maximum over sets avoiding $\phi_r$.
+For each weak neighborhood $\mathcal N$ of $\rho\,du$ and each $K$ there is $c_1>0$ such that, for large $r$, every $S$ with $\nu_S\notin\mathcal N$ and $\sum_{i\in S}i\le Kr^2$ satisfies $\log W(S)\le r^2(\mathcal J(\rho)-c_1)$.
+\end{proposition}
+
+\begin{proof}
+The supremum $\mathcal J^*$ is finite, and by Lemma~\ref{s:le:limit}(2),(3) $\liminf r^{-2}\max\log W\ge\mathcal J^*$, also avoiding $\phi_r$.
+For (near) maximizing sets Lemma~\ref{s:le:T8} bounds $\sum i$, and Lemma~\ref{s:le:limit}(1) gives subsequential limits $\rho_\nu$ with $\mathcal J(\rho_\nu)=\mathcal J^*$.
+Lemma~\ref{s:le:concave} gives uniqueness, hence convergence and~\eqref{s:eq:T9}.
+The last claim follows by the same compactness, since the complement of $\mathcal N$ is closed.
+\end{proof}
+
+\begin{lemma}\label{s:le:potential}
+The potential $H$ of Theorem~\ref{th:T} is continuous on $(0,\infty)$, tends to $+\infty$ at $0$ and to $-\infty$ at $\infty$.
+Let $\mathcal S$ and $\mathcal S'$ be the closed supports in $(0,\infty)$ of the measures $\rho\,du$ and $(1-\rho)\,du$.
+Then
+\begin{equation}\label{s:eq:T10}
+H\ge\ell\ \text{on }\mathcal S,\qquad H\le\ell\ \text{on }\mathcal S'.
+\end{equation}
+Moreover $0<a<1$, $\rho$ vanishes outside a bounded set, $H(a)=\ell$, $H$ is strictly convex on $(0,a)$, and $H>\ell$ on $(0,a)$.
+\end{lemma}
+
+\begin{proof}
+Continuity follows from Lemma~\ref{s:le:fint}.
+As $u\to0$, $f(u)\to+\infty$ and $H\to+\infty$, the negative part of the kernel staying integrable, and as $u\to\infty$ the term $-\beta u$ dominates.
+For bounded sets $A\subset\{\rho>\epsilon\}$ and $B\subset\{\rho<1-\epsilon\}$ of positive measure, the perturbation $\rho+t(\mathbf 1_B/|B|-\mathbf 1_A/|A|)$ shows that the mean of $H$ over $B$ is at most its mean over $A$.
+With continuity this gives $H(u)\ge H(w)$ for $u\in\mathcal S$, $w\in\mathcal S'$, and since $\mathcal S\cup\mathcal S'=(0,\infty)$ is connected the two sets meet, which gives~\eqref{s:eq:T10} with a common value.
+The behavior at $0$ and $\infty$ gives $a>0$ and bounded support, and $a\in\mathcal S\cap\mathcal S'$ gives $H(a)=\ell$.
+
+For $H''>0$ at $u_0\in(0,a)$ put $c_*=(1+p)^{1/p}$ or $e$, $L=\max(a,c_*u_0)$, and write $H=2\Phi_L+2\Psi_L-\beta u$ with $\Phi_L(u)=\int_0^L\log|f(u)-f(v)|\,dv$ and $\Psi_L$ the integral against $\rho-\mathbf 1_{(0,L)}$.
+For $v>u$ the second derivative $k(u,v)$ of the kernel in $u$ is $-p((1+p)\omega-1)/(u^2(\omega-1)^2)$ with $\omega=(u/v)^p$, or $-(\log(u/v)+1)/(u\log(u/v))^2$, which is negative for $v<c_*u$ and positive for $v>c_*u$.
+Since $\rho-\mathbf 1_{(0,L)}$ vanishes on $(0,a)$, is nonpositive on $(a,L)$ and nonnegative beyond $L$, $\Psi_L''(u_0)\ge0$.
+The substitution $v=us$ gives $\Phi_L'(u)=\mathrm{PV}\int_0^{L/u}\psi(s)\,ds$ with $\psi(s)=ps^p/(1-s^p)$ or $-1/\log s$, so $\Phi_L''(u_0)=-L\psi(L/u_0)/u_0^2>0$.
+Strict convexity and $H\ge\ell$ on $(0,a]$ with $H(a)=\ell$ give $H>\ell$ on $(0,a)$.
+If $a\ge1$ then $\rho=\mathbf 1_{(0,1)}$ and $H'(u)=2\,\mathrm{PV}\int_0^{1/u}\psi-\beta\to+\infty$ as $u\uparrow1$, since $\psi(s)=(1-s)^{-1}+O(1)$, so $H<\ell$ just left of $1$, a contradiction.
+\end{proof}
+
+\subsection{Exchange estimates}\label{su:exchange}
+
+For an $r$-element set $S$ and an index $i$ put
+\[
+H_S(i)=\frac1r\Bigl(\log m_i+2\sum_{k\in S,\ k\ne i}\log|z_i-z_k|\Bigr).
+\]
+If $i\in S$ and $k\notin S$, then
+\begin{equation}\label{s:eq:exchange}
+\log\frac{W(S\setminus\{i\}\cup\{k\})}{W(S)}=r\bigl(H_S(k)-H_S(i)\bigr)-2\log|z_k-z_i| .
+\end{equation}
+
+\begin{lemma}\label{s:le:exchange}
+Let $S=S_r$ be maximizing sets, or maximizing sets avoiding indices $\phi_r$.
+\begin{enumerate}
+\item Uniformly for $u_i$ in a compact subset of $(0,\infty)$, whether or not $i\in S$, $H_S(i)=H(u_i)+o(1)$.
+\item For every $M$ there is $\delta>0$ with $H_S(i)\ge M$ whenever $u_i\le\delta$, for all large $r$.
+\item $H_S(i)\le C-cu_i$ for all $i$ with $u_i\ge1$.
+\item Uniformly, $H_S(i)\ge\ell-o(1)$ for $i\in S$, and $H_S(k)\le\ell+o(1)$ for $k\notin S$ with $k\ne\phi_r$.
+There is $K_1$ with $S\subset[1,K_1r]$.
+\item For each $\epsilon>0$ and large $r$, every index $i\le(a-\epsilon)r$ other than $\phi_r$ lies in $S$.
+\item If $u_i$ lies in a compact subset of $(0,\infty)$ and $k\ne i$, then $|\log|z_i-z_k||=O(\log r)$ uniformly.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(6) follows from~\eqref{s:eq:spacing}, \eqref{s:eq:compact} and Lemma~\ref{s:le:grid}(4).
+(1) repeats the truncation of Lemma~\ref{s:le:limit}(1) for one row, with $\nu_S\to\rho\,du$ from Proposition~\ref{s:pr:equilibrium} and Lemma~\ref{s:le:fint} near the diagonal.
+(2) At least $(a/4-o(1))r$ indices of $S$ lie in $[a/4,a/2]$ and are at distance at least $f(\delta)-f(a/4)-o(1)$ from $z_i$, while the negative parts of the other terms are bounded by~\eqref{s:eq:spacing}. And $f(0+)=+\infty$.
+(3) follows from~\eqref{s:eq:T7} and $\sum_{k\in S}k\le K_0r^2$.
+(4) There are $i_r\in S$ and $k_r\notin S$, $k_r\ne\phi_r$, with $u_{i_r},u_{k_r}\to a$, because $\rho=1$ on $(0,a)$ and $\int_a^{a+\epsilon}\rho<\epsilon$.
+Maximality and~\eqref{s:eq:exchange} compare every $i\in S$ with $k_r$ and every available $k\notin S$ with $i_r$, with errors $O(\log r/r)$ by (6), and (1) gives $H_S(k_r),H_S(i_r)\to\ell$.
+With (3) this bounds $S$.
+(5) $\inf_{(0,a-\epsilon]}H=\ell+2\kappa$ with $\kappa>0$, so (1), (2) and (4) exclude every available $k\le(a-\epsilon)r$ from the complement of $S$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:T}}\label{su:Tproof}
+
+The statements about $\rho$, $H$ and $a$ are Proposition~\ref{s:pr:equilibrium} and Lemma~\ref{s:le:potential}.
+The zeros of $p$ and the quotient $C_j(t)/m_j$ do not change when all masses are multiplied by one constant, and Lagrange cardinal polynomials are unchanged by the affine change from $x$ to $z$.
+
+\emph{Upper bound for the cost.}
+Let $S$ be maximizing and $i\le j\le(a-\epsilon)r$, so $[1,(a-\epsilon)r]\subset S$ by Lemma~\ref{s:le:exchange}(5).
+Inserting the Lagrange polynomial $l_i$ on the nodes of $S$ in~\eqref{s:eq:C} and using
+\begin{equation}\label{s:eq:T12}
+\frac{m_k}{m_i}|l_i(x_k)|^2=\frac{W(S\setminus\{i\}\cup\{k\})}{W(S)}=\frac{\exp\{r(H_S(k)-H_S(i))\}}{|z_k-z_i|^2}
+\end{equation}
+for $k\notin S$, with $z_i-z_k\ge c/r$, $z_j-z_k\le Cr^{p+1}$, Lemma~\ref{s:le:exchange}(4) for $u_k\le K$ and (3) for $u_k>K$, gives
+\begin{equation}\label{s:eq:costupper}
+\frac{A_rC_j(x_j)_{ii}}{m_i}\le\exp\bigl\{r\bigl(\ell-H_S(i)+o(1)\bigr)\bigr\}\le e^{-\kappa r/2},
+\end{equation}
+uniformly for $i\le j\le(a-\epsilon)r$, with $\kappa$ from the proof of Lemma~\ref{s:le:exchange}(5).
+
+\emph{Isolation.}
+By~\eqref{s:eq:spacing}, $\operatorname{tr}(\Lambda_I^{-1/2}C_{II}\Lambda_I^{-1/2})\le r^2c^{-1}e^{-\kappa r/2}\to0$, so $C_{II}\le o(1)\Lambda_I$, and $C_{jj}/m_j=o(\Gamma)$ since $A_r\Gamma\ge c/r$.
+Proposition~\ref{s:pr:positive}(5) gives the unique pole $y_j$ near $x_j$ with $x_j-y_j=(C_{jj}/m_j)(1+o(1))$.
+With~\eqref{s:eq:costupper} and Lemma~\ref{s:le:exchange}(1) this proves part~(2) and the upper bound $\limsup r^{-1}\log(A_r(x_j-y_j))\le\ell-H(u)$ in part~(1).
+
+\emph{Lower bound for the cost.}
+Let $j/r\to u\in(0,a)$ and let $S'$ be maximizing among sets avoiding $j$.
+Interpolating the minimizer $f$ of $C_j(x_j)_{jj}$ on the nodes of $S'$, with cardinal polynomials $l'_k$, gives $1=\sum_{k\in S',k>j}f(x_k)l'_k(x_j)$, and Cauchy--Schwarz gives
+\[
+1\le\frac{A_rC_j(x_j)_{jj}}{m_j}\sum_{k\in S',\ k>j}\frac{m_j|l'_k(x_j)|^2}{m_k(z_j-z_k)} .
+\]
+By~\eqref{s:eq:exchange} for $S'$ and Lemma~\ref{s:le:exchange}(1),(4),(6), each term is at most $r\exp\{r(H(u)-\ell+o(1))\}$, which proves~\eqref{eq:T3}.
+
+\emph{A determinantal ensemble.}
+Let $\varphi_0,\dots,\varphi_{r-1}$ be the orthonormal polynomials of $\ell^2(m)$ and $\Phi_{ib}=\sqrt{m_i}\varphi_b(x_i)$, a matrix with orthonormal columns.
+For an $r$-element set $S$, $(\det\Phi_S)^2=c_rW(S)$, so by the Cauchy--Binet formula $\mathbb P(S)=W(S)/Z_r$ is a probability measure, and multiplying row $i$ by $\sqrt{1+t}$ gives
+\begin{equation}\label{s:eq:occupation}
+\mathbb P(i\in S)=K_{ii}=\langle P_re_i,e_i\rangle,\qquad \sum_iK_{ii}=r ,
+\end{equation}
+where $e_i=\mathbf 1_{\{x_i\}}/\sqrt{m_i}$.
+
+\begin{lemma}\label{s:le:ensemble}
+For every bounded continuous function $\psi$ on $[0,\infty)$, $\mathbb E\int\psi\,d\nu_S\to\int\psi\rho\,du$.
+Consequently, for every bounded continuous function $\chi$ on $\R$,
+\[
+\frac1r\sum_iK_{ii}\chi(z_i)\to\int\chi(f(u))\rho(u)\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+The sets with $\sum i\le Kr^2$ number $e^{O(r\log r)}$, and by Proposition~\ref{s:pr:equilibrium} and $Z_r\ge\max W$ those with $\nu_S\notin\mathcal N$ have probability at most $e^{O(r\log r)-c_1r^2+o(r^2)}$.
+By~\eqref{s:eq:T8} the sets with $\sum i>Kr^2$ have total weight $o(Z_r)$ for large $K$.
+So $\nu_S\to\rho\,du$ in probability, and $\mathbb E\nu_S=\frac1r\sum_iK_{ii}\delta_{u_i}$ with~\eqref{s:eq:compact} gives the second claim.
+\end{proof}
+
+\begin{lemma}\label{s:le:roots}
+The measures $\mu_r=\frac1r\sum_{a=1}^r\delta_{A_ry_a+B_r}$ converge weakly to the image of $\rho(u)\,du$ under $f$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be multiplication by $z=A_rx+B_r$ and $B=P_rZP_r$ on $\Pi_r$, with eigenvalues $A_ry_a+B_r$.
+For nonreal $\zeta$, the block inversion formula shows that $G=P_r(Z-\zeta)^{-1}P_r$ differs from $(B-\zeta)^{-1}$ by an operator of rank at most one and norm at most $2/|\Im\zeta|$, since $Q_rZP_r$ has rank one.
+So the normalized traces differ by at most $2/(r|\Im\zeta|)$, and $\frac1r\operatorname{tr}G=\frac1r\sum_iK_{ii}/(z_i-\zeta)$ converges by Lemma~\ref{s:le:ensemble}.
+Vague limits of $\mu_r$ therefore have the Stieltjes transform of $f_*(\rho\,du)$, which has mass one.
+\end{proof}
+
+\emph{Part~(3).}
+Let $j/r\to u\in(a,1]$ and choose $v>u$ with $\int_0^v\rho<u$, possible since $\rho<1$ on a set of positive measure in $(a,u)$.
+By Lemma~\ref{s:le:roots}, fewer than $j$ points $A_ry_a+B_r$ exceed $f(v)$, so $A_ry_j+B_r\le f(v)<f(u)=\lim z_j$.
+
+\emph{Part~(4).}
+The test asks for a pole in $\mathcal I_j=(g_j(1+(\alpha-\epsilon_0)j^{-\sigma}),g_j(1+(\alpha+\epsilon_0)j^{-\sigma}))$, of length $o(g_j-g_{j+1})$ since $\sigma>1$.
+So for $j\ge J_0$ these intervals are disjoint with decreasing endpoints, and $|j^\sigma(x_j/g_j-1)-\alpha|<\epsilon_0/2$.
+For $J_0\le j\le vr$ with $v<a$, part~(2) gives $j^\sigma(x_j-y_j)/g_j\le Cr^\sigma e^{-\kappa r}\to0$, so $y_j\in\mathcal I_j$.
+For $a<v<v'$, the passing slots $J_0\le j\le vr$ are at most the number of points $A_ry_a+B_r$ above $f(v')$, which is $(\int_0^{v'}\rho+o(1))r$ by Lemma~\ref{s:le:roots}. Let $v'\downarrow v$.
+These two facts give $e/r\to a$.
+\qed
+
+\subsection{Proof of Proposition~\ref{s:pr:shift}}\label{su:shiftproof}
+
+Use the masses $\tilde m_i=w_i(x_i/g_r)^n$, which differ from $m_i$ by a constant factor.
+
+(1) For $i/r\to u>0$, $\frac nr\log(x_i/g_r)\to-p\gamma\log u$, so $r^{-1}\log\tilde m_i\to-(\beta u+p\gamma\log u)$ locally uniformly.
+For $i\ge r$ the added term is at most $o(1)$, and for $i\le r$ it lies between $-o(1)$ and $C(1+\log^2(r/i))$ (for the logarithmic profile and $i<\sqrt r$ the crude bound $C\log r\log\log r$ suffices).
+Since $\sum_{i\le r}\log^2(r/i)=O(r)$, \eqref{s:eq:T8} and Lemmas~\ref{s:le:limit} and~\ref{s:le:exchange} persist.
+The added term $-p\gamma\log u$ in $H$ is convex, tends to $+\infty$ at $0$ and is smooth near $1$, so Lemma~\ref{s:le:potential} and the rest of the proof go through.
+
+(2) Let $n/s_r\to\infty$ and use the Lagrange polynomials $L_i$ on $x_1,\dots,x_r$.
+By~\eqref{s:eq:spacing}, $\prod_{l\ne i}|z_i-z_l|\ge e^{-Cr}$, and with~\eqref{s:eq:T7}, $|L_i(x_k)|\le e^{Cr}(1+|z_k|)^r$ for $k>r$.
+Inserting $L_i$ in~\eqref{s:eq:C} gives
+\begin{equation}\label{s:eq:shiftupper}
+\frac{A_rC_j(x_j)_{ii}}{m_i}\le e^{Cr}\Bigl(\frac{x_{r+1}}{x_i}\Bigr)^n\qquad(i\le j\le r).
+\end{equation}
+For $i\le(1-\epsilon)r$, $(x_{r+1}/x_i)^n\le\exp(-c_\epsilon nr/s_r)$, which beats $e^{Cr}$ and every power of $r$, and Proposition~\ref{s:pr:positive}(5) applies as before.
+For the reverse bound at $j/r\to u\in(0,1)$, interpolation on $\{1,\dots,r+1\}\setminus\{j\}$ as in the lower bound for the cost gives $A_rC_j(x_j)_{jj}/m_j\ge e^{-Cr}(x_{r+1}/x_j)^n$.
+This gives~\eqref{eq:T14}, since $n\log(x_{r+1}/x_j)=np(\log u+o(1))$ or $np(\log u+o(1))/\log r$, and $O(r)=o(nr/s_r)$.
+All slots $J_0\le j\le(1-\epsilon)r$ pass, and the disjointness of the intervals $\mathcal I_j$ gives $e\le r+J_0$.
+\qed

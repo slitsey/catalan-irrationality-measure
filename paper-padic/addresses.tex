@@ -1,0 +1,114 @@
+\section{Binary addresses}\label{se:addresses}
+
+The critical orbit of the spatial map returns at the times \(2^j\).
+This section shows that its closure is a binary adding machine at every prime, including odd primes, and measures how regular the address map is.
+
+\begin{theorem}\label{th:addresses}
+Let \(f\) be a branch and \(\mathsf H=\mathsf H_f\).
+There is a unique continuous map \(h_0:\mathbb Z_2\to K\) with \(h_0(m)=\mathsf H^m(0)\) for all integers \(m\ge0\).
+It satisfies
+\[
+ h_0(0)=0,\qquad h_0(2y)=q\,h_0(y),\qquad h_0(2y+1)=\mathsf H(q\,h_0(y)),\qquad h_0(y+1)=\mathsf H(h_0(y)),
+\]
+and it is a homeomorphism from \(\mathbb Z_2\) onto the closure of the critical orbit.
+So the closure of the critical orbit, with \(\mathsf H\), is conjugate to addition of \(1\) on \(\mathbb Z_2\).
+Moreover:
+\begin{enumerate}
+\item for \(j\ge1\), every cylinder \(h_0(y+2^j\mathbb Z_2)\) has diameter at most \(|\theta||q|^{j-1}\), and the cylinder of \(0\) has diameter at least \(|q|^j\);
+\item hence \(|h_0(y)-h_0(y')|\le|\theta/q|\,|y-y'|_2^{\,k\log_2p}\), and the exponent \(k\log_2p\) cannot be increased;
+\item for odd \(p\), every forward difference \(\Delta^nh_0(0)\), \(n\ge1\), is a unit, so \(m\mapsto\mathsf H^m(0)\) has no continuous extension to \(\Zp\);
+\item for \(p=2\), the Mahler coefficients \(c_n=\Delta^nh_0(0)\) satisfy \(|c_n|_2=O(n^{-k})\), and \(n^k|c_n|_2\) does not tend to zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(\mathbb D\) be the closed unit disc of \(K\), and put \(\mathsf P_0(z)=qz\), \(\mathsf P_1(z)=\mathsf H(qz)\).
+For \(|w|\le|q|\), \(|\mathsf H(w)-1|\le|q|^d\|f-1\|\le|x|/|C|=|\theta|\), so \(\mathsf P_0(\mathbb D)\subset q\mathcal O_K\) and \(\mathsf P_1(\mathbb D)\subset1+\theta\mathcal O_K\), two disjoint balls in \(\mathbb D\).
+The map \(\mathsf P_1\) is \(|\theta|\)-Lipschitz on \(\mathbb D\): \(|r(qz)^d-r(qw)^d|\le|q|^d|z-w|\) by Lemma~\ref{le:fold}(1), and \(f\) is \(1/|C|\)-Lipschitz.
+Both maps are \(|q|\)-Lipschitz on each of the two balls.
+On \(q\mathcal O_K\) this follows from \(|r(qz)^d-r(qw)^d|\le|q|^{2d-1}|z-w|\) and \(|\theta||q|^{d-1}\le|q|\).
+On \(1+\theta\mathcal O_K\) the fold is trivial, \(r(qz)=az\) by Lemma~\ref{le:fold}(2), and \(|z^d-w^d|\le|d||z-w|\) by the binomial bound for \(|z/w-1|\le|\theta|\), so \(\mathsf P_1\) is \(|\theta d|=|q|\)-Lipschitz there.
+
+For digits \(\epsilon_0,\ldots,\epsilon_{j-1}\), the set \(\mathsf P_{\epsilon_0}\circ\cdots\circ\mathsf P_{\epsilon_{j-1}}(\mathbb D)\) therefore has diameter at most \(|\theta||q|^{j-1}\): the innermost map costs at most \(|\theta|\), and each later map acts on points of one ball and costs \(|q|\).
+These sets are nested.
+For \(y=\sum_i\epsilon_i2^i\in\mathbb Z_2\) let \(h_0(y)\) be the point of the intersection.
+For an integer \(m\) the composition applied to \(0\) is unchanged by appending zero digits, since \(\mathsf P_0(0)=0\).
+The two digit relations hold by construction, and the bound on cylinders gives continuity and the upper bound in (1).
+
+The identity \(h_0(l+1)=\mathsf H(h_0(l))\) for integers \(l\ge0\) follows by induction.
+It holds for \(l=0\), and for \(l=2m\) it is the relation \(h_0(2m+1)=\mathsf H(qh_0(m))\).
+For \(l=2m+1\), by induction and by \eqref{eq:towerid} with \(j=1\),
+\[
+ \mathsf H(h_0(2m+1))=\mathsf H^2(qh_0(m))=q\,\mathsf H(h_0(m))=q\,h_0(m+1)=h_0(2m+2).
+\]
+So \(h_0(m)=\mathsf H^m(0)\), and by continuity \(h_0(y+1)=\mathsf H(h_0(y))\) on \(\mathbb Z_2\).
+Uniqueness follows from the density of the integers.
+In particular \(h_0(2^j)=q^j\), which gives the lower bound in (1).
+
+Suppose \(h_0(y)=h_0(y')\) with \(y\ne y'\).
+Applying \(\mathsf H\) gives \(h_0(y+n)=h_0(y'+n)\) for all \(n\ge0\), and by density \(h_0(t+y'-y)=h_0(t)\) for all \(t\).
+The periods of \(h_0\) form a nonzero closed subgroup of \(\mathbb Z_2\), so they contain \(2^j\mathbb Z_2\) for some \(j\).
+But \(h_0(2^j)=q^j\ne0=h_0(0)\).
+So \(h_0\) is injective, and as a continuous injection of a compact space it is a homeomorphism onto its image, which is the closure of the orbit.
+
+(2)
+If \(|y-y'|_2=2^{-j}\) with \(j\ge1\), then \(|h_0(y)-h_0(y')|\le|\theta/q||q|^j\) and \(|q|^j=p^{-kj}=(2^{-j})^{k\log_2p}\).
+For \(j=0\) the unit-disc bound suffices, since \(|\theta/q|>1\).
+The pair \(0,2^j\) shows that no larger exponent works.
+
+(3)
+Positions at even times are divisible by \(q\) and positions at odd times lie in \(1+\theta\mathcal O_K\), by Lemma~\ref{le:shape}.
+So \(\mathsf H^m(0)\) reduces to the parity of \(m\), and \(\Delta^nh_0(0)\equiv\sum_{i\ \rm odd}(-1)^{n-i}\binom ni=(-2)^{n-1}\) modulo \(\mathbf m_K\), a unit for odd \(p\).
+By Mahler's theorem \cite{Mahler}, a function on the nonnegative integers extends continuously to \(\Zp\) only if its forward differences at \(0\) tend to zero.
+
+(4)
+Now \(K=\mathbb Q_2\) and \(k=e+1\) is an integer.
+Let \(h_j(m)=h_0(m\bmod2^j)\) on the nonnegative integers.
+By (1), \(\|h_j-h_{j-1}\|_\infty=O(2^{-kj})\).
+For an integral \(2^j\)-periodic sequence \(\phi\), the shift \(\mathsf T\) satisfies \((\mathsf T-1)^{2^j}\equiv\mathsf T^{2^j}-1=0\) modulo \(2\), so \(|\Delta^n\phi(0)|\le2^{-\lfloor n/2^j\rfloor}\|\phi\|_\infty\).
+Since \(h_1\) is the parity sequence, \(|\Delta^nh_1(0)|=2^{1-n}\).
+Writing \(h_0=h_1+\sum_{j\ge2}(h_j-h_{j-1})\) on the integers,
+\[
+ |c_n|\le\max\Big(2^{1-n},\ \sup_{j\ge2}C2^{-kj}2^{-\lfloor n/2^j\rfloor}\Big)\le C'n^{-k},
+\]
+because with \(\tau=n/2^j\) the quantity \(2^{-kj}2^{-\lfloor\tau\rfloor}=n^{-k}\tau^k2^{-\lfloor\tau\rfloor}\) is at most a constant times \(n^{-k}\).
+In particular \(h_0(y)=\sum_nc_n\binom yn\) on \(\mathbb Z_2\), by Mahler's theorem.
+
+Suppose \(n^k|c_n|\to0\).
+The coefficient of \(y^l\) in \(\binom yn=\frac yn\prod_{i=1}^{n-1}(\frac yi-1)\) has norm at most \(n^l\), since \(|1/i|_2\le i\).
+Split the Newton series into a finite prefix and a tail with \(|c_n|\le\varepsilon n^{-k}\).
+For \(n|y|_2\le1\), the part of \(c_n\binom yn\) of degree above \(k\) has norm at most \(\varepsilon n^{-k}(n|y|_2)^{k+1}\le\varepsilon|y|_2^k\).
+For \(n|y|_2>1\), both \(c_n\binom yn\) and its part of degree at most \(k\) have norm at most \(\varepsilon|y|_2^k\).
+Hence \(h_0(y)=\sum_{i\le k}\beta_iy^i+o(|y|_2^k)\) as \(y\to0\), with \(\beta_i=\sum_nc_n[y^i]\binom yn\).
+At \(y=2^j\), \(h_0(2^j)=q^j\) has norm \(2^{-kj}\), so \(\beta_i=0\) for \(i<k\), and \((q/2^k)^j\to\beta_k\) with \(|\beta_k|=1\).
+Hence \(q=2^k\).
+Then \(h_0(y)=q^{-j}h_0(2^jy)\to\beta_ky^k\), and \(\beta_k=h_0(1)=1\), so \(h_0(y)=y^k\) on \(\mathbb Z_2\).
+If \(k\) is even, \(h_0(-1)=h_0(1)\), contradicting injectivity.
+If \(k\) is odd, \(h_0(-1)=-1\), and then \(h_0(0)=\mathsf H(-1)=\mathsf H(1)=q\ne0\), since \(\mathsf H\) is even.
+\end{proof}
+
+The time coordinate stays \(\mathbb Z_2\) at odd primes: the renormalization squares ordinary iteration, whatever the residue characteristic.
+Adding machines on the critical orbits of real infinitely renormalizable maps are classical. See \cite{BuescuStewart,McMullen,Buescu} and, for real maps with \(2\)-adic time, \cite{DSV09}.
+Over \(K\) the conjugacy is explicit, and its regularity is measured exactly by the scale.
+
+The infinite minimal systems in the two Fan--Liao classes have odometer structures with infinitely many factors of \(p\).
+Fan and Liao \cite[Theorem~1.1 and Section~4]{FanLiao15} consider a convergent power series with coefficients in \(\mathcal O_{K'}\) acting on \(\mathcal O_{K'}\), where \(K'/\Qp\) is finite.
+If no positive iterate is the identity, they decompose the space into periodic points, invariant clopen pieces of type \((k\ell p^n,e')\), and points attracted to a periodic orbit or to such a piece. Here \(e'\) and \(f'\) are the ramification index and residue degree of \(K'/\Qp\), \(1\le k\le p^{f'}\), and \(\ell\mid p^{f'}-1\).
+The minimal subsystems of these pieces are adding machines whose structure sequences grow by a factor \(1\) or \(p\) at each step and by \(p\) infinitely often. If a positive iterate is the identity, all orbits are finite.
+For polynomials of degree at least two over \(\Zp\), the structure sequences of minimal clopen invariant sets are \((k,k\ell,k\ell p,k\ell p^2,\ldots)\), where \(1\le k\le p\) and \(\ell\mid p-1\) \cite[Theorem~C]{FanLiao}.
+At odd \(p\) the binary adding machine is excluded in these two classes.
+Chabert, Fan and Fares \cite[Theorems~1.1, 1.2 and~3.4]{CFF} show that a minimal \(1\)-Lipschitz system on an infinite complete subset of a discrete valuation domain with finite residue field is isometric on a Legendre set, with the odometer determined by that set's structure sequence.
+The spatial map here falls outside the integral and isometric settings for the following reasons.
+For even \(d\), the coefficient of \(z^d\) in \(\mathsf H(z)=f(z^d)\) is the linear coefficient \(-1/C\) of \(f\), of norm \(1/|C|=|\theta|/|x|>1\) by \eqref{eq:Ucoeff} and Proposition~\ref{pr:valuation}.
+For odd \(d\), Lemma~\ref{le:fold}(3) shows that the folded map is not given by a power series even near \(0\).
+Nor is \(\mathsf H\) an isometry, or even \(1\)-Lipschitz, on the closure of the critical orbit.
+Indeed, let \(j\ge2\).
+For \(|w|<1\) the linear term of \(f(w)-1\) dominates, because \(\|f-1\|\le\|f\|=\|G\|/|C|\le1/|C|\).
+So the orbit points \(1=\mathsf H(0)\) and \(\mathsf H(q^j)=f(\pm q^{jd})\) are at distance \(|q|^{jd}/|C|\).
+Their images are \(\mathsf H(1)=f(1)=q\) and, by \eqref{eq:towerid} with \(j=1\), \(\mathsf H^2(q^j)=q\,\mathsf H(q^{j-1})\), at distance \(|q|^{1+(j-1)d}/|C|\).
+The ratio of the two distances is \(|q|^{1-d}>1\).
+Instead, the closure of the critical orbit is coded by the two maps \(\mathsf P_0\) and \(\mathsf P_1\) of the proof, which contract by \(|q|\) on the two balls, and the binary time comes from the two branches of this coding.
+
+For even \(d\) the critical point of \(\mathsf H\) is wild, because its local degree \(d\) is divisible by \(p\), and by Theorem~\ref{th:addresses} it is recurrent and not periodic.
+Rivera-Letelier \cite{RL05} constructed the first rational maps with coefficients algebraic over \(\Qp\) that have a wild recurrent critical point, in every one-parameter family over a finite extension of \(\Qp\) with a Misiurewicz bifurcation.
+The branches give explicit instances of such a critical point, with the closure of its orbit described by Theorem~\ref{th:addresses}, but \(\mathsf H\) is a power series on the closed unit disc of \(K\) and not a rational map.

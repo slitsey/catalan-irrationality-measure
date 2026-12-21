@@ -1,0 +1,1168 @@
+\section{A counterexample to Conjecture 6.12}\label{se:capacity}
+
+This section constructs germs, holomorphic on a neighborhood of the closed unit disk, for which no subsequence of the diagonal converges in capacity on all compact subsets of the disk.
+The main construction, Theorem~\ref{th:C}, has two real sites.
+At every large degree the approximant has a number of poles proportional to the degree in a fixed compact subset of the disk, and the error is exponentially large on a set of area bounded below.
+Theorem~\ref{th:D} classifies all subseries of this germ.
+It shows that the singular set and the domain of continuation do not decide the question.
+Subsection~\ref{su:jet} restates the question through finite Taylor jets.
+Proposition~\ref{q:pr-Cpert} shows that the area and error estimates survive the addition of a rational function, and Subsection~\ref{su:cat} uses this to show that failure is dense while success is generic.
+Subsection~\ref{q:su-three} gives a second family of examples with the same stability.
+Section~\ref{se:smalldisks} turns to disks about the origin.
+
+\subsection{Background}\label{su:capbackground}
+
+We use the definitions of Subsection~\ref{su:padeprelim}: a solution at index $n$ is a pair $(P,Q)\ne(0,0)$ with $\deg P,\deg Q\le n$ and
+\begin{equation}\label{q:eq-pade}
+Q(z)\sum_{j=0}^{2n}c_jz^j-P(z)=O(z^{2n+1}),
+\end{equation}
+for the germ $g=\sum c_jz^j$, and $[n/n]_g$ is the common rational function in lowest terms.
+Capacity and convergence in capacity or area are as in Subsection~\ref{su:capprelim}.
+
+The germs of this section continue analytically to the complement of two closed disks outside the unit disk, and the two boundary circles are natural boundaries.
+A polar set contains no circle, so the convergence theorems recalled in Subsection~\ref{su:needed} do not apply.
+
+Aptekarev, Buslaev, Mart\'inez-Finkelshtein and Suetin state as Conjecture 6.12 of~\cite{ABMS} that a function meromorphic in the unit disk and regular at the origin has a subsequence of its diagonal that converges in capacity on every compact subset of the disk.
+Lubinsky's Problem 8.2(I) asks the same whole-disk question, and then asks separately whether convergence holds on some smaller disk about the origin~\cite{Lubinsky03}.
+The question goes back to Stahl, see~\cite[Section~8]{Lubinsky03}.
+Earlier divergence theorems do not decide the whole-disk question.
+Lubinsky's divergence theorem for a prescribed sequence of indices gives divergence on a set of positive measure, but its growth requirement on the indices forces gaps and excludes consecutive large diagonals~\cite{Lubinsky83}.
+Rakhmanov's bad subsequence is local, and his explicit disk example uses a sequence with $n_{k-1}/n_k\to0$~\cite{Rakhmanov}.
+His truncation of the Laurent expansion of a rational function is a precursor of the blocks used below.
+Lubinsky also proved that the error is geometrically small on circles of positive measure in radius below $1/2$, at every large degree~\cite{Lubinsky00}.
+The circles depend on the degree.
+The failure sets below lie near the unit circle, so both statements can hold for the same germ.
+
+\subsection{The counterexample}\label{su:C}
+
+Fix the constants
+\begin{equation}\label{q:eq-C-const}
+r=2^{-23},\qquad h=\frac1{16},\qquad M=32^3,\qquad \lambda=\frac1M .
+\end{equation}
+For integers $i\ge0$ put
+\begin{equation}\label{q:eq-C-sites}
+a_i=(-1)^i(1+3r),\qquad b_i=(-1)^i\Bigl(\frac{15}{16}-r\Bigr),\qquad m_i=32^{2i},\qquad L_i=32^{2i+3}=Mm_i .
+\end{equation}
+Then $a_i-b_i=(-1)^i(h+4r)$ and $4r/h=2^{-17}=1/(4M)$.
+Write $t=1/z$ and define, for $i\ge0$,
+\begin{equation}\label{eq:Fi}
+J_i(t)=\Bigl(\frac{4r}{t-a_i}\Bigr)^{m_i},\qquad
+F_i(t)=(4r)^{m_i}\sum_{k=m_i}^{L_i}\binom{k-1}{m_i-1}\frac{(a_i-b_i)^{k-m_i}}{(t-b_i)^k},
+\end{equation}
+\begin{equation}\label{q:eq-C-f}
+F(t)=\sum_{i\ge0}F_i(t),\qquad f(z)=F(1/z),\qquad f(0)=0 .
+\end{equation}
+The function $F_i$ is the truncation at $k=L_i$ of the Laurent expansion of $J_i$ about $b_i$ (Lemma~\ref{q:le-C-block}).
+We call $J_i$ the phantom of the block $F_i$.
+Its pole $a_i$ corresponds to the point $1/a_i$ of the disk.
+
+\begin{theorem}\label{th:C}
+The function $f$ of~\eqref{q:eq-C-f} is a real power series, holomorphic in $|z|<1/(1-r)$.
+There are a compact set $K\subset\DD$ and constants $c>0$ and $C_0<\infty$ such that for every sufficiently large $n$ the following holds.
+The approximant $[n/n]_f$ has at least $n/8192$ poles in $K$, counted with multiplicity, and
+\[
+\operatorname{area}\bigl\{z\in K:\ |[n/n]_f(z)-f(z)|\ge(8/5)^{n/8192}-C_0\bigr\}\ge c .
+\]
+Both conclusions hold also for $f(z)+e^{1+z}$.
+For this function every diagonal entry has full degree and exact contact.
+\end{theorem}
+
+\begin{corollary}\label{co:C}
+No subsequence of the diagonal Pad\'e approximants of $f$ converges in capacity, or in area, on $K$.
+The same holds for $f+e^{1+z}$.
+Hence Conjecture 6.12 of~\cite{ABMS} is false, and the whole-disk part of Lubinsky's Problem 8.2(I) has a negative answer.
+\end{corollary}
+
+\begin{proof}
+The proof of Theorem~\ref{th:C} produces for every large $n$ a compact set $E_n\subset K$ of area at least $c$ on which the error is at least $(8/5)^{n/8192}-C_0$ and the approximant is finite.
+Lemma~\ref{le:cap}(a) gives $\capa(E_n)\ge e^{-\pi/(2c)}$.
+Fix $\epsilon>0$.
+For large $n$ the set where the error is at least $\epsilon$ contains $E_n$.
+So its area and its capacity are bounded below at every large $n$, and no subsequence converges.
+\end{proof}
+
+Lubinsky's Problem~8.4 in~\cite{Lubinsky03} asks to show that a particular function analytic in $\DD$, built from $H_q$ at his angle, has no diagonal subsequence that converges uniformly on compact subsets of $\DD$.
+Its purpose is a counterexample analytic in the disk.
+Buslaev's algebraic function gives one for local uniform convergence~\cite{Buslaev02}.
+For the capacity question the function $f$ of Theorem~\ref{th:C} is already holomorphic on a neighborhood of $\overline\DD$.
+So for that question a counterexample built from $H_q$ is no longer needed, and Problem~8.4 is moot there.
+Problem~8.4 itself, for Lubinsky's function, is not treated in this paper.
+
+The proof of Theorem~\ref{th:C} occupies Subsections~\ref{q:su-prelim} to~\ref{q:su-Cproof}.
+Here is the idea.
+The two signs of $i$ give two real directions.
+A block $F_i$ first looks, to a finite Taylor table, like the pole of order $m_i$ at $a_i$.
+Much later the table reveals that the block is truncated.
+At either moment of change the table also shows an undisturbed phantom of the opposite sign.
+The question is whether the Pad\'e quotient can cancel that phantom during the change.
+An exact identity expresses the quotient through a polynomial with two short groups of powers.
+An interpolation estimate shows that the two groups cannot cancel.
+The phantom therefore survives, with its poles and with a large error on a set of positive area.
+
+\subsection{Pad\'e pairs at infinity}\label{q:su-prelim}
+
+The proof works in the variable $t=1/z$.
+
+\begin{lemma}\label{q:le-pade}
+Let $G(t)=\sum_{\ell\ge0}\gamma_\ell t^{-\ell-1}$ converge for large $|t|$, let $\Lambda(x^\ell)=\gamma_\ell$, and let $\Delta^{(s)}_m=\det(\gamma_{a+b+s})_{0\le a,b<m}$ for $s\in\{0,1\}$.
+Assume $\Delta^{(s)}_m\ne0$ for all $m\ge1$ and $s\in\{0,1\}$, and fix $n\ge0$.
+\begin{enumerate}
+\item[(a)] There is a unique monic polynomial $q$ of degree $n$ with $\Lambda(x^kq)=0$ for $0\le k<n$.
+\item[(b)] Let $p$ be the polynomial part of $qG$ at infinity.
+Then $\deg p\le n-1$, $q(0)\ne0$, $\gcd(p,q)=1$, and $qG-p=\Lambda(x^nq)t^{-n-1}+O(t^{-n-2})$ with $\Lambda(x^nq)=\Delta^{(0)}_{n+1}/\Delta^{(0)}_n\ne0$.
+\item[(c)] For $g(z)=c_0+G(1/z)$ put $Q(z)=z^nq(1/z)$ and $P(z)=c_0Q(z)+z^np(1/z)$.
+Then $P/Q=[n/n]_g$ in lowest terms, $Q(0)=1$, $\deg Q=n$, and the contact is exact.
+If $\det(\gamma_{a+b-1})_{0\le a,b\le n}\ne0$ with $\gamma_{-1}=c_0$, then $\deg P=n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With $u_0=c_0$ and $u_{\ell+1}=\gamma_\ell$ the determinants $\Delta^{(0)}_m$, $\Delta^{(1)}_m$ are the Hankel determinants $\Delta_m$, $\Delta_m[X]$ of the diagonal, and $q$ is the polynomial $p$ of Lemma~\ref{le:hankel}.
+The coefficient of $t^{-\ell-1}$ in $qG$ is $\Lambda(x^\ell q)$, and Lemma~\ref{le:hankel}(a)--(d) give all assertions after the substitution $t=1/z$.
+\end{proof}
+
+\subsection{What the Taylor table sees}\label{su:table}
+
+This subsection describes the blocks and the order in which the Taylor table of $f$ sees their parts.
+
+\begin{lemma}\label{q:le-C-block}
+Let $i\ge0$ and write $m=m_i$, $L=L_i$, $a=a_i$, $b=b_i$.
+\begin{enumerate}
+\item[(a)] For $|t-b|\ge h$,
+\[
+(4r)^m\sum_{k=m}^{L}\binom{k-1}{m-1}\frac{|a-b|^{k-m}}{|t-b|^k}\le\Bigl(\frac{e^{5/4}}4\Bigr)^{m}.
+\]
+In particular $|F_i(t)|\le(e^{5/4}/4)^{m_i}$ there.
+\item[(b)] For $|t-b|>h+4r$ one has $J_i(t)=(4r)^m\sum_{k\ge m}\binom{k-1}{m-1}(a-b)^{k-m}(t-b)^{-k}$.
+Hence $F_i=O(t^{-m})$ and $F_i-J_i=O(t^{-L-1})$ as $t\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each term is at most $(4r/h)^m\binom{k-1}{m-1}(1+4r/h)^{k-m}$, since $|a-b|=h+4r$.
+Bound $(1+4r/h)^{k-m}$ by $(1+1/(4M))^{Mm}\le e^{m/4}$.
+The hockey-stick identity gives $\sum_{k=m}^{Mm}\binom{k-1}{m-1}=\binom{Mm}m\le(eM)^m$.
+So the sum is at most $(4M)^{-m}e^{m/4}(eM)^m=(e^{5/4}/4)^m$.
+
+(b) Put $\eta=(a-b)/(t-b)$, so $|\eta|<1$.
+The binomial series gives $(1-\eta)^{-m}=\sum_{j\ge0}\binom{m+j-1}{j}\eta^j$.
+Since $J_i(t)=(4r)^m(t-b)^{-m}(1-\eta)^{-m}$, the expansion follows with $k=m+j$.
+So $F_i$ is its partial sum through $k=L$.
+Every term of $F_i$ is $O(t^{-k})$ with $k\ge m$.
+The omitted terms of $J_i$ are $O(t^{-k})$ with $k\ge L+1$, and their sum converges uniformly for large $|t|$.
+\end{proof}
+
+Since $|b_i|+h=1-r$, part (a) holds for every $i$ on $|t|\ge1-r$.
+Also $e^{5/4}/4<0.88$ and $m_i\ge1$, so
+\begin{equation}\label{q:eq-C-sum}
+\sum_{i\ge0}\Bigl(\frac{e^{5/4}}4\Bigr)^{m_i}<0.88+\sum_{i\ge1}0.88^{1024i}=0.88+\frac{0.88^{1024}}{1-0.88^{1024}}<1 .
+\end{equation}
+So the series for $F$ converges normally on $|t|\ge1-r$, including $t=\infty$, and $f$ is holomorphic in $|z|<1/(1-r)$.
+The coefficients of $f$ are real because all $a_i$ and $b_i$ are real.
+More precisely, the series $\sum_iF_i$ converges normally outside the two closed disks $|t-b_0|\le h$ and $|t-b_1|\le h$, since each $F_i$ is holomorphic off $b_i$.
+So $F$ is holomorphic there, with $|F|<1$ wherever $|t-b_0|\ge h$ and $|t-b_1|\ge h$.
+
+\medskip
+\noindent\emph{The changes.}
+For $j\ge0$ define the change at scale $32^j$, a function $C_j$ holomorphic for $|t|\ge2$, together with a linear polynomial $y_j$:
+\begin{equation}\label{q:eq-changes}
+\begin{array}{lll}
+j=2i\ (i\ge0): & C_j=J_i, & y_j=t-a_i,\\
+j=2i+3\ (i\ge0): & C_j=F_i-J_i, & y_j=t-b_i,\\
+j=1: & C_1=0. &
+\end{array}
+\end{equation}
+At $j=2i$ the block $i$ starts and $C_j=O(t^{-32^j})$.
+At $j=2i+3$ the block $i$ is replaced and $C_j=O(t^{-32^j-1})$, by Lemma~\ref{q:le-C-block}(b).
+Since $\sum_jC_j=\sum_i(J_i+(F_i-J_i))$, the changes add up to $F$.
+Let $S_j=\sum_{k<j}C_k$.
+It is a rational function.
+Block $i$ is called completed before scale $32^j$ if $2i+3<j$, and active before scale $32^j$ if $2i<j\le2i+3$.
+Then
+\begin{equation}\label{q:eq-Sj}
+S_j=\sum_{\text{completed}}F_i+\sum_{\text{active}}J_i .
+\end{equation}
+Let $V_j$ be the monic polynomial $\prod_{\text{completed}}(t-b_i)^{L_i}\prod_{\text{active}}(t-a_i)^{m_i}$ and put $U_j=S_jV_j$, a polynomial.
+Let $d_j=\deg V_j$.
+Each exponent in $V_j$ is $32^k$ for a different $k<j$, so
+\begin{equation}\label{q:eq-dj}
+d_j\le\sum_{k<j}32^k<\frac{32^j}{31}.
+\end{equation}
+
+\begin{lemma}\label{q:le-table}
+Let $j\ge2$ and $L=32^j$.
+\begin{enumerate}
+\item[(a)] The Laurent coefficients at infinity of $F-S_j-C_j$ vanish for all powers $t^{-s}$ with $s<32L$.
+\item[(b)] There is a polynomial $Y_j$ with $\deg Y_j\le d_j$ and $C_j=Y_j/(V_jy_j^L)$.
+Its leading coefficient has modulus at least $(4r)^{L+1}$.
+\item[(c)] Put $v=i-1$ if $j=2i$ and $v=i+1$ if $j=2i+3$.
+Then the block $v$ is active before scale $L$, and $a_v$ has the sign opposite to the center of $y_j$.
+Moreover $m_v=L/32^2$ if $j$ is even and $m_v=L/32$ if $j$ is odd.
+The other terms of~\eqref{q:eq-Sj} are completed blocks and, if $j$ is odd, the phantom $J_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $F-S_{j+1}=\sum_{k>j}C_k$.
+This equals the sum of $F_i$ over blocks with $2i>j$ and of $F_i-J_i$ over the finitely many blocks with $2i\le j<2i+3$.
+The first sum converges normally on $|t|\ge1-r$.
+Each term on the right is holomorphic near infinity and is $O(t^{-32^{j+1}})$, by Lemma~\ref{q:le-C-block}(b).
+So all Laurent coefficients of $F-S_{j+1}=F-S_j-C_j$ of the powers $t^{-s}$, $s<32^{j+1}=32L$, vanish.
+
+(b) If $j=2i$, then $C_j=(4r)^L/y_j^L$, and $Y_j=(4r)^LV_j$ has the stated properties.
+If $j=2i+3$, then $L=L_i$ and the block $i$ is active before scale $L$.
+So $(t-a_i)^{m_i}$ divides $V_j$.
+Write $C_j=N_i/((t-a_i)^{m_i}(t-b_i)^{L})$ with a polynomial $N_i$.
+Since $C_j=O(t^{-L-1})$, $\deg N_i\le m_i-1$.
+Put $Y_j=N_iV_j/(t-a_i)^{m_i}$, a polynomial of degree at most $d_j-1$.
+The expansion of Lemma~\ref{q:le-C-block}(b) gives $C_j=-(4r)^{m_i}\binom{L}{m_i-1}(a_i-b_i)^{L+1-m_i}t^{-L-1}+O(t^{-L-2})$.
+So the leading coefficient of $Y_j$ has modulus $(4r)^{m_i}\binom L{m_i-1}(h+4r)^{L+1-m_i}\ge(4r)^{L+1}$.
+
+(c) If $j=2i$, a block $k$ is active before scale $32^{2i}$ exactly when $2k<2i\le2k+3$, that is $k=i-1$.
+If $j=2i+3$, the condition $2k<2i+3\le2k+3$ gives $k\in\{i,i+1\}$.
+In both cases $v$ and $i$ have opposite parity, so $a_v$ and the center $a_i$ or $b_i$ of $y_j$ have opposite signs.
+Finally $m_{i-1}=32^{2i-2}=L/32^2$ and $m_{i+1}=32^{2i+2}=32^{j-1}$.
+\end{proof}
+
+\noindent\emph{The annulus about the surviving phantom.}
+In the situation of Lemma~\ref{q:le-table} put $a=a_v$ and
+\begin{equation}\label{q:eq-ann}
+\mathcal A=\{t:\ r/2\le|t-a|\le5r/2\}.
+\end{equation}
+
+\begin{lemma}\label{q:le-ann}
+On the disk $|t-a|\le5r/2$ one has $|t-b_k|\ge h$ for every $k$, $|F|<1$, and $|y_j|>30h$.
+On $\mathcal A$,
+\[
+|J_v|\ge(8/5)^{m_v},\qquad |S_j-J_v|<2,\qquad |C_j|\le30^{-L}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $b_k$ has the sign of $a$, then $|t-b_k|\ge|a-b_k|-5r/2=h+3r/2>h$.
+Otherwise $|t-b_k|>1$.
+So $|F|<1$ by Lemma~\ref{q:le-C-block}(a) and~\eqref{q:eq-C-sum}.
+The center of $y_j$ has the sign opposite to $a$ and modulus at least $15/16-r$.
+So $|y_j|\ge1+3r+15/16-r-5r/2>1.9>30h$.
+On $\mathcal A$ we have $|J_v|=(4r/|t-a|)^{m_v}\ge(8/5)^{m_v}$.
+The completed blocks in $S_j$ have total modulus less than one by Lemma~\ref{q:le-C-block}(a) and~\eqref{q:eq-C-sum}.
+If $j$ is odd, the phantom $J_i$ has center of the opposite sign, so $|t-a_i|>2$ and $|J_i|<1$.
+This gives $|S_j-J_v|<2$.
+If $j$ is even, $|C_j|=(4r/|y_j|)^L\le30^{-L}$.
+If $j=2i+3$, write $m=m_i$.
+The term of $F_i$ with $k=L$, evaluated at $|t-b_i|=|y_j|$, equals its value at $|t-b_i|=h$ times $(h/|y_j|)^L$.
+So it is at most $(h/|y_j|)^L$ by Lemma~\ref{q:le-C-block}(a).
+The omitted terms $k>L$ of the expansion of $J_i$ have successive ratios
+\[
+\frac{k}{k-m+1}\cdot\frac{h+4r}{|y_j|}\le\frac{2(h+4r)}{30h}<\frac12,
+\]
+since $k\ge L\ge2m$.
+Summing the geometric tail gives $|C_j|\le(h/|y_j|)^L<30^{-L}$.
+\end{proof}
+
+\subsection{The transition}\label{q:su-transition}
+
+For large $n$ choose $j$ with
+\begin{equation}\label{q:eq-scale}
+L/4\le n<8L,\qquad L=32^j .
+\end{equation}
+The intervals $[32^j/4,8\cdot32^j)$, $j\ge0$, partition $[1/4,\infty)$, so $j$ is unique, and $j\ge2$ for $n\ge256$.
+Write $U=U_j$, $V=V_j$, $d=d_j$, $C=C_j$, $Y=Y_j$ and $y=y_j$.
+By~\eqref{q:eq-dj} and~\eqref{q:eq-scale}, $d<L/31\le4n/31<n$.
+
+Let $(P,Q)$ be any solution of~\eqref{q:eq-pade} for $f$ at index $n$.
+Put $p(t)=t^nP(1/t)$ and $q(t)=t^nQ(1/t)$.
+Then $p/q=[n/n]_f(1/t)$, and $q\ne0$.
+Since $f(1/t)=F(t)$, \eqref{q:eq-pade} gives $qF-p=O(t^{-n-1})$.
+Define
+\begin{equation}\label{q:eq-TA}
+T=pV-qU,\qquad A=qY-y^LT,\qquad \Delta=qY=A+y^LT .
+\end{equation}
+
+\begin{lemma}\label{q:le-transition}
+\begin{enumerate}
+\item[(a)] $\deg T\le n+d-L$ and $\deg A\le L+d-n-1$, where a negative bound means that the polynomial is zero.
+\item[(b)] As rational functions,
+\begin{equation}\label{q:eq-identity}
+\frac pq=\frac UV+C\,\frac{y^LT}{\Delta}.
+\end{equation}
+\item[(c)] If $T=0$ then $p/q=U/V$.
+If $A=0$ then $p/q=U/V+C$.
+\item[(d)] If $A\ne0$ and $T\ne0$, then $\Delta$, written as a polynomial in $y$, has its exponents in two disjoint intervals that contain at most $2d+1$ integers altogether, all at most $L+2d$.
+The terms with exponents in the lower interval form $A$, and the terms in the upper interval form $y^LT$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{q:le-table}(a), $F=U/V+C+O(t^{-32L})$.
+Since $2n+1<32L$, multiplication by $q$ gives
+\begin{equation}\label{q:eq-contact-t}
+q\Bigl(\frac UV+C\Bigr)-p=O(t^{-n-1}).
+\end{equation}
+(a) Multiply~\eqref{q:eq-contact-t} by $V$.
+Then $T=qVC+O(t^{d-n-1})$, and $d-n-1<0$.
+Here $qVC=qY/y^L$ is $O(t^{n+d-L})$.
+So the polynomial $T$ equals the polynomial part of $qY/y^L$, of degree at most $n+d-L$.
+Multiply~\eqref{q:eq-contact-t} by $Vy^L$.
+Then $qUy^L+qY-pVy^L=O(t^{L+d-n-1})$.
+The left side is $qY-y^LT=A$, a polynomial.
+So $\deg A\le L+d-n-1$.
+
+(b) We have $p/q-U/V=T/(qV)$.
+Also $C\,y^LT/\Delta=(Y/(Vy^L))\,y^LT/(qY)=T/(qV)$.
+Here $Y\ne0$ by Lemma~\ref{q:le-table}(b).
+
+(c) If $T=0$ the identity gives $p/q=U/V$.
+If $A=0$ then $\Delta=y^LT$, and the identity gives $p/q=U/V+C$.
+
+(d) A polynomial in $t$ of degree $D$ is a polynomial in $y$ of degree $D$.
+The exponents of $A$ lie in $[0,L+d-n-1]$ and those of $y^LT$ lie in $[L,n+d]$.
+These intervals are disjoint since $d<n$.
+Both are nonempty, so $n\le L+d-1$ and $n\ge L-d$.
+They contain $(L+d-n)+(n+d-L+1)=2d+1$ integers altogether.
+The largest is $n+d\le L+2d-1$.
+\end{proof}
+
+\subsection{Two lower bounds for polynomials}\label{q:su-lower}
+
+The identity~\eqref{q:eq-identity} is useful only where $\Delta$ is not small.
+The next two lemmas give a lower bound for a polynomial with few exponents at one point, and spread a lower bound at one point to whole circles.
+
+\begin{lemma}\label{q:le-interp}
+Let $L\ge30$, $l=\lfloor L/15\rfloor$ and $1<|y_0|<21/10$.
+Let $\Delta(y)=\sum_{u=0}^{l}c_u(y/y_0)^{\nu_u}$ with distinct integers $0\le\nu_0<\dots<\nu_l\le2L$ and $\sum_u|c_u|=1$.
+Put $\theta=r/(5l)$.
+Then $|y_0e^{i\kappa\theta}-y_0|<r/2$ for $0\le\kappa\le l$, and $|\Delta(y_0e^{i\kappa\theta})|\ge4^{-L}$ for some such $\kappa$.
+\end{lemma}
+
+\begin{proof}
+First, $|y_0e^{i\kappa\theta}-y_0|\le|y_0|\,l\theta<21r/50<r/2$.
+Put $x_u=e^{i\nu_u\theta}$ and $\sigma_\kappa=\Delta(y_0e^{i\kappa\theta})=\sum_uc_ux_u^\kappa$.
+Since $l\ge L/30$, we have $\theta\le6r/L$, so $|\nu_u-\nu_w|\theta\le12r<\pi$.
+The inequality $|\sin x|\ge2|x|/\pi$ for $|x|\le\pi/2$ gives
+\[
+|x_u-x_w|=2|\sin((\nu_u-\nu_w)\theta/2)|\ge\frac2\pi|\nu_u-\nu_w|\theta\ge\frac{\theta|u-w|}2 .
+\]
+Let $\ell_u(x)=\prod_{w\ne u}(x-x_w)/(x_u-x_w)=\sum_\kappa\ell_{u,\kappa}x^\kappa$, of degree $l$.
+The numerator has coefficients of absolute sum at most $\prod_{w\ne u}(1+|x_w|)=2^l$.
+The denominator has modulus at least $(\theta/2)^lu!(l-u)!$.
+So $\sum_\kappa|\ell_{u,\kappa}|\le(4/\theta)^l/(u!(l-u)!)$.
+Since $\ell_u(x_w)=\delta_{uw}$, we have $\sum_\kappa\ell_{u,\kappa}\sigma_\kappa=c_u$.
+Summing over $u$,
+\[
+1=\sum_u|c_u|\le\max_\kappa|\sigma_\kappa|\cdot\Bigl(\frac4\theta\Bigr)^l\sum_{u=0}^l\frac1{u!(l-u)!}=\max_\kappa|\sigma_\kappa|\cdot\frac{(8/\theta)^l}{l!}.
+\]
+Now $(8/\theta)^l/l!=(40l/r)^l/l!\le(40e/r)^l$, since $l^l\le e^ll!$.
+As $40e<128$ and $r=2^{-23}$, this is at most $2^{30l}\le2^{2L}=4^L$.
+\end{proof}
+
+\begin{lemma}\label{q:le-circles}
+Let $a\in\C$, let $H$ be a polynomial of degree $D'\ge1$, and let $t_*$ satisfy $|t_*-a|\le r/2$ and $H(t_*)\ne0$.
+Let $\Theta>D'\log6$ and put $\mu=1-D'\log30/(\Theta+D'\log5)$, so $0<\mu<1$.
+Let $\Lambda$ be the set of $u\in[r/2,5r/2]$ with
+\[
+\min_{|t-a|=u}|H(t)|\ge e^{-\Theta}|H(t_*)|.
+\]
+Then $\Lambda$ is closed and has length at least $\frac\pi2\,\mu\sin(\mu\pi/4)\,r$.
+\end{lemma}
+
+\begin{proof}
+The minimum of $|H|$ on the circle $|t-a|=u$ is continuous in $u$, so $\Lambda$ is closed.
+Write $H(t)/H(t_*)=\prod_w(t-w)/(t_*-w)$ over the roots $w$ of $H$ with multiplicity.
+Let $R_w=|a-w|$.
+For $|t-a|=u$ we have $|t_*-w|\le R_w+r/2$ and $|t-w|\ge|u-R_w|$.
+So for every $t$ on the circle,
+\[
+\log\Bigl|\frac{H(t_*)}{H(t)}\Bigr|\le\sum_wg_w(u),\qquad g_w(u)=\log\frac{R_w+r/2}{|u-R_w|}.
+\]
+Take $u=r(3/2+\cos\phi)$ with $\phi$ uniformly distributed on $[0,\pi]$.
+Then $u$ runs through $[r/2,5r/2]$.
+Since $|u-R_w|\le u+R_w\le5(R_w+r/2)$, we have $g_w\ge-\log5$.
+
+We claim that the mean of $g_w$ is at most $\log6$.
+Suppose first $R_w\le5r/2$.
+The quantity $2(u-R_w)/r$ times $e^{i\phi}$ equals $\Pi(e^{i\phi})$ with $\Pi(\zeta)=\zeta^2+(3-2R_w/r)\zeta+1$.
+This monic quadratic has real coefficients, so $|\Pi(e^{-i\phi})|=|\Pi(e^{i\phi})|$.
+So the mean of $\log|\Pi(e^{i\phi})|$ over $[0,\pi]$ equals its mean over the full circle, which is $\sum\log\max(1,|\zeta_k|)\ge0$ over the roots $\zeta_k$ of $\Pi$, by Jensen's formula.
+Hence the mean of $\log|u-R_w|$ is at least $\log(r/2)$, and the mean of $g_w$ is at most $\log(3r)-\log(r/2)=\log6$.
+Suppose next $R_w>5r/2$.
+For fixed $u\le5r/2$ the function $R\mapsto(R+r/2)/(R-u)$ is decreasing on $R>u$.
+So $g_w(u)$ is at most its value with $R_w$ replaced by $5r/2$, whose mean is at most $\log6$ by the first case.
+
+Let $X=\sum_w(g_w+\log5)\ge0$.
+Its mean is at most $D'\log30$.
+By Markov's inequality, $X\le\Theta+D'\log5$ fails with probability at most $D'\log30/(\Theta+D'\log5)=1-\mu$.
+So $\sum_wg_w(u)\le\Theta$ on a set of $\phi$ of measure at least $\mu\pi$.
+For such $u$ the minimum over the circle is at least $e^{-\Theta}|H(t_*)|$, so $u\in\Lambda$.
+Removing the intervals $\phi<\mu\pi/4$ and $\phi>\pi-\mu\pi/4$ leaves a set of measure at least $\mu\pi/2$ on which $\sin\phi\ge\sin(\mu\pi/4)$.
+Since $du=r\sin\phi\,d\phi$, the corresponding set of radii has length at least $r\sin(\mu\pi/4)\,\mu\pi/2$.
+\end{proof}
+
+We use Lemma~\ref{q:le-circles} twice.
+For $D'\le16L/15$ and $\Theta=L\log7$, the quantity $\mu$ is at least
+\begin{equation}\label{q:eq-mu0}
+\mu_0=1-\frac{(16/15)\log30}{\log7+(16/15)\log5}>0,
+\end{equation}
+since $\mu$ decreases in $D'$ and $(16/15)\log6<\log7$.
+For $D'\le9L$ and $\Theta=9L\log7$, it is at least $\mu_1=1-\log30/\log35>0$.
+Put $c_0=\frac\pi2\min(\mu_0\sin(\mu_0\pi/4),\mu_1\sin(\mu_1\pi/4))$.
+
+\subsection{Proof of Theorem~\ref{th:C}}\label{q:su-Cproof}
+
+Let
+\[
+K=\{1/t:\ |t-a_0|\le5r/2\ \text{or}\ |t-a_1|\le5r/2\}.
+\]
+These disks lie in $|t|>1$, so $K$ is a compact subset of $\DD$.
+Put $c=\pi c_0r^2/16$ and $C_0=4+2e^2$.
+Holomorphy and reality of $f$ were shown after Lemma~\ref{q:le-C-block}.
+
+\medskip
+\noindent\emph{The germ $f$.}
+Let $n\ge256$ be large and choose $j$ and $L$ by~\eqref{q:eq-scale}.
+Let $v$ and $a=a_v$ be as in Lemma~\ref{q:le-table}(c), and let $\mathcal A$ be the annulus~\eqref{q:eq-ann}.
+We claim that there is a closed set $\Lambda_n\subset[r/2,5r/2]$ of length at least $c_0r$ such that, on every circle $|t-a|=u$ with $u\in\Lambda_n$, the rational function $p/q$ has no pole and
+\begin{equation}\label{q:eq-C-close}
+\Bigl|\frac pq-\frac UV\Bigr|\le\Bigl(\frac{28\cdot1.01}{30}\Bigr)^L .
+\end{equation}
+
+If $T=0$ or $A=0$, Lemma~\ref{q:le-transition}(c) gives $p/q=U/V$ or $p/q=U/V+C$.
+In this case take $\Lambda_n=[r/2,5r/2]$.
+The rational function $p/q$ has no pole on $\mathcal A$, since $U/V$ and $C$ have none there, and~\eqref{q:eq-C-close} follows from Lemma~\ref{q:le-ann}.
+
+Suppose now $A\ne0$ and $T\ne0$.
+Let $y_0=y(a)$.
+The center of $y$ is $a_i$ or $b_i$ with the sign opposite to $a$, so $1<|y_0|\le2+6r<21/10$.
+Write $\Delta=\kappa\sum_\nu c_\nu(y/y_0)^\nu$ with $\kappa>0$ and $\sum|c_\nu|=1$.
+By Lemma~\ref{q:le-transition}(d) there are at most $2d+1$ exponents, all in $[0,2L]$.
+Since $2d<2L/31\le\lfloor L/15\rfloor$ for $L\ge465$, we can pad the exponents with zero coefficients to $l+1$ distinct exponents, $l=\lfloor L/15\rfloor$.
+For $|t-a|\le5r/2$ we have $y/y_0=1+(t-a)/y_0$, so $|y/y_0|\le1+(5r/2)/|y_0|<1+3r$.
+Hence each of the two groups $A/\kappa$ and $y^LT/\kappa$ has modulus at most $(1+3r)^{2L}\le(1.01)^L$ there.
+Lemma~\ref{q:le-interp} gives $t_*$ with $|t_*-a|<r/2$ and $|\Delta(t_*)|\ge4^{-L}\kappa$.
+The degree of $\Delta$ in $t$ is at most $L+2d\le16L/15$.
+Lemma~\ref{q:le-circles} with $\Theta=L\log7$ gives a closed set $\Lambda_n$ of length at least $c_0r$ with $|\Delta|\ge28^{-L}\kappa$ on the corresponding circles.
+There $q\ne0$, since $\Delta=qY$, and~\eqref{q:eq-identity} together with Lemma~\ref{q:le-ann} gives
+\[
+\Bigl|\frac pq-\frac UV\Bigr|\le|C|\,\frac{|y^LT|}{|\Delta|}\le30^{-L}\,\frac{(1.01)^L\kappa}{28^{-L}\kappa}.
+\]
+This proves the claim.
+
+Now let $u\in\Lambda_n$ and $|t-a|=u$.
+By Lemma~\ref{q:le-ann} and~\eqref{q:eq-C-close}, for large $n$,
+\begin{equation}\label{q:eq-C-J}
+\Bigl|\frac pq-J_v\Bigr|<3,\qquad\Bigl|\frac pq-F\Bigr|\ge(8/5)^{m_v}-4 .
+\end{equation}
+Lemma~\ref{q:le-table}(c) and~\eqref{q:eq-scale} give $m_v\ge L/1024>n/8192$.
+So the error is at least $(8/5)^{n/8192}-C_0$ on the union $G_n$ of these circles.
+The set $G_n$ is compact, and its area is $2\pi\int_{\Lambda_n}u\,du\ge\pi c_0r^2$.
+Let $E_n=\{1/t:t\in G_n\}\subset K$.
+Inversion has area Jacobian $|t|^{-4}\ge1/16$ on $|t|<2$.
+So $\operatorname{area}(E_n)\ge c$.
+For $z=1/t\in E_n$ the error $[n/n]_f(z)-f(z)$ equals $p(t)/q(t)-F(t)$.
+This proves the area statement.
+
+For the poles, fix one circle $\Gamma$ of $G_n$.
+On $\Gamma$, $|p/q-J_v|<3<(8/5)^{m_v}\le|J_v|$.
+So $p/q$ has no zero or pole on $\Gamma$, and by the argument principle its winding number around $0$ along $\Gamma$ equals that of $J_v$, which is $-m_v$.
+Hence the reduced rational function $p/q$ has at least $m_v$ more poles than zeros inside $\Gamma$, counted with multiplicity.
+These poles lie in $|t-a|<5r/2$.
+A pole of $p/q$ at $t_0\neq0$ is a pole of $[n/n]_f$ of the same order at $1/t_0$.
+So $[n/n]_f$ has at least $m_v>n/8192$ poles in $K$.
+
+\medskip
+\noindent\emph{Normalization for $g=f+e^{1+z}$.}
+The Taylor coefficients of $f$ are rational.
+Indeed only the finitely many blocks with $m_i\le s$ contribute to the coefficient of $z^s$, by Lemma~\ref{q:le-C-block}(b), and all $a_i$, $b_i$ and $r$ are rational.
+Write $g(z)=c_0+\sum_{\ell\ge0}\gamma_\ell z^{\ell+1}$.
+Then $c_0=e$ and $\gamma_\ell=\alpha_\ell+e/(\ell+1)!$ with rational $\alpha_\ell$.
+Put $\gamma_{-1}=c_0$, $\alpha_{-1}=0$ and $\beta_\ell=1/(\ell+1)!$ for $\ell\ge-1$, so $\gamma_\ell=\alpha_\ell+e\beta_\ell$ for $\ell\ge-1$.
+Let $s\in\{-1,0,1\}$ and $m\ge1$.
+The determinant $\det(\gamma_{a+b+s})_{0\le a,b<m}$ is the value at $X=e$ of the polynomial $\Phi(X)=\det(\alpha_{a+b+s}+\beta_{a+b+s}X)$ with rational coefficients.
+The coefficient of $X^m$ in $\Phi$ is $\det\bigl(1/(a+b+s+1)!\bigr)_{0\le a,b<m}$.
+Multiply row $a$ by $(a+m+s)!$.
+The entry in column $b$ becomes $(a+m+s)(a+m+s-1)\cdots(a+b+s+2)$, a monic polynomial in $a$ of degree $m-1-b$.
+Column operations reduce the matrix of these values at $a=0,\dots,m-1$ to the Vandermonde matrix $(a^{m-1-b})$, whose determinant is nonzero.
+So $\Phi$ is a nonzero polynomial with rational coefficients.
+Since $e$ is transcendental, $\Phi(e)\ne0$.
+Lemma~\ref{q:le-pade} now shows that every diagonal entry of $g$ has full degree and exact contact.
+
+\medskip
+\noindent\emph{Estimates for $g$.}
+Let $n$, $j$, $L$, $v$, $a$, $U$, $V$, $d$, $C$, $Y$ and $y$ be as before.
+Let $(P,Q)$ be the solution of~\eqref{q:eq-pade} for $g$ at $n$ whose denominator has coefficients of absolute sum $\|Q\|_1=1$.
+Write $p,q$ for the reversed polynomials and $G(t)=g(1/t)=F(t)+e\,e^{1/t}$.
+Then $qG-p=O(t^{-n-1})$.
+Put $\beta=\lfloor L/1024\rfloor$ and
+\[
+\tilde V=t^\beta V,\qquad \tilde U=t^\beta U+eV\sum_{k=0}^\beta\frac{t^{\beta-k}}{k!},\qquad \tilde Y=t^\beta Y,\qquad E(t)=e\sum_{k>\beta}\frac{t^{-k}}{k!}.
+\]
+Let $\tilde d=d+\beta$.
+Then $\tilde U/\tilde V=U/V+e\sum_{k\le\beta}t^{-k}/k!$, $C=\tilde Y/(\tilde Vy^L)$, $\deg\tilde Y\le\tilde d$ and
+\begin{equation}\label{q:eq-dtilde}
+2\tilde d\le2L\Bigl(\frac1{31}+\frac1{1024}\Bigr)<\Bigl\lfloor\frac L{15}\Bigr\rfloor
+\end{equation}
+for large $L$.
+Also $\tilde d<n$.
+Define $T=p\tilde V-q\tilde U$, $A=q\tilde Y-y^LT$ and $\Delta=q\tilde Y=A+y^LT$.
+The proof of Lemma~\ref{q:le-transition}(b) gives
+\begin{equation}\label{q:eq-identity-g}
+\frac pq=\frac{\tilde U}{\tilde V}+C\,\frac{y^LT}{\Delta}.
+\end{equation}
+
+Let $T_0$ be the sum of the terms of $T$ of degree at most $n+\tilde d-L$, and $A_0$ the sum of the terms of $A$ of degree at most $L+\tilde d-n-1$.
+A negative bound gives zero.
+Write $\|\cdot\|_1$ for the sum of the absolute values of the coefficients in $t$.
+We claim that
+\begin{equation}\label{q:eq-negl}
+\|T-T_0\|_1+\|A-A_0\|_1\le\eta_L,\qquad \eta_L=e^{-L\log L/2048}
+\end{equation}
+for large $L$.
+Write $G=\tilde U/\tilde V+C+E+R_1$ with $R_1=F-U/V-C=O(t^{-32L})$.
+Then
+\[
+T=q\tilde VC+q\tilde VE+q\tilde VR_1-\tilde V(qG-p).
+\]
+The last two terms are $O(t^{n+\tilde d-32L})$ and $O(t^{\tilde d-n-1})$, of negative order.
+The polynomial part of $q\tilde VC=q\tilde Y/y^L$ has degree at most $n+\tilde d-L$.
+So $T-T_0$ consists of the terms of the polynomial part of $q\tilde VE$ of degree above $n+\tilde d-L$.
+Since $\|q\|_1=1$ and all roots of $V$ have modulus less than $2$, $\|q\tilde V\|_1\le3^d$.
+The coefficient of $t^\sigma$, $\sigma\ge0$, in $q\tilde VE$ is $e\sum_{k>\beta}(q\tilde V)_{\sigma+k}/k!$.
+Summing over $\sigma\ge0$ gives $\|T-T_0\|_1\le3^d\,e\sum_{k>\beta}1/k!\le2e\,3^d/(\beta+1)!$.
+Similarly
+\[
+A=\tilde Vy^L(q(\tilde U/\tilde V+C)-p)=\tilde Vy^L(qG-p)-q\tilde Vy^LE-q\tilde Vy^LR_1 .
+\]
+The first and last terms are $O(t^{L+\tilde d-n-1})$, since $2n+1\le31L$.
+So $A-A_0$ consists of terms of $-q\tilde Vy^LE$, and $\|A-A_0\|_1\le2e\,3^{d+L}/(\beta+1)!$, since $\|y^L\|_1\le3^L$.
+As $d<L/31$ and $(\beta+1)!\ge(L/(1024e))^{L/1024}$, both bounds are below $\eta_L/2$ for large $L$.
+
+Put $\Delta_0=A_0+y^LT_0$.
+Then $\|\Delta-\Delta_0\|_1\le(1+3^L)\eta_L$, and $\Delta-\Delta_0$ has degree at most $n+\tilde d\le9L$.
+On $|t-a|\le5r/2$ we have $|t|<2$, so
+\begin{equation}\label{q:eq-sup-negl}
+|\Delta-\Delta_0|\le2^{9L}(1+3^L)\eta_L,\qquad |y^L(T-T_0)|\le3^{L}2^{9L}\eta_L,\qquad |A-A_0|\le2^{9L}\eta_L
+\end{equation}
+there, since $|y|\le|y(a)|+5r/2<3$ on that disk.
+All three bounds are $e^{-L\log L/4096}$ for large $L$.
+
+Next, a lower bound.
+For a polynomial $\Pi$ let $\mathcal M(\Pi)$ be the geometric mean of $|\Pi|$ on the unit circle.
+Jensen's formula gives $\mathcal M(\Pi)=|\mathrm{lead}(\Pi)|\prod\max(1,|w|)$ over the roots $w$, and $\mathcal M(\Pi)\le\|\Pi\|_1$.
+If $q=\mathrm{lead}(q)\prod(t-w)$ then $\|q\|_1\le|\mathrm{lead}(q)|\prod(1+|w|)\le2^n\mathcal M(q)$.
+So $\mathcal M(q)\ge2^{-n}$.
+By Lemma~\ref{q:le-table}(b), $\mathcal M(\tilde Y)\ge|\mathrm{lead}(\tilde Y)|\ge(4r)^{L+1}$.
+Hence
+\[
+\|\Delta\|_1\ge\mathcal M(q)\mathcal M(\tilde Y)\ge2^{-8L}(4r)^{L+1},\qquad \|\Delta_0\|_1\ge2^{-8L-1}(4r)^{L+1}
+\]
+for large $L$.
+
+Suppose first that $A_0\ne0$ and $T_0\ne0$.
+The argument of Lemma~\ref{q:le-transition}(d) shows that the exponents of $\Delta_0$ in $y$ lie in two disjoint intervals with at most $2\tilde d+1\le\lfloor L/15\rfloor+1$ integers altogether, all at most $L+2\tilde d\le16L/15$.
+Write $\Delta_0=\kappa\sum_\nu c_\nu(y/y_0)^\nu$ with $\sum|c_\nu|=1$.
+Changing the variable from $t$ to $s=y/y_0=(t-a)/y_0+1$ changes the coefficient sum of a polynomial of degree $D\le9L$ by a factor between $4^{-D}$ and $5^D$, since the coefficient sums of the affine substitutions $t=a-y_0+y_0s$ and $s=(t-a+y_0)/y_0$ are less than $4$ and $5$, respectively.
+So $\kappa\ge e^{-C_1L}$ for a constant $C_1$.
+As before, Lemmas~\ref{q:le-interp} and~\ref{q:le-circles} give a closed set $\Lambda_n$ of length at least $c_0r$ such that $|\Delta_0|\ge28^{-L}\kappa$ on the corresponding circles.
+There, by~\eqref{q:eq-sup-negl} and $\kappa\ge e^{-C_1L}$, $|\Delta|\ge28^{-L}\kappa(1-o(1))$ and $|y^LT|\le((1.01)^L+o(1))\kappa$.
+So~\eqref{q:eq-identity-g} gives $|p/q-\tilde U/\tilde V|\le2(28\cdot1.01/30)^L$ for large $L$.
+
+Suppose next that $A_0=0$ or $T_0=0$.
+Then $\Delta_0$ is a single group of degree at most $9L$.
+Let $\varpi$ be the maximum of $|\Delta_0|$ on $|t-a|\le r/2$.
+Cauchy's estimates give the coefficients of $\Delta_0$ in powers of $t-a$ modulus at most $\varpi(2/r)^k$.
+Expanding back in powers of $t$ costs a factor $(1+|a|)^k\le3^k$.
+So $\|\Delta_0\|_1\le(9L+1)(6/r)^{9L}\varpi$, and $\varpi\ge e^{-C_2L}$ for a constant $C_2$.
+Choose $t_*$ with $|t_*-a|\le r/2$ and $|\Delta_0(t_*)|=\varpi$.
+If $\Delta_0$ is constant, take $\Lambda_n=[r/2,5r/2]$.
+Otherwise Lemma~\ref{q:le-circles} with $\Theta=9L\log7$ gives a closed set $\Lambda_n$ of length at least $c_0r$ such that $|\Delta_0|\ge7^{-9L}e^{-C_2L}$ on the corresponding circles.
+By~\eqref{q:eq-sup-negl}, $|\Delta|\ge e^{-C_3L}$ there.
+If $T_0=0$, then $|y^LT|=|y^L(T-T_0)|\le e^{-L\log L/4096}$, so $|y^LT/\Delta|=o(1)$.
+If $A_0=0$, then $y^LT=\Delta-A=\Delta-(A-A_0)$, so $|y^LT/\Delta|\le1+o(1)$.
+In both cases~\eqref{q:eq-identity-g} gives $|p/q-\tilde U/\tilde V|\le2\cdot30^{-L}$ for large $L$.
+
+In every case $q\ne0$ on the selected circles, since $\Delta=q\tilde Y\ne0$ there.
+On these circles $|\tilde U/\tilde V-U/V|\le e\sum_{k\ge0}|t|^{-k}/k!\le e^2$ and $|G|\le|F|+e^{1+1/|t|}<1+e^2$.
+With Lemma~\ref{q:le-ann} this gives, for large $n$,
+\[
+\Bigl|\frac pq-J_v\Bigr|<3+e^2,\qquad \Bigl|\frac pq-G\Bigr|\ge(8/5)^{m_v}-4-2e^2 .
+\]
+The area and pole arguments for $f$ now apply word for word, with $3+e^2$ in place of $3$.
+This completes the proof of Theorem~\ref{th:C}.
+\qed
+
+\medskip
+All numerical inequalities in this proof are elementary: $e^{5/4}<4$, $e^{5/4}/4<0.88$, $40e<128$, $(1+3r)^2\le1.01$, $(16/15)\log6<\log7$, $28\cdot1.01<30$ and $2/31+2/1024<1/15$.
+
+\medskip
+The area and error estimates survive the addition of a rational function with algebraic coefficients.
+This stability gives the density of failure in Theorem~\ref{th:cat}.
+The summand $e^{1+z}$ again provides normality.
+The rational summand is absorbed exactly into the rational function $\tilde U/\tilde V$ of the proof, at the cost of a fixed number of degrees.
+
+\begin{proposition}\label{q:pr-Cpert}
+Let $R=X_1/X_2$ be a rational function, with $X_1,X_2$ polynomials with algebraic coefficients and $X_2(0)\ne0$.
+Let $\eta\ne0$ be algebraic, and put $g=R+\eta\,(f+e^{1+z})$ with $f$ as in~\eqref{q:eq-C-f}.
+Then every diagonal entry of $g$ has full degree and exact contact.
+Let $K$ and $c$ be as in the proof of Theorem~\ref{th:C}.
+For every sufficiently large $n$, depending on $R$ and $\eta$, there is a compact set $E_n\subset K$ of area at least $c$ on which $g$ and $[n/n]_g$ are finite and
+\[
+|[n/n]_g(z)-g(z)|\ge|\eta|\bigl((8/5)^{n/8192}-5\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+If $(P,Q)$ solves~\eqref{q:eq-pade} for a germ $g'$, then $(\eta P,Q)$ solves it for $\eta g'$.
+So $[n/n]_{\eta g'}=\eta[n/n]_{g'}$, and normality is unchanged.
+Replacing $g$ by $g/\eta$ and $R$ by $R/\eta$, we may assume $\eta=1$.
+
+\emph{Normalization.}
+Write $g(z)=c_0+\sum_{\ell\ge0}\gamma_\ell z^{\ell+1}$ and $\gamma_{-1}=c_0$.
+The Taylor coefficients of $R$ are algebraic and those of $f$ are rational, and $f(0)=0$.
+So $\gamma_\ell=\alpha_\ell+e\beta_\ell$ for $\ell\ge-1$, with $\beta_\ell=1/(\ell+1)!$ as in the proof of Theorem~\ref{th:C} and algebraic $\alpha_\ell$, where $\alpha_{-1}=R(0)$.
+For $s\in\{-1,0,1\}$ and $m\ge1$ the determinant $\det(\gamma_{a+b+s})_{0\le a,b<m}$ is $\Phi(e)$ for a polynomial $\Phi$ with algebraic coefficients.
+Its coefficient of $X^m$ is $\det(1/(a+b+s+1)!)_{0\le a,b<m}$, which is nonzero by the Vandermonde reduction in the proof of Theorem~\ref{th:C}.
+Since $e$ is transcendental, it is not a root of a nonzero polynomial with algebraic coefficients, so $\Phi(e)\ne0$.
+Lemma~\ref{q:le-pade} gives full degree and exact contact.
+
+\emph{The rational summand.}
+Let $N=\max(\deg X_1,\deg X_2)$ and $\hat X_k(t)=t^NX_k(1/t)$ for $k=1,2$.
+Then $R(1/t)=\hat X_1(t)/\hat X_2(t)$, $\deg\hat X_2=N$, and the leading coefficient of $\hat X_2$ is $X_2(0)$.
+Let $n$, $j$, $L$, $v$, $a$, $U$, $V$, $d$, $C$, $Y$, $y$ and $\beta$ be as in the part of the proof of Theorem~\ref{th:C} headed \emph{Estimates for $g$}.
+Let $(P,Q)$ be the solution of~\eqref{q:eq-pade} for $g$ at $n$ with $\|Q\|_1=1$, let $p,q$ be the reversed polynomials, and let $G(t)=g(1/t)=F(t)+e\,e^{1/t}+R(1/t)$.
+Then $qG-p=O(t^{-n-1})$.
+Put
+\[
+\tilde V=t^\beta V\hat X_2,\qquad
+\tilde U=t^\beta U\hat X_2+eV\hat X_2\sum_{k=0}^\beta\frac{t^{\beta-k}}{k!}+t^\beta V\hat X_1,\qquad
+\tilde Y=t^\beta Y\hat X_2,
+\]
+and $\tilde d=d+\beta+N$.
+Then $\tilde U/\tilde V=U/V+e\sum_{k\le\beta}t^{-k}/k!+R(1/t)$, $C=\tilde Y/(\tilde Vy^L)$, $\deg\tilde V=\tilde d$ and $\deg\tilde Y\le\tilde d$.
+Since $\tilde d\le L(1/31+1/1024)+N$ and $2/31+2/1024<1/15$, for sufficiently large $L$ we have $2\tilde d<\lfloor L/15\rfloor$ and $\tilde d<n$.
+
+\emph{The estimates.}
+With these definitions the part of the proof of Theorem~\ref{th:C} headed \emph{Estimates for $g$} applies, from the definition of $T$, $A$ and $\Delta$ to the bounds for $|p/q-\tilde U/\tilde V|$, with two changes.
+The identity $G=\tilde U/\tilde V+C+E+R_1$ used there holds as before, as an identity of Laurent series at infinity.
+First, all roots of $V$ have modulus less than $2$, so $\|q\tilde V\|_1\le3^d\|\hat X_2\|_1$.
+The bounds for $\|T-T_0\|_1$ and $\|A-A_0\|_1$ acquire the factor $\|\hat X_2\|_1$, and~\eqref{q:eq-negl} still holds for large $L$.
+Second, the leading coefficient of $\tilde Y$ is that of $Y$ times $X_2(0)$.
+So the lower bounds for $\|\Delta\|_1$ and $\|\Delta_0\|_1$ acquire the factor $|X_2(0)|$, and the constants $C_1$, $C_2$ and $C_3$ there now depend on $R$.
+The degree bound $\deg(\Delta-\Delta_0)\le n+\tilde d\le9L$ holds in all cases. If both $A_0$ and $T_0$ are nonzero, the exponents lie in two disjoint intervals containing at most $2\tilde d+1\le\lfloor L/15\rfloor+1$ integers, all at most $16L/15$. If one group is zero, use the degree-$9L$ argument of the proof of Theorem~\ref{th:C}.
+So for large $n$ there is a closed set $\Lambda_n\subset[r/2,5r/2]$ of length at least $c_0r$ with the following property.
+On every circle $|t-a|=u$ with $u\in\Lambda_n$ we have $\Delta=q\tilde Y\ne0$, so $q(t)\ne0$ and $\hat X_2(t)\ne0$, and
+\[
+\Bigl|\frac pq-\frac{\tilde U}{\tilde V}\Bigr|\le2\Bigl(\frac{28\cdot1.01}{30}\Bigr)^L<1 .
+\]
+
+\emph{The error.}
+On such a circle $|t|>1$, and $G-\tilde U/\tilde V=F-U/V+E$ with $E=e\sum_{k>\beta}t^{-k}/k!$, so $|E|\le2e/(\beta+1)!<1$.
+Since $U/V=S_j$, Lemma~\ref{q:le-ann} gives $|F-U/V|\ge|J_v|-|S_j-J_v|-|F|>(8/5)^{m_v}-3$.
+Hence $|p/q-G|>(8/5)^{m_v}-5\ge(8/5)^{n/8192}-5$, since $m_v\ge L/1024>n/8192$ by Lemma~\ref{q:le-table}(c) and~\eqref{q:eq-scale}.
+Let $G_n$ be the union of these circles and $E_n=\{1/t:t\in G_n\}$.
+As in the proof of Theorem~\ref{th:C}, $E_n\subset K$ is compact and has area at least $c$.
+For $z=1/t\in E_n$ the value $g(z)=G(t)$ is finite, since $f$ is holomorphic on $K$ and $X_2(z)=t^{-N}\hat X_2(t)\ne0$.
+Also $Q(z)=z^nq(t)\ne0$, so $[n/n]_g(z)=p(t)/q(t)$ is finite, and the error is $p(t)/q(t)-G(t)$.
+\end{proof}
+
+\subsection{No criterion from the singular set}\label{su:D}
+
+For a set $I\subseteq\{0,1,2,\dots\}$ of block indices put
+\[
+F_I(t)=\sum_{i\in I}F_i(t),\qquad f_I(z)=F_I(1/z).
+\]
+By Lemma~\ref{q:le-C-block}(a) and~\eqref{q:eq-C-sum}, $f_I$ is holomorphic in $|z|<1/(1-r)$.
+Define $\rho_*=(h+4r)/A_*$, where
+\begin{equation}\label{q:eq-Kconst}
+A_*^{-1}=\Bigl(\frac{4r}{h+4r}\Bigr)^\lambda\lambda^{-\lambda}(1-\lambda)^{-(1-\lambda)} .
+\end{equation}
+We show below that $\rho_*<h$.
+Let $\mathcal D_\pm$ be the closed disks in the $z$-plane that are the images of $\{|t-b_0|\le\rho_*\}$ and $\{|t-b_1|\le\rho_*\}$ under $z=1/t$.
+They lie in $|z|>1$, since $|b_i|+\rho_*<1$.
+
+\begin{theorem}\label{th:D}
+Let $I\subseteq\{0,1,2,\dots\}$ and let $g$ be $f_I$ or $f_I+e^{1+z}$.
+\begin{enumerate}
+\item[(a)] A subsequence of the diagonal Pad\'e approximants of $g$ that converges in capacity on every compact subset of $\DD$ exists if and only if infinitely many blocks are omitted, that is, the complement of $I$ is infinite.
+If the complement of $I$ is infinite and $g=f_I$, a subsequence converges uniformly on the closed unit disk.
+If $g=f_I+e^{1+z}$, every diagonal entry of $g$ has full degree and exact contact, for every $I$.
+\item[(b)] Suppose that $I$ contains infinitely many even and infinitely many odd indices.
+Then $f_I$ continues analytically to the complement of $\mathcal D_+\cup\mathcal D_-$ on the Riemann sphere, $f_I+e^{1+z}$ continues analytically to the complement of $\mathcal D_+\cup\mathcal D_-$ in $\C$, and the two boundary circles are natural boundaries of both functions.
+These circles do not depend on $I$.
+\end{enumerate}
+\end{theorem}
+
+In particular $I=\{0,1,2,\dots\}$ and $I=\{0,3,6,\dots\}$ give germs with the same maximal domain of continuation and the same natural boundaries.
+The first has no subsequence converging in capacity on all compact subsets of $\DD$, and the second has a subsequence converging uniformly on $\overline\DD$.
+So no criterion whose only input is the singular set or the maximal domain of continuation can decide whether such a subsequence exists.
+The ordering of the Taylor data distinguishes the two germs.
+
+\begin{proof}[Proof of (a)]
+The normalization statement for $f_I+e^{1+z}$ has the proof given for $f+e^{1+z}$ in Subsection~\ref{q:su-Cproof}.
+That proof used only that the Taylor coefficients of the block sum are rational.
+
+Suppose that only finitely many blocks are omitted.
+Let $i_0$ exceed every omitted index.
+For large $n$ the scale $L=32^j$ of~\eqref{q:eq-scale} has $j\ge2i_0+4$.
+Then the change $C_j$ and the surviving phantom $J_v$ of Lemma~\ref{q:le-table} belong to retained blocks.
+Replace $S_j$, $U_j$ and $V_j$ by the sums and products over retained blocks only.
+This can only lower $d_j$.
+Lemmas~\ref{q:le-table}, \ref{q:le-ann} and~\ref{q:le-transition} and the proof in Subsection~\ref{q:su-Cproof} then apply without change, for $f_I$ and for $f_I+e^{1+z}$.
+So for every large $n$ the error exceeds $(8/5)^{n/8192}-C_0$ on a compact subset of $K$ of area at least $c$, and no subsequence converges in capacity on $K$, by the proof of Corollary~\ref{co:C}.
+
+Suppose that infinitely many blocks are omitted.
+Let $i\ge1$ be an omitted index, and put $L=L_{i-1}=32^{2i+1}$ and $n=2L$.
+Let $S=\sum_{k\in I,\,k<i}F_k$.
+Each $F_k$ is a rational function in $z$ of the form $\Pi_k(z)/(1-b_kz)^{L_k}$ with $\deg\Pi_k\le L_k$ and $\Pi_k(0)=0$.
+So $S$ has numerator and denominator degrees at most $\sum_{k<i}L_k<\frac32L\le n$.
+The retained blocks with $k>i$ have $m_k\ge m_{i+1}=32L>2n$.
+So $f_I-S=O(z^{32L})$ by Lemma~\ref{q:le-C-block}(b).
+Hence the numerator and denominator of $S$ solve~\eqref{q:eq-pade} for $f_I$ at $n$, and $[n/n]_{f_I}=S$.
+On $|z|\le1$, Lemma~\ref{q:le-C-block}(a) gives
+\[
+|f_I-S|\le\sum_{k>i}\Bigl(\frac{e^{5/4}}4\Bigr)^{m_k}.
+\]
+As $i$ runs through the omitted indices, this tends to zero.
+So this subsequence converges uniformly on $\overline\DD$, hence in capacity on every compact subset of $\DD$.
+
+Now let $g=f_I+e^{1+z}$, with $i$, $L$, $n$ and $S$ as in the previous paragraph.
+Let $\tau(z)=\sum_{k\le L/2}e\,z^k/k!$ and $\varepsilon(z)=e^{1+z}-\tau(z)$.
+Write $V=\prod_{k\in I,\,k<i}(1-b_kz)^{L_k}$ and $U=SV+\tau V$.
+Then $\deg V<\frac32L$ and $\deg U\le2L=n$.
+Let $(P,Q)$ be the Pad\'e pair of $g$ at $n$ with $\|Q\|_1=1$.
+Then
+\[
+PV-QU=QV\varepsilon+QV(f_I-S)-V(Qg-P).
+\]
+The left side has degree at most $2n$.
+The last two terms on the right are $O(z^{2n+1})$.
+So $PV-QU$ is the truncation through degree $2n$ of $QV\varepsilon$.
+Since $\|V\|_1\le2^n$ and the coefficients of $\varepsilon$ are $e/k!$ with $k>L/2=n/4$,
+\[
+\|PV-QU\|_1\le(2n+1)\,2^n\,\frac{e}{\lceil n/4\rceil!}\le e^{-n\log n/8}
+\]
+for large $n$.
+On $|z|\le1$ we have $|V|\ge(1/16)^{\deg V}\ge16^{-n}$, since $1-|b_k|>1/16$.
+Hence on $|z|\le1$, at points where $Q\ne0$,
+\[
+\Bigl|\frac PQ-g\Bigr|\le\frac{|PV-QU|}{|Q||V|}+|f_I-S|+|\varepsilon|\le\frac{16^ne^{-n\log n/8}}{|Q|}+|f_I-S|+|\varepsilon| .
+\]
+Let $B_n=\{|z|\le1:\ |Q(z)|\le e^{-n\log n/16}\}$.
+Off $B_n$ the right side tends to zero uniformly as $i$ runs through the omitted indices.
+The entry is in lowest terms, so its poles lie in $B_n$.
+By Lemma~\ref{le:cap}(d), $\capa(B_n)\to0$.
+So for every $\epsilon>0$ the exceptional set of the error on $\overline\DD$ lies in $B_n$ for large $n$ in the subsequence, and the subsequence converges in capacity on $\overline\DD$.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Fix a sign $\xi=\pm1$.
+Let $I_\xi$ be the set of $i\in I$ with $(-1)^i=\xi$, and suppose $I_\xi$ is infinite.
+Write $b=\xi(15/16-r)$, $a=\xi(1+3r)$, so $a-b=\xi(h+4r)$, and put
+\[
+\omega=\frac{a-b}{t-b},\qquad \zeta=\frac\omega{A_*},\qquad \varkappa=\frac{4r}{h+4r}.
+\]
+For $i\in I_\xi$, write $N=L_i$ and $m=m_i=\lambda N$.
+Either $\xi=1$, or $i$ is odd and $m$ is even.
+In both cases $\xi^m=1$, so
+\[
+F_i=\varkappa^{\lambda N}\sum_{k=\lambda N}^N\binom{k-1}{\lambda N-1}\omega^k=\sum_kc_k\zeta^k,\qquad c_k=\varkappa^{\lambda N}\binom{k-1}{\lambda N-1}A_*^k .
+\]
+The supports $[m_i,L_i]$ of the blocks in $I_\xi$ are disjoint.
+The next block of the same sign starts at $m_{i+2}=32L_i$, and the previous one ends at $L_{i-2}=L_i/32^4$.
+Put $c_k=0$ for $k$ outside the blocks.
+On $|t-b|\ge h$ the series $\sum_{i\in I_\xi}F_i$ converges normally, and there $|\zeta|\le(h+4r)/(hA_*)<1$ by the bound on $A_*$ proved below.
+So $F_{I_\xi}=\sum_kc_k\zeta^k$ on that region, and the identity theorem extends this to the disk of convergence of the power series.
+
+\emph{The endpoint coefficient.}
+Since $\binom{N-1}{\lambda N-1}=\lambda\binom N{\lambda N}$, Stirling's formula and~\eqref{q:eq-Kconst} give
+\begin{equation}\label{q:eq-endpoint}
+\sqrt N\,c_N\to C_*=\sqrt{\frac{\lambda}{2\pi(1-\lambda)}}>0
+\end{equation}
+as $N=L_i$, $i\in I_\xi$, tends to infinity.
+Within a block the backward ratios are
+\[
+\frac{c_{k-1}}{c_k}=\frac{k-\lambda N}{(k-1)A_*}\le\frac1{A_*},
+\]
+and for fixed $s\ge0$ they give $c_{N-s}/c_N\to\gamma^s$ with $\gamma=(1-\lambda)/A_*$.
+
+\emph{The size of $A_*$.}
+At $|t-b|=h$ we have $|\omega|=(h+4r)/h$.
+Lemma~\ref{q:le-C-block}(a) bounds the single term $k=N$ there: $\varkappa^{\lambda N}\binom{N-1}{\lambda N-1}((h+4r)/h)^N\le(e^{5/4}/4)^{\lambda N}$.
+Taking $N$-th roots and letting $N\to\infty$ gives $A_*^{-1}(h+4r)/h\le(e^{5/4}/4)^\lambda<1$.
+So $A_*>(h+4r)/h>1$, and $\rho_*<h$.
+
+\emph{Radius one.}
+The ratio bound gives $|c_k|\le c_N$ in each block, so the coefficients are bounded.
+By~\eqref{q:eq-endpoint} and since $I_\xi$ is infinite, $\limsup|c_k|^{1/k}=1$.
+So $F_{I_\xi}$ is holomorphic in $|\zeta|<1$, that is in $|t-b|>\rho_*$ including $t=\infty$, and the radius of convergence is one.
+
+\emph{No arc is regular.}
+Suppose $F_{I_\xi}$, as a function of $\zeta$, continued analytically from $|\zeta|<1$ to a neighborhood of a closed arc $\Gamma$ of the unit circle.
+Let $\phi\ge0$ be a smooth function of $\theta$, not identically zero, supported in the interior of $\Gamma$.
+Then $\psi(\theta)=\phi(\theta)F_{I_\xi}(e^{i\theta})$, extended by zero, is a smooth function on the circle.
+So its Fourier coefficients satisfy $\sqrt N\,\widehat\psi(N)\to0$.
+Let $\widehat\phi(\sigma)=\int\phi(\theta)e^{-i\sigma\theta}\,d\theta/2\pi$.
+As $\varrho\uparrow1$ the functions $F_{I_\xi}(\varrho e^{i\theta})$ converge uniformly on the support of $\phi$.
+Since the $c_k$ are bounded and $\widehat\phi$ decreases faster than any power, dominated convergence gives
+\[
+\widehat\psi(N)=\lim_{\varrho\uparrow1}\sum_kc_k\varrho^k\widehat\phi(N-k)=\sum_kc_k\widehat\phi(N-k).
+\]
+Take $N=L_i$ with $i\in I_\xi$.
+The terms with $|k-N|>N/2$ contribute at most $\sup|c_k|\sum_{|\sigma|>N/2}|\widehat\phi(\sigma)|=o(N^{-1/2})$.
+For $N<k\le3N/2$ we have $c_k=0$, by the gap after the block.
+For $N/2\le k\le N$ the index $k$ lies in the block of $N$, since that block starts at $\lambda N<N/2$ and the previous block ends below $N/2$.
+So
+\[
+\sqrt N\sum_{N/2\le k\le N}c_k\widehat\phi(N-k)=\sqrt N\,c_N\sum_{0\le s\le N/2}\frac{c_{N-s}}{c_N}\widehat\phi(s).
+\]
+The ratios are at most $A_*^{-s}$ and converge to $\gamma^s$.
+By dominated convergence and~\eqref{q:eq-endpoint} the right side tends to
+\[
+C_*\sum_{s\ge0}\gamma^s\widehat\phi(s)=C_*\int\frac{\phi(\theta)}{1-\gamma e^{-i\theta}}\,\frac{d\theta}{2\pi}.
+\]
+Since $0<\gamma<1$, the real part of $1/(1-\gamma e^{-i\theta})$ equals $(1-\gamma\cos\theta)/|1-\gamma e^{-i\theta}|^2>0$.
+So the limit has positive real part, and $\sqrt N\,\widehat\psi(N)\not\to0$.
+This contradiction shows that no arc of $|t-b|=\rho_*$ can be crossed by continuation from $|t-b|>\rho_*$.
+
+\emph{Conclusion.}
+The sum $F_{I_{-\xi}}$ of the blocks of the other sign is holomorphic on $|t+b|>\rho_*$, which contains the closed disk $|t-b|\le h$.
+So $F_I=F_{I_\xi}+F_{I_{-\xi}}$ is holomorphic on the complement of the two closed disks $|t\mp(15/16-r)|\le\rho_*$, including $t=\infty$, and every arc of either boundary circle is a natural boundary.
+Under $z=1/t$ this region is the complement of $\mathcal D_+\cup\mathcal D_-$ on the sphere, with $t=\infty$ corresponding to $z=0$ and $t=0$ to $z=\infty$.
+The radius $\rho_*$ and the centers do not depend on $I$.
+Adding $e^{1+z}$, which is entire, changes neither circle.
+It adds an isolated essential singularity at $z=\infty$.
+\end{proof}
+
+\subsection{A finite-jet form of the whole-disk question}\label{su:jet}
+
+Theorem~\ref{th:D} shows that the singular set does not decide whether one diagonal subsequence converges in capacity on every compact subset of $\DD$.
+This subsection shows that the question can be restated through the Taylor coefficients alone.
+At each index $n$ we compute from $c_0,\dots,c_{2n}$ a number in $[0,1]$, and a convergent subsequence exists exactly when these numbers have lower limit zero.
+The restatement is asymptotic, and Remark~\ref{re:jet-asymp} shows that no bounded initial jet decides the question.
+
+Two ingredients are needed.
+The first is a comparison rational function, computed from the same jet by a least-squares problem, that converges in capacity along all indices, even beyond the first pole of $f$.
+The second is a test that detects the capacity of a superlevel set of a rational function of bounded degree by one configuration of a fixed number of points.
+
+Throughout, $f$ is meromorphic in $\DD$ and analytic at $0$, with $f(z)=\sum_{j\ge0}c_jz^j$ near $0$, and $R_n=[n/n]_f$ is the reduced diagonal entry at every index $n$, as in Subsection~\ref{su:padeprelim}.
+No contact condition is imposed on the indices.
+The notation of this subsection is local to it.
+For $k\ge2$ put
+\[
+\varrho_k=1-\frac1k,\qquad\varrho_k^+=\frac{1+\varrho_k}2,\qquad\mathcal K_k=\{|z|\le\varrho_k\}.
+\]
+For a compact set $K\subset\DD$, a rational function $R$ and $\epsilon>0$ let
+\[
+\mathcal E_K(R,\epsilon)=\{z\in K:\ f\text{ or }R\text{ has a pole at }z,\text{ or }|R(z)-f(z)|\ge\epsilon\}.
+\]
+Off the finitely many poles of $f$ and $R$ in $K$ this set is closed, and its closure adds only such poles, which it contains.
+So $\mathcal E_K(R,\epsilon)$ is compact.
+By the definition in Subsection~\ref{su:capprelim}, rational functions $R_n$ converge to $f$ in capacity on $K$ along an index set $S$ exactly when $\capa\mathcal E_K(R_n,\epsilon)\to0$ along $S$ for every $\epsilon>0$.
+For a Borel probability measure $\mu$ on the closed unit disk we write $I_2(\mu)=\iint\log(2/|z-w|)\,d\mu(z)\,d\mu(w)=I(\mu)+\log2$.
+The kernel is nonnegative there, and the infimum of $I_2$ over probability measures on a compact set $E$ in the closed disk is $\log(2/\capa E)$.
+
+\medskip
+\noindent\textbf{The comparison pair.}
+Fix $n\ge1$ and $k\ge2$, and put $j_n(z)=\sum_{i=0}^nc_iz^i$.
+For a polynomial $\psi=\sum_{i=0}^n\psi_iz^i$ with $\psi_0=1$ let $\varphi=\sum_{i=0}^n\varphi_iz^i$ be the truncation of $\psi j_n$ at degree $n$, and minimize
+\begin{equation}\label{eq:jet-ls}
+\sum_{i=0}^n(\varrho_k^+)^{2i}\bigl(|\varphi_i|^2+|\psi_i|^2\bigr)
+\end{equation}
+over $(\psi_1,\dots,\psi_n)\in\C^n$.
+Since $\varphi$ depends affinely on $(\psi_1,\dots,\psi_n)$, the quantity~\eqref{eq:jet-ls} is a quadratic function whose quadratic part is at least $\sum_{i\ge1}(\varrho_k^+)^{2i}|\psi_i|^2$.
+So it has a unique minimizer, the solution of a nonsingular linear system.
+We denote the minimizing pair by $(\Phi_{n,k},\Psi_{n,k})$.
+
+\medskip
+\noindent\textbf{The score.}
+Write $R_n=P/Q$ in lowest terms with $\deg P,\deg Q\le n$.
+The difference
+\[
+\mathcal G_{n,k}=R_n-\frac{\Phi_{n,k}}{\Psi_{n,k}}=\frac{P\Psi_{n,k}-Q\Phi_{n,k}}{Q\Psi_{n,k}}
+\]
+is a rational function.
+Write it in lowest terms as $\alpha_{n,k}/\beta_{n,k}$, normalized by $\beta_{n,k}(0)=1$, with $\alpha_{n,k}=0$ and $\beta_{n,k}=1$ if $\mathcal G_{n,k}=0$.
+This normalization is possible because both quotients in the difference are regular at $0$.
+Both polynomials have degree at most $2n$.
+For $\epsilon\ge0$ put
+\[
+\mathcal L_{n,k}(\epsilon)=\{z\in\mathcal K_k:\ |\alpha_{n,k}(z)|\ge\epsilon|\beta_{n,k}(z)|\},
+\]
+a compact set.
+Let $\sigma_{n,k}$ be the largest $s\in[0,1]$ for which there are points $z_1,\dots,z_{12n}\in\mathcal L_{n,k}(s)$ with
+\begin{equation}\label{eq:jet-conf}
+\prod_{1\le i<j\le12n}|z_i-z_j|\ge(2s)^{\binom{12n}2}.
+\end{equation}
+The value $s=0$ is admissible.
+If admissible values $s_\nu$ converge to $s$, a subsequence of their configurations converges in the compact set $\mathcal K_k^{12n}$, and the limit configuration satisfies the closed conditions at $s$.
+So the largest admissible value exists.
+For $n\ge2$ put
+\[
+\sigma_n=\max_{2\le k\le n}\min\Bigl(\frac1k,\sigma_{n,k}\Bigr).
+\]
+
+\begin{proposition}\label{pr:A}
+Let $f$ be meromorphic in $\DD$ and analytic at $0$.
+\begin{enumerate}
+\item[(a)] The number $\sigma_{n,k}$ depends only on $k$ and $c_0,\dots,c_{2n}$.
+For fixed $n\ge1$, $k\ge2$ and $s\in[0,1]$, the inequality $\sigma_{n,k}\ge s$ holds exactly when a finite system of polynomial inequalities in the real and imaginary parts of $z_1,\dots,z_{12n}$ has a solution, where the coefficients of the system are polynomials in $s$ and in the real and imaginary parts of the coefficients of $\alpha_{n,k}$ and $\beta_{n,k}$.
+For fixed $n$ and $k$, the set of jets and thresholds $s\in[0,1]$ passing this test is semialgebraic in the real and imaginary parts of the jet and in $s$.
+\item[(b)] For every infinite set $S$ of indices and every $k\ge2$, the entries $R_n$ converge to $f$ in capacity on $\mathcal K_k$ as $n\to\infty$ in $S$ if and only if $\sigma_{n,k}\to0$ as $n\to\infty$ in $S$.
+\item[(c)] For every infinite set $S$ of indices, the entries $R_n$ converge to $f$ in capacity on every compact subset of $\DD$ as $n\to\infty$ in $S$ if and only if $\sigma_n\to0$ as $n\to\infty$ in $S$.
+\item[(d)] Some diagonal subsequence converges to $f$ in capacity on every compact subset of $\DD$ if and only if $\liminf_{n\to\infty}\sigma_{n,k}=0$ for every $k\ge2$, and if and only if $\liminf_{n\to\infty}\sigma_n=0$.
+No diagonal subsequence does so if and only if there are $k\ge2$ and $s>0$ with $\sigma_{n,k}\ge s$ for all large $n$.
+\item[(e)] The answer to the existence question in (d) is unchanged if the subsequence is required to use only indices with normalized full contact, in the sense of Subsection~\ref{su:padeprelim}.
+\end{enumerate}
+\end{proposition}
+
+The proof uses four lemmas.
+The first lets us discard finitely many sets of small capacity.
+
+\begin{lemma}\label{le:jet-union}
+Let $E_1,\dots,E_b$ be compact subsets of the closed unit disk.
+Then
+\[
+\capa(E_1\cup\dots\cup E_b)\le2\Bigl(\max_i\frac{\capa E_i}2\Bigr)^{1/b^2}.
+\]
+In particular, if each of finitely many sequences of compact subsets of the closed unit disk has capacity tending to zero, then so does the sequence of their unions.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the union and let $\mu$ be a probability measure on $E$.
+Put $F_1=E_1$ and $F_i=E_i\setminus(E_1\cup\dots\cup E_{i-1})$ for $i\ge2$.
+These Borel sets partition $E$, so some $F_i$ has $m=\mu(F_i)\ge1/b$.
+The restriction $\nu$ of $\mu$ to $F_i$ is carried by $E_i$, and $\nu/m$ is a probability measure on $E_i$.
+Since the kernel is nonnegative,
+\[
+I_2(\mu)\ge\iint\log\frac2{|z-w|}\,d\nu(z)\,d\nu(w)=m^2I_2(\nu/m)\ge b^{-2}\log\frac2{\capa E_i}.
+\]
+Taking the infimum over $\mu$ gives $\log(2/\capa E)\ge b^{-2}\min_i\log(2/\capa E_i)$, which is the claim.
+\end{proof}
+
+The second lemma is the comparison.
+It holds along all indices, and it uses the poles of $f$ only through a polynomial that cancels them.
+
+\begin{lemma}\label{le:jet-comp}
+For each $k\ge2$, $\Phi_{n,k}/\Psi_{n,k}\to f$ in capacity on $\mathcal K_k$ as $n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Fix $k$ and $\varrho'\in(\varrho_k^+,1)$.
+The function $f$ has finitely many poles in $|z|\le\varrho'$, none at $0$.
+Let $b$ be the polynomial with $b(0)=1$ whose zeros are these poles, with their multiplicities, and let $d=\deg b$.
+Then $bf$ is holomorphic in $|z|<\varrho'$.
+Write $bf=\sum_ie_iz^i$ and $b=\sum_i\beta_iz^i$.
+Since $\varrho_k^+<\varrho'$, the number $M_k=\sum_{i\ge0}(\varrho_k^+)^{2i}(|e_i|^2+|\beta_i|^2)$ is finite.
+For $n\ge d$ the polynomial $\psi=b$ is admissible in~\eqref{eq:jet-ls}.
+Since $b(f-j_n)=O(z^{n+1})$, the truncation of $bj_n$ at degree $n$ is $\sum_{i\le n}e_iz^i$.
+So the minimum of~\eqref{eq:jet-ls} is at most $M_k$ for every $n\ge d$.
+
+Let $\Phi_{n,k}=\sum_i\varphi_iz^i$ and $\Psi_{n,k}=\sum_i\psi_iz^i$.
+For $|z|\le a\varrho_k^+$ with $0<a<1$ the Cauchy--Schwarz inequality gives
+\[
+|\Phi_{n,k}(z)|\le\Bigl(\sum_i(\varrho_k^+)^{2i}|\varphi_i|^2\Bigr)^{1/2}\Bigl(\sum_ia^{2i}\Bigr)^{1/2}\le M_k^{1/2}(1-a^2)^{-1/2},
+\]
+and the same bound holds for $\Psi_{n,k}$.
+So the pairs are locally bounded in $|z|<\varrho_k^+$ for $n\ge d$.
+
+Take any infinite set of indices.
+By Montel's theorem a further infinite subset $S'$ gives $\Phi_{n,k}\to\varphi_*$ and $\Psi_{n,k}\to\psi_*$ locally uniformly in $|z|<\varrho_k^+$, and the Taylor coefficients at $0$ converge.
+So $\psi_*(0)=1$.
+For fixed $i$ and $n\ge i$ we have $\varphi_i=\sum_{l\le i}\psi_lc_{i-l}$, and in the limit the same relation holds for the coefficients of $\varphi_*$ and $\psi_*$.
+Hence $\varphi_*=\psi_*f$ near $0$, and so on $|z|<\varrho_k^+$ as meromorphic functions.
+Since $\psi_*\not\equiv0$, it has finitely many zeros $\zeta_1,\dots,\zeta_p$ in $\mathcal K_k$.
+Every pole of $f$ in $\mathcal K_k$ is one of them, since $\varphi_*$ is holomorphic.
+
+Fix $\delta$ with $0<\delta<\min(1/4,1-\varrho_k)$.
+Let $W$ be $\mathcal K_k$ minus the open disks of radius $\delta$ about the $\zeta_i$.
+On the compact set $W$, $|\psi_*|\ge2\eta$ for some $\eta>0$, and $f=\varphi_*/\psi_*$ is holomorphic.
+For large $n\in S'$ we have $|\Psi_{n,k}|\ge\eta$ on $W$, so $\Phi_{n,k}/\Psi_{n,k}$ has no pole in $W$ and converges to $f$ uniformly on $W$.
+Hence for every $\epsilon>0$ and all large $n\in S'$ the set $\mathcal E_{\mathcal K_k}(\Phi_{n,k}/\Psi_{n,k},\epsilon)$ lies in the union of the closed disks of radius $\delta$ about the $\zeta_i$.
+These disks lie in $\DD$.
+By Lemma~\ref{le:cap}(b) the capacity of that union is at most $2(2\delta)^{1/p}$, and the union is empty if $p=0$.
+Since $\delta$ is arbitrary and $S'$ does not depend on $\delta$, the capacity tends to zero along $S'$.
+Every infinite set of indices contains such an $S'$, so the capacity tends to zero along all $n$.
+\end{proof}
+
+The third lemma compares capacity with the largest normalized product of distances over configurations of $m$ points.
+For a compact set $E$ in the closed unit disk and $m\ge2$ put
+\[
+d_m(E)=\max_{z_1,\dots,z_m\in E}\Bigl(\prod_{1\le i<j\le m}\frac{|z_i-z_j|}2\Bigr)^{1/\binom m2},
+\]
+with $d_m(E)=0$ if $E$ has fewer than $m$ points.
+The maximum exists by compactness, and $d_m(E)\le1$.
+
+\begin{lemma}\label{le:jet-config}
+Let $E$ be a compact subset of the closed unit disk and $m\ge2$.
+Then $\capa(E)/2\le d_m(E)$.
+If $E$ has at most $m/2$ connected components, then $\capa(E)/2\ge e^{-4}d_m(E)^8$.
+\end{lemma}
+
+\begin{proof}
+For the first inequality we may assume $\capa E>0$.
+Let $\eta>0$ and choose a probability measure $\mu$ on $E$ with $I_2(\mu)\le\log(2/\capa E)+\eta$.
+It has no atoms, since its energy is finite.
+Take $z_1,\dots,z_m$ independent with law $\mu$.
+By Tonelli's theorem the expected value of $\sum_{i<j}\log(2/|z_i-z_j|)$ is $\binom m2I_2(\mu)$.
+So some configuration in $E$ has this sum at most $\binom m2I_2(\mu)$, which gives $d_m(E)\ge e^{-\eta}\capa(E)/2$.
+Let $\eta\to0$.
+
+For the second inequality assume $d=d_m(E)>0$, take a maximizing configuration $z_1,\dots,z_m$, and put $J=-\log d\ge0$.
+Its points are distinct, and the sum of $\log(2/|z_i-z_j|)$ over ordered pairs $i\ne j$ is $m(m-1)J$.
+Every term of this sum is nonnegative.
+Discard each site that is the only site in its component of $E$.
+At most $m/2$ sites are discarded, so the set $I$ of remaining indices has $\ell\ge m/2$ elements.
+Each remaining site has another remaining site in its component, so $\ell\ge2$.
+For $i\in I$ let $\delta_i=\min\{|z_i-z_j|:j\in I,\ j\ne i\}$, attained at $j=j(i)$.
+
+Let $C_i$ be the component of $E$ that contains $z_i$.
+It is compact and connected, and it contains another remaining site, at distance at least $\delta_i$ from $z_i$.
+So the image of $C_i$ under $w\mapsto|w-z_i|$ contains $[0,\delta_i]$.
+For $N\ge1$ choose points $w_k\in C_i$ with $|w_k-z_i|=k\delta_i/(4N)$ for $1\le k\le N$, and let $\lambda_i$ be a weak limit of the uniform measures on $\{w_1,\dots,w_N\}$ as $N\to\infty$.
+Then $\lambda_i$ is a probability measure on $C_i$, and $|w-z_i|$ is uniformly distributed on $[0,\delta_i/4]$ under $\lambda_i$.
+For $w,w'$ in the support of $\lambda_i$ we have $|w-w'|\ge\bigl||w-z_i|-|w'-z_i|\bigr|$.
+With $\int_0^1\!\int_0^1\log(1/|u-v|)\,du\,dv=3/2$ this gives
+\[
+I_2(\lambda_i)\le\log\frac2{\delta_i}+\log4+\frac32 .
+\]
+For $i\ne l$ in $I$, points of the supports satisfy $|w-w'|\ge|z_i-z_l|-\delta_i/4-\delta_l/4\ge|z_i-z_l|/2$, since $\delta_i,\delta_l\le|z_i-z_l|$.
+So the mutual energy of $\lambda_i$ and $\lambda_l$ is at most $\log(2/|z_i-z_l|)+\log2$.
+
+Let $\lambda=\ell^{-1}\sum_{i\in I}\lambda_i$, a probability measure on $E$.
+The term $\log(2/\delta_i)$ equals $\log(2/|z_i-z_{j(i)}|)$, and the ordered pairs $(i,j(i))$ are distinct.
+So the sum of these terms is at most the sum of $\log(2/|z_i-z_l|)$ over ordered pairs $i\ne l$ in $I$.
+Hence
+\[
+I_2(\lambda)\le\frac{2}{\ell^2}\sum_{\substack{i,l\in I\\ i\ne l}}\log\frac2{|z_i-z_l|}+\frac{\log4+3/2}{\ell}+\log2
+\le\frac{2m(m-1)}{\ell^2}J+\frac{\log4+3/2}2+\log2\le8J+4,
+\]
+using $\ell\ge m/2$ and $\ell\ge2$.
+So $\log(2/\capa E)\le8J+4$, that is, $\capa(E)/2\ge e^{-4}d^8$.
+\end{proof}
+
+The last lemma bounds the number of components of a superlevel set.
+
+\begin{lemma}\label{le:jet-components}
+Let $G=\alpha/\beta$ be a nonconstant rational function in lowest terms, with $d=\max(\deg\alpha,\deg\beta)$.
+Let $0<\varrho<1$ and $\epsilon>0$.
+Then $L=\{|z|\le\varrho:\ |\alpha(z)|\ge\epsilon|\beta(z)|\}$ has at most $3d$ connected components.
+\end{lemma}
+
+\begin{proof}
+First let $C$ be a component of $L$ that does not meet the circle $|z|=\varrho$.
+We claim that $C$ contains a zero of $\beta$.
+Suppose not.
+Then $G$ is holomorphic on a neighborhood of the compact set $C$, and $|G|\ge\epsilon$ on $C$.
+Let $z_0\in C$ maximize $|G|$ on $C$.
+Then $|z_0|<\varrho$.
+If $|G(z_0)|>\epsilon$, an open disk about $z_0$ lies in $L$, hence in $C$, and $|G|$ has a local maximum at $z_0$.
+By the maximum principle $G$ is constant near $z_0$, hence constant, which is excluded.
+If $|G(z_0)|=\epsilon$, write $G(z)=G(z_0)+a(z-z_0)^k+O(|z-z_0|^{k+1})$ with $a\ne0$ and $k\ge1$.
+Choose $\vartheta$ with $ae^{ik\vartheta}/G(z_0)>0$, which is possible since $G(z_0)\ne0$.
+Then $|G(z_0+xe^{i\vartheta})|=\epsilon+|a|x^k+O(x^{k+1})>\epsilon$ for small $x>0$.
+So a short segment from $z_0$ in this direction lies in $L$, hence in $C$, and $|G|$ exceeds $|G(z_0)|$ on it.
+This contradicts the choice of $z_0$ and proves the claim.
+Distinct components are disjoint, so at most $\deg\beta\le d$ components miss the circle.
+
+Now consider the circle.
+The function $\Upsilon(\vartheta)=|\alpha(\varrho e^{i\vartheta})|^2-\epsilon^2|\beta(\varrho e^{i\vartheta})|^2$ is a real trigonometric polynomial of degree at most $d$.
+If $\Upsilon\equiv0$, the whole circle lies in $L$, and at most one component of $L$ meets it.
+Otherwise $e^{id\vartheta}\Upsilon(\vartheta)$ is a nonzero polynomial of degree at most $2d$ in $e^{i\vartheta}$, so $\Upsilon$ has at most $2d$ zeros.
+Let $A$ be the set of points of the circle where $\Upsilon\ge0$, which is the intersection of $L$ with the circle.
+If $A$ is empty or the whole circle, at most one component of $L$ meets the circle.
+Otherwise each component of $A$ is a point or a proper closed arc, and its endpoints are zeros of $\Upsilon$.
+Distinct components have disjoint sets of endpoints, so $A$ has at most $2d$ components.
+A component of $L$ that meets the circle contains the whole component of $A$ through a common point, and distinct components of $L$ contain disjoint components of $A$.
+So at most $2d$ components of $L$ meet the circle, and $L$ has at most $3d$ components.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:A}]
+(a) The entry $R_n$ depends only on $c_0,\dots,c_{2n}$, and the pair $(\Phi_{n,k},\Psi_{n,k})$ only on $c_0,\dots,c_n$ and $k$.
+So $\alpha_{n,k}$, $\beta_{n,k}$ and $\sigma_{n,k}$ depend only on $k$ and $c_0,\dots,c_{2n}$.
+Admissibility is downward closed in \(s\). Thus for \(s\in[0,1]\), \(\sigma_{n,k}\ge s\) if and only if the system $|z_i|^2\le\varrho_k^2$, $|\alpha_{n,k}(z_i)|^2\ge s^2|\beta_{n,k}(z_i)|^2$ for $1\le i\le12n$, and $\prod_{i<j}|z_i-z_j|^2\ge(2s)^{2\binom{12n}2}$ has a solution.
+After expanding the squared moduli, these are polynomial inequalities of the stated kind.
+To obtain a semialgebraic test directly in the jet, quantify over the coefficients of a homogeneous solution $(P_0,Q_0)$ of~\eqref{q:eq-pade}, of degrees at most $n$, with $Q_0\ne0$.
+In coefficient form the contact equations are polynomial in this pair and the jet.
+Quantify also over the comparison pair $(\Phi,\Psi)$, of degrees at most $n$, and impose $\Psi(0)=1$, $\Phi=[\Psi j_n]_{\le n}$ and the real stationary equations of~\eqref{eq:jet-ls} in the free coefficients of $\Psi$.
+These are polynomial conditions in the jet and pair coefficients with $n$ and $k$ fixed, and strict convexity makes the stationary pair the unique minimizer.
+For polynomials $\alpha,\beta$ of degrees at most $2n$ impose $\beta(0)=1$ and the coefficient identities
+\[
+\alpha Q_0\Psi=\beta(P_0\Psi-Q_0\Phi),\qquad U\alpha+V\beta=1
+\]
+with auxiliary polynomials $U,V$ of degrees at most $2n$.
+The second identity expresses coprimality, with this degree bound supplied by the polynomial Euclidean algorithm, including constant polynomials.
+Because $Q_0\Psi\ne0$, these conditions characterize the normalized reduced difference, including $(0,1)$ when the difference vanishes.
+All complex coefficient equations are pairs of real polynomial equations.
+Impose the configuration inequalities above and project out the coefficients of the auxiliary polynomials and the sites.
+Real quantifier elimination gives the claimed semialgebraic set, including jets with defective Pad\'e entries.
+
+(b) Fix $k$ and write $\mathcal E_n(\epsilon)=\mathcal E_{\mathcal K_k}(R_n,\epsilon)$, $\mathcal E'_n(\epsilon)=\mathcal E_{\mathcal K_k}(\Phi_{n,k}/\Psi_{n,k},\epsilon)$ and $\mathcal L_n(\epsilon)=\mathcal L_{n,k}(\epsilon)$.
+We first show
+\begin{equation}\label{eq:jet-incl}
+\mathcal E_n(\epsilon)\subset\mathcal E'_n(\epsilon/2)\cup\mathcal L_n(\epsilon/2),\qquad
+\mathcal L_n(\epsilon)\subset\mathcal E_n(\epsilon/2)\cup\mathcal E'_n(\epsilon/2).
+\end{equation}
+Let $z\in\mathcal K_k$.
+If $f$ or $\Phi_{n,k}/\Psi_{n,k}$ has a pole at $z$, then $z\in\mathcal E'_n(\epsilon/2)$.
+Suppose neither has a pole at $z$.
+If $R_n$ has a pole at $z$, so does $\mathcal G_{n,k}$, so $\beta_{n,k}(z)=0$ and $z$ lies in $\mathcal L_n(\epsilon/2)$ and in $\mathcal E_n(\epsilon/2)$.
+If $R_n$ has no pole at $z$, then $\mathcal G_{n,k}(z)$ is finite, $\beta_{n,k}(z)\ne0$ and $|\mathcal G_{n,k}(z)|=|\alpha_{n,k}(z)|/|\beta_{n,k}(z)|$.
+In this case both inclusions follow from the triangle inequality for $R_n-f=\mathcal G_{n,k}+(\Phi_{n,k}/\Psi_{n,k}-f)$.
+
+By Lemma~\ref{le:jet-comp}, $\capa\mathcal E'_n(\epsilon)\to0$ along all $n$ for every $\epsilon>0$.
+All these sets are compact subsets of the closed unit disk.
+So~\eqref{eq:jet-incl}, monotonicity and Lemma~\ref{le:jet-union} show that, along $S$, $\capa\mathcal E_n(\epsilon)\to0$ for every $\epsilon>0$ if and only if $\capa\mathcal L_n(\epsilon)\to0$ for every $\epsilon>0$.
+
+Next we compare $\sigma_{n,k}$ with these capacities.
+Suppose $\sigma_{n,k}\ge s>0$.
+A configuration admissible at the level $\sigma_{n,k}$ lies in $\mathcal L_n(\sigma_{n,k})\subset\mathcal L_n(s)$, so $d_{12n}(\mathcal L_n(s))\ge\sigma_{n,k}\ge s$.
+If $\mathcal G_{n,k}$ is not constant, Lemma~\ref{le:jet-components} with degree at most $2n$ shows that $\mathcal L_n(s)$ has at most $6n$ components.
+If $\mathcal G_{n,k}$ is constant, $\mathcal L_n(s)$ is nonempty and hence equal to the connected set $\mathcal K_k$.
+In both cases Lemma~\ref{le:jet-config} with $m=12n$ gives
+\begin{equation}\label{eq:jet-low}
+\capa\mathcal L_n(s)\ge2e^{-4}s^8 .
+\end{equation}
+Conversely suppose $0<\epsilon\le1$ and $\capa\mathcal L_n(\epsilon)\ge c>0$.
+Lemma~\ref{le:jet-config} gives $d_{12n}(\mathcal L_n(\epsilon))\ge c/2$.
+Put $s=\min(\epsilon,c/2)$.
+A maximizing configuration in $\mathcal L_n(\epsilon)\subset\mathcal L_n(s)$ satisfies~\eqref{eq:jet-conf} at the level $s$, so
+\begin{equation}\label{eq:jet-up}
+\sigma_{n,k}\ge\min(\epsilon,c/2).
+\end{equation}
+If $\sigma_{n,k}\to0$ along $S$, then~\eqref{eq:jet-up} shows that $\capa\mathcal L_n(\epsilon)\to0$ along $S$ for every $\epsilon\in(0,1]$, and hence for every $\epsilon>0$ by monotonicity.
+If $\sigma_{n,k}\ge s>0$ for infinitely many $n\in S$, then~\eqref{eq:jet-low} shows that $\capa\mathcal L_n(s)\not\to0$ along $S$.
+Together with the first step this proves (b).
+
+(c) Every compact subset of $\DD$ lies in some $\mathcal K_k$, and convergence in capacity on a compact set implies convergence in capacity on each of its compact subsets.
+So convergence on every compact subset of $\DD$ along $S$ is equivalent to convergence on every $\mathcal K_k$, which by (b) is equivalent to $\sigma_{n,k}\to0$ along $S$ for every $k$.
+If this holds and $m\ge2$, then for large $n\in S$ the terms with $k\le m$ in the definition of $\sigma_n$ are less than $1/m$, and the terms with $k>m$ are at most $1/m$.
+So $\sigma_n\to0$ along $S$.
+Conversely, if $\sigma_n\to0$ along $S$ and $k$ is fixed, then for large $n\in S$ we have $n\ge k$ and $\sigma_n<1/k$, so $\sigma_{n,k}\le\sigma_n$.
+Hence $\sigma_{n,k}\to0$ along $S$.
+
+(d) If a subsequence $S$ converges on every compact subset of $\DD$, then (b) and (c) give $\sigma_{n,k}\to0$ for every $k$ and $\sigma_n\to0$ along $S$, so both lower limits vanish.
+If $\liminf_n\sigma_n=0$, an infinite set $S$ with $\sigma_n\to0$ along $S$ is a convergent subsequence by (c).
+Suppose $\liminf_n\sigma_{n,k}=0$ for every $k\ge2$.
+For each $k$ choose an infinite set $S_k$ with $\sigma_{n,k}\to0$ along $S_k$.
+By (b) the entries converge in capacity on $\mathcal K_k$ along $S_k$, hence on $\mathcal K_j$ for $2\le j\le k$, and by (b) again $\sigma_{n,j}\to0$ along $S_k$ for these $j$.
+So we can choose $n_k\in S_k$ with $n_k>n_{k-1}$ and $\max_{2\le j\le k}\sigma_{n_k,j}<1/k$.
+For each fixed $j$ we get $\sigma_{n_k,j}\to0$ as $k\to\infty$, and (b) gives convergence on every $\mathcal K_j$ along $\{n_k\}$.
+The last statement of (d) is the negation of the first condition.
+
+(e) Suppose there is a convergent subsequence with indices $n_j$.
+Let $P_j/Q_j=R_{n_j}$ be reduced with $Q_j(0)=1$, and set $\ell_j=\max(\deg P_j,\deg Q_j)$.
+By Lemma~\ref{le:reduced}(b) this same rational function occurs with normalized full contact at index $\ell_j$.
+Indeed, removing the common multiplier costs at most $n_j-\ell_j$ orders of contact at zero, leaving contact at least $n_j+\ell_j+1\ge2\ell_j+1$.
+If the $\ell_j$ are unbounded, extract a subsequence on which they are strictly increasing, and use those indices.
+Its rational functions are unchanged, so convergence holds on every compact subset of $\DD$.
+If the $\ell_j$ are bounded, Lemma~\ref{le:reduced}(b) gives rationality of $f$.
+Its reduced pair, with denominator normalized to have value $1$ at zero, then has normalized full contact and reproduces $f$ at every sufficiently large index.
+Conversely, a subsequence of normalized-full-contact entries is also a subsequence of the reduced diagonal.
+\end{proof}
+
+\begin{remark}\label{re:jet-asymp}
+The criterion is necessarily asymptotic.
+Let $f$ be the function of Theorem~\ref{th:C}, for which no diagonal subsequence converges in capacity on every compact subset of $\DD$.
+For $m\ge1$ the polynomial $p_m=\sum_{i\le2m}c_iz^i$ has the same coefficients through order $2m$, so by Proposition~\ref{pr:A}(a) its numbers $\sigma_{n,k}$ coincide with those of $f$ for $n\le m$ and all $k$.
+By Lemma~\ref{le:reduced}(b) its diagonal entries equal $p_m$ for $n\ge2m$, so its full diagonal converges uniformly.
+So no condition on finitely many of the numbers $\sigma_{n,k}$ decides the question.
+\end{remark}

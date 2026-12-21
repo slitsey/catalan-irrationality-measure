@@ -1,0 +1,207 @@
+\section{Superstable cascades}\label{se:cascade}
+
+This section realizes the renormalization operator as the second iterate of one spatial map, and proves that the one-parameter family \(f+ct\) has a cascade of superstable parameters of periods \(2^{n+1}\) converging at the rate \(\delta\).
+For odd \(d\) the spatial map must be folded by a sign, and we show why.
+
+\subsection{Spatial maps}\label{su:spatialmaps}
+
+For even \(d\) and a profile \(F\) put \(\mathsf H_F(z)=F(z^d)\).
+For odd \(d\), \(p\) is odd.
+Fix a set \(\Sigma\subset\mathbb F_p^\times\) of representatives of \(\mathbb F_p^\times/\{\pm1\}\) containing \(1\).
+For \(z\in K^\times\) let \(j=\lfloor v(z)/k\rfloor\), write \(z=a^jy\) with \(0\le v(y)<k\), and \(y=\theta^{v(y)/h}y'\) with \(y'\) a unit.
+Put \(r(z)=z\) if the residue of \(y'\) lies in \(\Sigma\), \(r(z)=-z\) otherwise, and \(r(0)=0\).
+Over a finite extension \(K'\) of \(K\), with uniformizer \(\varpi'\) and residue field \(\mathbb F'\), fix a set \(\Sigma'\subset\mathbb F'^\times\) of representatives of \(\mathbb F'^\times/\{\pm1\}\) containing \(1\).
+Write \(y=\varpi'^{\,v(y)/v(\varpi')}y'\) with \(y'\) a unit, and use the residue of \(y'\) in \(\mathbb F'\) and the set \(\Sigma'\) in the definition of \(r\).
+For odd \(d\) put \(\mathsf H_F(z)=F(r(z)^d)\).
+For even \(d\) put \(r(z)=z\), so that \(\mathsf H_F(z)=F(r(z)^d)\) for every \(d\).
+
+\begin{lemma}\label{le:fold}
+Let \(d\) be odd.
+\begin{enumerate}
+\item \(|r(z)|=|z|\), \(r\) is even, \(r(z)=z\) for \(|z-1|<1\), and \(|r(z)-r(w)|\le|z-w|\).
+\item If \(A\in K\) with \(|A/a-1|<1\), then \(r(-Az)=A\,r(z)\).
+\item For \(F\in K\langle t\rangle\), the map \(\mathsf H_F\) is even, locally analytic on \(K^\times\), and strictly differentiable at \(0\) with derivative \(0\).
+If \([t]F\ne0\), then \(\mathsf H_F\) is not given by a power series on any neighborhood of \(0\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)
+Replacing \(z\) by \(-z\) negates the residue of \(y'\), so it changes the sign choice, and \(r(-z)=r(z)\).
+A unit \(z\) with \(|z-1|<1\) has \(j=0\), \(y'=z\) and residue \(1\in\Sigma\).
+If \(|z-w|<|z|\), then \(z,w\) have the same valuation and \(y'_z/y'_w\equiv1\), so the signs agree and \(|r(z)-r(w)|=|z-w|\).
+Otherwise \(|z-w|\ge\max(|z|,|w|)\ge|r(z)-r(w)|\).
+
+(2)
+We have \(-Az=a^{j+1}\cdot\big(-(A/a)y\big)\) with \(v(-(A/a)y)=v(y)\), and the residue of the unit part is the negative of that of \(y'\).
+So the sign of \(-Az\) is opposite to that of \(z\), and \(r(-Az)=-\big(\pm(-Az)\big)=A\,r(z)\).
+
+(3)
+Evenness follows from (1).
+On each ball where the sign is constant, \(\mathsf H_F(z)=F((\pm z)^d)\) is analytic.
+For \(|z|,|w|\le b\), \(|r(z)^d-r(w)^d|\le b^{d-1}|z-w|\), so \(|\mathsf H_F(z)-\mathsf H_F(w)|\le\|F\|b^{d-1}|z-w|\), which gives strict differentiability with derivative zero.
+If \(\mathsf H_F\) were a power series near \(0\), it would be even, so \(|\mathsf H_F(z)-1|\) would be a constant times \(|z|^{2l}\) for small \(z\) and some \(l\).
+But \(|\mathsf H_F(z)-1|=|[t]F|\,|z|^d\) for small \(z\), and \(d\) is odd.
+\end{proof}
+
+For a profile \(F\) with \(\|F(A^dt)\|\le1\) put \(\mathsf P_F(z)=\mathsf H_F(-Az)\), where \(A=A(F)\).
+
+\begin{proposition}\label{pr:return}
+Let \(F\) be a profile near \(f\), so that \(R(F)\) is defined, \(F(A^dt)\) is close to \(1\), and \(|A/a-1|<1\). For odd \(d\) assume \(F\) has coefficients in \(K\).
+Then on the closed unit disc
+\begin{equation}\label{eq:returnid}
+ \mathsf H_F\big(\mathsf P_F(z)\big)=-A\,\mathsf H_{R(F)}(z).
+\end{equation}
+Let \(F_0=F\) and \(F_{i+1}=R(F_i)\) for \(i<n\), where \(F_0,\ldots,F_{n-1}\) satisfy these hypotheses, put \(A_i=A(F_i)\) and \(Q_j=\prod_{i<j}(-A_i)\), and write \(\mathsf H=\mathsf H_{F_0}\).
+Then for \(j\le n\) and \(|z|\le1\),
+\begin{equation}\label{eq:towerid}
+ \mathsf H^{2^j}(Q_jz)=Q_j\,\mathsf H_{F_j}(z).
+\end{equation}
+All intermediate points of these compositions lie in the closed unit disc, and each is either in \(|w|\le|a|\) or in \(|w-1|<1\).
+\end{proposition}
+
+\begin{proof}
+For even \(d\), \(\mathsf P_F(z)=F(A^dz^d)\) and \(\mathsf H_F(\mathsf P_F(z))=F(F(A^dz^d)^d)=-A\,R(F)(z^d)\).
+For odd \(d\), Lemma~\ref{le:fold}(2) gives \(\mathsf P_F(z)=F(A^dr(z)^d)\), which is close to \(1\), so \(r(\mathsf P_F(z))=\mathsf P_F(z)\) and the same computation applies with \(r(z)^d\) in place of \(z^d\).
+For \eqref{eq:towerid} use induction on \(j\).
+Applying the case \(j\) to the input \(-A_jz\) gives \(\mathsf H^{2^j}(Q_j(-A_jz))=Q_j\mathsf P_{F_j}(z)\).
+Applying it again to \(\mathsf P_{F_j}(z)\) and using \eqref{eq:returnid} gives \(\mathsf H^{2^{j+1}}(Q_{j+1}z)=Q_j\mathsf H_{F_j}(\mathsf P_{F_j}(z))=Q_{j+1}\mathsf H_{F_{j+1}}(z)\).
+The statement about intermediate points follows from the same induction.
+\end{proof}
+
+No sign is inserted between the iterates: for odd \(d\), \eqref{eq:towerid} is an identity for ordinary iterates of the single map \(\mathsf H\) over \(K\).
+The proof does not use that \(\mathsf H\) maps the whole unit disc into itself.
+At the branch itself, \(Q_j=q^j\), so the critical orbit of \(\mathsf H_f\) returns at the times \(2^j\) to the points \(q^j\to0\).
+
+\subsection{The cascade}\label{su:centers}
+
+Recall \(\beta=1/|d\delta|=|x|/|d|<1\).
+
+\begin{theorem}\label{th:cascade}
+Let \(F_c=f+ct\) and let \(\mathsf H_c=\mathsf H_{F_c}\), with the fold over \(K\) for odd \(d\).
+For every \(n\ge0\) the closed disc \(|c|\le|a||\delta|^{-n}\) contains exactly one \(c_n\) for which \(0\) is a periodic point of \(\mathsf H_{c}\) of exact period \(2^{n+1}\).
+The cycle is superattracting, and \(c_n\) is a simple zero of \(c\mapsto\mathsf H_c^{2^{n+1}}(0)\).
+Moreover
+\[
+ v(c_n)=k(1+dn),\qquad
+ \left|\frac{c_n-c_{n+1}}{\delta\,(c_{n+1}-c_{n+2})}-1\right|\le\beta^n .
+\]
+The parameters \(c_n\), the profiles \(R^j(f+c_nt)\) for \(0\le j\le n\), the products \(Q_j\) and all points of the cycle lie in \(K\).
+For odd \(p\), each \(c_n\) generates \(K\).
+\end{theorem}
+
+The scalar equation that defines \(c_n\) is analytic over \(\Cp\), and its solution is unique over every complete extension of \(K\).
+The spatial statements concern the folded map over \(K\) when \(d\) is odd, or over a finite extension of \(K\) on which the sign section has been fixed.
+
+\begin{proof}
+\emph{The fast projection.}
+Put \(T_f=L/\delta\) and \(B_0=W/(\tau\delta)\).
+Then \(|\eta B_0|=|\eta W|/(|\tau||\delta|)=1\) and \(|d|\|B_0\|\le1\), so \(\|B_0\|_*=1\).
+Also \(T_f-B_0\eta=M/\delta\) has \(\|M/\delta\|_*\le\beta\), and \(\|T_f\|_*\le1\).
+Let \(w\) be the fast eigenvector with \(\eta w=1\).
+From \(w=B_0+(M/\delta)w\) we get \(\|w\|_*=1\) and \(\|w-B_0\|_*\le\beta\).
+Every \(H\in\mathcal H\) decomposes as \(H=yw+k'\) with \(y=\eta H\) and \(\eta k'=0\), and \(\|H\|_*=\max(|y|,\|k'\|_*)\).
+In these coordinates \(T_f(y,k')=(y+\ell(k'),Dk')\), where \(\ell(k')=\eta(T_fk')\) and \(Dk'=T_fk'-\ell(k')w\), with \(\|\ell\|,\|D\|\le\beta\).
+Define \(\Pi(y,k')=y+\ell(I-D)^{-1}k'\).
+Then \(\Pi T_f=\Pi\), \(\|\Pi-\eta\|_*\le\beta\), the splitting \(H=\Pi(H)w+(H-\Pi(H)w)\) is isometric for \(\|\cdot\|_*\), and \(T_f\) contracts \(\ker\Pi\) by the factor \(\beta\).
+
+\emph{The scalar equation.}
+Fix \(n\), let \(|s|\le|a|\), and put \(H_0=\delta^{-n}st\), so \(\|H_0\|_*\le r_0\), where \(r_j=|a||\delta|^{j-n}\).
+Define \(f+H_{j+1}=R(f+H_j)\) for \(j<n\).
+By Lemma~\ref{le:analytic}, since \(r_j\le|a||x|\) for \(j<n\),
+\[
+ \|\mathcal N(H_j)\|_*\le\frac{r_j^2}{|d||x||a|}=\beta|\delta|^{j+1-n}r_{j+1},\qquad
+ \frac1{|\delta|}\operatorname{Lip}(\mathcal N)\le\beta|\delta|^{j+1-n}
+\]
+on the ball of radius \(r_j\).
+By induction \(\|H_j\|_*\le r_j\) for \(j\le n\).
+Moreover \(H_n=L^nH_0+\sum_{j<n}L^{n-1-j}\mathcal N(H_j)\), and each term of the sum has \(\|\cdot\|_*\le\beta|a|\).
+Since \(\eta(T_f^nt)=\Pi(t)+(\eta-\Pi)(T_f^nt)=1+O(\beta)\), we obtain
+\[
+ \eta H_n=s+\varepsilon_n(s),\qquad |\varepsilon_n(s)|\le\beta|a|,\qquad |\varepsilon_n(s)-\varepsilon_n(s')|\le\beta|s-s'| ,
+\]
+with \(\varepsilon_n\) analytic on \(|s|\le|a|\).
+The equation \(\eta H_n=a\) is therefore equivalent to \(s=a-\varepsilon_n(s)\), which has exactly one solution \(s_n\) in the disc, with \(|s_n-a|\le\beta|a|\).
+Iterating from \(s=a\) shows \(s_n\in K\), and the derivative of \(\eta H_n\) in \(s\) is a unit.
+Put \(c_n=\delta^{-n}s_n\), so \(v(c_n)=k+ndk\).
+
+\emph{Exact period.}
+For \(|c|\le|a||\delta|^{-n}\) the levels \(F_i=R^i(F_c)\) for \(i<n\) satisfy the hypotheses of Proposition~\ref{pr:return}, with \(|A_i|=|a|\).
+The level \(F_n\) is only evaluated at zero and one.
+Applying \eqref{eq:towerid} at level \(n\) to \(z=1\) gives \(\mathsf H_c^{2^n}(Q_n)=Q_nF_n(1)=-Q_nA_n\), and with \(z=0\) it gives \(\mathsf H_c^{2^n}(0)=Q_n\).
+Hence \(\mathsf H_c^{2^{n+1}}(0)=-Q_nA_n\), with \(Q_n\ne0\).
+So \(0\) is periodic of period dividing \(2^{n+1}\) exactly when \(A_n=a-\eta H_n=0\), that is, when \(c=c_n\).
+Since \(\mathsf H_c^{2^n}(0)=Q_n\ne0\), the exact period is \(2^{n+1}\), including \(n=0\), where \(Q_0=1\).
+The zero of \(-Q_nA_n\) at \(c_n\) is simple, and the cycle is superattracting because \(0\) is a critical point.
+
+\emph{Adjacent depths.}
+Compare the sequence for depth \(n+1\), after discarding its first step, with the sequence for depth \(n\), at the same \(s\).
+Divide the difference at step \(j\) by \(a\delta^{j-n}\).
+At step zero the normalized difference is \(s(T_f-I)t/a+\mathcal N(\delta^{-n-1}st)/(a\delta^{-n})\), of norm at most \(1\), with \(\Pi\)-component at most \(\beta|\delta|^{-n}\le\beta^{n+1}\), because \(\Pi(T_f-I)=0\) and \(|\delta|^{-1}\le\beta\).
+Each step applies \(T_f\) plus an error of norm at most \(\beta|\delta|^{j+1-n}\) times the current normalized difference.
+In the isometric splitting, induction gives a kernel component at most \(\beta^j\) and a \(\Pi\)-component at most \(\beta^n\) for \(j\le n\), because \(\beta|\delta|^{j+1-n}\beta^j\le\beta^n\).
+Hence \(|\eta H^{(n+1)}_{n+1}(s)-\eta H^{(n)}_n(s)|\le|a|\beta^n\) on \(|s|\le|a|\), and since \(s\mapsto s+\varepsilon(s)\) is an isometry, \(|s_{n+1}-s_n|\le|a|\beta^n\).
+Now
+\[
+ \frac{c_n-c_{n+1}}{\delta(c_{n+1}-c_{n+2})}=\frac{s_n-\delta^{-1}s_{n+1}}{s_{n+1}-\delta^{-1}s_{n+2}},
+\]
+the denominator has norm \(|a|\), and numerator minus denominator has norm at most \(|a|\beta^n\).
+
+\emph{Fields.}
+The operator \(R\) preserves coefficients in \(K\), and so does the spatial map, also for odd \(d\), since \(r\) maps \(K\) to \(K\).
+For generation, \(s_n=a(1+O(\beta))\) and \(\delta^{-n}=x^n(1+O(b_*))\) give \(c_n=a_0^{1+dn}(1+O(b_*))\), using \(|\beta|\le|b_*|\) and \(v(U_0-1)\ge(d-1)k\).
+For \(j\ne1\), \(\sigma_j(c_n)/c_n=R_j^{1+dn}(1+O(b_*))\).
+If \(j^{1+dn}\not\equiv1\) modulo \(p\), the residue changes.
+Otherwise Lemma~\ref{le:Rj} gives \(R_j^{1+dn}-1\equiv(1+dn)\tfrac{j-1}2A_0\) modulo \(\theta^2\), which has valuation \(h\) since \(1+dn\equiv1\) modulo \(p\), and \(h<(d-1)k\).
+\end{proof}
+
+For \(d=p=2\) the cascade has \(v_2(c_n)=4n+2\) and the ratios converge with relative error at most \(2^{-3n}\).
+
+\subsection{Why the fold is needed}\label{su:fold}
+
+For odd \(d\), the unfolded map \(g(z)=f(z^d)\) does not have the return \eqref{eq:towerid}, and its critical orbit leaves the unit disc.
+
+\begin{proposition}\label{pr:unfolded}
+Let \(d\) be odd and \(g(z)=f(z^d)\).
+Then \(g^4(0)=-af(-1)\) and \(v(g^4(0))=k+h-v(C)=2h-(d-1)k<0\).
+For \((d,p)=(3,3)\) and \((5,5)\) this valuation is \(-2\) and \(-9/2\).
+\end{proposition}
+
+\begin{proof}
+We have \(g(0)=1\), \(g(1)=-a\), \(g(-a)=f(-x)=U(-1)\) since \(d\) is odd, and \(g(U(-1))=f(S(-1))=-af(-1)\).
+We show \(G(-1)+G(1)\equiv(d-1)\theta b/u\) modulo \(\theta^2\).
+In \eqref{eq:liftdefs}, \(J\equiv-t/u\) modulo \(\theta^2\), and \(v(\kappa_j)\ge2h\) for \(j\ne1,2,p\), while \(\kappa_2=(d-1)\theta/2\).
+So \(Q(1)+Q(-1)\equiv-\kappa_2b\,(J(1)^2+J(-1)^2)=-(d-1)\theta b/u^2\), because the odd powers \(J^1\) and \(J^p\) cancel.
+In \eqref{eq:Gexp}, \(2C\) and the feedback terms vanish modulo \(\theta^2\).
+Hence \(G(-1)+G(1)\equiv(d-1)\theta b/u\), and since \(G(1)=-aC\equiv0\), \(v(G(-1))=h\).
+So \(v(f(-1))=h-v(C)\) and \(v(g^4(0))=k+h-e-(d-1)k\).
+\end{proof}
+
+At an even order the conjugated return reproduces \(g\), while at an odd order the same conjugation produces \(g(-z)\), whose cubic or higher odd leading coefficient has the opposite sign.
+The fold \(r\) corrects this sign along the whole orbit, at the price of analyticity at \(0\) by Lemma~\ref{le:fold}(3).
+
+\subsection{Comparison with unicritical polynomials}\label{su:polynomials}
+
+The analytic family \(f+ct\) has large coefficients.
+A family with good reduction behaves differently.
+
+\begin{proposition}\label{pr:polynomial}
+Let \(p\mid d\) and \(P_c(z)=z^d+c\).
+Every parameter \(c\in\Cp\) for which \(0\) is periodic is integral, and the exact period of \(0\) under \(P_c\) equals the exact period of \(0\) under the reduction \(z^d+\overline c\).
+Consequently two such parameters with different periods are at distance one, and along any sequence of such parameters with pairwise distinct periods the ratios of consecutive differences do not converge.
+\end{proposition}
+
+\begin{proof}
+If \(|c|>1\), then \(|P_c^m(0)|=|c|^{d^{m-1}}\to\infty\), so \(0\) is not periodic.
+Let \(\pi_m(c)=P_c^m(0)\), so \(\pi_1=c\) and \(\pi_{m+1}=\pi_m^d+c\).
+Then \(\pi_{m+1}'=d\pi_m^{d-1}\pi_m'+1\equiv1\) modulo \(\mathbf m\) for integral \(c\).
+So each \(\pi_m\) has at most one zero in each residue disc, and a residue zero lifts to a zero by Hensel's lemma.
+Let \(c\) have exact period \(n\) and let \(n'\mid n\) be the exact period of \(0\) under \(z^d+\overline c\).
+The lift of the residue zero of \(\pi_{n'}\) in the disc of \(c\) is also a zero of \(\pi_n\), so it equals \(c\), and \(n=n'\).
+Different periods therefore give different residues.
+If the ratios of consecutive differences converged along a sequence with distinct periods, the limit would be a unit, and the residues would eventually satisfy a fixed linear recurrence over \(\overline{\mathbb F}_p\).
+They would then lie in one finite field \(\mathbb F_{q'}\), and every orbit of \(z^d+\overline c\) with \(\overline c\in\mathbb F_{q'}\) has period at most \(q'\), which contradicts the unbounded periods.
+\end{proof}
+
+Along a sequence of parameters with distinct periods, the proposition excludes a limiting gap ratio.
+Theorem~\ref{th:cascade} is a statement about the analytic family through the fixed point, not about polynomial families.

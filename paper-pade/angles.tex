@@ -1,0 +1,474 @@
+\section{The Rogers--Ramanujan angles}\label{se:angles}
+
+This section applies Theorems~\ref{th:R1}--\ref{th:R3} to $H_q=1+qz/(1+q^2z/(1+\cdots))$ with $q=e^{2\pi i\theta}$ and $\theta$ irrational.
+Lubinsky proved that at one special angle $H_q$ has no BGW subsequence on $\DD$~\cite{Lubinsky03}, and his Problem~8.3 asks how general this is.
+Subsection~\ref{su:reflect} turns Theorem~\ref{th:R2} into a statement about the pole set and constructs a pair of holomorphic functions $X,W$ that separates the poles from their reflected partners.
+Subsection~\ref{su:radii} gives two formulas for the largest admissible radius $s_*(\theta)$, Subsection~\ref{su:series} treats Lubinsky's angle and the series zeros, Subsections~\ref{su:near}--\ref{g:su:close} treat angles near rationals, and Subsections~\ref{su:ae} and~\ref{su:16} show that no irrational angle admits a BGW subsequence on $\DD$.
+
+Let $\mathcal P_q$ be the set of poles of $H_q$ in $\DD$, without orders, and $m_p\ge1$ the order of $p\in\mathcal P_q$.
+For $b\in\T$ the map $\rho_b(z)=b\bar z$ is the reflection in a line through $0$, and every such reflection arises in this way.
+A set $S$ is \emph{reflection symmetric} if $\rho_b(S)=S$ for some $b\in\T$.
+Each $\rho_b$ preserves moduli, and multiplication by $q$ preserves reflection symmetry, since $\rho_b(qS)=q\rho_{bq^{-2}}(S)$.
+
+\subsection{The pole set and the reflection test}\label{su:reflect}
+
+\begin{lemma}\label{g:lm:fe}
+Let $\theta$ be irrational.
+\begin{enumerate}
+\item The function $H_q$ is meromorphic in $\DD$, $H_q(0)=1$, and $H_q(z)H_q(qz)=H_q(qz)+qz$ in $\DD$.
+\item Let $F$ be holomorphic near $0$ with $F(0)=1$ and $F(z)F(qz)=F(qz)+qz$ near $0$. Then $F=H_q$ near $0$.
+\item $H_{\bar q}(z)=\overline{H_q(\bar z)}$ in $\DD$. In particular the poles of $H_{\bar q}$ in $\DD$ are the points of $\overline{\mathcal P_q}$, with the same orders.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) and (3) are Proposition~\ref{r:pr:mero}.
+(2) Comparing coefficients gives $F_n=q\mathbf 1_{n=1}-\sum_{i=1}^{n-1}F_iF_{n-i}q^{n-i}$, which determines $F$ from $F_0=1$.
+\end{proof}
+
+\begin{lemma}\label{g:lm:quarter}
+$H_q$ has no pole in $D_{1/4}$.
+\end{lemma}
+
+\begin{proof}
+This is due to Lubinsky~\cite[Theorem~2.2]{Lubinsky03}.
+For $|z|\le\rho<1/4$ the maps $w\mapsto1+q^jz/w$ send $\{|w-1|\le1/2\}$ into itself with Lipschitz constant $4\rho<1$, so the truncations converge uniformly on $|z|\le\rho$.
+\end{proof}
+
+For $0<s\le1$ let $\Sigma_s=\{b\in\T:\ b\,\overline{\mathcal P_q\cap D_s}=\mathcal P_q\cap D_s\}$.
+Each circle $|z|=\rho<1$ meets $\mathcal P_q$ in a finite set.
+
+\begin{lemma}\label{g:lm:count}
+Let $0<s\le1$ and $b\in\T$.
+If $b\,\overline{\mathcal P_q\cap D_s}\subseteq\mathcal P_q\cap D_s$, then equality holds, so $b\in\Sigma_s$.
+\end{lemma}
+
+\begin{proof}
+$\rho_b$ maps each finite set $\mathcal P_q\cap\{|z|=\rho\}$, $\rho<s$, injectively into itself, hence onto itself.
+\end{proof}
+
+\begin{definition}\label{g:df:sstar}
+For irrational $\theta$ put $s_*(\theta)=\sup\{s\in(0,1]:\Sigma_s\ne\emptyset\}$.
+\end{definition}
+
+\begin{lemma}\label{g:lm:sstar}
+Let $\theta$ be irrational.
+\begin{enumerate}
+\item $\Sigma_s$ is a closed subset of $\T$, and $\Sigma_s\subseteq\Sigma_{s'}$ for $s'<s$.
+\item For $0<s\le1$ a BGW subsequence exists on $D_s$ exactly when $\Sigma_s\ne\emptyset$.
+\item $\Sigma_s\ne\emptyset$ exactly when $s\le s_*(\theta)$. In particular $s_*(\theta)\ge1/4$.
+\item If $s_*(\theta)<1$, then $s_*(\theta)$ is the modulus of a pole of $H_q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $b_k\in\Sigma_s$ tend to $b$, then $b\bar p$ is a limit of points of the finite set $\mathcal P_q\cap\{|z|=|p|\}$, so Lemma~\ref{g:lm:count} gives $b\in\Sigma_s$.
+Monotonicity holds since $\rho_b$ preserves $D_{s'}$.
+(2) By Theorem~\ref{th:R2} the condition is $\supp E_t\cap D_s\subseteq\mathcal P_q$ for some $t$, and $\supp E_t=\rho_b(\mathcal P_q)$ with $b=q^{-2}t^{-1}$ running over $\T$. Apply Lemma~\ref{g:lm:count}.
+(3) By (1) the admissible $s$ form an initial segment.
+If $s_*=1$, compactness gives a common point $b$ of the closed sets $\Sigma_s$, $s<1$, and $b\in\Sigma_1$ by Lemma~\ref{g:lm:count}.
+If $s_*<1$, let $a$ be the largest pole modulus below $s_*$ (or $0$) and $b'$ the smallest pole modulus at least $s_*$ (or $1$).
+Then $\Sigma_s$ is constant on $(a,b']$, nonempty below $s_*$ and empty above, so $b'=s_*<1$ is a pole modulus and $\Sigma_{s_*}\ne\emptyset$.
+This also proves (4).
+Finally $\Sigma_s=\T$ for $s\le1/4$ by Lemma~\ref{g:lm:quarter}.
+\end{proof}
+
+So a BGW subsequence on $D_s$ exists exactly when $s\le s_*(\theta)$, and Theorem~\ref{th:16} shows $s_*(\theta)<1$.
+
+\medskip
+\noindent\emph{An exact pair of holomorphic functions.}
+Put
+\begin{equation}\label{g:eq:Q}
+\mathcal Q_q=q^{-1}\overline{\mathcal P_q},
+\end{equation}
+with the orders of the points of $\overline{\mathcal P_q}$ carried along.
+
+\begin{lemma}\label{g:lm:lines}
+Let $0<R<1$.
+There are holomorphic maps $c=(c_1,c_2)^t:D_R\to\C^2$ and $\ell=(\ell_1,\ell_2):D_R\to\C^2$ with the following properties.
+\begin{enumerate}
+\item Neither $c$ nor $\ell$ vanishes at any point of $D_R$.
+We have $c_1/c_2=H_q$ and $(\ell_1+\ell_2)/\ell_1=H_{\bar q}(qu)$ as meromorphic functions, and $c(0)=e$, $\ell(0)=(1,0)$.
+\item The zeros of $c_2$ in $D_R$ are the poles of $H_q$ in $D_R$, with the same orders. The zeros of $\ell_1$ in $D_R$ are the points of $\mathcal Q_q\cap D_R$, with their orders.
+\item There are holomorphic functions $\kappa,\mu$ on $D_R$ without zeros such that
+\[
+M(qu)c(qu)=\kappa(u)c(u),\qquad \ell(u)M(qu)=\mu(u)\ell(qu).
+\]
+\item The pairing $\ell(u)c(u)$ has no zero in $D_R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take the column $c=(\pi_cH_q,\pi_c)^T/\pi_c(0)$ and the row $\ell=(\pi_\ell,\pi_\ell(K-1))/\pi_\ell(0)$ of the proof of Lemma~\ref{r:le:frame}, before the normalization $\ell c=1$, where $K(u)=H_{\bar q}(qu)$ and $\pi_c,\pi_\ell$ are the polynomials of the poles of $H_q$ and $K$ in $D_R$.
+Parts (1), (3) and (4) are proved there.
+The zeros of $c_2$ are the poles of $H_q$, and those of $\ell_1$ are the poles of $K$, which are the points of $q^{-1}\overline{\mathcal P_q}$ by Lemma~\ref{g:lm:fe}(3).
+\end{proof}
+
+\begin{proposition}\label{g:pr:projector}
+There are holomorphic functions $X,W$ in $\DD$ with $X(0)=W(0)=1$ such that
+\begin{equation}\label{eq:projector}
+P(z)=\begin{pmatrix}X(z)&zW(z/q)\\W(z)&1-X(z)\end{pmatrix}
+\end{equation}
+satisfies $P(z)^2=P(z)$ and
+\begin{equation}\label{g:eq:transport}
+P(z)M(qz)=M(qz)P(qz)\qquad(z\in \DD).
+\end{equation}
+Moreover $W(z)=X(z)+X(qz)-1$ and $X(qz)-X(z)=zW(z/q)-qzW(qz)$.
+\end{proposition}
+
+\begin{proof}
+On $D_R$ put $P_R=c\,\ell/(\ell c)$, with $c,\ell$ from Lemma~\ref{g:lm:lines}.
+Two holomorphic columns without zeros with the same coordinate differ by a zero-free holomorphic factor, and likewise for rows, so $P_R$ does not depend on the lifts and the $P_R$ define a holomorphic $P$ on $\DD$.
+It is an idempotent of trace one with $P(0)=e(1,0)$.
+By Lemma~\ref{g:lm:lines}(3), $P(z)M(qz)=c(z)\mu(z)\ell(qz)/\varpi(z)$ and $M(qz)P(qz)=\kappa(z)c(z)\ell(qz)/\varpi(qz)$ with $\varpi=\ell c$, and these agree because $\kappa(z)\varpi(z)=\mu(z)\varpi(qz)$.
+Writing $P=\bigl(\begin{smallmatrix}X&Y\\W&1-X\end{smallmatrix}\bigr)$ and comparing the entries of~\eqref{g:eq:transport} gives $Y(qz)=qzW(z)$, $W=X+X(qz)-1$ and $X(z)+zW(z/q)=X(qz)+qzW(qz)$.
+\end{proof}
+
+Write $g(b,n)=\genfrac{[}{]}{0pt}{}{b}{n}_q$, so that~\eqref{eq:qbinom} reads $[u^n]\prod_{j=1}^b(1+uq^j)=q^{n(n+1)/2}g(b,n)$.
+
+\begin{proposition}\label{g:pr:coefficients}
+Put $X_0=W_0=1$.
+For $n\ge1$ the Taylor coefficients of $X$ and $W$ are
+\begin{equation}\label{eq:XW}
+X_n=(-1)^nq^{-n^2}[u^n]\prod_{j=1}^{2n-1}(1+uq^j),\qquad W_n=(-1)^nq^{-n^2}[u^n]\prod_{j=1}^{2n}(1+uq^j).
+\end{equation}
+In particular $X_n,W_n\in\mathbb Z[q,q^{-1}]$.
+\end{proposition}
+
+\begin{proof}
+The two relations of Proposition~\ref{g:pr:projector} give $W_n=(1+q^n)X_n$ and $(q^n-1)X_n=(q^{1-n}-q^n)W_{n-1}$, which determine all coefficients since $q^n\ne1$.
+By~\eqref{eq:qbinom} the right sides of~\eqref{eq:XW} are $(-1)^nq^{-n(n-1)/2}g(2n-1,n)$ and $(-1)^nq^{-n(n-1)/2}g(2n,n)$.
+They satisfy the first relation since $g(2n,n)/g(2n-1,n)=(1-q^{2n})/(1-q^n)$, and the second since the factor $j=n$ of $g(2n-1,n)$ is $(1-q^{2n-1})/(1-q^n)$ and the exponents of $q$ match, $1-n-(n-1)^2+n(n-1)/2=-n(n-1)/2$.
+\end{proof}
+
+The formula has no division by $1-q^n$, which is why $X$ and $W$ can be used at every irrational angle.
+
+\begin{proposition}\label{g:pr:zeros}
+Let $\mathcal Q_q=q^{-1}\overline{\mathcal P_q}$ as in~\eqref{g:eq:Q}.
+Then $\mathcal P_q\cap\mathcal Q_q=\emptyset$.
+The divisor of $W$ in $\DD$ is the sum of the divisor $\sum m_p[p]$ of $H_q$ on $\mathcal P_q$ and the divisor of $\mathcal Q_q$ with the orders carried along.
+Moreover
+\begin{equation}\label{eq:Qq}
+X=1\ \text{on }\mathcal P_q,\qquad X=0\ \text{on }\mathcal Q_q.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $\varpi=\ell c$ zero-free, $X=c_1\ell_1/\varpi$, $1-X=c_2\ell_2/\varpi$ and $W=c_2\ell_1/\varpi$.
+A common zero of $c_2$ and $\ell_1$ would give $\varpi=0$, and Lemma~\ref{g:lm:lines}(2) gives the divisors.
+\end{proof}
+
+\begin{corollary}\label{g:co:test}
+Let $0<s\le1$ and $b\in\T$.
+Then $\rho_b$ preserves $\mathcal P_q\cap D_s$ exactly when multiplication by $q^{-1}/b$ maps $\mathcal P_q\cap D_s$ onto $\mathcal Q_q\cap D_s$.
+\end{corollary}
+
+\begin{proof}
+Multiplication by $q^{-1}/b$ maps $S=\mathcal P_q\cap D_s$ onto $q^{-1}\bar S=\mathcal Q_q\cap D_s$ exactly when $b^{-1}S=\bar S$, that is $S=b\bar S$.
+\end{proof}
+
+So a BGW subsequence exists on $D_s$ exactly when some rotation of $\mathcal P_q\cap D_s$ equals $\mathcal Q_q\cap D_s$, the part of the zero set of $W$ where $X=0$.
+
+\subsection{The admissible radii}\label{su:radii}
+
+Both formulas start from the meromorphic function $\Psi(z)=-zX(z)W'(z)/W(z)$, with $p_j=[z^j]\Psi$.
+In this subsection poles of $H_q$ are denoted by $\pi$.
+
+\begin{lemma}\label{g:lm:Psi}
+The function $\Psi$ is meromorphic in $\DD$ and $\Psi(0)=0$.
+Its poles are exactly the points of $\mathcal P_q$.
+They are simple, with principal part $-m_\pi\pi/(z-\pi)$ at $\pi\in\mathcal P_q$.
+The numbers $p_j$ are integer polynomials in $q$ and $q^{-1}$, and $p_0=0$.
+For $0<R<1$ with no pole of modulus $R$ and every $n\ge0$,
+\begin{equation}\label{g:eq:prony}
+p_n=\sum_{\pi\in\mathcal P_q,\ |\pi|<R}m_\pi\pi^{-n}+O_R(R^{-n}),
+\end{equation}
+where the points $\pi$ in the sum are distinct.
+\end{lemma}
+
+\begin{proof}
+At $\pi\in\mathcal P_q$, $W$ has a zero of order $m_\pi$ and $X(\pi)=1$, which gives the principal part.
+At points of $\mathcal Q_q$, $X=0$ cancels the simple pole of $W'/W$.
+Integrality follows from Proposition~\ref{g:pr:coefficients} and $W_0=1$, and~\eqref{g:eq:prony} from Cauchy's estimate after subtracting the principal parts $m_\pi/(1-z/\pi)$.
+\end{proof}
+
+For $b\in\T$ and $Y\in\{X,W\}$ put $A_{n,Y}(b)=\sum_{j=0}^np_{n-j}Y_jb^j$, the $n$th coefficient of $\Psi(z)Y(bz)$, and
+\[
+M_N(q)=\min_{|b|=1}\max\bigl(\{1\}\cup\{|A_{n,Y}(b)|:0\le n\le N,\ Y=X,W\}\bigr).
+\]
+For an integer $l\ge1$ let
+\[
+K_l(q)=\sum_j\Bigl|[u^j]\prod_{a=1}^l(1+uq^a)\Bigr|,\qquad\beta_l=K_l(q)^{2/l}.
+\]
+For rational $0<r<R<1$ with $\beta_lR<1$ put
+\[
+\Gamma_l=\frac{2^l}{1-\beta_lR},\qquad J_l=\frac{2^l\beta_lR}{(1-\beta_lR)^2},\qquad
+U_l(r,R)=\bigl(\max(1,J_l)\Gamma_l^3\bigr)^{(R+r)/(R-r)}.
+\]
+For integers $l,N\ge1$ let $O(r,R,l,N)$ be the set of angles $\theta\in\mathbb R/\mathbb Z$ such that $\beta_lR<1$ and $r^NM_N(q)>U_l(r,R)$.
+Since $K_l$ and $M_N$ are continuous in $q\in\T$, each $O(r,R,l,N)$ is open and defined by finite inequalities.
+
+\begin{theorem}[Angle-only formula]\label{th:formula}
+Let $\theta$ be irrational.
+\begin{enumerate}
+\item For $0<s\le1$ a BGW subsequence exists on $D_s$ exactly when $s\le s_*(\theta)$.
+\item The limit in
+\begin{equation}\label{eq:sstar}
+s_*(\theta)=\lim_{N\to\infty}M_N(q)^{-1/N}
+\end{equation}
+exists and equals $s_*(\theta)$.
+\item For $0<s\le1$ there is no BGW subsequence on $D_s$ exactly when $\theta\in O_s=\bigcup O(r,R,l,N)$, the union over rational $0<r<R<s$ and integers $l,N\ge1$.
+\end{enumerate}
+\end{theorem}
+
+Part~(3) says that the failure set on $D_s$, intersected with the irrational angles, is a countable union of explicit open sets.
+
+\begin{lemma}\label{g:lm:good}
+Let $0<s\le1$ and $b\in\T$.
+The two functions $\Psi(z)X(bz)$ and $\Psi(z)W(bz)$ are both holomorphic in $D_s$ exactly when $\bar q\bar b\in\Sigma_s$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{g:lm:Psi} the products are holomorphic in $D_s$ exactly when $X(b\pi)=W(b\pi)=0$ for all $\pi\in\mathcal P_q\cap D_s$, which by Proposition~\ref{g:pr:zeros} means $b\pi\in\mathcal Q_q$, that is $\eta\bar\pi\in\mathcal P_q$ with $\eta=\bar q\bar b$.
+Lemma~\ref{g:lm:count} concludes.
+\end{proof}
+
+\begin{lemma}\label{g:lm:blocks}
+Let $l\ge1$.
+\begin{enumerate}
+\item $K_l(q)^{1/l}\to1$ as $l\to\infty$, for every irrational $\theta$.
+\item $|X_n|,|W_n|\le2^l\beta_l^n$ for all $n\ge0$.
+\item If $\beta_lR<1$ then $|X|,|W|\le\Gamma_l$ and $|zW'|\le J_l$ on $|z|\le R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $1\le K_l\le(l+1)\max_{|u|=1}|P_l|$ with $P_l=\prod_{a\le l}(1+uq^a)$.
+For $\psi_m=\max(\log|1+e^{2\pi ix}|,-m)$, Weyl's theorem gives $l^{-1}\log\max|P_l|\le l^{-1}\sup_x\sum_{a\le l}\psi_m(x+a\theta)\to\int\psi_m$, and $\int\psi_m\downarrow\int\log|1+e^{2\pi ix}|\,dx=0$.
+(2) Split the $2n-1$ or $2n$ factors in~\eqref{eq:XW} into at most $2n/l$ blocks of $l$ consecutive factors, each with coefficient norm $K_l$, and a remainder with norm at most $2^{l-1}$. The coefficient norm is submultiplicative.
+(3) follows from (2).
+\end{proof}
+
+\begin{lemma}\label{g:lm:obstruction}
+Let $0<r<R<1$ be rational and $l\ge1$ with $\beta_lR<1$.
+Suppose $b\in\T$ is such that $\Psi(z)X(bz)$ and $\Psi(z)W(bz)$ are holomorphic in a neighborhood of $|z|\le R$.
+Then $|A_{n,Y}(b)|\le U_l(r,R)r^{-n}$ for all $n\ge0$.
+Consequently $r^NM_N(q)\le U_l(r,R)$ for all $N$.
+\end{lemma}
+
+\begin{proof}
+For $g=\Psi(z)Y(bz)$, on $|z|=R$ we have $\log^+|g|\le\log^+|X|+\log^+|zW'|+\log^+|Y(bz)|+\log^+(1/|W|)$.
+The mean of $\log^+(1/|W|)$ is at most that of $\log^+|W|$, because $\log|W|$ is subharmonic with $\log|W(0)|=0$.
+So Lemma~\ref{g:lm:blocks}(3) bounds the mean of $\log^+|g|$ by $\log(\max(1,J_l)\Gamma_l^3)$.
+The Poisson kernel bound $(R+r)/(R-r)$ gives $|g|\le U_l(r,R)$ on $|z|\le r$, and Cauchy's estimate gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:formula}]
+Part~(1) is Lemma~\ref{g:lm:sstar}(2),(3).
+
+\emph{Upper bound.}
+For $0<r<s<s_*$ take $\eta\in\Sigma_s$ and $b=\bar q\bar\eta$. By Lemma~\ref{g:lm:good} and Cauchy's estimate $M_N\le\max(1,C_r)r^{-N}$.
+So $\limsup M_N^{1/N}\le1/s_*$, and if $s_*=1$ the limit is $1$ since $M_N\ge1$.
+
+\emph{Lower bound.}
+Let $s_*<1$, a pole modulus by Lemma~\ref{g:lm:sstar}(4).
+Choose $R$ between $s_*$ and the next pole modulus, so that $\mathcal P_q\cap D_R=\{\pi_1,\dots,\pi_k\}$ consists of the poles of modulus at most $s_*$, with orders $m_i$.
+Since $\Sigma_R=\emptyset$, Lemma~\ref{g:lm:good} shows that $\Phi(b)=\max_{i,Y}|m_iY(b\pi_i)|$ is positive on $\T$, hence at least some $c>0$.
+Subtracting the principal parts, uniformly in $b\in\T$,
+\[
+A_{n,Y}(b)=\sum_{i=1}^km_iY(b\pi_i)\pi_i^{-n}+O(R^{-n}).
+\]
+For $N\ge k-1$ apply the inverse of the Vandermonde matrix $(\pi_i^{j})_{0\le j<k,\,i\le k}$ to $(A_{N-j,Y}(b))_{j<k}$.
+Choosing $(i_0,Y_0)$ with $|m_{i_0}Y_0(b\pi_{i_0})|=\Phi(b)$ gives $\max_{n\le N}|A_{n,Y_0}(b)|\ge c's_*^{-N}$ for $N\ge N_0$ and all $b$, so $\liminf M_N^{1/N}\ge1/s_*$.
+
+\emph{Part~(3).}
+If there is no BGW subsequence on $D_s$, then $s_*<s$. Choose rationals $s_*<r<R<s$, $l$ with $\beta_lR<1$ by Lemma~\ref{g:lm:blocks}(1), and $N$ with $r^NM_N>U_l(r,R)$ by part~(2).
+Conversely, if $\theta\in O(r,R,l,N)$ with $R<s$ and $\eta\in\Sigma_s$, then Lemmas~\ref{g:lm:good} and~\ref{g:lm:obstruction} give $r^NM_N\le U_l(r,R)$, a contradiction.
+\end{proof}
+
+The second formula uses singular values and finitely many limiting coefficients.
+Let $\mathcal H_n=[8^{-i-j}p_{n+i+j}]_{0\le i,j<n}$ and let $\sigma_1\ge\sigma_2\ge\cdots$ be the singular values of a matrix.
+For $k\ge1$ put
+\begin{equation}\label{g:eq:h}
+h_k=\lim_{n\to\infty}\max\bigl(1,\ \sigma_k(\mathcal H_n)^{1/n}\bigr).
+\end{equation}
+We call $k$ a \emph{strict drop} if $h_k>h_{k+1}$.
+Order the points of $\mathcal P_q$ as $\pi^{(1)},\pi^{(2)},\dots$ with $|\pi^{(1)}|\le|\pi^{(2)}|\le\cdots$, ties in any order, and put $\lambda_j=1/\pi^{(j)}$.
+For a strict drop $k$ and large $n$ consider
+\begin{equation}\label{g:eq:hankel}
+\sum_{j=0}^{k-1}u_{n,j}\,p_{n+i+j}=-p_{n+i+k},\qquad0\le i<k,
+\end{equation}
+and put $a_l=\lim_{n\to\infty}u_{n,k-l}$ for $1\le l\le k$.
+Let $S=\{l\le k:a_l\ne0\}$, $d=\gcd S$, choose integers $v_l$ with $\sum_{l\in S}lv_l=d$, and put $U=\prod_{l\in S}(a_l/\bar a_l)^{v_l}$.
+The test at $k$ is
+\begin{equation}\label{g:eq:test}
+a_l/\bar a_l=U^{l/d}\qquad\text{for all }l\in S.
+\end{equation}
+
+\begin{theorem}[Singular-value formula]\label{g:th:sv}
+Let $\theta$ be irrational.
+\begin{enumerate}
+\item The limit $h_k$ exists for every $k\ge1$. It equals $1/|\pi^{(k)}|$ if $\mathcal P_q$ has at least $k$ points, and $1$ otherwise.
+\item At every strict drop $k$ the system~\eqref{g:eq:hankel} has a unique solution for all large $n$, and the limits $a_l$ exist. They are the coefficients of the polynomial $\prod_{j\le k}(x-\lambda_j)=x^k+a_1x^{k-1}+\cdots+a_k$. In particular $a_k\ne0$.
+\item The truth of~\eqref{g:eq:test} does not depend on the choice of the $v_l$. It holds exactly when the set $\{\pi^{(1)},\dots,\pi^{(k)}\}$ is reflection symmetric.
+\item The endpoint is
+\begin{equation}\label{g:eq:inf}
+s_*(\theta)=\inf\Bigl(\{1\}\cup\{1/h_k:\ k\in F\}\Bigr),
+\end{equation}
+where $F$ is the set of strict drops $k$ at which the test fails.
+If $s_*(\theta)<1$, the infimum is attained, and a BGW subsequence exists on $D_{s_*(\theta)}$.
+\end{enumerate}
+\end{theorem}
+
+A strict drop is the end of a complete shell of poles of equal modulus, which is why the formula groups ties: two poles of equal modulus can always be exchanged by one reflection.
+
+\begin{proof}
+By Lemma~\ref{g:lm:quarter} all poles have modulus at least $1/4$.
+For $R>1/4$ with no pole of modulus $R$, $p_m=\sum_\nu m_\nu\lambda_\nu^m+E_m$ with $|E_m|\le CR^{-m}$, the sum over the $K$ poles in $D_R$.
+So $\mathcal H_n=\sum_\nu m_\nu\lambda_\nu^nv_\nu v_\nu^t+\mathcal E_n$ with $v_\nu=((\lambda_\nu/8)^i)_{i<n}$ of norm at most $2$ and $\|\mathcal E_n\|\le C'R^{-n}$, since $8R>2$.
+
+(1) If $\mathcal P_q$ has a $k$th point, removing the first $k-1$ rank-one terms gives $\sigma_k(\mathcal H_n)\le C|\lambda_k|^n$ for $R>|\pi^{(k)}|$.
+For $R$ just above $|\pi^{(k)}|$, the compression of $\mathcal H_n$ to its first $K$ rows and columns is $VD_nV^t+\mathcal E_n'$ with an invertible Vandermonde matrix $V$ independent of $n$, so $\sigma_k(\mathcal H_n)\ge\sigma_K(\mathcal H_n)\ge c|\lambda_k|^n$.
+If there are fewer than $k$ points, $\sigma_k(\mathcal H_n)\le C'R^{-n}$ for every $R<1$.
+
+(2) At a strict drop take $R$ with $K=k$.
+Then $\mathcal G_n=(p_{n+i+j})_{i,j<k}=V_0D_nV_0^t+O(R^{-n})$ is invertible with $\|\mathcal G_n^{-1}\|\le C|\lambda_k|^{-n}$, and the coefficient vector of $\Phi(x)=\prod_{\nu\le k}(x-\lambda_\nu)$ solves~\eqref{g:eq:hankel} up to $O(R^{-n})$, so $u_n\to(\varphi_0,\dots,\varphi_{k-1})$.
+
+(3) For $c\in\T$ the polynomial with root set $c\bar\Lambda$ is $x^k+\sum_lc^l\bar a_lx^{k-l}$, so $c\bar\Lambda=\Lambda$ exactly when $a_l/\bar a_l=c^l$ for $l\in S$.
+Such $c$ exists exactly when~\eqref{g:eq:test} holds, for any choice of the $v_l$: necessity from $c^d=U$, sufficiency by taking a $d$th root of $U$.
+Since $1/(b\bar\pi)=\bar b\bar\lambda$, this is reflection symmetry of $\{\pi^{(1)},\dots,\pi^{(k)}\}$.
+
+(4) For a strict drop $k$ and $s$ between $|\pi^{(k)}|$ and the next pole modulus (or $1$), $\Sigma_s\ne\emptyset$ exactly when the test holds at $k$.
+If $k\in F$, monotonicity gives $\Sigma_s=\emptyset$ for all $s>|\pi^{(k)}|$, so $s_*\le|\pi^{(k)}|$.
+Conversely, for $s\le m=\inf(\{1\}\cup\{|\pi^{(k)}|:k\in F\})$ with $s<1$, $\mathcal P_q\cap D_s$ is empty or the first $k$ points for a strict drop $k\notin F$, so $\Sigma_s\ne\emptyset$.
+If $m<1$ the infimum is attained by discreteness, and the same argument at $s=m$ gives a BGW subsequence on $D_{s_*}$.
+\end{proof}
+
+\subsection{Lubinsky's angle and the series question}\label{su:series}
+
+Put
+\[
+G_q(z)=\sum_{k\ge0}\frac{q^{k^2}z^k}{(q;q)_k},\qquad R(q)=\liminf_{n\to\infty}|1-q^n|^{1/n}\le1.
+\]
+The formula for the radius of convergence is due to Lubinsky~\cite[Theorem~2.2 and Lemma~6.2]{Lubinsky03}.
+
+\begin{lemma}\label{g:lm:series}
+Let $\theta$ be irrational.
+\begin{enumerate}
+\item The formal power series $f(z)=\exp\bigl(\sum_{n\ge1}z^n/(n(1-q^n))\bigr)$ has coefficients $[z^j]f=1/(q;q)_j$.
+\item The series $G_q$ has radius of convergence $R(q)$, including the case $R(q)=0$.
+\item The relation $G_q(z)=G_q(qz)+qzG_q(q^2z)$ holds as formal power series, and so in $D_{R(q)}$ if $R(q)>0$.
+\item If $R(q)>0$, then $G_q(z)$ and $G_q(qz)$ have no common zero in $D_{R(q)}$, and $H_q(z)=G_q(z)/G_q(qz)$ in $D_{R(q)}$. In particular the zeros of $G_q$ in $D_{R(q)}$, with orders, are the points $qp$ with $p\in\mathcal P_q\cap D_{R(q)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is~\eqref{eq:qexp}.
+(2) The coefficients of $G_q$ and $f$ have equal moduli.
+The formal logarithm has radius $R(q)$ and the exponential of its absolute series majorizes $f$, so the radius $\rho$ satisfies $\rho\ge R(q)$.
+If $\rho>0$, then $f(qz)=(1-z)f(z)$ and the density of the orbits $q^kz_0$ show that $f$ has no zero in $D_\rho$, so $\log f$ is holomorphic there and $R(q)\ge\rho$.
+(3) Both sides have the coefficient $q^{k^2}/(q;q)_{k-1}$ at $z^k$.
+(4) A common zero $z_0\ne0$ would give zeros at all $q^kz_0$ by (3).
+The reduced quotient $F=G_q(z)/G_q(qz)$ satisfies $F(z)F(qz)=F(qz)+qz$, so $F=H_q$ by Lemma~\ref{g:lm:fe}(2).
+\end{proof}
+
+Lubinsky found the angle, the two centers and the asymmetry~\cite[Theorem~1.1 and Section~7]{Lubinsky03}.
+The proof below uses only coefficient inequalities.
+Each finite inequality is stated where it is used.
+All of them were verified in exact integer and rational arithmetic, with every modulus of a Gaussian rational bounded from above by a rational number, by the ancillary script \texttt{lubinsky\_rational.py}, and independently in ball arithmetic by \texttt{lubinsky\_ball.py} (Subsection~\ref{su:computer}).
+
+\begin{theorem}[Lubinsky's angle]\label{th:Lubangle}
+For $\theta=2/(99+\sqrt5)$ the series $G_q$ has precisely two zeros in $|z|<0.46$, both simple.
+Write them $\zeta_1,\zeta_2$ in order of increasing modulus.
+Then $|\zeta_j-c_j|<1/2000$ with $c_1=(-299076+145052i)/10^6$ and $c_2=(-269527+306036i)/10^6$.
+In particular $s_*(\theta)=|\zeta_2|$, and the zero set of $G_q$ in the whole series disk has no reflection symmetry.
+\end{theorem}
+
+\begin{proof}
+Write $r=46/100$ and $s=9/10$.
+
+\emph{Step 1: the angle.}
+Since $1/\theta=50+(\sqrt5-1)/2$, $\theta=[0;50,1,1,1,\dots]$, with convergent denominators $d_0=1$, $d_1=50$, $d_2=51$ and $d_{j+1}\le51d_j$.
+By the classical facts $\|n\theta\|\ge\|d_j\theta\|$ for $n<d_{j+1}$ and $1/(d_j+d_{j+1})<\|d_j\theta\|<1/d_{j+1}$~\cite{Khinchin}, $n\|n\theta\|>1/52$ for all $n\ge1$.
+With $4\|x\|\le|1-e^{2\pi ix}|\le2\pi\|x\|$ this gives $|1-q^n|>1/(13n)$, so $R(q)=1$ and $Z(G_q)=q\mathcal P_q$ in $\DD$ by Lemma~\ref{g:lm:series}.
+Also $1/51<\theta<1/50$ and $49\theta<0.97$.
+
+\emph{Step 2: the coefficients.}
+By Lemma~\ref{g:lm:series}(1) and Cauchy's estimate, $|(q;q)_j|^{-1}\le s^{-j}e^{\Sigma}$ with $\Sigma=\sum_{n\ge1}s^n/(n|1-q^n|)$.
+We claim $\Sigma<14$.
+For $n\le12$, $\pi n\theta<0.76$ and $\sin x\ge0.9x$ there give $1/(n|1-q^n|)<9.1/n^2$.
+For $13\le n\le25$, $|1-q^n|\ge4n\theta>1$.
+For $26\le n\le49$, $\|n\theta\|\ge1-49\theta>0.03$, so $n|1-q^n|>3$.
+For $n\ge50$, $n|1-q^n|>1/13$.
+Hence
+\[
+\Sigma<9.1(1.31)+\frac{s^{13}}{13(1-s)}+\frac{s^{26}}{3(1-s)}+\frac{13s^{50}}{1-s}<14,
+\]
+using $\sum_{n\ge1}s^n/n^2<1.31$ (summing to $n=80$ and bounding the tail geometrically). The right side is $13.002\ldots$.
+With $e^{14}<2.72^{14}$, the coefficients $\gamma_j=r^jq^{j^2}/(q;q)_j$ of $G_q(rx)$ satisfy
+\[
+\sum_{j>40}|\gamma_j|\le\frac{2.72^{14}(r/s)^{41}}{1-r/s}<4\cdot10^{-6}.
+\]
+
+\emph{Step 3: a polynomial approximation.}
+Let
+\[
+w=\frac{9923058351781826+1238108616855953\,i}{10^{16}},
+\]
+so that $|q-w|<2\cdot10^{-16}$, checked by enclosing $\sqrt5$, $\pi$ and the sine and cosine of $4\pi/(99+\sqrt5)$ by rationals.
+Put $d_0=1$, and for $1\le j\le40$ let $d_j$ be $rw^{2j-1}d_{j-1}/(1-w^j)$ with each coordinate rounded to the nearest multiple of $10^{-12}$, upward at ties, and $f_0(x)=\sum_{j=0}^{40}d_jx^j$.
+Exact computation gives $|d_j|<10$.
+Since $(1-q^j)\gamma_j=rq^{2j-1}\gamma_{j-1}$, the errors $\varepsilon_j=|\gamma_j-d_j|$ satisfy $|1-q^j|\varepsilon_j\le r\varepsilon_{j-1}+|\rho_j|$ with $\rho_j=(1-q^j)d_j-rq^{2j-1}d_{j-1}$.
+The rounding contributes $|(1-w^j)\delta_j|<1.5\cdot10^{-12}$, since each coordinate of $\delta_j$ is at most $5\cdot10^{-13}$, and replacing $w$ by $q$ costs less than $2\cdot10^{-13}$, since $|q^l-w^l|\le l(1+2\cdot10^{-16})^{l-1}2\cdot10^{-16}$ for $l\le80$.
+So $|\rho_j|<2\cdot10^{-12}$.
+Also $|1-q^j|\ge2\sin(\pi/51)>0.12$ for $j\le3$ and $|1-q^j|\ge2\sin(4\pi/51)>0.46$ for $4\le j\le40$, since $\|j\theta\|\ge4/51$ there.
+So $\varepsilon_j\le4\varepsilon_{j-1}+1.7\cdot10^{-11}$ for $j\le3$ and $\varepsilon_j\le\varepsilon_{j-1}+4.4\cdot10^{-12}$ for $4\le j\le40$, hence $\varepsilon_j<10^{-9}$, and
+\begin{equation}\label{g:eq:approx}
+\sup_{|x|\le1}|G_q(rx)-f_0(x)|\le\sum_{j=1}^{40}\varepsilon_j+\sum_{j>40}|\gamma_j|<10^{-5}.
+\end{equation}
+
+\emph{Step 4: counting zeros.}
+For $F$ holomorphic near $|x|\le1$ define $F^\sharp(x^2)=F(x)F(-x)$.
+Then $F^\sharp$ and $F$ have the same number of zeros in the open unit disk, since $F(x)F(-x)$ has twice as many as each.
+Let $F_0(x)=G_q(rx)$, $F_{j+1}=F_j^\sharp$, and $f_{j+1}=f_j^\sharp$ the exact polynomials of degree at most $40$ with Gaussian rational coefficients.
+Exact rational arithmetic gives
+\[
+\|f_0\|_1<42,\quad\|f_1\|_1<13,\quad\|f_2\|_1<15,\quad\|f_3\|_1<68,\quad\|f_4\|_1<2170,\qquad|[x^2]f_4|>1290.
+\]
+With $E_j=\sup_{|x|\le1}|F_j-f_j|$ we have $E_{j+1}\le E_j(2\|f_j\|_1+E_j)$, so $E_1<8.5\cdot10^{-4}$, $E_2<0.023$, $E_3<0.7$ and $E_4<100$.
+On $|x|=1$, $|F_4(x)-[x^2]f_4\,x^2|<100+2170-1290=980<1290$, so Rouch\'e's theorem gives exactly two zeros of $F_4$, hence of $G_q$ in $|z|<0.46$.
+
+\emph{Step 5: isolating the zeros.}
+Let $p(z)=f_0(z/r)$, so $|G_q-p|<10^{-5}$ on $|z|\le r$.
+Exact rational arithmetic gives, for $i=1,2$, $|p(c_i)|<10^{-5}$, $|p'(c_i)|>1.3$, $|c_i|+\frac1{2000}<0.409$, and $\sum_{k=2}^{40}k(k-1)|d_k|(0.409)^{k-2}r^{-k}<2000$, which bounds $|p''|$ on $|z|\le0.409$.
+Let $\ell_i(z)=p(c_i)+p'(c_i)(z-c_i)$ and $\rho=1/2000$.
+On $|z-c_i|=\rho$ we have $|p-\ell_i|<1000\rho^2=2.5\cdot10^{-4}$ by Taylor's formula and the strict bound on $|p''|$, so $|G_q-\ell_i|<2.6\cdot10^{-4}$.
+On the same circle $|\ell_i|>1.3\rho-10^{-5}=6.4\cdot10^{-4}$, by the strict bounds at the center.
+By Rouch\'e's theorem each disk contains exactly one zero, simple, since $\ell_i$ has its zero within $10^{-5}/1.3<\rho$ of $c_i$.
+The moduli satisfy $|c_1|\in(0.3323,0.3325)$ and $|c_2|\in(0.4078,0.4079)$, so the disks lie in disjoint annuli.
+For $z$ in the disk about $c_i$ the quotient $\Im z/(-\Re z)$ lies in $[0.4825,0.4875]$ for $i=1$ and in $[1.1315,1.1395]$ for $i=2$, checked in exact rational arithmetic, so $\zeta_1,\zeta_2$ lie on no common line through $0$.
+
+By Lemma~\ref{g:lm:series}(4), $\mathcal P_q\cap D_{0.46}=\{\zeta_1/q,\zeta_2/q\}$.
+A reflection preserving two points of distinct moduli must fix both, which forces them onto one line through $0$.
+So $\Sigma_s\ne\emptyset$ exactly for $s\le|\zeta_2|$, $s_*(\theta)=|\zeta_2|$ by Lemma~\ref{g:lm:sstar}(3), and the zero set of $G_q$ in $\DD$ has no reflection symmetry.
+\end{proof}
+
+\begin{theorem}[Scope of the series question]\label{th:series}
+Let $\theta$ be irrational with $R(q)>0$.
+\begin{enumerate}
+\item The zero set of $G_q$ in the open series disk $D_{R(q)}$ has no reflection symmetry exactly when $R(q)>s_*(\theta)$.
+\item There is an irrational $\theta$ with $R(q)=1/8$.
+For it the series disk contains no zero of $G_q$, and the zero set is therefore symmetric.
+In particular universal asymmetry on the series disk for positive $R(q)$ is false.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lemma~\ref{g:lm:series}(4) the zero set is $q(\mathcal P_q\cap D_{R(q)})$, which is symmetric exactly when $\Sigma_{R(q)}\ne\emptyset$, that is $R(q)\le s_*(\theta)$.
+(2) Let $\theta=[0;a_1,a_2,\dots]$ with $a_1=2$ and $a_{j+1}=8^{d_j}$, $d_j$ the convergent denominators.
+Then $|1-q^{d_j}|<2\pi/d_{j+1}\le2\pi/(8^{d_j}d_j)$, so $R(q)\le1/8$.
+For $d_j\le n<d_{j+1}$, $|1-q^n|\ge4\|d_j\theta\|>4/((8^{d_j}+2)d_j)$, so $|1-q^n|^{1/n}$ is at least a quantity tending to $1/8$, and $R(q)=1/8$.
+By Lemmas~\ref{g:lm:quarter} and~\ref{g:lm:series}(4), $G_q$ has no zero in $D_{1/8}$.
+\end{proof}
+
+Subsection~\ref{e:su:83} uses this theorem with Theorem~\ref{th:16} to state the exact scope of Lubinsky's Problem~8.3(ii).

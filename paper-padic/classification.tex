@@ -1,0 +1,283 @@
+\section{Normalized profiles: existence and classification}\label{se:class}
+
+This section proves the classification of normalized fixed profiles.
+The proof has three steps.
+A reduction argument excludes scales of norm at least one, for every fixed profile.
+A comparison of two binomial terms pins down the valuation of the scale.
+A contraction in a restricted power series ring in two variables, followed by one scalar equation, constructs the profiles and proves uniqueness.
+
+\begin{theorem}\label{th:class}
+Let \(d\ge2\) and \(e=v(d)\).
+\begin{enumerate}
+\item Every fixed profile over \(\Cp\) has \(|a|<1\).
+\item Normalized fixed profiles over \(\Cp\) exist if and only if \(p\mid d\).
+\item If \(p\mid d\), there are exactly \(p-1\) normalized fixed profiles.
+For each \(\beta\in\mathbb F_p^\times\) exactly one of them has \(a/(d\theta)\) congruent to \(\beta\) modulo \(\mathbf m\).
+Each has \(k=v(a)=e+h\), its coefficients lie in \(K=\Qp(\zeta_p)\), and \(a\) generates \(K\) over \(\Qp\).
+\end{enumerate}
+\end{theorem}
+
+The \emph{branches} are these \(p-1\) profiles.
+From now on until Section~\ref{se:outside} ends, \(f\) denotes a branch, and \eqref{eq:notation} is in force.
+Write \(b=a/(d\theta)\), a unit.
+For \(p=2\) there is one branch and \(K=\mathbb Q_2\).
+
+\subsection{Scales of norm at least one}\label{su:unitscale}
+
+\begin{lemma}\label{le:derivative}
+For every fixed profile, \(d\,a^{d-1}f'(1)=-1\).
+Consequently \(C=d\,a^{d-1}u\).
+\end{lemma}
+
+\begin{proof}
+Differentiate \eqref{eq:fixed} at \(t=0\).
+Since \(U(0)=1\) and \(U'(0)=xf'(0)\), the left side gives \(f'(1)\,d\,xf'(0)\) and the right side gives \(-af'(0)\).
+Divide by \(af'(0)\ne0\).
+Then \(u=-Cf'(1)=C/(da^{d-1})\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:class}(1)]
+Suppose \(|a|\ge1\).
+Then \(a^{-d}\) lies in the closed unit disc and \(U(a^{-d})=f(1)=-a\), so \(\|U\|\ge|a|\ge1\).
+The hypothesis \(\|U\|\le1\) forces \(|a|=1\) and \(\|U\|=1\).
+Since \(|x|=1\), the substitution \(t\mapsto xt\) preserves the Gauss norm, so \(\|f\|=1\).
+Let \(\overline f\in\overline{\mathbb F}_p[t]\) be the reduction, with \(\overline f(0)=1\).
+If \(\overline f\) is constant, every coefficient \(f_n\) with \(n\ge1\) has \(|f_n|<1\), so \(|f'(1)|<1\).
+Lemma~\ref{le:derivative} gives \(|f'(1)|=1/|d|\ge1\), a contradiction.
+Otherwise \(\overline f\) has degree \(n\ge1\), and so does \(\overline U(t)=\overline f(\overline xt)\).
+By Lemma~\ref{le:compose}, the left side of \eqref{eq:fixed} reduces to a polynomial of degree \(n\cdot dn\), and the right side to one of degree \(n\).
+Since \(dn^2\ne n\), this is impossible.
+\end{proof}
+
+The argument uses neither condition of Definition~\ref{de:normalized}.
+
+\subsection{The valuation of the scale}\label{su:valuation}
+
+Let \(f\) be a normalized fixed profile.
+By Theorem~\ref{th:class}(1), \(k=v(a)>0\).
+Lemma~\ref{le:derivative} gives \(v(C)=e+(d-1)k>0\).
+Write \(G=C-t+D\) with \(D=\sum_{i\ge2}D_it^i\), so \(\|D\|\le1\).
+Since \(f=G/C\),
+\begin{equation}\label{eq:Ucoeff}
+ U(t)=1+\sum_{i\ge1}\gamma_it^i,\qquad \gamma_1=-\frac a{du},\qquad
+ \gamma_i=D_i\,C^{i-1}\Big(\frac a{du}\Big)^i\ (i\ge2),
+\end{equation}
+because \(x/C=a/(du)\) by Lemma~\ref{le:derivative}.
+Expanding \(G\) by Taylor's formula at \(1\) and using \(G(1)=-aC\), \(G'(1)=-u\) and \(G^{[m]}=D^{[m]}\) for \(m\ge2\), the equation \(G(S)=-aG\) becomes, after division by \(-a\),
+\begin{equation}\label{eq:Gexp}
+ G=C-uQ-\sum_{m\ge2}(-1)^m a^{m-1}D^{[m]}(1)\,Q^m,\qquad Q=\frac{1-S}a .
+\end{equation}
+
+\begin{proposition}\label{pr:valuation}
+A normalized fixed profile has \(p\mid d\) and \(k=e+h\).
+\end{proposition}
+
+\begin{proof}
+The condition \(\|U\|\le1\) gives \(|\gamma_1|\le1\), that is \(k\ge e\).
+
+Suppose \(k=e\).
+Then \(\gamma_1\) is a unit and \(\gamma_i\in\mathbf m\) for \(i\ge2\), so \(\overline U=1+\overline{\gamma_1}t\) and \(\overline S=(1+\overline{\gamma_1}t)^d\) is nonconstant.
+The reduction \(\overline G=-t+\overline D\) is nonzero and vanishes at \(0\), so it is nonconstant.
+By Lemma~\ref{le:compose}, \(G(S)\) has nonzero reduction, while \(-aG\) reduces to zero.
+This is a contradiction, so \(\beta':=k-e>0\).
+
+Then \(v(\gamma_1)=\beta'\) and \(v(\gamma_i)\ge(i-1)v(C)+i\beta'>i\beta'\) for \(i\ge2\).
+The coefficient of \(t^i\) in \(S-1=\sum_{j=1}^d\binom dj(U-1)^j\) is a sum of terms \(\binom dj[t^i](U-1)^j\) with \(j\le i\).
+By \eqref{eq:binom} such a term has valuation at least \(e-v(j)+i\beta'\), and at least \(i\beta'\) since \(\binom dj\) is an integer.
+
+\emph{Case \(p\nmid d\), or \(\beta'>h\).}
+We claim \(S-1=-(a/u)t+aY\) with \(\|Y\|<1\).
+The term \(j=1\) contributes \(d\gamma_1t=-(a/u)t\) and \(d\gamma_it^i\) with \(v(d\gamma_i)>e+i\beta'\ge k\) for \(i\ge2\).
+For \(j\ge2\) and \(i\ge j\), if \(\beta'>h\) the valuation is at least \(e-(j-1)h+i\beta'\ge e+\beta'+(j-1)(\beta'-h)>k\).
+If \(e=0\), it is at least \(i\beta'\ge2\beta'>\beta'=k\).
+Since the coefficients tend to zero, the maximum of their norms is attained, which proves \(\|Y\|<1\).
+Thus \(Q=t/u-Y\) is integral with reduction \(t/\overline u\).
+In \eqref{eq:Gexp} the sum over \(m\) is divisible by \(a\), and \(C\in\mathbf m\).
+Hence \(\overline G=-t\), so \(\overline{G(1)}=-1\).
+But \(G(1)=-aC\) reduces to zero.
+This contradiction excludes \(p\nmid d\), and it excludes \(\beta'>h\) when \(p\mid d\).
+
+\emph{Case \(p\mid d\) and \(\beta'<h\).}
+Consider the coefficient of \(t^p\) in \(S-1\).
+The term \(j=p\) contributes \(\binom dp\gamma_1^p\), of valuation exactly \(e-1+p\beta'\) because \(\binom{d-1}{p-1}\) is a unit.
+The term \(j=1\) contributes \(d\gamma_p\), of valuation greater than \(e+p\beta'\).
+For \(1<j<p\) we have \(v(j)=0\), so these terms have valuation at least \(e+p\beta'\).
+Hence \([t^p](S-1)\) has valuation exactly \(e-1+p\beta'\), which is less than \(e+\beta'+(p-1)h-1=k\).
+For \(i<p\) the same count gives \(v([t^i](S-1))\ge e+i\beta'\).
+Now compare the coefficients of \(t^p\) in \(G(S)=G(1)+G'(1)(S-1)+\sum_{m\ge2}G^{[m]}(1)(S-1)^m\).
+The linear term contributes \(-u[t^p](S-1)\), of valuation \(e-1+p\beta'\).
+A term with \(m\ge2\) contributes products of \(m\) coefficients of degrees \(i_1+\cdots+i_m=p\) with all \(i_l<p\).
+Its valuation is at least \(me+p\beta'\ge2e+p\beta'>e-1+p\beta'\), because \(|G^{[m]}(1)|\le1\).
+So \([t^p]G(S)\) has valuation \(e-1+p\beta'<k\).
+But \([t^p](-aG)\) has valuation at least \(k\).
+This is a contradiction.
+
+The remaining possibility is \(p\mid d\) and \(\beta'=h\), that is \(k=e+h\).
+\end{proof}
+
+\subsection{The two-variable lift}\label{su:lift}
+
+Assume \(p\mid d\).
+Put \(\epsilon=\theta^{p-1}/p\), so \(\epsilon=-1\) for odd \(p\) and \(\epsilon=1\) for \(p=2\).
+We now let the scale vary.
+Write \(a=d\theta b\) with \(b\) a variable, and impose the relation between \(x\) and \(C\) only at the end.
+Let \(\mathcal A=\mathcal O_K\langle b,t\rangle\) be the ring of power series in \(b,t\) with coefficients in \(\mathcal O_K\) tending to zero, with the Gauss norm.
+Let \(\mathcal B\subset\mathcal A\) be the set of \(D\) divisible by \(t^2\) with
+\[
+ \|D-D_0\|\le|\theta|,\qquad D_0=-\epsilon b^{p-1}t^p .
+\]
+For \(D\in\mathcal B\) define
+\begin{equation}\label{eq:liftdefs}
+\begin{gathered}
+ C=\frac{1-D(b,1)}{1+a},\qquad u=1-\partial_tD(b,1),\qquad
+ J=-\frac tu+\sum_{i\ge2}D_i\,(C\theta b)^{i-1}\frac{t^i}{u^i},\\
+ Q=-\sum_{j=1}^d\kappa_j\,b^{j-1}J^j,\qquad \kappa_j=\frac1d\binom dj\theta^{j-1},
+\end{gathered}
+\end{equation}
+where \(D_i\in\mathcal O_K\langle b\rangle\) is the coefficient of \(t^i\).
+The element \(u\) is a unit of \(\mathcal A\), because \(\partial_tD(b,1)\equiv-p\epsilon b^{p-1}\equiv0\) modulo \(\theta\).
+Put \(U=1+\theta bJ\), so that \(Q=(1-U^d)/a\).
+Finally set
+\begin{equation}\label{eq:T}
+ T(D)=t-uQ-\sum_{m\ge2}(-1)^ma^{m-1}D^{[m]}(1)\,Q^m ,
+\end{equation}
+where \(D^{[m]}(1)\in\mathcal O_K\langle b\rangle\) is the \(m\)-th Taylor coefficient in \(t\) at \(t=1\).
+
+By \eqref{eq:binom}, \(\kappa_j=j^{-1}\binom{d-1}{j-1}\theta^{j-1}\) and \(v(\kappa_j)\ge-v(j)+(j-1)h\ge0\).
+Moreover \(\kappa_1=1\) and \(\kappa_p=\epsilon\binom{d-1}{p-1}\equiv\epsilon\) modulo \(p\), since \(\binom{d-1}{p-1}\) is a unit.
+Hence \(v(\kappa_j)=0\) exactly for \(j=1\) and \(j=p\).
+For other \(j\) the first inequality can be strict.
+For example, at \(p=3\), \(d=12\) and \(j=5\) the coefficient \(\binom{11}{4}=330\) is divisible by \(3\).
+Since \(|C\theta b|\le|\theta|\), we have \(J=-t/u+\theta J'\) with \(J'\) integral.
+
+\begin{lemma}\label{le:Tmap}
+The map \(T\) sends \(\mathcal B\) into \(\mathcal B\).
+There is a constant \(c_0\in\mathcal O_K\) with \(c_0\equiv-\epsilon\) modulo \(\theta\) and, for \(D\in\mathcal B\),
+\[
+ T(D)=c_0\,b^{p-1}u^{1-p}t^p+\theta\,V(D),
+\]
+where \(V(D)\in\mathcal A\) and \(\|\theta V(D_1)-\theta V(D_2)\|\le|\theta|\,\|D_1-D_2\|\) for \(D_1,D_2\in\mathcal B\).
+\end{lemma}
+
+\begin{proof}
+First, \(T(D)\) is divisible by \(t^2\).
+Its constant term vanishes because \(Q(0)=0\).
+Its linear coefficient is \(1-u[t]Q\), and \([t]Q=-[t]J=1/u\).
+
+Next we isolate the terms without a factor \(\theta\).
+The quantities \(C\), \(u\), \(u^{-1}\), \(D^{[m]}(1)\) and \(J\) are integral and depend on \(D\) with Lipschitz constant at most \(1\).
+For \(C\) and \(D^{[m]}(1)\) this is Lemma~\ref{le:compose}(3), for \(u\) it is the bound on Taylor coefficients, and \(|u_1^{-1}-u_2^{-1}|\le|u_1-u_2|\) for units.
+The tail of \(J\) carries the factor \((C\theta b)^{i-1}\) with \(i\ge2\), so \(\theta J'\) has Lipschitz constant at most \(|\theta|\).
+The feedback sum in \eqref{eq:T} carries \(a^{m-1}\), of norm at most \(|\theta|\), times integral Lipschitz factors.
+In \(uQ\) the terms with \(j\ne1,p\) carry \(\kappa_j\in\theta\mathcal O_K\).
+The term \(j=1\) gives \(-uJ=t-u\theta J'\).
+The term \(j=p\) gives
+\[
+ -u\kappa_pb^{p-1}J^p=-u\kappa_pb^{p-1}\Big(-\frac tu\Big)^p+\theta(\cdots)
+ =-(-1)^p\kappa_p\,b^{p-1}u^{1-p}t^p+\theta(\cdots),
+\]
+where the omitted terms involve at least one factor \(\theta J'\).
+Substituting in \(T=t-uQ-\cdots\), the term \(t\) cancels, and we obtain the stated form with \(c_0=(-1)^p\kappa_p\).
+For odd \(p\), \(c_0=-\kappa_p\equiv-\epsilon\).
+For \(p=2\), \(c_0=\kappa_2=d-1\), which is odd, so \(c_0\equiv1=\epsilon\equiv-\epsilon\) modulo \(2\).
+Every omitted term is \(\theta\) times a product of integral factors with Lipschitz constant at most one, which gives the bound on \(\theta V\).
+Finally, \(u\equiv1\) modulo \(\theta\) on \(\mathcal B\), so \(T(D)\equiv c_0b^{p-1}t^p\equiv D_0\) modulo \(\theta\), and \(T(D)\in\mathcal B\).
+\end{proof}
+
+\begin{proposition}\label{pr:contract}
+The map \(T\) has a unique fixed point \(D_*\) in \(\mathcal B\).
+For every \(b_0\in\Cp\) with \(|b_0|\le1\), the specialization \(D_*(b_0,t)\) is the unique fixed point in the corresponding ball of \(\mathcal O_{\Cp}\langle t\rangle\) of the specialized map \(T_{b_0}\).
+\end{proposition}
+
+\begin{proof}
+Let \(D_1,D_2\in\mathcal B\) and \(\Delta=D_1-D_2\).
+By Lemma~\ref{le:Tmap},
+\[
+ T(D_1)-T(D_2)=c_0b^{p-1}\big(u_1^{1-p}-u_2^{1-p}\big)t^p+\theta\big(V(D_1)-V(D_2)\big).
+\]
+Since \(|u_1^{1-p}-u_2^{1-p}|\le|u_1-u_2|\le\|\Delta\|\), the map \(T\) is \(1\)-Lipschitz.
+The key point is that the output difference \(\Delta'=T(D_1)-T(D_2)\) has a derivative at \(t=1\) that gains a factor \(\theta\).
+Indeed \(\partial_t\Delta'(1)=pc_0b^{p-1}(u_1^{1-p}-u_2^{1-p})+\theta\,\partial_t(V(D_1)-V(D_2))(1)\), and \(|p|\le|\theta|\).
+Hence \(|u(T(D_1))-u(T(D_2))|\le|\theta|\,\|\Delta\|\).
+Applying Lemma~\ref{le:Tmap} to \(T(D_1)\) and \(T(D_2)\), the leading terms differ by at most \(|\theta|\,\|\Delta\|\) and the remainders by at most \(|\theta|\,\|\Delta'\|\le|\theta|\,\|\Delta\|\).
+Therefore \(\|T^2(D_1)-T^2(D_2)\|\le|\theta|\,\|\Delta\|\).
+The set \(\mathcal B\) is closed in the complete space \(\mathcal A\).
+So \(T^2\) has a unique fixed point \(D_*\).
+Since \(T(D_*)\) is also fixed by \(T^2\), it equals \(D_*\).
+Uniqueness for \(T\) follows from uniqueness for \(T^2\).
+
+The formulas \eqref{eq:liftdefs} and \eqref{eq:T} commute with the specialization \(b\mapsto b_0\).
+All estimates above hold verbatim in \(\mathcal O_{\Cp}\langle t\rangle\), with the ball \(\|D-D_0(b_0,t)\|\le|\theta|\).
+This space is not discretely valued, but the contraction argument only uses completeness.
+\end{proof}
+
+\subsection{The scalar equation and the proof of the classification}\label{su:scalar}
+
+Let \(C(b),u(b)\in\mathcal O_K\langle b\rangle\) be the quantities \eqref{eq:liftdefs} at \(D_*\), and define the residual
+\[
+ \mathcal R(b)=C(b)-d\,(d\theta b)^{d-1}u(b)\in\mathcal O_K\langle b\rangle .
+\]
+Modulo \(\theta\) we have \(D_*(b,1)\equiv-\epsilon b^{p-1}\), \(u\equiv1\) and \(d\in\theta\mathcal O_K\), so
+\begin{equation}\label{eq:residual}
+ \mathcal R(b)\equiv1+\epsilon b^{p-1}\pmod\theta .
+\end{equation}
+For odd \(p\) this is \(1-b^{p-1}\), whose roots are the \(p-1\) elements of \(\mathbb F_p^\times\), all simple.
+For \(p=2\) it is \(1+b\), with the simple root \(1\).
+
+\begin{lemma}\label{le:scalarroots}
+In the closed unit disc of \(\Cp\), the zeros of \(\mathcal R\) are exactly \(p-1\) points \(b_\beta\), one in each residue class \(\beta\in\mathbb F_p^\times\).
+They lie in \(\mathcal O_K\).
+\end{lemma}
+
+\begin{proof}
+If \(\overline{b_0}\) is not a root of \eqref{eq:residual}, then \(|\mathcal R(b_0)|=1\).
+Fix \(\beta\in\mathbb F_p^\times\) and its Teichm\"uller lift \(\omega\in\Zp\).
+Then \(|\mathcal R(\omega)|\le|\theta|\) and \(|\mathcal R'(\omega)|=1\).
+Taylor expansion at \(\omega\) gives \(\mathcal R(b)-\mathcal R(b')=(b-b')(\mathcal R'(\omega)+y)\) with \(|y|\le\max(|b-\omega|,|b'-\omega|)\).
+For \(|\theta|\le r<1\), the map \(b\mapsto b-\mathcal R(b)/\mathcal R'(\omega)\) therefore maps the closed disc \(|b-\omega|\le r\) into itself and contracts it by the factor \(r\).
+It has a unique fixed point there, which is the unique zero of \(\mathcal R\) in that disc.
+These discs exhaust the residue class as \(r\to1\), so the zero is unique in the class.
+Starting the iteration at \(\omega\in K\) shows that the zero lies in \(\mathcal O_K\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:class}(2) and (3)]
+\emph{Existence.}
+Let \(b_\beta\) be as in Lemma~\ref{le:scalarroots}, \(a=d\theta b_\beta\), and let \(D=D_*(b_\beta,t)\), \(C=C(b_\beta)\), \(u=u(b_\beta)\).
+Since \(\mathcal R(b_\beta)=0\) and \(a\ne0\), we have \(C=da^{d-1}u\ne0\).
+Put \(G=C-t+D\) and \(f=G/C\in K\langle t\rangle\).
+Then \(f(0)=1\) and \(f'(0)=-1/C\ne0\).
+The definition of \(C\) gives \(C(1+a)=1-D(1)\), hence \(G(1)=-aC\) and \(f(1)=-a\).
+Also \(u=1-D'(1)=-G'(1)\), a unit.
+The relation \(C=da^{d-1}u\) gives \(x/C=a/(du)=\theta b_\beta/u\), and comparing with \eqref{eq:Ucoeff} shows \(f(xt)=1+\theta b_\beta J=U\).
+So \(\|f(xt)\|\le1\).
+Since \(D=T(D)\), the identity \eqref{eq:Gexp} holds, and it is equivalent to \(G(S)=-aG\), that is, to \eqref{eq:fixed}.
+Thus \(f\) is a normalized fixed profile with \(a/(d\theta)=b_\beta\equiv\beta\).
+Its coefficients lie in \(K\), because \(D_*\) and \(b_\beta\) do.
+
+\emph{Uniqueness.}
+Let \(f\) be any normalized fixed profile.
+By Proposition~\ref{pr:valuation}, \(p\mid d\) and \(b=a/(d\theta)\) is a unit.
+Define \(D=G-C+t\).
+By Lemma~\ref{le:derivative} and the identities after \eqref{eq:notation}, the quantities \(C,u\) and \(U\) of \(f\) are given by \eqref{eq:liftdefs} specialized at \(b\), and \eqref{eq:Gexp} says \(D=T_b(D)\).
+The argument of Lemma~\ref{le:Tmap} applies to any integral \(D\) with \(|C|\le1\) and \(u\) a unit, and gives \(T_b(D)\equiv c_0b^{p-1}u^{1-p}t^p\) modulo \(\theta\).
+Hence \(D\equiv c_0b^{p-1}u^{1-p}t^p\), so \(u=1-D'(1)\equiv1\), and \(D\) lies in the ball of Proposition~\ref{pr:contract}.
+By that proposition \(D=D_*(b,t)\).
+The relation \(C=da^{d-1}u\) of Lemma~\ref{le:derivative} says \(\mathcal R(b)=0\).
+By Lemma~\ref{le:scalarroots}, \(b=b_\beta\) for some \(\beta\), and then \(f\) is the profile constructed above.
+Together with Proposition~\ref{pr:valuation} this proves (2) and the count in (3).
+
+\emph{The field.}
+We have \(v(a)=e+1/(p-1)\), whose denominator is \(p-1\).
+So the ramification index of \(\Qp(a)/\Qp\) is at least \(p-1=[K:\Qp]\), and \(\Qp(a)=K\).
+Lemma~\ref{le:cyclo} identifies \(K\) with \(\Qp(\zeta_p)\).
+\end{proof}
+
+\begin{remark}\label{re:Gmodtheta}
+At a branch, \(b^{p-1}\equiv1\) modulo \(\theta\) for odd \(p\), so \(D\equiv t^p\) and
+\[
+ G\equiv t^p-t,\qquad Q\equiv t-t^p\pmod\theta .
+\]
+The same congruences hold for \(p=2\), where signs are immaterial modulo \(2\).
+These two reductions are used repeatedly below.
+For \(p=2\) and \(d=2\) the branch is defined over \(\mathbb Q_2\) and has \(v_2(a)=2\).
+\end{remark}

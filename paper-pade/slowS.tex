@@ -1,0 +1,147 @@
+\subsection{The distance to the nearest pole}\label{su:S}
+
+For general data the structure of Proposition~\ref{s:pr:positive} is not available, and this subsection gives tests that use only the denominator.
+Two examples first show that the contracting results do not transfer to slow grids, even for positive data.
+
+\emph{The displacement law fails on the grid $1/i$.}
+Take $x_i=1/i$, $w_i=2^{-i}$, $n=1$, $d=\lfloor\sqrt r\rfloor$ and $j=r-d$, so $n+d\to\infty$.
+With the cardinal polynomial $\ell_j(t)=\pi_r(t)/((t-x_j)\pi_r'(x_j))$ and $x_j-x_{r+1}=(d+1)/(j(r+1))$, a direct computation gives
+\[
+\frac{|h^0|}{x_j\,w_jx_j^n\,|x_j-x_{r+1}|\,\pi_r'(x_j)^2}
+=2^{-d-1}\Bigl(\frac j{r+1}\Bigr)^n\frac{d+1}{r+1}\,\ell_j(x_{r+1})^2,
+\]
+where $|\ell_j(x_{r+1})|=(j/(r+1))^{r-1}\binom r{d+1}$.
+Since $\binom r{d+1}\ge(r/(d+1))^{d+1}$ and $\log(1-x)\ge-2x$ for $x\le\frac12$, $\log|\ell_j(x_{r+1})|\ge\frac{d+1}2(\log r-6)$, so the logarithm of the displayed quotient exceeds $\log r$ for large $r$.
+But every zero $y$ of $p$ lies in $(0,1)$, so $|y-x_j|/x_j<j<r$, and no zero satisfies~\eqref{eq:displacement}.
+The hypothesis $n+r-j\to\infty$ alone cannot justify that equivalent without contracting ratios.
+
+\emph{Two adjacent misses inside the table.}
+The leading profile of a positive grid does not guarantee isolation on the scale of the local gap, even at $j/r\to0$.
+
+\begin{proposition}\label{s:pr:gap}
+Let $w_i=2^{-i}$ and $n=1$.
+Let $x_i=1/i$, except that $x_{J+1}=1/J-e^{-J^6}$ for every $J$ of the form $J=2^{8^k}$ with $k\ge1$.
+Then $x_i$ decreases, $x_i\sim1/i$ and $x_{i+1}/x_i\to1$.
+For $j=J$, $r=J^3$ and all sufficiently large such $J$, no reciprocal pole of $[r/r]_F$ lies within twice the gap $x_J-x_{J+1}=e^{-J^6}$ of either $x_J$ or $x_{J+1}$.
+\end{proposition}
+
+\begin{proof}
+The first claims are clear, and $x_{J-1}=1/(J-1)$, $x_J=1/J$ since $J-1$ and $J$ are not modified.
+It suffices to show $y_J\le x_J-e^{-Cr\log r}$ and $y_{J-1}\ge x_{J-1}-e^{-J^2/3}$, since $e^{-Cr\log r}>3e^{-J^6}$ and $x_{J-1}-x_J>3e^{-J^6}+e^{-J^2/3}$.
+
+For the first bound let $V=\{f\in\Pi_r:f(x_1)=\dots=f(x_{J-1})=0\}$ and write $N_1=m_J|f(x_J)|^2+m_{J+1}|f(x_{J+1})|^2$, $N_2=\sum_{k\ge J+2}m_k|f(x_k)|^2$.
+The Rayleigh quotient on $V$ is at most $x_J-(x_J-x_{J+2})N_2/(N_1+N_2)$.
+Interpolating $f$ on the unmodified nodes with indices $J+2,J+4,\dots,J+2r$, which are $2/(9r^2)$-separated, bounds the cardinal values at $x_J,x_{J+1}$ by $(9r^2/2)^{r-1}$, and with $m_e\ge e^{-Cr}$ this gives $N_1\le e^{Cr\log r}N_2$.
+Since $x_J-x_{J+2}\ge1/r$, Courant--Fischer gives $y_J\le x_J-e^{-C'r\log r}$.
+
+For the second bound let $\lambda_i$, $i<J$, be the cardinal polynomials on $x_1,\dots,x_{J-1}$ and $U$ the span of $h_i=\lambda_i\,(X/x_i)^{r-J+1}$.
+The nodes below $J$ are $c/J^2$-separated except for the earlier modified pairs, whose separations multiply to at least $e^{-2J^{3/4}}$, so $|\lambda_i(x_k)|\le e^{o(J^2)}$.
+For $k\ge J$, $(x_k/x_i)^{r-J+1}\le e^{-J^2/2}$ since $r=J^3$, so $\sum_{k\ge J}m_k|f(x_k)|^2\le e^{-2J^2/5}\sum_i|c_i|^2$ for $f=\sum c_ih_i$, while $\sum_{i<J}m_i|c_i|^2\ge(2^{-J}/J)\sum|c_i|^2$.
+So the Rayleigh quotient on $U$ is at least $x_{J-1}(1-e^{-J^2/3})$, and the max-min principle gives the bound.
+\end{proof}
+
+The proposition makes no claim at a tolerance much larger than the local gap.
+
+\emph{General complex data.}
+Let $(P,Q)$ be any normalized pair in lowest terms, $h=\deg Q\ge1$ and $p_h(t)=t^hQ(1/t)$, whose zeros are the reciprocal poles, with $p_h(0)\ne0$.
+Let $C$ be any $h\times h$ matrix with characteristic polynomial $p_h$, for instance its companion matrix, and fix a point $x$ with $p_h(x)\ne0$, for example a node or the center of a tolerance disk.
+Put
+\[
+T=(C-xI)^{-1},\qquad M=r^2,\qquad \det(I-vT^M)=1+\sum_{l=1}^he_lv^l,\qquad L=\max_{1\le l\le h}|e_l|^{1/l}.
+\]
+These quantities require only the coefficients of $Q$ and matrix powers, at any shift.
+
+\begin{theorem}[Distance to the nearest reciprocal pole]\label{th:S}
+Let $\delta$ be the distance from $x$ to the nearest zero of $p_h$, and assume $h\le r$.
+\begin{enumerate}
+\item One has $L>0$ and
+\begin{equation}\label{s:eq:S1}
+(2L)^{-1/M}\le\delta\le(h/L)^{1/M}.
+\end{equation}
+In particular $\delta=L^{-1/M}\bigl(1+O(\log(2r)/r^2)\bigr)$, with no separation hypothesis.
+\item Let $s=s_r>0$ be a scale.
+Along a sequence of entries with $r\to\infty$, $\delta=o(s)$ if and only if $\log L/M+\log s\to+\infty$.
+The quantity tends to $-\infty$ if and only if $\delta/s\to\infty$, and if it tends to a finite limit $v$, then $\delta/s\to e^{-v}$.
+\item Fix $\epsilon>0$.
+Along a sequence of entries with $r\to\infty$, suppose that the nearest zero $y$ is simple and that every other zero $\zeta$ of $p_h$ satisfies $|\zeta-x|\ge(1+\epsilon)\delta$.
+Then for large $r$ the trace $\operatorname{tr}T^{M+1}$ is nonzero and
+\begin{equation}\label{s:eq:S3}
+y-x=\frac{\operatorname{tr}(T^M)}{\operatorname{tr}(T^{M+1})}\Bigl(1+O\bigl(r(1+\epsilon)^{-M}\bigr)\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The eigenvalues of $T$ are $\tau_i=(\zeta_i-x)^{-1}$, so $e_l=(-1)^l\sigma_l(\tau_1^M,\dots,\tau_h^M)$, not all zero.
+Since $|\tau_i^M|\le\delta^{-M}$, $|e_l|^{1/l}\le h\delta^{-M}$, which is the upper bound.
+The polynomial $1+\sum e_lv^l$ has no zero in $|v|<1/(2L)$ and vanishes at $\tau_i^{-M}$, one of which has modulus $\delta^M$, which is the lower bound.
+(2) follows from (1).
+(3) $\operatorname{tr}T^M=(y-x)^{-M}(1+\theta)$ and $\operatorname{tr}T^{M+1}=(y-x)^{-M-1}(1+\theta')$ with $|\theta|,|\theta'|\le(h-1)(1+\epsilon)^{-M}\to0$.
+\end{proof}
+
+\begin{remark}\label{s:re:S3finite}
+Part~(3) is asymptotic, and at an individual entry the trace in~\eqref{s:eq:S3} can vanish under the separation hypothesis.
+Take $r=h=3$, $M=9$, $x=2$, and let $T$ have the eigenvalues $1,A,A$ with $A=2^{-1/10}e^{\pi i/10}$, from the reciprocal poles $3$ and $2+1/A$, the latter double.
+They occur for the rational germ $F=1/Q$ with $Q(z)=(1-3z)(1-(2+1/A)z)^2$, whose entries $[n+2/3]_F$ equal $F$ for every $n\ge0$.
+The nearest distance is $1$ and the next is $2^{1/10}$, but $\operatorname{tr}T^{10}=1+2A^{10}=0$.
+\end{remark}
+
+Two further tests are exact at every entry.
+The argument principle for $p_h(x+sw)$ on circles $|w|=\varrho\uparrow1$ decides whether some zero lies in $|t-x|<s$, and if the count on a circle $|t-x|=s'$ is one, then $\frac1{2\pi i}\oint(t-x)p_h'(t)/p_h(t)\,dt$ equals the displacement of that zero.
+For a node $x_j=g_j(1+\alpha j^{-\sigma}+o(j^{-\sigma}))$, part~(2) with $s=|g_j|j^{-\sigma}$ decides whether $\alpha$ is recovered, and counting zeros in the disk with center $g_j(1+\alpha j^{-\sigma})$ and radius $\epsilon|g_j|j^{-\sigma}$ distinguishes a hit by any pole from a hit by a labeled pole and gives the exact number of unresolved slots.
+
+\subsection{The same ratio limit with opposite behavior}\label{su:W}
+
+The node ratio and the weights do not determine the behavior of the diagonal on slow grids.
+Full-diagonal divergence in a region of holomorphy is classical, for instance for Wallin's entire functions~\cite{Wallin}. The point here is that all data a ratio test could see are identical.
+
+\begin{theorem}\label{th:W}
+Let $w_i=2^{-i}$.
+\begin{enumerate}
+\item For $x_i=1/i$ the diagonal $[r/r]_F$ converges to $F$ uniformly on every compact set that avoids the poles $1/x_i$.
+\item There are distinct complex numbers $x_i$ with $\Re x_i>0$, $|x_i|<1$, $x_i\to0$ and $x_{i+1}/x_i\to1$, such that $F$ is holomorphic on $|z+1|\le1/4$, while for infinitely many $r$ the normalized entry $[r/r]_F$ exists and has a pole in $|z+1|<1/4$.
+\end{enumerate}
+\end{theorem}
+
+Part~(1) is Proposition~\ref{s:pr:positive}(3) with $n=1$.
+For part~(2) put $s_k=u_{k+1}$, $\Delta_r=\det(s_{a+b})_{0\le a,b<r}$, and let $\mathcal Q_r(z)$ be the determinant of the $(r+1)\times(r+1)$ matrix with rows $(s_a,\dots,s_{a+r})$, $a<r$, and last row $(z^r,\dots,1)$.
+By Lemma~\ref{le:hankel}, if $\Delta_r\ne0$ then $[r/r]_F$ exists with denominator $\mathcal Q_r/\Delta_r$, coprime to the numerator by Lemma~\ref{le:reduced}(a), so every zero of $\mathcal Q_r$ is a pole of $[r/r]_F$.
+
+\begin{lemma}\label{s:le:hankel}
+Let the moments come from exactly $r+1$ distinct nonzero nodes $t_0,\dots,t_r$, $u_k=\sum_iw_i^*t_i^k$ with $w_i^*\ne0$.
+Put $\mathcal P(t)=\prod_i(t-t_i)$, $D_*(z)=\prod_i(1-zt_i)$, $d_i=1/(w_i^*t_i\mathcal P'(t_i)^2)$, and let $\Delta_{r+1}$ be the Hankel determinant of order $r+1$.
+Then $\Delta_{r+1}=\prod_iw_i^*t_i\cdot\prod_{i<k}(t_i-t_k)^2\ne0$ and
+\begin{equation}\label{s:eq:W1}
+\frac{\Delta_r}{\Delta_{r+1}}=\sum_id_i,\qquad\frac{\mathcal Q_r(z)}{\Delta_{r+1}}=D_*(z)\sum_i\frac{d_i}{1-zt_i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Hankel matrix of order $r+1$ is $V^T\operatorname{diag}(w_i^*t_i)V$ with $V=(t_i^a)$.
+By the Cauchy--Binet formula $\Delta_r$ and $\mathcal Q_r(z)$ are sums over $r$-element subsets $S$, and the term of the subset omitting $i$ is $\Delta_{r+1}d_i$, respectively $\Delta_{r+1}d_iD_*(z)/(1-zt_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:W}(2)]
+Stage $k\ge1$ chooses finitely many nodes in $B_k=\{|t-X_k|<X_k^2/10\}$, $X_k=1/(k+2)$. These disks are disjoint and lie in $\{\Re t>0,|t|<1\}$.
+Suppose $L$ nodes have been chosen before stage $k$, and put $r=L+2$, $X=X_k$.
+
+\emph{The model measure.}
+Let $a_1=w_{L+1}$, $b_1=w_{L+2}$, $c_1=\sum_{i>L+2}w_i$, and consider the $r+1$ nodes $x_1,\dots,x_L$, $X+\epsilon$, $X+\epsilon v$, $X$ with weights $w_1,\dots,w_L,a_1,b_1,c_1$.
+The function $G(\epsilon,v)=\epsilon^4\sum_id_i/(1+t_i)$ extends holomorphically to $\epsilon=0$, with
+\[
+G(0,v)=\frac{v^2/a_1+1/b_1+(1-v)^2/c_1}{(1+X)X\mathcal P_0(X)^2v^2(1-v)^2},\qquad\mathcal P_0(t)=\prod_{i\le L}(t-x_i).
+\]
+The numerator is a real quadratic with negative discriminant, so it has a simple nonreal root $v_0$, and the implicit function theorem gives $v(\epsilon)\to v_0$ with $G(\epsilon,v(\epsilon))=0$.
+On this branch $\sum_id_i=\sum_id_i(t_i-X)/(1+t_i)$, and $\epsilon^3\sum_id_i$ tends to a nonzero limit since $v_0\notin\{0,-a_1/b_1\}$.
+By~\eqref{s:eq:W1} the model has $\Delta_r\ne0$ and $\mathcal Q_r(-1)=0$.
+
+\emph{A robust choice.}
+Choose $0<s<1/4$ with $\mathcal Q_r^{\rm model}$ zero-free on $|z+1|=s$, of minimum modulus $\mu$ there.
+At fixed $r$, $\Delta_r$ and $\mathcal Q_r$ depend continuously on $s_0,\dots,s_{2r-1}$, so moments within some $\eta$ of the model keep $\Delta_r\ne0$ and give a zero in $|z+1|<s$ by Rouch\'e's theorem.
+Take $x_{L+1},x_{L+2}$ near $X+\epsilon$, $X+\epsilon v$ and $x_{L+3},\dots,x_{L'}$ distinct near $X$, all in $B_k$, with $L'$ large.
+Later nodes of modulus less than one change the moments by less than $2^{-L'}$, so for close nodes and large $L'$ the final moments lie within $\eta$, and $[r/r]_F$ exists with a pole in $|z+1|<s$.
+
+\emph{Conclusion.}
+Repeat with $L'$ in place of $L$.
+The degrees increase strictly, $x_i\to0$, consecutive ratios tend to one since $X_{k+1}/X_k\to1$, and the poles $1/x_i$ lie in the right half-plane.
+\end{proof}

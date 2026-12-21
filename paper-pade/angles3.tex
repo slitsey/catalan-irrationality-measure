@@ -1,0 +1,687 @@
+\subsection{Every irrational angle}\label{su:16}
+
+This subsection proves that $H_q$ is never normal.
+By Proposition~\ref{pr:ae} this excludes every reflection symmetry of the pole set, even up to finitely many exceptions, and so it excludes BGW subsequences on the full disk at every irrational angle.
+
+\begin{theorem}\label{th:16}
+Let $\theta$ be irrational and $q=e^{2\pi i\theta}$.
+\begin{enumerate}
+\item $\sup_{z\in \DD}(1-|z|)H_q^\#(z)=\infty$.
+\item For every $b\in\T$ the set $\mathcal P_q\setminus b\overline{\mathcal P_q}$ is infinite.
+Thus every reflection in a line through $0$ misses infinitely many distinct poles of $H_q$.
+\item No subsequence of the diagonal Pad\'e approximants of $H_q$ converges uniformly on every compact subset of $\DD$ that omits the poles of $H_q$.
+\item For $0<s\le1$ a BGW subsequence on $D_s$ exists exactly when $s\le s_*(\theta)$, and $s_*(\theta)<1$. The number $s_*(\theta)$ is given by Theorem~\ref{th:formula}.
+\item If $R(q)>0$, the zero set of $G_q$ in $D_{R(q)}$ has no reflection symmetry exactly when $R(q)>s_*(\theta)$.
+\end{enumerate}
+\end{theorem}
+
+Part~(5) is Theorem~\ref{th:series}(1), restated here because together with part~(4) it completes the classification.
+The deduction of parts (2)--(4) from part~(1) is short, and we give it first.
+
+\begin{proof}[Proof of parts (2)--(5) from part (1)]
+(2) Let $b\in\T$ and suppose $\mathcal P_q\setminus\rho_b(\mathcal P_q)$ is finite.
+Since $\rho_b$ is an involution, $\rho_b(\mathcal P_q)\setminus\mathcal P_q=\rho_b\bigl(\mathcal P_q\setminus\rho_b(\mathcal P_q)\bigr)$ is finite too.
+So the symmetric difference is finite, and Proposition~\ref{pr:ae} shows that $H_q$ is normal.
+This contradicts part~(1).
+(3) By Lemma~\ref{g:lm:sstar}(2) with $s=1$, a BGW subsequence on $\DD$ exists exactly when $\rho_b(\mathcal P_q)=\mathcal P_q$ for some $b\in\T$.
+Part~(2) excludes this.
+(4) Lemma~\ref{g:lm:sstar}(3) shows that the admissible radii are the $s$ with $0<s\le s_*(\theta)$.
+Part~(3) says that $s=1$ is not admissible, so $s_*(\theta)<1$.
+(5) This is Theorem~\ref{th:series}(1).
+\end{proof}
+
+The rest of the subsection proves part~(1).
+The obstruction used in Proposition~\ref{pr:ae} and in~\cite{Lubinsky03} needs some arithmetic gain from the angle, which may be absent when the continued-fraction digits of $\theta$ are bounded.
+We therefore argue differently.
+The function $H_q$ and its reflected partner give two holomorphic lines that are transported by the matrices $M(e(x+\theta))$ in the coordinate $z=e(x)$.
+We change the two periods $1$ and $\theta$ of this transport by an explicit entire matrix (Lemma~\ref{e:lm:period}).
+This passes normality, with a uniform bound, to every tail of the continued fraction of $\theta$ (Lemma~\ref{e:lm:tails}).
+Unbounded digits are excluded at once.
+For bounded digits we build a stationary random walk through the tails and show, with an entropy computation, that normality would produce an analytic family of probability measures on the sphere that is transported along the real axis.
+Lemma~\ref{e:lm:prob} shows that no such family exists.
+
+\subsubsection{The two lines and their transport}
+
+Let $t\in\R$ be irrational and write $q_t=e(t)$.
+Let $\mathbb H=\{\Im x>0\}$.
+For $x\in\mathbb H$ let $\mathcal L_t(x)$ be the unordered pair consisting of the image and the kernel of the projector $P(e(x))$ of Proposition~\ref{g:pr:projector} for the angle $t$.
+In affine coordinates these lines are
+\[
+f_t(x)=H_{q_t}(e(x)),\qquad k_t(x)=1-H_{\bar q_t}(q_te(x)).
+\]
+By Lemma~\ref{g:lm:lines}(4) the two lines are distinct at every point.
+Both are holomorphic maps from $\mathbb H$ to the sphere, $1$-periodic, and by Proposition~\ref{g:pr:projector} each satisfies
+\begin{equation}\label{e:eq:45}
+l(x)=M(e(x+t))\cdot l(x+t)\qquad(x\in\mathbb H).
+\end{equation}
+For lines $v,w$ with lifts $\tilde v,\tilde w$ put $[v,w]=|\det(\tilde v,\tilde w)|/(\|\tilde v\|\|\tilde w\|)$, the sine of the angle between them.
+The separation of the pair is measured by
+\[
+U_t(x)=-\log[f_t(x),k_t(x)]=\log\|P(e(x))\|\ge0.
+\]
+The equality holds because $P=c\ell/(\ell c)$ has norm $\|c\|\|\ell\|/|\ell c|$, while a lift of the kernel is $(-\ell_2,\ell_1)^t$ and $\det(c,(-\ell_2,\ell_1)^t)=\ell c$.
+
+\begin{lemma}\label{e:lm:families}
+Let $y>0$ and let $\mathcal F$ assign to each $x$ with $\Im x=y$ a finite nonempty set $\mathcal F(x)$ of points of the sphere.
+Suppose that $\mathcal F(x+1)=\mathcal F(x)$ and $\mathcal F(x)=M(e(x+t))\cdot\mathcal F(x+t)$, and that near each point $\mathcal F$ is given by finitely many continuous functions with distinct values.
+Then $\mathcal F(x)\subseteq\{f_t(x),k_t(x)\}$ for every $x$.
+\end{lemma}
+
+\begin{proof}
+Write $\rho=e^{-2\pi y}$ and work on the circle $\Im x=y$ modulo $1$.
+Fix $R$ with $\rho<R<1$ and lifts $c,\ell$ on $D_R$ as in Lemma~\ref{g:lm:lines}, with $M(q_tz)c(q_tz)=\kappa(z)c(z)$.
+Let $\alpha(x)=|\kappa(e(x))|\,\|c(e(x))\|/\|c(e(x+t))\|$.
+This is the factor by which $M(e(x+t))$ stretches a unit vector on $f_t(x+t)$.
+Its logarithm is continuous on the circle.
+Its mean is $0$, because $\log|\kappa|$ is harmonic on $D_R$ with $\kappa(0)=1$, and the two norm terms have equal means.
+Since rotation by $t$ is uniquely ergodic, the averages $\frac1n\sum_{i<n}\log\alpha(x+it)$ tend to $0$ uniformly.
+
+Let $u_f(x),u_k(x)$ be unit vectors on $f_t(x),k_t(x)$ and let $\tau(x)=|\det(u_f(x),u_k(x))|=[f_t(x),k_t(x)]$.
+It is continuous and positive on the circle.
+In these bases $M(e(x+t))$ is diagonal with entries of moduli $\alpha(x)$ and $\beta(x)$, and comparing determinants gives $\alpha(x)\beta(x)\tau(x)=\rho\,\tau(x+t)$.
+Let $P_n(x)=M(e(x+t))\cdots M(e(x+nt))$, which maps the lines at $x+nt$ to those at $x$.
+For a line $g\ne f_t(x)$ write $g=[u_f(x)+\gamma u_k(x)]$ and put $|\gamma|=\gamma(x,g)\in(0,\infty]$.
+Then $\gamma(x,P_n(x)\cdot g)=\lambda_n(x)\gamma(x+nt,g)$, where
+\[
+\lambda_n(x)=\prod_{i<n}\frac{\beta(x+it)}{\alpha(x+it)}=\rho^n\frac{\tau(x+nt)}{\tau(x)}\prod_{i<n}\alpha(x+it)^{-2}=\rho^ne^{o(n)}
+\]
+uniformly in $x$.
+
+Suppose that $\mathcal F(x_0)$ contains a line $g_0\notin\{f_t(x_0),k_t(x_0)\}$.
+Let $m(x)=\min\{\gamma(x,g):g\in\mathcal F(x),\ g\ne f_t(x)\}$.
+Then $m(x_0)<\infty$.
+The transport $P_n(x_0-nt)$ maps $\mathcal F(x_0)$ bijectively onto $\mathcal F(x_0-nt)$ and fixes the two lines, so $m(x_0-nt)\le\lambda_n(x_0-nt)\,\gamma(x_0,g_0)\to0$.
+Take a return $x_0-n_it\to x$ for an arbitrary point $x$ of the circle.
+Lines of $\mathcal F(x_0-n_it)$ other than $f_t$ approach $f_t(x)$.
+By continuity and local distinctness of $\mathcal F$, this forces $f_t(x)\in\mathcal F(x)$.
+So $f_t(x)\in\mathcal F(x)$ for all $x$.
+Near each point the continuous branch of $\mathcal F$ through $f_t(x)$ is therefore $f_t$ itself, and the other branches stay away from $f_t$.
+Hence $m$ is lower semicontinuous and positive, and by compactness $m\ge m_0>0$.
+This contradicts $m(x_0-nt)\to0$.
+\end{proof}
+
+\subsubsection{The real axis}
+
+The next lemma says that the two lines do not continue across the real axis.
+Buslaev proved that the unit circle is the natural boundary of $H_q$ for every irrational angle~\cite{Buslaev03}.
+That theorem gives the lemma directly.
+We also record a proof from the results above.
+
+\begin{lemma}\label{e:lm:noncont}
+Neither $f_t$ nor $k_t$ extends, as a holomorphic map to the sphere, to a neighborhood in $\C$ of a point of $\R$.
+\end{lemma}
+
+\begin{proof}
+Suppose $f_t$ extends across a real interval $J$.
+By~\eqref{e:eq:45} it also extends across $J+t$ and $J-t$, because $M(e(x))$ is invertible for real $x$.
+Finitely many translates $J+nt$ cover $\R$ modulo $1$, and the extensions agree on overlaps by the identity theorem.
+So $H_{q_t}$ extends meromorphically to a neighborhood of $\overline \DD$.
+Then it has finitely many poles in $\DD$, and $H_{q_t}^\#$ is bounded on $\overline \DD$.
+If $R(q_t)<1$, Theorem~\ref{th:Rlt1} gives infinitely many poles, a contradiction.
+If $R(q_t)=1$, boundedness of $H_{q_t}^\#$ makes $\mathcal A$ bounded and $\mathcal A(\rho)=O(\rho^2)$ near $0$, so $\mathcal T$ is bounded.
+This contradicts Proposition~\ref{e:pr:Tlarge}.
+The line $k_t$ is obtained from $H_{\bar q_t}$ by the rotation $z\mapsto q_tz$, complex conjugation of the variable and the M\"obius map $w\mapsto1-w$, so the same argument applies to it.
+\end{proof}
+
+\begin{lemma}\label{e:lm:realfamily}
+There is no nonempty finite family of lines on $\R$, invariant as in Lemma~\ref{e:lm:families} and $1$-periodic, that near each real point is given by finitely many holomorphic maps to the sphere with distinct values.
+\end{lemma}
+
+\begin{proof}
+By compactness and the identity theorem, the local branches extend to a strip $|\Im x|<\epsilon$, still with distinct values and still permuted by~\eqref{e:eq:45}.
+On each circle $\Im x=y$ with $0<y<\epsilon$, Lemma~\ref{e:lm:families} shows that every branch takes values in $\{f_t,k_t\}$.
+By continuity and the identity theorem some branch coincides with $f_t$ or with $k_t$ on the upper part of the strip near a real point.
+Then that line extends across the real axis, contrary to Lemma~\ref{e:lm:noncont}.
+\end{proof}
+
+For the angle $t$ we write
+\begin{equation}\label{e:eq:LnL}
+L_n(s)=M(s)M(q_ts)\cdots M(q_t^{n-1}s),
+\end{equation}
+as in~\eqref{e:eq:Ln}, so that $P_n(x)=L_n(e(x+t))$ in the notation of the proof of Lemma~\ref{e:lm:families}.
+
+\begin{lemma}\label{e:lm:prob}
+There is no measurable field $x\mapsto\nu(x)$ of probability measures on the sphere, defined for almost every real $x$, with the following properties.
+It is $1$-periodic.
+It satisfies $\nu(x)=M(e(x+t))_*\nu(x+t)$ for almost every $x$.
+On some open interval it agrees almost everywhere with $J(x)_*\nu_0$, where $\nu_0$ is a fixed probability measure and $J$ is a holomorphic invertible matrix function on a neighborhood of the interval.
+\end{lemma}
+
+\begin{proof}
+Let $I_0$ be the interval.
+On $I_0-nt$ the transport gives $\nu=\bigl(P_n(x)J(x+nt)\bigr)_*\nu_0$ almost everywhere, with $P_n$ as in the proof of Lemma~\ref{e:lm:families}.
+This is a continuous field.
+Finitely many of these intervals cover $\R$ modulo $1$.
+On overlaps the continuous representatives agree almost everywhere, hence everywhere.
+We obtain a continuous field $\tilde\nu$ that equals $\nu$ almost everywhere, satisfies the transport everywhere, and near each real point has the form $J_i(x)_*\nu_0$ with $J_i$ holomorphic and invertible.
+
+If $\nu_0$ has at most two support points, the supports of $\tilde\nu(x)$ form a family as in Lemma~\ref{e:lm:realfamily}, which is impossible.
+
+Suppose $\nu_0$ has at least three support points.
+Fix a real $x_0$ and write $\tilde\nu(x_0)=J_0{}_*\nu_0$.
+The transport gives $\tilde\nu(x_0)=L_n(e(x_0+t))_*\tilde\nu(x_0+nt)$, with $L_n$ as in~\eqref{e:eq:LnL}.
+By Lemma~\ref{e:lm:unbounded} there are $n_k\to\infty$ with $\|L_{n_k}(e(x_0+t))\|\to\infty$.
+After extraction $x_0+n_kt\to x_*$ modulo $1$, and near $x_*$ we have $\tilde\nu=J_*{}_*\nu_0$ with $J_*$ continuous and invertible.
+Put $V_k=J_0^{-1}L_{n_k}(e(x_0+t))J_*(x_0+n_kt)$.
+Then $V_k{}_*\nu_0=\nu_0$, $\|V_k\|\to\infty$, and $|\det V_k|$ is bounded above and below.
+After extraction $V_k/\|V_k\|$ tends to a matrix of rank one, with kernel point $\kappa$ and image point $p$.
+The maps $V_k$ converge to $p$ locally uniformly off $\kappa$.
+So the mass of $\nu_0$ off $\kappa$ is carried to $p$ in the limit, and the possible atom at $\kappa$ goes to a limit point $p'$ of $V_k\cdot\kappa$.
+The weak limit of $V_k{}_*\nu_0=\nu_0$ is therefore supported on $\{p,p'\}$, a contradiction.
+\end{proof}
+
+
+\subsubsection{Changing the periods}
+
+The two periods of the transport are $1$ (periodicity) and $t$ (equation~\eqref{e:eq:45}).
+The next lemma provides an entire matrix that exchanges the roles of the periods $1$ and $a$.
+Its entries are integrals of Faddeev's quantum dilogarithm in scaled variables.
+State integrals of this kind and their relation to $q$-series at the two modular partners $q$ and $\tilde q$ are studied by Garoufalidis and Kashaev~\cite{GaroufalidisKashaev} and by Garoufalidis and Wheeler~\cite{GaroufalidisWheeler}.
+We derive the identities and bounds that we need.
+For a matrix $X$ we write $X^*$ for its conjugate transpose.
+
+\begin{lemma}\label{e:lm:period}
+For $0<a\le1$ there are entire matrix functions $C_a(x)$ with everywhere nonzero determinant, depending continuously on $a$ locally uniformly in $x$, such that
+\begin{equation}\label{e:eq:46}
+C_a(x)=M(e(x+a))\,C_a(x+a),\qquad C_a(x)=C_a(x+1)\,M(e(x/a)),\qquad C_a(0)^*C_a(0)=I.
+\end{equation}
+For every $L<\infty$,
+\begin{equation}\label{e:eq:47}
+\sup_{0<a\le1,\ |w|\le L}\bigl(\|C_a(aw)\|+\|C_a(aw)^{-1}\|\bigr)<\infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The kernel.}
+For $-1-a<\Re s<0$ and $0<\delta<1$ put
+\[
+K_a(s)=\exp\int_{\R+i\delta}\frac{e^{(2s+1+a)v}}{4\sinh(av)\sinh v}\,\frac{dv}v.
+\]
+As $\Re v\to+\infty$ the integrand is $O(e^{2\Re s\,\Re v})$, and as $\Re v\to-\infty$ it is $O(e^{(2\Re s+2+2a)\Re v})$.
+So the integral converges absolutely and locally uniformly in $s$.
+The integrand has no pole with $0<\Im v<\pi$, so the integral does not depend on $\delta$.
+
+We claim that
+\begin{equation}\label{e:eq:48}
+K_a(s-a)=(1-e(s))K_a(s),\qquad K_a(s-1)=(1-e(s/a))K_a(s).
+\end{equation}
+For the first identity, on the common strip the difference of the two exponents is
+\[
+\int_{\R+i\delta}\frac{e^{(2s+1)v}\bigl(e^{-av}-e^{av}\bigr)}{4v\sinh(av)\sinh v}\,dv=-\int_{\R+i\delta}\frac{e^{(2s+1)v}}{2v\sinh v}\,dv.
+\]
+For $\Im s>0$ the integrand decays in the upper half-plane, and we close the contour upwards through the heights $\pi(N+\frac12)$.
+The residue at $v=i\pi n$, $n\ge1$, is $-e^{2\pi ins}e^{i\pi n}(-1)^n/(2\pi in)=-e(ns)/(2\pi in)$.
+So the difference is $-\sum_{n\ge1}e(ns)/n=\log(1-e(s))$, and the identity follows by exponentiation and analytic continuation.
+For the second identity the difference is $-\int e^{(2s+a)v}/(2v\sinh(av))\,dv$, and the substitution $v\mapsto v/a$ reduces it to the first computation with $s/a$ in place of $s$.
+The identities~\eqref{e:eq:48} continue $K_a$ meromorphically to $\C$.
+The relation $K_a(s+a)=K_a(s)/(1-e(s+a))$ shows that all poles lie at the points $m+na\ge0$ with integers $m,n\ge0$.
+The point $0$ is a simple pole, with residue $K_a(-a)/(-2\pi i)\ne0$.
+No poles arise to the left, since $K_a(s-a)=(1-e(s))K_a(s)$.
+
+\emph{Growth.}
+Write $s=u+iv_0$ and $h=(1+a)/2$.
+Moving the line of integration to $\R-i\delta$ crosses the triple pole at $v=0$.
+Since $\sinh(av)\sinh v=av^2(1+(a^2+1)v^2/6+\dots)$, the residue there is $\bigl(2(s+h)^2-(a^2+1)/6\bigr)/(4a)$.
+On either line, $|\sinh(av)|^{-1}\le C_\delta(1+1/(a|v|))e^{-a|\Re v|}$.
+Hence, for $u$ in a closed substrip of $(-1-a,0)$ of width $a$ centered at $-h$, and uniformly for $a$ in compact subsets of $(0,1]$,
+\begin{equation}\label{e:eq:49}
+\begin{aligned}
+\log K_a(s)&=O\bigl(a^{-1}e^{-2\delta v_0}\bigr)&&(v_0\to+\infty),\\
+\log K_a(s)&=-\frac{\pi i(s+h)^2}a+ic_a+O\bigl(a^{-1}e^{2\delta v_0}\bigr)&&(v_0\to-\infty),
+\end{aligned}
+\end{equation}
+with $c_a=\pi(a^2+1)/(12a)$ real.
+For $a\le1/4$ the same holds uniformly in $a$ for $-3/4\le u\le-1/4$.
+We extend~\eqref{e:eq:49} to all $u$ by the first identity in~\eqref{e:eq:48}.
+For $|v_0|\ge1$ we have $\log(1-e(s))=O(e^{-2\pi v_0})$ if $v_0>0$, and $\log(1-e(s))=2\pi is+\pi i+O(e^{-2\pi|v_0|})$ if $v_0<0$.
+The main term in~\eqref{e:eq:49} changes under $s\mapsto s-a$ by exactly $2\pi is+\pi i$.
+So~\eqref{e:eq:49} holds for every $u$, with an additional error $O\bigl((1+|u|)e^{-2\pi|v_0|}/a\bigr)$.
+
+\emph{The matrix.}
+Let $\Gamma$ be a contour from $\infty e^{-3\pi i/4}$ to $\infty e^{\pi i/4}$, with slope $1$ outside a compact set, crossing the real axis once in $(-1,0)$.
+Put
+\begin{equation}\label{e:eq:50}
+d_a(x)=\int_\Gamma e\Bigl(\frac{s^2+xs}a\Bigr)K_a(s)\,ds,\qquad B_a(x)=\begin{pmatrix}d_a(x)&e(x/a)d_a(x+1)\\ d_a(x+a)&e(x/a)d_a(x+a+1)\end{pmatrix}.
+\end{equation}
+On the ray $s=\sigma(1+i)$ we have $|e(s^2/a)|=e^{-4\pi\sigma^2/a}$.
+By~\eqref{e:eq:49}, $|K_a(s)|$ is bounded as $\sigma\to+\infty$ and is $e^{2\pi\sigma^2/a+O(|\sigma|)}$ as $\sigma\to-\infty$.
+So the integrand decays like $e^{-2\pi\sigma^2/a+O(|\sigma|(1+|x|))}$, and $d_a$ is entire and continuous in $a$.
+Since $K_a(s-a)=(1-e(s))K_a(s)$,
+\[
+d_a(x)-d_a(x+a)=\int_\Gamma e\Bigl(\frac{s^2+xs}a\Bigr)K_a(s-a)\,ds=e(x+a)\int_{\Gamma-a}e\Bigl(\frac{\sigma^2+(x+2a)\sigma}a\Bigr)K_a(\sigma)\,d\sigma,
+\]
+after the substitution $s=\sigma+a$.
+The contours $\Gamma$ and $\Gamma-a$ both cross the real axis to the left of $0$, so no pole lies between them, and the ends decay.
+Hence $d_a(x)-d_a(x+a)=e(x+a)d_a(x+2a)$.
+In the same way the second identity in~\eqref{e:eq:48} gives $d_a(x)-d_a(x+1)=e((x+1)/a)d_a(x+2)$.
+Multiplying out shows that $B_a$ satisfies the two matrix equations in~\eqref{e:eq:46}.
+For instance the upper left entry of $M(e(x+a))B_a(x+a)$ is $d_a(x+a)+e(x+a)d_a(x+2a)=d_a(x)$, and the upper left entry of $B_a(x+1)M(e(x/a))$ is $d_a(x+1)+e((x+1)/a)d_a(x+2)=d_a(x)$.
+The other entries are checked in the same way.
+
+The function $d_a$ is not identically zero.
+For $x=iy$ with $y>0$, move $\Gamma$ to the upward vertical line $\Re s=u$ with $0<u<\min(a,h)$.
+The only pole crossed is $s=0$, so $d_a(iy)$ equals the integral over the vertical line minus $2\pi i$ times the residue $K_a(-a)/(-2\pi i)$.
+On the vertical line, $|e(iys/a)|=e^{-2\pi uy/a}$, and by~\eqref{e:eq:49} the rest of the integrand decays like $e^{-4\pi uv_0/a}$ upwards and like $e^{-2\pi(h-u)|v_0|/a}$ downwards.
+So the vertical integral tends to $0$ as $y\to\infty$, while the residue term is a nonzero constant.
+
+\emph{Normalization.}
+Let $a$ be irrational and put $D(x)=\operatorname{diag}(1,e(x))$ and $E(x)=D(x/a)$.
+Consider the entire matrix function
+\[
+Z(x)=E(x)^{-1}B_a(-\bar x)^*D(x)B_a(x).
+\]
+From the first equation in~\eqref{e:eq:46} at the point $-\bar x-a$ we get $B_a(-\overline{x+a})^*=B_a(-\bar x)^*M(e(x))^t$.
+Together with $D(x)M(e(x+a))=M(e(x))^tD(x+a)$ and $E(x+a)=E(x)$ this gives $Z(x+a)=Z(x)$.
+From the second equation at $-\bar x-1$ we get $B_a(-\overline{x+1})^*=M(e((x+1)/a))^tB_a(-\bar x)^*$.
+Together with $M(e((x+1)/a))^tE(x)=E(x+1)M(e(x/a))$ and $D(x+1)=D(x)$ this gives
+\[
+Z(x+1)=M(e(x/a))\,Z(x)\,M(e(x/a))^{-1}.
+\]
+So $\operatorname{tr}Z$ and $\det Z$ are entire functions with the two periods $1$ and $a$.
+Since $a$ is irrational, they are constant.
+
+Suppose $Z$ is not a scalar matrix and let $\lambda$ be an eigenvalue.
+A nonzero row of $Z-\lambda I$ defines a holomorphic line $\ell(x)$ on $\C$, after cancelling common zeros, and it equals the kernel of $Z(x)-\lambda I$ wherever this matrix has rank one.
+The two relations show that $\ell$ is $a$-periodic and that $\ell(x+1)=M(e(x/a))\cdot\ell(x)$.
+In the variable $w=x/a$ the line is $1$-periodic and satisfies $\ell(w+1/a)=M(e(w))\cdot\ell(w)$, which is~\eqref{e:eq:45} for the irrational angle $-1/a$.
+This contradicts Lemma~\ref{e:lm:realfamily}.
+So $Z=\kappa_aI$ is a constant scalar matrix.
+By continuity in $a$ this also holds for rational $a$.
+
+At $x=0$ we have $Z(0)=B_a(0)^*B_a(0)$, so $\kappa_a\ge0$.
+If $\kappa_a=0$, let $B_j\ne0$ be the first nonzero Taylor coefficient of $B_a$ at $0$.
+The coefficient of $x^{2j}$ in $Z$ is $(-1)^jB_j^*B_j$, which then vanishes.
+This is impossible, so $\kappa_a>0$.
+Put $C_a=B_a/\sqrt{\kappa_a}$.
+It satisfies~\eqref{e:eq:46}, and $Z=\kappa_aI$ shows that $\det C_a$ never vanishes and that
+\begin{equation}\label{e:eq:51}
+C_a(aw)^{-1}=D(w)^{-1}C_a(-a\bar w)^*D(aw).
+\end{equation}
+
+\emph{The uniform estimate.}
+For $a$ in a compact subset of $(0,1]$, the bound~\eqref{e:eq:47} follows from continuity.
+It remains to treat $a\to0$.
+We first show that on compact subsets of $-1<\Re s<0$,
+\begin{equation}\label{e:eq:52}
+K_a(s)=\exp\bigl(L(s)/a\bigr)(1-e(s))^{-1/2}(1+O(a)),\qquad L(s)=\frac{\operatorname{Li}_2(e(s))}{2\pi i}.
+\end{equation}
+Here $\operatorname{Li}_2$ is the principal branch, which is holomorphic at the points $e(s)$ since these avoid $[1,\infty)$.
+We have $e^{w}/\sinh w=1/w+1+O(|w|)$ uniformly for $w=av$ on the line of integration, for small $|w|$ by Taylor expansion and for $|w|\ge1$ because both sides are bounded there.
+The term $1/(av)$ contributes $a^{-1}\int e^{(2s+1)v}/(4v^2\sinh v)\,dv$.
+Its derivative in $s$ is $\int e^{(2s+1)v}/(2v\sinh v)\,dv=-\log(1-e(s))$, by the residue computation above, and it tends to $0$ as $\Im s\to+\infty$.
+Since $L'(s)=-\log(1-e(s))$ and $L$ tends to $0$ there too, this term is $L(s)/a$.
+The constant term $1$ contributes half the same derivative, which is $-\frac12\log(1-e(s))$.
+The remainder is $O(a)\int|e^{(2s+1)v}/(4\sinh v)|\,|dv|=O(a)$.
+The same expansion holds in a neighborhood of each compact subinterval of the positive imaginary axis in the $s$-plane.
+To see this, bend the positive end of the $v$-contour upwards along a ray of small angle $\phi$, starting at a point with positive real part.
+On this ray the term $-2\Im s\,\Im v$ in the real part of the exponent gives exponential decay also for slightly positive $\Re s$, the ray stays away from the poles of $1/\sinh(av)$, and the bound on $e^w/\sinh w$ persists.
+
+For $j=0,1$ the integral $d_a(aw+j)$ has the phase $\Phi_j(s)/a$, where
+\[
+\Phi_j(s)=2\pi i(s^2+js)+L(s),\qquad\Phi_j'(s)=4\pi is+2\pi ij-\log(1-e(s)).
+\]
+Let $\varphi=(1+\sqrt5)/2$ and $\alpha=\log\varphi/(2\pi)$, and put $s_0=i\alpha$, $s_1=-\frac12-i\alpha$.
+Since $e(s_0)=1/\varphi$, $1-1/\varphi=1/\varphi^2$, $e(s_1)=-\varphi$ and $1+\varphi=\varphi^2$, we get $\Phi_j'(s_j)=0$.
+Also $\Re\Phi_j(s_j)=0$, because $s_j^2+js_j$ is real and $\operatorname{Li}_2$ is real at $1/\varphi$ and at $-\varphi$.
+Finally $\Phi_j''(s_j)=2\pi i\bigl(2+e(s_j)/(1-e(s_j))\bigr)$, which is $2\pi i(2+\varphi)$ for $j=0$ and $2\pi i(2-1/\varphi)$ for $j=1$.
+Both are positive imaginary numbers.
+
+Write $s=u+iv$ and $s_j=u_j+iv_j$, so $u_0=0$, $v_0=\alpha$, $u_1=-\frac12$, $v_1=-\alpha$.
+On the line $u=u_j$ the real part of $2\pi i(s^2+js)$ is $-2\pi v(2u+j)=0$.
+For $j=1$, $e(s)$ is negative real on this line, so $\Re L(s)=\Im\operatorname{Li}_2(e(s))/(2\pi)=0$.
+For $j=0$ and $v>0$, $e(s)\in(0,1)$ and again $\Re\Phi_0=0$.
+For $j=0$, $v<0$, approached from $u<0$, the point $e(s)$ approaches $(1,\infty)$ from below, and $\Re\Phi_0=\pi v<0$.
+The derivative of $\Re\Phi_j$ in the direction of $u$ is $\Re\Phi_j'(s)=-4\pi v-\log|1-e(s)|$.
+On $u=-\frac12$ it equals $-4\pi v-\log(1+e^{-2\pi v})$, which is strictly decreasing in $v$ and vanishes at $v_1$.
+On $u=0$, $v>0$, it equals $-4\pi v-\log(1-e^{-2\pi v})$, which is strictly decreasing and vanishes at $v_0$.
+For $u\in(-1/6,0)$ and $v\le0$ we have $|1-e(s)|<e^{2\pi|v|}$, because $|1-Re^{i\psi}|<R$ when $R\ge1$ and $\cos\psi>1/2$.
+So the derivative exceeds $-2\pi v\ge0$ there, and it tends to $+\infty$ as $s\to0$.
+
+On a large interval $-V\le v\le V$ take the contour
+\[
+u=u_j+\epsilon\max\bigl(-1,\min(1,v-v_j)\bigr)
+\]
+with a small fixed $\epsilon>0$.
+The signs of the derivative just found show that $\Re\Phi_j<0$ on this contour except at $s_j$.
+Near $s_j$ the contour is the line $s=s_j+(\epsilon+i)\sigma$, and $\Re\bigl(\frac12\Phi_j''(s_j)(\epsilon+i)^2\bigr)=-\epsilon|\Phi_j''(s_j)|<0$ gives a negative quadratic bound.
+Away from $s_j$ the strict sign holds by compactness.
+The portion with $u>0$ for $j=0$ lies near the positive imaginary axis, where~\eqref{e:eq:52} holds.
+From the two endpoints continue along rays of slope $1$. No pole lies between this contour and $\Gamma$, since both cross the real axis in $(-1,0)$, so the integral is unchanged.
+For $v\ge V$ the modulus of the integrand is $\exp\bigl(-2\pi(2u+j)v/a+O(|s|(1+|w|))\bigr)$ up to the error in~\eqref{e:eq:49}, and $2u+j\ge2\epsilon$ there.
+For $v\le-V$ it is $\exp\bigl(-2\pi(u+j-h)v/a+O(|s|(1+|w|))\bigr)$, and $u+j-h\le-\epsilon$ there, since $u_j+j-h$ equals $-h$ for $j=0$ and $-a/2$ for $j=1$.
+After increasing $V$, the tails are exponentially small in $1/a$, uniformly for $|w|\le L$.
+On the finite contour we use~\eqref{e:eq:52}, the substitution $s=s_j+(\epsilon+i)\sqrt a\,\sigma$ near $s_j$, and dominated convergence.
+This gives, uniformly for $|w|\le L$,
+\begin{equation}\label{e:eq:53}
+d_a(aw+j)=\sqrt a\,\exp\bigl(\Phi_j(s_j)/a\bigr)\bigl(\gamma_je(ws_j)+o(1)\bigr),
+\end{equation}
+where $\gamma_j=(1-e(s_j))^{-1/2}(\epsilon+i)\int_\R\exp\bigl(\frac12\Phi_j''(s_j)(\epsilon+i)^2\sigma^2\bigr)d\sigma\ne0$.
+Since $|\exp(\Phi_j(s_j)/a)|=1$, all entries of $B_a(aw)$ are $O_L(\sqrt a)$.
+Also $\kappa_a=|d_a(0)|^2+|d_a(a)|^2\ge|d_a(0)|^2\ge c\,a$.
+So $\|C_a(aw)\|=O_L(1)$, and~\eqref{e:eq:51} gives the same bound for the inverse.
+This proves~\eqref{e:eq:47}.
+\end{proof}
+
+\subsubsection{Passing normality to the tails}
+
+For irrational $0<a<1$ put $a'=\{1/a\}$, and for $\sigma\in\{1,-1\}$ put $C_{a,1}(x)=C_a(x)$ and $C_{a,-1}(x)=\overline{C_a(-\bar x)}$.
+
+\begin{lemma}\label{e:lm:transfer}
+For irrational $0<a<1$ and $\sigma\in\{1,-1\}$,
+\begin{equation}\label{e:eq:54}
+\mathcal L_{\sigma a}(x)=C_{a,\sigma}(x)\cdot\mathcal L_{-\sigma a'}(x/a)\qquad(x\in\mathbb H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma=1$ and let $l$ be one of the lines of $\mathcal L_{-a'}$.
+Since $-a'\equiv-1/a$ modulo $1$ and $l$ is $1$-periodic,~\eqref{e:eq:45} for $l$ reads $l(w+1/a)=M(e(w))\cdot l(w)$.
+Put $m(x)=C_a(x)\cdot l(x/a)$.
+The second equation in~\eqref{e:eq:46} gives $m(x+1)=C_a(x+1)M(e(x/a))\cdot l(x/a)=m(x)$.
+The first equation and the periodicity of $l$ give $m(x)=M(e(x+a))\cdot m(x+a)$.
+So the two lines $m$ obtained from $\mathcal L_{-a'}$ are distinct, $1$-periodic, holomorphic on $\mathbb H$ and satisfy~\eqref{e:eq:45} for the angle $a$.
+By Lemma~\ref{e:lm:families}, applied to each of them on every circle $\Im x=y$, each takes values in $\{f_a,k_a\}$.
+Since $f_a$ and $k_a$ are distinct at every point, continuity shows that each of them equals $f_a$ or $k_a$ on $\mathbb H$.
+They are distinct, so they are the two lines of $\mathcal L_a$.
+For $\sigma=-1$ note that $\mathcal L_{-s}(x)=\overline{\mathcal L_s(-\bar x)}$, since $H_{\bar q}(z)=\overline{H_q(\bar z)}$.
+Apply the case $\sigma=1$ at $-\bar x$ and conjugate.
+\end{proof}
+
+Write the fractional part of $\theta$ as $a_0$ and put $a_{j+1}=a_j'$.
+These are the tails of the continued fraction of $\theta$.
+Let $\sigma_j=(-1)^j$ and $\rho_{j,n}=\prod_{i=j}^{n-1}a_i$, with the empty product equal to $1$.
+Since $a_j=1/(m+a_{j+1})$ with an integer $m\ge1$, any two consecutive tails satisfy $a_ja_{j+1}\le1/2$.
+Iterating~\eqref{e:eq:54} gives
+\begin{equation}\label{e:eq:chain}
+\mathcal L_{\theta}(\rho_{0,n}w)=\Bigl(\prod_{j=0}^{n-1}C_{a_j,\sigma_j}(\rho_{j,n}w)\Bigr)\cdot\mathcal L_{\sigma_na_n}(w),
+\end{equation}
+with the factors ordered from left to right by increasing $j$.
+
+\begin{lemma}\label{e:lm:tails}
+Suppose $H_q$ is normal.
+Then there is $C'$ such that for every $n$ both lines of $\mathcal L_{\sigma_na_n}$ satisfy
+\begin{equation}\label{e:eq:55}
+y\,l^\#(x+iy)\le C'\qquad(0\le x\le1,\ 0<y\le1),
+\end{equation}
+where $l^\#$ is the spherical derivative in the variable $x+iy$.
+Moreover the digits of the continued fraction of $\theta$ are bounded.
+\end{lemma}
+
+\begin{proof}
+For $l=f_\theta$ the spherical derivative in $x$ is $2\pi|z|H_q^\#(z)$ with $z=e(x+iy)$.
+Normality and $2\pi y/(e^{2\pi y}-1)\le1$ give $y\,l^\#\le C$ on $\mathbb H$.
+The same holds for $k_\theta$, because $H_{\bar q}^\#(z)=H_q^\#(\bar z)$ and $w\mapsto1-w$ is bi-Lipschitz on the sphere.
+
+By~\eqref{e:eq:47} and Cauchy's estimate, $\|C_{a,\sigma}(aw)-C_{a,\sigma}(0)\|\le C_L|w|$ for $|w|\le L$, and similarly for the inverse.
+The matrix $C_{a,\sigma}(0)$ is unitary.
+Since $C_{a_j,\sigma_j}(\rho_{j,n}w)=C_{a_j,\sigma_j}(a_j\rho_{j+1,n}w)$, each factor in~\eqref{e:eq:chain} and its inverse have norm at most $1+C_L\rho_{j+1,n}|w|$.
+Because $a_ja_{j+1}\le1/2$, the sum $\sum_j\rho_{j+1,n}$ is bounded by $4$.
+So the product and its inverse are bounded on $|w|\le L$ uniformly in $n$, and by Cauchy's estimate so are their derivatives.
+A matrix function with these bounds changes spherical derivatives by at most a bounded factor plus a bounded additive term.
+The original lines at $\rho_{0,n}w$ have spherical derivative in $w$ at most $C/\Im w$, since the factor $\rho_{0,n}$ from the chain rule cancels against the height $\rho_{0,n}\Im w$.
+This gives~\eqref{e:eq:55} with $L=2$.
+The lines are separated at each point, so the labeling of the unordered pair is locally constant and causes no loss.
+
+On $|z|\le1/4$ every function $H_{q'}$ with $|q'|=1$ satisfies $|H_{q'}-1|\le1/2$.
+Indeed the recursion $H_{q'}(z)-1=q'z/H_{q'}(q'z)$ shows that the Taylor coefficients of $H_{q'}-1$ are dominated in modulus by those of the solution $\eta$ of $\eta=z/(1-\eta)$, $\eta(0)=0$, and $\eta(1/4)=1/2$.
+Together with~\eqref{e:eq:55} on the annulus $e^{-2\pi}\le|z|<1$, this shows that the functions $H_{e(\sigma_na_n)}$ form a normal family on $\DD$.
+
+If the digits are unbounded, then $a_n\to0$ along a subsequence.
+Extract a further subsequence along which $H_{e(\sigma_na_n)}$ converges locally uniformly in the spherical metric to a function $F$ on $\DD$.
+Near $0$ the convergence is uniform and holomorphic, so $F(0)=1$ and, passing to the limit in $F_n(z)F_n(q_nz)=F_n(q_nz)+q_nz$ with $q_n\to1$, we get $F(F-1)=z$.
+Then $(2F-1)^2=1+4z$ on $\DD$.
+The left side is the square of a meromorphic function, so its zeros have even order, but $1+4z$ has a simple zero at $-1/4$.
+This contradiction shows that the digits are bounded.
+\end{proof}
+
+\subsubsection{A stationary walk through the tails}
+
+From now on assume that $H_q$ is normal.
+By Lemma~\ref{e:lm:tails} the digits of $\theta$ lie in a finite set $\{1,\dots,B\}$.
+Let $\Omega=\{1,\dots,B\}^{\mathbb Z}\times\{1,-1\}$ with the map $T$ that shifts the digit sequence and changes the sign.
+For $\omega=((\omega_i)_{i\in\mathbb Z},\sigma)$ put $a(\omega)=[0;\omega_1,\omega_2,\dots]$ and $t(\omega)=\sigma a(\omega)$.
+Then $a(T\omega)=a(\omega)'$, and $a$ is continuous.
+There are constants $0<\underline a\le\overline a<1$ with $\underline a\le a(\omega)\le\overline a$ on $\Omega$, and every $a(\omega)$ is irrational.
+
+Extend the digit sequence of $\theta$ arbitrarily to negative indices and attach the sign $1$.
+Let $m$ be a weak limit of the averages of the point masses at the first $N$ iterates of this point under $T$.
+It is a $T$-invariant probability measure, supported on limits of iterates.
+At the $n$-th iterate the angle is $\sigma_na_n$.
+
+\begin{lemma}\label{e:lm:support}
+There is $C''$ such that $(1-|z|)H_{e(t(\omega))}^\#(z)\le C''$ for all $z\in \DD$ and all $\omega$ in the support of $m$, and~\eqref{e:eq:55} holds for both lines of $\mathcal L_{t(\omega)}$.
+Moreover
+\begin{equation}\label{e:eq:56}
+\int_0^1U_{t(\omega)}(x+iy)\,dx=o\bigl(\log(1/y)\bigr)\qquad(y\downarrow0),
+\end{equation}
+uniformly for $\omega$ in the support of $m$.
+\end{lemma}
+
+\begin{proof}
+For the iterates the first bound follows from~\eqref{e:eq:55}, $1-|z|\le2\pi y$, and the bound on $|z|\le e^{-2\pi}$ from the proof of Lemma~\ref{e:lm:tails}.
+If iterates converge to $\omega$, a subsequence of the functions converges by normality, and the limit is $H_{e(t(\omega))}$ by the recursion at $0$ and Lemma~\ref{g:lm:fe}(2).
+So the bounds pass to the support.
+The set $\mathcal K=\{t(\omega)\}$ over the support is a compact set of irrational angles.
+All these angles have digits bounded by $B$, so $\|nt(\omega)\|\ge c/n$ for $n\ge1$, and hence $R(e(t(\omega)))=1$.
+By~\eqref{e:eq:Pmean}, the left side of~\eqref{e:eq:56} is $2\mathcal T(e^{-2\pi y})+O(1)$ for the angle $t(\omega)$.
+Corollary~\ref{e:co:Tsmall} gives~\eqref{e:eq:56}.
+\end{proof}
+
+The expanding maps $F_\omega x=\{x/a(\omega)\}$ on $[0,1)$ drive the walk.
+Split $[0,1)$ into $I_0(\omega)=[0,a(\omega))$ and $I_1(\omega)=[a(\omega),1)$.
+A \emph{branch} at $\omega$ is a maximal interval on which $x\mapsto x/a(\omega)-k$ is defined with a fixed integer $k$ and lands in a fixed $I_i(T\omega)$.
+The full intervals $[ka,(k+1)a)$ map onto $[0,1)$, and the last partial interval $[\lfloor1/a\rfloor a,1)$ maps onto $[0,a(T\omega))=I_0(T\omega)$.
+So every branch maps onto one of the two intervals at $T\omega$.
+
+Given $\omega$ and a state $i\in\{0,1\}$, choose a branch inside $I_i(\omega)$ with probability equal to its length divided by $|I_i(\omega)|$, and move to $T\omega$ and the state of the image interval.
+The transition probabilities depend continuously on $\omega$.
+Cesàro averages of $m\otimes\delta_0$ under this transition converge along a subsequence to a stationary law with first marginal $m$.
+We use the stationary two-sided Markov process with this law.
+Its states are $(\omega_j,i_j)$ with $\omega_j=T^j\omega$, and its branches are $\beta_j$.
+From state $0$ both states are reached with probability at least $\min(\underline a,1-\overline a)$, and from state $1$ state $0$ is reached with probability at least $\underline a^2$.
+So every two-step transition between states has probability bounded below.
+
+The future branches $\beta_1,\beta_2,\dots$ determine nested intervals of lengths at most $\overline a^n$, and hence a point $x_0\in I_{i_0}(\omega)$ with $F_{\omega_{j-1}}x_{j-1}=x_j$.
+The probability of the first $n$ future branches given the past is the product of the relative lengths, which telescopes to the length of the corresponding subinterval divided by $|I_{i_0}(\omega)|$.
+So, given the \emph{past} $\mathcal P$ (the sequence $\omega$, the present state, and all earlier branches and states), $x_0$ is uniform on $I_{i_0}(\omega)$.
+Given $\omega$ alone, $x_0$ has a density bounded above and below by positive constants.
+
+\subsubsection{The exponent of the inverse branches}
+
+Normalize $C_{a(\omega),\sigma(\omega)}(x)$ by a holomorphic square root of its determinant to obtain an entire matrix $A_\omega(x)$ of determinant one.
+By Lemma~\ref{e:lm:period} and compactness, $A_\omega$, its inverse and its derivative are bounded on compact sets uniformly in $\omega$.
+For a path of the walk put
+\[
+p_n=\prod_{i=1}^na(\omega_{-i}),\qquad D_n(w)=A_{\omega_{-n}}(x_{-n}+p_nw),\qquad R_n(w)=D_n(w)\cdots D_1(w),\quad R_0=I.
+\]
+The inverse branch sends $x_{-n+1}+p_{n-1}w$ to $x_{-n}+p_nw$.
+So~\eqref{e:eq:54} and periodicity give
+\begin{equation}\label{e:eq:57}
+\mathcal L_{t(\omega_{-n})}(x_{-n}+p_nw)=R_n(w)\cdot\mathcal L_{t(\omega)}(x_0+w)\qquad(w\in\mathbb H).
+\end{equation}
+Also $\underline a^n\le p_n\le\overline a^n$ and $\|D_n(w)-D_n(0)\|\le C_L\overline a^n$ for $|w|\le L$.
+
+The functions $\log\|R_n(0)\|$ form a subadditive cocycle over the stationary process run backwards, with bounded increments.
+By Kingman's subadditive ergodic theorem~\cite{Kingman68},
+\begin{equation}\label{e:eq:58}
+\frac1n\log\|R_n(0)\|\to\lambda\ge0
+\end{equation}
+almost surely, where $\lambda$ is an invariant random variable.
+No ergodicity is needed.
+
+\begin{lemma}\label{e:lm:exponent}
+$\lambda=0$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Fix a path with $\lambda>0$ and write $R_n=R_n(0)$.
+Let $s_n$ be a unit vector most contracted by $R_n$, so $\|R_ns_n\|=\|R_n\|^{-1}$.
+Since $\|R_{n+1}s_{n+1}\|=\|R_{n+1}\|^{-1}$ and the steps are bounded with bounded inverses, $\|R_ns_{n+1}\|\le C\|R_n\|^{-1}$.
+Expanding $s_{n+1}$ in the singular basis of $R_n$ shows that its component orthogonal to $s_n$ is at most $C\|R_n\|^{-2}$.
+Summing, $s_n$ converges to a unit vector $v_-$ at distance $e^{-2\lambda n+o(n)}$, and $\|R_nv_-\|=e^{-\lambda n+o(n)}$.
+Let $v_+$ be a unit vector orthogonal to $v_-$.
+Since $\det R_n=1$, $\|R_nv_+\|=e^{\lambda n+o(n)}$.
+Let $\ell$ be the covector with $\ell(v_+)=1$ and $\ell(v_-)=0$.
+The covector $\ell R_n^{-1}$ takes the values $1$ and $0$ on $R_nv_+$ and $R_nv_-$, so its norm is $\|R_nv_-\|/|\det(R_nv_+,R_nv_-)|=\|R_nv_-\|$.
+Expanding $R_nR_j^{-1}$ in the columns $R_nv_\pm$ and the rows $\ell R_j^{-1}$ and its dual gives
+\begin{equation}\label{e:eq:59}
+\|\ell R_n^{-1}\|=e^{-\lambda n+o(n)},\qquad\|R_nR_j^{-1}\|\le C_\epsilon e^{\lambda(n-j)+\epsilon(n+j)}\quad(0\le j\le n).
+\end{equation}
+
+Next, $\|R_n(w)\|\le C_{L,\epsilon}e^{(\lambda+\epsilon)n}$ on $|w|\le L$ for small $\epsilon>0$.
+Indeed, by telescoping,
+\[
+R_n(w)=R_n+\sum_{j=1}^nR_nR_j^{-1}\bigl(D_j(w)-D_j(0)\bigr)R_{j-1}(w).
+\]
+Put $N_j=e^{-(\lambda+\epsilon)j}\sup_{|w|\le L}\|R_j(w)\|$.
+By~\eqref{e:eq:59} with $\epsilon/2$, the $j$-th term contributes at most $c_jN_{j-1}$ to $N_n$, with $c_j\le C(\overline ae^{2\epsilon})^j$.
+For small $\epsilon$ these numbers are summable, and $N_n\le C+\sum_{j\le n}c_jN_{j-1}$ gives $N_n\le C\prod_j(1+c_j)$.
+
+Hence $\ell R_n^{-1}R_n(w)$ converges locally uniformly to a holomorphic covector $r(w)$ with $r(0)=\ell$, because its increments $\ell R_n^{-1}(D_n(w)-D_n(0))R_{n-1}(w)$ are summable by~\eqref{e:eq:59}.
+Near $0$ the kernel of $r$ is a holomorphic line, defined also for real $w$.
+Neither line of $\mathcal L_{t(\omega)}(x_0+w)$ coincides with it on an upper half-neighborhood of $0$, by Lemma~\ref{e:lm:noncont}.
+So for all small $y>0$ outside a discrete set, both unit lifts $v$ of the lines at $x_0+iy$ satisfy $r(iy)v\ne0$.
+For such $v$, $\|R_n(iy)v\|\ge|\ell R_n^{-1}R_n(iy)v|/\|\ell R_n^{-1}\|\ge e^{\lambda n-o(n)}$.
+Since $\det R_n(iy)=1$, the images of the two lifts satisfy $[R_n(iy)v_1,R_n(iy)v_2]=[v_1,v_2]/(\|R_n(iy)v_1\|\,\|R_n(iy)v_2\|)$.
+By~\eqref{e:eq:57},
+\begin{equation}\label{e:eq:60}
+\liminf_{n\to\infty}\frac1nU_{t(\omega_{-n})}(x_{-n}+ip_ny)\ge2\lambda
+\end{equation}
+for $y$ in a set of positive length in $(0,1)$.
+
+On the other hand, given the sequence $\omega$, the number $p_n$ is fixed and $x_{-n}$ has a bounded density, by stationarity.
+By~\eqref{e:eq:56},
+\[
+\mathbb E\bigl[U_{t(\omega_{-n})}(x_{-n}+ip_ny)\,\big|\,\omega\bigr]\le C\,\varepsilon(p_ny)\log\frac1{p_ny},
+\]
+where $\varepsilon(\eta)\to0$ as $\eta\to0$.
+Since $\log\frac1{p_ny}\le n\log\frac1{\underline a}+\log\frac1y$ and $p_ny\le\overline a^n$, the expectation of $\frac1n\int_0^1U_{t(\omega_{-n})}(x_{-n}+ip_ny)\,dy$ tends to $0$.
+By Fatou's lemma and~\eqref{e:eq:60}, the set of paths with $\lambda>0$ has probability zero.
+\end{proof}
+
+\subsubsection{Coordinates determined by the past}
+
+On a path with $\lambda=0$, the products $R_n(0)^{-1}R_n(w)$ converge locally uniformly to an entire matrix function of determinant one, together with their inverses.
+Indeed $R_n(0)^{-1}R_n(w)=\bigl(I+E_n(w)\bigr)R_{n-1}(0)^{-1}R_{n-1}(w)$ with $E_n=R_{n-1}^{-1}D_n(0)^{-1}(D_n(w)-D_n(0))R_{n-1}$, and $\|E_n(w)\|\le C_L\overline a^ne^{o(n)}$ is summable.
+
+For a past $\mathcal P$ let $R_{n,\mathcal P}(u)$ be the product along its inverse branches started at the point $u$ of the present interval, continued to complex $u$ by the affine formulas for the branches.
+In the notation above it equals $R_n(u-x_0)$, but it depends only on $\mathcal P$.
+Let $u_*$ be the midpoint of the present interval and put
+\begin{equation}\label{e:eq:61}
+J_{\mathcal P}(u)=\lim_{n\to\infty}R_{n,\mathcal P}(u_*)^{-1}R_{n,\mathcal P}(u).
+\end{equation}
+For almost every past the limit exists locally uniformly, as the quotient of two of the limits just proved.
+It is a measurable family of entire matrices of determinant one.
+
+Let $c$ be the next branch, let $\mathcal P'$ be the past after one step, and let $u'=u/a(\omega)-k$ on the branch.
+Then $R_{n+1,\mathcal P'}(u')=R_{n,\mathcal P}(u)A_\omega(u)$.
+Comparing this identity at two points of the branch and passing to the limit shows that
+\begin{equation}\label{e:eq:62}
+J_{\mathcal P}(u)\,A_\omega(u)\,J_{\mathcal P'}(u')^{-1}=Q(\mathcal P,c)
+\end{equation}
+does not depend on $u$.
+For almost every past these relations hold for all finite extensions of positive probability, since there are countably many of them.
+
+\subsubsection{A boundary field and the entropy argument}
+
+For $\omega$ and real $x$ let $\nu^{(N)}_{\omega,x}$ be the average over $0<\varsigma<N$, with measure $d\varsigma/N$, of the probability measure that gives mass $\frac12$ to each line of $\mathcal L_{t(\omega)}(x+ie^{-\varsigma})$.
+Take a weak limit of the measures $\nu^{(N)}_{\omega,x}\,m(d\omega)\,dx$ on $\Omega\times[0,1)\times\widehat\C$, and disintegrate it over the unchanged marginal $m(d\omega)\,dx$ as $\nu_{\omega,x}$.
+We claim that, for almost every $(\omega,x)$,
+\begin{equation}\label{e:eq:63}
+\nu_{\omega,x}=M(e(x+t(\omega)))_*\nu_{\omega,x+t(\omega)},\qquad\nu_{\omega,x}=A_\omega(x)_*\nu_{T\omega,F_\omega x}.
+\end{equation}
+The first identity follows from~\eqref{e:eq:45}, the invariance of $dx$ under translation, and the uniform convergence of $M(e(x+iy+t))$ to $M(e(x+t))$ as $y\to0$.
+For the second, use~\eqref{e:eq:54} at height $e^{-\varsigma}$.
+Dividing the height by $a(\omega)$ shifts the averaging window by $\log a(\omega)$, which costs at most $2\log(1/\underline a)/N$ against test functions of norm one.
+Replacing $A_\omega(x+ie^{-\varsigma})$ by $A_\omega(x)$ costs $o(1)$ after discarding a bounded initial part of the window.
+On each branch change variables to $(T\omega,x/a(\omega)-k)$.
+This map is invertible given the branch, its Jacobian factor is $a(\omega)$, $m$ is $T$-invariant, and the branch boundaries have measure zero.
+The transformed test functions are continuous off sets of measure zero, so the weak limit passes through, and disintegration gives the second identity.
+Both identities also hold almost surely along the walk, because the conditional law of $x_0$ given $\omega$ is equivalent to Lebesgue measure.
+
+Adjoin to the walk a random line $\Lambda_0$ whose conditional law given the whole path is $\nu_{\omega,x_0}$, and put $\Lambda_j=A_{\omega_{j-1}}(x_{j-1})^{-1}\cdots A_{\omega_0}(x_0)^{-1}\cdot\Lambda_0$ for $j\ge0$, with the corresponding formula for $j<0$.
+By~\eqref{e:eq:63} this is a stationary extension.
+Put $W=J_{\mathcal P}(x_0)\cdot\Lambda_0$.
+By~\eqref{e:eq:62}, the coordinate after one step is $Q(\mathcal P,c)^{-1}\cdot W$, with a matrix determined by the past and the next branch.
+
+\begin{lemma}\label{e:lm:entropy}
+For almost every past in a set of positive probability, $W$ is independent of all future branches given the past.
+\end{lemma}
+
+\begin{proof}
+Choose $K$ so that the past event
+\[
+\mathcal E=\Bigl\{\max_{0\le u\le1}\max\bigl(\|J_{\mathcal P}(u)\|,\|J_{\mathcal P}(u)^{-1}\|\bigr)\le K\Bigr\}
+\]
+has positive probability.
+We work with the conditional law on $\mathcal E$ and the first-return map to $\mathcal E$.
+This map preserves the conditional law, and the return time $\tau$ is integrable with $\mathbb E_{\mathcal E}\tau\le1/\Pr(\mathcal E)$, by the disjointness of the levels of the tower over $\mathcal E$.
+
+Write $H$ for Shannon entropy with natural logarithms and $I$ for conditional mutual information.
+Let $Y_1,Y_2,\dots$ be the successive words of branches between returns, each including the step that reaches the return.
+Each $Y_i$ takes countably many values and $H(Y_1)<\infty$, because the alphabet of branches is finite and the word length has finite mean.
+Let $\mathcal P_j$ and $W_j$ be the past and the coordinate at the $j$-th return, and $n_j$ the number of steps up to it, with $\mathcal P_0=\mathcal P$, $W_0=W$, $n_0=0$.
+Up to null sets, $\sigma(\mathcal P_j)=\sigma(\mathcal P,Y_1,\dots,Y_j)$, since the past is updated deterministically by each branch and the earlier returns can be read off backwards from $\mathcal P_j$.
+
+By~\eqref{e:eq:62}, $W_j=V_jW$ with a matrix $V_j$ of determinant one determined by $\mathcal P_j$.
+We claim that $\mathbb E_{\mathcal E}\log\|V_j\|=o(j)$.
+On $\mathcal E$ the charts at the two ends cost at most $2\log K$, so $\log\|V_j\|\le2\log K+\log\|S_{n_j}\|$ with $S_n=A_{\omega_{n-1}}(x_{n-1})^{-1}\cdots A_{\omega_0}(x_0)^{-1}$.
+For matrices of determinant one $\|S^{-1}\|=\|S\|$, so by stationarity $\log\|S_n\|$ has the same law as $\log\|R_n(0)\|$.
+Kingman's theorem applied in the forward direction, Lemma~\ref{e:lm:exponent} and bounded convergence show that $\frac1n\log\|S_n\|\to0$ almost surely.
+So $\log\|V_j\|/n_j\to0$ almost surely and is bounded.
+The variables $n_j/j$ are averages of identically distributed integrable return times, hence uniformly integrable.
+This proves the claim.
+
+Let $\mathcal D_l$ be the partition of the sphere into the intersections with dyadic cubes of side $2^{-l}$ in the unit-sphere model, and write $[W]_l$ for the cell of $W$.
+A matrix $V$ of determinant one and its inverse act on the sphere with Lipschitz constant at most $\|V\|^2$ in the chordal metric.
+So the image of a cell meets at most $C(1+\|V\|^2)^3$ cells, and each of $[VW]_l$ and $[W]_l$ has conditional entropy at most $C'+C'\log(1+\|V\|)$ given the other and $V$.
+By stationarity of the return map, $H([W]_l\mid\mathcal P)=H([W_j]_l\mid\mathcal P_j)$.
+Therefore
+\begin{align*}
+I([W]_l;Y_1,\dots,Y_j\mid\mathcal P)&=H([W]_l\mid\mathcal P)-H([W]_l\mid\mathcal P_j)\\
+&=H([W_j]_l\mid\mathcal P_j)-H([W]_l\mid\mathcal P_j)\le C'+C'\,\mathbb E_{\mathcal E}\log(1+\|V_j\|).
+\end{align*}
+The bound is $C'+o(j)$ and does not depend on $l$.
+Letting $l\to\infty$ at fixed $j$, the left side increases to $I(W;Y_1,\dots,Y_j\mid\mathcal P)$, by martingale convergence for the finitely many values of a truncated word tuple and the finite entropy of the tail.
+By the chain rule and stationarity,
+\[
+I(W;Y_1,\dots,Y_j\mid\mathcal P)=\sum_{i=0}^{j-1}I(W;Y_{i+1}\mid\mathcal P_i)=\sum_{i=0}^{j-1}I(W_i;Y_{i+1}\mid\mathcal P_i)=j\,I(W;Y_1\mid\mathcal P),
+\]
+since given $\mathcal P_i$ the variables $W$ and $W_i$ determine each other.
+Hence $I(W;Y_1\mid\mathcal P)=0$, and then the information about every finite tuple of words vanishes.
+Zero relative entropy means equality of conditional laws, so $W$ is conditionally independent of every finite tuple of future words given the past, and by increasing $\sigma$-fields of the whole future.
+\end{proof}
+
+\subsubsection{End of the proof of Theorem~\ref{th:16}}
+
+Suppose $H_q$ is normal.
+By Lemma~\ref{e:lm:tails} the digits are bounded, and the construction above applies.
+Given the past, the future branches determine $x_0$.
+Given the whole path, the law of $W$ is $J_{\mathcal P}(x_0)_*\nu_{\omega,x_0}$.
+By Lemma~\ref{e:lm:entropy} and the conditional uniformity of $x_0$, for almost every past in $\mathcal E$ there is a probability measure $\nu_{\mathcal P}$ with
+\begin{equation}\label{e:eq:66}
+\nu_{\omega,u}=\bigl(J_{\mathcal P}(u)^{-1}\bigr)_*\nu_{\mathcal P}\quad\text{for almost every }u\text{ in the present interval}.
+\end{equation}
+The law of $\omega$ restricted to $\mathcal E$ is absolutely continuous with respect to $m$.
+So we can choose such a past for which the first identity in~\eqref{e:eq:63} holds for almost every real $x$ at its sequence $\omega$.
+The present interval has positive length, and $J_{\mathcal P}^{-1}$ is entire and invertible.
+The field $x\mapsto\nu_{\omega,x}$ therefore contradicts Lemma~\ref{e:lm:prob} for the angle $t(\omega)$.
+Hence $H_q$ is not normal, which is part~(1).
+This completes the proof of Theorem~\ref{th:16}.
+
+\subsection{The scope of Lubinsky's Problem 8.3(ii)}\label{e:su:83}
+
+Lubinsky's Problem 8.3(ii) asks whether the asymmetry property (7.1) of~\cite{Lubinsky03} holds for every $q$ in its class~\cite[Section~8]{Lubinsky03}.
+Property (7.1) says that the zero set of the series $G_q$ has no reflection symmetry.
+It is introduced in Section~7 of~\cite{Lubinsky03} under the standing assumption $R(q)=1$, while part (i) of the problem is formulated for $R(q)>0$.
+The problem therefore admits two readings, and the results above settle both.
+
+On the meromorphic reading, the question is whether the pole set of $H_q$ in $\DD$ has no reflection symmetry for every irrational angle.
+Theorem~\ref{th:16}(2) proves this, in the stronger form that every reflection misses infinitely many poles.
+When $R(q)=1$ it is literally (7.1), because $G_q(z)$ and $G_q(qz)$ have no common zero in $\DD$ by Lemma~\ref{g:lm:series}(4), so the zeros of $G_q$ are the points $qp$ with $p\in\mathcal P_q$.
+
+On the literal reading with $R(q)>0$, the question concerns the zeros of $G_q$ in its disk of convergence $D_{R(q)}$, and the universal assertion is false.
+Lubinsky's Theorem 2.2(b) gives angles with $0<R(q)<1/4$, and Theorem~\ref{th:series}(2) gives an explicit angle with $R(q)=1/8$.
+For such angles $H_q$ is holomorphic in $D_{1/4}$ by Lemma~\ref{g:lm:quarter}, and Lemma~\ref{g:lm:series}(4) shows that $G_q$ has no zero in $D_{R(q)}$.
+The empty zero set is symmetric.
+The exact condition on the series disk is $R(q)>s_*(\theta)$, by Theorem~\ref{th:16}(5).

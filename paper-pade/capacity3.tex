@@ -1,0 +1,998 @@
+\section{Smaller disks and pointwise selection}\label{se:smalldisks}\label{k:su-intro}
+
+Theorem~\ref{th:C} rules out one subsequence that works on every compact subset of $\DD$.
+Lubinsky asked in~\cite[Problems 8.1 and 8.2]{Lubinsky03} what survives on a smaller disk about zero, near a regular point, or at a single point.
+In his survey~\cite[Conjecture 3.10]{Lubinsky18} he conjectured that every function meromorphic in $\DD$ and analytic at zero has one diagonal subsequence that converges in measure or in capacity on some disk about zero, with a radius that may depend on the function.
+This section treats these weaker forms.
+
+Theorem~\ref{th:F} proves Lubinsky's conjecture for every germ analytic at zero, with a geometric error threshold.
+Theorem~\ref{th:F2} gives the full diagonal in capacity when the constants that couple consecutive entries are very small.
+Theorem~\ref{th:G} shows that each point of a small universal disk has its own convergent subsequence.
+For functions meromorphic in the plane, Theorem~\ref{th:G1} gives one sequence of consecutive pairs whose smaller error tends to zero locally uniformly.
+Theorem~\ref{th:H} shows that the counterexample of Theorem~\ref{th:C} passes the local tests with two subsequences.
+For capacity on one disk we do not have a complete answer.
+This stronger form is the second part of Lubinsky's Problem 8.2(I) in~\cite{Lubinsky03}.
+Theorems~\ref{th:J} and~\ref{th:K} give a necessary condition for failure and sufficient conditions for success, and Theorem~\ref{th:K1} gives an unconditional bound when the radius may vary.
+Subsection~\ref{su:capwhich} collects what is decided.
+
+All the proofs rest on two kinds of polynomial identities in one Pad\'e table.
+The first kind expresses the difference of two entries by a cross polynomial whose degree is at most the difference of the indices minus one, unless the cross polynomial vanishes.
+The second kind relates three cross polynomials.
+Neither identity needs any information about the poles of the approximants.
+
+\subsection{Homogeneous solutions and cross polynomials}\label{k:su-setup}
+
+Let $f(z)=\sum_{k\ge0}c_kz^k$ have positive radius of convergence.
+We use the homogeneous solutions of Subsection~\ref{su:padeprelim},
+\begin{equation}\label{k:eq-hom}
+\deg P\le n,\qquad\deg Q\le n,\qquad Q(z)f(z)-P(z)=O(z^{2n+1}),\qquad(P,Q)\ne(0,0).
+\end{equation}
+A homogeneous solution exists at every diagonal index, while normalized full contact at $n$ means that~\eqref{k:eq-hom} has a solution with $Q(0)=1$.
+The poles of $[n/n]_f$ are the zeros of its reduced denominator.
+By Lemma~\ref{le:reduced}(b), on a set of indices on which the reduced degree $h$ is unbounded we may pass to strictly increasing values of $h$, the rational functions are unchanged, and since $h\le n$ an error bound $e^{-n}$ implies the bound $e^{-h}$.
+This is how the theorems below pass from the homogeneous indexing to entries with normalized full contact.
+
+\medskip
+\emph{Normalization.}
+Replacing $f(z)$ by $f(\rho z)$ replaces $[n/n]_f(z)$ by $[n/n]_f(\rho z)$.
+It multiplies areas by $\rho^{-2}$ and capacities by $\rho^{-1}$.
+In the proofs we therefore assume that $f$ is analytic on a neighborhood of the closed unit disk.
+We write $\|\cdot\|$ for the supremum norm on $|z|\le1$ and $\|\cdot\|_\rho$ for the supremum on $|z|\le\rho$.
+At each index we fix a homogeneous solution $(P_n,Q_n)$ with $\|Q_n\|=1$.
+We call these \emph{unit representatives}.
+Capacity means inner logarithmic capacity, and area means planar Lebesgue measure.
+For $0<s\le1$ and $\epsilon>0$ we put
+\begin{equation}\label{k:eq-bad}
+E_n(s,\epsilon)=\bigl\{|z|\le s:\ z\text{ is a pole of }[n/n]_f\text{ or }|[n/n]_f(z)-f(z)|\ge\epsilon\bigr\},
+\qquad B_n(s)=E_n(s,e^{-n}).
+\end{equation}
+A subsequence converges in capacity on $|z|\le s$ exactly when the capacity of $E_n(s,\epsilon)$ tends to zero along it for every $\epsilon>0$.
+If the capacity of $B_n(s)$ tends to zero, this holds, since $E_n(s,\epsilon)\subset B_n(s)$ once $e^{-n}<\epsilon$.
+
+For $i<j$ define
+\begin{equation}\label{k:eq-HW}
+H_i=\frac{Q_if-P_i}{z^{2i+1}},\qquad
+W_{ij}=\frac{Q_iP_j-P_iQ_j}{z^{2i+1}}=H_iQ_j-z^{2(j-i)}H_jQ_i .
+\end{equation}
+We call $W_{ij}$ the \emph{cross polynomial} of $i$ and $j$, and $W_{i,i+1}$ the \emph{consecutive cross constant}.
+
+\begin{lemma}\label{k:le-cross}
+\begin{enumerate}
+\item Each $H_i$ is analytic on a neighborhood of $|z|\le1$ and $\|H_i\|\le(i+2)\|f\|$.
+\item $W_{ij}$ is a polynomial of degree less than $j-i$, or zero. In particular $W_{i,i+1}$ is a constant.
+\item For $i<j<k$,
+\begin{equation}\label{k:eq-three}
+W_{ik}Q_j=W_{ij}Q_k+z^{2(j-i)}W_{jk}Q_i .
+\end{equation}
+\item Off the zeros of $Q_i$, if $|[i/i]_f(z)-f(z)|\ge\epsilon$ then
+\begin{equation}\label{k:eq-small}
+|Q_i(z)|\le\epsilon^{-1}(i+2)\|f\|\,|z|^{2i+1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\deg P_i\le i$ and $Q_if-P_i=O(z^{2i+1})$, the polynomial $P_i$ is the Taylor polynomial of degree $i$ of $Q_if$.
+By Cauchy's estimate each of its $i+1$ coefficients is at most $\|Q_if\|\le\|f\|$.
+So $\|Q_if-P_i\|\le(i+2)\|f\|$.
+On $|z|=1$ division by $z^{2i+1}$ does not change the modulus, and the maximum principle gives (1).
+The numerator of $W_{ij}$ equals $Q_i(Q_jf-P_j)-Q_j(Q_if-P_i)$.
+It has degree at most $i+j$ and vanishes to order at least $2i+1$.
+So $W_{ij}$ is a polynomial of degree at most $j-i-1$, or zero, and the second expression in~\eqref{k:eq-HW} follows by expanding.
+For (3), multiply out both sides of~\eqref{k:eq-three} by $z^{2i+1}$.
+The left side is $(Q_iP_k-P_iQ_k)Q_j$ and the right side is $(Q_iP_j-P_iQ_j)Q_k+(Q_jP_k-P_jQ_k)Q_i$.
+The two agree.
+For (4), off the zeros of $Q_i$ the error equals $|H_i(z)||z|^{2i+1}/|Q_i(z)|$, and we use (1).
+\end{proof}
+
+We also need three elementary facts about polynomials, besides Lemma~\ref{le:cap}(c).
+Logarithmic means $M_\rho\log|V|$ on $|z|=\rho$ use normalized angular measure.
+For a polynomial $V=c\prod(z-u)$ Jensen's formula gives $M_\rho\log|V|=\log|c|+\sum\log\max(\rho,|u|)$.
+
+\begin{lemma}\label{k:le-poly}
+Let $U,V$ be nonzero polynomials.
+\begin{enumerate}
+\item If $\deg U\le N$ and $\deg V\le h$ with $1\le h\le N$, then
+\begin{equation}\label{k:eq-product}
+\|UV\|\ge\|U\|\|V\|\exp\bigl[-h\bigl(1+\log(6N/h)\bigr)\bigr].
+\end{equation}
+Also $\|UV\|\ge2^{-\deg U-\deg V}\|U\|\|V\|$.
+\item If $\|U\|=1$, $0<\rho<1$ and $|U(w)|\ge e^{-D}$ at some $|w|\le\rho/2$, then $M_\rho\log|U|\ge-3D$.
+\item If $0<\rho\le1$ and $\deg V\le d$, then $M_\rho\log|V|\ge\log\|V\|+d\log(\rho/2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $V=c\prod(z-u)$, so that $\|V\|\le|c|\prod(1+|u|)$.
+
+(1) Put $\delta=h/(2N)\le1/2$.
+The function $U(z)/z^N$ is analytic outside $|z|=1-\delta$ and bounded at infinity.
+By the maximum principle its modulus on $|z|=1$ is at most $\max_{|z|=1-\delta}|U|/(1-\delta)^N$.
+Choose $w$ with $|w|=1-\delta$ and $|U(w)|=\max_{|z|=1-\delta}|U|$.
+Since $-\log(1-\delta)\le2\delta$ for $\delta\le1/2$, we get $|U(w)|\ge e^{-2\delta N}\|U\|=e^{-h}\|U\|$.
+The circle of radius $\delta$ about $w$ lies in the closed unit disk.
+On it the mean of $\log|U|$ is at least $\log|U(w)|$.
+The mean of $\log|z-u|$ is $\log\max(\delta,|w-u|)$.
+If $|u|\le2$ this is at least $\log\delta\ge\log(\delta(1+|u|)/3)$.
+If $|u|>2$ then $|w-u|\ge|u|-1\ge(1+|u|)/3$.
+Adding the means gives $\log\|UV\|\ge\log\|U\|-h+\log\|V\|-h\log(3/\delta)$, which is~\eqref{k:eq-product}.
+For the cruder bound use the mean on $|z|=1$ and $\max(1,|u|)\ge(1+|u|)/2$.
+
+(2) The function $\log|U|$ is subharmonic and at most zero on the unit disk.
+The Poisson kernel of the disk $|z|<\rho$ at $w$ is at least $(\rho-|w|)/(\rho+|w|)\ge1/3$.
+Hence $-D\le\log|U(w)|\le\frac13M_\rho\log|U|$.
+
+(3) By Jensen's formula and $\max(\rho,|u|)\ge(\rho/2)(1+|u|)$, valid for $\rho\le1$, we get $M_\rho\log|V|\ge\log|c|+\sum\log(1+|u|)+d\log(\rho/2)\ge\log\|V\|+d\log(\rho/2)$.
+\end{proof}
+
+\subsection{A disk of convergence in measure}\label{k:su-F}
+
+We first treat the case in which all consecutive cross constants are very small.
+In that case the whole diagonal converges in capacity on a small disk.
+The argument bisects an interval of indices and loses only an exponential factor in the length of the interval.
+
+\begin{theorem}\label{th:F2}
+Let $f$ be analytic on a neighborhood of the closed unit disk, with unit representatives.
+If $|W_{i,i+1}|^{1/i}\to0$, then there is $s>0$ such that the area and the capacity of $B_n(s)$ tend to zero along the full sequence of indices.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. For every fixed integer $K\ge2$ we have $\|W_{n,Kn}\|^{1/n}\to0$.}
+Put $N=Kn$.
+Bisect the interval $[n,Kn]$ of integers at an integer midpoint, and repeat until the intervals have length one.
+At a node $[i,k]$ of length $h=k-i\ge2$ with midpoint $j$, identity~\eqref{k:eq-three} gives $\|W_{ik}Q_j\|\le\|W_{ij}\|+\|W_{jk}\|$.
+If $W_{ik}\ne0$, apply~\eqref{k:eq-product} with $U=Q_j$, of degree at most $N$, and $V=W_{ik}$, of degree less than $h$.
+Since $\|Q_j\|=1$ we obtain
+\[
+\|W_{ik}\|\le2e^{h(1+\log(6N/h))}\max(\|W_{ij}\|,\|W_{jk}\|).
+\]
+Follow from the root a path that always moves to a child with the larger norm.
+The lengths $h_d$ at depth $d$ satisfy $h_{d+1}\le(h_d+1)/2$, so $h_d\le N/2^d+1\le2N/2^d$ while $h_d\ge2$.
+The function $x\mapsto x(1+\log(6N/x))$ increases on $(0,6N]$.
+The total logarithmic loss along the path is therefore at most
+\[
+\sum_{d\ge0}\Bigl(\log2+\frac{2N}{2^d}\bigl(1+\log3+d\log2\bigr)\Bigr),
+\]
+where the sum runs over at most $1+\log_2N$ values of $d$.
+This is at most $c_KN$ for a constant $c_K$.
+The path ends at a leaf $[l,l+1]$ with $l\ge n$.
+Given $0<\alpha<1$, we have $|W_{l,l+1}|\le\alpha^l\le\alpha^n$ for all large $n$.
+Hence $\limsup\|W_{n,Kn}\|^{1/n}\le e^{Kc_K}\alpha$ for every $\alpha$, and Step 1 follows.
+
+\emph{Step 2. A circle on which $Q_{Kn}$ is not small.}
+Fix $r$ with $0<r<1/4$ and let $m\ge1$.
+We claim that some $u\in[r,2r]$ satisfies $\min_{|z|=u}|Q_m|\ge(r/(3e^2))^m$.
+Write $Q_m=c\prod(z-v)$, so $|c|\prod(1+|v|)\ge1$.
+On $|z|=u$ we have $|z-v|\ge|u-|v||$ and hence $\log|Q_m(z)|\ge-\sum_v\log\bigl((1+|v|)/|u-|v||\bigr)$.
+Average each summand over $u\in[r,2r]$.
+If $|v|>2$ the summand is at most $\log3$, since $|u-|v||\ge|v|-1\ge(1+|v|)/3$.
+If $|v|\le2$, the average of $\log(1/|u-|v||)$ over an interval of length $r$ is at most $\log(1/r)+\int_{-1/2}^{1/2}\log(1/|x|)\,dx=\log(1/r)+1+\log2$.
+So the average of the summand is at most $\log(3/r)+2$.
+Since there are at most $m$ roots, some $u$ gives the claim.
+
+\emph{Step 3. The error.}
+Put $E_i=Q_if-P_i$ and $C=3e^2$.
+Expanding gives
+\begin{equation}\label{k:eq-EQ}
+Q_mE_n=Q_nE_m+z^{2n+1}W_{nm}\qquad(n<m).
+\end{equation}
+Fix $r$ with $0<r<1/4$ and $4Cr<1$, and let $K\ge2$ and $m=Kn$.
+On the circle of Step 2, $|E_m(z)|\le(m+2)\|f\|(2r)^{2m+1}$ by Lemma~\ref{k:le-cross}, and $|Q_n|\le1$.
+So
+\[
+\|E_n\|_r\le\max_{|z|=u}|E_n|\le(C/r)^m\bigl((m+2)\|f\|(2r)^{2m+1}+\|W_{nm}\|\bigr).
+\]
+By Step 1, $\limsup_n\|E_n\|_r^{1/n}\le(C/r)^K(2r)^{2K}=(4Cr)^K$.
+As $K$ is arbitrary, $\epsilon_n:=e^n\|E_n\|_r$ satisfies $\epsilon_n^{1/n}\to0$.
+Off the finitely many zeros of $Q_n$, a point of $B_n(r)$ satisfies $|Q_n(z)|\le\epsilon_n$, since the error equals $|E_n|/|Q_n|$.
+If the area or the capacity of $B_n(r)$ were at least $b>0$ for infinitely many $n$, Lemma~\ref{le:cap}(c) would give $\epsilon_n\ge e^{-L_bn}$ for those $n$.
+This is false for large $n$.
+So the theorem holds with $s=r$.
+\end{proof}
+
+The main theorem of this subsection removes the hypothesis on the cross constants, at the price of passing to a subsequence and of using area in place of capacity.
+
+\begin{theorem}\label{th:F}
+Let $f$ be analytic at zero.
+There are $s>0$ and strictly increasing indices $n_\nu$, each with normalized full contact, such that
+\begin{equation}\label{k:eq-F}
+\operatorname{area}\bigl\{|z|\le s:\ |[n_\nu/n_\nu]_f(z)-f(z)|\ge e^{-n_\nu}\bigr\}\longrightarrow0 .
+\end{equation}
+The subsequence can be chosen so that it converges to $f$ at almost every point of $|z|\le s$.
+For every $\eta>0$ it then converges uniformly on $|z|\le s$ outside a set of area less than $\eta$.
+\end{theorem}
+
+\begin{corollary}\label{k:co-310}
+Lubinsky's Conjecture 3.10 in~\cite{Lubinsky18} holds.
+For every function meromorphic in $\DD$ and analytic at zero there are $s>0$ and one diagonal subsequence that converges to it in planar measure on $|z|<s$.
+\end{corollary}
+
+\begin{proof}[Proof of the corollary]
+Apply Theorem~\ref{th:F} to the germ at zero, with $s$ less than its radius of analyticity.
+For a fixed $\epsilon>0$ we have $e^{-n_\nu}<\epsilon$ eventually, so the set where the error is at least $\epsilon$ has area tending to zero.
+\end{proof}
+
+The approximants in Theorem~\ref{th:F} are the actual reduced rational functions, and no restriction is placed on their poles.
+The proof uses two facts about the table.
+A single large consecutive cross constant forces many mutually separated entries just to its left, if every disk is bad.
+On the other hand, bad sets of fixed positive area in the unit disk must overlap, and the overlap bounds the number of separated entries.
+
+\begin{proof}[Proof of Theorem~\ref{th:F}]
+By the normalization we may assume that $f$ is analytic on a neighborhood of $|z|\le1$, with unit representatives.
+We first prove~\eqref{k:eq-F} along some subsequence of the homogeneous indexing.
+Suppose this fails for every $s\in(0,1)$.
+Then for every such $s$ there are $b_s>0$ and $i_s$ such that $B_i(s)$ has area at least $b_s$ for every $i\ge i_s$.
+Removing the finitely many zeros of $Q_i$ does not change areas, and we remove them.
+Theorem~\ref{th:F2} now shows that $|W_{i,i+1}|^{1/i}$ does not tend to zero.
+So there are $C\ge1$ and arbitrarily large integers $N$ with
+\begin{equation}\label{k:eq-large}
+|W_{N,N+1}|\ge e^{-CN}.
+\end{equation}
+All statements below concern such $N$, taken sufficiently large.
+Put $D=C+10$ and $B=100D$.
+For indices $N/2\le m<l\le N+1$ we call the pair $m,l$ \emph{separated} if $\|W_{ml}\|>e^{-4BN}$.
+
+\emph{Step 1. A bound on separated sets.}
+Fix $s_0\in(0,1)$ with $e^{1+21B}s_0^2<1$.
+For $N/2\le i\le N+1$ and $N$ large, \eqref{k:eq-small} with $\epsilon=e^{-i}$ gives $|Q_i|\le e^i(i+2)\|f\|s_0^{2i+1}\le e^{-10BN}$ on $B_i(s_0)$.
+Put $b=b_{s_0}$, $\beta=b^2/(2\pi)$, and fix $\eta>0$ with $\eta L_\beta<5B$, where $L_\beta$ is the area constant of Lemma~\ref{le:cap}(c).
+Let $N/2\le m<l\le N+1$ with $l-m\le\eta N$, and suppose that $B_m(s_0)\cap B_l(s_0)$ has area at least $\beta$.
+On this intersection the second expression in~\eqref{k:eq-HW} and Lemma~\ref{k:le-cross}(1) give $|W_{ml}|\le2(N+3)\|f\|e^{-10BN}\le e^{-9BN}$.
+Lemma~\ref{le:cap}(c) then gives $\|W_{ml}\|\le e^{L_\beta\eta N-9BN}<e^{-4BN}$.
+So in an interval of indices of length $\eta N$, the sets $B_k(s_0)$ of a mutually separated family meet pairwise in area less than $\beta$.
+Let there be $p$ such indices and let $S$ be the sum of the indicator functions of their sets.
+Then $\int S\,d\mathrm{area}\ge pb$, while $\int S^2\,d\mathrm{area}\le p\pi+p(p-1)\beta$.
+The Cauchy--Schwarz inequality on the unit disk gives $p^2b^2/\pi\le p\pi+p(p-1)\beta$.
+Since $(p-1)\beta<pb^2/(2\pi)$, this gives $p\le2\pi^2/b^2$.
+At most $1/(2\eta)+2$ intervals of length $\eta N$ cover $[N/2,N+1]$.
+Hence every mutually separated family of indices in $[N/2,N+1]$ has at most $M=\lceil(1/(2\eta)+2)\cdot2\pi^2/b^2\rceil$ members, an integer independent of $N$.
+
+\emph{Step 2. Separation from earlier entries.}
+Fix $\epsilon\in(0,1/4)$.
+We claim that there is $\delta\in(0,\epsilon/2)$ such that for all large $N$ satisfying~\eqref{k:eq-large},
+\begin{equation}\label{k:eq-sep}
+N/2\le m\le(1-\epsilon)N\quad\text{and}\quad(1-\delta)N\le l<N\quad\Longrightarrow\quad m,l\text{ are separated}.
+\end{equation}
+The precision $4B$ in the definition of separation does not depend on $\epsilon$.
+
+Identity~\eqref{k:eq-three} for the indices $l,N,N+1$ reads $W_{l,N+1}Q_N=W_{lN}Q_{N+1}+z^{2(N-l)}W_{N,N+1}Q_l$.
+On the unit disk the last term has norm $|W_{N,N+1}|\ge e^{-CN}$, and $\|Q_N\|=\|Q_{N+1}\|=1$.
+So some $j\in\{N,N+1\}$ has $\|W_{lj}\|\ge e^{-CN}/2$.
+Put $h=j-l$, $k=l-m$ and
+\[
+r=\exp(-BN/k),\qquad s=\tfrac14\exp(-2B/\epsilon).
+\]
+Then $k\ge\epsilon N/2$, hence $r\ge4s$.
+Choose $\delta$ so small that $h\le\delta N+1$ implies $h\le k/4$ and $L_{b_s}h\le N$ for all large $N$.
+Here $L_{b_s}$ is the area constant for $b_s$.
+By Lemma~\ref{le:cap}(c) applied to $B_j(s)$ there is $w\in B_j(s)$ with $|W_{lj}(w)|\ge e^{-N}\|W_{lj}\|\ge e^{-(C+2)N}$.
+At $w$, \eqref{k:eq-small} gives $|Q_j(w)|\le e^{N+1}(N+3)\|f\|s^{2N}$.
+Since $s^{2N}\le e^{-4BN/\epsilon}$ and $4B/\epsilon>C+4$, we get $|H_l(w)Q_j(w)|\le e^{-(C+3)N}$ for large $N$.
+By the second expression in~\eqref{k:eq-HW}, the term $w^{2h}H_j(w)Q_l(w)$ has modulus at least $e^{-(C+2)N}-e^{-(C+3)N}$.
+As $|w|\le1$ and $\|H_j\|\le(N+3)\|f\|$, we conclude $|Q_l(w)|\ge e^{-DN}$.
+
+Now suppose $\|W_{ml}\|\le e^{-4BN}$.
+Identity~\eqref{k:eq-three} for $m,l,j$ reads
+\begin{equation}\label{k:eq-three2}
+W_{mj}Q_l=W_{ml}Q_j+z^{2k}W_{lj}Q_m.
+\end{equation}
+On $|z|=1$ the crude bound of Lemma~\ref{k:le-poly}(1) gives $\|W_{lj}Q_m\|\ge2^{-(h+m)}e^{-CN}/2$.
+Since $h+m\le2N$ and $\|Q_l\|=\|Q_j\|=1$, we get $\|W_{mj}\|\ge2^{-2N}e^{-CN}/2-e^{-4BN}\ge e^{-DN}$.
+On $|z|=r$, where $r^{2k}=e^{-2BN}$ and $\|W_{lj}\|\le\|H_l\|+\|H_j\|\le2(N+3)\|f\|$, the right side of~\eqref{k:eq-three2} has modulus at most $e^{-4BN}+2(N+3)\|f\|e^{-2BN}\le e^{-(2B-1)N}$.
+So $M_r\log|W_{mj}Q_l|\le-(2B-1)N$.
+For a lower bound, $W_{mj}$ has degree less than $j-m=k+h\le\min(5k/4,N+1)$.
+Lemma~\ref{k:le-poly}(3) gives $M_r\log|W_{mj}|\ge-DN-(k+h)(BN/k+\log2)\ge-DN-5BN/4-2N$.
+Lemma~\ref{k:le-poly}(2), with $|w|\le s\le r/4$, gives $M_r\log|Q_l|\ge-3DN$.
+Adding, $M_r\log|W_{mj}Q_l|\ge-(4D+5B/4+2)N$.
+Since $B=100D$ we have $3B/4>4D+3$, so this lower bound exceeds $-(2B-1)N$.
+This contradiction proves~\eqref{k:eq-sep}.
+
+\emph{Step 3. Too many separated indices.}
+Put $x_1=3/4$.
+Given $x_v<1$, apply Step 2 with $\epsilon_v=(1-x_v)/2$, let $\delta_v$ be the resulting number and put $x_{v+1}=1-\delta_v/2$.
+Then $x_1<x_2<\cdots<1$.
+For $u\le v$ we have $1/2<x_u\le x_v=1-2\epsilon_v$, and $1-\delta_v<x_{v+1}<1$.
+Fix the positions $x_1,\dots,x_{M+1}$ and all the thresholds of Step 2 for them.
+Then take $N$ satisfying~\eqref{k:eq-large} sufficiently large.
+The integers $\lfloor x_vN\rfloor$ are distinct and lie in $[N/2,N)$.
+For $u<w$, Step 2 with $\epsilon=\epsilon_{w-1}$ shows that $\lfloor x_uN\rfloor$ and $\lfloor x_wN\rfloor$ are separated.
+This gives $M+1$ mutually separated indices, contrary to Step 1.
+Hence~\eqref{k:eq-F} holds along some strictly increasing sequence of indices $n_\nu$ and some $s$.
+
+\emph{Step 4. Normalized indices and the last assertions.}
+Let $h_\nu$ be the reduced degree of $[n_\nu/n_\nu]_f$.
+If the $h_\nu$ are bounded on an infinite set, $f$ is rational by Lemma~\ref{le:reduced}(b), and all large indices work.
+Otherwise pass to strictly increasing $h_\nu$.
+By Lemma~\ref{le:reduced}(b) the same rational functions are the entries with normalized full contact at the indices $h_\nu$.
+Since $e^{-h_\nu}\ge e^{-n_\nu}$, the set where the error is at least $e^{-h_\nu}$ is contained in the set in~\eqref{k:eq-F}, so~\eqref{k:eq-F} holds for the indices $h_\nu$.
+Pass to a further subsequence along which the areas in~\eqref{k:eq-F} are summable, and call the bad sets $X_\nu$.
+By the Borel--Cantelli lemma almost every point lies in only finitely many $X_\nu$, and the error there is eventually below $e^{-n_\nu}$.
+Given $\eta>0$, the union $\bigcup_{\nu\ge\nu_0}X_\nu$ has area less than $\eta$ for large $\nu_0$, and outside it the errors at $\nu\ge\nu_0$ are below $e^{-n_\nu}$.
+\end{proof}
+
+The area of overlaps is essential in Step 1.
+The next proposition shows that the argument works for every fixed measure of finite logarithmic energy, but Remark~\ref{k:re-packing} shows that uniformly positive capacity alone gives no overlap.
+
+\begin{proposition}\label{k:pr-measures}
+Let $f$ be analytic at zero.
+Let $\sigma_1,\sigma_2,\dots$ be a finite or countable list of finite positive Borel measures with finite logarithmic energy, each supported in a compact disk about zero.
+There are $s>0$ and strictly increasing indices $n_\nu$ with normalized full contact such that, for every $j$,
+\[
+\sigma_j\bigl\{|z|\le s:\ |[n_\nu/n_\nu]_f(z)-f(z)|\ge e^{-n_\nu}\bigr\}\longrightarrow0 .
+\]
+\end{proposition}
+
+\begin{proof}
+After scaling the germ we may assume that $f$ is analytic beyond the closed unit disk.
+Restrict each transported measure to the closed unit disk, drop the zero restrictions, and normalize the remaining ones to probabilities $\sigma_j$. Restriction preserves finite energy, since the shifted kernel $\log(2/|z-w|)$ is nonnegative there.
+If every restriction is zero, the subsequence of Theorem~\ref{th:F} suffices.
+Convergence for the restrictions implies the assertion on the resulting smaller disk.
+For the kernel $\log(2/|z-w|)$, nonnegative on the disk, let $p_j$ be the potential of $\sigma_j$.
+It is finite $\sigma_j$-almost everywhere, since $\int p_j\,d\sigma_j<\infty$.
+For integers $k\ge1$ let $\sigma_{jk}$ be the restriction of $\sigma_j$ to the compact set $F_{jk}=\{p_j\le k\}\cap\supp\sigma_j$, and omit the $\sigma_{jk}$ of zero mass.
+The potential of $\sigma_{jk}$ is at most $k$ on $F_{jk}$.
+For $z$ in the disk and $\sigma_{jk}\ne0$ let $z_*$ be a nearest point of $F_{jk}$, so that $|w-z_*|\le2|w-z|$ for $w\in F_{jk}$.
+Hence the potential of $\sigma_{jk}$ is at most $k+\log2$ everywhere on the disk.
+Put $\tau=\sum_{j,k}2^{-j-k}\sigma_{jk}$.
+It is a finite measure whose potential is bounded by $\sum2^{-j-k}(k+\log2)$, so $\tau$ has finite energy.
+
+We repeat the proof of Theorem~\ref{th:F} with $\tau$, normalized to total mass one, in place of area.
+Two facts are needed.
+First, $\tau$ has no atoms, so finite sets have $\tau$-measure zero.
+Second, a set $E$ of $\tau$-measure at least $b>0$ has capacity bounded below in terms of $b$.
+Indeed, choose a compact $E'\subset E$ with $\tau(E')\ge b/2$ and let $\nu$ be the normalized restriction of $\tau$ to $E'$.
+Since the kernel is nonnegative, $\nu$ has energy at most $4I(\tau)/b^2$, where $I(\tau)$ is the energy of $\tau$.
+So $\operatorname{cap}E'\ge2\exp(-4I(\tau)/b^2)$.
+Thus Lemma~\ref{le:cap}(c) holds for sets of $\tau$-measure at least $b$, with a constant depending on $b$ and $\tau$.
+The conclusion of Theorem~\ref{th:F2} in capacity implies the same conclusion for $\tau$, by the second fact.
+In Step 1 take $\beta=b^2/2$ and apply the Cauchy--Schwarz inequality for $\tau$, of total mass one.
+This gives $p^2b^2\le p+p(p-1)\beta$ and hence $p\le2/b^2$.
+Every other step is unchanged.
+We obtain $s$ and indices with $\tau(X_\nu)\to0$, where $X_\nu$ is the bad set in the statement.
+Then $\sigma_{jk}(X_\nu)\to0$ for all $j,k$.
+Since $\sigma_j(X_\nu)\le\sigma_{jk}(X_\nu)+\sigma_j(\{p_j>k\})$ and the last term tends to zero as $k\to\infty$, we get $\sigma_j(X_\nu)\to0$.
+The passage to normalized full contact is as in Step 4 of the proof of Theorem~\ref{th:F}.
+\end{proof}
+
+\begin{remark}\label{k:re-packing}
+Exponentially small values of polynomials of norm one can occur on pairwise disjoint compact sets of uniformly positive capacity.
+So the overlap argument of Step 1 does not transfer from area to capacity.
+Fix $0<d<1/4$ and $A>1$, put $d_m=d(1+1/m)$, and for large $m$ let
+\[
+K_m=\bigcup_{\omega^m=1}\{|z-d_m\omega|\le e^{-Am}\},\qquad V_m=\frac{z^m-d_m^m}{1+d_m^m}.
+\]
+The sets $K_m$ are pairwise disjoint for large $m$, because the gaps $d_m-d_{m+1}=d/(m(m+1))$ exceed $2e^{-Am}$, and within one $K_m$ the disks are disjoint.
+We have $\|V_m\|=1$, and the derivative bound gives $\sup_{K_m}|V_m|\le me^{-Am}$.
+Place mass $1/m$ uniformly on each boundary circle of $K_m$.
+For the kernel $\log(2/|z-w|)$ the self terms contribute $A+(\log2)/m$.
+By the mean value property the mutual terms equal the kernel at the centers, and $\prod_{\omega\ne1}|1-\omega|=m$ gives their total
+\[
+\frac1{m^2}\sum_{\omega\ne\omega'}\log\frac2{d_m|\omega-\omega'|}=\Bigl(1-\frac1m\Bigr)\log\frac2{d_m}-\frac{\log m}m.
+\]
+The energies are bounded, so the capacities of the $K_m$ are bounded below.
+This example tests the overlap inference only.
+It makes no claim that these polynomials occur in one Pad\'e table.
+\end{remark}
+
+\subsection{Pointwise selection near the origin}\label{k:su-G}
+
+We now let each point choose its own subsequence.
+Write $R_n=[n/n]_f$, and use the chordal metric $\chi$ and Lemma~\ref{le:chordal}.
+
+\begin{theorem}\label{th:G}
+Let $f$ be meromorphic on a neighborhood of $|z|\le R$ and regular at zero, and let $p\ge1$.
+There are infinitely many $n$ such that
+\begin{equation}\label{k:eq-G}
+\sup_{|z|\le Re^{-100p}}\ \min_{j\in\{n,n+1\}}\chi\bigl(f(z),R_j(z)\bigr)\le e^{-pn}.
+\end{equation}
+For every compact set $K$ of regular points of $f$ in $|z|\le Re^{-100p}$ there are infinitely many $n$ with $\sup_K\min_{j\in\{n,n+1\}}|f-R_j|\le e^{-pn}$.
+In particular, if $f$ is meromorphic in $\DD$ and regular at zero, every point of $|z|<e^{-100}$ has its own subsequence of entries with normalized full contact converging to $f$ there, chordally at poles of $f$.
+\end{theorem}
+
+The pairs here use the homogeneous indexing.
+A point may choose a different member of each pair.
+
+\begin{proof}
+Replace $f(z)$ by $f(Re^{-100p}z)$.
+The tested disk becomes $|z|\le1$, and $f$ is meromorphic on a neighborhood of $|z|\le L$ with $L=e^{100p}$.
+If $f$ is rational, then $R_j=f$ for large $j$ by Lemma~\ref{le:reduced}(b), and there is nothing to prove.
+Assume $f$ is not rational.
+Choose $L'>L$ such that $f$ is meromorphic on a neighborhood of $|z|\le L'$ with no poles on $|z|=L'$.
+Let $b$ be the polynomial whose zeros are the poles of $f$ in $|z|<L'$, with multiplicity, and with $b(0)=1$.
+Then $a=bf$ is analytic on $|z|\le L'$ and has no common zero with $b$ there.
+Take unit representatives $(P_i,Q_i)$ on the unit disk and put $E_i=aQ_i-bP_i=b(Q_if-P_i)$.
+Then $E_i=O(z^{2i+1})$, and $E_i\ne0$ since $f$ is not rational.
+
+\emph{Step 1. Growth of $E_i$.}
+For $i\ge\deg b$ the polynomial $bP_i$ has degree at most $i+\deg b\le2i$.
+So $bP_i$ is the Taylor polynomial of degree $i+\deg b$ of $aQ_i$.
+Since $\|Q_i\|_L\le L^i$, Cauchy's estimates give $\|E_i\|_L\le(i+\deg b+2)L^i\|a\|_L\le e^{101pi}$ for large $i$.
+The function $E_i/z^{2i+1}$ is analytic on $|z|\le L$.
+On $|z|=1$ it has the same modulus as $E_i$, so the two have equal norms on the unit disk.
+The maximum principle on $|z|\le L$ gives
+\begin{equation}\label{k:eq-Ei}
+0<\|E_i\|=\|E_i/z^{2i+1}\|\le e^{101pi}L^{-2i-1}\le e^{-99pi}.
+\end{equation}
+For large $N$ put $T=\sup_{i\ge N}\|E_i\|^{1/i}$.
+Then $0<T\le e^{-99p}$.
+
+\emph{Step 2. Failure gives small consecutive constants.}
+Suppose~\eqref{k:eq-G} fails for every $n\ge N$.
+Fix $n\ge N$.
+There is $z$ with $|z|\le1$ at which $\chi(f,R_j)>e^{-pn}$ for $j=n$ and $j=n+1$.
+At $z=0$ both errors vanish, since the reduced pair has contact at least $j+1$ and value one in the denominator.
+So $z\ne0$.
+Let $C_0=1/\min_{|z|\le1}|(a,b)|$.
+If $(P_j,Q_j)(z)\ne(0,0)$, the formula for $\chi$ gives $\chi(f,R_j)=|E_j(z)|/(|(a,b)(z)||(P_j,Q_j)(z)|)$.
+In every case
+\[
+|(P_j,Q_j)(z)|\le C_0e^{pn}|E_j(z)|,\qquad j=n,n+1.
+\]
+Since $W_{n,n+1}$ is a constant,
+\[
+|z|^{2n+1}|W_{n,n+1}|=|(Q_nP_{n+1}-P_nQ_{n+1})(z)|\le|(P_n,Q_n)(z)|\,|(P_{n+1},Q_{n+1})(z)|.
+\]
+By~\eqref{k:eq-Ei}, $|E_j(z)|\le|z|^{2j+1}T^j$.
+Dividing by $|z|^{2n+1}$ and using $|z|\le1$ we obtain
+\begin{equation}\label{k:eq-G3}
+|W_{n,n+1}|\le C_0^2e^{2pn}T^{2n+1}\qquad(n\ge N).
+\end{equation}
+
+\emph{Step 3. Bisection.}
+Let $n\ge N$ and bisect $[n,2n]$ as in the proof of Theorem~\ref{th:F2}, now with polynomials of degree at most $2n$.
+At a node of length $h\ge2$ the loss factor is $2e^{h(1+\log(12n/h))}$.
+At depth $d$ the length is at most $2n/2^d$, and $x(1+\log(12n/x))$ increases on $(0,12n]$.
+So the total logarithmic loss is at most $\sum_d\bigl(\log2+2n2^{-d}(1+\log6+d\log2)\bigr)<25n$ for large $n$.
+Each leaf $[l,l+1]$ has $n\le l<2n$ and, by~\eqref{k:eq-G3}, $|W_{l,l+1}|\le C_0^2e^{4pn}T^{2n}$.
+Hence $\|W_{n,2n}\|\le C_0^2e^{25n+4pn}T^{2n}\le e^{30pn}T^{2n}$ for large $n$.
+
+\emph{Step 4. A good circle and three circles.}
+There is $u\in[1,2]$ with $\min_{|z|=u}|Q_{2n}|\ge e^{-8n}$.
+To see this, average $\log\bigl((1+|v|)/|u-|v||\bigr)$ over $u\in[1,2]$ for each root $v$ of $Q_{2n}$, as in Step 2 of the proof of Theorem~\ref{th:F2}.
+For $|v|\le4$ the average is at most $\log5+1+\log2<4$.
+For $|v|>4$ the summand is at most $\log(5/2)<4$.
+There are at most $2n$ roots.
+By Hadamard's three circles theorem on $|z|\le L$, with $\theta=(\log2)/(100p)$ and $\|E_{2n}\|_L\le e^{202pn}$,
+\[
+\|E_{2n}\|_2\le\|E_{2n}\|^{1-\theta}\|E_{2n}\|_L^{\theta}\le T^{2n(1-\theta)}e^{202pn\theta}\le e^{3pn}T^{1.98n},
+\]
+since $\theta<1/100$ and $T<1$.
+
+\emph{Step 5. Contradiction.}
+Expanding as in~\eqref{k:eq-EQ} gives $Q_{2n}E_n=Q_nE_{2n}+bz^{2n+1}W_{n,2n}$.
+On $|z|=u\le2$ we have $|Q_n|\le2^n$ and $|W_{n,2n}|\le2^n\|W_{n,2n}\|$, since a polynomial of degree at most $n$ grows by at most $2^n$ from the unit disk to radius two.
+So
+\[
+\|E_n\|\le\max_{|z|=u}|E_n|\le e^{8n}\bigl(2^ne^{3pn}T^{1.98n}+\|b\|_22^{3n+1}e^{30pn}T^{2n}\bigr)\le e^{45pn}T^{1.98n}
+\]
+for large $n$, because $8+\log2+3p<45p$ and $8+3\log2+30p<45p$.
+All thresholds for large $n$ depend only on $p$, $a$ and $b$, so we may take $N$ beyond them.
+Taking $n$-th roots and the supremum over $n\ge N$ gives $T\le e^{45p}T^{1.98}$.
+Hence $1\le e^{45p}T^{0.98}\le e^{(45-0.98\cdot99)p}<1$, a contradiction.
+This proves~\eqref{k:eq-G}.
+
+For the absolute version on $K$, let $M=\max_K|f|$.
+Suppose $|f-R_j|>e^{-pn}$ at a point of $K$ for $j=n,n+1$, where a pole of $R_j$ counts as infinite error.
+By Lemma~\ref{le:chordal}(c), $\chi(f,R_j)>c_Me^{-pn}$ there.
+The proof above goes through with $C_0$ replaced by $C_0/c_M$.
+For the last assertion take $R<1$ with $|z|<Re^{-100}$ and $p=1$.
+Choose disjoint pairs satisfying~\eqref{k:eq-G} and take from each pair the member with the smaller chordal error at $z$.
+At a regular point Lemma~\ref{le:chordal}(b) turns chordal into absolute convergence.
+Lemma~\ref{le:reduced}(b) passes to entries with normalized full contact.
+\end{proof}
+
+\begin{theorem}\label{th:G1}
+Let $f$ be meromorphic in $\C$ and regular at zero.
+There is one sequence of disjoint consecutive pairs $\{n_k,n_k+1\}$ such that
+\[
+\Bigl(\min_{j\in\{n_k,n_k+1\}}\chi\bigl(f(z),R_j(z)\bigr)\Bigr)^{1/n_k}\longrightarrow0
+\]
+uniformly on compact subsets of $\C$.
+On every compact set of regular points the same holds for the absolute error $|f-R_j|$.
+\end{theorem}
+
+\begin{proof}
+For $k=1,2,\dots$ apply Theorem~\ref{th:G} with $p=k$ and $R=ke^{100k}$.
+It gives infinitely many $n$ with $\min_j\chi(f,R_j)\le e^{-kn}$ on $|z|\le k$.
+Choose such $n_k$ inductively with $n_{k+1}>n_k+1$.
+On $|z|\le k_0$ the $n_k$-th root of the smaller chordal error is at most $e^{-k}$ for $k\ge k_0$.
+On a compact set $K$ of regular points with $\max_K|f|=M$, Lemma~\ref{le:chordal}(b) gives absolute errors at most $2(1+M^2)$ times the chordal ones, once the latter are small.
+\end{proof}
+
+Lubinsky proved the conclusion of Theorem~\ref{th:G1} for entire functions whose errors of best rational approximation on the unit disk satisfy $\lim_nE_{nn}(f)^{1/(n\sqrt{\log n})}=0$, which includes all entire functions of finite order~\cite[Theorem 1.1]{LubinskyPatchwork}.
+He remarked there that he believed the result holds for all entire functions.
+Theorem~\ref{th:G1} proves this, and extends it to functions meromorphic in the plane in the chordal metric.
+As Lubinsky also remarks, a uniform minimum over pairs does not imply that either fixed sequence of members converges.
+Theorem~\ref{th:G1} concerns neither the finite list of fixed subsequences in Lubinsky's Conjecture 3.9 nor the single locally uniform subsequence in his Conjecture 3.11~\cite{Lubinsky18}.
+
+\subsection{Two subsequences for the counterexample}\label{k:su-H}
+
+Baker observed that two subsequences together repair the classical counterexamples to the Baker--Gammel--Wills conjecture~\cite{Baker03}.
+The counterexample of Theorem~\ref{th:C} behaves the same way.
+Recall its blocks $F_i$ from~\eqref{eq:Fi}, with $r=2^{-23}$, $a_i=(-1)^i(1+3r)$, $b_i=(-1)^i(15/16-r)$, $m_i=32^{2i}$ and $L_i=32^{2i+3}$.
+Put $J_i(t)=(4r/(t-a_i))^{m_i}$.
+By the negative binomial expansion $F_i(t)-J_i(t)=O(t^{-L_i-1})$ as $t\to\infty$.
+For $\xi=\pm1$ let
+\[
+U_\xi=\bigl\{z\in\DD:\ |1+\xi(1+3r)z|>4r|z|\bigr\}.
+\]
+Since $|1-(1+3r)z|+|1+(1+3r)z|\ge2$ and $4r<1$, the open sets $U_{+1}$ and $U_{-1}$ cover $\DD$.
+
+\begin{theorem}\label{th:H}
+Let $I\subseteq\{0,1,2,\dots\}$ and $f_I(z)=\sum_{i\in I}F_i(1/z)$, so that $f_I=f$ for $I=\{0,1,2,\dots\}$.
+Along the indices $2L_i$ with $i$ even the diagonal approximants of $f_I$ converge to $f_I$ locally uniformly on $U_{+1}$.
+Along the indices $2L_i$ with $i$ odd they converge locally uniformly on $U_{-1}$.
+For $f_I(z)+e^{1+z}$ the same two index sets give convergence in capacity on every compact subset of $U_{+1}$ and of $U_{-1}$, respectively.
+\end{theorem}
+
+\begin{proof}
+Fix $i$, put $n=2L_i$ and write $\sum'$ for a sum over retained blocks.
+In the variable $t=1/z$ consider
+\[
+S_i=\sideset{}{'}\sum_{j\le i}F_j+J_{i+1},
+\]
+where $J_{i+1}$ is omitted if $i+1\notin I$.
+The blocks with $j\ge i+2$ begin with the power $t^{-m_{i+2}}$, and $m_{i+2}=32L_i>2n$.
+The difference $F_{i+1}-J_{i+1}$ is $O(t^{-L_{i+1}-1})$, and $L_{i+1}>2n$.
+So $f_I(z)-S_i(1/z)=O(z^{2n+1})$.
+The denominator of $S_i$ is $\prod'_{j\le i}(t-b_j)^{L_j}(t-a_{i+1})^{m_{i+1}}$, of degree
+\[
+D\le\sum_{j\le i}L_j+m_{i+1}\le\frac{L_i}{1-32^{-2}}+\frac{L_i}{32}<\frac32L_i<n .
+\]
+Each term of $S_i$ vanishes at $t=\infty$.
+Hence $S_i(1/z)=\hat P(z)/\hat Q(z)$, where $\hat Q(z)=\prod'_{j\le i}(1-b_jz)^{L_j}(1-a_{i+1}z)^{m_{i+1}}$ has $\hat Q(0)=1$ and degree $D$, and $\hat P$ has degree at most $D$.
+So $(\hat P,\hat Q)$ is a solution of~\eqref{k:eq-hom} with normalized full contact at $n$, and $[n/n]_{f_I}=S_i(1/z)$.
+
+For $|t|\ge1$ we have $|t-b_j|\ge1-15/16+r>1/16$.
+By Lemma~\ref{q:le-C-block}(a) and~\eqref{q:eq-C-sum} the series $\sum_jF_j(1/z)$ converges uniformly on $|z|\le1$, and so does every subseries.
+Hence $\sum'_{j\le i}F_j(1/z)\to f_I$ uniformly on the closed disk as $i\to\infty$.
+Now $J_{i+1}(1/z)=\bigl(4rz/(1-a_{i+1}z)\bigr)^{m_{i+1}}$.
+For $i$ even, $a_{i+1}=-(1+3r)$, and on a compact subset of $U_{+1}$ the ratio $4r|z|/|1+(1+3r)z|$ has a maximum strictly less than one.
+So $J_{i+1}(1/z)\to0$ uniformly there.
+The odd case is the same with $U_{-1}$.
+
+Now let $g=f_I+e^{1+z}$.
+Let $\tau=\lfloor L_i/2\rfloor$ and let $T$ be the Taylor polynomial of degree $\tau$ of $e^{1+z}$.
+Put $V=\hat Q$ and $U=\hat P+TV$.
+Then $\deg U\le D+\tau<2L_i=n$, so $U/V$ has type at most $(n,n)$.
+Let $(P_n,Q_n)$ be a homogeneous solution for $g$ at index $n$ with $\|Q_n\|=1$.
+We have
+\[
+P_nV-Q_nU=-(Q_ng-P_n)V+Q_nV(f_I-S_i(1/z))+Q_nV(e^{1+z}-T).
+\]
+The left side has degree at most $2n$, and the first two terms on the right are $O(z^{2n+1})$.
+So $P_nV-Q_nU$ is the Taylor polynomial of degree $2n$ of $Q_nV(e^{1+z}-T)$.
+On the unit disk $\|V\|\le3^n$, since $|b_j|<1$ and $|a_{i+1}|<2$.
+Also $\|e^{1+z}-T\|\le\sum_{k>\tau}e/k!\le2e/(\tau+1)!$.
+By Cauchy's estimates $\|P_nV-Q_nU\|\le(2n+1)3^n\cdot2e/(\tau+1)!\le e^{-cn\log n}$ for some $c>0$ and all large $n$.
+Let $K$ be a compact subset of $U_{+1}$, with $i$ even.
+On the closed disk each factor $1-b_jz$ has modulus at least $1/16$, and on $K$ the factor $1-a_{i+1}z$ is bounded below by a positive constant.
+So $|V|\ge c_K^n$ on $K$ for some $c_K\in(0,1]$.
+Let $Y_n=\{z\in K:|Q_n(z)|\le e^{-cn\log n/2}\}$.
+Off $Y_n$,
+\[
+\Bigl|\frac{P_n}{Q_n}-\frac UV\Bigr|=\frac{|P_nV-Q_nU|}{|Q_nV|}\le e^{-cn\log n/2}c_K^{-n}\longrightarrow0 .
+\]
+As above $U/V=S_i(1/z)+T\to g$ uniformly on $K$.
+Hence $|[n/n]_g-g|\to0$ uniformly on $K\setminus Y_n$.
+If $Y_n$ had capacity at least $b>0$, Lemma~\ref{le:cap}(c) would give $e^{-cn\log n/2}\ge e^{-L_bn}$, which fails for large $n$.
+So the capacity of $Y_n$ tends to zero.
+The odd case is the same.
+\end{proof}
+
+By contrast, one fixed subsequence cannot work pointwise on all of $\DD$, nor even almost everywhere.
+If $[n_\nu/n_\nu]_f\to f$ almost everywhere on the compact set $K$ of Theorem~\ref{th:C}, then the indicator functions of the sets where the error exceeds one tend to zero almost everywhere on $K$.
+By dominated convergence these sets would have area tending to zero, contrary to Theorem~\ref{th:C}.
+
+\subsection{Necessary conditions for failure on a small disk}\label{k:su-J}
+
+It is not known whether every germ has one subsequence that converges in capacity on some disk about zero.
+This subsection shows what a counterexample would have to look like.
+Its entries need a linear number of poles near zero, and the zeros of the denominators must grow quickly between two circles.
+
+\begin{proposition}\label{k:pr-I}
+Let $f$ be analytic on a neighborhood of the closed unit disk, let $0<s<1/4$, and consider a sequence of indices along which the reduced entries $[n/n]_f$ have $o(n)$ poles in $|z|\le2s$, counted with multiplicity.
+Then the capacity of $E_n(s,\epsilon)$ tends to zero along the sequence for every $\epsilon>0$.
+If moreover $s(1+2s)^2<e^{-1}$, the capacity of $B_n(s)$ tends to zero.
+\end{proposition}
+
+\begin{proof}
+Let $\tilde P/\tilde Q=[n/n]_f$ be the reduced pair, rescaled so that $\|\tilde Q\|=1$, and let $d=\max(\deg\tilde P,\deg\tilde Q)\le n$.
+By Lemma~\ref{le:reduced}(b) the contact is at least $n+d+1$.
+Since $\tilde P$ is the Taylor polynomial of degree $d$ of $\tilde Qf$, the argument of Lemma~\ref{k:le-cross}(1) gives $\|\tilde Qf-\tilde P\|\le(n+2)\|f\|$.
+So $|\tilde Qf-\tilde P|\le(n+2)\|f\|s^{n+d+1}$ on $|z|\le s$.
+Write $\tilde Q=cV\prod_{|u|>2s}(z-u)$, where $V$ is the monic product over the $m$ roots in $|z|\le2s$.
+Then $|c|\prod_u(1+|u|)\ge\|\tilde Q\|=1$.
+For $|z|\le s$ and $|u|>2s$ we have $|z-u|/(1+|u|)\ge s/(1+2s)$, and for $|u|\le2s$ we have $1+|u|\le1+2s$.
+Hence $|\tilde Q(z)|\ge|V(z)|(1+2s)^{-m}(s/(1+2s))^{d}$, and off the zeros of $\tilde Q$
+\begin{equation}\label{k:eq-I}
+|f-\tilde P/\tilde Q|\le(n+2)\|f\|s^{n+1}(1+2s)^{d+m}/|V(z)|\le(n+2)\|f\|s\bigl[s(1+2s)^2\bigr]^n/|V(z)|.
+\end{equation}
+The base $s(1+2s)^2$ is less than one for $s<1/4$.
+So for fixed $\epsilon$ the set $E_n(s,\epsilon)$ lies in $\{|V|\le\epsilon^{-1}(n+2)\|f\|s[s(1+2s)^2]^n\}$, together with the roots of $V$.
+Since $V$ is monic, $\|V\|\ge1$.
+If this set had capacity at least $b>0$, Lemma~\ref{le:cap}(c) would give a lower bound $e^{-L_bm}$ for the right side, which is impossible when $m=o(n)$.
+For $B_n(s)$ replace $\epsilon^{-1}$ by $e^n$ and use $es(1+2s)^2<1$.
+\end{proof}
+
+Consequently, suppose that no closed disk about zero carries a subsequence along which the capacity of $B_n(s)$ tends to zero.
+Then for every $s$ with $s(1+2s)^2<e^{-1}$ there is $c_s>0$ such that every sufficiently late entry has at least $c_sn$ poles in $|z|\le2s$.
+By Theorem~\ref{th:F2}, \eqref{k:eq-large} holds for infinitely many $N$ with some $C$, for every choice of unit representatives.
+These conditions are necessary for failure.
+We do not claim that they are sufficient, and a pole count alone gives no lower bound on the actual errors.
+
+The next theorem gives a stronger necessary condition.
+It uses the following comparison for a difference of two polynomials.
+Write $Z_\rho(V)$ for the number of zeros of a nonzero polynomial $V$ in $|z|\le\rho$, with multiplicity.
+
+\begin{lemma}\label{k:le-compare}
+Let $0<R<1/4$ and $d\ge1$.
+Let $A,B$ and $W=A-B$ be nonzero polynomials of degree at most $d$ with $Z_{R/4}(A)>\deg W$.
+Then
+\begin{equation}\label{k:eq-compare}
+M_R\log|A/B|\le100\bigl(Z_R(A)+\deg W\bigr)+c_R\log(2d),
+\end{equation}
+where $c_R$ depends only on $R$.
+\end{lemma}
+
+No zero count of $B$ appears in the main term.
+
+\begin{proof}
+Cancel a common factor $G$ of $A$ and $B$ from $A$, $B$ and $W$.
+The ratio is unchanged and the right side can only decrease.
+The hypothesis persists, since $Z_{R/4}(A/G)\ge Z_{R/4}(A)-\deg G>\deg W-\deg G$.
+So we may assume $A$ and $B$ coprime.
+The ratio $A/B$ is not constant.
+Indeed $A=\gamma B$ would give $W=(1-\gamma)B$ with $\gamma\ne1$, so $Z_{R/4}(A)=Z_{R/4}(W)\le\deg W$.
+Put
+\[
+U=\tfrac12\log(|A|^2+|B|^2),\quad J_0=A'B-AB',\quad v=U-\log|B|,\quad\phi=U+\log|J_0|-\log|ABW|.
+\]
+Then $J_0\ne0$, $U$ is smooth, $v\ge0$ and $v\ge\log|A/B|$.
+Let $\mathcal L=\Delta/(2\pi)$, so that $\mathcal L\log|V|$ is the zero counting measure $\nu_V$ of a polynomial $V$.
+
+\emph{Step 1. A bound for $\mathcal L(v-\phi^+)$.}
+We claim that, as distributions,
+\begin{equation}\label{k:eq-Lap}
+\mathcal L(v-\phi^+)\le\nu_A+\nu_W+\tfrac1\pi\,d\mathrm{area},\qquad\phi^+=\max(\phi,0).
+\end{equation}
+A direct computation gives $\Delta\log(|A|^2+|B|^2)=4|J_0|^2/(|A|^2+|B|^2)^2$, so $\mathcal LU$ has density $|J_0|^2/(\pi e^{4U})$.
+Since $|A||B|\le e^{2U}/2$ and $|W|\le|A|+|B|\le\sqrt2e^U$, we have $|ABW|\le e^{3U}$.
+So where $\phi\le0$ we get $|J_0|\le|ABW|e^{-U}\le e^{2U}$, and the density is at most $1/\pi$.
+Off the zeros of $ABWJ_0$ the function $\phi$ differs from $U$ by a harmonic function.
+Kato's inequality gives $\mathcal L\phi^+\ge\mathbf1_{\{\phi>0\}}\mathcal LU$ there.
+At a zero $u$ of $ABWJ_0$ write $\phi=\kappa\log|z-u|+(\text{smooth})$ near $u$, with $\kappa=\operatorname{ord}_uJ_0-\operatorname{ord}_u(ABW)$.
+If $\kappa>0$ then $\phi^+=0$ near $u$.
+If $\kappa<0$ then $\phi^+=\phi$ near $u$, and $\mathcal L\phi^+$ has the atom $\kappa\ge-\operatorname{ord}_u(ABW)$ at $u$.
+Hence $\mathcal L\phi^+\ge\mathcal LU-\tfrac1\pi\,d\mathrm{area}-\nu_A-\nu_B-\nu_W$.
+Subtracting this from $\mathcal Lv=\mathcal LU-\nu_B$ gives~\eqref{k:eq-Lap}.
+
+\emph{Step 2. The mean of $\phi^+$.}
+From $B=A-W$ and $A=B+W$ we get $J_0=W'A-WA'=W'B-WB'$.
+Since $e^U\le|A|+|B|$,
+\[
+e^\phi\le\frac{|J_0|}{|BW|}+\frac{|J_0|}{|AW|}\le\Bigl|\frac{A'}A\Bigr|+\Bigl|\frac{B'}B\Bigr|+2\Bigl|\frac{W'}W\Bigr|.
+\]
+The right side is at most $\sum_k|z-u_k|^{-1}$ over a list of at most $4d$ points $u_k$.
+By subadditivity of the square root, $e^{\phi/2}\le\sum_k|z-u_k|^{-1/2}$.
+Rotating $u_k$ onto the real axis and using $|Re^{it}-u_k|\ge R|\sin t|$, the mean of $|z-u_k|^{-1/2}$ on $|z|=R$ is at most $c_0R^{-1/2}$ with an absolute $c_0$.
+Since $\phi^+\le2\log(1+e^{\phi/2})$ and the logarithm is concave, Jensen's inequality gives $M_R\phi^+\le2\log(1+4dc_0R^{-1/2})$.
+This is at most $c_R'\log(2d)$.
+
+\emph{Step 3. A lower bound for $v$ inside.}
+Put $g=v-\phi^+$.
+For $|z|<R$ the Green function of the disk is $G(z,w)=\log|(R^2-\bar wz)/(R(z-w))|\ge0$, with $\mathcal LG(\cdot,w)=-\delta_w$.
+The Riesz decomposition and~\eqref{k:eq-Lap} give, for $|z|\le R/2$ off the singularities,
+\[
+g(z)\ge\int P(z,\zeta)g(\zeta)\,\frac{|d\zeta|}{2\pi R}-\int G(z,w)\,d\Bigl(\nu_A+\nu_W+\tfrac1\pi\,d\mathrm{area}\Bigr)(w),
+\]
+where the measures are restricted to $|w|<R$ and $P$ is the Poisson kernel.
+Here we use radii increasing to $R$ that avoid the finitely many singular circles, and the continuity in $\rho$ of the circle means of $v$ and $\phi^+$.
+The circle integrals converge by uniform integrability.
+For a root on $|z|=R$, the logarithm on circles with radii $\rho\to R$ is bounded in absolute value by $C+|\log|\theta-\arg u||$ near its angular singularity, using $|\rho e^{i\theta}-Re^{i\arg u}|\ge c|\theta-\arg u|$ for $\rho\ge R/2$.
+For other roots it is uniformly continuous near the limiting circle.
+The same bound works after taking positive parts and multiplying by the Poisson kernel.
+For $|z|\le R/2$ the Poisson kernel lies between $1/3$ and $3$.
+As $v\ge0$ and $\phi^+\ge0$, the boundary term is at least $\frac13M_Rv-3M_R\phi^+$.
+The area term is at most an absolute constant, since $\int_{|w|<R}G(z,w)\,d\mathrm{area}(w)=O(R^2)$.
+For $|z|,|u|<R$ we have $G(z,u)\le\log(2R/|z-u|)$.
+Since $v\ge g$, we obtain
+\begin{equation}\label{k:eq-inner}
+v(z)\ge\tfrac13M_Rv-c_R''\log(2d)-\sum_{\substack{u\text{ root of }AW\\|u|<R}}\log\frac{2R}{|z-u|}\qquad(|z|\le R/2).
+\end{equation}
+
+\emph{Step 4. Rouch\'e.}
+For a root $u$ with $|u|<R$ and $|z|=t$ we have $|z-u|\ge|t-|u||$.
+The average over $t\in[R/3,R/2]$ of $\log(2R/|t-|u||)$ is at most $\log2+6\int_\R\log^+(1/|x|)\,dx=\log2+12$.
+The number of roots of $AW$ in $|u|<R$ is at most $Z_R(A)+\deg W$.
+So there is $t\in[R/3,R/2]$, avoiding any given finite set, on which the sum in~\eqref{k:eq-inner} is at most $2(\log2+12)(Z_R(A)+\deg W)$.
+Suppose the right side of~\eqref{k:eq-inner} exceeds $\log\sqrt2$ on $|z|=t$.
+Then $\frac12\log(1+|A/B|^2)>\frac12\log2$, that is, $|A|>|B|=|A-W|$ there.
+By Rouch\'e's theorem $A$ and $W$ have the same number of zeros in $|z|<t$.
+But $t>R/4$, so $A$ has more than $\deg W$ zeros there.
+This contradiction shows $\frac13M_Rv\le\log\sqrt2+c_R''\log(2d)+2(\log2+12)(Z_R(A)+\deg W)$.
+Since $6(\log2+12)<100$ and $M_R\log|A/B|\le M_Rv$, the lemma follows.
+\end{proof}
+
+We now fix the setting of the next two theorems.
+Let $f$ be analytic on a neighborhood of the closed unit disk, with unit representatives.
+For a positive integer $N$ and $N\le i\le3N$ put
+\[
+T_N(z)=\sum_{k=0}^{6N}c_kz^k+z^{6N+1},\qquad \tilde H_i=\frac{Q_iT_N-P_i}{z^{2i+1}}.
+\]
+The contact equations for $i\le3N$ involve only the coefficients through $z^{6N}$, so $Q_iT_N-P_i$ vanishes to order $2i+1$.
+Since $\deg(Q_iT_N)=\deg Q_i+6N+1>\deg P_i$, each $\tilde H_i$ is a nonzero polynomial of degree at most $6N-i$.
+As in Lemma~\ref{k:le-cross}, $\|\tilde H_i\|\le(i+2)\|T_N\|$, and $\|T_N\|\le1+\sum_k|c_k|$ is bounded independently of $N$.
+Expanding gives, for $N\le i<j\le3N$,
+\begin{equation}\label{k:eq-WD}
+W_{ij}=\tilde H_iQ_j-z^{2(j-i)}\tilde H_jQ_i .
+\end{equation}
+
+\begin{theorem}\label{th:J}
+Let $f$ be analytic on a neighborhood of the closed unit disk, with unit representatives.
+Suppose that for every $s>0$ the capacity of $B_n(s)$ has positive lower limit as $n\to\infty$.
+This holds in particular if no subsequence converges to $f$ in capacity on any disk about zero.
+Then there is $C\ge1$ for which~\eqref{k:eq-large} holds for infinitely many $N$.
+For any such $C$ fix $0<R<1/4$ and put $r=R/4$ and $L=\log(1/R)$.
+Form the directed graph on the integers $N,\dots,3N$ with an edge $i\to j$ exactly when
+\[
+0<j-i\le a_{ij}(r),\qquad a_{ij}(\rho)=Z_\rho(\tilde H_i)+Z_\rho(Q_j).
+\]
+For all sufficiently large $N$ satisfying~\eqref{k:eq-large} there is a path from $N$ to $3N$.
+Every shortest such path has a number of edges bounded independently of $N$, and satisfies
+\begin{equation}\label{k:eq-J}
+\sum_{i\to j}a_{ij}(r)\le12N,\qquad
+\sum_{i\to j}\bigl(a_{ij}(R)-a_{ij}(r)\bigr)\ge N\Bigl(\frac{L-C-3\log2}{100}-14-o(1)\Bigr),
+\end{equation}
+with sums over the edges of the path and $o(1)$ for fixed $R$ as $N\to\infty$.
+In particular some edge of the path has $a_{ij}(R)/a_{ij}(r)\ge\bigl((L-C-3\log2)/100-2-o(1)\bigr)/12$.
+\end{theorem}
+
+Thus, if~\eqref{k:eq-large} holds infinitely often and, for arbitrarily small $R$, the ratios $a_{ij}(R)/a_{ij}(r)$ on the edges of the graph are $o(\log(1/R))$ along infinitely many of those $N$, then some disk about zero carries a subsequence along which the capacity of $B_n(s)$ tends to zero.
+By Lemma~\ref{le:reduced}(b) one may then use entries with normalized full contact.
+
+\begin{proof}
+The hypothesis in the second sentence implies the first, because $E_n(s,\epsilon)\subset B_n(s)$ once $e^{-n}<\epsilon$.
+Theorem~\ref{th:F2} gives $C$.
+Since $r<1/16$, the number $s=r/2$ satisfies $s(1+2s)^2<e^{-1}$.
+By Proposition~\ref{k:pr-I} and the hypothesis, there is $c_r>0$ such that the reduced denominator at every large index $i$ has at least $c_ri$ zeros in $|z|\le r$.
+Every homogeneous $Q_i$ is a multiple of the reduced denominator, so $Z_r(Q_i)\ge c_ri$.
+Hence every step of length at most $\lfloor c_rN\rfloor$ is an edge, and a shortest path $N=i_0<i_1<\dots<i_p=3N$ has $p\le\lceil2N/\lfloor c_rN\rfloor\rceil\le4/c_r+1$ for all sufficiently large $N$.
+
+For $0\le k\le p-2$ minimality excludes the edge $i_k\to i_{k+2}$, so $Z_r(\tilde H_{i_k})+Z_r(Q_{i_{k+2}})<i_{k+2}-i_k$.
+Summing over $k$, the left sides contain every term of $\sum a_{ij}(r)$ except $Z_r(\tilde H_{i_{p-1}})\le5N$ and $Z_r(Q_{i_1})\le3N$.
+The right sides sum to at most $4N$.
+This gives the first bound in~\eqref{k:eq-J}, which is also clear when $p=1$.
+
+Put $\lambda_i=M_R\log|\tilde H_i|-M_R\log|Q_i|$.
+For an edge $i\to j$ let $h=j-i$ and apply Lemma~\ref{k:le-compare} with $A=\tilde H_iQ_j$, $B=z^{2h}\tilde H_jQ_i$ and $W=W_{ij}$.
+These have degree at most $8N$.
+If $W\ne0$, then $Z_r(A)=a_{ij}(r)\ge h>\deg W$.
+Since $M_R\log|A/B|=\lambda_i-\lambda_j+2hL$ and $Z_R(A)=a_{ij}(R)$, we get
+\begin{equation}\label{k:eq-J9}
+\lambda_i-\lambda_j+2hL\le100\bigl(a_{ij}(R)+h\bigr)+c_R\log(16N).
+\end{equation}
+If $W=0$ then $A=B$ and the left side is zero, so~\eqref{k:eq-J9} holds as well.
+At the first endpoint, \eqref{k:eq-WD} with $j=N+1$ gives $\tilde H_N(0)Q_{N+1}(0)=W_{N,N+1}$.
+Since $|Q_{N+1}(0)|\le1$ and $M_R\log|Q_N|\le0$, subharmonicity gives $\lambda_N\ge\log|\tilde H_N(0)|\ge-CN$.
+At the last endpoint, Lemma~\ref{k:le-poly}(3) gives $M_R\log|Q_{3N}|\ge3N\log(R/2)$, so $\lambda_{3N}\le3N\log(2/R)+O_f(\log N)$.
+Summing~\eqref{k:eq-J9} along the path, where $\sum h=2N$ and the number of edges is bounded,
+\[
+N(L-C-3\log2)-O_f(\log N)\le100\sum a_{ij}(R)+200N+o(N).
+\]
+Subtracting the first bound of~\eqref{k:eq-J} gives the second.
+Finally $\sum a_{ij}(r)\ge\sum h=2N$, so the largest ratio $a_{ij}(R)/a_{ij}(r)$ on the path is at least $\sum a_{ij}(R)/\sum a_{ij}(r)\ge\sum a_{ij}(R)/(12N)$.
+\end{proof}
+
+\subsection{Weak limits of the denominator zeros}\label{k:su-K}
+
+The next sufficient condition involves only the denominators.
+Pad the degree to the index by zeros at infinity, and put
+\begin{equation}\label{k:eq-sigma}
+\sigma_i=\frac1i\Bigl(\sum_{Q_i(u)=0}\delta_u+(i-\deg Q_i)\delta_\infty\Bigr),
+\end{equation}
+a probability on the Riemann sphere, with zeros counted by multiplicity.
+
+\begin{theorem}\label{th:K}
+Let $f$ be analytic at zero, with unit representatives after the normalization.
+If the probabilities $\sigma_i$ converge weakly on the Riemann sphere, then there are a closed disk of positive radius about zero and one diagonal subsequence along which the capacity of $B_n(s)$ tends to zero.
+The same conclusion holds under each of the following weaker hypotheses, for a sequence of $N$ satisfying~\eqref{k:eq-large}.
+\begin{enumerate}
+\item For every dyadic rational $t\in[1,3]$ the probabilities $\sigma_{\lfloor tN\rfloor}$ converge weakly to one common limit.
+\item For every dyadic rational $t\in[1,3]$ they converge weakly to a rotation invariant limit $\sigma(t)$, possibly depending on $t$.
+\item For every dyadic rational $t\in[1,3]$ they converge weakly to a limit $\sigma(t)$, and the sums $\sum\|t\sigma(t)-s\sigma(s)\|$ over successive points of the uniform dyadic partitions of $[1,3]$ are bounded, where $\|\cdot\|$ is the total variation norm.
+\end{enumerate}
+The assertions also hold when $Q_i$ in~\eqref{k:eq-sigma} is replaced by the reduced denominator, with padding at infinity to degree $i$.
+By Lemma~\ref{le:reduced}(b) the subsequence may consist of entries with normalized full contact.
+\end{theorem}
+
+\begin{proof}
+By the normalization $f$ is analytic beyond the closed unit disk.
+If for every $C$ the inequality~\eqref{k:eq-large} holds for only finitely many $N$, then $|W_{i,i+1}|^{1/i}\to0$ and Theorem~\ref{th:F2} gives the full sequence.
+Under full weak convergence, every sequence of $N$ satisfying~\eqref{k:eq-large} satisfies hypothesis (1).
+So it suffices to treat a sequence of $N$ satisfying~\eqref{k:eq-large} and one of (1)--(3).
+Suppose that the conclusion fails.
+
+\emph{Step 1. Angular functions.}
+For $R>0$ and $u$ on the sphere let
+\[
+k_R(\theta,u)=\log\frac{|Re^{i\theta}-u|}{\max(R,|u|)},\qquad k_R(\theta,0)=k_R(\theta,\infty)=0,
+\]
+and $b_t(\theta)=t\int k_R(\theta,u)\,d\sigma(t)(u)$, with the dependence on $R$ implicit.
+By Jensen's formula $k_R(\cdot,u)$ has angular mean zero.
+For a root $u\ne0$ put $x=\min(R/|u|,|u|/R)$.
+Then $|Re^{i\theta}-u|/\max(R,|u|)\in[1-x,1+x]$, so
+\begin{equation}\label{k:eq-kernel}
+\sup_\theta|k_R(\theta,u)|\le-\log(1-x),\qquad\int_0^\infty\sup_\theta|k_R(\theta,u)|\,\frac{dR}R\le2\int_0^1\frac{-\log(1-x)}x\,dx=\frac{\pi^2}3 .
+\end{equation}
+For $|z|=R$ off the roots of $Q_i$, put $m_i=M_R\log|Q_i|$ and $b_{i,N}(\theta)=(\log|Q_i(Re^{i\theta})|-m_i)/N$.
+By Jensen's formula $b_{i,N}(\theta)=(i/N)\int k_R(\theta,u)\,d\sigma_i(u)$.
+
+\emph{Step 2. Uniform convergence of the angular functions.}
+We claim that after one further extraction of $N$, for almost every $R\in(0,1/4)$ and every dyadic $t$,
+\begin{equation}\label{k:eq-K3}
+\sup_\theta|b_{\lfloor tN\rfloor,N}(\theta)-b_t(\theta)|\longrightarrow0 .
+\end{equation}
+Truncate the kernel from below at $-m$, with $m\ge2$.
+On a compact interval of radii in $(0,1/4)$ the truncated kernels form a compact family of continuous functions of $u$ on the sphere, in the uniform norm.
+Weak convergence and $\lfloor tN\rfloor/N\to t$ therefore give uniform convergence of their integrals in $\theta$ and $R$.
+The discarded part vanishes for $|u|>1$, since then $|Re^{i\theta}-u|/|u|\ge3/4$.
+For $|u|\le1$ its angular supremum is at most $\log^+\bigl(e^{-m}/|R-|u||\bigr)$, whose integral over all $R$ is $2e^{-m}$.
+Hence the integral over the compact interval of radii of the left side of~\eqref{k:eq-K3} has upper limit at most $12e^{-m}$, for every $m$.
+This is convergence in $L^1(dR)$.
+For each fixed dyadic $t$, summability of the integrated tail upper bounds gives, for almost every $R$, uniform convergence in $\theta$ of the truncated integrals defining $b_t$, so $b_t$ is continuous in $\theta$ at these radii.
+Extracting for countably many intervals and all dyadic $t$, intersecting these sets of full measure, and omitting the countably many radii that meet roots, gives~\eqref{k:eq-K3}.
+
+\emph{Step 3. A comparison along a partition.}
+Fix $R$ satisfying~\eqref{k:eq-K3} and put $L=\log(1/R)$.
+We claim that
+\begin{equation}\label{k:eq-K4}
+\sup_{\mathcal T}\sum_{(s,t)\in\mathcal T}\max_\theta\bigl(b_s(\theta)-b_t(\theta)\bigr)\ge\tfrac12\bigl(L-C-3\log4\bigr),
+\end{equation}
+where $\mathcal T$ runs over the uniform dyadic partitions of $[1,3]$ and the sum is over successive points.
+Since the conclusion fails, Proposition~\ref{k:pr-I} gives $c>0$ such that every late reduced denominator at index $j$ has at least $cj$ zeros in $|z|\le R/32$.
+Choose a uniform dyadic partition so fine that for all large $N$ every successive pair $i=\lfloor sN\rfloor$, $j=\lfloor tN\rfloor$ has $h=j-i\le cN$.
+Then $Q_j$ has at least $h$ zeros in $|z|\le R/32$.
+Let $V$ be the monic product of $h$ of them and put $F=z^{2h}\tilde H_jQ_i$.
+By~\eqref{k:eq-WD}, $F+W_{ij}=\tilde H_iQ_j$ is divisible by $V$, and $\deg W_{ij}<h$.
+So $-W_{ij}$ is the remainder of $F$ modulo $V$.
+For $|z|=R$ this remainder equals
+\[
+\frac1{2\pi i}\int_{|\zeta|=R/4}\frac{F(\zeta)}{V(\zeta)}\,\frac{V(\zeta)-V(z)}{\zeta-z}\,d\zeta .
+\]
+Indeed the integral is a polynomial in $z$ of degree less than $h$.
+For $|z|<R/4$ Cauchy's formula shows that it equals $F(z)$ minus $V(z)$ times an analytic function, so it agrees with $F$ modulo $V$, with multiplicity.
+On the two circles $|V(z)/V(\zeta)|\le(33/7)^h$, $|\zeta-z|\ge3R/4$, and $|F(\zeta)|\le(R/4)^{2h}\|\tilde H_jQ_i\|_R$.
+Hence, using the maximum principle,
+\[
+\|W_{ij}\|_R\le\tfrac13\bigl(1+(33/7)^h\bigr)16^{-h}R^{2h}\|\tilde H_jQ_i\|_R\le R^{2h}\|\tilde H_jQ_i\|_R,
+\]
+and so $\|\tilde H_iQ_j\|_R\le2R^{2h}\|\tilde H_jQ_i\|_R$.
+This compares products of polynomials, and avoids splitting either norm into two factors.
+Let $\varrho=\max_{|z|=R}|Q_i/Q_j|$ and $s_i=\log\|\tilde H_iQ_i\|_R-2m_i$.
+Then $\|\tilde H_iQ_i\|_R\le\varrho\|\tilde H_iQ_j\|_R\le2R^{2h}\varrho^2\|\tilde H_jQ_j\|_R$.
+Since $\log\varrho=N\max_\theta(b_{i,N}-b_{j,N})+m_i-m_j$, taking logarithms gives
+\begin{equation}\label{k:eq-K5}
+s_i-s_j+2hL\le2N\max_\theta\bigl(b_{i,N}(\theta)-b_{j,N}(\theta)\bigr)+\log2 .
+\end{equation}
+At the first endpoint $\log\|\tilde H_NQ_N\|_R\ge M_R\log|\tilde H_NQ_N|\ge\log|\tilde H_N(0)|+m_N$, so $s_N\ge\log|\tilde H_N(0)|-m_N\ge-CN$, using $m_N\le0$ and $|\tilde H_N(0)|\ge|W_{N,N+1}|$.
+At the last endpoint $\log\|Q_{3N}\|_R\le m_{3N}+3N\log2$ by Jensen's formula and $|z-u|\le2\max(R,|u|)$, and $m_{3N}\ge3N\log(R/2)$ by Lemma~\ref{k:le-poly}(3).
+So $s_{3N}\le3N\log(4/R)+O_f(\log N)$.
+Summing~\eqref{k:eq-K5} over the partition, with $\sum h=2N$,
+\begin{equation}\label{k:eq-Ksum}
+N(L-C-3\log4)-p\log2-O_f(\log N)\le2N\sum_{i\to j}\max_\theta(b_{i,N}-b_{j,N}),
+\end{equation}
+where $p$ is the number of steps.
+Dividing by $2N$ and letting $N\to\infty$ along the extracted sequence, \eqref{k:eq-K3} gives~\eqref{k:eq-K4}.
+
+\emph{Step 4. Contradiction.}
+Each term in~\eqref{k:eq-K4} is nonnegative, since $b_s-b_t$ has angular mean zero.
+Under (2) every $b_t$ is constant in $\theta$ with mean zero, hence zero, and~\eqref{k:eq-K4} fails for small $R$.
+Under (1), with common limit $\sigma$, we have $b_t=tb_1$ and the left side of~\eqref{k:eq-K4} is $2\max_\theta(-b_1)$.
+By~\eqref{k:eq-kernel} and Tonelli's theorem, $\int_0^{1/4}\max_\theta|b_1|\,dR/R\le\pi^2/3$.
+The right side of~\eqref{k:eq-K4} has divergent integral against $dR/R$ near zero, a contradiction.
+Under (3), $b_s-b_t=\int k_R\,d(s\sigma(s)-t\sigma(t))$, so $\max_\theta(b_s-b_t)\le\int\sup_\theta|k_R(\theta,u)|\,d|s\sigma(s)-t\sigma(t)|(u)$.
+By~\eqref{k:eq-kernel} the integral against $dR/R$ of the sum over a uniform partition is at most $\pi^2/3$ times the bound on the variation sums.
+The sums increase under refinement, by $\max(\alpha+\beta)\le\max\alpha+\max\beta$.
+Monotone convergence bounds the integral of the left side of~\eqref{k:eq-K4}, again a contradiction.
+
+\emph{Step 5. Reduced denominators.}
+Let $\tilde Q_i$ be the reduced denominator and $h_i$ the reduced degree.
+By Lemma~\ref{le:reduced}(b), $(z^{i-h_i}\tilde P_i,z^{i-h_i}\tilde Q_i)$, rescaled to unit norm, are unit representatives.
+Their padded zero measures differ from those of the reduced denominators only by moving mass between $0$ and $\infty$.
+Both points contribute zero to $k_R$, so Steps 1--4 apply verbatim.
+It remains to see that~\eqref{k:eq-large} for one choice of representatives implies it for this choice, at the same $N$.
+Write two representatives at $N$ and $N+1$ as $g_N(\tilde P_N,\tilde Q_N)$ and $g_{N+1}(\tilde P_{N+1},\tilde Q_{N+1})$.
+Their cross polynomial times $z^{2N+1}$ is $g_Ng_{N+1}(\tilde P_{N+1}\tilde Q_N-\tilde P_N\tilde Q_{N+1})$, a nonzero constant times $z^{2N+1}$.
+So $g_N$ and $g_{N+1}$ are constant multiples of powers $z^{e_N}$ and $z^{e_{N+1}}$.
+Comparing degrees, $2N+1\le e_N+e_{N+1}+h_N+h_{N+1}$ with $e_N\le N-h_N$ and $e_{N+1}\le N+1-h_{N+1}$, so both are equalities.
+Hence the two choices agree up to unimodular scalars at $N$ and $N+1$, and $|W_{N,N+1}|$ is the same.
+\end{proof}
+
+When the radius may vary, the comparison~\eqref{k:eq-K5} gives a bound with no hypothesis at all.
+
+\begin{theorem}\label{th:K1}
+Let $f$ be analytic on a neighborhood of the closed unit disk, with unit representatives, and suppose that~\eqref{k:eq-large} holds for infinitely many $N$.
+Fix $X\ge8(C+12)$.
+For every sufficiently large such $N$ there is an index $i\in[N,3N]$ such that $[i/i]_f$ has at most $2304N/X^2$ poles in $|z|\le e^{-X}$, counted with multiplicity, and
+\begin{equation}\label{k:eq-K6}
+\operatorname{cap}\bigl\{|z|\le e^{-X}/2:\ |[i/i]_f(z)-f(z)|\ge e^{-i}\bigr\}\le\exp(-X^3/100000).
+\end{equation}
+Consequently, for every germ analytic at zero, after the normalization, \eqref{k:eq-K6} holds for infinitely many $i$, for each sufficiently large fixed $X$.
+\end{theorem}
+
+The bound in~\eqref{k:eq-K6} becomes small only by shrinking the disk.
+It does not give a single disk on which the capacity tends to zero.
+
+\begin{proof}
+Let $m$ be the minimum over $i\in[N,3N]$ of the number of poles of $[i/i]_f$ in $|z|\le e^{-X}$.
+If $m=0$ the pole bound is trivial.
+Let $m>0$, so that $m\le N$.
+Partition the integers from $N$ to $3N$ into $p=\lceil2N/m\rceil\le3N/m$ steps of length $m$, the last possibly shorter, so that $p\le2N$.
+Let $X/2\le L\le3X/4$ and $R=e^{-L}$.
+Then $e^{-X}\le e^{-X/4}R\le R/32$.
+Every homogeneous $Q_j$ contains the reduced poles, so it has at least $m\ge h$ zeros in $|z|\le R/32$ for every step of length $h$.
+The derivation of~\eqref{k:eq-K5} and~\eqref{k:eq-Ksum} uses no limiting measure.
+So~\eqref{k:eq-Ksum} holds for this partition, for every such $R$ outside the finitely many radii of roots.
+Its left side is at least $N(X/2-C-8\log2-o(1))\ge NX/4$ for large $N$, uniformly in $L$, since $X/4>C+8\log2$.
+Integrating over $L\in[X/2,3X/4]$ gives
+\[
+\frac{X^2}{32}\le\sum_{i\to j}\int\max_\theta(b_{i,N}-b_{j,N})\,dL\le\sum_{i\to j}\int_0^\infty\bigl(\sup_\theta|b_{i,N}|+\sup_\theta|b_{j,N}|\bigr)\,dL .
+\]
+By~\eqref{k:eq-kernel}, with $dL=dR/R$ and at most $i\le3N$ roots, each integral of $\sup_\theta|b_{i,N}|$ is at most $(i/N)\pi^2/3\le\pi^2<12$.
+So $X^2/32\le24p\le72N/m$, that is, $m\le2304N/X^2$.
+
+Take $i$ attaining the minimum and let $s=e^{-X}/2$.
+Apply~\eqref{k:eq-I} with this $s$, so $2s=e^{-X}$ and $V$ is the monic product over the $m$ poles in $|z|\le e^{-X}$.
+Since $(1+e^{-X})^2\le2$ we have $s(1+2s)^2\le e^{-X}$.
+As $X/2-1>0$, the set in~\eqref{k:eq-K6} lies in $\{|V|\le e^{-iX/2}\}$ for large $N$, poles of $[i/i]_f$ included.
+If $m=0$ this set is empty.
+Otherwise suppose its capacity exceeds $b=\exp(-X^3/100000)$.
+Take a compact subset $E$ of capacity greater than $b$, and its equilibrium measure $\mu$.
+For the kernel $\log(2/|z-w|)$ the energy is $I_0=\log(2/\operatorname{cap}E)<\log(2/b)$.
+As in the proof of Lemma~\ref{le:cap}(c), the normalized restriction $\nu$ of $\mu$ to $\{p\le2I_0\}$ satisfies $\int\log(1/|z-u|)\,d\nu\le4I_0$ for every $u\in\C$.
+Hence $\sup_E|V|\ge\exp(-4mI_0)$, and
+\[
+\frac{NX}2\le\frac{iX}2\le4m\log\frac2b\le\frac{9216N}{X^2}\Bigl(\log2+\frac{X^3}{100000}\Bigr).
+\]
+Since $X\ge104$, the right side is less than $NX(9216\log2/104^3+0.0922)<NX/2$.
+This contradiction proves~\eqref{k:eq-K6}.
+
+For the last assertion, if~\eqref{k:eq-large} holds infinitely often for some $C$, take $X\ge8(C+12)$.
+Otherwise $|W_{i,i+1}|^{1/i}\to0$, and Theorem~\ref{th:F2} gives a disk $|z|\le s$ on which the capacity of $B_n(s)$ tends to zero.
+For $e^{-X}/2\le s$ the set in~\eqref{k:eq-K6} is contained in $B_i(s)$, so~\eqref{k:eq-K6} holds for all large $i$.
+\end{proof}
+
+Lubinsky proved in~\cite[Theorem 1.1]{Lubinsky95} that for every $0<\delta<1$ there are infinitely many indices with at most $\delta n$ poles in $|z|<\exp(-19/\delta)$.
+His Theorem~1.3 and its proof bound the capacity of the exceptional set on a disk whose radius is chosen in terms of the desired bound, using the inner factor of the denominator.
+Combining the inverse linear pole fraction in $\log(1/\text{radius})$ with that estimate yields a bound of the form $\exp(-cX^2)$.
+Theorem~\ref{th:K1} gives an inverse square pole fraction and a cubic exponent, at an index in every late window of~\eqref{k:eq-large}.
+Neither result gives a limit zero on one fixed disk.
+
+\subsection{Which forms of the subsequence question are decided}\label{su:capwhich}
+
+The question of Baker, Gammel and Wills has many weaker forms.
+They differ in the domain, in the mode of convergence and in whether the subsequence may depend on the point.
+The table records what this paper proves for functions meromorphic in $\DD$ and regular at zero, unless another class is named.
+Each open form is stated in full, with its source and the partial results, once, in Section~\ref{se:open}, and the table points to it.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{6.6cm}p{7.4cm}}
+Form of the question&Status\\\hline
+One subsequence in area on all compact subsets of $\DD$&False, by Theorem~\ref{th:C}.\\
+One subsequence in capacity on all compact subsets of $\DD$&False, by Theorem~\ref{th:C}, since area bounded below gives capacity bounded below.\\
+One subsequence converging pointwise at all regular points, or almost everywhere in $\DD$&False, by Theorem~\ref{th:C} and dominated convergence. Two fixed subsequences suffice for the unperturbed example of Theorem~\ref{th:C} (Theorem~\ref{th:H}).\\
+One subsequence in planar measure on one disk about zero&True, by Theorem~\ref{th:F}. This proves Lubinsky's Conjecture 3.10, which asks for measure or capacity.\\
+One subsequence in capacity on one disk about zero&Open in general, Problem~\ref{op:capdisk} of Section~\ref{se:open}.\\
+Small capacity of the exceptional set on varying disks about zero&True: for each large $X$, infinitely many indices satisfy~\eqref{k:eq-K6} (Theorem~\ref{th:K1}).\\
+One subsequence converging uniformly on a neighborhood of zero&Open, Problem~\ref{op:unif}.\\
+At each regular point, a neighborhood and a subsequence converging there in measure, in capacity or uniformly&Open in general, Problem~\ref{op:regular}.\\
+At each regular point, a subsequence converging at that point&True for $|z|<e^{-100}$, by Theorem~\ref{th:G}. Open throughout $\DD$, Problem~\ref{op:pointwise}.\\
+A finite list of fixed subsequences that converge pointwise at every regular point&Open in general, Problem~\ref{op:finite}. Two suffice for the unperturbed example of Theorem~\ref{th:C} (Theorem~\ref{th:H}).\\
+Functions meromorphic in $\C$: one sequence of consecutive pairs whose smaller error tends to zero locally uniformly&True, by Theorem~\ref{th:G1}, in the chordal error, with absolute error on compact sets of regular points.\\
+Functions meromorphic in $\C$ or entire: one locally uniformly convergent subsequence&Open, Problem~\ref{op:entire}.\\
+A residual set of functions: one subsequence converging locally uniformly in the chordal metric&True, by Theorem~\ref{th:cat}.
+\end{tabular}
+\end{center}
+The conjecture named in the table is Conjecture~3.10 of~\cite{Lubinsky18}.

@@ -1,0 +1,162 @@
+\section{The local renormalization problem}\label{se:setup}
+
+This section fixes notation, collects the standard facts on Tate algebras and roots of unity that the proofs use, and defines the renormalization operator and the normalized class.
+
+\subsection{Valuations, Gauss norms and reduction}\label{su:gauss}
+
+Fix a prime \(p\) and the completion \(\Cp\) of an algebraic closure of \(\Qp\).
+The valuation \(v\) is normalized by \(v(p)=1\) and \(|x|=p^{-v(x)}\).
+We write \(\mathbf m\) for the maximal ideal of the valuation ring \(\mathcal O_{\Cp}\) and \(\overline{\mathbb F}_p\) for its residue field.
+For a closed subfield \(L\subset\Cp\) we write \(\mathcal O_L\) for its valuation ring.
+
+The Tate algebra \(L\langle t\rangle\) consists of the power series \(F=\sum_{n\ge0}F_nt^n\) with \(F_n\in L\) and \(F_n\to0\).
+These are the analytic functions on the closed unit disc.
+The Gauss norm \(\|F\|=\max_n|F_n|\) is multiplicative, \(\|FG\|=\|F\|\,\|G\|\) \cite[Ch.~VI]{Robert}.
+For a radius \(r>0\) we write \(\|F\|_r=\sup_n|F_n|r^n\) when this is finite.
+Unless a radius is named, norms are Gauss norms on the closed unit disc.
+A series is \emph{integral} if \(\|F\|\le1\).
+If \(F\ne0\), choose \(c\in\Cp\) with \(|c|=\|F\|\).
+The reduction of \(F/c\) modulo \(\mathbf m\) is a nonzero polynomial in \(\overline{\mathbb F}_p[t]\).
+It is determined up to a nonzero scalar.
+We call it the \emph{normalized reduction} of \(F\) and its degree the \emph{reduced degree}.
+The same definitions apply on a closed disc of radius \(r\in|\Cp^\times|\) after the substitution \(t\mapsto ct\) with \(|c|=r\).
+
+The following facts are elementary and are used throughout.
+
+\begin{lemma}\label{le:compose}
+Let \(F,V\in\Cp\langle t\rangle\) with \(\|V\|\le1\).
+\begin{enumerate}
+\item The composite \(F\circ V\) lies in \(\Cp\langle t\rangle\) and \(\|F\circ V\|\le\|F\|\).
+\item If \(\|V\|=1\) and \(V\) has nonconstant reduction \(\overline V\), then \(\|F\circ V\|=\|F\|\).
+The normalized reduction of \(F\circ V\) is that of \(F\) composed with \(\overline V\), and its degree is the product of the two reduced degrees.
+\item For \(|c|\le1\) the Taylor coefficients \(F^{[m]}(c)=\sum_n\binom nm F_nc^{n-m}\) satisfy \(|F^{[m]}(c)|\le\|F\|\), and \(F(c+s)=\sum_mF^{[m]}(c)s^m\) on the closed unit disc in \(s\).
+In particular \(\|F(t)-F(t')\|\le\|F\|\,\|t-t'\|\) for \(t'\in\Cp\langle t\rangle\) integral, and \(|F(z)-F(w)|\le\|F\|\,|z-w|\) for \(|z|,|w|\le1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the powers \(V^n\) are integral, so \(\sum F_nV^n\) converges in the Gauss norm and is bounded by \(\|F\|\).
+For (2), divide \(F\) by a scalar of norm \(\|F\|\).
+Reduction modulo \(\mathbf m\) is a ring homomorphism from the integral series to \(\overline{\mathbb F}_p[t]\), continuous for the Gauss norm, so it commutes with the convergent composition.
+A nonzero polynomial composed with a nonconstant polynomial is nonzero, and degrees multiply.
+For (3), the binomial coefficients are integers and \(F_n\to0\).
+The difference estimate follows from \(t^n-t'^n=(t-t')\sum_{i<n}t^it'^{n-1-i}\).
+\end{proof}
+
+\begin{lemma}\label{le:units}
+Let \(F\in\Cp\langle t\rangle\).
+If \(|F_0|>|F_n|\) for all \(n\ge1\), then \(F\) is a unit of \(\Cp\langle t\rangle\), so it has no zero on the closed unit disc, and \(\|F^{-1}\|=|F_0|^{-1}\).
+Conversely, if \(F\ne0\) and the constant term does not strictly dominate, then \(F\) has a zero on the closed unit disc.
+More precisely the number of zeros of \(F\) on the closed unit disc, counted with multiplicity, equals the largest index \(n\) with \(|F_n|=\|F\|\).
+\end{lemma}
+
+\begin{proof}
+If the constant term strictly dominates, write \(F=F_0(1+h)\) with \(\|h\|<1\) and invert by the geometric series.
+The count of zeros is the Weierstrass preparation theorem for \(\Cp\langle t\rangle\) \cite[Ch.~VI, \S2]{Robert}.
+If the constant term does not strictly dominate, that index is positive.
+\end{proof}
+
+Zeros of entire series, and of series on discs of other radii, are counted by the Newton polygon \cite[Ch.~VI, \S\S1.6, 2.1--2.3]{Robert}.
+For a series \(P(z)=\sum c_iz^i\), entire or convergent on a closed disc, the number of zeros with valuation \(\nu\), counted with multiplicity, equals the horizontal length of the segment of slope \(-\nu\) of the lower convex hull of the points \((i,v(c_i))\).
+On a closed disc of radius \(r\) this count applies to the nonzero zeros lying in the disc, that is, to \(\nu\ge-\log_pr\).
+The zero at the origin is counted by its order of vanishing.
+
+\subsection{Roots of unity and the cyclotomic field}\label{su:roots}
+
+For \(j\ge1\) put
+\[
+ h_j=\frac1{p^{j-1}(p-1)},\qquad \rho_j=p^{-h_j},\qquad h=h_1=\frac1{p-1},\qquad N=p-1 .
+\]
+If \(\xi\) is a root of unity of exact order \(p^j\) then \(|\xi-1|=\rho_j\).
+Indeed \(\xi-1\) is a root of the Eisenstein polynomial \(\Phi_{p^j}(1+X)\) of degree \(\varphi(p^j)\) and constant term \(p\).
+If the order of \(\xi\) is not a power of \(p\), then \(|\xi-1|=1\), since then \(\xi\) reduces to a nontrivial root of unity in \(\overline{\mathbb F}_p\).
+Consequently, for \(d\ge2\) with \(e=v(d)\), every \(d\)-th root of unity \(\xi\ne1\) at distance less than one from \(1\) has order \(p^i\) with \(1\le i\le e\).
+Since \(Z^d-1=\prod_{\xi^d=1}(Z-\xi)\), we obtain for every \(z\) with \(|z|\le1\)
+\begin{equation}\label{eq:rootproduct}
+ |z^d-1|=\prod_{\xi^d=1}|z-\xi|.
+\end{equation}
+We use \eqref{eq:rootproduct} together with the separations \(|\xi-\xi'|=|1-\xi'/\xi|\).
+
+Choose \(\theta\in\Cp\) with \(\theta^{p-1}=-p\) if \(p\) is odd, and \(\theta=2\) if \(p=2\).
+Put \(K=\Qp(\theta)\).
+
+\begin{lemma}\label{le:cyclo}
+Let \(\zeta\) be a primitive \(p\)-th root of unity.
+Then \(K=\Qp(\zeta)\).
+The extension \(K/\Qp\) is Galois, totally and tamely ramified of degree \(N=p-1\), with residue field \(\mathbb F_p\) and uniformizer \(\theta\).
+Its Galois group consists of the automorphisms \(\sigma_j\), \(j\in\mathbb F_p^\times\), with \(\sigma_j(\zeta)=\zeta^j\), and \(\sigma_j(\theta)=\omega(j)\theta\), where \(\omega(j)\in\Zp\) is the Teichm\"uller lift of \(j\).
+\end{lemma}
+
+\begin{proof}
+For \(p=2\) all assertions are trivial.
+Let \(p\) be odd and \(\varpi=\zeta-1\).
+The polynomial \(((1+X)^p-1)/X=p+\binom p2X+\cdots+X^{p-1}\) vanishes at \(\varpi\).
+Hence \(\varpi^{p-1}=-p\,w\) with \(w\equiv1\) modulo \(\varpi\).
+Since \(p-1\) is prime to \(p\), Hensel's lemma gives \(w=w_1^{p-1}\) with \(w_1\in\Qp(\zeta)\) and \(w_1\equiv1\).
+Then \(\theta'=\varpi/w_1\) satisfies \(\theta'^{p-1}=-p\).
+The roots of \(X^{p-1}=-p\) are \(\omega\theta'\) with \(\omega\in\mu_{p-1}\subset\Zp\), so \(\theta\in\Qp(\zeta)\).
+The polynomial \(X^{p-1}+p\) is Eisenstein, so \([K:\Qp]=p-1=[\Qp(\zeta):\Qp]\) and the fields agree.
+All roots of \(X^{p-1}+p\) lie in \(K\), so \(K/\Qp\) is Galois.
+An automorphism sends \(\theta\) to \(\omega\theta\) for some \(\omega\in\mu_{p-1}\).
+Since \(\theta\equiv\varpi=\zeta-1\) modulo \(\varpi^2\) for the choice \(\theta=\theta'\), and \((\zeta^j-1)/(\zeta-1)\equiv j\) modulo \(\varpi\), the automorphism \(\sigma_j\) multiplies \(\theta'\) by a root of unity with residue \(j\), namely \(\omega(j)\).
+The same holds for every root \(\omega\theta'\), since \(\sigma_j\) fixes \(\omega\).
+\end{proof}
+
+We use the following estimates for the logarithm and the exponential.
+The series \(\log(1+y)\) converges for \(v(y)>0\), and \(\log\) and \(\exp\) are mutually inverse isometries between \(\{v(y)>h\}\) and \(\{v(y)>h\}\) with \(v(\log(1+y))=v(y)\) there.
+This follows from \(v(n)\le(n-1)h\) and \(v(n!)\le(n-1)h\), with equality in the first only for \(n=1\) and \(n=p\).
+The binomial coefficients satisfy
+\begin{equation}\label{eq:binom}
+ \binom dj=\frac dj\binom{d-1}{j-1},\qquad v\binom dj\ge e-v(j)\ge e-(j-1)h .
+\end{equation}
+Equality \(v(j)=(j-1)h\) holds exactly for \(j=1\) and \(j=p\).
+If \(p\mid d\), then \(\binom{d-1}{p-1}\equiv1\) modulo \(p\) by Lucas's theorem, since \(d-1\equiv p-1\) modulo \(p\).
+
+\subsection{Renormalization and the normalized class}\label{su:normalized}
+
+Fix an integer \(d\ge2\) and put \(e=v(d)\).
+A \emph{profile} is an element \(F\in1+t\Cp\langle t\rangle\).
+Put \(A=A(F)=-F(1)\).
+When \(A\ne0\) and \(\|F(A^dt)\|\le1\) the composite below is defined by Lemma~\ref{le:compose}, and we set
+\begin{equation}\label{eq:R}
+ R(F)(t)=-A^{-1}F\big(F(A^dt)^d\big).
+\end{equation}
+Then \(R(F)(0)=1\).
+A \emph{fixed profile} is a profile \(f\) with \(a=-f(1)\ne0\), \(f'(0)\ne0\), \(\|f(a^dt)\|\le1\) and \(R(f)=f\), that is,
+\begin{equation}\label{eq:fixed}
+ f(0)=1,\qquad f(1)=-a,\qquad f\big(f(a^dt)^d\big)=-a\,f(t).
+\end{equation}
+For a fixed profile we use throughout
+\begin{equation}\label{eq:notation}
+\begin{gathered}
+ q=-a,\quad x=a^d,\quad b_*=a^{d-1},\quad U(t)=f(xt),\quad S=U^d,\\
+ C=-\frac1{f'(0)},\quad G=Cf,\quad u=-G'(1),\quad \tau=aC,\quad k=v(a).
+\end{gathered}
+\end{equation}
+Then \(G(0)=C\), \(G'(0)=-1\), \(G(1)=-aC\) and \(G(S)=-aG\).
+
+\begin{definition}\label{de:normalized}
+A fixed profile is \emph{normalized} if \(\|G\|\le1\) and \(|u|=1\).
+\end{definition}
+
+The two conditions concern the derivative normalization \(G\) only.
+Section~\ref{se:outside} shows that they are not automatic: there are fixed profiles that are not normalized.
+The class has two intrinsic descriptions.
+First, a fixed profile is normalized if and only if \(\|S-1\|\le|a|\) (Theorem~\ref{th:test}, with \(\sigma=(-1)^d\) and \(q=-a\)).
+This is a condition on the inner map alone.
+Second, a normalized fixed profile has \(G\equiv t^p-t\) modulo the uniformizer \(\theta\) of \(K\) (Remark~\ref{re:Gmodtheta}).
+Within the family of Theorem~\ref{th:strict}, labeled by roots of unity of order \(p^j\), the normalized profiles are exactly those of level \(j=1\).
+
+For even \(d\) put \(g(z)=f(z^d)\).
+Then \(q^d=a^d\) and \eqref{eq:fixed} reads
+\begin{equation}\label{eq:spatial}
+ g(0)=1,\qquad g(1)=q,\qquad g(g(qz))=q\,g(z),
+\end{equation}
+which is the Cvitanovi\'c--Feigenbaum equation for a map with a critical point of order \(d\) at zero.
+For odd \(d\) one has \(q^d=-a^d\), and \eqref{eq:fixed} is not the literal equation \eqref{eq:spatial} for \(f(z^d)\).
+Section~\ref{se:cascade} explains what \eqref{eq:fixed} means dynamically for odd \(d\).
+The operator \(R\) itself, its fixed points and its derivative are the same for all \(d\).
+Section~\ref{se:outside} treats the literal equation with an arbitrary fixed sign.
+
+Galois conjugation acts on everything above.
+If \(\sigma\) is a continuous automorphism of \(\Cp\) and \(f\) is a fixed profile, then the coefficientwise conjugate \(f^\sigma\) is a fixed profile with scale \(\sigma(a)\), and it is normalized if \(f\) is.

@@ -1,0 +1,237 @@
+\section{Hyperbolicity and the two expanding directions}\label{se:spectrum}
+
+From now on \(p\mid d\) and \(f\) is a branch.
+This section shows that the derivative of \(R\) at \(f\) has exactly two expanding eigenvalues, computes their valuations from two coefficients of the Fredholm determinant, and determines their first corrections.
+
+\subsection{The derivative and analytic estimates}\label{su:derivative}
+
+The tangent space to the affine space of profiles is \(\mathcal H=t\Cp\langle t\rangle\), with the orthonormal basis \(t,t^2,\ldots\).
+Write \(\eta H=H(1)\).
+On \(\mathcal H\) we also use the norm
+\[
+ \|H\|_*=\max\big(|\eta H|,\ |d|\,\|H\|\big),
+\]
+which is equivalent to the Gauss norm.
+Recall \(x=a^d\), \(b_*=a^{d-1}\), \(\tau=aC=dxu\), and \(|C|=|d||b_*|\).
+Below, \(O(y)\) denotes a quantity of norm at most \(|y|\), also for operators.
+
+\begin{lemma}\label{le:analytic}
+Let \(0<r\le|a||x|\) and \(H\in\mathcal H\) with \(\|H\|_*\le r\).
+Then \(F=f+H\) satisfies \(|A(F)/a-1|\le r/|a|\) and \(\|F(A^dt)\|\le1\), so \(R(F)\) is defined.
+Moreover \(R(f+H)=f+LH+\mathcal N(H)\), where \(L\) is a bounded operator on \(\mathcal H\) and
+\[
+ \|\mathcal N(H)\|\le\frac{r^2}{|d||x||a|},\qquad
+ \|\mathcal N(H_1)-\mathcal N(H_2)\|\le\frac{r}{|d||x||a|}\,\|H_1-H_2\|_*
+\]
+for \(\|H\|_*,\|H_1\|_*,\|H_2\|_*\le r\).
+The map \(H\mapsto R(f+H)\) is analytic on this ball, and the same estimates hold for families of \(H\) depending analytically on parameters in a Tate algebra.
+\end{lemma}
+
+\begin{proof}
+Put \(\mu=A/a-1=-\eta H/a\), so \(|\mu|\le r/|a|\le|x|<\rho_1\).
+The inner series is \(F(A^dt)=U+\Delta\) with
+\[
+ \Delta=\sum_{n\ge1}f_nx^nt^n\big((1+\mu)^{dn}-1\big)+\sum_{n\ge1}H_nx^n(1+\mu)^{dn}t^n .
+\]
+We have \(|f_nx^n|\le|x|^n/|C|\le|x/C|=|\theta|\) for \(n\ge1\), and \(|(1+\mu)^N-1|\le|N||\mu|\) for \(|\mu|<\rho_1\) by \eqref{eq:binom}.
+So the first sum has norm at most \(|d||\theta|r/|a|\).
+The second has norm at most \(\|H\||x|\le r|x|/|d|\), which is smaller.
+Hence \(\Delta_0:=\|\Delta\|\le|d||\theta|r/|a|<\rho_1\), and \(F(A^dt)\) is integral.
+Then \(S_F=F(A^dt)^d\) satisfies \(\|S_F-S\|\le|d|\Delta_0\) and \(S_F-S-dU^{d-1}\Delta=O(|d|\Delta_0^2/\rho_1)\).
+The nonlinear part of \(\Delta\) in \(H\) has norm at most \(\max(|d||\theta|(r/|a|)^2/\rho_1,\ r^2|x|/|a|)\le|d|(r/|a|)^2\), using \(|\theta|=\rho_1\).
+Now
+\[
+ R(F)=-a^{-1}(1+\mu)^{-1}\big(f(S_F)+H(S_F)\big),\qquad f(S)=-af .
+\]
+Expand \(f(S_F)=f(S)+f'(S)(S_F-S)+O(\|f\|\,\|S_F-S\|^2)\), \(H(S_F)=H(S)+O(\|H\|\,\|S_F-S\|)\) and \((1+\mu)^{-1}=1-\mu+O(\mu^2)\), with \(\|f\|\le1/|C|\) and \(\|H\|\le r/|d|\).
+The terms of degree at least two in \(H\) are then bounded as follows, with \(B=r^2/(|a|^2|C|)=r^2/(|d||x||a|)\):
+\(\mu^2f\) has norm at most \(B\);
+\(\mu a^{-1}(f'(S)(S_F-S)+H(S))\) has norm at most \(\max(|d|^2|\theta|/|a|,\ |C|/|d|)\,B\le B\);
+\(a^{-1}f'(S)\) times the nonlinear part of \(S_F-S\) has norm at most \((|d|^2/|a|)B\le B\);
+and the remainders \(a^{-1}O(\|f\|\|S_F-S\|^2)\) and \(a^{-1}O(\|H\|\|S_F-S\|)\) are at most \(B\).
+Here we used \(e\ge1\ge h\), so \(|d|^2\le|a|\).
+This proves the bound on \(\mathcal N\).
+Every term above is a convergent sum of products of factors, each of which is linear in \(H\) or independent of \(H\).
+Replacing one factor at a time by a difference gives the Lipschitz bound, and the same sums define \(R\) analytically, also over a Tate algebra of parameters.
+\end{proof}
+
+We identify \(L=DR_f\).
+Differentiating \(G(S)=-aG\) gives \(G'(S)\,dU^{d-1}\,U'=-aG'\) with \(U'(t)=xG'(xt)/C\), hence
+\begin{equation}\label{eq:Gprimeid}
+ G'(S)\,U^{d-1}\,G'(xt)=-u\,G'(t),
+\end{equation}
+by Lemma~\ref{le:derivative}.
+The series \(G'(xt)=-1+O(x)\) is a unit of \(\Cp\langle t\rangle\).
+
+\begin{proposition}\label{pr:L}
+The derivative is \(L=M+\tau^{-1}W\eta\), where
+\[
+ W=G-C-dtG',\qquad MH=-\frac{H(S)-H(1)}a+\frac{G'(t)}{G'(xt)}\,\frac{H(xt)}x .
+\]
+The operator \(M\) is the norm-convergent sum of the rank-one operators
+\[
+ A_mH=(-1)^{m+1}a^{m-1}H^{[m]}(1)\,Q^m\ (m\ge1),\qquad B_iH=H_i\,x^{i-1}t^i\,\frac{G'(t)}{G'(xt)}\ (i\ge1),
+\]
+with \(\|A_m\|\le|a|^{m-1}\) and \(\|B_i\|\le|x|^{i-1}\).
+In particular \(\|M\|\le1\), \(\|W\|\le1\), and \(L\) is completely continuous.
+Moreover \(\eta W=du-(1+a)C\).
+\end{proposition}
+
+\begin{proof}
+Vary \(F=f+H\) to first order.
+Then \(\delta A=-\eta H\), the inner series changes by \(H(xt)+f'(xt)\,dx\,t\,\delta A/a\), and \(S\) changes by \(dU^{d-1}\) times this.
+The outer value changes by \(H(S)+f'(S)\,\delta S\), and the prefactor \(-A^{-1}\) changes by \(\delta A/a^2\), which multiplies \(f(S)=-af\).
+Collecting terms and rewriting with \eqref{eq:Gprimeid} and \(\tau=dxu\):
+the term \((\eta H/a)f\) equals \(\tau^{-1}G\,\eta H\);
+the term \(-a^{-1}H(S)\) equals \(-(H(S)-H(1))/a-\tau^{-1}C\,\eta H\);
+the term \(-a^{-1}f'(S)dU^{d-1}H(xt)\) equals \((G'(t)/G'(xt))H(xt)/x\);
+and the term containing \(\delta A\) inside the inner series equals \(-\tau^{-1}d\,tG'(t)\,\eta H\).
+This gives the formula.
+For the expansion of \(M\), write \(S-1=-aQ\) with \(Q\) integral and use the Taylor expansion of \(H\) at \(1\), with \(|H^{[m]}(1)|\le\|H\|\).
+The second part is \(\sum_iH_ix^{i-1}t^i\) times the integral unit \(G'(t)/G'(xt)\).
+Finally \(\eta W=G(1)-C-dG'(1)=-aC-C+du\).
+\end{proof}
+
+\subsection{The Fredholm determinant}\label{su:fredholm}
+
+Serre's theory of completely continuous operators on \(p\)-adic Banach spaces \cite{Serre62} applies to \(L\).
+The Fredholm determinant \(P(z)=\det(1-zL)=\sum_{i\ge0}c_iz^i\) is an entire function of \(z\) \cite[Prop.~7]{Serre62}, it depends continuously on \(L\) \cite[Prop.~7(c)]{Serre62}, and it is multiplicative \cite[Prop.~7, Cor.~1]{Serre62}.
+We compute its coefficients from the rank-one expansion of Proposition~\ref{pr:L}.
+
+\begin{lemma}\label{le:rankone}
+Let \(L=\sum_\nu w_\nu\otimes\varphi_\nu\) be a sum over a countable index set, with \(\|w_\nu\|\,\|\varphi_\nu\|\to0\).
+Then
+\[
+ c_i=(-1)^i\sum_{\nu_1<\cdots<\nu_i}\det\big(\varphi_{\nu_a}(w_{\nu_b})\big)_{a,b=1}^i ,
+\]
+and each term has norm at most \(\prod_a\|w_{\nu_a}\|\,\|\varphi_{\nu_a}\|\).
+\end{lemma}
+
+\begin{proof}
+For finitely many terms this is the classical expansion of \(\det(1-z\sum w_\nu\otimes\varphi_\nu)\), computed on the finite-dimensional span of the \(w_\nu\).
+The bound on each term follows from the expansion of the determinant over permutations and the ultrametric inequality.
+For the general case, apply the finite case to the partial sums, which converge to \(L\) in operator norm, and use the continuity of the coefficients \cite[Prop.~7(c)]{Serre62} and the convergence of the right side.
+\end{proof}
+
+\begin{proposition}\label{pr:fredholm}
+The coefficients of \(\tau P(z)\) are integral, and
+\[
+ \tau P(z)\equiv z^2\pmod\theta .
+\]
+Moreover \(v(\tau)=e+dk\), \(v(\tau c_1)=e\), and \(v(\tau c_i)\ge(i-3)k\) for \(i\ge4\).
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{le:rankone} to the terms \(A_m\), \(B_i\) and the term \(W\otimes\eta/\tau\).
+Only \(A_1\) and \(B_1\) have norm one, and all other terms have norm at most \(|a|\).
+So an \(i\)-element subset not containing the \(W\) term contributes at most \(|\tau|\,|a|^{\max(i-2,0)}\) to \(\tau c_i\), as at most two of its factors have norm one.
+A subset containing it contributes at most the product of the norms of the other \(i-1\) terms.
+So every term of \(\tau c_i\) is integral, and for \(i\ge4\) it has valuation at least \((i-3)k\).
+
+Modulo \(\theta\), Remark~\ref{re:Gmodtheta} gives \(Q\equiv Q_0:=t-t^p\), \(W\equiv-Q_0\), \(G'(t)/G'(xt)\equiv1\).
+So \(A_1H\equiv H'(1)Q_0\), \(B_1H\equiv H_1t\), and \(W\equiv-Q_0\) with \(\eta Q_0=0\), \([t]Q_0=1\) and \(Q_0'(1)\equiv1\).
+Also \(W'(1)=(1-d)G'(1)-dG''(1)\equiv-1\) and \([t]W\equiv-1\).
+The contributions of subsets containing the \(W\) term and otherwise only \(A_1,B_1\) are, modulo \(\theta\):
+for \(\{W\}\), \(-\eta W\equiv0\);
+for \(\{W,A_1\}\), \(\det\begin{pmatrix}\eta W&\eta Q_0\\ W'(1)&Q_0'(1)\end{pmatrix}\equiv0\);
+for \(\{W,B_1\}\), \(\det\begin{pmatrix}\eta W&\eta t\\ {[t]W}&1\end{pmatrix}\equiv\det\begin{pmatrix}0&1\\-1&1\end{pmatrix}=1\);
+for \(\{W,A_1,B_1\}\), the determinant of \(\begin{pmatrix}0&0&1\\-1&1&1\\-1&1&1\end{pmatrix}\), which is \(0\).
+All other subsets contribute multiples of \(\theta\).
+Hence \(\tau P\equiv z^2\).
+Finally \(\tau c_1=-\eta W-\tau\operatorname{tr}M\).
+Here \(v(\eta W)=v(du)=e\), because \(v(C)>e\), and \(v(\tau\operatorname{tr}M)\ge v(\tau)>e\).
+\end{proof}
+
+\begin{theorem}\label{th:spectrum}
+The derivative \(L\) at a branch has exactly two eigenvalues \(\delta,\lambda\) with \(|\delta|,|\lambda|>1\).
+Both are simple, both lie in \(K\), and
+\[
+ v(\delta)=-dk,\qquad v(\lambda)=-e .
+\]
+There is a closed \(L\)-invariant complement \(\mathcal H_s\) of the two eigenlines on which the spectral radius of \(L\) is at most \(p^{-h/2}\), that is, \(\limsup_n\|L^n|_{\mathcal H_s}\|^{1/n}\le p^{-h/2}\).
+The same holds after extension of scalars to any complete extension of \(K\).
+\end{theorem}
+
+\begin{proof}
+Consider the Newton polygon of \(\tau P\).
+By Proposition~\ref{pr:fredholm} it has vertices \((0,e+dk)\), \((1,e)\) and \((2,0)\), and the remaining points \((3,v(\tau c_3))\) with \(v(\tau c_3)\ge h\) and \((i,v(\tau c_i))\) with \(v(\tau c_i)\ge(i-3)k\).
+All slopes after the vertex \((2,0)\) are at least \(\min(h,k/2)>h/2\).
+So \(P\) has exactly one zero of valuation \(dk\), one of valuation \(e\), and all other zeros have valuation less than \(-h/2\) \cite[Ch.~VI, \S2.3]{Robert}.
+The coefficients of \(P\) lie in \(K\), and a zero of a given valuation that is unique is fixed by \(\operatorname{Gal}(\overline{\mathbb Q}_p/K)\), so it lies in \(K\).
+Put \(\delta\) and \(\lambda\) for the reciprocals of the first two zeros.
+
+By the Riesz decomposition \cite[Prop.~12]{Serre62}, a simple zero \(\nu^{-1}\) of \(P\) gives \(\mathcal H=N_\nu\oplus F_\nu\) with \(N_\nu\) one-dimensional and \(L\)-invariant, so it is an eigenline with eigenvalue \(\nu\), and \(F_\nu\) closed, \(L\)-invariant, with \(1-\nu^{-1}L\) invertible on it.
+Since \(\delta,\lambda\in K\), we work over \(K\).
+Applying this to \(\delta\) and then to \(\lambda\) on \(F_\delta\) gives \(\mathcal H=Kw_\delta\oplus Kw_\lambda\oplus\mathcal H_s\) over \(K\), with \(\mathcal H_s\) closed and invariant.
+Extending scalars gives the corresponding decomposition over \(\Cp\) and over any complete extension of \(K\).
+By multiplicativity \cite[Prop.~7, Cor.~1]{Serre62}, \(P(z)=(1-z\delta)(1-z\lambda)P_s(z)\) with \(P_s(z)=\det(1-zL_s)\), \(L_s=L|_{\mathcal H_s}\), since the zeros of the first two factors are \(\delta^{-1}\) and \(\lambda^{-1}\).
+The Fredholm resolvent \(P_s(z)(1-zL_s)^{-1}=\sum_m\Xi_mz^m\) is entire \cite[Prop.~10]{Serre62}, so \(\|\Xi_m\|r^m\to0\) for every \(r>0\).
+Let \(r\in|\Cp^\times|\) with \(1<r<p^{h/2}\), and choose \(\varsigma\in\Cp\) with \(|\varsigma|=r\).
+Then \(P_s\) has no zero in \(|z|\le r\), so \(P_s(\varsigma z)\) is a unit of \(\Cp\langle z\rangle\) by Lemma~\ref{le:units}.
+Hence the coefficients \(\chi_n\in K\) of the formal inverse \(1/P_s(z)=\sum_n\chi_nz^n\) satisfy \(|\chi_n|r^n\to0\).
+Comparing coefficients in \((1-zL_s)^{-1}=P_s(z)^{-1}\cdot P_s(z)(1-zL_s)^{-1}\) gives \(L_s^n=\sum_{m\le n}\chi_{n-m}\Xi_m\), with all operator norms taken on \(\mathcal H_s\) over \(K\).
+So \(r^n\|L_s^n\|\le\max_{m\le n}|\chi_{n-m}|r^{n-m}\,\|\Xi_m\|r^m\to0\).
+Letting \(r\to p^{h/2}\) gives the bound on the spectral radius.
+Determinants are unchanged under extension of scalars, so the argument applies over any complete extension.
+\end{proof}
+
+\subsection{The first corrections of the two multipliers}\label{su:jets}
+
+\begin{theorem}\label{th:jets}
+The expanding eigenvalues satisfy
+\[
+ \delta x=1-b_*-\frac xd+O\Big(\frac{ax}d\Big),\qquad
+ J:=d\lambda=1+d+b_*+\frac xd+O(C).
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(\nu\in\{\delta,\lambda\}\) and \(Lw=\nu w\).
+Then \(\eta w\ne0\), for otherwise \(Mw=\nu w\) with \(\|M\|\le1<|\nu|\).
+Normalize \(\eta w=1\).
+Then \((\nu-M)w=\tau^{-1}W\), and applying \(\eta\) to \(w=(\nu-M)^{-1}\tau^{-1}W\) gives
+\begin{equation}\label{eq:resolventeq}
+ \tau\nu=\eta(1-M/\nu)^{-1}W=\sum_{j\ge0}\nu^{-j}\,\eta M^jW .
+\end{equation}
+We need two evaluations.
+From \(G(S(1))-G(1)=-aG(1)-G(1)=\tau(1+a)\) and \(G'(1)=-u\), we get \(|S(1)-1|=|\tau|\).
+Hence for \(H\in\mathcal H\)
+\begin{equation}\label{eq:etaM}
+ \eta MH=uH'(0)+O(C)\|H\|,\qquad (MH)'(0)=H'(0)+H'(1)/u ,
+\end{equation}
+and
+\begin{equation}\label{eq:MHone}
+ (MH)'(1)=H'(1)+(u-G''(1))H'(0)+O(x)\|H\| .
+\end{equation}
+For the first, \((H(S(1))-H(1))/a=O(\tau/a)\|H\|=O(C)\|H\|\), and \((G'(1)/G'(x))H(x)/x=uH_1+O(x)\|H\|\), with \(|x|\le|C|\).
+For the second, \(S'(0)=dU'(0)=dxf'(0)=-dx/C\) and \(dx/(aC)=1/u\), while the second part of \(M\) has derivative \(H_1\) at \(0\).
+For the third, \(S'(1)=-aG'(1)/G'(S(1))=-a(1+O(\tau))\), \(G'(1)/G'(x)=u+O(x)\) and the derivative of \(G'(t)/G'(xt)\) at \(1\) is \(-G''(1)+O(x)\).
+
+\emph{The fast eigenvalue.}
+At \(\nu=\delta\), \eqref{eq:resolventeq} and \(\eta W=du-(1+a)C\), \(\eta MW=u(d-1)+O(C)\) (since \(W'(0)=(1-d)G'(0)=d-1\)) give
+\[
+ \delta x=1-(1+a)b_*+\delta^{-1}\frac{d-1+O(C)}d+O\Big(\frac{|\delta|^{-2}}{|d|}\Big),
+\]
+using \(C/(du)=b_*\).
+Since \(|\delta|^{-1}=|x|\) by Theorem~\ref{th:spectrum} and \(|x/d|=|\theta||b_*|\), first \(\delta x=1+O(b_*)\), so \(\delta^{-1}=x(1+O(b_*))\).
+Substituting, \(\delta^{-1}(d-1)/d=x-x/d+O(xb_*/d)\), and the term \(+x\) cancels \(-ab_*=-x\).
+All remaining errors are \(O(ax/d)\).
+
+\emph{The slow eigenvalue.}
+Put \(\mathcal G=(1-M/\lambda)^{-1}W\), which is integral since \(\|M/\lambda\|\le|d|<1\), so \(\eta\mathcal G=\tau\lambda\).
+Put \(l=\mathcal G'(0)\), \(w=\mathcal G'(1)/u\) and \(D_*=G''(1)/u\).
+From \(\mathcal G=W+\lambda^{-1}M\mathcal G\), applying \(\eta\) and \eqref{eq:etaM}, and using \(\tau\lambda^2/u=xJ^2/d\) and \(\lambda\eta W/u=J(1-(1+a)b_*)\), we get
+\begin{equation}\label{eq:J1}
+ l=-J\big(1-(1+a)b_*\big)+\frac{xJ^2}d+O(C).
+\end{equation}
+Differentiating at \(0\) and at \(1\), with \(W'(1)/u=d-1-dD_*\), \eqref{eq:etaM} and \eqref{eq:MHone}, we get
+\begin{equation}\label{eq:J23}
+ l=d-1+\frac dJ(l+w),\qquad w=d-1-dD_*+\frac dJ\big(w+(1-D_*)l\big)+O(dx).
+\end{equation}
+For a unit \(J'\), the system \eqref{eq:J23} without its error term is a contraction in \((l,w)\) with constant \(|d|\), so it has a unique integral solution \((l(J'),w(J'))\), which is Lipschitz in \(J'\) with constant \(|d|\).
+At \(J_0=1+d\) the solution is \(l=w=-J_0\), as one checks by substitution.
+The actual pair differs from \((l(J),w(J))\) by \(O(dx)\).
+Substituting \(l=-J_0+O(d(J-J_0))+O(dx)\) into \eqref{eq:J1} gives \(J-J_0=O(b_*)\), since \(|x/d|\le|b_*|\).
+Then \(l=-J_0+O(db_*)=-J_0+O(C)\), and \eqref{eq:J1} becomes \(J=J_0+J(1+a)b_*+xJ^2/d+O(C)\).
+In the two small terms, replacing \(J\) by \(1\) and dropping \(ab_*=x\) costs \(O(C)\), because \(|db_*|=|C|\), \(|x|\le|C|\) and \(|xb_*/d|\le|C|\).
+\end{proof}

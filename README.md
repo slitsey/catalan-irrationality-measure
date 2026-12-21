@@ -1,7 +1,7 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Seventeen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 17 concern
+Nineteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 19 concern
 polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 17 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 19 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,29 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 19. Period doubling over the p-adic numbers
+
+S. Litsey, *Period doubling over the p-adic numbers* (2026), Hexagon preprint [`hexagon:2612.05211`](https://hexagonmath.org/2612.05211):
+LaTeX source and PDF in [`paper-padic/`](paper-padic/) (`padic-period-doubling-hexagon.tex` is the single-file version). This
+paper has no Lean proof and no computer-assisted step. For a prime `p` and critical order `d`, normalized fixed points of the
+period-doubling renormalization equation over `ℂ_p` exist exactly when `p` divides `d`; there are then `p − 1` of them, permuted
+by the Galois group of `ℚ_p(ζ_p)`. Outside the normalized class there are infinitely many fixed points. At a normalized fixed
+point the renormalization derivative has exactly two expanding eigenvalues, a superstable cascade converges at the rate `δ`,
+the scales and multipliers generate `ℚ_p(ζ_p)`, and the critical orbit closure is a binary adding machine.
+
+### 18. Diagonal Padé approximants of functions whose poles accumulate
+
+S. Litsey, *Diagonal Padé approximants of functions whose poles accumulate* (2026), Hexagon preprint
+[`hexagon:2612.05210`](https://hexagonmath.org/2612.05210): LaTeX source and PDF in [`paper-pade/`](paper-pade/)
+(`diagonal-pade-hexagon.tex` is the single-file version). This paper has no Lean proof. It disproves Conjecture 6.12 of
+Aptekarev, Buslaev, Martínez-Finkelshtein and Suetin, which goes back to Stahl, by a power series holomorphic past the closed
+disk whose diagonal Padé approximants keep a positive proportion of poles in a fixed compact set; proves Lubinsky's
+Conjecture 3.10 (a diagonal subsequence converging in measure on a disk about the origin); and decides Baker–Gammel–Wills
+selection for the Rogers–Ramanujan continued fraction at every irrational angle. For functions whose poles accumulate at a
+point it gives pole recovery, resolution thresholds, Hankel determinant asymptotics and the height cost of Padé denominators,
+applied to the Feigenbaum resolvent. Two certified inequalities are reproduced by the scripts in
+[`paper-pade/anc/`](paper-pade/anc/).
 
 ### 17. How many renormalization levels determine the Feigenbaum fixed point
 

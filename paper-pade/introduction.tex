@@ -1,0 +1,285 @@
+\begin{document}
+\begin{abstract}
+We study diagonal Pad\'e approximants to functions whose poles accumulate, either on the unit circle or at a point.
+We construct a real power series, holomorphic on a neighborhood of the closed unit disk, whose diagonal Pad\'e approximants have at least $n/8192$ poles in a fixed compact subset of the disk at every large degree $n$.
+The error exceeds $(8/5)^{n/8192}$ minus a constant on a set of area bounded below.
+Hence no subsequence of the diagonal converges in capacity on every compact subset of the disk.
+This disproves Conjecture~6.12 of Aptekarev, Buslaev, Mart\'inez-Finkelshtein and Suetin, which goes back to Stahl.
+In the other direction, every germ analytic at the origin has one diagonal subsequence that converges in planar measure on a fixed disk about the origin, with error threshold $e^{-n}$.
+This proves Lubinsky's Conjecture~3.10, which asks for convergence in measure or in capacity on some disk about the origin.
+For the Rogers--Ramanujan continued fraction $H_q$ with $q=e^{2\pi i\theta}$ and $\theta$ irrational, every reflection in a line through the origin misses infinitely many poles.
+So no diagonal subsequence converges uniformly on compact subsets of the disk off the poles.
+For each angle the centered disks that admit such a subsequence are exactly those of radius at most $s_*(\theta)<1$.
+We give a formula for $s_*(\theta)$ in terms of the angle alone, and $1/4$ is the largest radius that works for all angles.
+These statements rest on a general theorem for continued fractions whose coefficients tend to an irrational rotation.
+For poles that accumulate geometrically at a point we treat every row $[n+r-1/r]$ with $n\ge0$, not only the diagonal.
+We give the displacement of each pole, the limit at the last poles, a sharp threshold of resolution and the error.
+We also give the Hankel determinants uniformly in the shift, and lower bounds for the height of algebraic polynomials that approximate the denominators closely enough to detect a pole.
+The motivating example is the resolvent of the Feigenbaum linearization.
+On slow grids we prove an Airy law for the missing poles on the grid $1/j$, and we show that no such law holds in general.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{se:intro}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ be a power series.
+The Pad\'e approximant of type $[m/r]$ is the rational function $P/Q$ with $\deg P\le m$, $\deg Q\le r$, $Q\not\equiv0$ and $QF-P=O(z^{m+r+1})$.
+It is unique as a rational function.
+We write $[m/r]_F=P/Q$ and call $[n/n]_F$ the diagonal approximants.
+A pole of $P/Q$ is counted after common factors are cancelled.
+This paper studies the diagonal when $F$ has infinitely many poles.
+Part~I treats poles that accumulate on the unit circle, in rotating continued fractions and for general germs.
+It contains the answers to published questions, and it comes first.
+Part~II treats poles that accumulate at a point, on contracting and on slower grids.
+Its methods apply to every row $[n+r-1/r]$ with $n\ge0$, so Part~II states its results for all these rows.
+The two parts are independent of each other and use only the common material of Section~\ref{se:prelim}.
+
+\subsection{The results}\label{su:results}
+
+Write $\DD=\{|z|<1\}$ and $\T=\partial\DD$.
+A subsequence of the diagonal is a Baker--Gammel--Wills subsequence, or BGW subsequence, on an open set $\Omega$ if it converges uniformly on every compact subset of $\Omega$ that contains no pole of the target.
+Baker, Gammel and Wills conjectured that every function meromorphic in $\DD$ and regular at the origin has a BGW subsequence on $\DD$~\cite{BGW}.
+Lubinsky disproved this with the Rogers--Ramanujan continued fraction at one angle~\cite{Lubinsky03}.
+Buslaev gave an algebraic counterexample~\cite{Buslaev02}.
+A weaker form asks only for convergence in logarithmic capacity.
+Aptekarev, Buslaev, Mart\'inez-Finkelshtein and Suetin stated this form as Conjecture~6.12 of~\cite{ABMS}: one diagonal subsequence should converge in capacity on every compact subset of $\DD$.
+The question goes back to Stahl, see~\cite[Section~8]{Lubinsky03}.
+
+\medskip
+\noindent\textbf{The capacity conjecture.}
+Theorem~\ref{th:C} constructs a real power series $f$, holomorphic in a disk of radius larger than one, with the following property.
+There are a compact set $K\subset\DD$ and constants $c>0$ and $C_0$ such that, for every large $n$, the approximant $[n/n]_f$ has at least $n/8192$ poles in $K$, and
+\[
+\operatorname{area}\bigl\{z\in K:\ |[n/n]_f(z)-f(z)|\ge(8/5)^{n/8192}-C_0\bigr\}\ge c .
+\]
+The same holds for $f(z)+e^{1+z}$, for which every diagonal entry has full degree and exact contact.
+Corollary~\ref{co:C} draws the consequence: no subsequence converges in capacity, or in planar measure, on $K$.
+This disproves Conjecture~6.12 of~\cite{ABMS}, and it answers the whole-disk part of Lubinsky's Problem~8.2(I) in~\cite{Lubinsky03} in the negative.
+Theorem~\ref{th:D} classifies the subseries of $f$.
+Two subseries with the same natural boundary, the same two circles, have opposite answers.
+So no criterion that depends only on the singular set or the domain of continuation can decide the question.
+Theorem~\ref{th:cat} shows that success is generic in the sense of Baire category, while failure is dense.
+
+\medskip
+\noindent\textbf{Smaller disks.}
+In his survey~\cite[Conjecture~3.10]{Lubinsky18} Lubinsky conjectured that every function meromorphic in $\DD$ and analytic at the origin has one diagonal subsequence that converges in measure or in capacity on some disk about the origin.
+Theorem~\ref{th:F} proves this conjecture for every germ analytic at the origin.
+There are $s>0$ and indices $n_\nu\to\infty$ such that the set of $|z|\le s$ with $|[n_\nu/n_\nu]_f(z)-f(z)|\ge e^{-n_\nu}$ has area tending to zero.
+The same subsequence converges almost everywhere on that disk.
+Theorem~\ref{th:G} shows that every point of $|z|<e^{-100}$ has its own convergent subsequence, which answers Lubinsky's Problem~8.2(II) on that disk.
+For functions meromorphic in the plane, Theorem~\ref{th:G1} gives one sequence of pairs of consecutive indices whose smaller error tends to zero locally uniformly, faster than any geometric rate.
+Theorem~\ref{th:H} shows that two subsequences suffice for the examples of Theorem~\ref{th:C}.
+The stronger form with capacity on one fixed disk remains open in general.
+It is the second part of Lubinsky's Problem~8.2(I) in~\cite{Lubinsky03}, which asks for convergence in capacity on some disk about the origin, and it is Problem~\ref{op:capdisk} of Section~\ref{se:open}.
+Theorem~\ref{th:F2} settles it when the constants coupling consecutive entries are very small.
+Theorem~\ref{th:K} settles it under hypotheses on the weak limits of the zeros of the denominators.
+Theorem~\ref{th:J} gives a necessary condition for failure.
+Theorem~\ref{th:K1} gives an unconditional result when the radius may shrink: for each large $X$, infinitely many indices have exceptional sets of capacity at most $\exp(-X^3/100000)$ on the disk of radius $e^{-X}/2$.
+Subsection~\ref{su:capwhich} lists which forms of the question are decided.
+
+\medskip
+\noindent\textbf{The Rogers--Ramanujan angles.}
+Let $q=e^{2\pi i\theta}$ with $\theta$ irrational, and let
+\[
+H_q(z)=1+\cfrac{qz}{1+\cfrac{q^2z}{1+\cfrac{q^3z}{1+\cdots}}}
+\]
+be the Rogers--Ramanujan continued fraction.
+It is meromorphic in $\DD$ at every irrational angle~\cite{Buslaev03}, also when its defining series has radius of convergence zero.
+Let $\mathcal P_q$ be its pole set and let $s_*(\theta)$ be the supremum of the radii $s$ for which a BGW subsequence exists on $D_s=\{|z|<s\}$.
+\begin{itemize}
+\item For every irrational $\theta$ and every $b\in\T$ the set $\mathcal P_q\setminus b\overline{\mathcal P_q}$ is infinite.
+So every reflection in a line through the origin misses infinitely many poles, and $H_q$ has no BGW subsequence on $\DD$ (Theorem~\ref{th:16}).
+This extends Lubinsky's counterexample to every irrational angle.
+\item The disks $D_s$ that admit a BGW subsequence are exactly those with $0<s\le s_*(\theta)$, and $s_*(\theta)<1$ (Theorem~\ref{th:16}).
+Theorem~\ref{th:formula} expresses $s_*(\theta)$ as a limit of explicit quantities that depend only on the angle.
+\item The number $1/4$ is the largest radius that works for every irrational angle (Theorem~\ref{th:quarter}).
+\item Lubinsky's Problem~8.3(ii) asks about the zeros of the series $G_q$ with $H_q(z)=G_q(z)/G_q(qz)$.
+Its meromorphic full-disk form holds at every irrational angle.
+The literal form on the disk of convergence of $G_q$ is false.
+The exact condition for asymmetry of the series zeros is $R(q)>s_*(\theta)$, where $R(q)$ is the radius of convergence (Theorem~\ref{th:series} and Subsection~\ref{e:su:83}).
+\item Near each rational angle we bound $s_*(\theta)$ from above to leading order in the distance to the rational angle, with equality under an explicit nondegeneracy condition (Theorem~\ref{th:rational}).
+At Lubinsky's angle the two smallest poles are located with explicit error bounds, and $s_*$ is the larger modulus (Theorem~\ref{th:Lubangle}).
+\end{itemize}
+These results rest on a theorem for continued fractions $1+a_1z/(1+a_2z/(1+\cdots))$ with $|a_j|\to1$ and $a_{j+1}/a_j\to q$ (Theorems~\ref{th:R1}--\ref{th:R5}).
+Such a fraction is meromorphic in $\DD$.
+Along a subsequence with $a_m\to t$, the zeros of the denominator of the convergent tend to the poles of the function together with the extra set $q^{-2}t^{-1}\overline{\mathcal P_q}$.
+The extra set depends only on $q$ and the limit phase $t$.
+This gives a selection criterion for the whole class, convergence in capacity of the full diagonal, and the Haar limit of the zeros of the denominators.
+For every irrational $\theta$ with $|\theta-1/12|<10^{-12}$ the fraction $H_q$ has exactly two poles in $D_{17/20}$, which no reflection matches.
+
+\medskip
+\noindent\textbf{Poles accumulating at a point.}
+In Part~II the function is
+\[
+F(z)=\sum_{i\ge1}\frac{w_i}{1-x_iz}
+\]
+plus a finite head of poles of higher order, where $x_{i+1}/x_i\to q$ and $w_{i+1}/w_i\to b$ with $0<|q|,|b|<1$.
+Here $q$ is the node ratio, not the nome of the previous paragraphs.
+In this part $n\ge0$ denotes the shift and $r$ the denominator degree, and the results hold for the entries of type $[n+r-1/r]$, uniformly in $n$ where this is said.
+The diagonal is the case $n=1$.
+For every simple pole the diagonal pole is displaced from the true pole by an explicit amount (Theorem~\ref{th:pole}).
+The last poles converge, after scaling, to the zeros of a $q$-Bessel function (Theorem~\ref{th:edge}).
+For a power deformation $x_j=Aq^j(1+\alpha j^{-\sigma}+\cdots)$ of the nodes, at fixed shift and for $j,r-j\to\infty$, the scaled deformation is recovered above the strict threshold in Theorem~\ref{th:resol} and diverges in modulus below it.
+The theorem gives the unresolved-slot count to leading order, $\sqrt{\sigma\log r/\log(1/|q|)}$.
+The error is an explicit constant times $z^{n+2r}\prod_i(1-x_iz)^{-2}$ to leading order (Theorem~\ref{th:error}).
+For every sufficiently large fixed $J$, exactly $J$ reciprocal poles lie in a disk of the natural size at the contracting end (Theorem~\ref{th:jroot}).
+
+Section~\ref{se:heights} treats the Hankel determinants $\Delta_{n,r}$ of the coefficients and the arithmetic of the denominators.
+Uniformly in the shift, $-\log|\Delta_{n,r}|$ is the sum of $(n+2(r-i))\log(1/|x_i|)+\log(1/|w_i|)$ over $i\le r$, up to $O(r)$ (Theorem~\ref{h:th:det}).
+Lemma~\ref{h:th:crit} gives the exact condition for a correction $\sigma r\log r$ at precision $O(n+r)$, and Remark~\ref{h:pr:sigmacounter} shows that the ratio limits do not suffice.
+Suppose that a monic polynomial with algebraic coefficients, of degree $r$ and height $h$ over a field of degree $D$, approximates the reversed denominator well enough to locate a pole.
+If the nodes satisfy exact relations $x_ix_k=x_j^2$ or $x_i^2=x_j$ on a positive proportion of the slots, then $D(h+\log(r+1))$ is at least of order $r(n+r)$, and this order is attained (Theorem~\ref{h:th:height}).
+Without such relations, and also with a test at the last slot, the bound fails (Propositions~\ref{h:pr:nested} and~\ref{h:pr:edge}).
+Theorem~\ref{h:th:block} and Proposition~\ref{h:pr:erase} give the corresponding bounds for Hankel blocks after a perturbation of bounded rank and after erasures.
+
+The motivating example is the resolvent $\mathcal R(z)=[(I-z\mathbf T)^{-1}1](1)$ of the derivative $\mathbf T$ of the period-doubling renormalization operator at the Feigenbaum fixed point, together with its companion $\mathcal C(z)=(1-d_1z-1/\mathcal R(z))/z^2$.
+The function $\mathcal R$ has poles at $1/\lambda_m$ with $\lambda_m$ close to $q^{m-1}$, where $q=g(1)=-0.3995\ldots$ is the scaling constant~\cite{Resolvent}, so here the node ratio is $q=g(1)$.
+Theorem~\ref{th:feig} shows that both functions have exactly the moment structure above.
+For the companion, the number of slots that the diagonal fails to resolve at the natural relative scale is asymptotic to $\sqrt{3\log r/(2\log(1/|q|))}$.
+For both functions the coefficient of $r\log r$ in $-\log|\Delta_{n,r}|$ is $3/2$ (Theorem~\ref{p:th:det}).
+At a real critical order $d$ near two it is $2-1/d$, so the Hankel determinants determine $d$ (Theorem~\ref{p:th:orders} and Corollary~\ref{p:co:dorder}).
+For $\mathcal R$ the height bound of order $r(n+r)$ holds, and at large shifts it holds with the constant $\log(1/|q|)/24$ times $nr$ (Theorem~\ref{p:th:heights}).
+On each bulk interval the companion has only $o(r^2)$ geometric triples, and it has no square pairs with sufficiently late source slot.
+In a fixed embedded number field the same height threshold holds at large shifts with at most one exceptional pair per doubling range.
+For varying coefficient fields of degrees at most $D_0$, the threshold is divided by $D_0$ (Theorem~\ref{p:th:C}).
+A modified resolvent with the same poles and leading laws shows that the drift of the companion nodes cannot decide more (Proposition~\ref{p:pr:modified}), and Theorem~\ref{p:th:test} gives an exact test for the exceptional pairs.
+These are statements about the heights of approximating polynomials.
+They give no information about the arithmetic of the Taylor coefficients or of the Feigenbaum constants $\delta$ and $\alpha=-1/q$.
+
+\medskip
+\noindent\textbf{Slow grids.}
+When $x_{i+1}/x_i\to1$ the picture changes.
+For perturbed power and logarithmic grids with exponentially decaying weights, Theorem~\ref{th:T} gives the transition between recovered and missed poles through a unique constrained equilibrium problem.
+For the grid $x_j=1/j$ and weights $e^{-\beta j}$, Theorem~\ref{th:airy} shows that the missing poles at the edge of the saturated region sit, on the scale $r^{1/3}$, at positions given by the zeros of the Airy function.
+Theorem~\ref{th:nolaw} shows that no universal microscopic law holds on general slow grids.
+Theorems~\ref{th:S} and~\ref{th:W} give a test for the distance to the nearest pole and two functions with the same nodal ratio limit and opposite behavior.
+
+\subsection{Literature}\label{su:lit}
+
+Pad\'e approximants and their convergence are treated in the monograph of Baker and Graves-Morris~\cite{BakerGM}.
+The theory has three classical branches.
+
+The first branch concerns rows.
+The theorem of de Montessus de Ballore~\cite{Montessus} shows that the row of fixed denominator degree $r$ converges on the disk of $r$-fold meromorphy, and that the poles are recovered.
+Gonchar proved that uniform convergence of the diagonal on a domain is governed by the location of the poles~\cite{Gonchar82}.
+Adukov described the limit denominators of intermediate rows by a torus of phases~\cite{Adukov}.
+
+The second branch is convergence in measure and in capacity of the diagonal.
+Nuttall proved convergence in measure for functions meromorphic in the plane~\cite{Nuttall}, and Pommerenke proved convergence in capacity~\cite{Pommerenke}.
+Stahl proved convergence in capacity in the extremal domain for functions whose singular set is polar~\cite{Stahl97}, and he described the extremal sets~\cite{Stahl12}.
+Lubinsky proved that at most $\delta n$ poles lie in $|z|<e^{-19/\delta}$ for infinitely many indices, together with estimates for exceptional sets on disks whose radius depends on the desired bound~\cite{Lubinsky95}.
+
+The third branch concerns uniform convergence of diagonal subsequences.
+Baker, Gammel and Wills stated their conjecture in~\cite{BGW}.
+Rakhmanov and Lubinsky proved divergence of diagonal subsequences under growth conditions on the indices~\cite{Rakhmanov,Lubinsky83}.
+Lubinsky also proved geometric smallness of the error on sets of circles of positive measure~\cite{Lubinsky00}.
+Buslaev's algebraic example shows that spurious poles can prevent local uniform convergence of every subsequence~\cite{Buslaev02}.
+Lubinsky's counterexample uses $H_q$ at an angle with $R(q)=1$~\cite{Lubinsky03}.
+His Theorems~2.1--2.6 describe the Pad\'e table of $H_q$ inside the disk of convergence of $G_q$, his Section~7 gives the reflection form of the asymmetry, and his Section~8 lists Problems~8.1--8.4.
+Buslaev proved independently that $H_q$ is meromorphic in $\DD$ at every irrational angle, that $\T$ is a natural boundary, and that the full sequence of convergents converges off the circles through the poles~\cite{Buslaev03}.
+His Lemma~2 gives limits of the convergents on the whole disk at special indices when $R(q)<1$.
+Buslaev and Buslaeva treated rational angles~\cite{BuslaevBuslaeva}.
+Lubinsky and Saff treated partial theta functions through the Rogers--Szeg\H{o} polynomials~\cite{LubinskySaff}.
+Driver and Lubinsky found, for a $q$-series with geometric weights on a rotation, a returning diagonal subsequence that converges locally uniformly in the disk~\cite{DriverLubinsky}.
+Baker analyzed two counterexamples and the role of several subsequences~\cite{Baker03}.
+Lubinsky proved that consecutive pairs of entries give a minimum error that tends to zero for entire functions of restricted growth~\cite{LubinskyPatchwork}.
+The survey~\cite{ABMS} collects the conjectures of the field, and Lubinsky's survey~\cite{Lubinsky18} discusses spurious poles and states Conjectures~3.9--3.11.
+Fournodavlos and Nestoridis proved that a generic holomorphic function has a convergent diagonal subsequence~\cite{FN}.
+A recent preprint claims that for each fixed algebraic germ the number of spurious poles is bounded across the diagonal~\cite{Hexagon00395}.
+That claim has not been refereed and we do not use it.
+
+The results of Part~II are related to discrete and $q$-orthogonal polynomials.
+The little $q$-Jacobi polynomials and their $q$-Bessel limit are classical~\cite{KoornwinderSwarttouw}.
+Joshi and Lasic Latimer studied $q$-orthogonal polynomials through a $q$-Riemann--Hilbert problem~\cite{JoshiLatimer}.
+Annaby and Mansour located the zeros of the Hahn--Exton $q$-Bessel function~\cite{AnnabyMansour}, and Bergweiler and Hayman studied the zeros of entire solutions of $q$-difference equations~\cite{BergweilerHayman}.
+Van Assche and Van Baelen found the zero distribution on geometric lattices~\cite{VanAsscheVanBaelen}.
+Constrained energy problems go back to Dragnev and Saff~\cite{DragnevSaff}.
+Baik, Kriecherbauer, McLaughlin and Miller proved exponential confinement of zeros in saturated regions for discrete weights~\cite{BKMM}.
+Airy asymptotics at a saturated edge on a lattice are due to Bleher and Liechty~\cite{BleherLiechty}, with half-line versions by Wang and Wong and by Dai and Yao~\cite{WangWong,DaiYao}.
+The poles of the Feigenbaum resolvent were determined in~\cite{Resolvent}.
+
+\subsection{What is needed beyond the existing methods}\label{su:needed}
+
+The convergence theorems of Nuttall, Pommerenke and Stahl need a polar singular set.
+Our examples have a circle or two circles as natural boundary, so these theorems do not apply.
+The counterexamples of Buslaev and Lubinsky are tied to special functions and do not control the error at every degree.
+To disprove the capacity conjecture one must bound the error from below at every large index.
+At some indices a block of poles in the Taylor table is replaced by the next block, and the denominator must be controlled through this change.
+For the positive results on small disks one needs information about one Pad\'e table without any knowledge of its poles.
+
+For the Rogers--Ramanujan angles one must separate the true poles of the function from the poles produced by the far end of the continued fraction.
+The true poles depend on the initial coefficients, and the extra poles depend only on the tail.
+A method that separates the two is needed, also when two zeros collide.
+To exclude reflection symmetry at every irrational angle one needs a mechanism that does not depend on the arithmetic type of the angle.
+
+For Part~II the existing asymptotics concern exact lattices or analytic weights.
+Here the nodes are only asymptotically geometric, the shift may grow, and the head may have multiple poles.
+A relative formula for one moving pole is needed, uniformly in the shift.
+For the arithmetic of the denominators a lower bound is needed for the height of every nearby algebraic polynomial, not only of the denominator itself.
+Such a bound must distinguish the absolute size of the coefficients from the much smaller relative accuracy at which a pole becomes visible.
+
+\subsection{The new ideas}\label{su:ideas}
+
+\begin{enumerate}
+\item \emph{A controlled change of blocks.}
+The counterexample has two real sites.
+Each carries blocks of poles that the Taylor table sees first truncated and then replaced.
+At every change the Pad\'e quotient is expressed exactly through two short groups of powers.
+An interpolation estimate shows that the two groups cannot cancel.
+A root and Markov argument then spreads the lower bound over circles of positive relative length, and the winding number counts the poles (Section~\ref{se:capacity}).
+\item \emph{Cross polynomials of one table.}
+For two diagonal entries with indices $i<j$, the difference of the cross products is $z^{2i+1}$ times a polynomial of degree less than $j-i$.
+Three such polynomials satisfy one identity.
+An overlap argument for the sets where the denominators are small gives the measure result.
+Bisection paths give pointwise selection, and comparison of zero counts on two circles gives the necessary condition for capacity (Section~\ref{se:smalldisks}).
+\item \emph{Two reference lines and one scalar.}
+For continued fractions near an irrational rotation, the reference fraction $H_q$ supplies a holomorphic column and a holomorphic row, which are transverse.
+One zero-free scalar normalizes the whole product of transfer matrices.
+This separates the two ends of the continued fraction and makes the extra divisor $q^{-2}t^{-1}\overline{\mathcal P_q}$ visible (Section~\ref{se:rotating}).
+\item \emph{A change of periods and an entropy argument.}
+A reflection symmetry of $\mathcal P_q$ would give invariant families of lines for the transfer matrices.
+A period-change matrix built from a two-parameter quantum dilogarithm passes the invariance to every tail of the continued fraction of $\theta$.
+For bounded digits an entropy computation gives a locally analytic transport of boundary measures, which an irrational rotation forbids (Section~\ref{se:angles}).
+\item \emph{An angle-only formula.}
+The radius $s_*(\theta)$ is the limit of the reciprocal $N$-th roots of explicit quantities built from polynomials with integer coefficients in $q$ (Section~\ref{se:angles}).
+\item \emph{Comparison with the model determinant.}
+Each Hankel determinant of the perturbed table is compared with the determinant of the exact geometric table.
+A deleted slot or a multiplier enters through a factor common to numerator and denominator up to $1+o(1)$.
+This gives the displacement of one pole without dividing by a quantity that may vanish (Section~\ref{se:contracting}).
+\item \emph{Products of root relations.}
+A polynomial that approximates the denominator closely has one root near each bulk node, at a displacement given by the comparison of determinants.
+An exact relation $x_ix_k=x_j^2$ among the nodes turns into an exponentially small but nonzero homogeneous value of the polynomial at its own roots.
+The product of all nonzero such values is an algebraic number, and the product formula bounds the height from below (Section~\ref{se:heights}).
+For the companion, the two density conditions fail.
+Two shifts or two orders take their place, and a majority vote of roots locates the only possible exception (Section~\ref{se:application}).
+\item \emph{A constrained equilibrium problem and a discrete Riemann--Hilbert analysis.}
+The transition on slow grids is governed by a unique capped equilibrium problem with regular edges.
+On $x_j=1/j$ a discrete steepest descent analysis at the saturated edge gives the Airy vacancy law (Section~\ref{se:slow}).
+\end{enumerate}
+
+\subsection{Organization}\label{su:org}
+
+Section~\ref{se:prelim} fixes the notation and collects the standard facts on Pad\'e approximants, Hankel determinants, $q$-series and capacity that both parts use.
+Table~\ref{tab:symbols} there lists the few letters whose meaning differs between the parts.
+Part~I treats poles accumulating on the unit circle.
+Section~\ref{se:rotating} treats asymptotically rotating continued fractions and Section~\ref{se:angles} the Rogers--Ramanujan angles.
+Section~\ref{se:capacity} gives the counterexample to Conjecture~6.12, and Section~\ref{se:smalldisks} treats disks about the origin and pointwise selection.
+Section~\ref{se:complements} gives convergence tests for diagonal subsequences and fixed rows in terms of the Taylor coefficients, and applies them to exact geometric weights on a rotation, where a diagonal subsequence converges on $\DD$ at every irrational angle.
+Part~II treats poles accumulating at a point.
+Section~\ref{se:contracting} treats contracting geometric tails.
+Section~\ref{se:heights} treats their Hankel determinants and the height of approximate denominators, and Section~\ref{se:jroot} counts the poles at the contracting end.
+Section~\ref{se:application} applies these results to the Feigenbaum resolvent and its companion, including the determinants and heights.
+Section~\ref{se:slow} treats slow grids.
+Section~\ref{se:open} lists open problems, and each is stated there once in full.
+Every theorem is proved in full.
+Notation used in one section only is introduced there.
+
+\subsection{Computer assistance}\label{su:computer}
+
+Theorems~\ref{th:R5} and~\ref{th:Lubangle} use explicit inequalities that are verified in exact or ball arithmetic, and each such inequality is stated where it is used.
+All other numerical inequalities in the paper are elementary and are checked in the text.
+The scripts and saved outputs are in the folder \texttt{paper-pade/anc} of \url{https://github.com/slitsey/catalan-irrationality-measure}.
+From that directory run \texttt{python -I <script>.py} and compare stdout with the corresponding \texttt{.out} file.
+For Theorem~\ref{th:R5} the script \texttt{r5\_ball.py} checks the inequalities in ball arithmetic at $256$ bits, and \texttt{r5\_rational.py} rechecks them in exact rational arithmetic.
+For Theorem~\ref{th:Lubangle} the script \texttt{lubinsky\_rational.py} checks the inequalities in exact rational arithmetic, and \texttt{lubinsky\_ball.py} rechecks them in ball arithmetic at $256$ bits.
+Section~\ref{se:application} uses results of~\cite{Resolvent}, some of which are computer assisted there.

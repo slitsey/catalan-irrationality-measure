@@ -1,0 +1,217 @@
+\section{The branch field}\label{se:arith}
+
+This section identifies the branches with the first division field of the multiplicative formal group, computes the integral invariants of the scale, and proves that the scale, its powers and both multipliers generate \(K\).
+The last part of the section uses these computations to show that the two expanding eigenvalues are not resonant.
+
+\subsection{The Galois action and the torsion marker}\label{su:marker}
+
+\begin{proposition}\label{pr:regular}
+The group \(\operatorname{Gal}(K/\Qp)\) permutes the \(p-1\) branches simply transitively.
+The automorphism \(\sigma_j\) of Lemma~\ref{le:cyclo} sends the branch labeled \(\beta\) to the branch labeled \(j\beta\).
+\end{proposition}
+
+\begin{proof}
+Coefficientwise conjugation sends branches to branches.
+Write \(a=d\theta b\).
+Then \(\sigma_j(a)/(d\theta)=\omega(j)\sigma_j(b)\), and \(\sigma_j(b)\equiv b\) modulo \(\theta\) because \(K/\Qp\) is totally ramified.
+So the label \(\beta\) is multiplied by \(j\), and Theorem~\ref{th:class} identifies the image.
+\end{proof}
+
+Put \(Z=U(1)=f(x)\).
+By \eqref{eq:Ucoeff}, \(Z-1=\gamma_1+\sum_{i\ge2}\gamma_i\) with \(|\gamma_1|=|\theta|\) and \(|\gamma_i|<|\theta|\), so \(v(Z-1)=h\).
+
+\begin{theorem}\label{th:marker}
+The element \(\zeta=Z\exp(-\log(Z^p)/p)\) is a primitive \(p\)-th root of unity, and \(v(Z/\zeta-1)=dk\).
+It is the unique \(p\)-th root of unity with \(v(Z-\zeta)>h\).
+Put \(T=\zeta^{-1}\), \(A_0=T-1\), \(a_0=dA_0\) and \(x_0=a_0^d\).
+Then
+\begin{equation}\label{eq:marker}
+ \frac ad=A_0+x_0\big(1+(1-\mathbf 1_{p=2})A_0\big)+O(\theta^2x_0).
+\end{equation}
+In particular \(v(a/d-A_0)=dk\), and \(U_0:=a/a_0\) satisfies \(U_0-1=x_0/A_0+(1-\mathbf1_{p=2})x_0+O(\theta x_0)\).
+\end{theorem}
+
+\begin{proof}
+Since \(v(Z-1)=h\), every term of \(Z^p-1=\sum_{l=1}^p\binom plY^l\), \(Y=Z-1\), has valuation at least \(1+h\).
+So \(\log(Z^p)\) is defined.
+From \(G(S(1))-G(1)=\tau(1+a)\) and \(G(1+y)-G(1)=-uy+O(y^2)\) we get
+\begin{equation}\label{eq:Zd}
+ Z^d-1=-d(1+a)x+O(d^2x^2),\qquad v(Z^d-1)=e+dk .
+\end{equation}
+Since \(v(Z^d-1)>h\), \(\log(Z^d)=(d/p)\log(Z^p)\) has valuation \(e+dk\), so \(v(\log(Z^p)/p)=dk>h\).
+Hence \(\zeta'=\exp(-\log(Z^p)/p)\) is defined with \(v(\zeta'-1)=dk\), and \(\zeta=Z\zeta'\) satisfies \(\zeta^p=Z^p\exp(-\log Z^p)=1\).
+Also \(v(\zeta-1)=h\), so \(\zeta\ne1\).
+Distinct \(p\)-th roots of unity are at distance \(\rho_1=|\theta|\), which proves uniqueness.
+
+Since \(\zeta^d=1\), \(\log(Z/\zeta)=\log(Z^d)/d=-(1+a)x+O(dx^2)\), and exponentiating, using \(v(n!)\le(n-1)h\),
+\begin{equation}\label{eq:Zzeta}
+ Z=\zeta\big(1-(1+a)x+O(x^2/p)\big).
+\end{equation}
+Write \(Y_1=Z^{d-1}\) and \(G_2=[t^2]G\).
+Evaluating \eqref{eq:Gprimeid} at \(t=1\) gives \(G'(Z^d)\,Y_1\,G'(x)=u^2\).
+Here \(G'(Z^d)=-u-d(1+a)G''(1)x+O(d^2x^2)\) by \eqref{eq:Zd}, and \(G'(x)=-1+2G_2x+O(x^2)\).
+Using \(Y_1/u=1+O(x)\), this gives
+\[
+ u=Y_1(1-2G_2x)+d(1+a)G''(1)x+O(x^2).
+\]
+On the other hand \(Z=G(x)/C=1-x/C+(G_2/C)x^2+O(x^3/C)\) and \(x/C=a/(du)\), so
+\[
+ \frac ad=u(1-Z)+\frac adG_2x+O\Big(\frac adx^2\Big).
+\]
+By \eqref{eq:Zzeta}, \(Y_1(1-Z)=A_0+(1+a)x-(d-1)(1+a)A_0x+O(x^2/p)\), since \(\zeta^{-1}(1-\zeta)=A_0\).
+First we derive the first-order relation \(a/d=A_0+O(x)\).
+The expression for \(u\) gives \(u=Y_1+O(x)\), and \eqref{eq:Zzeta} gives \(Z=\zeta+O(x)\).
+Since \(\zeta^d=1\), also \(Y_1=Z^{d-1}=\zeta^{-1}+O(x)=T+O(x)\).
+As \(|a/d|<1\), the displayed expression for \(a/d\) gives \(a/d=u(1-Z)+O(x)=T(1-\zeta)+O(x)=A_0+O(x)\).
+Substituting, and using \(a/d=A_0+O(x)\) in the term \((a/d)G_2x\),
+\[
+ \frac ad=A_0+x\Big[(1+a)-A_0\big((d-1)(1+a)+G_2\big)+d(1+a)(1-\zeta)G''(1)\Big]+O(x^2/p).
+\]
+We reduce the bracket modulo \(\theta^2\) using Remark~\ref{re:Gmodtheta}.
+For odd \(p\): \(v(a)>2h\), \(v(d)\ge1\ge2h\), \(G_2\equiv0\) modulo \(\theta\) and \(d-1\equiv-1\), so the bracket is \(1+A_0\) modulo \(\theta^2\).
+For \(p=2\): \(\zeta=-1\), \(A_0=-2\), \(v(a)\ge2\), \(G_2\) is odd and \(d\) is even, so the bracket is \(1+2(d-1)+2G_2\equiv1\) modulo \(4\).
+Finally \(x/x_0=U_0^d\) with \(v(U_0-1)=dk-h\), so \(v(x/x_0-1)\ge e+dk-h\ge2h\), and \(v(x/p)=dk-1\ge2h\).
+This proves \eqref{eq:marker}, and dividing by \(A_0\) gives the formula for \(U_0\).
+\end{proof}
+
+Thus the critical orbit selects one primitive \(p\)-th root of unity on each branch, and \(a/d\) is close to \(\zeta^{-1}-1\) without being equal to it.
+The projection in Theorem~\ref{th:marker} removes the principal part of \(Z\) exactly.
+The labels are Galois equivariant: since \(a/d\equiv A_0\) modulo \(\theta^2\), the branch labeled \(\beta\) has the marker \(\zeta\) with \((\zeta^{-1}-1)/\theta\equiv\beta\) modulo \(\theta\).
+
+\subsection{Integral invariants of the scale}\label{su:lattices}
+
+\begin{theorem}\label{th:lattice}
+Let \(\mathbf m_K\) be the maximal ideal of \(\mathcal O_K\).
+\begin{enumerate}
+\item The conjugates of \(a/d\) form a \(\Zp\)-basis of \(\mathbf m_K\).
+Hence the \(\Zp\)-span of the conjugates of \(a\) is \(d\,\mathbf m_K\), of index \(p^{Ne+1}\) in \(\mathcal O_K\).
+\item The element \(a/d\) is a uniformizer, and \(\mathcal O_K=\Zp[a/d]\).
+The order \(\Zp[a]\) has index \(p^{eN(N-1)/2}\) in \(\mathcal O_K\), and its discriminant has valuation \(eN(N-1)+N-1\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The elements \(1,A_0,\ldots,A_0^{N-1}\) form a \(\Zp\)-basis of \(\mathcal O_K\), since \(A_0\) is a uniformizer of the totally ramified extension \(K\) and these powers have distinct valuations modulo \(1\).
+The conjugates of \(A_0\) are \(T^j-1\) for \(1\le j\le N\), and \((T^j-1)/(T-1)=\sum_{i<j}(1+A_0)^i\) has coefficient \(1\) at \(A_0^{j-1}\) and none at higher powers.
+So the \(T^j-1\) form a basis of \(A_0\mathcal O_K=\mathbf m_K\).
+By Theorem~\ref{th:marker}, each conjugate of \(a/d\) differs from the corresponding \(T^j-1\) by an element of valuation \(dk\ge1+h\), that is, by an element of \(p\,\mathbf m_K\).
+A family congruent to a basis modulo \(p\,\mathbf m_K\) is a basis.
+For the index, \([\mathcal O_K:\mathbf m_K]=p\) and \([\mathbf m_K:d\mathbf m_K]=p^{eN}\).
+
+(2) Since \(v(a/d)=h\), it is a uniformizer, and \(1,a/d,\ldots,(a/d)^{N-1}\) is an integral basis.
+The order \(\Zp[a]\) has basis \(a^i=d^i(a/d)^i\), \(0\le i<N\), so its index is \(\prod_i|d|^{-i}=p^{eN(N-1)/2}\).
+The conjugates of \(a/d\) have pairwise differences of valuation \(h\), because their quotients by \(\theta\) have distinct residues by Proposition~\ref{pr:regular}.
+The discriminant of the integral basis therefore has valuation \(N(N-1)h=N-1\), and passing to \(\Zp[a]\) multiplies it by the square of the index.
+\end{proof}
+
+The two lattices answer different questions.
+The orbit lattice of the scale is as large as it can be, a normal basis of an ideal, while the ring generated by the scale is small.
+
+\subsection{Generation of the field}\label{su:generation}
+
+For \(p\) odd and \(1\le j\le N\) put \(R_j=(T^j-1)/(T-1)=\sigma_j(A_0)/A_0\).
+For a principal unit \(\epsilon\) with \(v(\epsilon-1)>h\) we use the isometric logarithm.
+A unit of \(K\) is a root of unity times a principal unit, and it is a root of unity if and only if the logarithm of its principal part vanishes.
+
+\begin{lemma}\label{le:Rj}
+Let \(p\ge5\) and \(j\not\equiv\pm1\) modulo \(p\).
+Choose \(b'\) with \(2b'\equiv j-1\) modulo \(p\).
+Then \(T^{-b'}R_j/\omega(j)=1+\tfrac{j^2-1}{24}A_0^2+O(A_0^3)\), so its logarithm has valuation \(2h\).
+For every \(j\), \(R_j=j\big(1+\tfrac{j-1}2A_0\big)+O(A_0^2)\).
+\end{lemma}
+
+\begin{proof}
+Write \(T=1+X\) with \(X=A_0\).
+Then \(R_j=j+\binom j2X+\binom j3X^2+O(X^3)\) and \(T^{-b'}=1-b'X+\tfrac{b'(b'+1)}2X^2+O(X^3)\).
+The linear coefficient of the product is \(j((j-1)/2-b')\), which is divisible by \(p\), and \(|pX|\le|X|^3\) since \(p\ge5\).
+With \(b'=(j-1)/2\) the quadratic coefficient is \(j(j^2-1)/24\).
+Finally \(j/\omega(j)\in1+p\Zp\subset1+O(X^3)\).
+The last formula is the first two terms of \(R_j\).
+\end{proof}
+
+\begin{theorem}\label{th:generation}
+Each of the following generates \(K\) over \(\Qp\): \(a^i\) for every nonzero integer \(i\), \(\delta\), and \(\lambda\).
+More precisely, for odd \(p\) and every nonidentity \(\sigma\in\operatorname{Gal}(K/\Qp)\), the principal part of \(\sigma(a)/a\) has nonzero logarithm, of valuation \(2h\) if \(\sigma\ne\sigma_{-1}\), \(dk-h\) if \(\sigma=\sigma_{-1}\) and \(d\) is even, and \(dk\) if \(\sigma=\sigma_{-1}\) and \(d\) is odd.
+\end{theorem}
+
+\begin{proof}
+For \(p=2\) there is nothing to prove, so let \(p\) be odd.
+We have \(\sigma_j(a)/a=R_j\,\sigma_j(U_0)/U_0\), and \(v(\sigma_j(U_0)/U_0-1)\ge dk-h>2h\).
+
+\emph{Powers of the scale.}
+If \(j\not\equiv\pm1\), Lemma~\ref{le:Rj} shows that the principal part of \(R_j\) has logarithm of valuation \(2h\), so the same holds for \(\sigma_j(a)/a\).
+For \(\sigma=\sigma_{-1}\), \(R_{-1}=-T^{-1}\) is a root of unity, and we must show \(\sigma(U_0)\ne U_0\).
+We have \(\sigma(A_0)=-A_0/T\) and \(\sigma(x_0)=(-1)^dx_0\), since \(T^d=1\).
+If \(d\) is even, \(\sigma(x_0/A_0)=-Tx_0/A_0\), so by Theorem~\ref{th:marker} \(\sigma(U_0)-U_0=-(1+T)x_0/A_0+O(x_0)\), of valuation \(dk-h\).
+If \(d\) is odd, \(\sigma(x_0/A_0)-x_0/A_0=(T-1)x_0/A_0=x_0\) and \(\sigma(x_0)-x_0=-2x_0\), so \(\sigma(U_0)-U_0=-x_0+O(\theta x_0)\), of valuation \(dk\).
+In the odd case both terms of \eqref{eq:marker} are needed.
+In all cases the principal part of \(\sigma(a)/a\) has nonzero logarithm, so \((\sigma(a)/a)^i\ne1\) for \(i\ne0\), and \(a^i\) generates \(K\).
+
+\emph{The fast multiplier.}
+By Theorem~\ref{th:jets}, \(\delta x=1-b_*+O(x/d)\), so
+\[
+ \frac{\sigma(\delta)}\delta=\frac{\sigma(\delta x)}{\delta x}\Big(\frac{\sigma(a)}a\Big)^{-d},\qquad \frac{\sigma(\delta x)}{\delta x}=1+O(b_*).
+\]
+If \(\sigma=\sigma_j\) with \(j\not\equiv\pm1\), then \(d\ge p\ge5\), so \((d-1)k>e+2h\), and the logarithm of \(\sigma(\delta)/\delta\) has valuation exactly \(e+2h\).
+If \(\sigma=\sigma_{-1}\) and \(d\) is odd, then \(\sigma(a)/a\equiv-1\) and \(\sigma(\delta)/\delta\equiv(-1)^{-d}=-1\) modulo \(\theta\).
+If \(\sigma=\sigma_{-1}\) and \(d\) is even, then \((\sigma(a)/a)^{-d}=(\sigma(U_0)/U_0)^{-d}\) has logarithm of valuation \(e+dk-h\).
+Also \(\sigma(b_*)=(\sigma(a))^{d-1}\equiv-Tb_*\equiv-b_*\) modulo \(\theta b_*\), so \(\sigma(\delta x)/\delta x-1\) has valuation exactly \((d-1)k\), which is smaller than \(e+dk-h\).
+In each case \(\sigma(\delta)\ne\delta\).
+
+\emph{The slow multiplier.}
+By Theorem~\ref{th:jets}, \(J-(1+d)=b_*(1+a/d)+O(C)=a_0^{d-1}T+O(C)\), using \(a/d=A_0+O(x)\), \(|b_*x|\le|C|\) and \(v(U_0-1)\ge e\).
+Then \(\sigma_j(a_0^{d-1}T)/(a_0^{d-1}T)=R_j^{d-1}T^{j-1}\).
+If \(j^{d-1}\not\equiv1\) modulo \(p\), this reduces to \(j^{d-1}\ne1\), and \(\sigma_j(J)-J\) has valuation \((d-1)k<e+(d-1)k=v(C)\).
+If \(j^{d-1}\equiv1\), Lemma~\ref{le:Rj} and \(p\mid d\) give \(R_j^{d-1}T^{j-1}-1\equiv\tfrac{j-1}2A_0\) modulo \(\theta^2\), so \(\sigma_j(J)-J\) has valuation \((d-1)k+h\), which is again less than \(v(C)\) because \(e\ge1>h\).
+So \(\sigma_j(\lambda)\ne\lambda\) for \(j\ne1\).
+\end{proof}
+
+\begin{remark}\label{re:ramification}
+The field \(K\) is totally and tamely ramified of degree \(p-1\), with discriminant exponent \(p-2\) and, for odd \(p\), conductor exponent \(1\).
+By Theorem~\ref{th:generation}, these are also the invariants of \(\Qp(a)\), \(\Qp(\delta)\) and \(\Qp(\lambda)\).
+The valuation of \(\delta\) alone only shows that \([\Qp(\delta):\Qp]\ge(p-1)/\gcd(d,p-1)\).
+The corrections of Theorems~\ref{th:jets} and~\ref{th:marker} are needed for the remaining automorphisms, including inversion.
+\end{remark}
+
+\subsection{No resonance between the two multipliers}\label{su:resonance}
+
+\begin{theorem}\label{th:nonres}
+For every integer \(m\ge2\), \(\lambda^m\ne\delta\).
+\end{theorem}
+
+\begin{proof}
+Since \(v(\lambda^m)=-me\) and \(v(\delta)=-dk\), a resonance forces \(m=dk/e=d(Ne+1)/(Ne)\) to be an integer.
+Then \(v(m)=e+v(Ne+1)-v(e)\ge e-v(e)\ge1\).
+
+\emph{Case \(p\ge5\).}
+Take \(\sigma=\sigma_j\) with \(j\not\equiv\pm1\).
+By the proof of Theorem~\ref{th:generation}, \(\log(\sigma(\delta)/\delta)\) has valuation \(e+2h\).
+Since \(\sigma(J)/J=1+O(a_0^{d-1})\), the logarithm of \((\sigma(\lambda)/\lambda)^m\) has valuation at least \((d-1)k+1>e+2h\).
+So \((\sigma(\lambda)/\lambda)^m\ne\sigma(\delta)/\delta\), which excludes \(\lambda^m=\delta\).
+
+\emph{Case \(p=3\).}
+Integrality of \(m=d(2e+1)/(2e)\) forces \(2e\mid d\), so \(d\) is even.
+For the inversion \(\sigma\), \(\log(\sigma(\delta)/\delta)\) has valuation \((d-1)k\), and since \((-1)^{d-1}\ne1\), \(\sigma(J)-J\) has valuation \((d-1)k\), so \(\log((\sigma(\lambda)/\lambda)^m)\) has valuation \((d-1)k+v(m)>(d-1)k\).
+
+\emph{Case \(p=2\), \(d=2\).}
+Here \(m=4\) and \(a=4\alpha\) with \(\alpha\in\mathbb Z_2^\times\).
+Theorem~\ref{th:jets} gives \(16\delta=\alpha^{-2}(1-a-a^2/2+O(a^3/2))\equiv1-4\alpha\equiv5\) modulo \(8\), while \(J=2\lambda\) is odd, so \((2\lambda)^4\equiv1\) modulo \(8\).
+
+\emph{Case \(p=2\), \(d\ge4\).}
+Here \(m=d+s\) with \(s=d/e\) an integer.
+Write \(d=2^eD'\) with \(D'\) odd and put \(L_0=(d-1)(e+1)=v(b_*)\).
+By Theorem~\ref{th:jets}, \(J=(1+d)(1+O(2^{L_0}))\) and \(\delta=x^{-1}(1+O(2^{L_0}))\).
+Here \(T=-1\), \(a_0=-2d\), and \(x=a_0^d(1+O(2^{L_0}))\) because \(v(U_0^d-1)\ge e+dk-1>L_0\).
+So \(\lambda^m=\delta\) would give \((1+d)^m(2d)^dd^{-m}\equiv1\) modulo \(2^{L_0}\).
+Since \(d+s=s(e+1)\) and \(d^{-s}=2^{-d}D'^{-s}\), this reads
+\[
+ y^s\equiv1\pmod{2^{L_0}},\qquad y=\frac{(1+d)^{e+1}}{D'} .
+\]
+Choose \(\epsilon=\pm1\) with \(\epsilon y\equiv1\) modulo \(4\).
+If \(\epsilon^s=-1\), then \((\epsilon y)^s\equiv-1\) modulo \(2^{L_0}\), which is impossible since \((\epsilon y)^s\equiv1\) modulo \(4\).
+Otherwise \(s\log(\epsilon y)\equiv0\) modulo \(2^{L_0}\), and the logarithm is an isometry on \(1+4\mathbb Z_2\), so \(v(y-\epsilon)\ge L_0-v(s)\).
+Hence the positive integer \((1+d)^{e+1}-\epsilon D'\) is divisible by \(2^{L_0-v(s)}\), and \(v(s)\le e\).
+For \(d=4\) this integer is \(124\) or \(126\), less than \(2^{L_0-v(s)}=2^8\).
+For even \(d\ge6\), \(d+1\le2^{d-3}\), so \((1+d)^{e+1}+D'\le2^{1+(e+1)(d-3)}<2^{L_0-e}\), because \(1+(e+1)(d-3)<(e+1)(d-1)-e\).
+In both cases a positive integer smaller than \(2^{L_0-v(s)}\) would be divisible by it, a contradiction.
+\end{proof}

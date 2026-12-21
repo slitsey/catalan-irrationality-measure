@@ -1,0 +1,234 @@
+\section{Preliminaries}\label{se:prelim}
+
+This section fixes the notation of the paper and collects the standard facts that both parts use.
+Each fact is classical.
+We give short proofs where they fit in a few lines, so that the paper is self-contained.
+
+\subsection{Notation}\label{su:notation}
+
+The open disk $\{|z|<s\}$ is $D_s$, its closure is $\overline D_s$, the unit disk is $\DD=D_1$ and $\T=\partial\DD$.
+For a function meromorphic in a domain, $Z(\cdot)$ and $P(\cdot)$ are the divisors of zeros and poles in that domain, counted with order.
+A bar on a divisor conjugates its points and keeps the orders, and multiplication of a divisor by a number moves its points and keeps the orders.
+We write $(a;q)_k=\prod_{s=0}^{k-1}(1-aq^s)$ for $0\le k\le\infty$, and
+\[
+\genfrac{[}{]}{0pt}{}{b}{n}_q=\prod_{j=1}^n\frac{1-q^{b-n+j}}{1-q^j}
+\]
+for the Gaussian binomial coefficient.
+For a polynomial $V$ we write $\|V\|_1$ for the sum of the moduli of its coefficients, and $\|\cdot\|_K$ for the supremum norm on a set $K$.
+The letter $e$ denotes Euler's number, and $e(x)=e^{2\pi ix}$ where this is said, except that in Subsection~\ref{su:Mproducts} and Section~\ref{se:rotating} the letter $e$ also denotes the vector $(1,1)^T$.
+
+On the Riemann sphere $\widehat\C$ we use the chordal metric
+\[
+\chi(\alpha,\beta)=\frac{|\alpha-\beta|}{\sqrt{1+|\alpha|^2}\sqrt{1+|\beta|^2}},\qquad\chi(\alpha,\infty)=\frac1{\sqrt{1+|\alpha|^2}}.
+\]
+It is a metric with maximum one, invariant under $w\mapsto1/w$.
+If $\alpha=a_1/b_1$ and $\beta=a_2/b_2$ with $(a_k,b_k)\ne(0,0)$, then
+\begin{equation}\label{eq:chordal}
+\chi(\alpha,\beta)=\frac{|a_1b_2-a_2b_1|}{|(a_1,b_1)|\,|(a_2,b_2)|},\qquad|(a,b)|=(|a|^2+|b|^2)^{1/2}.
+\end{equation}
+The spherical derivative of a meromorphic function $g$ is $g^\#=|g'|/(1+|g|^2)$, computed in the reciprocal chart at a pole.
+
+\begin{lemma}\label{le:chordal}
+Let $M\ge0$, $|\alpha|\le M$ and $\beta\in\widehat\C$.
+\begin{enumerate}
+\item[(a)] $\chi(w,w+\delta)\le|\delta|$ for $w,\delta\in\C$.
+\item[(b)] If $\chi(\alpha,\beta)\le1/(2\sqrt{1+M^2})$, then $\beta$ is finite and $|\alpha-\beta|\le2(1+M^2)\chi(\alpha,\beta)$.
+\item[(c)] There is $c_M>0$ such that $|\alpha-\beta|\ge\epsilon$ with $0<\epsilon\le1$ implies $\chi(\alpha,\beta)\ge c_M\epsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) holds since the denominator of $\chi$ is at least one.
+For (b), $\chi(\beta,\infty)\ge\chi(\alpha,\infty)-\chi(\alpha,\beta)\ge1/(2\sqrt{1+M^2})$, so $\sqrt{1+|\beta|^2}\le2\sqrt{1+M^2}$.
+For (c), if $|\beta|\le2M+1$ the definition gives the bound, and otherwise $\chi(\alpha,\beta)\ge(1+M^2)^{-1/2}-(1+(2M+1)^2)^{-1/2}>0$.
+\end{proof}
+
+The two parts follow the notation of their own literature.
+Part~I follows Lubinsky, Buslaev and the literature on convergence of diagonal approximants, where $n$ is the index of $[n/n]$ and $q$ is the Rogers--Ramanujan nome.
+Part~II follows the literature on Hankel determinants and $q$-orthogonal polynomials, where $n$ is a shift and $q$ a ratio of modulus less than one.
+A few letters therefore have different meanings in different places.
+Table~\ref{tab:symbols} lists them, and inside each section the meaning is fixed as stated there.
+A letter not in the table, or a letter of the table outside the places listed, is local to the section, lemma or proof that defines it.
+
+\begin{table}[ht]
+\caption{Letters whose meaning depends on the section}\label{tab:symbols}
+\small
+\begin{tabular}{@{}p{1.3cm}p{13.4cm}@{}}
+\hline
+Symbol & Meaning \\
+\hline
+$[m/r]_F$ & The Pad\'e approximant with numerator degree at most $m$ and denominator degree at most $r$, everywhere.\\
+$n$ & In Lemma~\ref{le:reduced}, in Part~I except Subsection~\ref{su:V}, and in the parts of Section~\ref{se:intro} on Part~I: the index of the diagonal entry $[n/n]$.
+In Lemma~\ref{le:hankel}, in Subsection~\ref{su:V}, in Part~II and in the parts of Section~\ref{se:intro} on Part~II: the shift, with entries of type $[n+r-1/r]$ for every $n\ge0$. The diagonal is $n=1$.\\
+$r$ & In Section~\ref{se:complements} and Part~II: the denominator degree. Elsewhere in Part~I: a radius, in Section~\ref{se:capacity} the fixed radius of~\eqref{q:eq-C-const} or of Subsection~\ref{q:su-three}.\\
+$q$ & In Sections~\ref{se:rotating}, \ref{se:angles} and Subsection~\ref{su:V}: the nome of $H_q$, $q=e^{2\pi i\theta}$. In Section~\ref{se:capacity}: the reversal $t^nQ(1/t)$ of a Pad\'e denominator. In Part~II: the limit ratio of consecutive nodes, $0<|q|<1$. In Section~\ref{se:application} this ratio is $q=g(1)$ for the Feigenbaum resolvent, and $q_d$ at critical order $d$.\\
+$h$ & In Lemma~\ref{le:reduced} and Section~\ref{se:smalldisks}: the reduced degree. In Section~\ref{se:capacity}: the fixed constant of~\eqref{q:eq-C-const} or of Subsection~\ref{q:su-three}. In Sections~\ref{se:heights} and~\ref{se:application}: the logarithmic height, and in Subsection~\ref{p:su:orders} also the inverse branch $h_d$. In Sections~\ref{se:contracting} and~\ref{se:application}: the constant $h^0$ of Subsection~\ref{su:setting}.\\
+$D$ & Everywhere: $D_s=\{|z|<s\}$ and $D(c,s)$ for disks. In Sections~\ref{se:contracting} and~\ref{se:jroot}: the product $D(z)=\prod_i(1-zx_i)$. In Sections~\ref{se:heights}, \ref{se:application} and~\ref{se:open}: the degree of a number field.\\
+$d$ & In Section~\ref{se:application}: the Taylor coefficients $d_k$ of $\mathcal R$ as in~\cite{Resolvent}, the critical order $d$ in Subsection~\ref{p:su:orders}, and $d=r-j$ in Theorem~\ref{th:feig}(e) as in Theorem~\ref{th:resol}.\\
+$R$ & In Part~II: the approximant $R=P/Q$. The resolvent of Section~\ref{se:application} is $\mathcal R$.\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Pad\'e approximants}\label{su:padeprelim}
+
+Let $F(z)=\sum_{k\ge0}u_kz^k$ be a power series, with $u_k=0$ for $k<0$.
+For integers $m,r\ge0$ consider pairs of polynomials $(P,Q)$ with
+\begin{equation}\label{eq:padepair}
+\deg P\le m,\qquad\deg Q\le r,\qquad Q\ne0,\qquad QF-P=O(z^{m+r+1}).
+\end{equation}
+Such pairs exist, since there are more unknown coefficients than conditions.
+For two pairs the polynomial $PQ'-P'Q=Q(Q'F-P')-Q'(QF-P)$ has degree at most $m+r$ and vanishes to order $m+r+1$, so it is zero.
+So all pairs give the same rational function, the Pad\'e approximant $[m/r]_F$~\cite{BakerGM}.
+Written in lowest terms with denominator equal to one at $0$, it is the \emph{reduced pair} $(\tilde P,\tilde Q)$.
+The poles of $[m/r]_F$ are the zeros of $\tilde Q$, with multiplicity.
+A pair with $Q(0)=1$ is called \emph{normalized}, and when one exists we say that the entry of type $[m/r]$ \emph{exists}, or that the index has normalized full contact.
+For the diagonal, $m=r=n$, a pair always exists, and we call it a \emph{homogeneous solution} at index $n$.
+The entry has \emph{full degree and exact contact} if a normalized pair has $\deg P=m$, $\deg Q=r$, $\gcd(P,Q)=1$ and $QF-P$ vanishes to order exactly $m+r+1$.
+
+\begin{lemma}\label{le:reduced}
+\begin{enumerate}
+\item[(a)] Every pair has the form $(g\tilde P,g\tilde Q)$ with a polynomial $g$.
+If the entry of type $[m/r]$ exists, then $(\tilde P,\tilde Q)$ is a normalized pair, and among the normalized pairs it is the only one with denominator of least degree.
+\item[(b)] For the diagonal let $h=\max(\deg\tilde P,\deg\tilde Q)$.
+Then $\tilde QF-\tilde P=O(z^{n+h+1})$, so $[n/n]_F$ is the entry with normalized full contact at index $h$, and $(z^{n-h}\tilde P,z^{n-h}\tilde Q)$ is a homogeneous solution at index $n$.
+If $h$ is bounded on an infinite set of indices, then $F$ is rational and $[n/n]_F=F$ for all large $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first statement follows from $P\tilde Q=\tilde PQ$ and coprimality.
+For a normalized pair $(g\tilde P,g\tilde Q)$ we have $g(0)\ne0$, and $g\cdot(\tilde QF-\tilde P)=O(z^{m+r+1})$ gives the contact for the reduced pair.
+(b) A solution $(g\tilde P,g\tilde Q)$ at index $n$ has $\deg g\le n-h$, so $g$ vanishes at $0$ to order at most $n-h$, and $\tilde QF-\tilde P=O(z^{2n+1-(n-h)})$.
+If $h$ is bounded on an infinite set, one rational function occurs for infinitely many $n$ with unbounded contact, so it equals $F$.
+If $F=P/Q$ in lowest terms with $\max(\deg P,\deg Q)=a$, then $(P,Q)$ is a solution at every index $n\ge a$.
+\end{proof}
+
+In Lemma~\ref{le:reduced} the integer $n$ is the index of the diagonal entry $[n/n]_F$.
+In the next paragraph and Lemma~\ref{le:hankel}, as in Part~II, $n$ is instead the shift of the Hankel determinants, and the entries are those of type $[n+r-1/r]_F$.
+The diagonal entry $[r/r]_F$ is the case $n=1$.
+For a given shift $n\ge0$ let $\Lambda$ be the linear functional on polynomials with $\Lambda(X^k)=u_{n+k}$.
+For a function $g$ for which the entries make sense put
+\[
+\Delta_s[g]=\det\bigl(\Lambda(X^{i+k}g)\bigr)_{0\le i,k<s},\qquad\Delta_s=\Delta_s[1],
+\]
+so that $\Delta_s[X]$ is the Hankel determinant at shift $n+1$.
+The coefficient of $z^{n+r+i}$ in $QF$, for $Q=z^rp(1/z)$ with $p=\sum_kp_kt^k$, is $\sum_kp_ku_{n+i+k}=\Lambda(X^ip)$.
+
+\begin{lemma}\label{le:hankel}
+Let $r\ge1$ and consider the entries of type $[n+r-1/r]_F$.
+\begin{enumerate}
+\item[(a)] If $\Delta_r\ne0$, there is a unique monic polynomial $p$ of degree $r$ with $\Lambda(X^ip)=0$ for $0\le i<r$, and
+\[
+p(t)=\frac{\Delta_r[t-X]}{\Delta_r},\qquad Q(z)=z^rp(1/z)=\frac{\Delta_r[1-zX]}{\Delta_r}.
+\]
+The normalized pair of type $[n+r-1/r]$ exists and is unique.
+Its denominator is $Q$, its numerator is the truncation of $QF$ at degree $n+r-1$, and $QF-P=\sum_{i\ge r}\Lambda(X^ip)z^{n+r+i}$ with $\Lambda(X^rp)=\Delta_{r+1}/\Delta_r$.
+\item[(b)] If moreover $\Delta_r[X]\ne0$, then $p(0)=(-1)^r\Delta_r[X]/\Delta_r\ne0$, $\deg Q=r$, and $\gcd(P,Q)=1$.
+\item[(c)] If moreover $\Delta_{r+1}\ne0$, the contact has order exactly $n+2r$.
+\item[(d)] For the diagonal, $n=1$, the numerator has degree $r$ if $\det(u_{a+b})_{0\le a,b\le r}\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The conditions on $p=\sum_kp_kt^k$, $p_r=1$, form a linear system with matrix $H=(\Lambda(X^{i+k}))_{i,k<r}$.
+Let $H_1=(\Lambda(X^{i+k+1}))_{i,k<r}$.
+In the monomial basis, $H^{-1}H_1$ is the matrix of the map $\phi\mapsto$ the unique polynomial $\tilde\phi$ of degree less than $r$ with $\Lambda(f\tilde\phi)=\Lambda(fX\phi)$ for $\deg f<r$.
+It sends $X^k$ to $X^{k+1}$ for $k<r-1$ and $X^{r-1}$ to $X^r-p$, so it is a companion matrix with characteristic polynomial $p$.
+Hence $\Delta_r[t-X]=\det(tH-H_1)=\Delta_rp(t)$, and similarly for $\Delta_r[1-zX]$.
+By the remark before the lemma a polynomial $Q$ of degree at most $r$ with $Q(0)=1$ is the denominator of a normalized pair exactly when its reversal $t^rQ(1/t)$ satisfies the conditions, so the normalized pair is unique.
+Replacing the last column of $(\Lambda(X^{i+k}))_{i,k\le r}$ by $\sum_kp_k$ times column $k$ gives $\Delta_{r+1}=\Delta_r\Lambda(X^rp)$.
+(b) $p(0)=(-1)^r\det(H^{-1}H_1)$, so $\deg Q=r$.
+A common factor $\varsigma$ of $P$ and $Q$ has $\varsigma(0)\ne0$, and dividing by it gives a normalized pair with a denominator of degree less than $r$, contrary to uniqueness.
+(c) follows from (a).
+(d) For $n=1$ the coefficient of $z^r$ in $P$ is $\sum_i([z^i]Q)\,u_{r-i}$.
+If it vanished, the coefficient vector of $Q$, reversed, would be a nonzero kernel vector of $(u_{a+b})_{0\le a,b\le r}$, by the conditions in (a).
+\end{proof}
+
+The model of Part~II is the functional $\Lambda(X^k)=1/(1-cq^k)$.
+Its Hankel determinants are Cauchy determinants: for $a_i=q^i$, $b_k=cq^k$ and $j\ge1$,
+\begin{equation}\label{eq:cauchy}
+\det\Bigl(\frac1{1-cq^{i+k}}\Bigr)_{0\le i,k<j}=\frac{\prod_{0\le i<k<j}(a_k-a_i)(b_k-b_i)}{\prod_{0\le i,k<j}(1-a_ib_k)}
+=\frac{c^{j(j-1)/2}\prod_{0\le i<k<j}(q^k-q^i)^2}{\prod_{0\le i,k<j}(1-cq^{i+k})}.
+\end{equation}
+
+We also use three classical $q$-series identities.
+For $q$ not a root of unity and integers $b,n\ge0$,
+\begin{equation}\label{eq:qbinom}
+[u^n]\prod_{j=1}^b(1+uq^j)=q^{n(n+1)/2}\genfrac{[}{]}{0pt}{}{b}{n}_q .
+\end{equation}
+This follows by induction on $b$ from $\prod_{j\le b}(1+uq^j)=(1+uq^b)\prod_{j<b}(1+uq^j)$ and the Pascal rule $\genfrac{[}{]}{0pt}{}{b}{n}_q=\genfrac{[}{]}{0pt}{}{b-1}{n}_q+q^{b-n}\genfrac{[}{]}{0pt}{}{b-1}{n-1}_q$.
+For $|q|<1$ Euler's identity
+\begin{equation}\label{eq:euler}
+(u;q)_\infty=\sum_{k\ge0}\frac{(-1)^kq^{k(k-1)/2}u^k}{(q;q)_k}
+\end{equation}
+follows by comparing coefficients in $\Phi(u)=(1-u)\Phi(qu)$, $\Phi(0)=1$, which both sides satisfy.
+For $|q|=1$ not a root of unity, the formal power series $\mathcal E_q(z)=\exp\bigl(\sum_{n\ge1}z^n/(n(1-q^n))\bigr)$ satisfies $\mathcal E_q(qz)=(1-z)\mathcal E_q(z)$, hence
+\begin{equation}\label{eq:qexp}
+[z^j]\mathcal E_q=\frac1{(q;q)_j}.
+\end{equation}
+
+\subsection{Products of the matrices $M(v)$}\label{su:Mproducts}
+
+Continued fractions enter through the matrices
+\[
+M(v)=\begin{pmatrix}1&v\\1&0\end{pmatrix},\qquad e=\binom11,\qquad e_1=\binom10,\qquad e_2=\binom01.
+\]
+A nonzero vector $(v_1,v_2)^T$ has the coordinate $v_1/v_2\in\widehat\C$, and $M(x)$ acts on it by the M\"obius map $w\mapsto1+x/w$.
+Also $\det M(v)=-v$.
+
+\begin{lemma}\label{le:Mprod}
+Let $v_1,\dots,v_k\in\C$ and $\Pi_k=M(v_1)\cdots M(v_k)$.
+\begin{enumerate}
+\item[(a)] The first column of $\Pi_k$ is $(\alpha_k,\gamma_k)^T$, where $\alpha_k$ is the sum of $\prod_{j\in S}v_j$ over the sets $S\subseteq\{1,\dots,k-1\}$ without two consecutive integers, and $\gamma_k$ is the same sum over $S\subseteq\{2,\dots,k-1\}$, with $\gamma_0=0$.
+The second column is $v_k$ times the first column of $\Pi_{k-1}$.
+\item[(b)] If $v_j=p^{j_0+j}u$ with $|p|=1$, then $[u^s]\alpha_k=p^{sj_0+s(s-1)/2}[X^s]\prod_{j=1}^{k-s}(1+p^jX)$, and similarly for $\gamma_k$ with $k-s-1$ factors starting at $p^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Pi_ke_1=\Pi_{k-1}e$ and $\Pi_{k-1}e_2=v_{k-1}\Pi_{k-2}e_1$, so the first columns satisfy $\Pi_ke_1=\Pi_{k-1}e_1+v_{k-1}\Pi_{k-2}e_1$.
+The subset sums satisfy the same recursion, according to whether $k-1\in S$.
+(b) The map $j_i\mapsto j_i-(i-1)$ on $S=\{j_1<\dots<j_s\}$ is a bijection onto the $s$-subsets of $\{1,\dots,k-s\}$ and lowers $\sum j_i$ by $s(s-1)/2$.
+\end{proof}
+
+\subsection{Capacity}\label{su:capprelim}
+
+For a compact set $E\subset\C$ the logarithmic energy of a Borel probability measure $\mu$ on $E$ is $I(\mu)=\iint\log(1/|z-w|)\,d\mu(z)\,d\mu(w)$, and the logarithmic capacity is $\capa(E)=\exp(-\inf_\mu I(\mu))$.
+For other sets capacity means inner capacity, the supremum over compact subsets.
+It is monotone.
+A sequence of rational functions $R_n$ converges to $f$ in capacity, respectively in area, on a compact set $K$ if for every $\epsilon>0$ the capacity, respectively the planar measure, of the set of $z\in K$ where $f$ or $R_n$ has a pole, or $|R_n(z)-f(z)|\ge\epsilon$, tends to zero.
+On the closed unit disk we often use the kernel $\log(2/|z-w|)$, which is nonnegative there.
+
+We use only the following elementary facts about capacity.
+
+\begin{lemma}\label{le:cap}
+\begin{enumerate}
+\item[(a)] If $V\subset\C$ is compact with $\operatorname{area}(V)\ge c>0$, then $\capa(V)\ge\exp(-\pi/(2c))$.
+\item[(b)] A union of $b\ge1$ closed disks of radius $\delta<1/4$ contained in $\DD$ has capacity at most $2(2\delta)^{1/b}$.
+\item[(c)] For every $b>0$ there is $L_b\ge1$ such that $\sup_E|V|\ge e^{-L_b\deg V}\|V\|_{\overline\DD}$ for every polynomial $V\ne0$ and every set $E\subset\overline\DD$ of area at least $b$ or of capacity at least $b$.
+\item[(d)] If $Q_n$ are polynomials of degree at most $n$ with $\|Q_n\|_1=1$ and $\log\beta_n/n\to-\infty$, then $\capa\{|z|\le1:|Q_n(z)|\le\beta_n\}\to0$.
+\item[(e)] If $g$ is meromorphic in $\DD$ and rational functions $R_k$ converge to $g$ locally uniformly in the chordal metric, then $R_k\to g$ in capacity on every compact subset of $\DD$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For the normalized area measure $\mu$ on $V$, dropping the negative part of the kernel, the inner integral is at most $\int_{|w-z|<1}\log(1/|z-w|)\,dA(w)=\pi/2$, so $I(\mu)\le\pi/(2c)$.
+
+(b) Split a probability measure $\nu$ on the union into the parts $\nu_i$ on the disks, of masses $m_i$.
+Pairs in one disk contribute at least $\log(1/(2\delta))$ and all pairs at least $-\log2$, so $I(\nu)\ge\sum m_i^2\log(1/(2\delta))-\log2\ge b^{-1}\log(1/(2\delta))-\log2$.
+
+(c) Write $V=c\prod(z-u)$, so $\|V\|_{\overline\DD}\le|c|\prod(1+|u|)$ and $\log|V(z)|\ge\log\|V\|-\sum_u\log((1+|u|)/|z-u|)$.
+For a set of area at least $b$ average over the set: a root with $|u|\ge2$ contributes at most $\log3$, and a root with $|u|<2$ at most $\log3+\pi/(2b)$.
+For a set of capacity at least $b$ take a compact subset $E$ of capacity at least $b/2$ and its equilibrium measure $\mu$.
+For the kernel $\log(2/|z-w|)$ its energy is $I_0=\log(2/\capa E)\le\log(4/b)$, and its potential $p$ satisfies $\int p\,d\mu=I_0$.
+So $F=\{z\in E:p(z)\le2I_0\}$ is compact with $\mu(F)\ge1/2$, and the normalized restriction $\nu$ of $\mu$ to $F$ has potential at most $4I_0$ on $F$.
+For a root $u$ and a nearest point $u_*\in F$ one has $|z-u_*|\le2|z-u|$ on $F$, so $\int\log(1/|z-u|)\,d\nu\le4I_0$ for every $u\in\C$.
+Averaging against $\nu$ gives $L_b=\log3+4\log(4/b)$.
+
+(d) Since $\|Q_n\|_{\overline\DD}\ge\|Q_n\|_1/(n+1)$, part (c) gives $\beta_n\ge e^{-L_bn}/(n+1)$ on a set of capacity at least $b$, which fails for large $n$.
+
+(e) Let $K\subset\DD$ be compact, $\epsilon>0$, and $\zeta_1,\dots,\zeta_b$ the poles of $g$ in $K$.
+On $K$ minus the open $\delta$-disks about them $g$ is bounded, and Lemma~\ref{le:chordal}(b) shows that the exceptional set lies in the union of the closed $\delta$-disks for large $k$.
+If $b=0$ it is empty for large $k$, and otherwise its capacity is at most $2(2\delta)^{1/b}$ by (b).
+\end{proof}

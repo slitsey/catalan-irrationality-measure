@@ -1,0 +1,410 @@
+\subsection{Normality and the characteristic of $H_q$}\label{su:ae}
+
+This subsection prepares the proof that no irrational angle admits a BGW subsequence on $\DD$.
+The link between Pad\'e selection and function theory is the following.
+If some reflection matched all but finitely many poles of $H_q$, then $H_q$ would be a normal function on $\DD$, and its Nevanlinna characteristic would grow more slowly than $\log\frac1{1-r}$.
+We prove this implication in Proposition~\ref{pr:ae}.
+We also prove two facts that hold at every irrational angle.
+The transfer products of the continued fraction are unbounded at every point of the unit circle (Lemma~\ref{e:lm:unbounded}).
+When the series $G_q$ has radius one, the characteristic is unbounded (Proposition~\ref{e:pr:Tlarge}).
+Theorem~\ref{th:16} then shows that $H_q$ is never normal.
+
+Throughout, $\theta$ is irrational, $q=e^{2\pi i\theta}$ and $f=H_q$.
+We write $e(x)=e^{2\pi ix}$ and $M(v)=\begin{pmatrix}1&v\\1&0\end{pmatrix}$, so that $M(v)\cdot w=1+v/w$ as a M\"obius map.
+The spherical derivative of a meromorphic function $g$ is $g^\#=|g'|/(1+|g|^2)$, computed in the reciprocal chart at a pole.
+For $0<r<1$ put
+\[
+\mathcal A(r)=\frac1\pi\int_{|z|<r}(f^\#)^2\,dA,\qquad \mathcal T(r)=\int_0^r\mathcal A(\rho)\,\frac{d\rho}{\rho}.
+\]
+Here $\mathcal A(r)$ is the spherical area of $f(D_r)$ divided by the area of the sphere, counted with multiplicity, and $\mathcal T$ is the Ahlfors--Shimizu characteristic.
+We call $f$ \emph{normal} if $\sup_{z\in \DD}(1-|z|)f^\#(z)<\infty$.
+For $s\in\C$ and $n\ge0$ we use the transfer products
+\begin{equation}\label{e:eq:Ln}
+L_n(s)=M(s)M(qs)\cdots M(q^{n-1}s),\qquad L_0=I.
+\end{equation}
+By Lemma~\ref{g:lm:fe}(1), $f(z)=M(qz)\cdot f(qz)$, and hence $f(z)=L_n(qz)\cdot f(q^nz)$ for $z\in \DD$ and $n\ge0$.
+The determinant of $L_n(s)$ is $\prod_{j=0}^{n-1}(-q^js)$.
+For $|s|=1$ it has modulus one, and then $\|L_n(s)^{-1}\|=\|L_n(s)\|$ in the operator norm.
+
+\subsubsection{Unbounded transfer products}
+
+\begin{lemma}\label{e:lm:unbounded}
+For every $s$ with $|s|=1$ the norms $\|L_n(s)\|$, $n\ge0$, are unbounded.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\|L_n(s)\|\le B$ for all $n$.
+Then also $\|L_n(s)^{-1}\|\le B$.
+For $j,k\ge0$ we have $L_k(q^js)=L_j(s)^{-1}L_{j+k}(s)$, so $\|L_k(q^js)\|\le B^2$.
+The points $q^js$ are dense in $\T$ and $L_k$ is continuous.
+Hence $\|L_k(u)\|\le B^2$ for all $k\ge0$ and all $|u|=1$.
+
+Let $c_n(z)$ be the upper left entry of $L_n(qz)=M(qz)M(q^2z)\cdots M(q^nz)$.
+By Lemma~\ref{le:Mprod} and~\eqref{eq:qbinom}, with $g(b,n)$ the Gaussian binomial, for $n\ge2k$,
+\[
+[z^k]c_n=q^{k(k-1)/2}\,q^{k(k+1)/2}g(n-k,k)=\frac{q^{k^2}}{(q;q)_k}\,\Pi_k(q^n),\qquad \Pi_k(X)=\prod_{h=0}^{k-1}\bigl(1-q^{-k-h}X\bigr).
+\]
+The polynomial $\Pi_k$ has constant term $1$.
+
+Fix $K\ge0$.
+By Parseval on $|z|=1$, for every $n\ge2K$,
+\[
+\sum_{k=0}^K\frac{|\Pi_k(q^n)|^2}{|(q;q)_k|^2}\le\int_0^{2\pi}|c_n(e^{i\varphi})|^2\frac{d\varphi}{2\pi}\le B^4.
+\]
+Average over $2K\le n<2K+N$ and let $N\to\infty$.
+Since $q^n$ is equidistributed on $\T$, the average of $|\Pi_k(q^n)|^2$ tends to $\int_\T|\Pi_k|^2\,|dX|/2\pi$.
+By Parseval this integral is at least the square of the constant coefficient, which is $1$.
+Hence $\sum_{k\le K}|(q;q)_k|^{-2}\le B^4$ for every $K$.
+
+Therefore $E(z)=\sum_{k\ge0}z^k/(q;q)_k$ belongs to the Hardy space $H^2$.
+By~\eqref{eq:qexp} and the proof of Lemma~\ref{g:lm:series}, $E(qz)=(1-z)E(z)$ in $\DD$, $E$ has no zero in $\DD$, and $\log E(z)=\sum_{n\ge1}z^n/(n(1-q^n))$.
+Put $u=\log|E|$.
+It is harmonic in $\DD$ with $u(0)=0$.
+Since $\log^+x\le x^2/2$, the circle means of $u^+$ are bounded by $\frac12\|E\|_{H^2}^2$.
+The circle means of $u$ vanish, so the circle means of $|u|=2u^+-u$ are bounded.
+Hence $u$ is the Poisson integral of a finite signed measure $\mu$ on $\T$.
+The function $v(z)=\log|1-z|$ is the Poisson integral of the integrable function $\log|1-e^{i\varphi}|$.
+The relation $u(qz)-u(z)=v(z)$ and the uniqueness of the representing measure show that the rotation of $\mu$ by $q$ minus $\mu$ is absolutely continuous.
+Rotation preserves the Lebesgue decomposition, so the singular part $\mu_s$ of $\mu$ is invariant under rotation by $q$.
+Its Fourier coefficients satisfy $\hat\mu_s(k)(q^k-1)=0$, so $\hat\mu_s(k)=0$ for $k\ne0$.
+Thus $\mu_s$ is a multiple of Lebesgue measure, and since it is singular, $\mu_s=0$.
+So $\mu=h\,d\varphi$ with $h\in L^1(\T)$.
+Comparing $u=\Re\log E$ with the Poisson expansion gives $\hat h(k)=1/(2k(1-q^k))$ for $k\ge1$.
+Let $d$ run through the denominators of the continued-fraction convergents of $\theta$.
+Then $\|d\theta\|<1/d$, so $|1-q^d|\le2\pi/d$ and $|\hat h(d)|\ge1/(4\pi)$.
+This contradicts the Riemann--Lebesgue lemma.
+\end{proof}
+
+\subsubsection{A local area estimate}
+
+The next lemma says that a normal $H_q$ has small spherical area on most small boxes near the circle.
+It is stated uniformly over a compact set of angles, because the proof of Theorem~\ref{th:16} applies it to a family of angles at once.
+
+\begin{lemma}\label{e:lm:area}
+Let $\mathcal K\subset\R/\mathbb Z$ be a compact set of irrational angles and let $C<\infty$.
+Suppose that $(1-|z|)H_{e(\vartheta)}^\#(z)\le C$ for all $\vartheta\in\mathcal K$ and $z\in \DD$.
+For every $\epsilon>0$ there is $\Lambda<\infty$ with the following property.
+Let $\vartheta\in\mathcal K$ and $f=H_{e(\vartheta)}$, let $I\subset\R$ be an interval and let $0<a<b\le\min(1,|I|)$ with $b/a\ge\Lambda$.
+Then
+\begin{equation}\label{e:eq:area}
+\frac1{|I|}\int_I\int_a^b\bigl(\tau e^{-\tau}f^\#(e^{-\tau+ix})\bigr)^2\,\frac{d\tau}{\tau}\,dx\le\epsilon\log\frac ba.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose not.
+Then there are $\epsilon>0$, angles $\vartheta_j\in\mathcal K$, intervals $I_j$ and numbers $a_j<b_j$ with $b_j/a_j\to\infty$ for which~\eqref{e:eq:area} fails.
+After extraction $\vartheta_j\to\vartheta_*\in\mathcal K$.
+Write $f_j=H_{e(\vartheta_j)}$ and $q_j=e(\vartheta_j)$, $q_*=e(\vartheta_*)$.
+
+Let $x$ be uniform on $I_j$ and let $\tau$ be independent of $x$ with density $1/(\tau\log(b_j/a_j))$ on $[a_j,b_j]$.
+Put $\xi=e^{ix}$ and define the random meromorphic function
+\[
+F(w)=f_j(\xi e^{i\tau w}),\qquad \Im w>0.
+\]
+Write $y=\Im w$.
+Then $|\xi e^{i\tau w}|=e^{-\tau y}$ and $F^\#(w)=\tau e^{-\tau y}f_j^\#(\xi e^{i\tau w})$.
+The hypothesis and $\sigma/(e^\sigma-1)\le1$ for $\sigma>0$ give
+\[
+yF^\#(w)\le C\,\frac{\tau y\,e^{-\tau y}}{1-e^{-\tau y}}\le C.
+\]
+At $w=i$ we have $F^\#(i)=\tau e^{-\tau}f_j^\#(e^{-\tau+ix})$.
+So the left side of~\eqref{e:eq:area} divided by $\log(b_j/a_j)$ is exactly the expectation of $F^\#(i)^2$, and it is at least $\epsilon$.
+
+Let $\mathcal N$ be the set of meromorphic functions $F$ on the upper half-plane, the constant $\infty$ included, with $(\Im w)F^\#(w)\le C$.
+By Marty's theorem it is compact for locally uniform convergence in the spherical metric.
+Spherical derivatives converge locally uniformly under this convergence, as one sees in holomorphic charts.
+The laws of $(\xi,\tau,F)$ live on the compact space $\T\times[0,1]\times\mathcal N$.
+Pass to a weakly convergent subsequence with limit law $\mu$.
+Since $F\mapsto F^\#(i)^2$ is continuous and bounded by $C^2$, we get $\mathbb E_\mu F^\#(i)^2\ge\epsilon$.
+Since $\mathbb E\tau\le b_j/\log(b_j/a_j)\le1/\log(b_j/a_j)$, we have $\tau=0$ $\mu$-almost surely.
+
+\emph{Invariance.}
+Let $d>0$ and $h\in\R$, and put $A_{d,h}(F)(w)=F(dw+h)$.
+We claim that $\mu$ is invariant under $(\xi,\tau,F)\mapsto(\xi,\tau,A_{d,h}F)$.
+Indeed $A_{d,h}F$ is the function built from $x'=x+\tau h$ and $\tau'=d\tau$ with base $e^{ix}$.
+The law of $\tau'$ differs from that of $\tau$ in total variation by at most $2|\log d|/\log(b_j/a_j)$.
+Given $\tau$, the law of $x'$ differs from that of $x$ by at most $\tau|h|/|I_j|$, whose mean is at most $|h|b_j/(|I_j|\log(b_j/a_j))\le|h|/\log(b_j/a_j)$.
+The recorded base $e^{ix}$ differs from $e^{ix'}$ by at most $\tau|h|$, which tends to zero in probability.
+These estimates show that for every bounded continuous $\Phi$ the expectations of $\Phi(\xi,\tau,A_{d,h}F)$ and $\Phi(\xi,\tau,F)$ differ by $o(1)$.
+This proves the claim.
+
+\emph{Transport.}
+Fix $n\ge0$.
+The identity $f_j(z)=L_n(q_jz)\cdot f_j(q_j^nz)$ gives
+\[
+L_n(q_j\xi e^{i\tau w})^{-1}\cdot F(w)=f_j(q_j^n\xi e^{i\tau w}).
+\]
+The right side has the same form as $F$ with the base $q_j^n\xi$, so it obeys the bound $(\Im w)(\cdot)^\#\le C$.
+The set of $(\vartheta,\xi,\tau,F)$ with $(\Im w)\bigl(L_n(e(\vartheta)\xi e^{i\tau w})^{-1}\cdot F\bigr)^\#(w)\le C$ for all $w$ is closed.
+So this bound holds $\mu$-almost surely with $\vartheta=\vartheta_*$.
+Since $\tau=0$ almost surely, we obtain, for all $n$ simultaneously,
+\begin{equation}\label{e:eq:34}
+(\Im w)\bigl(L_n(q_*\xi)^{-1}\cdot F\bigr)^\#(w)\le C\qquad\mu\text{-almost surely}.
+\end{equation}
+
+\emph{Conditioning on the base.}
+Disintegrate $\mu$ over $\xi$ into conditional laws $\mu_\xi$ on $\mathcal N$.
+The maps $A_{d,h}$ do not change $\xi$.
+By uniqueness of disintegration, for almost every $\xi$ the law $\mu_\xi$ is invariant under $A_{d,h}$ for all rational $d>0$ and $h$.
+By continuity of the action it is then invariant for all $d>0$ and $h\in\R$.
+Also~\eqref{e:eq:34} holds $\mu_\xi$-almost surely for all $n$.
+Fix such a base $\xi$.
+
+Let $V\in GL_2(\C)$ and put $\phi_V([v])=\log(\|Vv\|/\|v\|)$ on the sphere.
+It is smooth and bounded.
+The group of maps $w\mapsto dw+h$ acts transitively on the upper half-plane.
+By invariance, the law of $F(w)$ under $\mu_\xi$ does not depend on $w$.
+So $\Phi_V(w)=\mathbb E_{\mu_\xi}\phi_V(F(w))$ is constant.
+If $v(w)$ is a local holomorphic lift of $F$ without zeros, then $\Delta\log\|v\|=2(F^\#)^2$ and $\Delta\log\|Vv\|=2((V\cdot F)^\#)^2$.
+Integrating $\Phi_V$ against $\Delta\psi$ for $\psi\in C_c^\infty$ and using Fubini gives
+\[
+\mathbb E_{\mu_\xi}\bigl((V\cdot F)^\#(w)\bigr)^2=\mathbb E_{\mu_\xi}\bigl(F^\#(w)\bigr)^2\quad\text{for every }w,
+\]
+since both sides are continuous in $w$.
+
+By Lemma~\ref{e:lm:unbounded} there are $n_k\to\infty$ with $\|L_{n_k}(q_*\xi)\|\to\infty$.
+Put $V_k=L_{n_k}(q_*\xi)^{-1}$.
+Then $\|V_k\|\to\infty$ and $|\det V_k|=1$.
+After extraction $V_k/\|V_k\|$ tends to a matrix of rank one.
+So the M\"obius maps $V_k$ converge to a constant, with derivatives tending to zero, locally uniformly off one point $\kappa$ of the sphere.
+For nonconstant $F$ the set $F^{-1}(\kappa)$ is discrete, so $(V_k\cdot F)^\#(w)\to0$ for $w$ off a discrete set.
+For constant $F$ all these derivatives vanish.
+By~\eqref{e:eq:34} the functions $(V_k\cdot F)^\#(w)^2$ are bounded by $C^2/(\Im w)^2$.
+Dominated convergence on a compact disk $B$ in the upper half-plane gives $\int_B\mathbb E_{\mu_\xi}(F^\#)^2\,dA=0$.
+Hence $\mathbb E_{\mu_\xi}F^\#(i)^2=0$.
+This holds for almost every $\xi$, so $\mathbb E_\mu F^\#(i)^2=0$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{e:co:Tsmall}
+Under the hypothesis of Lemma~\ref{e:lm:area}, $\mathcal T(r)/\log\frac1{1-r}\to0$ as $r\to1$, uniformly over the angles in $\mathcal K$.
+\end{corollary}
+
+\begin{proof}
+Write $r=e^{-a}$.
+Exchanging the order of integration in the definition of $\mathcal T$ gives
+\[
+\mathcal T(e^{-a})=\frac1\pi\int_{|z|<r}f^\#(z)^2\log\frac r{|z|}\,dA=\frac1\pi\int_0^{2\pi}\int_a^\infty(\tau-a)e^{-2\tau}f^\#(e^{-\tau+ix})^2\,d\tau\,dx.
+\]
+For $\tau\ge1$ the hypothesis gives $f^\#\le C/(1-e^{-1})$, so this part is bounded by a constant depending on $C$.
+For $a\le\tau\le1$ we use $(\tau-a)e^{-2\tau}f^\#(\cdot)^2\le(\tau e^{-\tau}f^\#(\cdot))^2/\tau$.
+Lemma~\ref{e:lm:area} with $I=[0,2\pi]$ and $b=1$ bounds this part by $2\epsilon\log(1/a)$ for all small $a$.
+Finally $\log(1/a)=\log\frac1{1-r}+O(1)$.
+\end{proof}
+
+\subsubsection{The characteristic when the series has radius one}
+
+When $R(q)=1$ the series $G_q$ supplies a global lift of $f$, and the characteristic can be computed from it.
+
+\begin{lemma}\label{e:lm:jensen}
+Let $0<r<1$ and let $c$ be a holomorphic map from a neighborhood of $\overline{D_r}$ to $\C^2$ without zeros, with $c_1/c_2=f$.
+Then
+\[
+\mathcal T(r)=\int_0^{2\pi}\log\|c(re^{ix})\|\,\frac{dx}{2\pi}-\log\|c(0)\|.
+\]
+Suppose $R(q)=1$.
+Then $c(z)=(G_q(z),G_q(qz))^t$ is such a lift on all of $\DD$, so
+\begin{equation}\label{e:eq:32}
+\mathcal T(r)=\int_0^{2\pi}\log\sqrt{|G_q(re^{ix})|^2+|G_q(qre^{ix})|^2}\,\frac{dx}{2\pi}-\tfrac12\log2.
+\end{equation}
+Moreover, with the projector $P$ of Proposition~\ref{g:pr:projector},
+\begin{equation}\label{e:eq:Pmean}
+\Bigl|\int_0^{2\pi}\log\|P(re^{ix})\|\,\frac{dx}{2\pi}-2\mathcal T(r)\Bigr|\le2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\log\|c\|=\log|c_2|+\frac12\log(1+|f|^2)$ where $c_2\ne0$.
+Then $\Delta\log\|c\|=2(f^\#)^2$, first off the zeros of $c_2$ and then everywhere by symmetry in the two entries.
+By Green's formula the derivative in $\rho$ of the circle mean of $\log\|c\|$ at radius $\rho$ equals $\frac1{2\pi\rho}\int_{|z|<\rho}2(f^\#)^2dA=\mathcal A(\rho)/\rho$.
+Integration from $0$ to $r$ gives the first formula.
+
+If $R(q)=1$, Lemma~\ref{g:lm:series}(4) shows that $G_q(z)$ and $G_q(qz)$ have no common zero in $\DD$ and that their quotient is $f$.
+Since $c(0)=(1,1)^t$, this gives~\eqref{e:eq:32}.
+
+For~\eqref{e:eq:Pmean} write $G^*(z)=\overline{G_q(\bar z)}=G_{\bar q}(z)$.
+Let $\ell$ be the row $\ell(z)=(G^*(z),G^*(qz)-G^*(z))$.
+Lemma~\ref{g:lm:series}(3) gives $M(qz)c(qz)=c(z)$.
+The same lemma for $\bar q$ at the point $q^2z$ gives $G^*(q^2z)=G^*(qz)+qzG^*(z)$, which is $\ell(z)M(qz)=\ell(qz)$.
+Hence $\ell(z)c(z)=\ell(z)M(qz)c(qz)=\ell(qz)c(qz)$.
+The function $\ell c$ is constant on circles about $0$, so it equals its value $1$ at $0$.
+The row $\ell$ has no zero and $(\ell_1+\ell_2)/\ell_1=G^*(qz)/G^*(z)=H_{\bar q}(qz)$.
+So $P=c\,\ell$ by the uniqueness statement in the proof of Proposition~\ref{g:pr:projector}.
+A matrix of rank one has norm $\|c\|\,\|\ell\|$.
+Now $\ell(z)=N\tilde c(qz)$ with $\tilde c(u)=(G^*(u),G^*(\bar qu))^t$ and
+\[
+N=\begin{pmatrix}0&1\\1&-1\end{pmatrix}.
+\]
+The map $\tilde c$ is the lift of $H_{\bar q}$ built from $G_{\bar q}$.
+Since $H_{\bar q}(z)=\overline{H_q(\bar z)}$, the function $H_{\bar q}$ has the same characteristic as $f$.
+Both $N$ and $N^{-1}$ have norm $(1+\sqrt5)/2$.
+By the first part, the circle mean of $\log\|\ell\|$ is $\mathcal T(r)+\frac12\log2$ up to an error of at most $\log\frac{1+\sqrt5}2$.
+Adding the circle mean $\mathcal T(r)+\frac12\log2$ of $\log\|c\|$ gives~\eqref{e:eq:Pmean}, since $\log2+\log\frac{1+\sqrt5}2<2$.
+\end{proof}
+
+\begin{proposition}\label{e:pr:Tlarge}
+If $R(q)=1$, then for $1/2\le r<1$,
+\[
+e^{4\mathcal T(r)}\ge\frac1{2e^4}\log\frac1{2(1-r)}.
+\]
+In particular $\mathcal T$ is unbounded.
+\end{proposition}
+
+\begin{proof}
+\emph{A determinant of modulus one.}
+For $n\ge1$ and a power series $\phi$ with $\phi(0)=1$, let $\Phi_n[\phi]$ be the linear map that sends a pair of polynomials $(P_0,Q_0)$, each of degree less than $n$, to the first $2n$ Taylor coefficients of $P_0\phi+Q_0$.
+We claim that $|\det\Phi_n[f(q^kz)]|=1$ in the monomial bases, for every $k\ge0$.
+We prove a slightly more general statement by induction on the total number of unknowns.
+Let the degree bounds be $\deg P_0<\alpha$ and $\deg Q_0<\beta$ with $\beta\in\{\alpha,\alpha+1\}$, and take $\alpha+\beta$ output coefficients of $P_0f(q^kz)+Q_0$.
+Multiply the output by $f(q^{k+1}z)$ in the ring of truncated power series.
+This multiplication is unipotent triangular, since $f(q^{k+1}\cdot0)=1$.
+By Lemma~\ref{g:lm:fe}(1) at $q^kz$ the new output is
+\[
+(P_0f(q^kz)+Q_0)f(q^{k+1}z)=(P_0+Q_0)f(q^{k+1}z)+q^{k+1}zP_0.
+\]
+The change of unknowns $(P_0,Q_0)\mapsto(S,P_0)$ with $S=P_0+Q_0$ has determinant $\pm1$, because $\alpha\le\beta$.
+The constant output coefficient equals the constant coefficient $S(0)$.
+Expanding the determinant along this row removes $S(0)$ and the constant output.
+Write $S-S(0)=zS_1$ and divide the remaining output by $z$.
+We obtain the first $\alpha+\beta-1$ coefficients of $S_1f(q^{k+1}z)+q^{k+1}P_0$, with $\deg S_1<\beta-1$ and $\deg P_0<\alpha$.
+Replacing $P_0$ by $q^{k+1}P_0$ multiplies the determinant by a number of modulus one.
+The new degree bounds are $(\beta-1,\alpha)$, again of the allowed form.
+The induction ends with no unknowns, which proves the claim.
+
+\emph{Radial scaling.}
+Replacing $\phi(z)$ by $\phi(rz)$ conjugates $\Phi_n$ by diagonal scalings.
+The output coefficient $j$ is multiplied by $r^j$ and the input coefficient $i$ of each polynomial by $r^{-i}$.
+So $|\det\Phi_n[f(rz)]|=r^{\sum_{j<2n}j-2\sum_{i<n}i}=r^{n^2}$.
+
+\emph{An outer normalization.}
+Let $V(z)=(G_q(rz),G_q(qrz))^t$.
+It has no zero on $\overline \DD$, so $\log\|V\|$ is real analytic on $\T$.
+Let $O$ be the outer function with $|O|=\|V\|$ on $\T$ and $O(0)>0$, and put $v=V/O=\sum_{j\ge0}v_jz^j$.
+Both $O$ and $v$ extend holomorphically across $\T$.
+Since $\|v\|=1$ on $\T$, Parseval gives $\sum_j\|v_j\|^2=1$.
+The circle mean of $\partial_\rho\log\|v\|$ at $\rho=1$ equals half the derivative of $\sum_j\|v_j\|^2\rho^{2j}$ at $\rho=1$, which is $\sum_jj\|v_j\|^2$.
+By the divergence theorem it also equals $\frac1{2\pi}\int_D\Delta\log\|v\|\,dA=\frac1{2\pi}\int_D2r^2f^\#(rz)^2\,dA=\mathcal A(r)$.
+So
+\[
+\sum_{j\ge0}\|v_j\|^2=1,\qquad\sum_{j\ge0}j\|v_j\|^2=\mathcal A(r).
+\]
+By~\eqref{e:eq:32}, $O(0)=\exp(\mathcal T(r)+\frac12\log2)$.
+
+\emph{Hadamard's inequality.}
+Consider the map sending $(P_0,Q_0)$ to the first $2n$ coefficients of $P_0v^{(1)}+Q_0v^{(2)}$, where the superscripts denote the components.
+Since $v^{(1)}=v^{(2)}f(rz)$, it is $\Phi_n[f(rz)]$ followed by multiplication by $v^{(2)}$ in the truncated ring.
+This multiplication is triangular with diagonal entries $v^{(2)}(0)=1/O(0)$.
+So the determinant of the new map has modulus $r^{n^2}\exp(-2n(\mathcal T(r)+\frac12\log2))$.
+The row of output index $j$ has squared norm $\sum_{m=j-n+1}^{j}\|v_m\|^2\le1$, with $v_m=0$ for $m<0$.
+For the last $n$ rows the sum of the squared norms is at most $\sum_m\min(m,n)\|v_m\|^2\le\mathcal A(r)$, because index $m$ occurs in at most $m$ of these rows.
+Hadamard's inequality and the inequality of arithmetic and geometric means give
+\[
+r^{n^2}e^{-2n(\mathcal T(r)+\frac12\log2)}\le\Bigl(\frac{\mathcal A(r)}n\Bigr)^{n/2},\qquad\text{that is}\qquad\mathcal A(r)e^{4\mathcal T(r)}\ge\frac n4r^{2n}.
+\]
+
+\emph{Integration.}
+Take $n=\lfloor1/(1-r)\rfloor$ with $r\ge1/2$.
+Then $n\ge1/(2(1-r))$ and $2n\log r\ge-2n(1-r)/r\ge-4$.
+Since $\mathcal T'(r)=\mathcal A(r)/r$,
+\[
+\frac d{dr}e^{4\mathcal T(r)}=\frac4re^{4\mathcal T(r)}\mathcal A(r)\ge\frac1{2e^4(1-r)}.
+\]
+Integration from $1/2$ to $r$ gives the assertion, since $e^{4\mathcal T(1/2)}\ge0$.
+\end{proof}
+
+\subsubsection{Reflections force normality}
+
+We now prove the implication stated at the beginning of the subsection.
+Recall from Subsection~\ref{su:reflect} that $\mathcal P_q$ is the pole set of $H_q$ in $\DD$ and that $\rho_b(z)=b\bar z$ for $b\in\T$.
+
+\begin{proposition}\label{pr:ae}
+Let $\theta$ be irrational and $b\in\T$.
+Suppose that the symmetric difference of $\mathcal P_q$ and $\rho_b(\mathcal P_q)$ is finite.
+Then $f=H_q$ is normal, and $\mathcal T(r)=o(\log\frac1{1-r})$ as $r\to1$.
+\end{proposition}
+
+The second conclusion follows from the first by Corollary~\ref{e:co:Tsmall} with $\mathcal K=\{\theta\}$.
+For the first we need a fact about the orbits of the transfer products.
+Put $a_n(s)=L_n(s)\cdot\infty$.
+
+\begin{lemma}\label{e:lm:gaps}
+Let $s\ne0$ and let $Y$ be a finite subset of the sphere.
+The set of $n\ge0$ with $a_n(s)\in Y$ has density zero.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $Y=\{y\}$.
+We have $a_{n+d}(s)=L_n(s)L_d(q^ns)\cdot\infty$.
+So $a_{n+d}(s)=a_n(s)$ exactly when $L_d(q^ns)\cdot\infty=\infty$, that is, when the lower left entry of $L_d(q^ns)$ vanishes.
+This entry is a polynomial in $q^ns$ with constant term $1$, because $M(0)^d=M(0)$.
+It has finitely many roots, and the points $q^ns$ are distinct.
+So for fixed $d\ge1$ only finitely many $n$ satisfy $a_{n+d}(s)=a_n(s)$.
+Hence, for each $K$, two indices $n<n'$ with $a_n(s)=a_{n'}(s)=y$ eventually satisfy $n'-n>K$.
+The upper density is at most $1/K$ for every $K$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:ae}]
+Put $c=\bar b$ and $g(z)=1-\overline{f(b\bar z)}$.
+A short computation with Lemma~\ref{g:lm:fe}(1) at the point $b\bar q\bar z$ gives
+\[
+f(qz)=\frac{qz}{f(z)-1},\qquad g(qz)=\frac{cz}{g(z)-1}\qquad(z\in \DD\setminus\{0\}),
+\]
+as identities of maps to the sphere.
+Equivalently $f(z)=M(qz)\cdot f(qz)$ and $g(z)=M(cz)\cdot g(qz)$.
+The pole set of $g$ is $\rho_b(\mathcal P_q)$.
+Choose $\rho_0<1$ larger than the moduli of all points of the symmetric difference, and let $\mathcal U=\{\rho_0<|z|<1\}$.
+Then $f$ and $g$ have the same poles in $\mathcal U$, and $\mathcal U$ is invariant under multiplication by $q$.
+Since $L_n(qz)$ and $L_n(cz)$ are invertible for $z\ne0$, we obtain for $z\in\mathcal U$ and $n\ge0$
+\begin{equation}\label{e:eq:33}
+f(z)=a_n(qz)\iff q^nz\in\mathcal P_q\iff g(z)=a_n(cz).
+\end{equation}
+
+First suppose $c=q$.
+Then $f$ and $g$ satisfy the same transport.
+If $f(z_0)=g(z_0)$ for some $z_0\ne0$, the transport gives $f=g$ at all points $q^kz_0$, $k\ge0$.
+These accumulate in $\DD$, so $f=g$.
+This is impossible, since $f(0)=1$ and $g(0)=0$.
+So $f$ and $g$ have no common pole, and therefore $\mathcal P_q\cap\mathcal U=\emptyset$.
+
+Now suppose that $f$ is not normal.
+Since $g^\#(z)=f^\#(b\bar z)$, the function $D_0=\max(f^\#,g^\#)$ satisfies $\sup(1-|z|)D_0(z)=\infty$.
+Take $z_j$ with $(1-|z_j|)D_0(z_j)\to\infty$.
+Since $D_0$ is bounded on compact subsets of $\DD$, $|z_j|\to1$.
+Put $r_j=(1-|z_j|)/2$ and maximize the continuous function $(r_j-|z-z_j|)D_0(z)$ over $|z-z_j|\le r_j$.
+Let $w_j$ be a maximizer, $\lambda_j=1/D_0(w_j)$ and $\delta_j=r_j-|w_j-z_j|$.
+Then $\delta_j/\lambda_j\ge r_jD_0(z_j)\to\infty$.
+For $|u|\le L$ and large $j$, the point $w_j+\lambda_ju$ lies in the disk with distance at least $\delta_j/2$ from its boundary, so $D_0(w_j+\lambda_ju)\le2D_0(w_j)$.
+Hence the functions $f_j(u)=f(w_j+\lambda_ju)$ and $g_j(u)=g(w_j+\lambda_ju)$ have spherical derivatives at most $2$ on $|u|\le L$, and the larger of the two at $u=0$ equals $1$.
+After extraction, $w_j\to\xi\in\T$ and $f_j\to F$, $g_j\to G$ locally uniformly on $\C$ in the spherical metric.
+At least one of $F,G$ is nonconstant.
+
+Suppose $F$ is nonconstant and $F(u_0)=a_n(q\xi)$.
+The targets $a_n(q(w_j+\lambda_ju))$ are holomorphic maps to the sphere converging locally uniformly to the constant $a_n(q\xi)$.
+By Hurwitz's theorem in a chart there are $u_j\to u_0$ with $f_j(u_j)=a_n(q(w_j+\lambda_ju_j))$.
+For large $j$ the point $w_j+\lambda_ju_j$ lies in $\mathcal U$.
+By~\eqref{e:eq:33}, $g_j(u_j)=a_n(c(w_j+\lambda_ju_j))$, and in the limit $G(u_0)=a_n(c\xi)$.
+By Picard's theorem $F$ omits at most two values.
+By Lemma~\ref{e:lm:gaps} the set $N_F$ of indices $n$ for which $a_n(q\xi)$ is a value of $F$ has density one.
+If $G$ were a constant $\gamma$, then $a_n(c\xi)=\gamma$ for all $n\in N_F$, which contradicts Lemma~\ref{e:lm:gaps}.
+So $G$ is nonconstant, and by symmetry the same holds with the roles exchanged.
+Applying Hurwitz's theorem in both directions shows that $F^{-1}(a_n(q\xi))=G^{-1}(a_n(c\xi))$ for every $n$.
+
+By Lemma~\ref{e:lm:gaps} we can choose six indices in $N_F$, one after another, such that the six values $a_n(q\xi)$ are distinct and the six values $a_n(c\xi)$ are distinct.
+Then $F$ and $G$ share six pairs of values, ignoring multiplicities.
+By the theorem of Czubiak and Gundersen~\cite{CzubiakGundersen}, in the form stated by Li and Yang~\cite[Theorem~D]{LiYang}, $G=S\circ F$ for a M\"obius transformation $S$.
+Evaluating at a preimage shows that $S(a_n(q\xi))=a_n(c\xi)$ for every $n\in N_F$.
+
+A set of density one contains four consecutive integers $n,\dots,n+3$.
+We may also avoid the at most two indices with $q^{n+2}\xi=-1$ or $q^{n+1}c\xi=-1$.
+Put $s_1=q^nq\xi$ and $s_2=q^nc\xi$.
+Since $a_{n+i}(s)=L_n(s)L_i(q^ns)\cdot\infty$, the M\"obius map $S'=L_n(c\xi)^{-1}SL_n(q\xi)$ sends the list
+\[
+\infty,\quad1,\quad1+s_1,\quad1+\frac{s_1}{1+qs_1}
+\]
+to the same list with $s_2$ in place of $s_1$.
+In the coordinate $(w-1)/s_1$ on the source and $(w-1)/s_2$ on the target, the first three entries become $\infty,0,1$ on both sides.
+So $S'$ is the identity in these coordinates, and the last entries give $1/(1+qs_1)=1/(1+qs_2)$.
+Hence $s_1=s_2$, that is, $c=q$.
+But then $\mathcal P_q\cap\mathcal U=\emptyset$, while the Hurwitz argument produced points $q^nz\in\mathcal P_q\cap\mathcal U$.
+This contradiction proves that $f$ is normal.
+\end{proof}

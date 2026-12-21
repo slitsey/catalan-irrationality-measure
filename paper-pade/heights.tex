@@ -1,0 +1,543 @@
+\section{Determinants and the height of Pad\'e denominators}\label{se:heights}
+
+This section keeps the setting of Section~\ref{se:contracting}.
+A Pad\'e approximant sees the poles of $F$ only through its denominator.
+When the poles accumulate, the denominator fixes them with very unequal precision.
+By Lemma~\ref{h:le:eval} below, the zero of the denominator $p$ near a bulk node $x_i$ lies at relative distance $e^{-\Theta_i(n,r)}$ from it, up to constant factors, and $\Theta_i(n,r)$ is of order $r(n+r)$.
+A monic polynomial of degree $r$ has a zero at the same relative distance when it agrees with $p$ to within a fraction of $|p(x_i)|$, a number of order $e^{-cr(n+r)}$.
+We measure the information that this requires in two ways.
+
+The first measure is the size of the Hankel determinants $\Delta_{n,r}$, which normalize the Pad\'e denominators.
+Their ratios are the pivots at which the Hankel block, and with it the denominator, becomes unstable (Lemma~\ref{h:le:stab}).
+Theorem~\ref{h:th:det} gives $\log|\Delta_{n,r}|$ up to $O(r)$, uniformly in the shift.
+Lemma~\ref{h:th:crit} isolates the one correction $\sigma r\log r$ that survives at precision $O(n+r)$.
+It sees the power law of the weights, and Remark~\ref{h:pr:sigmacounter} shows that the ratio limits alone do not produce it.
+
+The second measure is arithmetic.
+A polynomial with algebraic coefficients is an exact finite object, and its height measures the size of the data that describe it.
+For rational coefficients, scaled to coprime integers, the height is the logarithm of the largest coefficient.
+Rounding the coefficients of $p$ gives a polynomial of height $O(r(n+r))$ that detects a pole.
+The question is whether exact structure in the poles allows a much smaller height.
+Theorem~\ref{h:th:height} shows that it does not when the nodes satisfy exact multiplicative relations on a positive proportion of the slots, as an exact geometric subsequence does.
+Then $D(h(V)+\log(r+1))$ is at least of order $r(n+r)$ for every detecting polynomial $V$ whose coefficients generate a field of degree $D$.
+Propositions~\ref{h:pr:nested} and~\ref{h:pr:edge} show that without such relations, or with a test at the last slot only, much smaller heights occur.
+Theorem~\ref{h:th:block} and Proposition~\ref{h:pr:erase} give the corresponding bounds for Hankel blocks after a perturbation of bounded rank and after erasures.
+
+Section~\ref{se:application} applies both measures to the Feigenbaum resolvent $\mathcal R$ and its companion $\mathcal C$.
+There the coefficient $\sigma$ of $r\log r$ equals the exponent of the amplitude law, $3/2$ at the quadratic critical point and $2-1/d$ at a critical point of real order $d$ near two (Theorems~\ref{p:th:det} and~\ref{p:th:orders}).
+So the Hankel determinants of the Taylor coefficients alone determine the critical order (Corollary~\ref{p:co:dorder}).
+The even slots of $\mathcal R$ carry exact geometric nodes, and Theorem~\ref{h:th:height} gives its height bounds (Theorem~\ref{p:th:heights}).
+The companion has no exact relations among its nodes, and Subsections~\ref{p:su:companion} and~\ref{p:su:test} treat it by other means.
+
+All arithmetic statements concern heights of polynomials and matrices that approximate $p$ or the Hankel block.
+They give no information about the arithmetic of the Taylor coefficients of $F$ or of the nodes.
+
+\subsection{Notation}\label{h:su:notation}
+
+We keep~\eqref{eq:moments} and the normalization~\eqref{c:eq:norm}.
+The constants $\lambda,\rho,\gamma,\theta,t_0,\xi_0,\xi_1$ are those of Section~\ref{su:setting}.
+We write $\Delta_{n,s}=\Delta_s^{(n)}=\det(u_{n+i+k})_{0\le i,k<s}$.
+The monic polynomial of Proposition~\ref{c:pr:pair} is $p=p_{n,r}$.
+Put
+\[
+L_0=\log\frac1{|q|},\qquad L_b=\log\frac1{|b|},\qquad \ell_i=-\log|x_i|,
+\]
+for every slot $i$, head slots counted with multiplicity, and $\varpi_i=-\log|w_i|$ for tail slots, $\varpi_i=0$ for head slots.
+For a tail slot $m$ and $n\ge0$ put
+\[
+S_{n,m}=|w_mx_m^n|\prod_{i<m}|x_i|^2 .
+\]
+A relation $A\asymp B$ between positive quantities means $c\le A/B\le C$ with constants that depend only on the setting and on the parameters named, never on $n$ or $r$.
+Lemma~\ref{c:le:nodes} gives $\ell_i=L_0i+o(i)$ and $\varpi_i=L_bi+o(i)$.
+By~\eqref{c:eq:norm}, $\ell_{i+1}-\ell_i\ge\log(1/\rho)$ and $\varpi_{i+1}-\varpi_i\ge\log(1/\gamma)$ for tail slots $i$.
+
+We use one elementary estimate many times.
+For every tail slot $k$,
+\begin{equation}\label{h:eq:pairs}
+\sum_{i<k}\Bigl|\log\Bigl|1-\frac{x_k}{x_i}\Bigr|\Bigr|\le C_P,\qquad
+C_P^{-1}\le\prod_{i\ne k}\frac{\max(|x_i|,|x_k|)}{|x_i-x_k|}\le C_P ,
+\end{equation}
+the product over all slots $i$ with $x_i\ne x_k$ up to any bound, head slots with multiplicity.
+The second statement holds for every slot $k$, with $C_P$ depending on the head.
+Indeed $|x_k/x_i|\le\rho^{k-i}$ for tail slots $i<k$, $|x_i/x_k|\le\rho^{i-k}$ for tail slots $i>k$, and the ratio of the smaller to the larger modulus is at most $\theta$ for a head slot and a tail slot.
+So every such ratio $w$ satisfies $|w|\le\max(\rho,\theta)<1$, and $|\log|1-w||\le|w|/(1-|w|)$ and $1-|w|\le|1-w|\le1+|w|$ give~\eqref{h:eq:pairs}.
+The finitely many pairs of distinct head nodes are covered by Lemma~\ref{c:le:nodes}(b).
+
+\subsection{Determinants}\label{h:su:det}
+
+\begin{lemma}\label{h:le:delta0}
+There is $C_H\ne0$, independent of $n$ and $s$, such that for every $s\ge\kappa$ and $n\ge0$,
+\[
+\Delta^{0,(n)}_s=C_H\prod_{i\le\kappa}x_i^n\prod_{\kappa<i\le s}w_ix_i^n\prod_{\kappa<k\le s}\ \prod_{i<k}(x_k-x_i)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{c:le:trunc}(d) with $R=\{1,\dots,j\}$ and the simple slot $j$, for $j=s,s-1,\dots,\kappa+1$.
+This reduces the claim to $T_{\{1,\dots,\kappa\}}(1)$.
+Write $V_H=V_{\{1,\dots,\kappa\}}$.
+By Lemma~\ref{c:le:trunc}(a), $T_{\{1,\dots,\kappa\}}(1)=\det(V_H)^2\prod_\xi\det N_\xi(1)$.
+In the proof of Lemma~\ref{c:le:trunc} we found $N_\xi(1)=H_\xi T_u$ with $\det T_u=\xi^{nm_\xi}$, and $H_\xi$ does not depend on $n$.
+So $C_H=\det(V_H)^2\prod_\xi\det H_\xi$, with $C_H=1$ for an empty head.
+\end{proof}
+
+\begin{theorem}[Hankel determinants]\label{h:th:det}
+As $r\to\infty$, uniformly over $n\ge0$,
+\begin{equation}\label{h:eq:det}
+-\log|\Delta_{n,r}|=\sum_{i=1}^r\bigl[(n+2(r-i))\ell_i+\varpi_i\bigr]+O(r).
+\end{equation}
+Moreover, uniformly over $n\ge0$,
+\begin{equation}\label{h:eq:pivot}
+\Bigl|\frac{\Delta_{n,r}}{\Delta_{n,r-1}}\Bigr|\asymp S_{n,r},\qquad
+\Bigl|\frac{\Delta_{n+1,r}}{\Delta_{n,r}}\Bigr|\asymp\prod_{i\le r}|x_i| .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{c:le:base} there is $s_1$ such that $\varphi_1/2\le|\Delta_{n,s}/\Delta_{n,s}^0|\le2\varphi_2$ for all $s\ge s_1$ and $n\ge0$.
+So it suffices to prove the three statements for $\Delta^0$, with $O(1)$ errors in place of $\asymp$.
+By Lemma~\ref{h:le:delta0},
+\[
+-\log|\Delta_{n,r}^0|=-\log|C_H|+n\sum_{i\le r}\ell_i+\sum_{\kappa<i\le r}\varpi_i
++2\sum_{\kappa<k\le r}\sum_{i<k}\Bigl(\ell_i-\log\Bigl|1-\frac{x_k}{x_i}\Bigr|\Bigr).
+\]
+The logarithms contribute $O(r)$ by~\eqref{h:eq:pairs}.
+The double sum of $\ell_i$ equals $2\sum_{i\le r}(r-i)\ell_i-2\sum_{i\le\kappa}(\kappa-i)\ell_i$, and the last term is a constant.
+This proves~\eqref{h:eq:det}.
+Lemma~\ref{h:le:delta0} also gives $\Delta^0_{n,r}/\Delta^0_{n,r-1}=w_rx_r^n\prod_{i<r}(x_r-x_i)^2$, whose modulus is $S_{n,r}$ times a factor in $[e^{-2C_P},e^{2C_P}]$, and $\Delta^0_{n+1,r}/\Delta^0_{n,r}=\prod_{i\le r}x_i$.
+\end{proof}
+
+The next theorem identifies the terms of~\eqref{h:eq:det} that survive at precision $O(n+r)$.
+Fix a real number $\tau$ and put $\beta=L_b/L_0$,
+\[
+P_\tau(n,r)=\sum_{i=1}^r\bigl[(n+2(r-i))(i-\tau)+\beta i\bigr]
+=nr\Bigl(\frac{r+1}2-\tau\Bigr)+\frac{r(r^2-1)}3-\tau r(r-1)+\beta\frac{r(r+1)}2,
+\]
+and
+\[
+e_i=\ell_i-L_0(i-\tau),\qquad f_i=\varpi_i-L_bi,\qquad E_j=\sum_{i\le j}e_i .
+\]
+
+\begin{lemma}[The logarithmic correction]\label{h:th:crit}
+Uniformly over $n\ge0$,
+\begin{equation}\label{h:eq:crit}
+-\log|\Delta_{n,r}|=L_0P_\tau(n,r)+nE_r+2\sum_{j<r}E_j+\sum_{i\le r}f_i+O(r).
+\end{equation}
+There are real numbers $\tau,\sigma$ with
+\begin{equation}\label{h:eq:sigma}
+-\log|\Delta_{n,r}|=L_0P_\tau(n,r)+\sigma r\log r+O(n+r)
+\end{equation}
+uniformly over $n\ge0$ if and only if, for some $\tau$, $E_r=O(1)$ and $\sum_{i\le r}f_i=\sigma r\log r+O(r)$.
+The numbers $\tau$ and $\sigma$ are then unique.
+\end{lemma}
+
+\begin{proof}
+Since $\ell_i=L_0(i-\tau)+e_i$ and $\varpi_i=L_0\beta i+f_i$, the right side of~\eqref{h:eq:det} is $L_0P_\tau(n,r)+\sum_i(n+2(r-i))e_i+\sum_if_i$.
+Summation by parts gives $\sum_{i\le r}(r-i)e_i=\sum_{j<r}E_j$, which proves~\eqref{h:eq:crit}.
+The closed form of $P_\tau$ follows from $\sum_{i\le r}i^2=r(r+1)(2r+1)/6$.
+
+If $E_r=O(1)$ and the condition on the $f_i$ holds, then $nE_r=O(n)$ and $\sum_{j<r}E_j=O(r)$, so~\eqref{h:eq:crit} gives~\eqref{h:eq:sigma}.
+Conversely assume~\eqref{h:eq:sigma}.
+Then $|nE_r+X_r|\le C(n+r)$ with $X_r=2\sum_{j<r}E_j+\sum_{i\le r}f_i-\sigma r\log r$, which does not depend on $n$.
+Dividing by $n$ and letting $n\to\infty$ at fixed $r$ gives $|E_r|\le C$.
+Taking $n=0$ then gives $X_r=O(r)$, hence $\sum_{i\le r}f_i=\sigma r\log r+O(r)$.
+Replacing $\tau$ by $\tau'$ adds $L_0(\tau'-\tau)r$ to $E_r$, which is bounded only if $\tau'=\tau$.
+Two values of $\sigma$ would give $(\sigma-\sigma')r\log r=O(r)$.
+\end{proof}
+
+All the tests in Lemma~\ref{h:th:crit} involve only the cumulative deviations of the logarithms of the nodes and weights from their linear trends.
+The following sufficient form covers the examples of Section~\ref{se:application}.
+
+\begin{corollary}[Power laws]\label{h:co:power}
+Suppose that for large tail slots
+\[
+|x_i|=|A|\,|q|^i(1+\eta_i)\quad\text{with}\quad\sum_i|\eta_i|<\infty,\qquad
+|w_i|\asymp|b|^ii^{-\nu},
+\]
+with $A\ne0$ and $\nu$ real.
+Then~\eqref{h:eq:sigma} holds with $\tau=\log|A|/L_0$ and $\sigma=\nu$.
+\end{corollary}
+
+\begin{proof}
+For large $i$, $e_i=-\log(1+\eta_i)$, which is summable, so $E_r=O(1)$.
+Also $f_i=\nu\log i+O(1)$, and $\sum_{i\le r}\log i=r\log r+O(r)$ by Stirling's formula.
+\end{proof}
+
+For example, a tail $x_{\kappa+j}=Aq^j$ has $\tau=\kappa+\log|A|/L_0$.
+The hypotheses of Lemma~\ref{h:th:crit} cannot be weakened to the ratio limits, as three examples show.
+
+\begin{remark}\label{h:pr:sigmacounter}
+Take no head and $q=b=1/2$.
+\begin{enumerate}
+\item[(a)] For $x_i=2^{-i}$ and $w_i=2^{-i}\exp(\sqrt i)$, no pair $(\tau,\sigma)$ satisfies~\eqref{h:eq:sigma}.
+In fact $-\log|\Delta_{0,r}|=L_0P_0(0,r)-\frac23r^{3/2}+O(r)$.
+\item[(b)] For $x_i=2^{-i}$ and $w_i=2^{-i}i^{-\sigma}$, \eqref{h:eq:sigma} holds with $\tau=0$ and the given real $\sigma$.
+\item[(c)] For $x_i=2^{-i}e^{1/i}$ and $w_i=2^{-i}$, no pair $(\tau,\sigma)$ satisfies~\eqref{h:eq:sigma}.
+\end{enumerate}
+\end{remark}
+
+\begin{proof}
+In each case the node and weight ratios tend to $1/2$, the nodes are distinct, and $\beta=1$.
+(a) Here $e_i=L_0\tau$, so $E_r=L_0\tau r$ is bounded only for $\tau=0$.
+Then $f_i=-\sqrt i$ and $\sum_{i\le r}\sqrt i=\frac23r^{3/2}+O(\sqrt r)$ by comparison with the integral, which is not of the form $\sigma r\log r+O(r)$.
+The formula at $n=0$ is~\eqref{h:eq:crit} with $\tau=0$.
+(b) follows from Corollary~\ref{h:co:power}.
+(c) Here $e_i=L_0\tau-1/i$, so $E_r=L_0\tau r-\sum_{i\le r}1/i$ is unbounded for every $\tau$.
+\end{proof}
+
+\subsection{Stability of the Hankel block}\label{h:su:stab}
+
+The pivot $S_{n,m}$ is also the scale at which the Hankel block becomes unstable.
+For a matrix $Y$ write $\|Y\|_\Sigma$ for the sum of the moduli of its entries, $\|Y\|_{\rm op}$ for its operator norm and $s_{\min}(Y)$ for its least singular value.
+For $a>0$ and a polynomial $f=\sum_jf_jt^j$ put $\|f\|_{(a)}=\sum_j|f_j|a^j$, so that $\|fg\|_{(a)}\le\|f\|_{(a)}\|g\|_{(a)}$ and $\|t-x\|_{(a)}=a+|x|$.
+
+\begin{lemma}[Stability]\label{h:le:stab}
+There are $m_*$, $c_{\rm st}>0$ and $C$ such that the following holds for every tail slot $m\ge m_*$, every $n\ge0$, every $z\ne0$ and every complex $m\times m$ matrix $E$ with $\max|E_{ik}|\le c_{\rm st}S_{n,m}$.
+Let $H=(u_{n+i+k})_{0\le i,k<m}$, $Z=\operatorname{diag}(z^j)_{0\le j<m}$ and
+\[
+P_a=\prod_{i<m}\max\Bigl(1,\frac a{|x_i|}\Bigr),\qquad a=\frac1{|z|}.
+\]
+\begin{enumerate}
+\item[(a)] $\det(H+E)\ne0$ and $|\det(H+E)/\det H-1|\le C\max|E_{ik}|/S_{n,m}\le1/2$.
+\item[(b)] $\|(Z(H+E)Z)^{-1}\|_\Sigma\le C\,|w_mx_m^n|^{-1}P_a^2$.
+\item[(c)] $s_{\min}(H+E)\asymp S_{n,m}$.
+\item[(d)] Changing only the entry $u_{n+2m-2}$ by $-\Delta_{n,m}/\Delta_{n,m-1}$, which has modulus $\asymp S_{n,m}$, makes $H$ singular.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $R=\{1,\dots,m\}$, $V=V_R$, $W=W_R(1)$, and let $c_s$ denote the Hermite cardinal polynomials of $R$, as in Section~\ref{c:su:trunc}.
+The $s$-th row of $V^{-1}$ is the coefficient vector of $c_s$, so the $s$-th row of $\Gamma=V^{-1}Z^{-1}$ has $\ell^1$ norm $\|c_s\|_{(a)}$.
+
+\emph{Step 1. Cardinal polynomials at radius $a$.}
+We claim that for $m$ large and all $a>0$,
+\begin{equation}\label{h:eq:card}
+\|c_s\|_{(a)}\le C_5P_a\rho^{(m-s)(m-s-1)/2}\ \text{for tail slots } s,\qquad
+\|c_{\xi,h}\|_{(a)}\le e^{-c_5m^2}P_a\ \text{for head rows}.
+\end{equation}
+For every $a$ the ratios $\min(a,|x_k|)/\max(a,|x_k|)$ over the tail slots form at most two geometric sequences of ratio at most $\rho$, so $\prod_k(a+|x_k|)/\max(a,|x_k|)\le B_1$ with $B_1=4^\kappa e^{2/(1-\rho)}$.
+For a tail slot $s$, $c_s=\prod_{k\ne s}(t-x_k)/(x_s-x_k)$, and~\eqref{h:eq:pairs} gives
+\[
+\frac{\|c_s\|_{(a)}}{P_a}\le B_1C_P\prod_{k<m,k\ne s}\frac{|x_k|}{\max(|x_s|,|x_k|)}\cdot\frac{\max(a,|x_m|)}{\max(|x_s|,|x_m|)}\cdot\frac{|x_s|}{\max(a,|x_s|)}
+\]
+for $s<m$, and the same without the last two factors for $s=m$.
+Since $|x_m|\le|x_s|$, the last two factors multiply to $\max(a,|x_m|)/\max(a,|x_s|)\le1$.
+In the product every factor is at most one, and the factor of a tail slot $s<k<m$ is at most $\rho^{k-s}$.
+This gives the first bound with $C_5=B_1C_P$.
+For a head group $\xi$ of multiplicity $\mu$ we have $c_{\xi,h}=J_\xi\tau_{\xi,h}$.
+Here $\|J_\xi\|_{(a)}\le B_1\prod_{x_k\ne\xi}\max(a,|x_k|)$, and $\tau_{\xi,h}=\sum_{e<\mu}\tau_e(t-\xi)^e$ with $|\tau_e|\le r_\xi^{-\mu}/\min|J_\xi|$ by Cauchy's estimate, the minimum taken over the circle $|t-\xi|=r_\xi$, where $r_\xi\le1$ is the radius used in the proof of Lemma~\ref{c:le:card}.
+On that circle every factor of $J_\xi$ is at least $c_6\max(|\xi|,|x_k|)$ for a constant $c_6\in(0,1)$.
+So, with $\|(t-\xi)^e\|_{(a)}=(a+|\xi|)^e$ and $e\le\mu-1$,
+\[
+\frac{\|c_{\xi,h}\|_{(a)}}{P_a}\le C\,c_6^{-m}\prod_{k<m,x_k\ne\xi}\frac{|x_k|}{\max(|\xi|,|x_k|)}\cdot\frac{\max(a,|x_m|)}{|\xi|}\Bigl(\frac{|\xi|}{\max(a,|\xi|)}\Bigr)^\mu(a+|\xi|)^{\mu-1}.
+\]
+The product of the last three factors is at most $2^\mu\max(1,\xi_1)^\mu$, since $\max(a,|x_m|)\le\max(a,|\xi|)$.
+The remaining product is at most $\prod_{\kappa<k<m}|x_k|/|\xi|\le\theta^{m-\kappa-1}\rho^{(m-\kappa-1)(m-\kappa-2)/2}$, which proves the second bound for large $m$.
+
+\emph{Step 2. Factorization.}
+By the proof of Lemma~\ref{le:comparison} with $R=\{1,\dots,m\}$ and $g=1$, and with $\omega_l=w_{m+l}x_{m+l}^n$ and $u_l^*=x_{m+l}$,
+\[
+H+E=V(W+\Xi)V^{\mathsf T},\qquad
+\Xi=\sum_{l\ge1}\omega_l\,c_R(u_l^*)c_R(u_l^*)^{\mathsf T}+V^{-1}EV^{-\mathsf T}=:\Xi_1+\Xi_2 .
+\]
+Hence $(Z(H+E)Z)^{-1}=\Gamma^{\mathsf T}(W+\Xi)^{-1}\Gamma$.
+
+\emph{Step 3. Scaling.}
+Let $\Omega$ be diagonal with entries $\delta_s=|w_sx_s^n|$ at tail slots and $\delta_s=|\xi|^n(1+n)^{-M}$ at the slots of a head group $\xi$, with $M$ from Lemma~\ref{c:le:trunc}(c).
+Put $\widetilde W=\Omega^{-1/2}W\Omega^{-1/2}$ and $\widetilde\Xi=\Omega^{-1/2}\Xi\Omega^{-1/2}$.
+The tail entries of $\widetilde W$ have modulus one and its head blocks are $(1+n)^M|\xi|^{-n}N_\xi(1)$, whose inverses have $\|\cdot\|_\Sigma\le C$ by Lemma~\ref{c:le:trunc}(c).
+So every column of $\widetilde W^{-1}$ has absolute sum at most $C_W$, and $\|\widetilde W^{-1}\|_{\rm op}\le C_W$.
+We claim
+\begin{equation}\label{h:eq:sumbound}
+\sum_s\delta_s^{-1/2}\|c_s\|_{(a)}\le C_7P_a|w_mx_m^n|^{-1/2}\quad\text{for all }a>0.
+\end{equation}
+For tail slots $|w_mx_m^n|/\delta_s\le\gamma^{m-s}\rho^{n(m-s)}\le1$, and~\eqref{h:eq:card} gives a sum $O(P_a|w_mx_m^n|^{-1/2})$.
+For head slots $|w_mx_m^n|/\delta_s\le|w_{\kappa+1}|(1+n)^M\theta^n\le C$, and the factor $e^{-c_5m^2}$ makes their contribution smaller.
+
+For $\widetilde\Xi_1$, the entry sum is at most $\sum_l|\omega_l|\bigl(\sum_s\delta_s^{-1/2}|c_s(u_l^*)|\bigr)^2$.
+By Lemma~\ref{c:le:card}, $|c_s(u_l^*)|\le C_2\rho^{a(a+1)/2}$ with $a=m-s$ at tail slots, and $|c_s(u_l^*)|\le C_3e^{-c_0m^2}$ at head slots.
+Also $|\omega_l|/\delta_s\le\gamma^{m-s+l}$ at tail slots and $|\omega_l|/\delta_s\le C\gamma^{l}$ at head slots.
+Hence $\|\widetilde\Xi_1\|_\Sigma\le C\sum_l\gamma^l\le K$.
+For $\widetilde\Xi_2$, each entry of $V^{-1}EV^{-\mathsf T}$ at $(s,s')$ is at most $\max|E_{ik}|\,\|c_s\|_{(1)}\|c_{s'}\|_{(1)}$, so~\eqref{h:eq:sumbound} at $a=1$ gives
+\[
+\|\widetilde\Xi_2\|_\Sigma\le C_7^2\max|E_{ik}|\frac{P_1^2}{|w_mx_m^n|}
+=C_7^2\frac{\max|E_{ik}|}{S_{n,m}}\prod_{i<m}\max(1,|x_i|)^2\le C_8\frac{\max|E_{ik}|}{S_{n,m}} .
+\]
+
+\emph{Step 4. Determinant and inverse.}
+Put $U=\widetilde W^{-1}\widetilde\Xi$ and $U_1=\widetilde W^{-1}\widetilde\Xi_1$.
+The column bound gives $\|U\|_\Sigma\le C_W\|\widetilde\Xi\|_\Sigma$, and the same for $U_1$ and $U-U_1$.
+Also $\det(I+U)=\det(H+E)/\Delta^0_{n,m}$ and $\det(I+U_1)=\Delta_{n,m}/\Delta^0_{n,m}$, of modulus at least $\varphi_1/2$ for large $m$ by Lemma~\ref{c:le:base}.
+Inequality~\eqref{c:eq:detdiff} gives
+\[
+|\det(I+U)-\det(I+U_1)|\le C_WC_8\frac{\max|E_{ik}|}{S_{n,m}}\exp\bigl(2C_W(K+C_8c_{\rm st})\bigr).
+\]
+Choosing $c_{\rm st}$ small proves~(a), and $|\det(I+U)|\ge\varphi_1/4$.
+Let $\sigma_1\ge\dots\ge\sigma_m$ be the singular values of $I+U$.
+By the minimax characterization, $\sigma_k(I+U)\le1+\sigma_k(U)$, so $\prod_{k<m}\sigma_k\le\exp(\sum_k\sigma_k(U))\le\exp\|U\|_\Sigma$, since the sum of the singular values is at most the entry sum.
+Hence $\sigma_m\ge(\varphi_1/4)\exp(-C_W(K+C_8c_{\rm st}))$, and $G=(\widetilde W+\widetilde\Xi)^{-1}=(I+U)^{-1}\widetilde W^{-1}$ has $\|G\|_{\rm op}\le C_9$.
+
+\emph{Step 5. The inverse.}
+We have $(Z(H+E)Z)^{-1}=\Gamma^{\mathsf T}\Omega^{-1/2}G\,\Omega^{-1/2}\Gamma$.
+Let $y_k$ be the $k$-th column of $\Omega^{-1/2}\Gamma$.
+The $(k,l)$ entry is $y_k^{\mathsf T}Gy_l$, of modulus at most $C_9\|y_k\|_1\|y_l\|_1$.
+Summing over $k,l$ and using $\sum_k\|y_k\|_1=\sum_s\delta_s^{-1/2}\|c_s\|_{(a)}$ and~\eqref{h:eq:sumbound} gives~(b).
+
+\emph{Step 6. Singular values.}
+By~(b) at $z=1$, $s_{\min}(H+E)\ge1/\|(H+E)^{-1}\|_\Sigma\ge c\,|w_mx_m^n|P_1^{-2}\ge c'S_{n,m}$.
+For the upper bound, $s_{\min}(H+E)\le1/|((H+E)^{-1})_{m-1,m-1}|$, and this entry is the ratio of the determinant of the leading block of size $m-1$ to $\det(H+E)$.
+The leading block is $H_{n,m-1}$ plus an error at most $c_{\rm st}S_{n,m}\le c_{\rm st}S_{n,m-1}$, since $S_{n,m}/S_{n,m-1}\le\gamma|x_{m-1}|^2<1$.
+By~(a) at sizes $m$ and $m-1$ and Theorem~\ref{h:th:det} the ratio is $\asymp S_{n,m}^{-1}$.
+This proves~(c).
+The determinant of $H$ is affine in its bottom right entry with slope $\Delta_{n,m-1}$, which gives~(d), and Theorem~\ref{h:th:det} gives the size.
+\end{proof}
+
+\subsection{Evaluation at the nodes and the roots of nearby polynomials}\label{h:su:eval}
+
+For a tail slot $i\le r$ put
+\[
+\Theta_i(n,r)=n(\ell_{r+1}-\ell_i)+2\sum_{j=i+1}^r(\ell_j-\ell_i)+\varpi_{r+1}-\varpi_i .
+\]
+Then $\Theta_i-\Theta_{i+1}=(n+2(r-i))(\ell_{i+1}-\ell_i)+\varpi_{i+1}-\varpi_i$, as a direct computation shows.
+So $\Theta_i$ decreases in $i$ along the tail, by at least $c(n+r-i)$ per step for large $i$.
+Let $\eta$ be the constant of Theorem~\ref{th:pole} and $B_i=\{|t-x_i|<\eta|x_i|\}$.
+
+\begin{lemma}\label{h:le:eval}
+Fix $0<\delta<1$.
+\begin{enumerate}
+\item[(a)] Uniformly over $n\ge0$ and tail slots $i\le(1-\delta)r$,
+\[
+|p(x_i)|\asymp|x_i|\,|\pi_r'(x_i)|\,e^{-\Theta_i(n,r)},\qquad
+|\pi_r'(x_i)|\asymp|x_i|^{r-i}\prod_{k<i}|x_k| .
+\]
+\item[(b)] Uniformly over $n\ge0$ and tail slots $i\le r$,
+\begin{align*}
+\Theta_i(n,r)&=L_0\bigl[(r-i)n+(r-i)^2\bigr]+o(r(n+r)),\\
+-\log|p(x_i)|&=L_0\Bigl[(r-i)n+(r-i)^2+ir-\frac{i^2}2\Bigr]+o(r(n+r)),
+\end{align*}
+the second for $i\le(1-\delta)r$.
+\item[(c)] Fix $0<\alpha<\gamma'<1$ and $0<\vartheta_0<1$, and put $J=[\alpha r,\gamma' r]$.
+Let $V$ be a monic polynomial of degree $r$ with $\|V-p\|_1\le\vartheta_0|p(x_i)|$ for every tail slot $i\in J$.
+Then for large $r$, uniformly in $n$, $V$ has exactly one zero $\rho_i$ in $B_i$ for every $i\in J$, it is simple, and
+\[
+\Bigl|\frac{\rho_i}{x_i}-1\Bigr|\asymp e^{-\Theta_i(n,r)},
+\]
+with constants depending on $\vartheta_0$ as well.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $r-i\ge\delta r\to\infty$, equation~\eqref{c:eq:center} in the proof of Theorem~\ref{th:pole} applies uniformly and gives
+\[
+p(x_i)=\frac{w_{r+1}x_{r+1}^n\pi_r(x_{r+1})^2}{w_ix_i^n(x_i-x_{r+1})\pi_r'(x_i)}(1+o(1)).
+\]
+By~\eqref{h:eq:pairs}, $|\pi_r(x_{r+1})|\asymp\prod_{k\le r}|x_k|$, $|x_i-x_{r+1}|\asymp|x_i|$ and $|\pi_r'(x_i)|\asymp\prod_{k\ne i}\max(|x_i|,|x_k|)$.
+For $k<i$ the maximum is $|x_k|$ and for $k>i$ it is $|x_i|$, which gives the formula for $\pi_r'$.
+Substituting gives $|p(x_i)|\asymp|w_{r+1}/w_i||x_{r+1}/x_i|^n|x_i|^{-1}\prod_{k\le r}|x_k|^2/|\pi_r'(x_i)|$, which is the claim after the formula for $\pi_r'$ is inserted twice.
+
+(b) Use $\ell_j=L_0j+o(j)$ and $\varpi_j=O(j)$ in the definition of $\Theta_i$.
+Part~(a) gives $-\log(|x_i||\pi_r'(x_i)|)=\sum_{k<i}\ell_k+(r-i+1)\ell_i+O(1)=L_0(ir-i^2/2)+o(r^2)$.
+
+(c) Let $\Gamma_i=\partial B_i$.
+For large $r$ all nodes $x_i$ with $i\in J$ have modulus less than $1/2$, so $|V-p|\le\|V-p\|_1$ on $\overline B_i$.
+On $\Gamma_i$ every factor $|t-x_k|$, $k\ne i$, is at least $c_1'\max(|x_i|,|x_k|)$ with $c_1'=\frac34c_1$, as in the proof of Theorem~\ref{th:pole}.
+Since $|x_i-x_k|\le2\max(|x_i|,|x_k|)$, this gives $\prod_{k\ne i}|t-x_k|\ge(c_1'/2)^r|\pi_r'(x_i)|$.
+By~(a) and~(b), $\|V-p\|_1\le\vartheta_0|p(x_i)|\le e^{-cr(n+r)}|x_i||\pi_r'(x_i)|$ on $J$, since $\Theta_i\ge cr(n+r)$ there.
+Put $G(t)=p(t)/\prod_{k\ne i}(t-x_k)$ and $G_V(t)=V(t)/\prod_{k\ne i}(t-x_k)$.
+By the maximum principle, $|G_V-G|\le e^{-cr(n+r)}(2/c_1')^r|x_i|$ on $\overline B_i$.
+In the proof of Theorem~\ref{th:pole} we found $|G(t)-(t-x_i)|\le\epsilon_r|x_i|$ on $\overline B_i$ with $\epsilon_r\to0$, uniformly in $i\in J$ and $n$.
+So $|G_V(t)-(t-x_i)|\le\epsilon'_r|x_i|$ there, with $\epsilon'_r\to0$.
+Rouch\'e's theorem gives one simple zero $\rho_i$ of $G_V$ in $B_i$.
+Cauchy's estimate gives $|G_V'-1|\le2\epsilon'_r/\eta$ on the disk of radius $\eta|x_i|/2$, which contains $\rho_i$, so $\rho_i-x_i=-G_V(x_i)(1+o(1))$.
+Finally $G_V(x_i)=V(x_i)/\pi_r'(x_i)$ and $(1-\vartheta_0)|p(x_i)|\le|V(x_i)|\le(1+\vartheta_0)|p(x_i)|$, so~(a) gives the claim.
+\end{proof}
+
+We next give a quantitative estimate at a fixed simple pole of $F$.
+For a fixed simple slot $j$ with node $x$ put $A_x=\max(1,|x|)$ and
+\[
+\Psi_r(x)=-\log\Bigl|\frac{\Delta_{n,r+1}}{\Delta_{n,r}}\Bigr|+(n+r)\log|x|+r\log A_x .
+\]
+
+\begin{proposition}[Fixed simple poles]\label{h:pr:fixed}
+Let $j$ be a fixed simple slot with node $x$.
+Uniformly over $n\ge0$, as $r\to\infty$:
+\begin{enumerate}
+\item[(a)] $|p(x)|/A_x^r\asymp_xe^{-\Psi_r(x)}$ and $\Psi_r(x)=L_0r(n+r)+o(r(n+r))$.
+\item[(b)] The least $\epsilon$ such that some change of the moments $u_n,\dots,u_{n+2r-1}$, each by at most $\epsilon$, makes $\det(xH_n-H_{n+1})$ vanish, with $H_n=(u_{n+i+k})_{i,k<r}$, is $\asymp_xS_{n,r+1}$.
+It is attained up to a constant by changing $u_{n+2r-1}$ alone, which leaves $\Delta_{n,r}$ unchanged.
+\item[(c)] The least $\|V-p\|_1$ over monic $V$ of degree $r$ with $V(x)=0$ is $|p(x)|/A_x^{r-1}\asymp_xe^{-\Psi_r(x)}$.
+\item[(d)] If $|x|>1$, the unique zero $y$ of $p$ in $|t-x|<\eta|x|$ satisfies $|y-x|\asymp_xe^{-\Psi_r(x)}$.
+The same holds for the unique zero in that disk of every monic $V$ of degree $r$ with $\|V-p\|_1\le ce^{-\Psi_r(x)}$, for a small constant $c$ depending on $x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $j$ is fixed, equation~\eqref{c:eq:center} applies.
+Here $h^0=\Delta^0_{n,r+1}/\Delta^0_{n,r}$, and Lemma~\ref{c:le:base} gives $|h^0|\asymp|\Delta_{n,r+1}/\Delta_{n,r}|$.
+By~\eqref{h:eq:pairs}, $|\pi_r'(x)|\asymp_x|x|^{r-1}$, since all slots after $j$ have smaller modulus and only finitely many come before it, and $|x-x_{r+1}|\to|x|$.
+So $|p(x)|\asymp_x|\Delta_{n,r+1}/\Delta_{n,r}|\,|x|^{-n-r}$.
+The asymptotic formula follows from Theorem~\ref{h:th:det}, since $-\log S_{n,r+1}=\varpi_{r+1}+n\ell_{r+1}+2\sum_{i\le r}\ell_i=L_0r(n+r)+o(r(n+r))$.
+
+(b) The matrix $xH_n-H_{n+1}$ is the Hankel matrix at shift $n$ of the sequence $\tilde u_k=xu_k-u_{k+1}$.
+By Lemma~\ref{c:le:mero}, $\tilde u_k=L(X^k(x-X))$.
+So $\tilde u$ satisfies~\eqref{eq:moments} with the slot $j$ removed, the weights $w_i(x-x_i)$ at the other simple slots and the head polynomials changed but of the same degrees, since the top coefficient at $\xi$ is multiplied by $x-\xi\ne0$.
+The ratio limits are unchanged.
+For large $r$ the slot $r+1$ of $F$ is the slot $r$ of $\tilde u$, and the pivot of $\tilde u$ at size $r$ is $\tilde S_{n,r}=S_{n,r+1}|x-x_{r+1}|/|x|^2\asymp_xS_{n,r+1}$.
+Changing every $u_k$ by at most $\epsilon$ changes every $\tilde u_k$ by at most $(1+|x|)\epsilon$.
+If $(1+|x|)\epsilon\le c_{\rm st}\tilde S_{n,r}$, Lemma~\ref{h:le:stab}(a) for $\tilde u$ keeps the determinant nonzero.
+The entry $u_{n+2r-1}$ occurs only in $\tilde u_{n+2r-2}$, with coefficient $-1$, and this is the bottom right entry.
+Lemma~\ref{h:le:stab}(d) for $\tilde u$ gives the upper bound.
+The entry $u_{n+2r-1}$ does not occur in $H_n$.
+
+(c) For monic $V$ with $V(x)=0$, $|p(x)|=|(p-V)(x)|\le\|p-V\|_1A_x^{r-1}$, since $p-V$ has degree less than $r$.
+Equality holds for $V=p-p(x)t^k/x^k$ with $k=r-1$ if $|x|\ge1$ and $k=0$ otherwise.
+Part~(a) gives the size.
+
+(d) Theorem~\ref{th:pole} gives the zero $y$, and the proof of Theorem~\ref{th:pole} gives $y-x=-p(x)(1+o(1))/\pi_r'(x)$.
+With $|\pi_r'(x)|\asymp_x|x|^{r-1}$ and $A_x=|x|$ this is $\asymp_x|x|e^{-\Psi_r(x)}$.
+For $V$, $|(V-p)(x)|\le ce^{-\Psi_r(x)}A_x^{r-1}\le\frac12|p(x)|$ for small $c$, by~(a).
+On the circle $|t-x|=\eta|x|$ we have $|V-p|\le ce^{-\Psi_r(x)}(2|x|)^{r-1}$, while $\prod_{k\ne j}|t-x_k|\ge(c_1'/2)^r|\pi_r'(x)|$ as in the proof of Lemma~\ref{h:le:eval}(c).
+Since $e^{-\Psi_r(x)}$ decays faster than every exponential in $r$, the argument of Lemma~\ref{h:le:eval}(c) applies and gives $|y_V-x|\asymp|V(x)|/|\pi_r'(x)|\asymp_xe^{-\Psi_r(x)}$.
+\end{proof}
+
+\begin{corollary}\label{h:co:transfer}
+In the setting of Lemma~\ref{h:le:eval}(c), the hypothesis of Lemma~\ref{h:le:eval}(c) follows, with $\|V-p\|_1\le e^{-cr(n+r)}|p(x_i)|$ on $J$, from either of the following: $\|V-p\|_1\le\vartheta_0|p(x_l)|$ at one tail slot $l\le(\alpha-\epsilon)r$, for fixed $\epsilon>0$, or $\|V-p\|_1\le\vartheta_0|p(x)|/\max(1,|x|)^r$ at one fixed simple slot with node $x$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{h:le:eval}(b), for $i\in J$ and $l\le(\alpha-\epsilon)r$,
+\[
+\log\frac{|p(x_i)|}{|p(x_l)|}=L_0(i-l)\Bigl[n+r-\frac{i+l}2\Bigr]+o(r(n+r))\ge L_0\epsilon(1-\gamma')r(n+r)-o(r(n+r)).
+\]
+Let $j$ be a fixed simple slot with node $x$.
+Proposition~\ref{h:pr:fixed}(a) gives
+\[
+-\log\frac{|p(x)|}{\max(1,|x|)^r}=L_0r(n+r)+o(r(n+r)).
+\]
+For $i\ge\alpha r$, on the other hand, $-\log|p(x_i)|\le L_0[r(n+r)-\alpha rn-\alpha(1-\alpha/2)r^2]+o(r(n+r))$.
+In either case $\|V-p\|_1\le e^{-cr(n+r)}|p(x_i)|$ for every $i\in J$ and large $r$, uniformly in $n$.
+\end{proof}
+
+\subsection{Heights}\label{h:su:heightsdef}
+
+Let $K\subset\C$ be a number field with the given embedding, and $D=[K:\mathbb Q]$.
+In this section and the next, $D$ always denotes such a degree, and the product $D(z)$ of Section~\ref{se:contracting} does not occur.
+For each place $v$ of $K$ let $|\cdot|_v$ extend the usual or a $p$-adic absolute value of $\mathbb Q$, and let $D_v$ be the local degree.
+The given embedding is a place $v_0$ with $D_{v_0}\in\{1,2\}$ and $|\cdot|_{v_0}=|\cdot|$.
+The product formula says $\sum_vD_v\log|\alpha|_v=0$ for $\alpha\in K^\times$.
+The height of a nonzero vector $a=(a_0,\dots,a_N)\in K^{N+1}$ is
+\[
+h(a)=\frac1D\sum_vD_v\log\max_k|a_k|_v .
+\]
+It does not depend on $K$ or on scaling.
+The height of a polynomial is the height of its coefficient vector, and for a monic polynomial this vector contains the entry one.
+We use four standard facts.
+\begin{enumerate}
+\item[(H1)] If $\alpha\in K^\times$ is a coefficient of a polynomial $V$ whose coefficient vector contains an entry one, then $-\log|\alpha|\le Dh(V)$.
+Indeed $D_{v_0}\log|\alpha|=-\sum_{v\ne v_0}D_v\log|\alpha|_v\ge-\sum_vD_v\log\max_k|V_k|_v$.
+\item[(H2)] For a monic $V$ of degree $r$ with roots $\rho_1,\dots,\rho_r$ in a finite extension $L$, and a place $w$ of $L$, put $M_w(V)=\prod_a\max(1,|\rho_a|_w)$.
+If $w$ is not archimedean, $M_w(V)=\max_k|V_k|_w$ by Gauss's lemma, since $\max(1,|\rho|_w)$ is the Gauss norm of $X-\rho$.
+If $w$ is archimedean, $M_w(V)\le\|V\|_{1,w}\le(r+1)\max_k|V_k|_w$, since Jensen's formula gives $\log M_w(V)=\int_0^1\log|V(e^{2\pi i\phi})|_w\,d\phi$.
+\item[(H3)] $|V(t)|_w\le(r+1)^{[w\mid\infty]}\max_k|V_k|_w\max(1,|t|_w)^r$.
+\item[(H4)] If $Z\in L$ is fixed by every automorphism of $L/K$, with $L/K$ normal, then $Z\in K$, and $|Z|_v=|Z|_w$ for every place $w$ of $L$ above a place $v$ of $K$, with the normalization $|\cdot|_w$ extending $|\cdot|_v$.
+\end{enumerate}
+
+\subsection{The height of an approximate denominator}\label{h:su:height}
+
+Fix $0<\alpha<\gamma'<1$ and $J=[\alpha r,\gamma'r]$.
+We say that the nodes are \emph{structured on $J$} if there is $c_0>0$ such that for all large $r$ one of the following holds.
+\begin{enumerate}
+\item[(S1)] There are at least $c_0r^2$ triples $i<j<k$ of tail slots in $J$ with $x_ix_k=x_j^2$.
+\item[(S2)] There are at least $c_0r$ pairs $i<j$ of tail slots in $J$ with $x_i^2=x_j$.
+\end{enumerate}
+An exact geometric subsequence on a residue class of slots gives~(S1) on every bulk interval.
+The scale and the ratio of the subsequence may be transcendental, and no relation among the weights is required.
+A monic polynomial $V$ of degree $r$ \emph{detects a pole} if, for a fixed $0<\vartheta_0<1$, one of the following holds.
+\begin{enumerate}
+\item[(T1)] $\|V-p\|_1\le\vartheta_0|p(x_i)|$ for every tail slot $i\in J$.
+\item[(T2)] $\|V-p\|_1\le\vartheta_0|p(x_l)|$ at one tail slot $l\le(\alpha-\epsilon)r$, for a fixed $\epsilon>0$.
+\item[(T3)] $\|V-p\|_1\le\vartheta_0|p(x)|/\max(1,|x|)^r$ at one fixed simple slot with node $x$.
+\end{enumerate}
+By Proposition~\ref{h:pr:fixed}(c), the radius in~(T3) is $\vartheta_0A_x$ times the least coefficient change that moves a zero of $p$ onto $x$.
+
+\begin{theorem}[Structured height bound]\label{h:th:height}
+Suppose the nodes are structured on $J$.
+There are $c,C>0$ such that for all large $r$ and all $n\ge0$ the following holds.
+Every monic $V$ of degree $r$ with algebraic coefficients that detects a pole satisfies
+\begin{equation}\label{h:eq:height}
+D\bigl(h(V)+\log(r+1)\bigr)\ge c\,r(n+r),
+\end{equation}
+where $D$ is the degree of the field generated by its coefficients.
+Some $V$ with coefficients in $\mathbb Q(i)$, and in $\mathbb Q$ if the moments are real, detects a pole and has $h(V)\le Cr(n+r)$.
+\end{theorem}
+
+So the infimum of $D(h(V)+\log(r+1))$ over the detecting polynomials is $\asymp r(n+r)$.
+A smaller tolerance keeps the lower bound.
+No matching upper bound is claimed for arbitrarily small tolerances.
+
+\begin{proof}
+\emph{Roots.}
+By Lemma~\ref{h:le:eval}(c) and Corollary~\ref{h:co:transfer}, for large $r$ every $i\in J$ carries one simple zero $\rho_i=x_i(1+u_i)$ of $V$ in $B_i$, with $|u_i|\asymp e^{-\Theta_i}$.
+On $J$ we have $\Theta_i\ge c_1r(n+r)$ and $\Theta_i-\Theta_{i+1}\ge c_1(n+r)$.
+So $|u_i|\le e^{-c_1r(n+r)}$, and $|u_i|/|u_j|\to0$ uniformly for $i<j$ in $J$.
+Also $\|p\|_1=O(1)$, since $Q\to\prod_i(1-zx_i)$ uniformly on $|z|\le2$ by Theorem~\ref{th:error} and Cauchy's estimate bounds the coefficients of $Q$ by a constant times $2^{-k}$.
+So $\|V\|_1\le\|p\|_1+1\le C_1$, hence $M_{v_0}(V)\le C_1$ by~(H2) and $\prod_a(1+|\rho_a|)\le2^rC_1$.
+For $v_0$ we use the place of the splitting field given by an embedding into $\C$ that extends the given one, so that the roots are the complex numbers $\rho_a$.
+
+\emph{Triples.}
+Let $i<j<k$ be a triple of~(S1) and $t=\rho_j^2/\rho_i$.
+Then $t=x_k(1+u_j)^2/(1+u_i)=x_k(1+2u_j+O(|u_i|+|u_j|^2))$, so $|t/x_k-1|\asymp|u_j|$.
+Since $|u_j|/|u_k|\to0$, the point $t$ lies in $B_k$ and differs from $\rho_k$, the only zero of $V$ in $B_k$.
+Hence $V(t)\ne0$, and $|V(t)|\le|t-\rho_k|\prod_{a\ne k}(|t|+|\rho_a|)\le2^rC_1\cdot2|x_k||u_k|\le e^{-c_2r(n+r)}$.
+For root labels $a,b$ put $H_{ab}=\sum_{\ell=0}^rV_\ell\rho_b^{2\ell}\rho_a^{r-\ell}$, where $V_\ell$ are the coefficients, so $H_{ab}=\rho_a^rV(\rho_b^2/\rho_a)$ when $\rho_a\ne0$.
+Let $Z$ be the product of all nonzero $H_{ab}$ over ordered pairs of labels.
+The pairs $(a,b)=(i,j)$ coming from triples are distinct, since $j$ and $i$ determine $x_k$, and the corresponding $H_{ij}$ are nonzero with $|H_{ij}|\le|\rho_i|^re^{-c_2r(n+r)}\le e^{-c_2r(n+r)}$.
+Let $L$ be a normal closure of the splitting field over $K$.
+Its automorphisms over $K$ permute the root labels, so $Z\in K^\times$ by~(H4).
+At a place $w$ of $L$, with $C_w=\max_\ell|V_\ell|_w\ge1$, every $|H_{ab}|_w$ is at most $(r+1)^{[w\mid\infty]}C_w\max(1,|\rho_b|_w)^{2r}\max(1,|\rho_a|_w)^r$.
+The product over at most $r^2$ pairs is at most $((r+1)^{[w\mid\infty]}C_w)^{r^2}M_w(V)^{3r^2}\le((r+1)^{[w\mid\infty]}C_w)^{4r^2}$ by~(H2).
+At $v_0$ each of the at least $c_0r^2$ selected factors gains $e^{-c_2r(n+r)}$ over this bound, since the bound for each factor is at least one.
+The product formula for $Z$ therefore gives
+\[
+D_{v_0}c_0c_2r^3(n+r)\le4r^2\sum_vD_v\bigl(\log C_v+[v\mid\infty]\log(r+1)\bigr)=4r^2D\bigl(h(V)+\log(r+1)\bigr).
+\]
+
+\emph{Square pairs.}
+Let $i<j$ be a pair of~(S2).
+Then $\rho_i^2=x_j(1+2u_i+O(|u_i|^2))$, and as above $\rho_i^2\in B_j$, $\rho_i^2\ne\rho_j$, $V(\rho_i^2)\ne0$ and $|V(\rho_i^2)|\le e^{-c_2r(n+r)}$.
+Let $Z$ be the product of the nonzero values $V(\rho_a^2)$ over all root labels $a$.
+Again $Z\in K^\times$.
+By~(H3) and~(H2) its local bounds are $((r+1)^{[w\mid\infty]}C_w)^rM_w(V)^{2r}\le((r+1)^{[w\mid\infty]}C_w)^{3r}$.
+Distinct pairs have distinct first slots, so at least $c_0r$ factors gain $e^{-c_2r(n+r)}$ at $v_0$.
+The product formula gives $c_0c_2r^2(n+r)\le3rD(h(V)+\log(r+1))$.
+
+\emph{Upper bound.}
+Under~(T1) the least tolerance is $\min_{i\in J}\vartheta_0|p(x_i)|$, and under~(T2) and~(T3) the tolerance is fixed.
+By Lemma~\ref{h:le:eval}(b) and Proposition~\ref{h:pr:fixed}(a), its logarithm is $-O(r(n+r))$.
+Write $\epsilon_*$ for this tolerance and choose $N=\lfloor2r/\epsilon_*\rfloor+1$, so that $2r/N<\epsilon_*$.
+Round the real and imaginary parts of the lower coefficients of $p$ to the nearest multiples of $1/N$.
+The resulting $V$ detects the pole.
+Its coefficient vector times $N$ consists of Gaussian integers of modulus at most $N(\|p\|_1+2)$, so $h(V)\le\log N+O(1)=O(r(n+r))$.
+For real moments $p$ is real and the rounding stays in $\mathbb Q$.
+\end{proof}
+
+The proof uses the exact relations only on the participating slots.
+So the conclusion survives the erasure of any set of tests that leaves $\gg r^2$ triples or $\gg r$ square pairs with~(T1) on their slots.
+For a single test at a moving slot $l\le(1-\delta)r$ it suffices that the nodes be structured on some interval $[\alpha r,\gamma'r]$ with $1-\delta<\alpha$, by Corollary~\ref{h:co:transfer}.
+The next subsection shows that the hypotheses cannot simply be dropped.
+For bounded $n/r$ no structure is needed at all, by the following estimate.
+
+\begin{proposition}[Constant coefficient]\label{h:pr:floor}
+Uniformly over $n\ge0$, $-\log|p(0)|=\sum_{i\le r}\ell_i+O(1)=L_0r^2/2+o(r^2)$.
+If $\|V-p\|_1\le\vartheta_0|p(x_l)|$ at one tail slot $l\le(1-\delta)r$, for a fixed $\delta>0$, or $V$ satisfies~(T3), then $V(0)\ne0$ and
+\[
+Dh(V)\ge-\log|V(0)|=\frac{L_0r^2}2+o(r^2).
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{c:pr:pair}, $|p(0)|=|\Delta_{n+1,r}/\Delta_{n,r}|$, and~\eqref{h:eq:pivot} gives the first statement.
+Lemma~\ref{h:le:eval}(b) gives $-\log|p(x_l)|-L_0r^2/2=L_0[(r-l)n+(r-l)^2/2]+o(r(n+r))\ge c\,r(n+r)$ for $l\le(1-\delta)r$.
+Similarly $\Psi_r(x)-L_0r^2/2\ge cr(n+r)$.
+So $|V(0)-p(0)|\le\|V-p\|_1\le e^{-cr(n+r)}|p(0)|$, and~(H1) applies to the coefficient $V(0)$.
+\end{proof}
