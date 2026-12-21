@@ -1,0 +1,597 @@
+\section{The free-scale family}\label{fs:family}
+
+This section and the next two study a family of functional equations
+in which the scale is a free parameter \(a\) and the critical order is
+a second parameter \(d\). The device of treating the scale as a free
+parameter is due to Collet, Eckmann and Lanford \cite{CEL}, who used it
+for critical orders near one. At \(d=2\) the equations are solved by
+the fixed point of Section~\ref{se:intro}. Theorems~\ref{th:freejoint},
+\ref{th:orbit} and \ref{th:mixed} concern the dependence of the
+solution on \(a\) and \(d\).
+
+Sections~\ref{fs:family}--\ref{fs:moving} use their own notation.
+Only the letters \(f\) and \(a\) recall objects of
+Section~\ref{se:intro}, in the way explained in
+Section~\ref{fs:def}. The table at the end of Section~\ref{se:intro}
+refers to Sections~\ref{se:normal}--\ref{sp:forward}.
+
+\subsection{The equations and the germ}\label{fs:def}
+
+Fix \(d\in\mathbb C\setminus\{0\}\). For small \(u\) put
+\((1+u)^d=\sum_{n\ge0}\binom dn u^n\). We consider a function \(f\)
+holomorphic on a disk \(|t|<R\) with \(R>1\), a complex number \(E\)
+and the parameter \(a\), subject to
+\begin{equation}\label{fs:eq}
+ f(0)=1,\qquad f(1)=-a,\qquad f\bigl(f(xt)^d\bigr)=-a f(t),\qquad x=aE .
+\end{equation}
+At \(a=0\) both sides of the functional equation vanish, and the system
+does not determine \(f\). We select the branch through
+\(f=1-t\), \(E=1/d\) at \(a=0\).
+
+The relation with Section~\ref{se:intro} is as follows.
+Let \(d=2\) and let \(f\) and \(q\) be as there. Then \(f(0)=1\) and
+\(f(1)=g(1)=q\). Writing \(t=x^2\) in \(g(g(qx))=qg(x)\) gives
+\(f(f(q^2t)^2)=qf(t)\). Thus \((f,E)=(f,-q)\) solves \eqref{fs:eq} at
+\(d=2\) and \(a=-q\), with \(x=q^2\) and \(E=a\). The fixed point of this
+paper is therefore a solution of the system at the parameter value
+where \(E=a\). The same computation shows that for real \(d>1\) and
+\(a>0\) an even
+solution \(g(x)=f(|x|^d)\) of \(g(g(-ax))=-ag(x)\) with \(g(0)=1\),
+\(g(1)=-a\) and \(f>0\) near zero solves \eqref{fs:eq} with \(E=a^{d-1}\).
+This is the normalization of \cite[Section~5, equation~(5.2)]{CEL}.
+Proposition~\ref{fs:real} in Section~\ref{fs:cont} shows that at \(d=2\)
+the germ at \(a=0\) constructed below continues throughout \(|a|<2/5\)
+and reaches this solution: \(f(t;2,-q)=f(t)\) for \(|t-1|<3\) and
+\(E(2,-q)=-q\). Its proof is computer-assisted. The theorems on the
+germs at \(a=0\) do not use it.
+
+\begin{proposition}\label{fs:germ}
+Let \(R>1\) and \(d_0\in\mathbb C\setminus\{0\}\). There are a
+neighborhood \(\mathcal U\) of \((d_0,0)\) in \(\mathbb C^2\) and
+holomorphic functions \(E(d,a)\) on \(\mathcal U\) and \(f(t;d,a)\) on
+\(\{|t|<R\}\times\mathcal U\) such that \eqref{fs:eq} holds,
+\(f(t;d,0)=1-t\) and \(E(d,0)=1/d\). The coefficient of \(a^k\) in
+\(E\) lies in \(\mathbb Q[d,d^{-1}]\). The coefficient of \(a^k\) in
+\(f\) is a polynomial in \(t\) of degree at most \(k+1\) with
+coefficients in \(\mathbb Q[d,d^{-1}]\). The solution is unique among
+formal power series in \(a\) whose coefficients are holomorphic on
+\(|t|<R\) and which reduce to \((1-t,1/d)\) at \(a=0\).
+\end{proposition}
+
+Since the Taylor coefficients are Laurent polynomials in \(d\), the
+local solutions agree on overlaps. They define holomorphic functions
+\(E\) and \(f\) on a connected neighborhood of
+\((\mathbb C\setminus\{0\})\times\{0\}\), and of
+\(\{|t|<R\}\times(\mathbb C\setminus\{0\})\times\{0\}\).
+
+\begin{proof}
+Put \(F=1-f\). Then \(F(0)=0\), \(F(1)=1+a\), and the functional equation
+reads \(F(t)=(F(1)-F(w))/a\) with \(w=(1-F(xt))^d\).
+Write \(w=1-dW\), where
+\[
+ W(t)=\frac{1-(1-F(xt))^d}{d}.
+\]
+Expanding \(F\) about \(1\) in divided derivatives
+\(F^{[l]}(1)=F^{(l)}(1)/l!\) gives
+\begin{equation}\label{fs:divided}
+ F(t)=\frac{dF'(1)}{a}W(t)
+ +\sum_{l\ge2}(-1)^{l+1}d^l F^{[l]}(1)\frac{W(t)^l}{a}.
+\end{equation}
+Since \(W(0)=0\) and \(W'(0)=xF'(0)\), comparison of the linear
+coefficients gives \(a=dxF'(1)\) whenever \(F'(0)\ne0\).
+Conversely we eliminate \(x\) by \(x=a/(dF'(1))\).
+The right side of \eqref{fs:divided} then defines an operator
+\(\Phi(F;d,a)\).
+
+Put \(R_1=R\) and let \(\mathcal B\) be the Banach space of
+functions holomorphic on \(|t|<R_1\), continuous on its closure and
+vanishing at zero, with the supremum norm. Near \(F=t\) the number
+\(F'(1)\) is close to \(1\) by the Cauchy estimate on a disk about
+\(1\). Put \(u=a/(dF'(1))\). The function
+\(\Omega(u)=(1-(1-F(ut))^d)/d\) is holomorphic in \(u\) near zero,
+uniformly for \(|t|\le R_1\), and vanishes at \(u=0\). The first term of
+\eqref{fs:divided} equals \(\Omega(u)/u\), a divided difference that is
+holomorphic across \(u=0\) with value \(F'(0)t\) there.
+The point \(w=1-dW\) lies in a small disk about \(1\), where the Taylor
+series of \(F\) converges with the Cauchy bounds
+\(|F^{[l]}(1)|\le\|F\|(R_1-1)^{-l}\). Since \(W=O(u)\), the \(l\)-th
+feedback term is \(O(a^{l-1})\) and the series converges for small
+\(a\). Hence \(\Phi\) is holomorphic in \((F,d,a)\) near
+\((t,d_0,0)\), with values in \(\mathcal B\), and
+\(\Phi(F;d,0)=F'(0)t\).
+
+The linear coefficient of \(\Phi(F)\) equals \(F'(0)\) for every \(F\),
+by the choice of \(x\). Split \(F=st+N\) with \(N(0)=N'(0)=0\). The
+equation \(F=\Phi(F)\) becomes \(N=\Pi\Phi(st+N)\), where \(\Pi\) removes
+the linear term, together with the value condition \(s+N(1)=1+a\).
+At \(a=0\) the solution is \(N=0\), \(s=1\). There the derivative of the
+first equation in \(N\) is the identity, since \(\Pi\Phi(F;d,0)=0\). The
+derivative of the value condition in \(s\) equals \(1\). The implicit
+function theorem gives a holomorphic solution \((s,N)\) for
+\((d,a)\) near \((d_0,0)\). Then \(f=1-F\), restricted to the open disk
+\(|t|<R\), and \(E=1/(dF'(1))\) solve \eqref{fs:eq}.
+
+For the formal statements write \(F=\sum_k F_ka^k\). In
+\eqref{fs:divided} the coefficient of \(t^n\) in \(F(ut)\) carries the
+factor \(u^n\), and \(u\) is a multiple of \(a\). Hence the part of
+\(\Phi(F)\) of spatial degree \(n\ge2\) carries at least \(a^{n-1}\),
+and each feedback term carries at least \(a^{l-1}\). The coefficient of
+\(a^k\) in \(\Pi\Phi(F)\) therefore depends only on
+\(F_0,\ldots,F_{k-1}\). This determines \(\Pi F_k\), and the value
+condition determines the slope of \(F_k\). The operations involved are
+products, the binomial coefficients \(\binom dn\), powers of \(d\) and
+\(1/d\), and inversion of \(F'(1)=1+O(a)\). By induction \(F_k\) is a
+polynomial of degree at most \(k+1\) with coefficients in
+\(\mathbb Q[d,d^{-1}]\), and so is the coefficient of \(a^k\) in
+\(E=1/(dF'(1))\). The same recursion proves formal uniqueness, since a
+formal solution with \(F_0=t\) has \(F'(0)\ne0\) and so satisfies
+\(x=a/(dF'(1))\).
+\end{proof}
+
+For example, at \(d=2\) the recursion gives
+\(E(2,a)=1/2-3a/8+7a^2/16-31a^3/64+O(a^4)\).
+At \(d=1\) the solution is explicit.
+
+\begin{remark}\label{fs:endpoint}
+At \(d=1\) we have \(E=1/(1+a)\) and \(f(t)=1-(1+a)t\). Indeed then
+\(x=a/(1+a)\), \(f(xt)=1-at\) and
+\(f(1-at)=-a+a(1+a)t=-af(t)\). By the uniqueness in
+Proposition~\ref{fs:germ} this is the germ. The relations
+\((1+a)E-1=0\) and \(f(t)-1+(1+a)t=0\) show that conclusion (a) of
+Theorem~\ref{th:freejoint} fails at \(d=1\). For every \(d\) the
+normalizations \(f(0)=1\) and \(f(1)=-a\) show that some restriction on
+\(t_0\) is needed in conclusion (b).
+\end{remark}
+
+The hypothesis of Theorem~\ref{th:freejoint} holds for every complex
+\(d\) other than \(0\) and \(\pm1/n\), \(n\ge1\). Indeed a rational
+\(d=m/n\) in lowest terms with \(|m|\ge2\) lies in \(p\mathbb Z_p\) for
+every prime \(p\) dividing \(m\). Every irrational complex order is
+included by Theorem~\ref{th:freejoint}. The orders \(d=1/n\) with \(n\ge2\) and \(d=-1/n\) are
+not treated here.
+
+The independence assertions of Theorems~\ref{th:freejoint} and
+\ref{th:mixed} are statements about germs. A polynomial identity among derivatives continues along any
+path along which all the functions involved continue, by the identity
+theorem. These independence assertions therefore hold on every
+connected analytic continuation of the germs. These assertions do not give arithmetic
+information about individual complex values of the parameter jets, for
+example at \((d,a)=(2,-q)\).
+
+\subsection{Descent and specialization}
+
+Two elementary lemmas reduce the coefficient fields in the theorems to
+fields of rational coefficients, and pass from one order to others.
+For a field \(k\subset\mathbb C\) let \(k[t]\{a\}\) denote the power
+series in \(a\) whose coefficients are polynomials in \(t\) over \(k\).
+
+\begin{lemma}\label{fs:descent}
+Let \(k\subset\mathbb C\) be a subfield and let
+\(\phi_1,\ldots,\phi_N\in k[t]\{a\}\). If the \(\phi_n\) are linearly
+dependent over \(\mathbb C(a,t)\), then they are linearly dependent over
+\(k(a,t)\). The same holds with \(t\) absent.
+\end{lemma}
+
+\begin{proof}
+Clear denominators. A dependence over \(\mathbb C[a,t]\) is a
+dependence over \(\mathbb C\) of finitely many series
+\(a^\alpha t^\beta\phi_n\). Their coefficients, indexed by the
+monomials \(a^it^j\), lie in \(k\). A finite family of vectors with
+entries in \(k\) has the same rank over \(k\) and over \(\mathbb C\),
+since the rank is detected by finitely many minors.
+\end{proof}
+
+Let \(d\) be fixed. By Proposition~\ref{fs:germ} the functions
+\(\partial_a^iE\) and \(\partial_a^if(t)\) lie in
+\(\mathbb Q(d)[t]\{a\}\). A polynomial relation among finitely many of
+them over \(\mathbb C(a,t)\) is a linear dependence among monomials in
+them. By Lemma~\ref{fs:descent} it may be taken with coefficients in
+\(\mathbb Q(d)[a,t]\). The same applies with \(d\) as a variable, using
+\(\mathbb Q[d,d^{-1}][t]\{a\}\).
+Since \(x=aE\), the derivatives of \(E\) and of \(x\) are related by an
+invertible triangular change over \(\mathbb Q(a)\). We use \(x\) in
+place of \(E\) whenever convenient.
+
+\begin{lemma}\label{fs:minors}
+Let \(\mathcal D_0\) be the set of complex \(d\ne0\) for which
+conclusion (a) of Theorem~\ref{th:freejoint} holds.
+\begin{enumerate}
+\item If \(d\in\mathcal D_0\), then conclusion (b) holds at \(d\).
+\item If \(\mathcal D_0\) contains one rational number, then it contains
+every transcendental number, and the last assertion of
+Theorem~\ref{th:freejoint} holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix finitely many distinct monomials \(\mu_1,\ldots,\mu_N\) in the
+functions \(\partial_a^iE\), \(\partial_a^if(t)\), \(i\le r\). Consider
+the family \(a^\alpha\mu_n\), \(\alpha\le A_0\). The coefficient of
+\(a^k\) in each member is a polynomial in \(t\) with coefficients in
+\(\mathbb Q[d,d^{-1}]\).
+
+For (1), linear independence of the family over \(\mathbb C(t)\) means
+that some maximal minor of its coefficient matrix, indexed by finitely
+many powers of \(a\), is a nonzero polynomial \(\Delta(t)\) over
+\(\mathbb Q(d)\). It does not vanish at \(t_0\) transcendental over
+\(\mathbb Q(d)\). Then the family at \(t=t_0\) is linearly independent
+over \(\mathbb C\). Every relation over \(\mathbb C(a)\) at \(t=t_0\)
+among the \(\mu_n\) is such a dependence for suitable \(A_0\).
+
+For (2), expand also in \(t\). Independence of the family
+\(a^\alpha t^\beta\mu_n\) over \(\mathbb C\) at a rational \(d_1\) gives
+a maximal minor \(\Delta(d)\in\mathbb Q[d,d^{-1}]\) with
+\(\Delta(d_1)\ne0\). Then \(\Delta\) is a nonzero Laurent polynomial. It
+does not vanish at a transcendental \(d\), and it is a nonzero element
+of every field of meromorphic functions of \(d\). In the first case the
+family is independent over \(\mathbb C\) at that \(d\). In the second it
+is independent over the field \(\mathbf M\) of meromorphic functions on
+a connected open set, since its coefficient vectors have entries in
+\(\mathbb Q[d,d^{-1}]\subset\mathbf M\). Letting the monomials and the
+exponents vary proves both assertions.
+\end{proof}
+
+\subsection{Plan of the proofs}
+
+Theorem~\ref{th:freejoint}(a) is proved in three cases.
+If \(d\) is algebraic and some embedding of \(\mathbb Q(d)\) into
+\(\mathbb Q_p\) maps \(d\) into \(p\mathbb Z_p\), it is proved in
+Section~\ref{fs:local} (Proposition~\ref{fs:localjoint}). This covers every
+rational \(d>1\), and also \(d=2\). If \(d\) is algebraic and
+irrational, it is proved in Section~\ref{fs:moving}
+(Proposition~\ref{fs:irrjoint}). If \(d\) is transcendental, it follows
+from the case \(d=2\) by Lemma~\ref{fs:minors}(2). Every real \(d>1\)
+falls into one of the three cases. Conclusion (b) and the last
+assertion then follow from Lemma~\ref{fs:minors}.
+Theorem~\ref{th:orbit} is proved in Section~\ref{fs:sums}, and
+Theorem~\ref{th:mixed} and Corollary~\ref{co:mixed} in
+Section~\ref{fs:moving}. Theorem~\ref{th:relative} is proved in
+Section~\ref{fs:relative} by a third method, a reduction of the
+functional equation modulo a root of \(a\).
+
+The two methods are different. In Section~\ref{fs:local} the family is
+continued \(p\)-adically to the boundary of its domain, where the
+Taylor coefficients of the scale become congruent to orbit sums of the
+profile. In Section~\ref{fs:moving} coefficients of the expansion at
+primes where \(d^p\) reduces to a conjugate of \(d\) produce first a
+free parameter, and then a linearized equation with infinitely many
+poles.
+
+\subsection{Continuation to the physical fixed point}\label{fs:cont}
+
+In this subsection \(d=2\), and we write \(E(a)=E(2,a)\) and
+\(f(t;a)=f(t;2,a)\). By Section~\ref{fs:def} the pair \((f,-q)\) solves
+\eqref{fs:eq} at \(a=-q\). We show that the germ of
+Proposition~\ref{fs:germ} continues to this solution. The proof is
+computer-assisted. Nothing else in the paper depends on it.
+
+\begin{proposition}\label{fs:real}
+Let \(a_*=-q\) and \(J=[0.399535,\,0.399536]\).
+\begin{enumerate}
+\item The germs \(E(a)\) and \(f(t;a)\) continue holomorphically to
+\(|a|<2/5\) and to \(\{|a|<2/5\}\times\{|t-1|<3\}\), respectively.
+The Taylor series \(E(a)=\sum_nE_na^n\) satisfies
+\(\sum_n|E_n|(2/5)^n<0.778\).
+\item We have \(0.39953528<a_*<0.39953529\). The profile \(f\) of
+Section~\ref{se:intro} is holomorphic on \(|t|<8\), and
+\(f(t;a_*)=f(t)\) for \(|t-1|<3\). Moreover \(E(a_*)=a_*\).
+\item The function \(E(a)-a\) has a simple zero at \(a_*\) and no other
+zero in \(J\). For every \(N\ge15000\) the function
+\(\sum_{n\le N}E_na^n-a\) has exactly one zero \(a_N\) in \(J\), and
+\[
+ |a_N-a_*|\le\frac{0.778}{0.99}\Bigl(\frac{a_*}{0.4}\Bigr)^{N+1}.
+\]
+\end{enumerate}
+\end{proposition}
+
+The proof is a contraction argument in an algebra of absolutely
+convergent double series, near an explicit polynomial approximation of
+the germ. The approximation is the Taylor polynomial of degree \(28\)
+of Proposition~\ref{fs:germ}. Four groups of inequalities, (C1)--(C4)
+below, are verified by a computer in exact integer and rational
+arithmetic. The ancillary files include \texttt{continuation.py} and
+its saved output. They are in the folder \texttt{paper-hypertranscendence/anc} of
+\url{https://github.com/slitsey/catalan-irrationality-measure}. The only numerical input is Lanford's enclosure of the fixed point
+\cite[Theorem~1 and Section~4, Remark~2 and Table~1]{clLanford}.
+
+\subsubsection*{The spaces}
+Put \(w=5a/2\) and \(v=(t-1)/3\), so that \(|a|\le2/5\) and
+\(|t-1|\le3\) become \(|w|\le1\) and \(|v|\le1\). Let \(\mathcal W\) be
+the Banach algebra of double series
+\(\sum_{n,j\ge0}c_{nj}w^nv^j\) with norm \(\sum|c_{nj}|<\infty\). Its
+elements are continuous on the closed bidisk and holomorphic inside,
+and the norm is submultiplicative. Let \(\mathcal W_a\subset\mathcal W\)
+be the subalgebra of series in \(w\) alone. Let \(\mathcal H\subset\mathcal W\)
+be the closed subspace of series of degree at least two in \(v\), and
+let \(\Pi\) be the projection of \(\mathcal W\) onto \(\mathcal H\). If
+\(u=\sum_ju_jv^j\in\mathcal W\) with \(u_j\in\mathcal W_a\), and
+\(G\in\mathcal W\) has \(\|G\|<1\), then the composition
+\(u(G)=\sum_ju_jG^j\) converges in \(\mathcal W\).
+
+For \(H\in\mathcal H\) put
+\[
+ k=-(1+a)+H(-1/3)\in\mathcal W_a,\qquad
+ u(v)=-a+3kv+H(v).
+\]
+The function \(t\mapsto u((t-1)/3)\) takes the value \(1\) at \(t=0\),
+the value \(-a\) at \(t=1\), and has derivative \(k\) at \(t=1\). When
+\(k\) is invertible in \(\mathcal W_a\) put \(x=-a/(2k)\) and
+\[
+ y=\frac{x(1+3v)-1}3,\qquad \beta=u(y),\qquad \zeta=\frac{\beta^2-1}3 .
+\]
+Here \(x(1+3v)=xt\), \(\beta\) is the profile at \(xt\), and
+\(\beta^2=1+3\zeta\). If \(\|y\|<1\) and \(\|\zeta\|<1\), define
+\[
+ \mathcal G(H)=-\Pi\,u(\zeta)/a .
+\]
+The division is possible. At \(w=0\) we have \(a=x=0\), \(y=-1/3\),
+\(\beta=u(-1/3)=1\) and \(\zeta=0\), so \(u(\zeta)\) vanishes at
+\(w=0\). Division by \(a=2w/5\) of a series divisible by \(w\) has norm
+\(5/2\).
+
+The constant term in \(w\) of \(\mathcal G(H)\) vanishes for every
+\(H\). Indeed \(H(\zeta)\) is divisible by \(w^2\), since \(\zeta\) is
+divisible by \(w\). Next \(\beta=1+u'(-1/3)\,x(1+3v)/3+O(w^2)\), so the
+coefficient of \(w\) in \(\zeta=(\beta^2-1)/3\), and hence in
+\(u(\zeta)=-a+3k\zeta+H(\zeta)\), is affine in \(v\). The projection
+\(\Pi\) removes it.
+
+\begin{lemma}\label{fs:fixedeq}
+Let \(H\in\mathcal H\) with \(\mathcal G(H)=H\), and let \(|w|<1\). Then
+\(f_H(t)=u((t-1)/3)\) and \(E_H=-1/(2k)\) satisfy \eqref{fs:eq} for
+\(|t-1|<3\), with \(x=aE_H\). Conversely, if a function \(f\) holomorphic
+on \(|t-1|\le3\), a number \(a\ne0\) and \(x=-a/(2f'(1))\) satisfy
+\eqref{fs:eq}, and the quantities above formed with the spatial part of
+\(f(1+3v)\) have norms below one, then that spatial part is a fixed
+point of \(\mathcal G\) evaluated at \(w=5a/2\).
+\end{lemma}
+
+\begin{proof}
+Put \(\mathcal E(t)=f_H(f_H(xt)^2)+af_H(t)=u(\zeta)+au(v)\). Then
+\(\Pi\mathcal E=-a\mathcal G(H)+aH=0\), so \(\mathcal E\) is affine in
+\(t\). At \(t=0\) we get \(f_H(1)+af_H(0)=-a+a=0\). The derivative at
+\(t=0\) is \(2xf_H'(1)f_H'(0)+af_H'(0)=0\), since \(2xk=-a\). Hence
+\(\mathcal E=0\). The converse is the same computation read
+backwards.
+\end{proof}
+
+\subsubsection*{The approximate solution and the inequalities}
+Let \(H_0\in\mathcal H\) consist of the terms of degree \(2\) to \(32\)
+in \(v\) of the Taylor polynomial of degree \(28\) in \(a\) of
+\(f(1+3v;a)\), with each coefficient rounded down to a multiple of
+\(2^{-90}\). The Taylor coefficients are computed exactly by the
+recursion of Proposition~\ref{fs:germ}. In the variable \(a/4\) they are
+integers. We write \(k_0,x_0,u_0,y_0,\beta_0,\zeta_0\) for the
+quantities formed with \(H_0\), and \(u_0=\sum_ju_{0,j}v^j\). Let
+\(\Lambda\) be the derivative of \(\mathcal G\) at \(H_0\). For
+\(h\in\mathcal H\) put \(\eta=h(-1/3)\in\mathcal W_a\). Then
+\(\|\eta\|\le\|h\|/9\), since \(h\) has degree at least two in \(v\). Differentiating the definitions
+gives
+\[
+ \dot x=-\frac{x_0\eta}{k_0},\quad
+ \dot y=\frac{(1+3v)\dot x}3,\quad
+ \dot\beta=h(y_0)+3\eta y_0+u_0'(y_0)\dot y,\quad
+ \dot\zeta=\frac{2\beta_0\dot\beta}3,
+\]
+and
+\[
+ \Lambda h=-\Pi\{h(\zeta_0)+3\eta\zeta_0+u_0'(\zeta_0)\dot\zeta\}/a .
+\]
+The operator \(\Lambda\) commutes with multiplication by elements of
+\(\mathcal W_a\). Its norm on \(\mathcal H\) is therefore the supremum of
+\(\|\Lambda v^j\|\) over \(j\ge2\). Let \(\Lambda_{24}\) be the finite
+polynomial operator obtained by taking, for \(2\le j\le24\), the
+polynomial center of the enclosure of \(\Lambda v^j\) computed below and
+retaining only output degrees \(2\) to \(24\) in \(v\). On \(v^j\) for
+\(j>24\) it is zero, and it extends by linearity over \(\mathcal W_a\).
+The column enclosure errors and discarded rows or columns are counted
+in \(\Lambda-\Lambda_{24}\).
+
+The computation represents every element of \(\mathcal W\) by a
+polynomial of degree at most \(39\) in \(w\) and \(32\) in \(v\), with
+coefficients in \(2^{-90}\mathbb Z\), together with a bound for the
+norm of the difference. Products are formed exactly and then rounded.
+The norm of every omitted or rounded term is added to the bound, and
+products of bounds are estimated by submultiplicativity. The inverse of
+\(k_0\) is a polynomial \(\kappa\) together with the bound
+\(\|\kappa\|\epsilon/(1-\epsilon)\), where \(\epsilon=\|1-\kappa k_0\|<1\).
+The constant terms \(\beta_0=1\) and \(\zeta_0=0\) at \(w=0\) are imposed
+exactly. For the columns \(v^j\) with \(j\ge25\) the computation uses
+\(\|h(y_0)\|\le\|y_0\|^j\), \(\|h(\zeta_0)\|\le\|\zeta_0\|^j\) and
+\(|\eta|=3^{-j}\). The resulting bound for \(\|\Lambda v^j\|\) decreases
+in \(j\), since \(\|y_0\|,\|\zeta_0\|<1\), so its value at \(j=25\) bounds
+all of these columns. The script verifies:
+\begin{itemize}
+\item[(C1)] \(\|\mathcal G(H_0)-H_0\|<1.292\cdot10^{-5}\).
+\item[(C2)] \(\|\Lambda_{24}\|<2.230\), \(\|\Lambda_{24}^2\|<0.4824\) and
+\(\|\Lambda-\Lambda_{24}\|<0.0349\).
+\item[(C3)] \(\|k_0^{-1}\|<1.554683\), \(\|y_0\|<0.747916\),
+\(\|\beta_0\|<2.028056\) and \(\|\zeta_0\|<0.824100\). At \(s=0.749\)
+and \(s=0.826\) the sums \(\sum_jj\|u_{0,j}\|s^{j-1}\) are below
+\(7.504\) and \(8.071\), and the sums
+\(\sum_jj(j-1)\|u_{0,j}\|s^{j-2}\) are below \(6.985\) and \(7.757\).
+\item[(C4)] Let \(p(t)=1+\sum_{m=1}^{40}p_mt^m\) be the polynomial of
+Lanford's Table~1, in \(t=z^2\). Every number within
+\(1.5\cdot10^{-23}\) of \(p(1)\) lies in the interval
+\((-0.39953529,-0.39953528)\). The bounds (C4a) and (C4b) stated in the
+proof below hold.
+\end{itemize}
+In (C4) the script uses \(p_1,\ldots,p_{20}\) rounded to twelve
+significant digits, with the bound \(10^{-10}|p_m|\) for the rounding,
+and explicit upper bounds for \(|p_{21}|,\ldots,|p_{40}|\).
+From (C2), \(\|\Lambda\|<2.265\) and
+\[
+ \|\Lambda^2\|\le\|\Lambda_{24}^2\|+2\|\Lambda_{24}\|\,\|\Lambda-\Lambda_{24}\|
+ +\|\Lambda-\Lambda_{24}\|^2<0.640 .
+\]
+
+\subsubsection*{The ball}
+Let \(r=1/5000\) and let \(\mathcal B\) be the closed ball of radius
+\(r\) about \(H_0\) in \(\mathcal H\). For \(H\in\mathcal B\) we have
+\(\|H(-1/3)-H_0(-1/3)\|\le r/9\), and (C3) gives
+\(\|k^{-1}\|\le1.554683/(1-1.554683\,r/9)<1.555\). Hence
+\(\|x\|\le\frac25\cdot\frac{1.555}2=0.311\). We bound derivatives with
+respect to \(H\) on \(\mathcal B\), in operator norm. Since \(\dot x=-x\eta/k\) and
+\(\ddot x=-a\eta^2/k^3\), the first and second derivatives of \(y\) are
+below \(\frac43\cdot0.311\cdot\frac{1.555}9<0.072\) and
+\(\frac43\cdot\frac25\cdot\frac{1.555^3}{81}<0.025\). Thus
+\(\|y\|<0.747916+0.072r<0.749\). A variation \(h\) of \(H\) changes
+\(u\) by \(h(v)+3\eta v\). For \(\|\xi\|\le s<1\) its value at \(\xi\)
+has norm at most \((s^2+s/3)\|h\|\), and its derivative at \(\xi\) has
+norm at most \((\max_{j\ge2}js^{j-1}+1/3)\|h\|\). This factor is below
+\(2.1\) at \(s=0.749\) and below \(2.7\) at \(s=0.826\). The two sums in
+(C3) change on \(\mathcal B\) by at most \(r((1-s)^{-2}+1/3)\) and
+\(2r(1-s)^{-3}\). So they stay below \(7.52\), \(8.09\), \(7.1\) and
+\(7.9\). It follows that the first and second derivatives of \(\beta\)
+are below
+\[
+ 0.749^2+\tfrac{0.749}3+7.52\cdot0.072<1.36,\qquad
+ 2\cdot2.1\cdot0.072+7.1\cdot0.072^2+7.52\cdot0.025<0.53,
+\]
+and that \(\|\beta\|<2.028056+1.36r<2.030\). For
+\(\zeta=(\beta^2-1)/3\) the first and second derivatives are below
+\(\frac23\cdot2.030\cdot1.36<1.85\) and
+\(\frac23(1.36^2+2.030\cdot0.53)<1.96\), and
+\(\|\zeta\|<0.824100+1.85r<0.826\). Since \(u\) depends linearly on
+\(H\),
+\[
+ \|D^2\mathcal G(H)\|\le\tfrac52\bigl(2\cdot2.7\cdot1.85+7.9\cdot1.85^2
+ +8.09\cdot1.96\bigr)<133\qquad(H\in\mathcal B).
+\]
+Each of these scalar inequalities is also checked by the script, in
+exact rational arithmetic.
+
+\begin{proof}[Proof of Proposition~\ref{fs:real}]
+Step 1: \emph{a fixed point in \(\mathcal W\).} Define
+\(\mathcal G^\sharp(H)=H-(I+\Lambda)(H-\mathcal G(H))\) on \(\mathcal B\).
+Its derivative is
+\(D\mathcal G^\sharp(H)=\Lambda^2+(I+\Lambda)(D\mathcal G(H)-\Lambda)\).
+By the bounds above,
+\(\|D\mathcal G^\sharp(H)\|<0.640+3.265\cdot133\,r<0.727\) on
+\(\mathcal B\). By (C1),
+\(\|\mathcal G^\sharp(H_0)-H_0\|<3.265\cdot1.292\cdot10^{-5}
+<(1-0.727)r\). For \(H\in\mathcal B\) the mean value inequality gives
+\(\|\mathcal G^\sharp(H)-H_0\|<0.727r+(1-0.727)r=r\). Hence
+\(\mathcal G^\sharp\) maps \(\mathcal B\) into itself and is a
+contraction there. It has a unique fixed point \(H_*\)
+in \(\mathcal B\). Since \(\|\Lambda^2\|<1\), the operator
+\(I-\Lambda^2=(I+\Lambda)(I-\Lambda)\) is invertible, so \(I+\Lambda\)
+is injective. Therefore the fixed points of \(\mathcal G^\sharp\) and of
+\(\mathcal G\) in \(\mathcal B\) coincide.
+
+Step 2: \emph{continuation, part (1).} The coefficient of \(w^0\) in
+\(H_*\) vanishes, since that of \(\mathcal G(H_*)\) vanishes. By Lemma~\ref{fs:fixedeq}, the function
+\(f_*(t)=u_*((t-1)/3)\) and \(E_*=-1/(2k_*)\) solve \eqref{fs:eq} for
+\(|w|<1\) and \(|t-1|<3\), and \(f_*=1-t\), \(E_*=1/2\) at \(a=0\). The
+coefficients of \(f_*\) in powers of \(a\) are holomorphic on
+\(|t-1|<3\), which contains \(|t|<2\). By the uniqueness assertion of
+Proposition~\ref{fs:germ}, with any \(R\in(1,2)\), the Taylor
+coefficients of \(f_*\) and \(E_*\) are those of the germ. This proves
+the continuation. Since \(\|k_*^{-1}\|<1.555\) in \(\mathcal W_a\), the
+Taylor series of \(E\) satisfies
+\(\sum_n|E_n|(2/5)^n=\|E_*\|<0.778\).
+
+Step 3: \emph{uniqueness at a fixed parameter.} Fix \(w_1\) with
+\(|w_1|\le1\) and \(w_1\ne0\). Let \(\mathcal H_1\) be the space of series in \(v\) alone
+of degree at least two with absolutely summable coefficients, and let
+\(\mathcal G_1\) be defined on it by the same formulas with \(a=2w_1/5\).
+Evaluation at \(w=w_1\) does not increase norms, and it commutes with
+products, compositions and the division by \(a\). So it carries
+\(\mathcal G\), \(\Lambda\) and \(D^2\mathcal G\) to \(\mathcal G_1\),
+to the derivative \(\Lambda_1\) of \(\mathcal G_1\) at \(H_0(w_1)\), and
+to \(D^2\mathcal G_1\). An element of \(\mathcal H_1\), regarded as a
+series constant in \(w\), keeps its norm and evaluates to itself. Hence
+\(\|\Lambda_1\|\le\|\Lambda\|\) and \(\|\Lambda_1^2\|\le\|\Lambda^2\|\).
+Let \(\mathcal B_1\) be the ball of radius \(r\) about \(H_0(w_1)\) in
+\(\mathcal H_1\). For \(h_1\in\mathcal B_1\) the series
+\(H=H_0+(h_1-H_0(w_1))\) lies in \(\mathcal B\) and evaluates to
+\(h_1\). So all bounds of the ball hold on \(\mathcal B_1\), and the
+argument of Step 1 applies to
+\(\mathcal G_1^\sharp(h)=h-(I+\Lambda_1)(h-\mathcal G_1(h))\). Thus
+\(\mathcal G_1\) has exactly one fixed point in \(\mathcal B_1\). It is
+\(H_*(w_1)\).
+
+Step 4: \emph{Lanford's fixed point, part (2).} By
+\cite[Theorem~1]{clLanford} there is an even function \(g_L\),
+holomorphic on \(|z|<\sqrt8\) and real on the real axis, with
+\(g_L(0)=1\), whose restriction to \([-1,1]\) is a fixed point of the
+period-doubling operator \(\psi\mapsto-\psi(\psi(-a_\psi z))/a_\psi\),
+\(a_\psi=-\psi(1)\).
+
+We identify \(g_L\) with the fixed point \(g\) of \eqref{eq:feig} by
+uniqueness of the nondegenerate real period-doubling fixed point
+\cite[Section~1, Theorem~1.4]{clCMMT}. For \(g_L\) the critical point
+is nondegenerate by Cauchy's estimate on the error in Lanford's
+Remark~2 \cite[Section~4, Remark~2]{clLanford}, since the coefficient
+of \(z^2\) in Table~1 is \(-1.5276\ldots\). For either map \(u\), put
+\(q_u=u(1)\) and take its core interval \([q_u,1]\). The period-two
+interval \([u^2(0),u^4(0)]\) is \(q_u[q_u,1]=[q_u,q_u^2]\), and its
+image is \([u^3(0),1]\), disjoint from it by the period-doubling
+combinatorics. For \(g_L\) disjointness follows from Lanford's condition
+D2 \cite{clLanford}. Multiplication by \(q_u\) conjugates \(u\) on its
+core interval to \(u^2\) on the smaller interval by the fixed point
+equation. Affinely rescaling each core interval to \([0,1]\) gives an
+analytic unimodal map with critical value \(1\), value \(0\) at the
+right endpoint, a quadratic tip, and exactly the return rescaling in the
+cited theorem. As both normalized maps are fixed by this
+renormalization, Theorem~1.4 of \cite{clCMMT} identifies them. The
+affine conjugacy in the original coordinates takes \(0\) to \(0\) and
+\(1\) to \(1\) by the critical point and critical value normalizations,
+so it is the identity.
+
+Write \(g(z)=f(z^2)\). Then \(f\) is holomorphic on \(|t|<8\), and
+\(a_*=-f(1)\). By (C4) the bound \(1.5\cdot10^{-23}\) at \(t=1\) gives
+\(0.39953528<a_*<0.39953529\). With \(t=z^2\) the fixed point equation
+reads \(f(f(a_*^2t)^2)=-a_*f(t)\), so \eqref{fs:eq} holds with
+\(x=a_*^2\). Differentiating at \(t=0\) gives
+\(2xf'(1)f'(0)=-a_*f'(0)\), so \(x=-a_*/(2f'(1))\). Let \(H_L\) be the
+part of degree at least two in \(v\) of \(f(1+3v)\), and let
+\(w_*=5a_*/2\). Then:
+\begin{itemize}
+\item[(C4a)] \(\|H_L-H_0(w_*)\|<1.66\cdot10^{-5}\).
+\end{itemize}
+This bound is the sum of four terms. The first is the norm of the
+spatial part of \((f-p)(1+3v)\). Lanford's bound \(5\cdot10^{-7}\) on
+\(|t|\le6\) contains the disk \(|t-1|\le5\), so by Cauchy's estimate
+this norm is at most
+\(5\cdot10^{-7}\sum_{j\ge2}(3/5)^j=4.5\cdot10^{-7}\). The second is the
+effect of rounding \(p_1,\ldots,p_{20}\) and omitting
+\(p_{21},\ldots,p_{40}\). Since \(\|(1+3v)^m\|=4^m\), this is at most
+the sum of the corresponding coefficient errors times \(4^m\). The third
+is the exact distance from the rounded polynomial to \(H_0(w)\) at
+\(a=0.3995355\). The fourth is the change of \(H_0\) between this value
+and \(a_*\), which is at most \(5\cdot10^{-7}\) times the sum of
+\(n|c|/(2/5)\) over the coefficients \(c\) of \(w^nv^j\) in \(H_0\).
+By (C4a), \(H_L\in\mathcal B_1\) for \(w_1=w_*\). The bounds of Step 1
+give \(\|y\|,\|\zeta\|<1\) for \(H_L\), so Lemma~\ref{fs:fixedeq}
+shows that \(H_L\) is a fixed point of \(\mathcal G_1\). By Step 3,
+\(H_L=H_*(w_*)\). Hence \(f(t;a_*)=f(t)\) for \(|t-1|<3\), and
+\(E(a_*)=x/a_*=a_*\).
+
+Step 5: \emph{the zero, part (3).} The Taylor coefficients of \(E\) are
+rational, so \(E\) and \(k=-1/(2E)\) are real on \(J\). By the second
+part of (C4):
+\begin{itemize}
+\item[(C4b)] On \(J\) the polynomial \(k_0\) satisfies
+\(-1.252<k_0<-1.251\) and \(-0.60<k_0'<-0.1\), where the prime is the
+derivative in \(a\).
+\end{itemize}
+In \(\mathcal W_a\) we have \(\|k_*-k_0\|\le r/9\), so
+\(|k-k_0|\le r/9\) on \(|a|\le2/5\). By Cauchy's estimate,
+\(|k'-k_0'|\le(r/9)/(0.4-0.399536)<0.049\) on \(J\). Hence \(k'<0\) and
+\(E'=k'/(2k^2)<0\) on \(J\), so \((E(a)-a)'<-1\) there. Since
+\(E(a_*)=a_*\) and \(a_*\) lies at distance more than \(2.8\cdot10^{-7}\)
+from both ends of \(J\), the function \(E(a)-a\) has the simple zero
+\(a_*\), no other zero in \(J\), and values of modulus above
+\(2.8\cdot10^{-7}\) and opposite signs at the two ends.
+
+Let \(N\ge15000\) and \(\varrho=0.399536/0.4\). For \(a\in J\) the tail
+\(\sum_{n>N}|E_n|a^n\) is at most \(0.778\varrho^{N+1}<2\cdot10^{-7}\),
+by part (1). The derivative of the tail is at most
+\(0.778(N+1)\varrho^N/0.4<0.01\), because \(n\varrho^{n-1}\) decreases
+for \(n\ge N+1\). So \(\sum_{n\le N}E_na^n-a\) has opposite signs at the
+ends of \(J\) and derivative below \(-0.99\) on \(J\). It has exactly one
+zero \(a_N\) there. The mean value theorem between \(a_N\) and \(a_*\),
+together with the tail bound \(0.778(a_*/0.4)^{N+1}\) at \(a_*\), gives
+the stated estimate.
+\end{proof}

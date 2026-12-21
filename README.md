@@ -161,7 +161,12 @@ single-file version). This paper has no Lean proof. Let `g(x) = f(x²)` be the q
 period-doubling renormalization and `h` the branch of `f⁻¹` with `h(1) = 0`. The paper proves that `f`, `g` and `h`
 satisfy no algebraic differential equation over the rational functions. More generally, all derivatives of
 `f(Q^j z)`, `h(q^j z)` and of their first variations along the unstable direction of renormalization, for `j ∈ ℤ`,
-are algebraically independent over `ℂ(z)`, where `q = g(1)` and `Q = q²`. The paper says nothing about the
+are algebraically independent over `ℂ(z)`, where `q = g(1)` and `Q = q²`. The paper also studies the free-scale family of Collet, Eckmann and Lanford,
+with free scale `a` and critical order `d`: for every real `d > 1` the scale and the profile, with all their
+`a`-derivatives, are algebraically independent, and all mixed partial derivatives of the scale in `a` and `d` are
+algebraically independent over `ℂ(a, d)`. A computer-assisted proposition identifies the quadratic member of the
+family with the physical fixed point; the script in [`paper-hypertranscendence/anc/`](paper-hypertranscendence/anc/)
+verifies its inequalities in exact rational arithmetic. The paper says nothing about the
 arithmetic of the Feigenbaum constants α and δ, whose irrationality remains open.
 
 ### 9. Reciprocal sums along integer quadratic orbits
