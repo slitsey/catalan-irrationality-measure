@@ -1,0 +1,503 @@
+\section{Critical order near one}\label{se:small}
+
+This section treats the doubling slice as \(d\downarrow1\).
+We first make the auxiliary parameters of Collet, Eckmann and Lanford independent and prove joint analyticity.
+We then compute the first coefficients, determine every pole and denominator, and show that other returns have a different scale law.
+
+\subsection{The chart of Collet, Eckmann and Lanford}\label{su:celchart}
+
+Put \(\varepsilon=d-1\).
+Let \(W\) be the principal branch of the Lambert function on \((0,\infty)\), so that \(u=W(y)\) is the unique positive solution of \(u\eul^u=y\) \cite{Corless}.
+Define
+\begin{equation}\label{eq:celvars}
+ u=W\bigl(1/(\eul\varepsilon)\bigr),\qquad w=1/u,\qquad c=\varepsilon u=\eul^{-1-u}.
+\end{equation}
+Then \(\varepsilon=cw\) and \(\log c=-1-u=-1-1/w\).
+Consequently
+\begin{equation}\label{eq:ceps}
+ c^\varepsilon=\exp(\varepsilon\log c)=\exp(-c(1+w)).
+\end{equation}
+As \(\varepsilon\downarrow0\) one has \((c,w)\to(0,0)\), and \(c=\eul^{-1-1/w}\) is flat at \(w=0\).
+The variable \(c\) is the one of \cite[p.~223]{CEL}, where \(\varepsilon=-c/(1+\log c)\).
+In this section \(c\) always denotes this auxiliary parameter.
+Elsewhere, where it could be confused with the zero \(c_d\) of the signed root in Section~\ref{su:coords}, we write it \(\cCEL\).
+
+Following \cite[pp.~223--226]{CEL}, write a fixed point near the tent map as
+\begin{equation}\label{eq:celf}
+ f(t)=1-t+ct\bigl(g(t)-1\bigr),\qquad \varphi(x)=f(|x|^{1+\varepsilon}),
+\end{equation}
+with \(g\) in the Banach space \(B\) of bounded holomorphic functions on a bounded open set \(\Omega\supset[0,1]\) containing fixed disks about \(0\) and \(1\), with the supremum norm.
+The signed scale of Section~\ref{su:return} is \(a=\varphi(1)=f(1)\), and the positive doubling contraction is \(\lambda=-a=c(1-g(1))\) \cite[p.~226]{CEL}.
+Write \(G_0=g(1)\) for the value at \(1\) and \(h=1+c-cg\), so \(f=1-th\) and \(h(1)=1+\lambda\).
+Put
+\begin{equation}\label{eq:celaux}
+\begin{gathered}
+ E=\exp(-c(1+w))(1-G_0)^{cw},\qquad x=\lambda E,\qquad \eta_1=E\bigl[1+c-cg(xt)\bigr],\\
+ \Phi(r)=\frac{1-(1-r)^{1+cw}}{r},\qquad r=\lambda t\eta_1,\qquad \eta_2=\eta_1\Phi(r),\qquad Q=\lambda t\eta_2 .
+\end{gathered}
+\end{equation}
+On the physical curve \(E=\lambda^\varepsilon\) by \eqref{eq:ceps}.
+
+\begin{lemma}\label{le:celformula}
+On the physical curve the renormalization \(f\mapsto-\lambda^{-1}f(f(\lambda^{1+\varepsilon}t)^{1+\varepsilon})\) acts on \(g\) by
+\begin{equation}\label{eq:celT}
+ (T_{c,w}g)(t)=G_0+\frac{(1+\lambda)(1-\eta_2)}{c}+(1-Q)\eta_2\,\mathcal D g(t),\qquad \mathcal Dg(t)=\frac{g(1)-g(1-Q)}{Q}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+One has \(f(\lambda^dt)=1-\lambda^dt\,h(\lambda^dt)=1-\lambda t\eta_1\) since \(\lambda^d=\lambda E\).
+Then \(f(\lambda^dt)^d=(1-r)^{1+\varepsilon}=1-Q\).
+Write \(s=1-Q\) and \(\Delta=(h(s)-h(1))/(s-1)\).
+The image \(-\lambda^{-1}f(s)=1-th'(t)\) has \(th'=\lambda^{-1}(1+\lambda-sh(s))\).
+Since \(1+\lambda=h(1)\) and \(1-s=\lambda t\eta_2\), this gives \(h'=\eta_2(h(s)+\Delta)=\eta_2((1+\lambda)+s\Delta)\), which is \cite[(4.1)]{CEL}.
+Now \(\Delta=-c\,\mathcal Dg\) and \(g'=(1+c-h')/c\).
+Using \(c-\lambda=cG_0\) we obtain \eqref{eq:celT}.
+\end{proof}
+
+We now regard \(c\) and \(w\) as independent complex variables in \eqref{eq:celaux}--\eqref{eq:celT}.
+This device is due to Collet, Eckmann and Lanford \cite[p.~229]{CEL}, who treat the pair heuristically.
+We prove the joint analyticity needed below.
+
+\begin{theorem}\label{th:cel}
+Let \(K\subset\C\setminus\{-1\}\) be compact.
+There is \(c_0>0\) such that \((c,w,g)\mapsto T_{c,w}(g)\) is holomorphic, with values in \(B\), on a neighborhood of \(\{|c|<c_0\}\times K\times\{\|g\|<1/2\}\), with estimates uniform for \(w\in K\), and
+\begin{equation}\label{eq:T0}
+ T_{0,w}(g)=g(0)+g(1)+g'(1)-w\log(1-g(1))\quad\text{(a constant function)}.
+\end{equation}
+There is a unique holomorphic family of fixed points \(g_{c,w}\) with \(g_{0,w}=0\).
+Write \(g_{c,w}(1)=\sum_{n\ge1}c^n\Gamma_n(w)\) and \(-\log(1-g_{c,w}(1))=\sum_{n\ge1}c^nA_n(w)\).
+If also \(K\cap\{-2\}=\emptyset\), the derivative \(DT_{c,w}(g_{c,w})\) has a simple eigenvalue \(\Lambda(c,w)\), holomorphic, with \(\Lambda(0,w)=2+w\), and we write \(\Lambda=2+w+\sum_{n\ge1}c^n\lambda_n(w)\).
+These series converge uniformly for \(w\in K\) and \(|c|\) small, and the remainder after order \(N\) is \(O(c^{N+1})\) uniformly in \(w\in K\), for the eigenvalue series under the condition \(K\cap\{-2\}=\emptyset\).
+Now take \(K\) to contain a small closed disk about \(w=0\).
+For \(\varepsilon\) small the physical point \((c,w)\) of \eqref{eq:celvars} lies in this domain, \(g_{c,w}\) is the fixed point of \cite[Proposition~4.1]{CEL}, \(\Lambda(c,w)=\delta(1+\varepsilon)\), and
+\begin{equation}\label{eq:celexp}
+ \log|\alpha|=1+u+\sum_{n\ge1}c^nA_n(w),\qquad \delta=2+w+\sum_{n\ge1}c^n\lambda_n(w).
+\end{equation}
+\end{theorem}
+
+The coefficients are functions of \(w\) alone.
+The expansion in \(\varepsilon\) is a relabeling along the physical curve \(\varepsilon=\eul^{-1-u}/u\): with \(C_n(u)=u^nA_n(1/u)\) one has \(c^nA_n(w)=\varepsilon^nC_n(u)\).
+In particular the term of order \(\varepsilon^0\) in \(\log|\alpha|\) is exactly \(1+u\), and that in \(\delta\) is exactly \(2+1/u\), with no further powers of \(1/u\).
+
+\begin{proof}
+Fix \(K\).
+Choose \(c_0\) so small that for \(|c|<c_0\), \(w\in K\) and \(\|g\|<1/2\) one has \(|r|<1\), \(x\Omega\subset\Omega\), and \(1-Q(t)\) stays in the disk about \(1\) contained in \(\Omega\) for \(t\in\Omega\).
+This is possible since \(\lambda,x,r,Q\) are \(O(c)\) uniformly, \(\Omega\) is bounded and \(|cw|\) is small.
+The maps \(E,\lambda,x\) are holomorphic in \((c,w,G_0)\) with \(|G_0|<1/2\).
+The composition \(g(xt)\) is holomorphic into \(B\), and \(\Phi\) is holomorphic for \(|r|<1\).
+The divided difference \(\mathcal Dg\) is holomorphic in \(g\), with \(\|\mathcal Dg\|\le\|g\|/\operatorname{dist}\) by Cauchy's estimate on the disk about \(1\).
+At \(c=0\) one has \(\lambda=r=Q=0\), \(E=1\), \(\eta_1=1\), \(\Phi=1\), hence \(\eta_2=1\).
+So \(1-\eta_2\) is a bounded holomorphic function of \(c\) with values in \(B\) vanishing at \(c=0\).
+By the Schwarz lemma applied to each bounded linear functional, \((1-\eta_2)/c\) is holomorphic with a uniform bound.
+To first order, \(E=1-c(1+w)+cw\log(1-G_0)+O(c^2)\) and \(g(xt)=g(0)+O(c)\), so
+\(\eta_1=1-c\,(w+g(0)-w\log(1-G_0))+O(c^2)\).
+Also \(\Phi=1+cw+O(c)\,r\), hence \(\eta_2=1-c\,(g(0)-w\log(1-G_0))+O(c^2)\), and \(\mathcal Dg\to g'(1)\).
+This gives \eqref{eq:T0}.
+
+The map \eqref{eq:T0} fixes \(g=0\).
+Its derivative is \(L_wv=v(0)+(1+w)v(1)+v'(1)\), a constant function.
+Thus \(L_w=(2+w)\Pi_w\) where \(\Pi_wv=L_wv/(2+w)\) is a rank-one projection onto constants, for \(w\ne-2\).
+Solving \(v-L_wv=k\) with \(v=k+\beta\) gives \(\beta=-L_wk/(1+w)\), so
+\begin{equation}\label{eq:IminusL}
+ (I-L_w)^{-1}k=k-\frac{k(0)+(1+w)k(1)+k'(1)}{1+w}
+\end{equation}
+for every \(w\ne-1\), including \(w=-2\).
+The analytic implicit function theorem at each \((0,w_0)\), \(w_0\in K\), gives a local holomorphic branch \(g_{c,w}\) with \(g_{0,w}=0\).
+Local uniqueness glues these branches over the compact set \(K\) after decreasing \(c_0\).
+For \(w\ne-2\) the eigenvalue \(2+w\) of \(L_w\) is simple and separated from the rest of its spectrum \(\{0\}\).
+Analytic perturbation theory \cite[Chapter~VII]{Kato} gives the holomorphic simple eigenvalue \(\Lambda(c,w)\).
+
+On the physical curve \(T_{c,w}\) is the operator \(T_\varepsilon\) of \cite[p.~223]{CEL}, by Lemma~\ref{le:celformula} and \eqref{eq:ceps}.
+For small \(\varepsilon\), \(\|g_{c,w}\|<1/2\), so by the uniqueness in \cite[Proposition~4.1, Corollary~4.2(1)]{CEL} the two fixed points coincide.
+By \cite[Corollary~4.2(3)]{CEL} the spectrum of the derivative outside a disk of radius \(\rho<1\) is one simple eigenvalue tending to \(2\).
+Hence it equals \(\Lambda(c,w)\).
+Finally \(\log|\alpha|=-\log\lambda=-\log c-\log(1-g(1))=1+u-\log(1-g(1))\).
+The uniform remainder bounds follow from Cauchy's estimates on a slightly larger \(c\)-disk.
+\end{proof}
+
+Since \(g_{0,w}=0\), the fixed point and the log-scale correction are \(O(c)\), exponentially small in \(u\).
+The leading terms \(\log|\alpha|=1+u+O(c)\) and \(\delta=2+1/u+O(\varepsilon u)\) are already implied by the analysis of \cite[\S4]{CEL}.
+In the form \(|\alpha|=c^{-1}-\tfrac12+O(1/u)\) and \(\delta=2+1/u+O(\varepsilon)\) they appear in Na's Appendix~B \cite{Na} as a sketch.
+
+\subsection{The first coefficients}\label{su:firstcoef}
+
+\begin{proposition}\label{pr:firstcoef}
+The first coefficients in \eqref{eq:celexp} are
+\[
+\begin{aligned}
+ A_1&=-\frac{1+w+w^2}{2(1+w)},&
+ A_2&=\frac{8w^5+25w^4+6w^3-23w^2-16w-1}{24(1+w)^3},\\
+ \lambda_1&=-\frac{w^3}{2(1+w)},&
+ \lambda_2&=\frac{w(11w^6+56w^5+57w^4-134w^3-335w^2-260w-68)}{24(1+w)^3(2+w)}.
+\end{aligned}
+\]
+Equivalently, in powers of \(\varepsilon\) along the physical curve,
+\[
+ \log|\alpha|=1+u-\varepsilon\Bigl(\frac u2+\frac1{2(u+1)}\Bigr)
+ +\varepsilon^2\frac{-u^5-16u^4-23u^3+6u^2+25u+8}{24(u+1)^3}+O(\varepsilon^3u^3)
+\]
+and \(\delta=2+u^{-1}-\varepsilon/(2u(u+1))+\varepsilon^2u^2\lambda_2(1/u)+O(\varepsilon^3u^3)\).
+\end{proposition}
+
+\begin{proof}
+We expand \eqref{eq:celT} in \(c\) on series \(g=\sum_m c^mg_m(t)\) with \(g_m\) a polynomial of degree at most \(m\).
+Such series are preserved by \(T_{c,w}\), since each positive power of \(t\) in \eqref{eq:celT} is accompanied by at least the same power of \(c\).
+Their jets satisfy \(g^{(j)}(0),g^{(j)}(1)=O(c^j)\) for \(j\ge1\).
+Write \(A=g(0)\), \(G_0=g(1)\), \(c\alpha_1=g'(0)\), \(c\gamma_1=g'(1)\), \(\omega=1-G_0\), \(\ell=\log\omega\), \(\theta=w\ell-A\) and \(\sigma=1+w-w\ell\).
+Then \(\mathcal Dg=c\gamma_1+O(c^3)\), \(g(xt)=A+c^2\alpha_1\omega t+O(c^3)\) and \(E=\eul^{-c\sigma}\).
+Expanding \(\Phi\) and \(\eta_1\) gives \(\eta_2=1+c\theta+c^2E_2+c^3E_3+O(c^4)\) with
+\[
+\begin{gathered}
+ E_2=-\tfrac12\sigma^2+\sigma(w-\theta)+w\theta-w^2-\tfrac12w\omega t,\\
+ E_3=E_3^0+\omega\bigl(-\alpha_1-w\theta+\tfrac12w^2\bigr)t-\tfrac16w\omega^2t^2,\qquad
+ E_3^0=\tfrac13\sigma^3+\tfrac12\sigma^2\theta-w\sigma^2-w\sigma\theta+w^2\sigma .
+\end{gathered}
+\]
+Substituting in \eqref{eq:celT} gives \(T_{c,w}g=Y_0+cY_1+c^2Y_2+O(c^3)\) with
+\[
+ Y_0=A+G_0-w\ell,\qquad Y_1=\gamma_1-E_2-\omega\theta,\qquad Y_2=\gamma_1(\theta-\omega t)-E_3-\omega E_2 .
+\]
+Write the image jets with primes.
+To the orders needed,
+\begin{equation}\label{eq:jets}
+\begin{aligned}
+ A'&=Y_0+cY_1(0)+c^2Y_2(0)+O(c^3),\\
+ G_0'-A'&=\tfrac12cw\omega+c^2\omega\bigl[\alpha_1-\gamma_1+w\theta-\tfrac12w^2+\tfrac23w\omega\bigr]+O(c^3),\\
+ \alpha_1'&=\tfrac12w\omega+c\,\omega\bigl[\alpha_1-\gamma_1+w\theta-\tfrac12w^2+\tfrac12w\omega\bigr]+O(c^2),\qquad
+ \gamma_1'=\alpha_1'+\tfrac13cw\omega^2+O(c^2).
+\end{aligned}
+\end{equation}
+Higher jets of \(g\) enter \(A'\) and \(G_0'\) only at order \(c^3\), and so they do not affect the coefficients computed here.
+
+For the fixed point write \(G_0=c\Gamma_1+c^2\Gamma_2\), \(A=ca_1+c^2a_2\), \(\alpha_1=w/2+cp_1\), \(\gamma_1=w/2+cq_1\).
+The last two rows of \eqref{eq:jets} give \(p_1=-w\Gamma_1/2+(w-w^2)/2\) and \(q_1=p_1+w/3\).
+The second row gives \(\Gamma_1-a_1=w/2\) and \(\Gamma_2-a_2=-w\Gamma_1/2-w^2/2+2w/3\).
+The first row, \(A'=A\), reads \(G_0-w\log(1-G_0)+cY_1(0)+c^2Y_2(0)=O(c^3)\).
+Here \(Y_1(0)=(1+w+w^2)/2+c(q_1+w\Gamma_1)+O(c^2)\) and \(Y_2(0)=-(1+w^3)/3+(1+w^2)/2+O(c)\).
+Since \(G_0-w\log(1-G_0)=(1+w)G_0+wG_0^2/2+O(G_0^3)\), order \(c\) gives \((1+w)\Gamma_1+(1+w+w^2)/2=0\).
+Order \(c^2\) gives \((1+w)\Gamma_2=-w\Gamma_1^2/2-w\Gamma_1/2+(2w^3-5w-1)/6\).
+Hence
+\[
+ \Gamma_1=-\frac{1+w+w^2}{2(1+w)},\qquad \Gamma_2=\frac{5w^5+16w^4-9w^3-38w^2-25w-4}{24(1+w)^3}.
+\]
+Then \(A_1=\Gamma_1\) and \(A_2=\Gamma_2+\Gamma_1^2/2\), which are the stated values.
+
+For the eigenvalue linearize \eqref{eq:jets} at the fixed point in the jets \((a,b,s,r)=(\dot A,\dot G_0,\dot\alpha_1,\dot\gamma_1)\) of a variation \(v\).
+One finds, with \(\nu_1=w(1+\Gamma_1)\) and \(\nu_2=w(\Gamma_2+\Gamma_1^2)+w(2+w)/2\),
+\[
+\begin{gathered}
+ \dot A'=a+\bigl[(1+w)+c\nu_1+c^2\nu_2\bigr]b+cr+O(c^3),\\
+ \dot G_0'-\dot A'=-\tfrac12cwb+c^2\bigl[-wa-(\tfrac12w^2+\tfrac43w)b\bigr]+O(c^3),\\
+ \Lambda s=-\tfrac12wb+c\bigl[-wa-(\tfrac12w^2+w)b\bigr]+O(c^2),\qquad \Lambda(r-s)=-\tfrac23cwb+O(c^2).
+\end{gathered}
+\]
+The eigen-equations are \(\Lambda a=\dot A'\) and \(\Lambda(b-a)=\dot G_0'-\dot A'\).
+Normalize \(a=1\) and expand \(b=1+cb_1+c^2b_2\), \(s=s_0+cs_1\), \(r=s_0+cr_1\), \(\Lambda=L_0+c\lambda_1+c^2\lambda_2\).
+Order zero gives \(L_0=2+w\) and \(b_1=s_0=-w/(2(2+w))\).
+Order one gives \(\lambda_1=L_0s_0+\nu_1=-w^3/(2(1+w))\).
+Order two gives \(\lambda_2=(1+w)b_2+\nu_1b_1+\nu_2+r_1\), where
+\[
+ L_0b_2=-\lambda_1b_1-\tfrac12wb_1-\tfrac12w^2-\tfrac73w,\qquad
+ L_0s_1=-\lambda_1s_0-\tfrac12wb_1-2w-\tfrac12w^2,\qquad r_1=s_1-\frac{2w}{3L_0}.
+\]
+Collecting terms gives the stated \(\lambda_2\).
+The conversion to \(\varepsilon\) uses \(c^nA_n(w)=\varepsilon^nu^nA_n(1/u)\).
+\end{proof}
+
+The four rational functions were also checked by an exact computation of the fixed point and eigenvalue of \eqref{eq:celT} at eighteen rational values of \(w\).
+That check is a control only.
+
+\subsection{Poles and denominators}\label{su:poles}
+
+The rational structure of all coefficients is governed by the two resolvents in the proof of Theorem~\ref{th:cel}.
+We now determine it exactly.
+
+\begin{theorem}\label{th:denoms}
+For every \(n\ge1\) the coefficients of \eqref{eq:celexp} have reduced forms over \(\Q\)
+\[
+ A_n=\frac{P_n(w)}{(1+w)^{2n-1}},\qquad \lambda_n=\frac{Q_n(w)}{(1+w)^{2n-1}(2+w)^{n-1}},
+\]
+with \(\deg P_n=3n-1\) and \(\deg Q_n=4n-1\).
+At \(w=-1\) one has \(P_n(-1)=\Cat_{n-1}(-1)^n/2^{2n-1}\) and \(Q_n(-1)=-P_n(-1)\), where \(\Cat_j=\binom{2j}{j}/(j+1)\).
+The pole of \(\lambda_n\) at \(w=-2\) has exact order \(n-1\).
+For either list \(P_1,\dots,P_N\) or \(Q_1,\dots,Q_N\), the least positive integer clearing all coefficients is
+\[
+ D_N=\prod_{p\le N+1}p^{\,k_p+v_p(k_p!)},\qquad k_p=\lfloor N/(p-1)\rfloor .
+\]
+In particular \(\log D_N=N\log N+O(N)\).
+In the variable \(u\), \(C_n(u)=u^nA_n(1/u)\) has its only finite pole at \(u=-1\), of order \(2n-1\), and \(C_n(0)=(-1)^n/(n+1)\).
+The function \(D_n(u)=u^n\lambda_n(1/u)\) has poles only at \(u=0,-1,-\tfrac12\), the first of them simple.
+\end{theorem}
+
+The proof occupies the rest of this subsection.
+We first describe the eigenvalue through a split of the operator.
+
+\begin{lemma}\label{le:split}
+Let \(\rho(\varepsilon,G_0)=1-(1+\varepsilon)\eul^{-\varepsilon}(1-G_0)^{\varepsilon}\).
+Then \(Z=T_{c,w}-G_0-\rho/c\) is holomorphic in \((c,\varepsilon,g)\), with \(\varepsilon=cw\) treated as an independent variable, and contains no other dependence on \(w\).
+Writing \(Kv=v(1)\mathbf 1\) and \(\Omega_0=(1+\varepsilon)\eul^{-\varepsilon}(1-G_0)^{\varepsilon-1}\),
+\begin{equation}\label{eq:DTsplit}
+ DT_{c,w}=DZ+(1+w\Omega_0)K,\qquad DZ_0v=v(0)+v'(1)\quad\text{at }c=0 .
+\end{equation}
+The eigenvalue \(\Lambda\) is the solution near \(2+w\) of
+\begin{equation}\label{eq:eigeq}
+ 1=(1+w\Omega_0)\bigl[(\Lambda-DZ)^{-1}\mathbf 1\bigr](1).
+\end{equation}
+Moreover the fixed point satisfies the exact identity
+\begin{equation}\label{eq:logid}
+ \log|\alpha|=u+\frac{\log(1+\varepsilon)}{\varepsilon}-\frac1\varepsilon\log\bigl(1+cZ(1)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With \(\varepsilon\) independent, \(E=\eul^{-c}\eul^{-\varepsilon}(1-G_0)^\varepsilon\), and \(\Phi\) depends on \(\varepsilon\) only.
+At \(c=0\) with \(\varepsilon,g\) fixed, \(\eta_2=(1+\varepsilon)\eul^{-\varepsilon}(1-G_0)^\varepsilon\).
+Thus \(1-\eta_2-\rho\) vanishes at \(c=0\) and is divisible holomorphically by \(c\).
+With \(\eta_2(0,\varepsilon,g)\) substituted above,
+\[
+ Z=\frac{(1+\lambda)(1-\eta_2-\rho)}c+\frac\lambda c\,\rho+(1-Q)\eta_2\,\mathcal Dg ,
+\]
+where \(\lambda/c=1-G_0\).
+Every term is holomorphic in \((c,\varepsilon,g)\) and free of \(w\).
+Differentiating \(\rho/c\) in \(G_0\) gives \(\varepsilon\Omega_0/c=w\Omega_0\), whence \eqref{eq:DTsplit}.
+At \(c=\varepsilon=0\), \(Z=g(0)+g'(1)\) by \eqref{eq:T0}.
+An eigenvector with \(v(1)=1\) satisfies \((\Lambda-DZ)v=(1+w\Omega_0)\mathbf 1\), which gives \eqref{eq:eigeq}.
+Evaluating \(g=T_{c,w}g\) at \(t=1\) gives \(\rho/c=-Z(1)\), that is \((1+\varepsilon)\eul^{-\varepsilon}(1-G_0)^\varepsilon=1+cZ(1)\).
+Taking logarithms gives \(\varepsilon\log(1-G_0)=\varepsilon-\log(1+\varepsilon)+\log(1+cZ(1))\).
+Combined with \(\log|\alpha|=1+u-\log(1-G_0)\) this is \eqref{eq:logid}.
+\end{proof}
+
+The denominators are controlled by a ring of divided-power type.
+Put \(\RR=\Z[w,(1+w)^{-1},(2+w)^{-1}]\), and for \(n\ge0\) let \(D_n\) be the integer of Theorem~\ref{th:denoms}, with \(D_0=1\).
+For a prime \(p\) write \(k_p(n)=\lfloor n/(p-1)\rfloor\), so that \(v_p(D_n)=k_p(n)+v_p(k_p(n)!)\).
+Let \(S\) be \(\RR\) or the ring \(\RR[\tau]/(\tau^2)\) of dual numbers over \(\RR\), and let \(t\) be an indeterminate.
+Write \(\mathcal B_S\) for the set of formal series \(\sum_{n\ge0}F_nt^n\) with \(F_n\in D_n^{-1}S\).
+We say that such a series \emph{satisfies the bound}.
+
+\begin{lemma}\label{le:divpow}
+\textup{(1)} \(\mathcal B_S\) is a ring.
+
+\textup{(2)} If \(F\in\mathcal B_S\) has \(F_0=0\), then \(F^r/r!\in\mathcal B_S\) for every \(r\ge1\), and \(\exp F\in\mathcal B_S\).
+
+\textup{(3)} The series \(\sum_{j\ge0}t^j/(j+1)!=(\eul^t-1)/t\) and \(\sum_{j\ge0}(-1)^jt^j/(j+1)=\log(1+t)/t\) lie in \(\mathcal B_\RR\).
+\end{lemma}
+
+\begin{proof}
+For (1) it suffices that \(D_iD_j\mid D_{i+j}\).
+At a prime \(p\), floors are superadditive, so \(k_p(i)+k_p(j)\le k_p(i+j)\).
+Also \(k_p(i)!\,k_p(j)!\) divides \((k_p(i)+k_p(j))!\), which divides \(k_p(i+j)!\).
+
+For (2), the coefficient of \(t^n\) in \(F^r/r!\) is the sum, over multiplicity lists \((m_i)_{i\ge1}\) with \(\sum m_i=r\) and \(\sum im_i=n\), of \(\prod_iF_i^{m_i}/m_i!\).
+So it suffices that \(\prod_iD_i^{m_i}m_i!\) divides \(D_n\) for every such list.
+Fix \(p\) and put \(k_i=k_p(i)\).
+If \(k_i>0\), put \(K_i=m_ik_i\).
+The integer \((m_ik_i)!/((k_i!)^{m_i}m_i!)\) counts the partitions of \(m_ik_i\) labels into \(m_i\) unordered blocks of size \(k_i\).
+Hence \(v_p(D_i^{m_i}m_i!)\le K_i+v_p(K_i!)\).
+If \(k_i=0\), put \(K_i=\lfloor im_i/(p-1)\rfloor\).
+Then \(v_p(D_i^{m_i}m_i!)=v_p(m_i!)\le\lfloor m_i/(p-1)\rfloor\le K_i\), by Legendre's formula.
+In both cases \(K_i\le\lfloor im_i/(p-1)\rfloor\), so \(\sum_iK_i\le k_p(n)\).
+Summing, and using \(\prod_iK_i!\mid(\sum_iK_i)!\), gives \(v_p(\prod_iD_i^{m_i}m_i!)\le k_p(n)+v_p(k_p(n)!)\).
+Only \(r\le n\) contributes to \(t^n\) in \(\exp F=\sum_rF^r/r!\), so (1) gives \(\exp F\in\mathcal B_S\).
+
+For (3), Legendre's formula gives \(v_p((j+1)!)=(j+1-s_p(j+1))/(p-1)\le j/(p-1)\), where \(s_p\) is the sum of the base-\(p\) digits.
+So \(v_p((j+1)!)\le k_p(j)\le v_p(D_j)\), and a fortiori \(v_p(j+1)\le v_p(D_j)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:denoms}]
+\emph{Rationality and pole locations.}
+All \(c\)-coefficients of \(E\), \(\Phi\) and \(\log(1-G_0)\) lie in \(\Q[w]\).
+At order \(m\) the fixed-point equation reads \((I-L_w)g_m=F_m\), where \(F_m\) is a polynomial in \(w\) and in the jets of \(g_j\), \(j<m\).
+Indeed \(g_m\) enters order \(m\) only through \(L_w\), since the nonlinear terms of \(T_{0,w}\) involve at least two positive-order factors, and the remaining operator terms carry a factor \(c\).
+By \eqref{eq:IminusL} every jet of \(g_m\) lies in \(\Q[w,(1+w)^{-1}]\).
+We claim every jet of \(g_m\) has pole order at most \(2m-1\) at \(-1\).
+A term of \(F_m\) linear in one \(g_j\) carries a factor \(c^k\) with \(k\ge1\), so its pole order is at most \(2(m-k)-1\).
+A product of \(b\ge2\) factors \(g_{j_i}\) with \(\sum j_i\le m\) has pole order at most \(\sum(2j_i-1)\le2m-2\).
+The inverse \eqref{eq:IminusL} adds at most one.
+This proves the claim, and the same bound holds for \(A_m\).
+For the eigenvalue, the resolvent of \(DZ_0\), a projection onto constants, is \(k\mapsto k/L+(k(0)+k'(1))/(L(L-1))\).
+At \(L=2+w\) its only poles are at \(w=-2\) and \(w=-1\).
+At \(c=0\), \eqref{eq:eigeq} reads \(1=(1+w)/(\Lambda-1)\), whose \(\Lambda\)-derivative at \(2+w\) is \(-1/(1+w)\).
+Solving \eqref{eq:eigeq} order by order therefore keeps \(\lambda_n\) in \(\Q[w,(1+w)^{-1},(2+w)^{-1}]\).
+There is no pole at \(w=0\), since \(\Lambda\) is holomorphic there.
+
+\emph{Behavior at \(w=\infty\).}
+Let \(\RR_0\) be the ring of series \(\sum_mc^mr_m(w)\) with \(r_m\in\Q(w)\) and \(r_m=O(w^m)\) at infinity.
+Equivalently these are series \(\sum\varepsilon^m\tilde r_m(u)\) with \(\tilde r_m\) regular at \(u=0\).
+It contains \(\varepsilon=cw\), \(u=1/w\), \((1+w)^{-1}\) and \((1+u)^{-1}=w/(1+w)\).
+The function \(Z\) is a series in \(c^i\varepsilon^j\) with coefficients polynomial in the jets.
+So if the jets lie in \(\RR_0\), so does \(Z\).
+The fixed point is the unique formal solution of \(g=G_0+Z(t)-Z(1)\) together with \eqref{eq:logid}.
+At order \(m\) the linear term of \eqref{eq:logid} is \((1+u)G_{0,m}\) up to lower orders, and \((1+u)^{-1}\in\RR_0\).
+Hence all jets lie in \(\RR_0\).
+In \eqref{eq:logid}, \(\varepsilon^{-1}c^jZ(1)^j=\varepsilon^{j-1}u^jZ(1)^j\) has every \(\varepsilon\)-coefficient divisible by \(u\) and regular at \(u=0\).
+Therefore \(\log|\alpha|-1-u=[\log(1+\varepsilon)/\varepsilon-1]+u\cdot(\text{regular})\), and \(C_n(0)=(-1)^n/(n+1)\).
+Since \(C_n\) is a polynomial of degree at most \(n\) plus a polar part at \(-1\), this shows \(\deg P_n=3n-1\), with leading coefficient \((-1)^n/(n+1)\).
+For the eigenvalue, expand \eqref{eq:eigeq} as \(\Lambda=(1+w\Omega_0)(1+\sum_{k\ge1}[DZ^k\mathbf 1](1)\Lambda^{-k})\).
+Since \(\Lambda^{-1}=O(w^{-1})\) and \(DZ\) is free of \(w\), \(\Lambda-w\Omega_0\in\RR_0\).
+So each \(D_n\) has at most a simple pole at \(u=0\).
+At \(u=0\) the identity \((1+\varepsilon)\eul^{-\varepsilon}(1-G_0)^\varepsilon=1\) holds to leading order in \(u\), so \(\Omega_0|_{u=0}=\eul^{H_0}\) with \(H_0(\varepsilon)=\log(1+\varepsilon)/\varepsilon-1\).
+Hence \([u^{-1}]\Lambda=\eul^{H_0}\).
+The coefficient of \(\varepsilon^n\) in \(\eul^{H_0}\) has \(2\)-adic valuation exactly \(-(n+v_2(n!))\).
+Indeed the term using \(n\) copies of the linear coefficient \(-1/2\) of \(H_0\) contributes \((-1/2)^n/n!\).
+Every other multiplicity list has strictly smaller \(2\)-denominator, because \(v_2(j+1)<j\) for \(j>1\) and products of multiplicity factorials divide \(n!\).
+So the simple pole of \(D_n\) at \(u=0\) is present for every \(n\), and \(\deg Q_n=4n-1\).
+
+\emph{The pole at \(-1\).}
+By the pole count above, the coefficient of \((1+w)^{-(2n-1)}\) in \(g_n\) is a constant in \(t\), say \(\kappa_n\).
+For \(n=1\), \(\kappa_1=-1/2\) by Proposition~\ref{pr:firstcoef}.
+For \(n>1\), the only contribution of order \(2n-2\) to \(F_n\) is the quadratic term \(wG_0^2/2\) of \(-w\log(1-G_0)\), since a product of \(b\) inputs costs at most \(2m-b\).
+On constants the inverse \eqref{eq:IminusL} is multiplication by \(-1/(1+w)\), and \(w=-1\) there.
+Hence \(\kappa_n=\frac12\sum_{i=1}^{n-1}\kappa_i\kappa_{n-i}\), and the generating function solves a quadratic equation.
+This gives \(\kappa_n=(-1)^n\Cat_{n-1}/2^{2n-1}\), and the same value for \(A_n\).
+For the eigenvalue write \(M_i=[c^i]DT\) at the fixed point, so that \(M_0=L_w\).
+By the same count as for \(g\), \(M_i\) has pole order at most \(2i-1\) for \(i\ge1\), and its top polar term is \(v\mapsto-\kappa_iv(1)\mathbf 1\), from differentiating \eqref{eq:T0}.
+Normalize the eigenvector by \(v(1)=1\), \(v_0=1\), and expand \(v=\sum c^nv_n\).
+We prove simultaneously that \(v_n\) has pole order at most \(2n-2\) and \(\lambda_n\) at most \(2n-1\), for \(n\ge1\).
+At order \(n\) the difference equation \(\Lambda(v(t)-1)=(DTv)(t)-(DTv)(1)\) reads
+\[
+ (2+w)\bigl(v_n(t)-v_n(1)\bigr)=\sum_{\substack{i+j=n\\ i\ge1}}\Bigl[(M_iv_j)(t)-(M_iv_j)(1)-\lambda_i\bigl(v_j(t)-v_j(1)\bigr)\Bigr],
+\]
+since \(M_0\) has constant output.
+The difference \((M_iv_j)(t)-(M_iv_j)(1)\) kills the highest constant output term, so it has pole order at most \(2i-2\) for \(j=0\) and at most \((2i-2)+(2j-2)\) for \(j\ge1\).
+The products \(\lambda_i(v_j(t)-v_j(1))\) with \(i,j\ge1\) have pole order at most \((2i-1)+(2j-2)\le2n-3\).
+So every product of two positive-order factors on the right has pole order at most \(2n-2\), and \(2+w\) is a unit at \(-1\), which gives the bound for \(v_n\).
+Then \(\lambda_n=\sum_{i+j=n}(M_iv_j)(1)\), and only the term \(M_nv_0\) reaches order \(2n-1\).
+Hence the top polar coefficient of \(\lambda_n\) is \(-\kappa_n\).
+Since \(2+w=1\) at \(w=-1\), \(Q_n(-1)=-P_n(-1)\).
+None of these vanish, so the poles have exact order \(2n-1\).
+Since \(v_2(\Cat_{n-1})=s_2(n)-1\) with \(s_2\) the binary digit sum, \(-v_2(\kappa_n)=n+v_2(n!)\).
+
+\emph{The pole at \(-2\).}
+Put \(\rho_2=w+2\) and \(c=\rho_2 s\).
+The coefficients \(M_j=[c^j]DT\) are regular at \(\rho_2=0\).
+For an affine input \(v=a_0+bt\) with \(B=v(1)\),
+\[
+ M_0v=(2+w)B,\qquad M_1v=w(1+\Gamma_1)B-\tfrac12wBt,\qquad [t^2]M_2v=-\tfrac13wB .
+\]
+These follow from the first variation \(-c(wB+a_0)+c^2(-wB\Gamma_1-bt+a_0+\tfrac12wBt)\) of \(\eta_2\) and the contribution \(b(1-ct)\) of \((1-Q)\eta_2\mathcal Dg\).
+At order \(c^2t^2\) only the variation of \(-cw(\lambda t\eta_1)^2/6\) inside \(\eta_2\) contributes.
+More generally \(M_j\) maps polynomials into polynomials of degree at most \(j\) for \(j\le2\).
+Write a polynomial jet as \(v+\rho_2k\) with \(v\) affine and \(k\in t^2\Q[t]\).
+After this scaling, division of the operator by \(\rho_2\) leaves coefficients regular at \(\rho_2=0\).
+At \(\rho_2=0\) the rescaled operator is
+\[
+ (v,k)\longmapsto\bigl(B(1-5s+st)+\ell_2(k),\ \tfrac23s^2Bt^2\bigr),\qquad \ell_2(k)=k(0)-k(1)+k'(1).
+\]
+At \(s=0\) it is a rank-one projection onto constants.
+Its eigenvalue near \(1\) is \(\Lambda(\rho_2s,\rho_2-2)/\rho_2\) and has a regular recursion in \(s\) over the local ring at \(\rho_2=0\).
+Since \(\ell_2(t^2)=1\), the specialization \(L(s)\) satisfies \(L^2-(1-4s)L-\tfrac23s^2=0\) with \(L(0)=1\).
+Thus \(\lambda_n\) has pole order at most \(n-1\) at \(-2\), with top coefficient \([s^n]L\).
+By the quadratic formula, for \(n\ge2\),
+\[
+ [s^n]L=\sum_{j=0}^{\lfloor(n-2)/2\rfloor}(-1)^j\Cat_j\Bigl(\frac23\Bigr)^{j+1}\binom{n-2}{2j}4^{n-2-2j}.
+\]
+The last summand, \(j=J\), has odd binomial coefficient.
+For \(j=J-e<J\) its \(2\)-adic valuation exceeds that of the last summand by at least \(3e-s_2(e)>0\), since \(s_2(J+1)\le s_2(j+1)+s_2(e)\).
+Hence \([s^n]L\ne0\) and the pole has exact order \(n-1\).
+
+\emph{Denominators.}
+We use Lemma~\ref{le:divpow} with \(t=c\).
+In \eqref{eq:celT} use the coordinates \(H=-\log(1-G_0)\) and \(U=g-G_0\), so \(g=1-\eul^{-H}+U\), and solve
+\[
+ (T_{c,w}g)(1)-G_0=0,\qquad U(t)=(T_{c,w}g)(t)-(T_{c,w}g)(1).
+\]
+Then \(\lambda=c\eul^{-H}\), \(E=\exp[-c(1+w+wH)]\) and \(x=\lambda E\).
+All substitutions into polynomial jets, including \(\mathcal Dg\), are integral operations.
+The quotient \((1-E)/c\) uses \(c^j/(j+1)!\), by Lemma~\ref{le:divpow}(3), and so does \((1-\eta_1)/c\).
+In \((\Phi-1)/c\) the term with \(r^j\), \(j\ge1\), carries the factor \(cw\) from \(\binom{1+cw}{j+1}\), so after division by \(c\) its cost fits \(c^j/(j+1)!\).
+Thus the right sides satisfy the bound when the inputs do.
+At each order the second equation determines \(U_n\), since the zero-order operator has constant output.
+The first then determines \(H_n=A_n\) with multiplier \(1+w\).
+By induction every \(A_n\) satisfies the bound.
+For the eigenvalue apply the same operations over the dual numbers, with input \(H+\tau\eul^Hv(1)\), \(U+\tau(v-v(1))\), \(\tau^2=0\).
+Before applying Lemma~\ref{le:divpow}(2) to an exponential, factor \(\exp(\tau b)=1+\tau b\) for each pure dual constant \(\tau b\).
+Normalize \(v(1)=1\), \(v_0=1\).
+The difference \(\Lambda(v(t)-1)=(DTv)(t)-(DTv)(1)\) determines \(v_n\) after division by \(2+w\), and \(\Lambda=(DTv)(1)\) determines \(\lambda_n\).
+After clearing the monic pole factors, every coefficient of \(P_n\) and \(Q_n\) lies in \(D_n^{-1}\Z\).
+
+For the lower bound fix a prime \(p\).
+At \(p=2\) the valuation \(-v_2(\kappa_n)=n+v_2(n!)\) at \(w=-1\) attains the bound for every \(n\).
+At an odd prime take \(n=k(p-1)\).
+By \eqref{eq:logid} and the computation of \(Z\) at \(u=0\), which gives \(Z(1)|_{u=0}=G_0+b_\ast\) with \(b_\ast=\varepsilon(1-G_0)/(2(1+\varepsilon))\), one finds
+\[
+ [u]\,H=-1+\eul^{-H_0}\frac{2+\varepsilon}{2(1+\varepsilon)},\qquad [u^{-1}]\Lambda=\eul^{H_0}.
+\]
+Here \(b_\ast\) arises because at \(u=0\), \(\eta_2=1+c(-g(0)-b_\ast t)+O(c^2)\), so \(Z(t)=g(0)+b_\ast t+g'(1)\) and the difference equation gives \(U=b_\ast(t-1)\).
+The coefficient of \(\varepsilon^n\) in \(\eul^{\pm H_0}\) has \(p\)-adic valuation exactly \(-k-v_p(k!)\).
+The term with \(k\) parts of size \(p-1\) has this valuation.
+A term with \(k-e\) such parts, \(e\ge1\), has remaining parts of total size \(e(p-1)\) costing at most \(v_p((e(p-1))!)\le e-1\).
+This uses \(v_p(j+1)\le v_p(j!)\) for \(j\ne p-1\) and divisibility of multiplicity products.
+The prefactor \((2+\varepsilon)/(2(1+\varepsilon))\) has constant term \(1\) and \(p\)-integral coefficients for odd \(p\). For \(j<n\), Lemma~\ref{le:divpow} with \(t=\varepsilon\) bounds the denominator exponent of \([\varepsilon^j]\eul^{-H_0}\) by \(k_p(j)+v_p(k_p(j)!)<k+v_p(k!)\). Hence multiplication by the prefactor preserves the valuation of the coefficient at order \(n\).
+Each coefficient of the expansion at infinity of a rational function with monic denominator is an integral combination of its numerator coefficients.
+So the bound \(D_N\) is attained at every prime through \(N\), for both lists.
+Finally \(N!\mid D_N\) and \(\log D_N-\log N!\le\sum_{p\le N+1}(1+N/(p(p-1))+N/(p-1)^2)\log p=O(N)\).
+\end{proof}
+
+\begin{remark}\label{re:Na}
+Na \cite{Na} gives absolutely convergent tree series for the quadratic constants by evaluating an auxiliary analytic family at the fixed value \(w=1/W(1/\eul)\) of the auxiliary parameter.
+His series concerns that fixed slice and identifies its endpoint with the classical fixed point by a computer-assisted continuation.
+Theorem~\ref{th:cel} instead varies the physical order, and it says nothing about convergence at \(d=2\).
+\end{remark}
+
+\subsection{Other returns near order one}\label{su:tent}
+
+The doubling chart rests on the fact that the limiting operator \eqref{eq:T0} is constant-valued.
+For other returns the limiting dynamics is a tent map with a longer orbit, and the scale law changes.
+
+Let \(T_r(x)=1-r|x|\) with \(1<r<2\).
+Suppose that \(0\) has exact period \(p\ge3\) for \(T_r\) and that \(D=\partial_rT_r^{\circ p}(0)\ne0\).
+Put \(\sigma=\operatorname{sign}(T_r^{\circ(p-1)})'(1)\).
+
+\begin{theorem}\label{th:tent}
+For each such transverse primitive tent center there is a locally unique marked return branch of \eqref{eq:return} with \(\varphi\) tending to \(T_r\), for small \(\varepsilon=d-1>0\).
+Write \(a=\sigma h\) with \(h>0\) and put \(\tau=r^{-(p-1)/\varepsilon}\).
+Then \(h/\tau\), the profile \(f\) and the scaled eigenvalue \(h\delta/\varepsilon\) are convergent germs in \((\varepsilon,\tau,\tau/\varepsilon)\).
+The limit of \(h/\tau\) is positive, and
+\[
+ \lim_{\varepsilon\downarrow0}\frac{h\delta}{\varepsilon}=\sigma rD .
+\]
+The remaining spectrum of the normalized derivative tends to \(0\).
+For the itineraries \(RL^{p-2}\) the center is the unique simple root \(r_p\in(1,2)\) of \((2-r)r^{p-1}=1\) above the maximum of the left side, and all hypotheses hold.
+\end{theorem}
+
+Thus \(\delta\) grows like \(\varepsilon r^{(p-1)/\varepsilon}\) for these returns, whereas for doubling \(\delta\to2\).
+The doubling chart cannot be extended verbatim to other periods.
+
+\begin{proof}
+Work with analytic \(f\) on a bounded stadium about \([0,1]\), \(f(0)=1\), near \(1-rz\).
+Near \(1\) write \(P=\varphi^{\circ(p-1)}\), using the fixed signs of the intermediate orbit, and let \(D_f=P'(1)\) denote spatial differentiation.
+All evaluations of \(f\) stay in interior disks.
+Treat \(E=h^\varepsilon\) as an independent unknown and solve
+\[
+ P(1)=\sigma h,\qquad \sigma ED_f=1,\qquad f(z)=1+\sigma\,\frac{P(f(hEz))-P(1)}{h}
+\]
+in the components of degree at least two of the last equation, the slope being enforced by the second.
+At \(h=\varepsilon=0\) the higher rows have identity derivative, the first equation fixes the slope through \(D\ne0\), and the second gives \(E_0=r^{1-p}\).
+By the implicit function theorem \(f\) and \(E\) are analytic in \((\varepsilon,h)\).
+Write \(\log(E/E_0)=\varepsilon U(\varepsilon)+hV(\varepsilon,h)\).
+The physical condition \(E=h^\varepsilon\) becomes, for \(k=h/\tau\),
+\(k=\exp\bigl(U+(\tau/\varepsilon)kV(\varepsilon,\tau k)\bigr)\).
+This is regular at \(k=\exp U(0)\) in the variables \((\varepsilon,\tau,\tau/\varepsilon)\).
+This proves existence, local uniqueness and the analyticity of \(h/\tau\) and \(f\).
+
+Let \(\mathcal R(f,h,E)\) be the right side of the profile equation with \(h,E\) free.
+Differentiating the normalized return gives
+\[
+ D\mathcal R_p=\mathcal R_f+\sigma\Bigl(\mathcal R_h+\frac\varepsilon hE\mathcal R_E\Bigr)\otimes d_f[P(1)] .
+\]
+After multiplication by \(h/\varepsilon\) this is analytic in the stated variables and tends to \(\sigma(-rz)\otimes d_f[P(1)]\), whose nonzero eigenvalue is \(\sigma rD\).
+Split the space into the slope direction and the kernel of \(d_f[P(1)]\).
+The large column remains transverse after scaling.
+In these coordinates the derivative is a large diagonal rank-one term plus a bounded operator whose lower row tends to zero, because \(\mathcal R_f\) has only slope output at the limit.
+The Schur complement off the large eigenvalue gives the assertion on the remaining spectrum.
+On bounded annuli the inverse top entry tends to zero, and outside a fixed disk one uses the resolvent of a rank-one operator.
+
+The maps are unimodal because \(f'\) is close to \(-r\).
+The interval \([-1,1]\) is invariant since \(r<2\).
+Its \(h\)-scaled copy has disjoint first \(p\) images, by distinctness of the limiting orbit, and returns into itself by the equation.
+For \(RL^{p-2}\) iterate \(x\mapsto1+rx\) on the negative side: the center equation is \((2-r)r^{p-1}=1\).
+The left side increases from \(1\) at \(r=1\), has a unique interior maximum on \((1,2)\) exceeding \(1\), and decreases to \(0\).
+Hence it crosses \(1\) at exactly one simple root above the maximum, so \(D\ne0\).
+The negative iterates increase up to zero by backward iteration from zero, which gives the itinerary and the prime period.
+\end{proof}

@@ -1,7 +1,7 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Nineteen papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 19 concern
+Twenty papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 20 concern
 polynomial dynamics: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates and Poincaré functions. The
 irrationality exponent `μ(ξ)` of
 a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 19 are about polynomial dynamics and do not concern periods.
+independent of it. Papers 10 to 20 are about polynomial dynamics and do not concern periods.
 
 ## Results
 
@@ -51,6 +51,18 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 20. The Feigenbaum fixed point at the ends of its parameters
+
+S. Litsey, *The Feigenbaum fixed point at the ends of its parameters* (2026), Hexagon preprint
+[`hexagon:2612.05228`](https://hexagonmath.org/2612.05228): LaTeX source and PDF in [`paper-two-ends/`](paper-two-ends/)
+(`two-ends-hexagon.tex` is the single-file version). This paper has no Lean proof. It studies the period-doubling fixed point
+as the critical order `d` tends to 1 and to infinity. Near order one it gives a convergent expansion and proves that the
+Feigenbaum constants `δ` and `α` are differentially algebraically independent functions of the order, an independence that
+persists along the regular arcs of the joining curve. At large order it gives the first corrections and a Gevrey-one expansion
+in `1/d`, with divergence of the profile series; it also treats the long-return limit and non-definability in the real
+exponential field. Two scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) reproduce an exact rational evaluation and
+the numerical first-order values.
 
 ### 19. Period doubling over the p-adic numbers
 
