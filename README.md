@@ -196,7 +196,9 @@ expanding eigenvalue `δ`, of the powers `Q^j` of the coordinate eigenvalue, and
 each `l ≥ 1`. Every nonzero eigenvalue of `T` is real, algebraically simple and visible in `R`; `λ_m` lies close to
 `q^(m−1)` with explicit relative error, and the amplitudes at these poles have the sign of `(−1)^m` and are asymptotic
 to an explicit constant times `q^(m−1) m^(−3/2)`. Certified intervals for `λ_2`, `λ_4` and `λ_6` are compared with
-Varin's numerical table. The census persists at real critical orders `d` near 2, where the amplitudes decay like
+Varin's numerical table. Christiansen, Cvitanović and Rugh predicted the geometric tail and computed the leading
+negative modes numerically in 1990, and the coordinate eigenvalues are Borzenkov's for an equivalent normalized
+derivative; what is new here is the certified localization, the count and the visibility in `R`. The census persists at real critical orders `d` near 2, where the amplitudes decay like
 `q_d^(m−1) m^(−(2−1/d))` and, at a rational order `d = A/B`, the powers `q_d^(tj)` with `t = lcm(2, A)` are exact
 eigenvalues. The paper also proves that `R` is differentially independent at distinct dilations, and more generally at
 any meromorphic inputs on a Riemann surface that each have a pole there: the derivatives of `R` at `s` distinct such
@@ -262,7 +264,8 @@ below in height, and classifies the subvarieties of a product of parameter lines
 generic sequence of small points. These give an effective Zilber–Pink theorem for such products when the dynamical
 lines are unrelated, for any nonexceptional polynomials with algebraic coefficients on the dynamical lines: the total
 degree of the optimal subvarieties is bounded by a recursive function of the degree,
-and they can be listed. The qualitative statement is easy in this setting; the new content is the computable bound,
+and they can be listed. Independence for postcritically finite parameters of arbitrary degree also follows from the concurrent work of Ji and
+Xie together with earlier results; the proof here is independent. The qualitative statement is easy in this setting; the new content is the computable bound,
 the small-height allowance and the listing. Consequences are a computable form of the DeMarco–Mavraki bound for
 postcritically finite pairs on plane curves in every degree `d`, and the effective unrelated case of a conjecture of
 Ghioca and Nguyen.
