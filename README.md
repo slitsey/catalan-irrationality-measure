@@ -264,8 +264,8 @@ below in height, and classifies the subvarieties of a product of parameter lines
 generic sequence of small points. These give an effective Zilber–Pink theorem for such products when the dynamical
 lines are unrelated, for any nonexceptional polynomials with algebraic coefficients on the dynamical lines: the total
 degree of the optimal subvarieties is bounded by a recursive function of the degree,
-and they can be listed. Independence for postcritically finite parameters of arbitrary degree also follows from the concurrent work of Ji and
-Xie together with earlier results; the proof here is independent. The qualitative statement is easy in this setting; the new content is the computable bound,
+and they can be listed. In arbitrary degree the classification of subvarieties with a Zariski-dense set of postcritically finite points
+also follows from the concurrent work of Ji and Xie together with earlier results; the proof here is independent. The qualitative statement is easy in this setting; the new content is the computable bound,
 the small-height allowance and the listing. Consequences are a computable form of the DeMarco–Mavraki bound for
 postcritically finite pairs on plane curves in every degree `d`, and the effective unrelated case of a conjecture of
 Ghioca and Nguyen.
