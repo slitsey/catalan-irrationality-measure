@@ -1,0 +1,685 @@
+\section{No unit mode from order two}\label{ap:unitlog}
+
+This appendix proves Proposition~\ref{pr:nounitlog}, the second local input of Theorem~\ref{th:wholeline}.
+Appendix~\ref{ap:initial} treated orders up to two in an affine coordinate.
+For larger orders we write a unit tangent at fixed order in logarithmic time, keep the variation of the scale, and apply the operator \(\partial_t^3-\eta^2\partial_t\) to an orbit identity.
+The result is a linear equation for a function in \(L^1\), whose norm is shown to contract strictly.
+The contraction is proved over all Epstein solutions at once: Herglotz representations enclose the profile in finitely many scalar quantities, and the estimates are checked on boxes of these quantities.
+We take \(\eta=\nu\) on \([2,4]\) and \(\eta=0\) on \([4,\infty)\).
+The finite inequalities are exact comparisons of integers, verified by the ancillary script \texttt{wholeline.py}.
+Its output is \texttt{wholeline.out}.
+The script also repeats the exact rational comparisons of Appendix~\ref{ap:initial}.
+Section~\ref{su:unitscript} specifies every test of the script, function by function.
+
+\begin{proposition}\label{pr:nounitlog}
+At every doubling Epstein solution with \(d\ge2\), the normalized derivative of \(\mathcal R_2\) has no eigenvalue \(1\).
+\end{proposition}
+
+Throughout, \(\nu=1/d\), \(q=\lambda^d\), \(U=E^{-1}\), \(G(x)=E(qx)^d\) and \(E(c)=0\), as in Section~\ref{se:problem}.
+Put \(\mathsf T=2L=-2\log q\).
+The two return identities are \(E(G(x))=-\lambda E(x)\) and \(G'(c)=-\lambda\).
+
+\subsection{Starting inequalities}\label{su:unitstart}
+
+The map \(P(s)=U(-\lambda s)^\nu\) is increasing and Pick, and it is regular on \([1,\lambda^{-2})\).
+The left functional identity gives \(U(-1/\lambda+)=c/q\), so its right limit is \(c^\nu/\lambda<\lambda^{-2}\).
+At a second fixed point \(s>1\) the two-point derivative inequality for Pick maps would give \(1\le P'(1)P'(s)=qP'(s)\).
+So every zero of \(P-s\) on this interval would be an upward crossing, which is impossible since the difference is negative near both ends.
+Iteration down to \(1\) and \(U=q^{-n}U\circ P^{\circ n}\) continue \(U\) across \([1,\lambda^{-2})\).
+This is the domain used for the inequalities of Eckmann and Epstein in Section~\ref{su:epstein}.
+
+Put \(g_1=G(1)\).
+Then \(q<1/3\), \(q<g_1<c\) and \(c\le1/(1+\lambda)\), the last by the tangent to the convex return at \(c\).
+Let \(\tau=-\log c\).
+We have \(\tau\le\lambda\).
+Indeed \(K_0(y)=U(y^\nu)/q\) is the inverse return.
+For \(s\) between \(r=c^\nu\) and \(1\) the derivative ratio \(|U'(s)/U'(r)|\) is at least \(((1/\lambda+r)/(1/\lambda+s))^2\ge r/s\), by the leftmost endpoint \(-1/\lambda\) of the interval of regularity and the Pick kernels.
+Integrating \(|K_0'(y)|\ge c/(\lambda y)\) from \(c\) to \(1\) gives the claim.
+
+For the scale put \(a=d(1-r)\), \(X_*=d(1-g_1^\nu)\) and \(\alpha_*=\lambda r\).
+The increasing Pick function \(U(1-x/d)/q\) takes the values \(0,c,1\) at \(0,a,X_*\), with derivative \(c/\alpha_*\) at \(a\).
+Its derivative-normalized measure at \(a\) gives, with \(Z=1/(\text{pole}-a)\) and zero at infinity,
+\[
+ \mathbb E(1+aZ)^{-1}=\frac{\alpha_*}a,\qquad\mathbb E(1-(X_*-a)Z)^{-1}=\frac{\alpha_*(1-c)}{c(X_*-a)} ,
+\]
+with positive denominators.
+Jensen's inequality in succession gives \(\mathbb EZ\ge1/\alpha_*-1/a\) and \(X_*(a-\alpha_*(1-c))\le a^2\).
+Concavity gives \(r(1-c)\le1-\eul^{-a}\), since \(r\tau\le a\).
+With \(w=a/\lambda\le1\) this yields \(X_*\le\lambda w^2/(w-1+\eul^{-w})\le\eul\lambda\), using \(\int_0^1(1-t)\eul^{-tw}dt\ge1/\eul\).
+
+Next, \(d\lambda^{d-1}\ge3/8\).
+By the nearest right pole at \(-\lambda\), \(1-G^{\circ2}(1)=1-U(-\lambda^3)\le dq(1-\lambda^2)/(1-\lambda+\lambda^2)\).
+For \(K_0^{\circ2}\) on \([c,G^{\circ2}(1)]\) the Schwarzian is positive by composition, since \(U\) is anti-Pick and the power has positive Schwarzian.
+Its second derivative at \(c\) is nonnegative, by \((G^{\circ2})''(c)=\lambda(\lambda-1)G''(c)\).
+So \(((K_0^{\circ2})')^{-1/2}\) is concave and nonincreasing, and integration gives \(1-G^{\circ2}(1)\ge(1-c)(1-\lambda^2)\).
+Comparing the two bounds gives \(d\lambda^{d-1}\ge(1-\lambda+\lambda^2)/(1+\lambda)\ge3/8\).
+
+For \(2\le d\le4\), if \(q\le1/42\) then \(d\lambda^{d-1}\le d\,42^{\nu-1}<3/8\), by checking the endpoints, since the derivative in \(d\) changes sign only from negative to positive.
+For \(d\ge4\), \(\lambda>1/3\), since \(d/3^{d-1}<3/8\).
+If \(q\le1/42\), then \(\lambda<(1+\eul/d)^{-1}\) by the bound on \(X_*\), hence \(g_1>\eul^{-\eul}\).
+Also \(g_1<c<3/4\).
+Concavity of \(U(\eul^{-t/d})/q\) gives \(\mathsf Tq\ge-g_1\log g_1>.179\), contradicting \(2\log(42)/42<.179\).
+Thus, with \(D=-\log g_1\),
+\begin{equation}\label{eq:unitrect}
+ 2.197<\mathsf T<7.476,\qquad .140<\tau<1,\qquad \tau<D<\mathsf T/2<3.75 .
+\end{equation}
+The bound \(.140\) follows from \(\log(1+\eul^{-7.476/4})>.140\).
+From order four the stronger bound \(\tau>.320\) uses \(\lambda>\eul^{-7.476/8}\).
+No estimate of convergence to the limit at infinite order is used.
+
+\subsection{The orbit identity}\label{su:unitorbit}
+
+For a map \(B\) write \(N_B=B''/B'\) and \(S_B=N_B'-N_B^2/2\), the Schwarzian.
+Put
+\[
+ X(t)=U(\eul^{-\nu t}),\quad f=X/q,\quad r=-\log G=f^{-1},\quad s=S_X,\quad \gamma=-N_X,\quad R=f/f' .
+\]
+The arms \(b_j=r\circ G^{\circ j}\circ X\) satisfy
+\[
+\begin{gathered}
+ b_0=-\log U(-\lambda\eul^{-\nu t}),\qquad b_1=-\log X(t+\mathsf T),\\
+ b_{j+2}(t)=b_j(t+\mathsf T),\qquad b_{j+1}=k(b_j),\qquad k(y)=r(\eul^{-y}) .
+\end{gathered}
+\]
+The function \(k\) fixes \(\tau\).
+The images of \([0,\mathsf T]\) under the arms tile \([0,D]\), except for common endpoints and \(\tau\).
+Indeed \(X\) increases from \(0\) to \(c\), and \(G\circ X\) decreases from \(1\) to \(c\).
+The starting derivatives are \(q\) and \(-h\), with \(h=qr'(1)=X'(\mathsf T)/X(\mathsf T)\).
+
+Let a normalized unit tangent at fixed order be given, that is, an eigenvector of the normalized derivative for the eigenvalue \(1\), written as a first-order solution of the equations at fixed order with a varied scale.
+Write \(E+\epsilon\dot E\) for the varied signed root, \(u=\dot U\circ E\) and \(\kappa=\dot q/q\), so \(\dot\lambda/\lambda=\nu\kappa\).
+
+\begin{lemma}\label{le:unittangent}
+With \(h_0(x)=u(qx)/q-\kappa x\) and \(J=E/E'\),
+\begin{equation}\label{eq:unitfield}
+ u(x)-\frac{u(G(x))}{G'(x)}=h_0(x)+\nu\kappa J(x),\qquad u(0)=0,\qquad u(1)=-q\kappa .
+\end{equation}
+Put \(\rho=u(c)/c\), \(w=(u\circ X-\rho X)/X'\) and \(V=w-\rho-\kappa R\).
+Then \(w(0)=0\), \(V(\tau)=0\), \(V'(\tau)=-\nu\kappa\), and
+\begin{equation}\label{eq:unitorbit}
+ w(t)-w(t+\mathsf T)=\frac{V(b_0(t))}{b_0'(t)}+\frac{V(b_1(t))}{b_1'(t)}-2\kappa .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating \(U\circ E=\mathrm{id}\) gives \(\dot E=-E'u\).
+Since \(G(x)=|E(qx)|^d\) and \(H'(qx)=G'(x)/q\), the variation of \(G\) is \(\dot G=-G'h_0\).
+Now vary \(G(x)=U(-\lambda E(x))\).
+At \(s=-\lambda E(x)=E(G(x))\) one has \(\dot U(s)=u(G(x))\) and \(U'(s)=1/E'(G(x))=G'(x)/(-\lambda E'(x))\).
+The variation of \(s\) is \(-\lambda\nu\kappa E-\lambda\dot E\), so \(u(G)+G'(\nu\kappa J-u)=-G'h_0\), which is \eqref{eq:unitfield}.
+The value \(U(1)=0\) is fixed, so \(u(0)=0\).
+Since \(U(-\lambda)=1\) for all data, \(\dot U(-\lambda)=U'(-\lambda)\dot\lambda=-q\kappa\).
+
+The fixed point gives \(\dot c=\dot G(c)/(1+\lambda)\), and varying \(G'(c)=-\lambda\) gives \(\dot G'(c)+G''(c)\dot c=-\lambda\nu\kappa\).
+Subtracting the dilation, which is the tangent of \(E\mapsto sE(\cdot/s^d)\), from \eqref{eq:unitfield} gives \(h_0-\rho(x-G/G')=f'(r)V(r)\).
+The fixed point row then gives \(V(\tau)=0\) and the multiplier row gives \(V'(\tau)=-\nu\kappa\).
+Since \(X(0)=0\) and \(u(0)=0\), \(w(0)=0\).
+Substitute \(x=X(t)\) in \eqref{eq:unitfield} on two consecutive steps of the orbit, \(G(X(t))\) and \(G^{\circ2}(X(t))=X(t+\mathsf T)\), and divide by the orbit derivative.
+Since \(X'=-\nu E(X)/E'(X)\), the term \(\nu\kappa J\) contributes \(-\kappa\) per step.
+This gives \eqref{eq:unitorbit}.
+\end{proof}
+
+Put \(L_\eta=\partial_t^3-\eta^2\partial_t\) and \(S_{B,\eta}=S_B+\eta^2/2\).
+Three differentiations give
+\begin{equation}\label{eq:Leta}
+ L_\eta\Bigl(\frac{V(B)}{B'}\Bigr)=B'^2V'''(B)-2S_{B,\eta}V'(B)+(2N_BS_{B,\eta}-S_{B,\eta}')\frac{V(B)}{B'} .
+\end{equation}
+For \(\eta=\nu\) the shift removes both residual terms of the infinite arms in the ordinary third derivative.
+Sum \(L_\eta\) of \eqref{eq:unitorbit} over the translates by \(\mathsf T\).
+The differentiated remainder tends to zero, since \(w\) and the two quotients are analytic in \(\eul^{-\nu t}\) at zero, by the center zeros.
+This gives an absolutely convergent series for \(L_\eta w\) at each finite order.
+
+Write \(p_i=b_i'\).
+Schwarzian composition, \(S_G=-(1/2+s(r))r'^2\), and the limiting Schwarzian \(-\nu^2/2\) on either arm give
+\[
+ 2S_{b_j,\nu}=p_j^2+\sum_{i>j}(1+2s(b_i))p_i^2 .
+\]
+These weights are positive, since \(s\ge-\nu^2/2\) by the Pick property.
+Differentiating this identity, which is legitimate since the tails decrease exponentially at fixed \(d\), the last two terms of \eqref{eq:Leta} are the weighted sum of
+\[
+ -V'(y)+\mathsf A\,\frac{V(y)}{y-\tau},\qquad y=b_j,\qquad
+ \mathsf A=-(y-\tau)\Bigl(N_{k^{\circ(i-j)}}(y)+\frac{s'(b_i)}{1+2s(b_i)}\frac{p_i}{p_j}\Bigr).
+\]
+The self term has \(\mathsf A=0\).
+This uses \(N_{b_i}-N_{b_j}=p_jN_{k^{\circ(i-j)}}(y)\).
+On an arm where \(|V''|\le W\), Taylor integration from \(\tau\) bounds this expression by
+\begin{equation}\label{eq:Fcost}
+ \nu|\kappa|\,|1-\mathsf A|+|y-\tau|\,W\,F(\mathsf A),\qquad F(\mathsf A)=\int_0^1|1-\mathsf Au|\,du .
+\end{equation}
+The convex function \(F\) equals \(1-\mathsf A/2\) for \(\mathsf A\le1\) and \(\mathsf A/2-1+1/\mathsf A\) otherwise.
+
+\subsection{Two integral estimates}\label{su:unitintegral}
+
+Integrating the weighted sum over \([0,\mathsf T]\) counts each base arm once on its entire half-line.
+On one arm write \(a=|b-\tau|\), \(p=|b'|=-a'\), \(N=p'/p\) and \(S_+=N'+(\nu^2-N^2)/2\).
+In \(\xi=d(\eul^{\nu t}-1)\) the two signed logarithms are Pick, regular through \((-d(1-\lambda^2),\infty)\) and \((-\infty,-2d)\) including infinity, by substitution in \(U\).
+Hence
+\[
+ a=\int(\xi+l)^{-1}d\mu(l),\qquad p=\eul^{\nu t}\int(\xi+l)^{-2}d\mu(l),\qquad d(1-\lambda^2)\le l\le2d .
+\]
+The Cauchy--Schwarz inequality and the upper support endpoint give \(-N\ge2p/a-\nu\ge\nu\tanh(\nu t/2)=:v(t)\), so the slopes decrease.
+Put \(p_0=p(0)\), \(a_0=a(0)\) and \(z=p_0/a_0\).
+Then
+\begin{equation}\label{eq:Splus}
+ \int S_+\le-N(0)-\frac{(z-\nu)_+^2}{2z} .
+\end{equation}
+Indeed \(N(\infty)=-\nu\) and \(\int(\nu^2-v^2)/2=\nu\).
+Also \(N^2-v^2\ge(-N-v)^2\), whose integral is at least \((p_0-\nu a_0)_+^2/(p_0a_0)\), by testing against \(p\) and using \(\int p^2\le p_0a_0\).
+For the curvature term,
+\begin{equation}\label{eq:aSplus}
+ 2\int aS_+\le2(-N(0)a_0-2p_0)+2.137\,\nu a_0 .
+\end{equation}
+To see this put \(y=p/a\) and \(\delta_0=-N-2y+\nu\ge0\).
+Integrating \(-p'\) gives \(2\int ay^2=p_0+\nu a_0-\int\delta_0p\).
+Integrating \(aN'\) by parts and substituting for \(N\) gives
+\[
+ \int aS_+=-N(0)a_0-2p_0+\nu a_0+\int a\bigl[\delta_0(\nu-y)-\delta_0^2/2\bigr].
+\]
+The bracket is at most \((\nu-y)_+^2/2\).
+With \(\varrho=\eul^{-\nu t}\), \(y\ge\nu/(1+\varrho)\) and \(a\le2a_0\varrho/(1+\varrho)\) by the separate kernels.
+So the coefficient in \eqref{eq:aSplus} can be taken as \(2+2\int_0^1\varrho^2(1+\varrho)^{-3}d\varrho=2+2(\log2-5/8)<2.137\).
+
+\subsection{Symmetric Pick data}\label{su:unitpick}
+
+Set \(M_0=r'(0)\), \(\Phi(x)=M_0f(\mathsf Tx)/\mathsf T\), \(\omega_0=\nu\mathsf T\), \(w_*(x)=2\tanh(\omega_0x/2)/\omega_0\) and \(a_1=w_*(1)\).
+Then \(\Phi=F_*\circ w_*\) with
+\[
+ F_*(w)=w\int(1+wu)^{-1}d\varpi(u),\qquad 0\le u\le\omega_*:=1/a_1\le1+\omega_0^2/12 ,
+\]
+for a probability measure \(\varpi\).
+Indeed the argument of \(U\) is \((1-\omega_0w/2)/(1+\omega_0w/2)\), the interval \((-a_1,\infty)\) maps into \((-1,\lambda^{-2})\), and \(F_*'(0)=1\).
+The Pick representation applies there, with a possible atom at \(0\).
+The support bound is \(b\coth b\le1+b^2/3\).
+
+Let \(m\) and \(\mathsf v\) be the mean and variance of \(\varpi\).
+Split multiplication by \(u\) on \(L^2(\varpi)\) at the constant vector.
+Its compression to the orthogonal complement has a spectral probability \(\varpi_1\) at the normalized centered vector, with mean \(m_1'\).
+Positivity of the two principal minors gives \(mm_1'\ge\mathsf v\) and \((\omega_*-m)(\omega_*-m_1')\ge\mathsf v\), and \(\mathsf v\le m(\omega_*-m)\).
+The Schur complement and differentiation give, with \(\mathsf e_j=\int(1+wu)^{-j}d\varpi_1\),
+\[
+\begin{gathered}
+ D_w=\frac w{F_*}=1+mw-\mathsf vw^2\mathsf e_1,\qquad Q_w=F_*'D_w^2=1+\mathsf vw^2\mathsf e_2,\\
+ -\frac{N_{F_*}}2=\frac{m-\mathsf vw(\mathsf e_1+\mathsf e_2)}{D_w}-\frac{\mathsf vw\mathsf e_3}{Q_w},\qquad
+ \frac{S_{F_*}}6=\frac{\mathsf v(\mathsf e_4+\mathsf vw^2(\mathsf e_2\mathsf e_4-\mathsf e_3^2))}{Q_w^2} .
+\end{gathered}
+\]
+Each moment lies between its Jensen value and the chord through \(0\) and \(\omega_*\).
+Under the weights proportional to \((1+wu)^{-2}d\varpi\) the last two jets are the mean and the variance of \(u/(1+wu)\).
+The mean decreases in \(w\), and the derivative of the variance is \(-4\) times the third central moment of this variable, by direct differentiation.
+
+Write \(D^\Phi_x=x/\Phi(x)\), \(Q^\Phi_x=\Phi'(x)(D^\Phi_x)^2\), \(m_x=-N_\Phi(x)/2\) and \(v_x=(S_\Phi(x)+\omega_0^2/2)/6\).
+The four jets above transfer to these by multiplication with \(x/w_*\), \(w_*'(x/w_*)^2\), \(w_*'\) and \((w_*')^2\), adding \(\omega_0\tanh(\omega_0x/2)/2\) to the third.
+The reciprocal of the first factor and the second and third factors decrease in \(\omega_0x\), by the monotonicity of \(\tanh b/b\), \((b/\sinh b)^2\) and \(\operatorname{sech}^2b\), \(b=\omega_0x/2\).
+
+With \(\theta=\tau/\mathsf T\), \(z=D/\mathsf T\) and \(C_0=(\mathsf T^2-\omega_0^2)/12\), the profile satisfies
+\[
+\begin{gathered}
+ \tau=\lambda Q^\Phi_\theta/D^\Phi_\theta,\qquad M_0=\frac{\tau\eul^\tau}{D^\Phi_\theta}=\frac D{D^\Phi_z}=\frac{q\mathsf T\eul^D}{D^\Phi_1},\qquad h=\frac{Q^\Phi_1}{\mathsf TD^\Phi_1}=\frac{qDD^\Phi_z}{Q^\Phi_z},\\
+ 2(m-m_1)=q(2m-\mathsf T)+h(\mathsf T-2m_z),\qquad \mathsf v-v_1=(C_0+\mathsf v)q^2+(C_0+v_z)h^2 .
+\end{gathered}
+\]
+The first row uses the values at the fixed point, at \(1\) and at time \(\mathsf T\), and the multiplier.
+The second row takes logarithmic derivatives and Schwarzians over the first two steps, using \(N_G=(\gamma(r)-1)r'\) and the two signed starting slopes.
+In particular the arm data \((a_0,p_0,-N(0))\) of Section~\ref{su:unitintegral} are \((\tau,q,2m(1-q)/\mathsf T)\) on the first arm and \((D-\tau,h,2m_1/\mathsf T+h)\) on the second.
+The script intersects the jet intervals with these equations, inverting \(\tau\eul^\tau\) by the mean value formula at the midpoint, and uses \(\nu=-2\log\lambda/\mathsf T\) for a further upper bound.
+
+\subsection{The cost of the scale field}\label{su:unitscale}
+
+We need an upper bound for \(\int_0^{\mathsf T}|L_\eta R|\).
+Since \(R'=1+\gamma R\), \(R(0)=0\) and \(R(\mathsf T)=1/h\), the signed integral of \(-L_0R\) is
+\[
+ \frac{2(m-m_1)+(6v_1-\omega_0^2/2-2m_1^2)/(\mathsf Th)}{\mathsf T}+\frac{\nu^2}h .
+\]
+We add twice its positive part.
+In the coordinate \(w\) of Section~\ref{su:unitpick} put \(\bar m=-N_{F_*}/2\) and \(\bar v=S_{F_*}/6\).
+By \eqref{eq:Leta}, applied to a change of variable of Schwarzian \(-\nu^2/2\),
+\[
+ L_\nu R=(w_*'/\mathsf T)^2\bigl[-12\bar v+(-24\bar m\bar v-6\bar v')F_*/F_*'\bigr].
+\]
+Use \(-\bar v'\le4\bar v/(a_1+w)\), \(F_*/F_*'\le w(1+mw)\), and \(\bar m(w)\ge\bar m(a_1)\ge\max(0,m_1-\omega_0\tanh(\omega_0/2)/2)\).
+Let \(r_1\) be a lower bound for \(a_1\bar m(a_1)\).
+With \(u=w/a_1\) the positive part of the bracket is at most \(6\bar v\) times the positive part of \(4u(1+mu)(1/(1+u)-r_1)-2\).
+Integrate with \(w_*'\le1\), \(a_1\le1\) and \(\bar v\le v_0\), where \(v_0\) bounds the variance.
+An upper sum over twelve equal intervals in \(u\) bounds twice the positive integral by \(v_0/\mathsf T\) times the sum of the twelve upper positive parts.
+No sign assumption on \(R'''\) or \(s\) is made.
+
+\subsection{Distortion along the whole orbit}\label{su:unitdistortion}
+
+Translate \(k\) to \(K(x)=k(\tau+x)-\tau\), and put \(\mathsf H=-K'\) and \(g(x)=\gamma(\tau+K(x))\).
+Then \(K(0)=0\), \(\mathsf H(0)=\lambda\), and
+\[
+ N_K=-1-g\mathsf H,\qquad S_K=-\tfrac12-s(\tau+K)\mathsf H^2 .
+\]
+The script checks \(g_{\min}\le g\le g_{\max}\), with an upper bound \(g_L\) on the negative half, and \(|s'|/(1+2s)\le p_*\) on \([0,D]\), on each accepted box.
+For these checks note \(\gamma'\le(\nu^2-\gamma^2)/2\).
+So \(2m_z/\mathsf T-\nu^2D/2\) and \(2m/\mathsf T+\nu^2D/2\) bound \(\gamma\) below and above, and on \([\tau,D]\) one may use \(\gamma(\tau)+\nu^2(D-\tau)/2\).
+If \(2m_z/\mathsf T\ge\nu\), backward comparison makes \(\gamma\) decreasing throughout, and all three losses vanish.
+This always applies on the bands from order \(30\).
+Also \(s+\nu^2/2\le B_*:=6v_0/\mathsf T^2\), and by the derivative of the variance and the change of coordinate,
+\[
+ \frac{|s'|}{1+2s}\le\frac{4\omega_*+\omega_0^2}{\mathsf T}\cdot\frac{B_*}{1-\nu^2+2B_*},
+\]
+a bound increasing in \(B_*\).
+
+Integrating \((1/\mathsf H)'=1/\mathsf H+g\) gives, with \(u=(1-\eul^{-x})/x\),
+\[
+ \mathsf H=\frac{\lambda\eul^{-x}}{1+\lambda bxu},\qquad\frac{\lambda-\mathsf H}x=\frac{\lambda(1+\lambda b)u}{1+\lambda bxu},
+\]
+where \(b\) is a weighted mean of \(g\) between \(0\) and \(x\).
+The script checks \(\mathsf H\le3\) on the lower bands and \(\mathsf H\le3.4\) from order \(30\), so \(S_K<0\) since \(s\ge-\nu^2/2\).
+The map \(k\) sends \([0,D]\) into itself.
+To the right of \(0\) the derivative of the second iterate is at most \(\lambda^2\), since its inverse square root is convex and initially increasing, by \(N_{K^{\circ2}}(0)=(1-\lambda)N_K(0)<0\).
+Pairing successive steps gives \(N_{K^{\circ n}}\le0\) and \(|(K^{\circ n})'|\le1\) on this side, since \(\mathsf H\) decreases.
+On the left the slope bound is \(\mathsf H\) for positive iterates, and \(N_{K^{\circ n}}\ge N_K\).
+
+\emph{Bands below order \(30\).}
+Write \(f_2=(K^{\circ2})'\).
+On the right, to bound \(-N_{K^{\circ n}}\) above by a constant \(U_K\) it suffices to majorize
+\[
+ 1+g_{\max}\lambda\qquad\text{and}\qquad\frac{1-(1-g_{\max})\mathsf H-g_{\min}f_2}{1-f_2} .
+\]
+Indeed the first two steps contribute \(1-(1-g)\mathsf H-g(K)f_2\), the remaining bound is multiplied by \(f_2\), and the ratio increases with \(f_2\).
+On each interval of length \(.001\) the script uses the slope formula for \(\mathsf H\), and for \(r_2=\lambda(1-\eul^{-x})\) the bound
+\[
+ |K|\le\log(1+g_{\min}r_2)/g_{\min}\le r_2\bigl(1-g_{\min}r_2/2+(g_{\min}r_2)^2/3\bigr).
+\]
+This bounds \(\mathsf H(K)\) by the left formula, and \(f_2\) by the smaller of the product and \(\lambda^2\).
+On the left a single reversal gives \(1-\mathsf H(U_K-g_{\min})\le-N_{K^{\circ n}}\le1+g_L\mathsf H\) for positive \(n\).
+With \(\mathsf H_*\) the upper slope bound there, the coefficient \(\mathsf A\) of Section~\ref{su:unitorbit} lies in
+\[
+ \bigl[-\tau(1+\mathsf H_*(g_L+p_*)),\ \tau(\mathsf H_*(U_K-g_{\min}+p_*)-1)\bigr]
+\]
+on the left, using the upper bound for \(\tau\), and in \((D-\tau)[-p_*,U_K+p_*]\) on the right.
+The self coefficient \(0\) is included.
+The two convex costs of \eqref{eq:Fcost} are evaluated at the endpoints.
+
+\emph{Bands from order \(30\).}
+Here we prove by induction
+\[
+ -xN_{K^{\circ n}}(x)\le\mathsf P(x)=C+\beta x+\frac{.420x^2}{1+zx},\qquad\beta=-(C/2-1)\frac{1+\lambda g(0)}{1+\lambda},
+\]
+with band constants \(C\) and \(z\).
+It suffices that \(\mathsf P(x)+xN_K(x)-xK'(x)\mathsf P(K(x))/K(x)\ge0\).
+Set \(\Delta_K=K'/K-1/x-N_K/2\).
+Then \(0\le\Delta_K/x\le1/12+s_{\max}\mathsf H_*^2/6\), with \(\mathsf H_*\) bounding \(\mathsf H\) between \(0\) and \(x\).
+Indeed \(K/\sqrt{\mathsf H}\) solves the second-order equation of the Schwarzian, so convexity along either ray gives the lower bound, and \((x^2\Delta_K)'=x^2(-S_K/2-\Delta_K^2)\) gives the upper bound.
+Divide the induction inequality by \(x^2\).
+The first term after simplification is
+\[
+ \frac{(C/2-1)(1+g\mathsf H)+\beta(1+\mathsf H)}x\ \ge\ (C/2-1)(1-.145)\frac{\lambda-\mathsf H}{2x},
+\]
+by monotonicity of \(g\) and \(g(0)\le.145\).
+If \(L_K\) bounds \(|K/x|\) and \(B_K=.420L_K/(1-zxL_K)\), the whole expression is at least
+\[
+ \bigl[(C/2-1)(1-.145)/2+xB_K\bigr]\frac{\lambda-\mathsf H}x-B_K+\frac{.420}{1+zx}-C\Bigl(\frac1{12}+\frac{s_{\max}\mathsf H_*^2}6\Bigr).
+\]
+Substituting an upper bound for \(B_K\) is safe, because its combined coefficient is \(-(1-\lambda+\mathsf H)<0\).
+On the right \(L_K\le u(1-v_1/2+v_1^2/3)\) with \(v_1=g_{\min}xu\), and on the left \(L_K\le u(1+v_1/2+v_1^2/3+v_1^3/(4(1-v_1)))\) with \(v_1=.145|x|u\), by integrating the slope formula.
+The gap \((\lambda-\mathsf H)/x\) increases with \(b\), and the script uses its lower bound at \(b=g_{\min}\), rounding \(\lambda\) down in the numerator and maximizing the denominator.
+If the bracketed coefficient is negative, the cell is on the left and the upper gap \((1+.145)u/(1+.145xu)\) is used.
+The script checks the inequality on intervals of length \(.001\), using monotonicity of \(u\) and the removable value at the center.
+Finally \(\mathsf P\) is positive and convex, with \((C/2-1)(1+\lambda_{\min}g_{\min})/2\le|\beta|\le(C/2-1)1.145/(1+\lambda_{\min})\).
+Adding the perturbation \(p_*|x|\) times the slope bound gives the endpoint costs, and the lower bounds for \(\mathsf A\) follow from the one-sided nonlinearity bounds.
+
+\subsection{The two scalar rows and the cost of an input column}\label{su:unitrows}
+
+Set \(I_1=2m(1-q)/(\mathsf Tq)\), \(J_1=1+2m_1/(\mathsf Th)\) and \(l=D-\tau\).
+At \(t=0\), \eqref{eq:unitorbit} and its derivative give
+\[
+\begin{gathered}
+ \mathcal F_1(V)+\kappa(1/h-2)=0,\qquad\mathcal F_2(V)+\kappa(J_1-1)=0,\\
+ \mathcal F_1(V)=V(\mathsf T)+(1/q-1)V(0)-V(D)/h,\\
+ \mathcal F_2(V)=V'(\mathsf T)+V'(D)+I_1V(0)-J_1V(D),
+\end{gathered}
+\]
+using \(R(0)=0\), \(R(\mathsf T)=1/h\), \(R'(0)=1\) and \(R'(\mathsf T)=J_1\).
+For \(\eta=0\), Taylor integration centered at \(\tau\) writes \(V\) as \(P_0(t-\tau)^2/2-\nu\kappa(t-\tau)\), with \(P_0=V''(\tau)\), plus the integral against \(V'''(\sigma)\,d\sigma\) of
+\[
+ \psi_\sigma(t)=\begin{cases}-(\sigma-t)_+^2/2,&\sigma<\tau,\\(t-\sigma)_+^2/2,&\sigma>\tau.\end{cases}
+\]
+The matrix of the two rows on \((P_0,\kappa)\) is \(\bigl(\begin{smallmatrix}a&b\\c_0&e\end{smallmatrix}\bigr)\), with
+\[
+\begin{aligned}
+ a&=\mathsf T(\mathsf T/2-\tau)+\tau^2/(2q)-l^2/(2h), & b&=1/h-2+\nu(-\mathsf T+\tau/q+l/h),\\
+ c_0&=\mathsf T+D-2\tau+I_1\tau^2/2-J_1l^2/2, & e&=J_1-1+\nu(-2+I_1\tau+J_1l).
+\end{aligned}
+\]
+All entries and \(\Delta_0=bc_0-ae\) are checked positive.
+For the row pair \((X_1,Y_1)=(\mathcal F_1\psi_\sigma,\mathcal F_2\psi_\sigma)\) the solution per unit input is \(P_0=(eX_1-bY_1)/\Delta_0\) and \(\kappa=(aY_1-c_0X_1)/\Delta_0\).
+The joint response is needed, since the scale cost can be largest away from the largest curvature cost.
+
+On each input column \(V''\) is a constant \(\mathsf c\) below \(\sigma\) and \(\mathsf c+1\) above it.
+For \(\sigma<\tau\) the row pair is \(-(1/q-1,I_1)\sigma^2/2\), and \(\mathsf c=P_0-1\).
+So the response interpolates between \((-1,0)\) and the left limit of \((\mathsf c,\kappa)\) at \(\tau\), which is also the right limit, since the two kernels differ by a centered quadratic.
+For \(\sigma>\tau\) use \(\mathsf c=P_0\).
+On \([\tau,D]\) and \([D,\mathsf T]\) the row pairs are quadratic in \(\sigma\).
+In the Bernstein basis on each rescaled interval the endpoint responses use the common limit at \(\tau\), the pair \(((\mathsf T-D)^2/2,\mathsf T-D)\) at \(D\) and zero at \(\mathsf T\), and the middle pairs are \(((\mathsf T-\tau)(\mathsf T-D)/2,\mathsf T-\tau)\) and \((0,(\mathsf T-D)/2)\).
+One midpoint subdivision gives five controls with nonnegative weights summing to one, and the script interpolates intervals for the curvature and upper bounds for the absolute scale.
+
+For each control put \(b_*=|\mathsf c|\), \(a_*=|\mathsf c+1|\) and \(M_*=\max(a_*,b_*)\), using upper bounds.
+The curvature bounds \(W_L,W_R\) on the two arms and the leading term of \eqref{eq:Leta} per unit input are \((M_*,a_*,q)\) for \(0<\sigma<\tau\), \((b_*,M_*,h)\) for \(\tau<\sigma<D\), and \((b_*,b_*,0)\) for \(D<\sigma<\mathsf T\).
+For the leading term change variables on the tiles, which leaves one absolute slope.
+Finally \(V'''=L_0w-\kappa L_0R\) and, for the slope term, the curvature contribution to \(\int_0^{\mathsf T}|V'|\) is at most \(W_L\tau^2/2\) below \(\tau\).
+Above \(\tau\) integrate \((\mathsf T-t)|V''(t)|\), using \(a_*(\mathsf T-\tau)^2/2\) in the first zone, \(M_*(\mathsf T-\tau)^2/2\) in the last, and \(a_*(\mathsf T-\tau)^2/2+(b_*-a_*)_+(D-\tau)(\mathsf T-\tau)\) in the middle.
+These bounds hold for each control with the jump at the actual \(\sigma\), since the integrated coefficient of each step height is nonnegative.
+Let \(\mathcal B\) be the sum of the two curvature contributions.
+The cost of a control is at most
+\begin{equation}\label{eq:unitcost}
+ \text{leading}+\sum_{j=L,R}W_jF_j\,2\int a_jS_{+,j}+\nu^2\mathcal B+|\kappa|\Bigl(\int_0^{\mathsf T}|L_0R|+\mathsf T\nu^3+2\nu\sum_{j=L,R}K_j\int S_{+,j}\Bigr),
+\end{equation}
+where \(F_j\) and \(K_j\) are the bounds of Section~\ref{su:unitdistortion} for \(F(\mathsf A)\) and \(|1-\mathsf A|\), and the integrals over the arms use \eqref{eq:Splus} and \eqref{eq:aSplus}.
+The maximum over the controls bounds every input column.
+Integration against \(|V'''(\sigma)|\,d\sigma\) bounds the whole output in \(L^1[0,\mathsf T]\).
+The leading term uses change of variables on the density itself, so no point evaluation on \(L^1\) is used.
+
+\subsection{The certificate from order four}\label{su:unitcert}
+
+The script covers \([4,\infty)\) by \(22\) closed bands of orders with common endpoints, the last being \([100,\infty)\), represented by \(0\le\nu\le1/100\).
+In each band the root box uses Section~\ref{su:unitstart}, \(0\le m,m_1'\le\omega_*\), \(0\le v_0\le\omega_*^2/4\) and the full interval of \(\nu\).
+A box with no data satisfying the necessary relations of Section~\ref{su:unitpick} is discarded.
+A box whose cost test fails is subdivided at the integer midpoint of its widest interval, relative to fixed tolerances, keeping the common endpoint in both children.
+The split variables are \(\mathsf T\), \(m\), \(v_0\) and \(m_1'\), with \(\nu\) added below order \(8\).
+Every remaining box must pass the shape and inverse tests and the strict bound \eqref{eq:unitcost}\(\le9999/10000\).
+All endpoints are integers in units of \(10^{-10}\), with products and quotients rounded outward.
+The exponential on \([0,4]\) uses degree \(34\) with remainder below \(\eul^44^{35}/35!<10^{-10}\).
+The logarithm is reduced to \([1,2]\) by reciprocals and powers of two, and the odd series in \((x-1)/(x+1)\) is summed through degree \(23\), with remainder below \(2/(3^{25}\cdot25(1-1/9))<10^{-10}\).
+The script visits \(348872\) boxes and accepts \(40406\), with \(36095\) one-dimensional distortion cells.
+The largest cost is \(.9998933706\), in the band \([4,5]\).
+The smallest determinant lower bound exceeds \(8.23\).
+
+\subsection{The shifted Green function from order two to four}\label{su:unitgreen}
+
+Let \(2\le d\le4\) and \(\eta=\nu\).
+Put
+\[
+ \mathcal P_\nu(x)=\frac{\cosh(\nu x)-1}{\nu^2},\qquad\mathcal Q_\nu(x)=\frac{\sinh(\nu x)}\nu,\qquad\mathcal C_\nu(x)=\cosh(\nu x),
+\]
+and write \(X_1=\mathsf T-\tau\), \(l=D-\tau\), \(R_0=1/q-1\).
+The input is \(z=L_\nu V\).
+The homogeneous part of \(V\) is \(P_0\mathcal P_\nu(t-\tau)-\nu\kappa\mathcal Q_\nu(t-\tau)\), by the jets at \(\tau\), and the particular part is the oriented integral from \(\tau\) to \(t\) of \(\mathcal P_\nu(t-\sigma)z(\sigma)\,d\sigma\).
+In the rows of Section~\ref{su:unitrows} the matrix now has entries
+\[
+\begin{aligned}
+ a&=\mathcal P_\nu(X_1)+R_0\mathcal P_\nu(\tau)-\mathcal P_\nu(l)/h,\\
+ b&=1/h-2+\nu[-\mathcal Q_\nu(X_1)+R_0\mathcal Q_\nu(\tau)+\mathcal Q_\nu(l)/h],\\
+ c_0&=\mathcal Q_\nu(X_1)+\mathcal Q_\nu(l)+I_1\mathcal P_\nu(\tau)-J_1\mathcal P_\nu(l),\\
+ e&=J_1-1+\nu[-\mathcal C_\nu(X_1)-\mathcal C_\nu(l)+I_1\mathcal Q_\nu(\tau)+J_1\mathcal Q_\nu(l)].
+\end{aligned}
+\]
+The script checks \(a,b,c_0,bc_0-ae>0\), allowing either sign of \(e\).
+Apply the same inverse to the following row pairs, taking absolute values of both outputs.
+Below \(\tau\) the pair is \(-(R_0,I_1)\mathcal P_\nu(\sigma)\), largest at \(\tau\).
+Between \(\tau\) and \(D\) it is
+\[
+ \bigl(\mathcal P_\nu(\mathsf T-\sigma)-\mathcal P_\nu(D-\sigma)/h,\ \mathcal Q_\nu(\mathsf T-\sigma)+\mathcal Q_\nu(D-\sigma)-J_1\mathcal P_\nu(D-\sigma)\bigr),
+\]
+and between \(D\) and \(\mathsf T\) it is \((\mathcal P_\nu(\mathsf T-\sigma),\mathcal Q_\nu(\mathsf T-\sigma))\).
+
+On either of the last two intervals \([u_1,v_1]\) interpolate \(\eul^{\nu\sigma}\) affinely in a parameter \(s\in[0,1]\).
+Each pair times \(\eul^{\nu\sigma}\) is quadratic in \(s\).
+Dividing its three Bernstein controls by those of the denominator, \(\eul^{\nu u_1}\), \((\eul^{\nu u_1}+\eul^{\nu v_1})/2\) and \(\eul^{\nu v_1}\), writes the pair as a convex combination of the endpoint pairs and one middle pair.
+For a term with endpoint distances \(x_1=t-u_1\) and \(y_1=t-v_1\) the middle controls of \(\mathcal P_\nu\) and \(\mathcal Q_\nu\) are
+\[
+ \frac{2\mathcal Q_\nu(x_1/2)\mathcal Q_\nu(y_1/2)}{\mathcal C_\nu((x_1-y_1)/2)}\qquad\text{and}\qquad\frac{\mathcal Q_\nu((x_1+y_1)/2)}{\mathcal C_\nu((x_1-y_1)/2)},
+\]
+by expanding the exponentials.
+The middle weight is at most \(\mathcal C_\nu((v_1-u_1)/2)/(1+\mathcal C_\nu((v_1-u_1)/2))\), by the inequality of arithmetic and geometric means on the endpoint terms.
+On the last interval the final pair is zero, so the script uses the cost at \(D\) plus this weight bound times the positive excess of the middle cost.
+On the preceding interval it uses the maximum of all three.
+The two one-sided controls at \(\tau\) are kept separate.
+
+\emph{Column cost.}
+Substitute \(V'''=z+\nu^2V'\) in \eqref{eq:Leta}.
+This replaces the self weight by \((1-\nu^2)p_j^2\), still nonnegative, and leaves \(\mathsf A\) unchanged on every later term.
+Write \(M_j=S_{+,j}-\nu^2p_j^2/2\) for half the new total weight.
+With bounds \(p\) and \(k_1\) for \(|P_0|\) and \(|\kappa|\) on a column, put
+\[
+ W_j=\mathcal C_\nu(a_j(0))(p+\chi_j)+\nu^3\mathcal Q_\nu(a_j(0))k_1,
+\]
+where \(\chi_j=1\) exactly when the input lies on the side of the center of that arm and within its span, since the particular part contributes at most one translated hyperbolic cosine there.
+The complete cost is at most
+\[
+ \text{leading}+\sum_j2W_jF_j\int a_jM_j+k_1\Bigl(\int_0^{\mathsf T}|L_\nu R|+2\nu\sum_jK_j\int M_j\Bigr),
+\]
+with leading term \(q\), \(h\), \(0\) in the three zones.
+This follows from the triangle inequality for \(z=L_\nu w-\kappa L_\nu R\) after the same substitution on the tiles.
+There is no separate integral of the slope.
+
+\emph{Bounds for this range.}
+In Section~\ref{su:unitdistortion} take \(g_{\min}=0\) by concavity and \(g_{\max}=2m/\mathsf T+\nu^2D/2<1\).
+The largest slope is \(\mathsf H_*=h/q\), since \(\mathsf H\) decreases, and the script checks \(\nu\mathsf H_*<1\).
+In the paired estimate use \(U_K=\max(1+g_{\max}\lambda,1/(1-\lambda^2))\), dropping the two nonpositive terms of the numerator.
+The intervals for \(\mathsf A\) can then be enlarged to \(\tau[-1-\mathsf H_*(g_{\max}+p_*),\mathsf H_*(U_K+p_*)]\) and \(l[-p_*,U_K+p_*]\).
+Take the smaller of the bounds of Section~\ref{su:unitintegral} and the following direct ones.
+With \(s_+=s+\nu^2/2\) and \(B_*=6v_0/\mathsf T^2\), Schwarzian composition for \(f\circ b_0=X\) and \(b_1=-\log X(t+\mathsf T)\) gives
+\[
+ M_0=s_+(t)-s_+(b_0)p_0^2,\qquad M_1=s_+(t+\mathsf T)+(1-\nu^2)p_1^2/2
+\]
+on the two half-line arms.
+By Section~\ref{su:unitpick}, \(s_+(t)\le B_*\operatorname{sech}^4(\nu t/2)\), even beyond \(\mathsf T\).
+So, with \(b_\nu=\tanh(\nu\mathsf T/2)\),
+\[
+ \int M_0\le\frac{4B_*}{3\nu},\qquad\int M_1\le\frac{2B_*(2-3b_\nu+b_\nu^3)}{3\nu}+\frac{(1-\nu^2)hl}2 ,
+\]
+and multiplying by the initial distance bounds the weighted integrals.
+For the scale take the smaller of the bound of Section~\ref{su:unitscale} and \(12v_0(a_1+ma_1^2)/\mathsf T\).
+Indeed \(\bar m\le m/(1+mw)\), by the decreasing derivative weights and Jensen's inequality for \(u/(1+wu)\).
+The negative part of the bracket is then at most \(12\bar v(1+2mw)\), its positive part is at most \(12\bar v[2w(1+mw)/(a_1+w)-1]_+\), which is no larger, and we integrate in \(w\) with \(w_*'\le1\).
+
+\emph{Arithmetic.}
+The script covers the box of Section~\ref{su:unitcert} with \(\nu\in[1/4,1/2]\), support bound \(2.165\) and variance bound \(1.172\).
+The hyperbolic functions at nonnegative distances increase with both the distance and \(\nu\), by their series.
+All inverse pairs used, after removing a common sign, have nonnegative coordinates, which the script checks for the subtracted endpoint, and the sign of \(e\) is accounted for in products and in the determinant.
+The mixed controls use outward half distances.
+Failed sign or cost tests subdivide, and a box is discarded only if it violates the necessary equations of Section~\ref{su:unitpick}.
+The script visits \(118405\) boxes and accepts \(21090\).
+The largest cost is \(.9998706865\), and the determinant lower bound exceeds \(.8739\).
+
+\subsection{The tests of the script}\label{su:unitscript}
+
+This subsection lists every test that \texttt{wholeline.py} applies, in the notation of Sections~\ref{su:unitstart}--\ref{su:unitgreen}, with the name of the function that applies it.
+A quantity \(x\) carried as an interval is written \([\underline x,\overline x]\).
+Every formula below is evaluated as an interval enclosure with the outward rounding of Section~\ref{su:unitcert}.
+The helpers \texttt{dn} and \texttt{up} round a product down and up, and \texttt{div} and \texttt{ceil} round a quotient down and up.
+The function \texttt{expbox} encloses \(\eul^x\) for \(0\le x\le4\), and \texttt{logbox} encloses \(\log x\).
+For \(\beta=b/2\), the function \texttt{hyper}\((b)\) encloses \(\tanh\beta/\beta\), \((\beta/\sinh\beta)^2\), \(\operatorname{sech}^2\beta\) and \(\tanh\beta\).
+The first three pairs are returned lower endpoint first, whereas the pair for \(\tanh\beta\) is returned upper endpoint first.
+At \(b=0\) the four intervals are the singletons \(1,1,1,0\).
+A test is one comparison of two integers, strict or not as written.
+
+\emph{Band constants.}
+Each row of the list \texttt{bands} describes one band \([d_0,d_1]\) of orders, with \(d_1=0\) standing for \(\infty\).
+After \(d_0\) and \(d_1\) it gives, in units of \(10^{-3}\), the constants
+\(\lambda_{\min}\), \(\mathsf T_1\), \(\mathsf T_2\), \(\mathsf v_{\max}\), \(\tau_1\), \(\tau_2\), \(D_1\), \(h_2\), \(\ell_b\), \(F_L\), \(K_L\), \(F_R\), \(K_R\), \(\omega_b\), \(\mathsf v_b\), \(C\), \(z\) and \(g_{\min}\), and then \(s_{\max}\) in units of \(10^{-4}\).
+The entries \(F_L,K_L,F_R,K_R,C,z\) are used only from order \(30\), and they are zero below.
+The main program fixes \(g_{\max}\), \(g_L\) and \(p_*\) by the order.
+From order \(30\) these are \(.192\), \(.145\) and \(p_*=.009,.011,.013,.015\) from orders \(100,60,40,30\).
+Below order \(30\) the triples \((g_{\max},g_L,p_*)\) are \((.192,.145,.022)\) on \([20,30]\), \((.205,.155,.029)\) on \([16,20]\), \((.230,.176,.036)\) on \([12,16]\), \((.255,.208,.050)\) on \([8,12]\) and \((.370,.290,.085)\) on \([4,8]\).
+
+\emph{Boxes and subdivision (\texttt{search}).}
+A box is a product of intervals for \(\mathsf T\), \(m\), \(\mathsf v\), \(m_1'\) and \(\nu\), named \texttt{t,T}, \texttt{m,M}, \texttt{v,V}, \texttt{k,K} and \texttt{nu,eps} in the script.
+The root box of a band is \(\mathsf T\in[2.197,7.476]\), \(m,m_1'\in[0,\omega_b]\), \(\mathsf v\in[0,\mathsf v_b]\) and \(\nu\in[1/d_1,1/d_0]\), with \(\underline\nu=0\) on \([100,\infty)\).
+On \([2,4]\) it uses \(\omega_b=2.165\) and \(\mathsf v_b=1.172\).
+The search takes boxes from a stack and passes each to \texttt{bounds}.
+If \texttt{bounds} returns nothing, the box is discarded.
+Otherwise its row goes to \texttt{short} on \([2,4]\) and to \texttt{verify} on the bands.
+The box is accepted if a cost is returned and it is strictly below \(9999/10000\).
+Otherwise the box is split.
+The split coordinate is the one of largest width relative to the tolerances \(.023\), \(.005\), \(.007\), \(.095\) and \(.003\) for \(\mathsf T\), \(m\), \(\mathsf v\), \(m_1'\) and \(\nu\), and \(\nu\) is a candidate only below order \(8\).
+The children are \([\underline x,c]\) and \([c,\overline x]\), with \(c\) the integer midpoint.
+If the chosen integer width is less than the floor of its integer tolerance divided by eight, the script prints \texttt{Unresolved} and stops with an error.
+Otherwise the search asserts at the end of each band that at least one box was accepted.
+No such stop occurs.
+
+\emph{Necessary relations (\texttt{bounds}).}
+Every rejection in this function means that no datum in the box satisfies a relation of Section~\ref{su:unitpick}.
+Put \(\omega_0=\nu\mathsf T\), \(\overline\omega_*=1+\overline\omega_0^2/12\) and \(q=\eul^{-\mathsf T/2}\).
+\begin{enumerate}
+\item[(R1)] Reject if \(\underline m>\overline\omega_*\), \(\underline{\mathsf v}>\overline m(\overline\omega_*-\underline m)\), \(\overline{m_1'}\,\overline m<\underline{\mathsf v}\), \(\underline{m_1'}>\overline\omega_*\) or \((\overline\omega_*-\underline{m_1'})(\overline\omega_*-\underline m)<\underline{\mathsf v}\).
+Then replace \(\overline{m_1'}\) by \(\min(\overline{m_1'},\overline\omega_*)\).
+\item[(R2)] The inner function \texttt{jet} encloses \(D^\Phi_x\), \(Q^\Phi_x\), \(m_x\) and \(v_x\) for \(x\) in a subinterval of \([0,1]\).
+The script first clips the upper argument to \(1\) and asserts \(0\le\underline x\le\overline x\).
+It encloses \(w=w_*(x)\) by the factor \(\tanh\beta/\beta\), and each \(\mathsf e_j\) between \((1+wm_1')^{-j}\) and \(1-(m_1'/\omega_*)(1-(1+\omega_*w)^{-j})\).
+It evaluates the four formulas of Section~\ref{su:unitpick}, using also \(D_w\ge1\), \(-N_{F_*}/2\ge0\), \(S_{F_*}/6\ge\mathsf v\mathsf e_4/Q_w^2\) and \(S_{F_*}/6\le\mathsf v\).
+It then multiplies by the four factors of Section~\ref{su:unitpick}.
+\item[(R3)] With \texttt{jet} at \(x=1\), enclose \(h=Q^\Phi_1/(\mathsf TD^\Phi_1)\) and \(C_0\).
+Reject if \(\underline{v_1}+(\underline{C_0}+\underline{\mathsf v})\underline q^2+\underline{C_0}\,\underline h^2>\overline{\mathsf v}\) or \(\overline{v_1}+(\overline{C_0}+\overline{\mathsf v})\overline q^2+(\overline{C_0}+\overline{\mathsf v})\overline h^2<\underline{\mathsf v}\).
+This is the variance identity with \(0\le v_z\le\mathsf v\).
+\item[(R4)] Start with \(\tau\in[.140,1]\), or \(\tau\in[.320,1]\) from order four.
+Five times, intersect with \(\lambda Q^\Phi_\theta/D^\Phi_\theta\), where \(\lambda=\eul^{-\omega_0/2}\) and \(\theta\in[\underline\tau/\overline{\mathsf T},\overline\tau/\underline{\mathsf T}]\).
+\item[(R5)] Enclose \(M_0=\tau\eul^\tau/D^\Phi_\theta\) and \(D=\mathsf T/2+\log(M_0D^\Phi_1/\mathsf T)\), and intersect \(D\) with \([\underline\tau,3.75]\).
+Reject if \(\underline D>\overline{\mathsf T}/2\).
+\item[(R6)] Four times, with \texttt{jet} at \(D/\mathsf T\): intersect \(M_0\) with \(D/D^\Phi_z\) and \(q\mathsf T\eul^D/D^\Phi_1\), and \(h\) with \(qDD^\Phi_z/Q^\Phi_z\).
+Intersect \(m_1\) with \(m(1-q)+q\mathsf T/2-h(\mathsf T-2m_z)/2\), and then \(m\) with the same equation solved for \(m\).
+Update the lower endpoint only when \(\underline{\mathsf T}\ge2\overline{m_z}\), and the upper endpoint only when \(\overline{\mathsf T}\ge2\underline{m_z}\).
+The variance tests use the original box endpoints of \(\mathsf v\) and the newly enclosed \(v_z\).
+Repeat the test (R3) with \(v_z\in[\underline{v_z},\overline{v_z}]\) from \texttt{jet}.
+Intersect \(D\) with \(M_0D^\Phi_z\) and \(hQ^\Phi_z/(qD^\Phi_z)\), and reject if \(\underline D>\overline{\mathsf T}/2\).
+\item[(R7)] Twice, invert \(\tau\eul^\tau=M_0D^\Phi_\theta\) by the mean value theorem at the midpoint of the \(\tau\) interval, with derivative between \((1+\underline\tau)\eul^{\underline\tau}\) and \((1+\overline\tau)\eul^{\overline\tau}\).
+\item[(R8)] Record \(\gamma(\tau)\le2\overline{m_\theta}/\underline{\mathsf T}\).
+For \(v_1-\omega_0^2/12\), take the smaller of the upper bound for \(v_1\) from \texttt{jet} and the upper bound from the last variance test, then subtract the lower bound for \(\omega_0^2/12\).
+Replace \(\overline\nu\) by \(\min(\overline\nu,-2\log(\underline\tau\,\underline{D^\Phi_\theta}/\overline{Q^\Phi_\theta})/\underline{\mathsf T})\), from \(\nu=-2\log\lambda/\mathsf T\), and reject if \(\overline\nu<\underline\nu\).
+\end{enumerate}
+Each step also rejects when an intersection is empty.
+The row passed on holds intervals for \(\mathsf T,m,\mathsf v,\tau,D,m_1,h,m_z,q,\nu\), the bound \(\overline\omega_*\) and the two recorded upper bounds.
+
+\emph{Cost from order four (\texttt{verify}).}
+A failed test returns nothing, and the box is split.
+\begin{enumerate}
+\item[(C1)] Fail unless \(\mathsf T\in[\mathsf T_1,\mathsf T_2]\), \(m\in[.320,.610]\), \(\mathsf v\in[.030,\mathsf v_{\max}]\), \(\tau\in[\tau_1,\tau_2]\), \(D\in[D_1,2.730]\), \(h\in[.100,h_2]\), \(m_1\in[.185,.620]\), \(m_z\in[.300,.620]\) and \(\overline D-\underline\tau\le\ell_b\).
+These are the hypotheses under which \texttt{paired} or \texttt{distortion} proves the bounds of Section~\ref{su:unitdistortion} for the band.
+\item[(C2)] Put \(\mathcal E=0\) if \(2\underline{m_z}\ge\overline{\mathsf T}\,\overline\nu\), and \(\mathcal E=\overline\nu^2\overline D/2\) otherwise.
+Fail unless \(2\underline{m_z}/\overline{\mathsf T}-\mathcal E\ge g_{\min}\) and \(2\overline m/\underline{\mathsf T}+\mathcal E\le g_{\max}\).
+Fail unless the recorded bound for \(\gamma(\tau)\), plus \(\overline\nu^2(\overline D-\underline\tau)/2\) when \(\mathcal E\ne0\), is at most \(g_L\).
+\item[(C3)] Put \(B_*=6\overline{\mathsf v}/\underline{\mathsf T}^2\).
+From order \(30\), fail if \(B_*>s_{\max}\).
+In every band, fail unless \((4\overline\omega_*+\overline\omega_0^2)B_*/(\underline{\mathsf T}(1-\overline\nu^2+2B_*))\le p_*\).
+\item[(C4)] Enclose \(I_1\) and \(J_1-1=2m_1/(\mathsf Th)\), and fail if \(\overline{I_1}>5\) or \(\overline{J_1}-1>3\).
+Enclose \(a\), \(b\), \(c_0\) and \(e\) of Section~\ref{su:unitrows}.
+In \(b\), fail if the lower bound of \(-\mathsf T+\tau/q+l/h\) is negative, and multiply it by \(\underline\nu\) and \(\overline\nu\).
+In \(e\), multiply the bracket \(-2+I_1\tau+J_1l\) by \(\underline\nu\) or \(\overline\nu\) according to its sign.
+Fail unless \(\underline a\), \(\underline b\), \(\underline{c_0}\), \(\underline e\) and \(\underline{\Delta_0}=\underline b\,\underline{c_0}-\overline a\,\overline e\) are positive.
+Put \(\overline{\Delta_0}=\overline b\,\overline{c_0}-\underline a\,\underline e\).
+\item[(C5)] For a row pair \((X_1,Y_1)\) given by intervals, \(P_0\) lies between \(\underline e\,\underline{X_1}-\overline b\,\overline{Y_1}\) and \(\overline e\,\overline{X_1}-\underline b\,\underline{Y_1}\), each divided by \(\underline{\Delta_0}\) or \(\overline{\Delta_0}\) according to its sign.
+Also \(|\kappa|\le\max(0,\overline{c_0}\,\overline{X_1}-\underline a\,\underline{Y_1},\overline a\,\overline{Y_1}-\underline{c_0}\,\underline{X_1})/\underline{\Delta_0}\).
+The controls are those of Section~\ref{su:unitrows}.
+On \((0,\tau)\) they are \((\mathsf c,\kappa)=(-1,0)\) and the limit at \(\tau\), obtained from the pair \((R_0\tau^2/2,I_1\tau^2/2)\) with \(\mathsf c=-P_0-1\).
+On \((\tau,D)\) they are the limit at \(\tau\), the response to \(((\mathsf T-\tau)(\mathsf T-D)/2,\mathsf T-\tau)\) and the response to \(((\mathsf T-D)^2/2,\mathsf T-D)\).
+On \((D,\mathsf T)\) they are the last of these, the response to \((0,(\mathsf T-D)/2)\) and zero.
+The function \texttt{split} replaces each triple \(A,B,C\) by \(A\), \((A+B)/2\), \((A+2B+C)/4\), \((B+C)/2\), \(C\).
+\item[(C6)] For each of the twelve controls, take \(a_*,b_*,M_*\) and \((W_L,W_R,\text{leading})\) as in Section~\ref{su:unitrows}, with leading terms \(\overline q\), \(\overline h\) and \(0\).
+The inner function \texttt{arm} gives
+\[
+\begin{aligned}
+ \mathcal L_L&=F_L\bigl[2(2\overline m(1-\underline q)\overline\tau/\underline{\mathsf T}-2\underline q)+2.137\,\overline\nu\,\overline\tau\bigr],\\
+ \mathcal L_R&=F_R\bigl[2((2\overline{m_1}/\underline{\mathsf T}+\overline h)\overline l-2\underline h)+2.137\,\overline\nu\,\overline l\bigr],\\
+ \mathcal K_L&=2K_L\overline\nu\bigl[2\overline m(1-\underline q)/\underline{\mathsf T}-(\zeta_L-\overline\nu)_+^2/(2\zeta_L)\bigr],\qquad\zeta_L=\underline q/\overline\tau,\\
+ \mathcal K_R&=2K_R\overline\nu\bigl[2\overline{m_1}/\underline{\mathsf T}+\overline h-(\zeta_R-\overline\nu)_+^2/(2\zeta_R)\bigr],\qquad\zeta_R=\underline h/\overline l,
+\end{aligned}
+\]
+with \(\overline l=\overline D-\underline\tau\).
+These are \eqref{eq:Splus} and \eqref{eq:aSplus} with the arm data of Section~\ref{su:unitpick}.
+The scale factor \(\mathcal K_c\) is the upper bound for the first fraction in the signed integral of Section~\ref{su:unitscale}, plus \((\overline{\mathsf v}/\underline{\mathsf T})\sum_{i=0}^{11}\pi_i\), plus \(\mathcal K_L+\mathcal K_R+\overline\nu^2/\underline h+\overline{\mathsf T}\,\overline\nu^3\).
+Here \(\pi_i\) is the upper positive part of \(4u(1+\overline mu)(1/(1+u)-r_1)-2\) on \([i/12,(i+1)/12]\), and \(r_1=\underline{a_1}\max(0,\underline{m_1}-\overline\omega_0\tanh(\overline\omega_0/2)/2)\).
+Replace \(\mathcal L_L\), \(\mathcal L_R\) and \(\mathcal K_c\) by their positive parts.
+The cost of a control is
+\[
+ \text{leading}+W_L\mathcal L_L+W_R\mathcal L_R+|\kappa|\,\mathcal K_c+\overline\nu^2\bigl(W_L\overline\tau^2/2+W'(\overline{\mathsf T}-\underline\tau)^2/2+\chi\,(b_*-a_*)_+\overline l(\overline{\mathsf T}-\underline\tau)\bigr),
+\]
+with \(W'=a_*\) on the first two zones and \(W'=M_*\) on the last, and \(\chi=1\) exactly on \((\tau,D)\).
+This is \eqref{eq:unitcost}, and \texttt{verify} returns the largest of the twelve costs.
+\end{enumerate}
+
+\emph{Cost on \([2,4]\) (\texttt{short}).}
+\begin{enumerate}
+\item[(G1)] Fail if \(\underline D\le\overline\tau\), \(\underline{\mathsf T}\le\overline D\) or \(\underline h\le0\).
+Put \(\overline\lambda=\eul^{-\underline\nu\,\underline{\mathsf T}/2}\) and \(\mathsf H_*=\overline h/\underline q\), and fail if \(\overline\nu\mathsf H_*\ge1\) or \(\overline\lambda\ge1\).
+Put \(g_{\max}=2\overline m/\underline{\mathsf T}+\overline\nu^2\overline D/2\), and fail if \(g_{\max}\ge1\).
+Put \(U_K=\max(1+g_{\max}\overline\lambda,1/(1-\overline\lambda^2))\), and let \(p_*\) be the left side of the last test of (C3).
+For \(\mathsf A\in[-\alpha,\beta]\) put \(F=\max(1+\alpha/2,\beta/2-1+1/\beta)\) if \(\beta>1\) and \(F=1+\alpha/2\) otherwise, and \(K=\max(1+\alpha,\beta-1)\).
+Use \(\alpha=\overline\tau(1+\mathsf H_*(g_{\max}+p_*))\) and \(\beta=\overline\tau\mathsf H_*(U_K+p_*)\) on the left, and \(\alpha=\overline lp_*\) and \(\beta=\overline l(U_K+p_*)\) on the right.
+\item[(G2)] The inner function \texttt{hyp} encloses \(\mathcal P_\nu\), \(\mathcal Q_\nu\) and \(\mathcal C_\nu\) on a distance interval, with \(\underline\nu\) in the lower and \(\overline\nu\) in the upper bound.
+Enclose \(a\) and \(c_0\) of Section~\ref{su:unitgreen}.
+Enclose \(b\) by the smaller and the larger of its two values with \(\underline\nu\) and \(\overline\nu\) as the factor of the bracket.
+Enclose \(e\) by choosing that factor according to the sign of the bracket.
+Fail unless \(\underline a\), \(\underline b\), \(\underline{c_0}\) and \(\underline{\Delta_0}=\underline b\,\underline{c_0}-\max(\overline a\,\overline e,\underline a\,\overline e)\) are positive.
+\item[(G3)] For a row pair, \(|P_0|\) is at most the larger of the upper bounds of \(eX_1-bY_1\) and \(bY_1-eX_1\), divided by \(\underline{\Delta_0}\), and \(|\kappa|\) is bounded as in (C5).
+The controls are the response to \((R_0\mathcal P_\nu(\tau),I_1\mathcal P_\nu(\tau))\) at \(\tau^-\) and the response to the pair of Section~\ref{su:unitgreen} at \(\tau^+\).
+The script fails if the lower bound of either coordinate of the second pair is negative.
+On \((\tau,D)\) the middle control has the middle controls of \(\mathcal P_\nu(\mathsf T-\sigma)\) and of \(\mathcal Q_\nu(\mathsf T-\sigma)+\mathcal Q_\nu(D-\sigma)\) as coordinates, the middle control of \(\mathcal P_\nu(D-\sigma)\) being zero.
+At \(D\) the pair is \((\mathcal P_\nu(\mathsf T-D),\mathcal Q_\nu(\mathsf T-D))\).
+On \((D,\mathsf T)\) the middle control has the middle controls of \(\mathcal P_\nu(\mathsf T-\sigma)\) and \(\mathcal Q_\nu(\mathsf T-\sigma)\) as coordinates.
+The inner function \texttt{middle} evaluates the middle controls of Section~\ref{su:unitgreen}.
+The script fails if \(\underline{\mathsf T}-\overline\tau<\overline{\mathsf T}-\underline D\).
+\item[(G4)] Compute \(\mathcal L_L,\mathcal L_R,\mathcal K_L,\mathcal K_R\) as in (C6), with the positive part of each bracket of \(\mathcal L_L\) and \(\mathcal L_R\).
+Replace them by the smaller of these and \(2F_L\overline\tau\mu_0\), \(2F_R\overline l\mu_1\), \(2K_L\overline\nu\mu_0\), \(2K_R\overline\nu\mu_1\), where
+\[
+ \mu_0=\frac{4B_*}{3\underline\nu},\qquad\mu_1=\frac{2B_*(2-3\underline{b_\nu}+\underline{b_\nu}^3)}{3\underline\nu}+\frac{(1-\underline\nu^2)\overline h\,\overline l}2,\qquad\underline{b_\nu}=\tanh(\underline\nu\,\underline{\mathsf T}/2).
+\]
+These are the direct bounds of Section~\ref{su:unitgreen}.
+The scale factor \(\mathcal K_c\) is the smaller of two bounds.
+The first is the positive part of the bound of (C6) with \(\overline\nu^2/\underline h\) as the last term and without the term \(\overline{\mathsf T}\,\overline\nu^3\).
+The second is \(\mathcal K_L+\mathcal K_R+12\overline{\mathsf v}\,\overline{a_1}(1+\overline m\,\overline{a_1})/\underline{\mathsf T}\).
+\item[(G5)] For a control with \(|P_0|\le P\) and \(|\kappa|\le K\), put \(W_L=\overline{\mathcal C_\nu(\tau)}(P+\chi_L)+\overline\nu^3\,\overline{\mathcal Q_\nu(\tau)}K\) and \(W_R=\overline{\mathcal C_\nu(l)}(P+\chi_R)+\overline\nu^3\,\overline{\mathcal Q_\nu(l)}K\).
+Here \(\chi_L=1\) exactly on \((0,\tau)\) and \(\chi_R=1\) exactly on \((\tau,D)\).
+The cost is \(\text{leading}+W_L\mathcal L_L+W_R\mathcal L_R+K\mathcal K_c\).
+The zone \((0,\tau)\) carries the control at \(\tau^-\).
+The zone \((\tau,D)\) carries the controls at \(\tau^+\), at the middle and at \(D\).
+The zone \((D,\mathsf T)\) carries the controls at \(D\) and at the middle.
+The last cost \(c_{\mathrm{mid}}\) is replaced by \(c_D+\varpi(c_{\mathrm{mid}}-c_D)_+\), with \(c_D\) the cost at \(D\) in that zone and \(\varpi\) the upper bound of \(\mathcal C_\nu/(1+\mathcal C_\nu)\) at \((\mathsf T-D)/2\).
+The function returns the largest cost.
+\end{enumerate}
+
+\emph{Distortion below order \(30\) (\texttt{paired}).}
+Put \(\overline\lambda=\eul^{-\mathsf T_1/(2d_1)}\) and cover \([0,\ell_b]\) by cells of length \(.001\).
+On a cell \([x_0,x_1]\) put \(\overline{r_2}=\overline\lambda(1-\eul^{-x_1})\) and \(\underline{r_2}=\lambda_{\min}(1-\eul^{-x_0})\).
+Then \(\mathsf H\le\overline\lambda\eul^{-x_0}/(1+g_{\min}\underline{r_2})\), \(\mathsf H\ge\lambda_{\min}\eul^{-x_1}/(1+g_{\max}\overline{r_2})\) and \(|K|\le k=\overline{r_2}(1-g_{\min}\overline{r_2}/2+(g_{\min}\overline{r_2})^2/3)\).
+Also \(\mathsf H(K)\le\overline\lambda\eul^k/(1-g_L(\eul^k-1))\), and \(f_2\le\min(\overline\lambda^2,\overline{\mathsf H}\,\overline{\mathsf H(K)})\).
+The constant \(U_K\) is the maximum of \(1+g_{\max}\overline\lambda\) and, over the cells, of \((1-(1-g_{\max})\underline{\mathsf H}-g_{\min}\overline{f_2})/(1-\overline{f_2})\).
+With \(\mathsf H_*=\overline\lambda\eul^{\tau_2}/(1-g_L\overline\lambda(\eul^{\tau_2}-1))\), the script asserts \(\mathsf H_*<3\) and \(1-(1-g_{\max})\overline\lambda\ge g_{\min}\).
+It forms the intervals \([-\tau_2(1+\mathsf H_*(g_L+p_*)),\tau_2(\mathsf H_*(U_K-g_{\min}+p_*)-1)]\) and \(\ell_b[-p_*,U_K+p_*]\) of Section~\ref{su:unitdistortion}.
+The formulas of (G1) give \(F_L,K_L,F_R,K_R\), rounded up to units of \(10^{-3}\).
+
+\emph{Distortion from order \(30\) (\texttt{distortion}).}
+Cells of length \(.001\) cover \([-\tau_2,\ell_b]\) in the signed distance \(x\) from \(\tau\).
+On each cell the script encloses \(u=(1-\eul^{-x})/x\) by monotonicity, with the value \(1\) at \(x=0\).
+It bounds the gap \((\lambda-\mathsf H)/x\) below at \(b=g_{\min}\) and \(\lambda=\lambda_{\min}\), and \(L_K\) by the series of Section~\ref{su:unitdistortion}.
+It bounds \(\mathsf H_*\) by \(\eul^{|x|}/(1-v_1)\) on the left and by \(1\) on the right, and asserts \(\mathsf H_*\le3.4\).
+With \(B_K=.420L_K/(1-zxL_K)\), it asserts
+\[
+ \bigl[(C/2-1)(1-.145)/2+xB_K\bigr]\frac{\lambda-\mathsf H}x-B_K+\frac{.420}{1+zx}-C\Bigl(\frac1{12}+\frac{s_{\max}\mathsf H_*^2}6\Bigr)>0,
+\]
+with each term replaced by its lower bound on the cell.
+If the bracket can be negative, the script asserts that the cell is on the left and uses the upper gap of Section~\ref{su:unitdistortion}.
+
+\emph{Band checks (\texttt{tables} and \texttt{initial}).}
+The function \texttt{tables} uses exact rationals and \(\overline\omega_0=7.476/d_0\).
+For every band it checks \(\lambda_{\min}\eul^{\overline\omega_0/2}<1\), \(1+\lambda_{\min}>\eul^{.32}\), \(1+\overline\omega_0^2/12<\omega_b\) and \((1+\overline\omega_0^2/12)^2<4\mathsf v_b\).
+So the root box contains every datum, since \(\omega_*\le1+\omega_0^2/12\) and \(\mathsf v\le\omega_*^2/4\).
+From order \(30\) put \(\overline\beta=(C/2-1)(1.145)/(1+\lambda_{\min})\).
+It checks \(C-\overline\beta\ell_b>0\), and for the intervals \([-\alpha,\beta]\) of \(\mathsf A\) given by
+\[
+\begin{aligned}
+ \alpha_L&=\tau_2(1+3.4(.145+p_*)),\qquad \beta_L=C+\overline\beta\tau_2+\frac{.42\tau_2^2}{1-z\tau_2}+3.4p_*\tau_2,\\
+ \alpha_R&=\ell_bp_*,\qquad \beta_R=\max\Bigl(C,C-(C/2-1)(1+\lambda_{\min}g_{\min})\frac{\ell_b}2+\frac{.42\ell_b^2}{1+z\ell_b}\Bigr)+\alpha_R,
+\end{aligned}
+\]
+it checks \(\beta>1\), \(1+\alpha/2\le F\), \(\beta/2-1+1/\beta\le F\), \(1+\alpha\le K\) and \(\beta-1\le K\) on each side.
+On \([2,4]\) it checks \(1+3.738^2/12<2.165\), \((1+3.738^2/12)^2<4\cdot1.172\) and \(1+\eul^{-3.738/2}>\eul^{.14}\).
+The last comparison is made with \(1+1/E_+(3.738/2)>E_+(.14)\), where \(E_+(x)=\sum_{j=0}^{24}x^j/j!+2x^{25}/25!\) for \(0\le x\le2\); the band exponential tests use the same upper bound.
+For the band joins the loop starts with previous endpoint \(0\), checks each \(d_1\) against the previous endpoint, and checks that the last lower endpoint is \(4\).
+The function \texttt{initial} repeats the comparisons of Appendix~\ref{ap:initial}.
+Without an argument the script runs \texttt{initial}, \texttt{tables}, the search on \([2,4]\), and the \(22\) bands in decreasing order, each preceded by \texttt{distortion} or \texttt{paired}.
+
+\subsection{Proof of Proposition~\ref{pr:nounitlog}}\label{su:unitproof}
+
+Suppose the normalized derivative has eigenvalue \(1\) at a solution of order \(d\ge2\).
+Its real or imaginary part is a real eigenvector, so we may take it real.
+By Lemma~\ref{le:tangent} it is a normalized unit tangent at fixed order with varied scale, as in Section~\ref{su:unitorbit}.
+Let \(\eta=\nu\) if \(d\le4\) and \(\eta=0\) if \(d\ge4\), and let \(\mathcal Z=\|L_\eta V\|_{L^1[0,\mathsf T]}\).
+The data of the solution lie in an accepted box of the corresponding search, since only boxes violating necessary relations are discarded.
+Integrating the column bounds of Sections~\ref{su:unitrows}--\ref{su:unitgreen} against the input gives \(\mathcal Z\le.9998933706\,\mathcal Z\).
+So \(L_\eta V=0\).
+Invertibility of the two scalar rows gives \(P_0=\kappa=0\), and the conditions at \(\tau\) give \(V=0\).
+Then \(\rho=-V(0)=0\) and \(w=0\), so \(u\) vanishes on an interval, hence identically by analyticity.
+This is the zero tangent, a contradiction. \qed

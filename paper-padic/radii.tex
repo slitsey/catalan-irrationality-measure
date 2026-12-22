@@ -3,8 +3,12 @@
 Three different power series attach to the problem, and their discs of convergence are different.
 The spatial map \(g(z)=f(z^d)\) of a branch is a series in the spatial variable.
 The free profile is a series in the scale \(a\), with values in a Tate algebra, obtained by solving the renormalization equation with the scale left free.
-For \(d=p=2\) the free scalar \(C/(du)\) is a scalar series in \(a\).
-This section determines all three radii.
+The free scalar \(E=C/(du)\) attached to the free profile is a scalar series in \(a\).
+We call \(p\) \emph{wild} if \(p\mid d\) and \emph{tame} otherwise.
+We determine the spatial and free-profile radii, and the free-scalar radius at every wild prime.
+At tame primes the scalar is integral, and its radius and boundary behavior are investigated below.
+Sections~\ref{su:wildscalar} and~\ref{su:tamescalar} study the arithmetic of the free scalar.
+They are the one place in the paper where the object is a scalar series, rather than a branch, a field or a fixed point.
 
 \subsection{The spatial radius}
 
@@ -86,6 +90,9 @@ Also \(E=-1/(d\,\partial_tf^{\rm fr}(a,1))\), since \(\partial_tf^{\rm fr}(a,1)=
 A branch is a fixed profile whose scale satisfies \(aE=a^d\).
 But the free profile need not converge at the scale of a branch, as the next theorem shows.
 
+The two-parameter germ and the local-prime linear/degree-\(p\) balance occur in \cite[Sections~8--9]{Hyper}.
+Here we determine its exact \(p\)-adic profile radius and construct the fixed branches at the normalized scales.
+
 \begin{theorem}\label{th:free}
 The free profile has radius \(p^{-k}=|d\theta|\) if \(p\mid d\), and radius \(1\) if \(p\nmid d\).
 In both cases it diverges at every point of the boundary circle, in the sense that \(\|F_n\|\rho^n\not\to0\) for the radius \(\rho\).
@@ -129,149 +136,304 @@ For \(p\nmid d\) the free profile converges on the open unit disc in \(a\), and 
 This is consistent with Theorem~\ref{th:class}.
 \end{remark}
 
-\subsection{The quadratic dyadic scalar}
+\subsection{The wild free scalar}\label{su:wildscalar}
+
+In this subsection \(p\mid d\).
+The free profile diverges on the circle \(|a|=|d\theta|\) through the branches, and by Remark~\ref{re:branchboundary} the divergence comes from the factor \(1/C\).
+The free scalar \(E=C/(du)\) has no such factor.
+Its coefficients satisfy a sharp valuation bound, and the equality indices are governed by an equation of Fuss--Catalan type over \(\mathbb F_p\).
 
 \begin{theorem}\label{th:scalar}
-Let \(d=p=2\).
-The free scalar \(E=C/(2u)\) satisfies \(v_2([a^n]E)\ge-(4+5n)/3\) for all \(n\ge0\), with equality exactly when \(n=6\cdot2^j-5\) for some \(j\ge0\).
-In particular its radius of convergence is \(2^{-5/3}\), and it diverges at every point of the boundary circle.
+Let \(p\mid d\).
+For every \(n\ge0\),
+\[
+ v\big([a^n]E\big)\ge-e-\frac1{p+1}-\Big(e+\frac p{p^2-1}\Big)n ,
+\]
+with equality exactly when \(n=p-1+(p^3-p)r\) for an integer \(r\ge0\) such that
+\[
+ p\nmid\frac1{(p^2-p-1)r+1}\binom{(p^2-p)r}{r}.
+\]
+Equality holds for infinitely many \(n\).
+So \(E\) has radius of convergence \(p^{-e-p/(p^2-1)}\), and it diverges at every point of the boundary circle.
+At the scale \(a_0\) of every branch the series \(E\) converges, and \(E(a_0)=a_0^{d-1}\).
+For \(d=p=2\) the bound reads \(v_2([a^n]E)\ge-(4+5n)/3\), equality holds exactly for \(n=6\cdot2^j-5\) with \(j\ge0\), the radius is \(2^{-5/3}\), and \(E(a_0)=a_0\).
 \end{theorem}
 
+The integers in the theorem are Fuss--Catalan numbers.
+They equal \(1\) for \(r=0\) and \(r=1\), and \(p^2-p\) for \(r=2\).
+So the first two indices of equality are \(p-1\) and \(p^3-1\), and the next candidate \(2p^3-p-1\) fails.
+Every branch has \(v(a_0)=e+1/(p-1)\), and \(1/(p-1)-p/(p^2-1)=1/(p^2-1)>0\).
+So the branches lie strictly inside the disc of convergence of \(E\), while they lie on the boundary circle of the free profile.
+The scalar can be evaluated at a branch although the free profile cannot.
+Lagrange inversion and the Fuss--Catalan numbers are classical.
+The new input is the equation \(\mathsf F=1+X\mathsf F^{p(p-1)}\) over \(\mathbb F_p\) that the renormalization recursion imposes on the extremal coefficients.
+
 \begin{proof}
-Let \(\pi^3=2\), \(L=\mathbb Q_2(\pi)\), and write \(a=\pi^5z\).
-Let \(\mathcal Z=\mathcal O_L[[z]]\) with the supremum norm on coefficients. It is complete.
-Measure valuations in powers of \(\pi\) and call them costs.
-We use the scaled coordinates
-\[
- y_i=\pi D_i\ (i\ \text{even}),\qquad y_i=D_i/\pi\ (i\ \text{odd},\ i\ge3),\qquad P=\pi C,
-\]
-and the space \(\mathcal Y\) of sequences \((y_i)_{i\ge2}\) in \(\mathcal Z\) tending to zero.
-Then \(D_i\) has cost at least \(-1\) for even \(i\) and at least \(1\) for odd \(i\).
-Since \(iD_i\) has cost at least \(2\) for even \(i\), we get \(u\equiv1\) modulo \(\pi\).
-Also \(P=\pi(1-D(1))/(1+a)\equiv-\sum_{i\ \rm even}y_i\) modulo \(\pi\), which is integral.
+\emph{Coordinates.}
+Let \(\pi\) be a root of the Eisenstein polynomial \(X^{p^2-1}-p\), and put \(L=\Qp(\pi)\), a totally ramified extension with uniformizer \(\pi\) and residue field \(\mathbb F_p\).
+Put \(s=\pi^p\) and \(c=\pi^{p-1}\).
+Then \(v(s)=p/(p^2-1)\), \(v(c)=1/(p+1)\), \(s/c=\pi\) and \(cs^{p-1}=p\).
+The recursion of Lemma~\ref{le:formal} has rational coefficients, so the free solution has \(D^{(n)}\in t^2\mathbb Q[t]\).
+We substitute \(a=dsz\).
+All series below are formal series in \(z\) whose coefficients are polynomials in \(t\) over \(L\), or scalar series in \(z\).
+Such a series is \emph{integral} if all its coefficients lie in \(\mathcal O_L\).
+Congruences are taken coefficientwise modulo \(\pi\), and reduction modulo \(\pi\) is a ring homomorphism from integral series to \(\mathbb F_p[t][[z]]\).
 
-With \(a/(2u)=\pi^2z/u\) the coefficients \eqref{eq:Ucoeff} become
-\[
- \gamma_1=-\pi^2z/u,\qquad \gamma_i=\pi^{i+1}D_iP^{i-1}(z/u)^i\quad(i\ge2).
-\]
-So \(\gamma_1\) has cost \(2\), \(\gamma_i\) has cost at least \(i\) for even \(i\ge2\), and at least \(i+2\) for odd \(i\ge3\).
-Let \(V=U-1=\sum\gamma_it^i\).
-Then \(Q=-(2V+V^2)/a=-V/(\pi^2z)-V^2/(\pi^5z)\).
-The first part has cost at least \(0\) in every degree, and at least \(i\) in odd degrees \(i\ge3\).
-In \(V^2\), a cross term \(2\gamma_i\gamma_{l}\) with \(i\ne l\) has the extra cost \(3\).
-For odd degree \(m\ge3\) only cross terms occur, and a short count gives cost at least \(m+4\ge7\) for \(V^2\), hence at least \(2\) for \(V^2/a\).
-For even degree \(m\) the diagonal term \(\gamma_{m/2}^2\) has cost \(4\) for \(m=2\), at least \(4\) for \(m=4\), and at least \(6\) for \(m\ge6\), while the cross terms cost at least \(m+3\).
-Hence \(Q\) has cost at least \(-1\) everywhere, cost at least \(2\) in odd degrees \(\ge3\), and only the diagonal terms \(\gamma_1^2/a\) and \(\gamma_2^2/a\) can have cost \(-1\).
-The feedback terms \(a^{m-1}D^{[m]}(1)Q^m\) with \(m\ge2\) cost at least \(5(m-1)-1-m\ge2\).
-All these bounds hold also for differences, divided by the distance of the inputs in \(\mathcal Y\).
+Let \(\mathcal S\) be the set of series \(D=\sum_{i\ge2}D_it^i\) of this kind such that \(cD_i\) is integral when \(p\mid i\) and \(D_i\equiv0\) when \(p\nmid i\).
+We show below that the formulas defining \(T_a\) make sense on \(\mathcal S\) and that \(T_a\) maps \(\mathcal S\) into itself.
+By the proof of Lemma~\ref{le:formal}, the iterate \(T_a^n(0)\) agrees with the free solution modulo \(a^n\), that is, modulo \(z^n\).
+The conditions defining \(\mathcal S\) concern each coefficient of \(z^n\) separately.
+So the free solution lies in \(\mathcal S\).
 
-Consider the update \(D\mapsto T_a(D)\) in the scaled coordinates.
-For odd \(i\ge3\) the output \([t^i]T_a(D)/\pi\) has cost at least \(1\).
-For even \(i\) the output \(\pi[t^i]T_a(D)\) is integral, and modulo \(\pi\) only the two diagonal terms survive:
-\[
- \pi[t^2]T_a(D)\equiv\pi u\frac{\gamma_1^2}{a}\equiv z,\qquad
- \pi[t^4]T_a(D)\equiv\pi u\frac{\gamma_2^2}{a}\equiv y_2^2P^2z^3 .
-\]
-Thus the scaled update maps \(\mathcal Y\) to itself, and its reduction is \(y\mapsto(\overline y_2,\overline y_4,\ldots)=(z,\overline y_2^2\overline P^2z^3,0,\ldots)\) with \(\overline P=\overline y_2+\overline y_4+\cdots\).
-A fixed point of the reduction has \(\overline P=z+z^5\overline P^2\).
-This equation has a unique solution in \(\mathbb F_2[[z]]\), found by induction on the order in \(z\), namely
-\[
- \overline P=\sum_{j\ge0}z^{6\cdot2^j-5}.
-\]
-Indeed \(\overline P^2=\sum_jz^{12\cdot2^j-10}\) in characteristic two, so \(z+z^5\overline P^2=z+\sum_{j\ge0}z^{12\cdot2^j-5}=\overline P\).
-Let \(\mathcal Y_0\) be the set of \(y\in\mathcal Y\) whose reduction is this fixed point.
-The update maps \(\mathcal Y_0\) into itself.
-On \(\mathcal Y_0\) it contracts by the factor \(|\pi|\).
-The only terms of the scaled update without a factor \(\pi\) are \(z/u\) and \(y_2^2P^2z^3/u^3\).
-The first changes by a multiple of \(u_1-u_2\), and \(u\) depends on \(y\) with Lipschitz constant \(|\pi|\).
-In the second, \(y_2^2-y_2'^2=(y_2-y_2')(y_2+y_2')\) and \(y_2+y_2'\equiv2\overline y_2\equiv0\) modulo \(\pi\) on \(\mathcal Y_0\), and likewise for \(P\).
-So the update has a unique fixed point in \(\mathcal Y_0\).
-It is a formal solution of \(D=T_a(D)\), so by Lemma~\ref{le:formal} it is the free solution.
+\emph{The normalizations.}
+Let \(D\in\mathcal S\) and put \(y_i=cD_i\).
+Then \(v(D_i)\ge-1/(p+1)\) for every \(i\).
+For \(p\mid i\) we have \(iD_i=(i/p)s^{p-1}y_i\equiv0\), since \(v(s^{p-1})>0\).
+Hence \(D'(1)\equiv0\), and \(u=1-D'(1)\) is a unit with \(u\equiv u^{-1}\equiv1\).
+Since \(a=dsz\equiv0\), the series \(1/(1+a)\) is integral and congruent to \(1\).
+So \(P=cC=(c-\sum_iy_i)/(1+a)\) is integral, and \(P\equiv-\sum_iy_i\).
 
-Finally \(2\pi E=\pi C/u=P/u\equiv\overline P\) modulo \(\pi\).
-So the coefficients of \(z^n\) in \(E\) have norm at most \(|2\pi|^{-1}=2^{4/3}\), with equality exactly for \(n=6\cdot2^j-5\).
-Since \([a^n]E=\pi^{-5n}[z^n]E\), this is the stated valuation bound with its equality cases.
-The radius is \(|\pi|^5=2^{-5/3}\), and the terms do not tend to zero on the boundary circle.
+\emph{The inner series.}
+We have \(a/(du)=sz/u\) and \(C^{i-1}s^{i-1}=P^{i-1}\pi^{i-1}\).
+So \(U=1+szJ\) with
+\[
+ J=-\frac tu+\sum_{i\ge2}D_i\,\pi^{i-1}P^{i-1}z^{i-1}\frac{t^i}{u^i}.
+\]
+For \(p\nmid i\) the coefficient of \(t^i\) is congruent to zero.
+For \(p\mid i\), \(D_i\pi^{i-1}=y_i\pi^{i-p}\) is integral, and congruent to zero unless \(i=p\).
+Hence \(J\) is integral, \([t]J=-1/u\), and
+\begin{equation}\label{eq:Jred}
+ J\equiv-t+y_pP^{p-1}z^{p-1}t^p .
+\end{equation}
+
+\emph{The quotient.}
+Expanding \(U^d\) gives \(Q=(1-U^d)/a=-\sum_{j=1}^d\beta_jz^{j-1}J^j\) with \(\beta_j=\binom dj s^{j-1}/d\).
+By \eqref{eq:binom}, \(v(\beta_j)\ge(j-1)p/(p^2-1)-v(j)\).
+This bound is positive for \(j\ge2\) with \(p\nmid j\).
+For \(p\mid j\) it is at least \(-1/(p+1)\), with equality only for \(j=p\).
+Indeed this amounts to \(jp-1\ge(p^2-1)v(j)\), and \(jp-1\ge p^{b+1}-1\ge(p^2-1)b\) for \(b=v(j)\ge1\), with equality throughout only for \(j=p\).
+Moreover \(c\beta_p=\binom{d-1}{p-1}cs^{p-1}/p=\binom{d-1}{p-1}\equiv1\) by the remark after \eqref{eq:binom}.
+If \(p\mid j\) and \(p\nmid i\), the coefficient of \(t^i\) in \(J^j=(J^{j/p})^p\) is divisible by \(p\), by the multinomial theorem.
+Three facts follow.
+\begin{enumerate}
+\item[(a)] \(cQ\) is integral and \(cQ\equiv-z^{p-1}J^p\), because \(v(c\beta_j)>0\) for \(j\ne p\).
+\item[(b)] \([t^i]Q\equiv0\) for \(i\ge2\) with \(p\nmid i\).
+For \(j=1\) this is \eqref{eq:Jred}, for \(p\nmid j\ge2\) it follows from \(v(\beta_j)>0\), and for \(p\mid j\) from \(v(\beta_j)\ge-1/(p+1)>-1\) and the divisibility by \(p\).
+\item[(c)] \([t]Q=1/u\), because \(J^j\) starts in degree \(j\).
+\end{enumerate}
+
+\emph{The update.}
+In \(T_a(D)=t-uQ-\sum_{m\ge2}(-1)^ma^{m-1}D^{[m]}(1)Q^m\), both \(D^{[m]}(1)\) and \(Q\) have valuation at least \(-1/(p+1)\).
+So the \(m\)-th term has valuation at least
+\[
+ (m-1)\Big(e+\frac p{p^2-1}\Big)-\frac{m+1}{p+1}\ \ge\ e-\frac{2p-3}{p^2-1}\ >\ 0 ,
+\]
+since the left side increases with \(m\) and \(e\ge1\).
+These terms are therefore congruent to zero.
+The constant term of \(T_a(D)\) vanishes, and by (c) so does the linear term.
+By (b), \([t^i]T_a(D)\equiv0\) for \(p\nmid i\).
+By (a), \(cT_a(D)\) is integral and
+\begin{equation}\label{eq:cT}
+ cT_a(D)\equiv z^{p-1}J^p .
+\end{equation}
+Thus \(T_a\) maps \(\mathcal S\) into itself, and the free solution \(D\) lies in \(\mathcal S\).
+
+\emph{The residual equation.}
+Apply \eqref{eq:cT} to the free solution, which satisfies \(T_a(D)=D\).
+By \eqref{eq:Jred}, \((A+B)^p\equiv A^p+B^p\) and \((-t)^p\equiv-t^p\),
+\[
+ \sum_iy_it^i\equiv-z^{p-1}t^p+z^{p-1+p(p-1)}y_p^{\,p}P^{p(p-1)}t^{p^2}.
+\]
+Hence \(y_p\equiv-z^{p-1}\), \(y_{p^2}\equiv-z^{p-1+2p(p-1)}P^{p(p-1)}\), and \(y_i\equiv0\) for all other \(i\).
+With \(P\equiv-\sum_iy_i\) this gives
+\[
+ P\equiv z^{p-1}+z^{p-1+2p(p-1)}P^{p(p-1)} .
+\]
+This equation determines the reduction \(\overline P\in\mathbb F_p[[z]]\) recursively.
+Since \((p-1)(1+2p+p(p-1))=p^3-1\), we get \(\overline P=z^{p-1}\mathsf F(z^{p^3-p})\), where \(\mathsf F\in\mathbb F_p[[X]]\) is the unique solution of \(\mathsf F=1+X\mathsf F^{p(p-1)}\).
+
+Let \(\widetilde{\mathsf F}\in\mathbb Z[[X]]\) be the unique solution of the same equation over \(\mathbb Z\).
+Its reduction modulo \(p\) is \(\mathsf F\).
+Put \(M=p(p-1)\).
+By the Lagrange inversion formula \cite[Theorem~5.4.2]{Stanley} applied to
+\(\widetilde{\mathsf F}-1=X(1+(\widetilde{\mathsf F}-1))^M\)
+over \(\mathbb Q\), the coefficient of \(X^r\) in \(\widetilde{\mathsf F}\) is
+\[
+ \frac1r\binom{Mr}{r-1}=\frac1{(M-1)r+1}\binom{Mr}{r}\qquad(r\ge1),
+\]
+and the constant coefficient is \(1\).
+The reduced series \(\mathsf F\) is not a polynomial, since a polynomial of degree \(\delta\) would give \(\delta=1+M\delta\).
+
+\emph{Scaling back.}
+We have \(cdE=cC/u=P/u\equiv\overline P\).
+The coefficient of \(z^n\) in \(cdE\) is \(cd^{n+1}s^n[a^n]E\), of valuation \(1/(p+1)+(n+1)e+np/(p^2-1)+v([a^n]E)\).
+It is integral, and it is a unit exactly when \([z^n]\overline P\ne0\), that is, when \(n=p-1+(p^3-p)r\) with \([X^r]\mathsf F\ne0\).
+This is the bound with its cases of equality, and there are infinitely many such \(r\).
+So \(|[a^n]E|\le p^{e+1/(p+1)}p^{(e+p/(p^2-1))n}\) with equality infinitely often.
+This gives the radius, and on the boundary circle infinitely many terms have norm \(p^{e+1/(p+1)}\).
+For \(p=2\) squaring is additive over \(\mathbb F_2\), so \(\sum_{j\ge0}X^{2^j-1}\) solves \(\mathsf F=1+X\mathsf F^2\), and it is \(\mathsf F\).
+The indices of equality are \(n=1+6(2^j-1)=6\cdot2^j-5\).
+For \(d=2\) we have \(e=1\), which gives the bound \(-(4+5n)/3\) and the radius \(2^{-5/3}\).
+
+\emph{The value at a branch.}
+Let \(D_*\) be the fixed point of Proposition~\ref{pr:contract}, and let \(C(b),u(b)\in\mathcal O_K\langle b\rangle\) be the quantities \eqref{eq:liftdefs} at \(D_*\), as in Section~\ref{su:scalar}.
+The proof of Theorem~\ref{th:free} shows that \(D_*(a/(d\theta),t)\) is the free solution.
+So the series \(C\) and \(u\) of the free solution are \(C(a/(d\theta))\) and \(u(a/(d\theta))\).
+Since \(u(b)\equiv1\) modulo \(\theta\), it is a unit of \(\mathcal O_K\langle b\rangle\), and \(C(b)/(du(b))=\sum_ne_nb^n\) lies in \(K\langle b\rangle\), with \(e_n\to0\).
+Hence \([a^n]E=e_n(d\theta)^{-n}\).
+A branch has scale \(a_0=d\theta b_\beta\) with \(|b_\beta|=1\), and \(D=D_*(b_\beta,t)\), \(C=C(b_\beta)\), \(u=u(b_\beta)\) (proof of Theorem~\ref{th:class}).
+So \(\sum_n[a^n]E\,a_0^n=\sum_ne_nb_\beta^n\) converges to \(C(b_\beta)/(du(b_\beta))\), because evaluation at \(b_\beta\) is continuous on \(K\langle b\rangle\).
+Lemma~\ref{le:derivative} gives \(C=da_0^{d-1}u\) at the branch, so \(E(a_0)=a_0^{d-1}\).
+This argument never divides by \(C\).
 \end{proof}
 
-The branch at \(d=p=2\) has \(|a|=1/4<2^{-5/3}\).
-So the scalar \(E\) converges at the branch, while the free profile diverges there by Theorem~\ref{th:free} and Remark~\ref{re:branchboundary}.
-We show that \(E(a)=a\) at the branch.
-This needs an argument, because the free profile cannot be evaluated there and the branch was constructed by the lift of Section~\ref{se:class}.
+\subsection{The tame free scalar and spatial cutoffs}\label{su:tamescalar}
 
-Let \(a_0\) be the scale of the branch and put \(z_0=a_0/\pi^5\in L\).
-Then \(|z_0|=2^{-2+5/3}=|\pi|<1\).
-Evaluation at \(z_0\) is a ring homomorphism \(\mathcal Z\to\mathcal O_L\) of norm at most one.
-It therefore commutes with the convergent operations defining the scaled update, including division by the unit \(u\).
-So it carries the fixed point found in the proof above to a fixed point of the update with \(a\) specialized to \(a_0\).
-Each coordinate of the reduction \((z,\overline y_2^2\overline P^2z^3,0,\ldots)\) has zero constant term, and \(z_0\in\pi\mathcal O_L\).
-So every evaluated scaled coordinate lies in \(\pi\mathcal O_L\).
-On the other hand the branch gives \(D=D_*(b_0,t)\) with \(b_0=a_0/4\), a fixed point of the same specialized update by Proposition~\ref{pr:contract}.
-By Remark~\ref{re:Gmodtheta}, \(D\equiv t^2\) modulo \(2\).
-Hence \(y_i=\pi D_i\) lies in \(\pi\mathcal O_L\) for even \(i\), and \(y_i=D_i/\pi\) lies in \(\pi^2\mathcal O_L\) for odd \(i\ge3\).
+In this subsection \(p\nmid d\).
+By the proof of Theorem~\ref{th:free}, \(E\) has coefficients in \(\Zp\), and \(E(0)=1/d\) is a unit.
+So \(E\) converges on the open unit disc and is a unit there, and its radius is at least \(1\).
+Whether its coefficients tend to zero is open (Section~\ref{se:open}).
+By Theorem~\ref{th:class} there is no normalized fixed profile at a tame prime, whatever the answer.
+Consistently, \(E\) cannot equal \(a^{d-1}\) on \(0<|a|<1\), and Theorem~\ref{th:class}(1) excludes \(|a|\ge1\).
+The unnormalized fixed profiles of Theorem~\ref{th:powers} exist at tame primes and are outside this statement.
+We compare \(E\) with the separately normalized scalar obtained by omitting spatial degrees \(d^j\) and higher.
+For infinitely many such cutoffs we determine the exact order of the discrepancy modulo \(p\).
 
-Both solutions thus lie in the set of sequences in \(\mathcal O_L\) tending to zero with all coordinates in \(\pi\mathcal O_L\).
-The specialized update maps this set into itself, since its reduction is the specialization of \((z,\overline y_2^2\overline P^2z^3,0,\ldots)\) at \(\overline z_0=0\).
-It contracts the set by the factor \(|\pi|\), by the argument used for \(\mathcal Y_0\).
-The only terms without a factor \(\pi\) are \(z_0/u\) and \(y_2^2P^2z_0^3/u^3\), and now \(y_2+y_2'\) and \(P+P'\) lie in \(\pi\mathcal O_L\).
-So the two solutions coincide, and they have the same quantities \(C\) and \(u\).
-For the branch, Lemma~\ref{le:derivative} gives \(C=2a_0u\).
-Since \([a^n]E=\pi^{-5n}[z^n]E\), the value of the series \(E\) at \(a_0\) is the evaluation of \(E=C/(2u)\) at \(z_0\).
-Therefore \(E(a_0)=C/(2u)=a_0\).
-
-\subsection{The ternary quadratic scalar}\label{su:ternaryscalar}
-
-For \((d,p)=(2,3)\) the free scalar \(E=C/(2u)\) has integral coefficients, by the proof of Theorem~\ref{th:free}.
-Whether they tend to zero is open (Section~\ref{se:open}).
-We show here that every dyadic spatial degree affects \(E\) at an explicit order.
-Write \(f^{\rm fr}=1-\mathsf L\phi\) with \(\phi=t-D=t+\sum_{i\ge2}\phi_it^i\), so that \(\mathsf L=(1+a)/\phi(1)=1/C\) and \(E=\phi(1)/(2(1+a)\phi'(1))\).
-Taking the coefficients of positive degree in \(f^{\rm fr}(f^{\rm fr}(aEt)^2)=-af^{\rm fr}(t)\) gives
+Write \(f^{\rm fr}=1-\mathsf L\phi\) with \(\phi=t-D=t+\sum_{i\ge2}\phi_it^i\), so that \(\mathsf L=(1+a)/\phi(1)=1/C\) and \(E=\phi(1)/(d(1+a)\phi'(1))\).
+Taking the coefficients of positive degree in \(f^{\rm fr}(f^{\rm fr}(aEt)^d)=-af^{\rm fr}(t)\) gives
 \begin{equation}\label{eq:phirec}
- \phi_i=-a^{i-1}E^i\,[t^i]\,\phi\big((1-\mathsf L\phi)^2\big),\qquad i\ge2 .
+ \phi_i=-a^{i-1}E^i\,[t^i]\,\phi\big((1-\mathsf L\phi)^d\big),\qquad i\ge2 .
 \end{equation}
 For \(N\ge1\) let \(E_{\le N}\) be the scalar obtained by imposing \eqref{eq:phirec} only for \(2\le i\le N\), with \(\phi_i=0\) for \(i>N\), and with \(\mathsf L\) and \(E\) computed from the truncated \(\phi\).
-The right side of \eqref{eq:phirec} carries the factor \(a\), so the truncated system has a unique solution in \(\mathbb Z_3[[a]]\).
-We reduce modulo \(3\) and write \(\nu\) for the \(a\)-adic valuation on \(\mathbb F_3[[a]]\).
+The right side of \eqref{eq:phirec} carries the factor \(a\), so the truncated system has a unique solution in \(\Zp[[a]]\).
+We reduce modulo \(p\) and write \(\nu\) for the \(a\)-adic valuation on \(\mathbb F_p[[a]]\).
 
 \begin{theorem}\label{th:cutoff}
+Let \(p\nmid d\), \(j\ge1\), \(I=d^j\) and \(\mathsf b_j=\sum_{r=1}^j(d^r-1)\).
+Put \(\Delta=E-E_{\le I-1}\).
+\begin{enumerate}
+\item In \(\Zp[[a]]\) the series \(\Delta\) has \(a\)-adic order \(\mathsf b_j\), and its coefficient of \(a^{\mathsf b_j}\) has valuation \(v(I-1)\).
+\item If \(d\not\equiv1\pmod p\), then \(\nu(\Delta)=\mathsf b_j\) for \(I\not\equiv1\pmod p\), and \(\nu(\Delta)=\mathsf b_j+1\) for \(I\equiv1\pmod p\).
+\item If \(d\equiv1\pmod p\), let \(\mathsf q\) be the largest power of \(p\) dividing \(d-1\).
+Then \(\nu(\Delta)\ge\mathsf b_j+\mathsf q-1\), with equality if and only if \(p\nmid j\).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{co:ternarycutoff}
 Let \((d,p)=(2,3)\) and \(I=2^j\), \(j\ge1\).
 Then
 \[
  \nu\big(E-E_{\le I-1}\big)=\begin{cases}2I-j-2,& j\ \text{odd},\\ 2I-j-1,& j\ \text{even}.\end{cases}
 \]
-\end{theorem}
-
 For \(I=2,4,8,16\) the orders are \(1,5,11,27\).
-The theorem compares two separately normalized solutions; it does not bound the coefficients of \(E_{\le I-1}\) itself.
+\end{corollary}
 
 \begin{proof}
-By induction on \eqref{eq:phirec}, \(\nu(\phi_i)\ge i-1\) for \(i\ge2\), and \(\mathsf L\) is a unit.
-Work over the complete field \(\mathbb F_3((a))\), and for a rational \(w>0\) let \(\mathsf M(w)\) be the maximum of \(iw-\nu(f_i)\) over the coefficients \(f_i\) of \(f=f^{\rm fr}\bmod3\), so that \(\|f\|_{|a|^{-w}}=|a|^{-\mathsf M(w)}\).
-For \(0<w<1\) only the linear term attains \(\mathsf M(w)=w\), since \(iw-(i-1)<w\) for \(i\ge2\).
-For \(1<w<2\), \(f(aEt)-1\) has strictly dominant linear term on radius \(|a|^{-w}\), of exponent \(w-1>0\), since \(i(w-2)+1<w-1\) for \(i\ge2\).
-So \(f(aEt)^2\) has a monomial reduction of degree \(2\) and exponent \(2w-2<w\).
-If \(f\) converges on radius \(|a|^{-(2w-2)}\), Lemma~\ref{le:compose}(2) after rescaling shows that \(f(f(aEt)^2)\) converges on radius \(|a|^{-w}\), with exponent \(\mathsf M(2w-2)\) and twice the dominant degree.
-The formal identity equates it with \(-af\), so \(f\) converges on radius \(|a|^{-w}\) and \(\mathsf M(w)=1+\mathsf M(2w-2)\).
-Starting from \(\mathsf M(w)=w\) on \((0,1)\) and iterating, on \(2-2^{1-j}<w<2-2^{-j}\) the unique dominant degree is \(I=2^j\), with coefficient of valuation \(\mathsf b=2I-j-2\), because \(\mathsf b_j=2^j-1+\mathsf b_{j-1}\) with \(\mathsf b_0=0\).
-Strict dominance gives \(\nu(f_i)>\mathsf b+(i-I)w\) for \(i>I\), hence \(\nu(\phi_i)\ge\mathsf b+2\) for \(i>I\), taking \(w\) close to \(2-2^{-j}\ge3/2\).
-
-Compare the truncated solution with the true one.
-Removing the degrees \(i\ge I\) of the true \(\phi\) changes the retained update by terms of order at least \(\mathsf b+1\), because the update gains one order.
-So the retained coefficients of the two solutions agree modulo \(a^{\mathsf b+1}\).
-Put \(\epsilon=[a^{\mathsf b}]\phi_I\ne0\).
-At order \(\mathsf b\), the difference of the scalars comes only from the direct dependence of \(E\) on \(\phi(1)\) and \(\phi'(1)\):
-\[
- E-E_{\le I-1}\equiv\epsilon a^{\mathsf b}\,\frac{\phi'(1)-I\phi(1)}{2(1+a)\phi'(1)^2}\equiv\frac{(1-I)\epsilon}2a^{\mathsf b}\pmod{a^{\mathsf b+1}},
-\]
-since \(\phi=t+O(a)\).
-For odd \(j\), \(I\equiv2\pmod3\), so the coefficient is nonzero.
-
-For even \(j\), \(I\equiv1\pmod3\) and the direct term vanishes at order \(\mathsf b\), so we compute order \(\mathsf b+1\).
-Among the retained coefficients only \(\phi_2\) responds at this order, since \(\phi_i\) for \(i\ge3\) carries the factor \(a^{i-1}\).
-At \(a=0\), \(\phi=t\), the differential of \([t^2]\phi((1-\mathsf L\phi)^2)\) in the direction \(t^I\) is \(-2+\binom{2I}2=-1\) in \(\mathbb F_3\), and the differential of \(E\) is \((1-I)/2=0\).
-Since \(E(0)=1/2\), the tail changes \(\phi_2\) by \(\epsilon a^{\mathsf b+1}/4\).
-Also \(\phi_2=-a/4+O(a^2)\).
-The direct term contributes \(\epsilon a^{\mathsf b}\cdot[a](\phi'(1)-I\phi(1))\cdot a/2=\epsilon a^{\mathsf b+1}(-1/4)(1/2)\), the change of \(\phi_2\) contributes \((\epsilon a^{\mathsf b+1}/4)\cdot\partial E/\partial\phi_2=(\epsilon a^{\mathsf b+1}/4)(-1/2)\), and the coefficient \([a^{\mathsf b+1}]\phi_I\) contributes the factor \(1-I=0\).
-Terms quadratic in the tail have order at least \(2\mathsf b>\mathsf b+1\).
-So \([a^{\mathsf b+1}](E-E_{\le I-1})=-\epsilon/4\ne0\).
+Here \(\mathsf b_j=2^{j+1}-2-j=2I-j-2\), and \(2^j\equiv1\pmod3\) exactly for even \(j\).
+Apply Theorem~\ref{th:cutoff}(2).
 \end{proof}
+
+Theorem~\ref{th:cutoff} compares two separately normalized solutions.
+It does not bound the coefficients of \(E_{\le I-1}\) itself.
+Every tame pair has infinitely many cutoffs at which the discrepancy modulo \(p\) is known exactly, also for odd \(d\) at \(p=2\): all \(j\) when \(d\not\equiv1\pmod p\), and all \(j\) prime to \(p\) otherwise.
+
+\begin{proof}[Proof of Theorem~\ref{th:cutoff}]
+By induction on \eqref{eq:phirec}, \(\phi_i\) is divisible by \(a^{i-1}\) for \(i\ge2\), and \(\mathsf L\) and \(E\) are units of \(\Zp[[a]]\).
+
+\emph{Spatial estimates.}
+Let \(k\) be \(\Qp\) or \(\mathbb F_p\) with the trivial absolute value, and give \(k((a))\) the \(a\)-adic absolute value, with \(|a|<1\).
+Regard \(f=f^{\rm fr}=\sum_if_it^i\) as a series over \(k((a))\), after reduction modulo \(p\) when \(k=\mathbb F_p\).
+Then \(f_0=1\), \(f_1=-\mathsf L\) and \(f_i=-\mathsf L\phi_i\) for \(i\ge2\).
+For rational \(w>0\) put \(\mathsf M(w)=\sup_i(iw-\operatorname{ord}_af_i)\), so that \(\|f\|_{|a|^{-w}}=|a|^{-\mathsf M(w)}\) when this is finite.
+We say that \(f\) has a \emph{unique dominant monomial} on radius \(|a|^{-w}\) if \(iw-\operatorname{ord}_af_i\to-\infty\) and the supremum is attained at a single index.
+
+For \(0<w<1\) the unique dominant monomial has degree \(1\) and \(\mathsf M(w)=w\), since \(iw-(i-1)=w-(i-1)(1-w)<w\) for \(i\ge2\).
+Let \(1<w<d/(d-1)\).
+In \(f(aEt)\) the term of degree \(i\) has exponent \(i(w-1)-\operatorname{ord}_af_i\) on radius \(|a|^{-w}\).
+This is \(0\) for \(i=0\), \(w-1\) for \(i=1\), and at most \((w-1)+(i-1)(w-2)<w-1\) for \(i\ge2\), because \(w<2\).
+So \(f(aEt)\) has a unique dominant monomial of degree \(1\) and exponent \(w-1>0\), and \(f(aEt)^d\) has one of degree \(d\) and exponent \(d(w-1)<w\).
+Suppose that \(f\) has a unique dominant monomial of degree \(\delta\) on radius \(|a|^{-d(w-1)}\).
+Then \(\sum_if_i\big(f(aEt)^d\big)^i\) converges in norm on radius \(|a|^{-w}\).
+Its \(i\)-th term has norm \(|f_i|\,|a|^{-id(w-1)}\), and the supremum over \(i\ne\delta\) is attained, hence smaller than the term \(i=\delta\).
+In that term the dominant monomial of \(f(aEt)^{d\delta}\) strictly dominates.
+So the composite has a unique dominant monomial, of degree \(d\delta\) and exponent \(\mathsf M(d(w-1))\).
+For each spatial degree and each order in \(a\) only finitely many \(i\) contribute, since \(f_i\) is divisible by \(a^{i-1}\) and the nonconstant terms of \(f(aEt)\) by \(a\).
+So this limit is the formal composite, which equals \(-af\) by the free identity.
+Hence \(f\) has a unique dominant monomial of degree \(d\delta\) on radius \(|a|^{-w}\), and \(\mathsf M(w)=1+\mathsf M(d(w-1))\).
+
+Put \(w_{-1}=0\) and \(w_j=\sum_{r=0}^jd^{-r}\) for \(j\ge0\), so that \(w_j<d/(d-1)\).
+The map \(w\mapsto d(w-1)\) sends \((w_{j-1},w_j)\) onto \((w_{j-2},w_{j-1})\) for \(j\ge1\).
+By induction on \(j\), on \((w_{j-1},w_j)\) the unique dominant monomial of \(f\) has degree \(I=d^j\), and \(\mathsf M(w)=Iw-\mathsf b_j\), because \(\mathsf b_j=\mathsf b_{j-1}+I-1\) with \(\mathsf b_0=0\).
+Hence \(\operatorname{ord}_af_I=\mathsf b_j\), and \(iw-\operatorname{ord}_af_i<Iw-\mathsf b_j\) for \(i\ne I\).
+For \(i>I\) and any \(w\) in the interval, \(w>1\) gives \(\operatorname{ord}_af_i>\mathsf b_j+(i-I)w>\mathsf b_j+i-I\).
+Since \(\mathsf L\) is a unit, the same statements hold for \(\phi_i\).
+Using both choices of \(k\), we obtain in \(\Zp[[a]]\): the coefficients of \(\phi_I\) below \(a^{\mathsf b_j}\) vanish, \(\epsilon=[a^{\mathsf b_j}]\phi_I\) is a unit, and \(\phi_i\) is divisible by \(a^{\mathsf b_j+i-I+1}\) for \(i>I\).
+
+\emph{The first discrepancy.}
+Let \(\psi\) be the truncated solution, and let \(\tau=\sum_{i\ge I}\phi_it^i\) be the tail of \(\phi\).
+Then \(\tau\equiv\epsilon a^{\mathsf b_j}t^I\) modulo \(a^{\mathsf b_j+1}\).
+Write \(R_i(\phi)\) for the right side of \eqref{eq:phirec}, with \(\mathsf L\) and \(E\) computed from \(\phi\).
+If two inputs agree modulo \(a^m\), then \(\mathsf L\), \(E\) and the bracket agree modulo \(a^m\), so \(R_i\) agrees modulo \(a^{m+i-1}\).
+The inputs \(\phi\) and \(\psi\) differ by \(\tau\) and by the differences of the retained rows.
+Starting from agreement modulo \(a^0\), induction gives \(\phi_i\equiv\psi_i\) modulo \(a^{\mathsf b_j+1}\) for \(2\le i<I\).
+Varying \(\phi\) by \(\eta t^k\) varies \(E\) by
+\begin{equation}\label{eq:Evar}
+ \eta\,\frac{\phi'(1)-k\phi(1)}{d(1+a)\phi'(1)^2},\qquad\text{which is }\ \eta\,\frac{1-k}d\ \text{ at }a=0 .
+\end{equation}
+Terms quadratic in \(\tau\) have order at least \(2\mathsf b_j\).
+Hence \(\Delta\equiv\epsilon(1-I)a^{\mathsf b_j}/d\) modulo \(a^{\mathsf b_j+1}\).
+Since \(I\ne1\) and \(\epsilon\) and \(d\) are units, this proves (1), and (2) when \(I\not\equiv1\pmod p\).
+
+\emph{The next order for \(d\not\equiv1\).}
+Let \(d\not\equiv1\) and \(I\equiv1\pmod p\).
+Then \(p\) is odd, because every \(d\) prime to \(2\) is odd, and \(j\ge2\), so \(I\ge4\) and \(\mathsf b_j\ge4\).
+We compute \([a^{\mathsf b_j+1}]\Delta\) modulo \(p\), with \(A=\binom d2\).
+The tail rows \(i>I\) start at order \(\mathsf b_j+2\), and \([a^{\mathsf b_j+1}]\phi_I\) enters through \eqref{eq:Evar} with the factor \((1-I)/d\equiv0\).
+The direct term from \(\epsilon a^{\mathsf b_j}t^I\) contributes \(\epsilon[a](\phi'(1)-I\phi(1))/d=\epsilon(2-I)[a]\phi_2/d\), and \eqref{eq:phirec} at \(i=2\), \(a=0\) gives \([a]\phi_2=-A/d^2\).
+This contribution is \(-\epsilon A/d^3\).
+Among the retained rows only \(\phi_2\) can change at order \(\mathsf b_j+1\), since \(R_i\) carries \(a^{i-1}\).
+At \(a=0\), where \(\phi=t\) and \(\mathsf L=1\), vary \(\phi\) by \(\eta t^I\).
+The outer \(\phi\) contributes \(\eta(1-t)^{dI}\), whose coefficient of \(t^2\) is \(\eta\binom{dI}2\).
+The normalization \(\mathsf L=1/\phi(1)\) changes by \(-\eta\), so \(1-\mathsf L\phi\) changes by \(\eta(t-t^I)\), and the inner power contributes \(d(1-t)^{d-1}\eta(t-t^I)\), whose coefficient of \(t^2\) is \(-2A\eta\).
+The variation of \(E\) is \((1-I)/d\equiv0\).
+So \(\phi_2-\psi_2\equiv-\epsilon\big(\binom{dI}2-2A\big)a^{\mathsf b_j+1}/d^2\), and by \eqref{eq:Evar} with \(k=2\) this changes \(E\) by \(-1/d\) times that amount.
+The sum is \(\epsilon\big(\binom{dI}2-3A\big)/d^3\).
+Since \(p\) is odd and \(dI\equiv d\), we have \(\binom{dI}2\equiv A\), and the sum is \(-2\epsilon A/d^3=-\epsilon(d-1)/d^2\not\equiv0\).
+Terms quadratic in \(\tau\) start at order \(2\mathsf b_j>\mathsf b_j+1\).
+This proves (2).
+
+\emph{The case \(d\equiv1\).}
+Write \(d=1+\mathsf qm\) with \(p\nmid m\).
+Let \(\mathcal T\) be the set of series over \(\mathbb F_p[[a]]\) of the form \(F_0(t^{\mathsf q})+tF_1(t^{\mathsf q})\).
+For \(G\in\mathcal T\) the power \(G^{\mathsf q}\) is a series in \(t^{\mathsf q}\), by the Frobenius.
+So \(F_0(G^{\mathsf q})+GF_1(G^{\mathsf q})\in\mathcal T\), that is, \(\mathcal T\) is closed under composition whenever it is defined.
+It is closed under sums, scalar multiples and the substitution \(t\mapsto aEt\), and it contains \(t^d\), since \(d\equiv1\pmod{\mathsf q}\).
+Hence, if \(\phi\bmod p\) lies in \(\mathcal T\), then so do \((1-\mathsf L\phi)^d\) and \(\phi((1-\mathsf L\phi)^d)\), and the right side of \eqref{eq:phirec} vanishes modulo \(p\) for \(i\not\equiv0,1\pmod{\mathsf q}\).
+The reductions of the full and of the truncated solution are the unique solutions of the reduced recursions, obtained by iteration from \(\phi=t\), and the cutoff preserves \(\mathcal T\).
+So both reductions lie in \(\mathcal T\).
+The lowest row \(i\ge2\) allowed by \(\mathcal T\) is \(\mathsf q\), so modulo \(p\) the retained recursion gains \(\mathsf q-1\) orders, and the comparison gives \(\phi_i\equiv\psi_i\) modulo \((p,a^{\mathsf b_j+\mathsf q-1})\) for \(i<I\).
+Also \(I\equiv1\pmod{\mathsf q}\), and the next allowed row after \(I\) is \(I+\mathsf q-1\), which starts at order at least \(\mathsf b_j+\mathsf q\).
+So \(\tau\equiv\phi_It^I\) modulo \((p,a^{\mathsf b_j+\mathsf q})\).
+
+Modulo \(p\) we have \(i-I\equiv i-1\).
+This vanishes for \(i\equiv1\pmod{\mathsf q}\) and equals \(-1\) for \(\mathsf q\mid i\).
+So \(\phi'(1)-I\phi(1)\equiv-\sum_{\mathsf q\mid i}\phi_i\equiv-[a^{\mathsf q-1}]\phi_{\mathsf q}\,a^{\mathsf q-1}\) modulo \((p,a^{\mathsf q})\).
+By \eqref{eq:phirec} at \(i=\mathsf q\) and \(a=0\), \([a^{\mathsf q-1}]\phi_{\mathsf q}=-(-1)^{\mathsf q}A/d^{\mathsf q}\) with \(A=\binom d{\mathsf q}\).
+Thus by \eqref{eq:Evar} the variation of \(E\) in the direction \(t^I\) is \((-1)^{\mathsf q}Aa^{\mathsf q-1}/d^{\mathsf q+1}\) modulo \((p,a^{\mathsf q})\).
+The coefficients of \(\phi_I\) above \(a^{\mathsf b_j}\) therefore contribute only beyond order \(\mathsf b_j+\mathsf q-1\), and the direct contribution at that order is \(\epsilon(-1)^{\mathsf q}A/d^{\mathsf q+1}\).
+Among the retained rows only \(\phi_{\mathsf q}\) responds at this order.
+At \(a=0\) the variation of \([t^{\mathsf q}]\phi((1-\mathsf L\phi)^d)\) in the direction \(\eta t^I\) is \(\eta(-1)^{\mathsf q}A_I\), with \(A_I=\binom{dI}{\mathsf q}\), from the outer \(\phi\).
+The inner power contributes \(d(1-t)^{d-1}\eta(t-t^I)\), whose coefficient of \(t^{\mathsf q}\) is \((-1)^{\mathsf q-1}\mathsf q\binom d{\mathsf q}\eta\equiv0\), because \(I>\mathsf q\).
+The variation of \(E\) is \((1-I)/d\equiv0\).
+So \(\phi_{\mathsf q}-\psi_{\mathsf q}\equiv-\epsilon(-1)^{\mathsf q}A_Ia^{\mathsf b_j+\mathsf q-1}/d^{\mathsf q}\), and by \eqref{eq:Evar} this changes \(E\) by \((1-\mathsf q)/d\equiv1/d\) times that amount.
+Terms quadratic in \(\tau\) start at order \(2\mathsf b_j\ge\mathsf b_j+\mathsf q\), since \(\mathsf b_j\ge d-1\ge\mathsf q\).
+The same accounting shows that all lower coefficients of \(\Delta\) vanish modulo \(p\), and
+\[
+ [a^{\mathsf b_j+\mathsf q-1}]\Delta\equiv\epsilon(-1)^{\mathsf q}\,\frac{A-A_I}{d^{\mathsf q+1}}\pmod p .
+\]
+By Lucas's theorem, \(\binom n{\mathsf q}\) is congruent modulo \(p\) to the base-\(p\) digit of \(n\) at the place \(\mathsf q\).
+That digit is \(m\bmod p\) for \(d=1+\mathsf qm\), and \((j+1)m\bmod p\) for \(dI=d^{j+1}\equiv1+(j+1)\mathsf qm\pmod{p\mathsf q}\).
+So \(A-A_I\equiv-jm\), which is nonzero exactly when \(p\nmid j\).
+This proves (3).
+\end{proof}
+

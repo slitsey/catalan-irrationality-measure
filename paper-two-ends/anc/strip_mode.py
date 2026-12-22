@@ -1,0 +1,87 @@
+"""Spatial coboundary and clock polynomial inequalities, checked on integers."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import strip_input as v
+from strip_input import (norm,z,fl,lam,ell,w,c,q,g,V,U,M,mul,add,sub,pad,plus,inv,
+                    div,sc,diff,scale,comp,at,wt,exp0,drop)
+def run(rad):
+    r=z(rad)
+    v.reset(212)
+    one=v.one
+    a=at(v.diff(v.gp),c-M//2)//4
+    t=pad([0,r])
+    H=mul(t,inv(sub(one,scale(t,a))))
+    y=plus(comp(g,plus(H,c-M//2)),-c)
+    G=mul(y,inv(plus(scale(y,a),M)))
+    assert abs(G[0])+abs(G[1]+r)+abs(G[2])<z('1e-75')
+    G[:3]=[0,-r,0]
+    assert norm(y)<z('.6')
+    # Test the same scaled polynomial on the larger disk by its defining identity.
+    s4=z('.40')
+    h4=mul(pad([0,s4]),inv(pad([M,-sc(a,s4)])))
+    y4=plus(comp(g,plus(h4,c-M//2)),-c)
+    G4=[t*s4**i//r**i for i,t in enumerate(G)]
+    ed=norm(sub(mul(G4,plus(scale(y4,a),M)),y4))
+    print("extension",fl(norm(y4)),fl(norm(G4)),fl(ed),fl(v.tail))
+    assert norm(y4)<z('1.18') and norm(G4)<z('.46') and ed+v.tail<z('1e-70')
+    assert norm(sub(plus(comp(g,pad([c-M//2,z('.516')])),-c),v.const(0)))<z('1.19')
+    assert v.tail<z('1e-69')
+    def dr(y): return scale(diff(y),div(M,r))
+    def atg(x):return comp(x,scale(G,div(M,r)))
+    D=atg(G)
+    assert abs(D[0])+abs(D[1]-r)+abs(D[2])+abs(D[4])<z('1e-85')
+    D[0]=D[2]=D[4]=0
+    D[1]=r
+    beta=-div(D[3],sc(sc(r,r),r))
+    b=div(M,2*beta)
+    dratio=scale(drop(D,1),div(M,r))
+    assert norm(plus(dratio,-M))<z('.2')
+    di=inv(dratio)
+    step=scale(drop(mul(di,di),2),div(b,sc(r,r)))
+    rho=sc(b,div(step[2],sc(r,r)))
+    logp=mul(diff(dratio),di)
+    logp=pad([0]+[x//(k+1) for k,x in enumerate(logp)])
+    u0=pad(wt(U,r))
+    e=add(plus(step,-M),scale(logp,2*rho))
+    e=add(e,sub(comp(U,D),u0))
+    print('chart',rad,*(fl(x) for x in [a,beta,b,rho,norm(H),norm(G),norm(D),norm(plus(step,-M)),norm(e),norm(e[15:]),norm(u0),norm(diff(u0)),v.tail,v.peak,v.invdef]),flush=True)
+    assert z('.5569')<a<z('.5571') and z('1.1026')<beta<z('1.1027')
+    assert z('.4534')<b<z('.4535') and z('.3079')<rho<z('.3081')
+    assert v.peak<2*M and v.invdef<z('1e-108') and v.tail<z('1e-65')
+    assert norm(plus(step,-M))<z('.089') and norm(e)<z('7.5e-7')
+    assert norm(H)<z('.42') and norm(G)<z('.369') and norm(D)<z('.39')
+    assert norm(u0)<z('.084') and norm(diff(u0))<z('.11')
+    if rad!='.29':return
+    assert norm(G)<z('.307') and norm(D)<z('.32')
+    def force(t):
+        l=sub(one,scale(t,a))
+        return mul(mul(l,l),comp(w,plus(mul(t,inv(l)),c-M//2)))
+    dg=dr(G)
+    dd=dr(D)
+    p=add(force(t),scale(mul(force(G),inv(dg)),div(M,lam)))
+    f=scale(p,div(M,sc(q,lam)))
+    vs=z('.34')
+    Vd=comp(wt(V,vs),scale(D,div(M,vs)))
+    rem=add(sub(f,pad(wt(V,r))),scale(mul(Vd,inv(dd)),div(M,sc(lam,lam))))
+    # U_Z = -1-rho/Z - u P'(u)/(2Z)
+    E=exp0(scale(u0,-ell))
+    m=sub(one,scale(mul(mul(t,t),plus(scale(mul(t,dr(u0)),M//2),rho)),div(M,b)))
+    F=mul(mul(m,m),E)
+    W=mul(F,rem)
+    print('test',*(fl(x) for x in [norm(dg),norm(dd),norm(inv(dg)),norm(inv(dd)),norm(rem[:80]),norm(rem),norm(F),norm(W[:80]),norm(W),norm(W[110:]),v.tail,v.peak,v.invdef,norm(wt(V,vs))]))
+    print('odd terms',*[fl(W[k]) for k in range(81,111,2)])
+    print('expdef',fl(norm(sub(diff(E),mul(E,scale(diff(u0),-ell))))),fl(v.tail))
+    assert norm(inv(dg))<z('1.21') and norm(inv(dd))<z('1.33')
+    assert norm(wt(V,vs))<z('1.42') and v.peak<2*M and v.invdef<z('1e-108')
+    assert norm(rem[:80])<z('1e-70') and norm(rem)<z('9.6e-24')
+    assert norm(F)<z('1.55') and norm(W)<z('1.04e-23') and norm(W[110:])<z('3.7e-26')
+    assert norm(sub(diff(E),mul(E,scale(diff(u0),-ell))))<z('1e-70') and v.tail<z('1e-50')
+    assert all((-1)**i*W[81+2*i]>z('2e-26') for i in range(15))
+    assert W[81]>z('9.5e-25') and -W[83]>z('1.09e-24') and W[85]>z('1.11e-24')
+    assert z('36.52')<div(sc(ell,b),sc(r,r))<z('36.53') and z('2.086')<sc(rho,ell)<z('2.087')
+    print('power',fl(div(sc(ell,b),sc(r,r))),fl(sc(rho,ell)))
+if __name__=='__main__':
+    run('.29')
+    run('.34')
+    print('PASS repelling polynomials')

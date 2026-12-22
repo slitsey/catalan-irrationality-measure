@@ -372,3 +372,436 @@ In the notation of Proposition~\ref{pr:lateral}, \(\mathsf h\approx-0.000392217-
 The residues are then \(R_q\approx-3.716\cdot10^{-9}\) and \(R_\delta\approx3.456\cdot10^{-6}\).
 These very small residues explain why the first few dozen coefficients of the series show no clear sign of the singularity.
 \end{remark}
+
+\subsection{The values of the logarithmic germs at the first action}\label{su:firstindex}
+
+This subsection proves the signs of \(B_q(0)\), \(B_{q^{-1}}(0)\) and \(B_\delta(0)\) in Theorem~\ref{th:stokes}(3), and the bounds used for \eqref{eq:gammaineq}.
+The residues used the limiting responses and the horn coefficient.
+The values at \(0\) need one more order in \(\nu\): the multiplier jet through order two, the mixed variation of the matching in the order and the clock forcing, and the order derivatives of the horn coefficient and of the eigenvalue response.
+As before, the finite inequalities are exact integer comparisons.
+They are verified by the ancillary scripts \texttt{match.py}, \texttt{horn.py}, \texttt{spectrum.py} and \texttt{controls.py}, which use the arithmetic of \texttt{stokes.py}.
+The trial jets are the contents of \texttt{jets.json}, which \texttt{make\_jets.py} regenerates from \texttt{center.json}.
+Only the integer tests on the actual witnesses are used.
+
+\emph{Reduction.}
+Fix \(\nu\) and perturb the left clock by \(W_-\mapsto W_-+\epsilon\eta_1(W_-)\), \(\eta_1(W)=\eul^{-2\pi iW}-1\), in the reconstruction of the left wing, as in Section~\ref{su:lateral}, keeping the multiplier constraint at order \(\nu\).
+Let \(\rho_\phi(\nu)\) be the formal series in \(\nu\) of the derivatives at \(\epsilon=0\) of the readouts \(\phi=q,\delta\), so that \(\rho_\phi(0)=\rho_\phi\).
+Let \(\mathsf h(\nu)\) be the formal series of the coefficient of \(\eul^{-2\pi iW_+}\) in the repelling minus the attracting time on the right arm, computed from the clock jets of Lemma~\ref{le:clockjet} below at the matched data of order \(\nu\), so that \(\mathsf h(0)=\mathsf h\).
+A dot denotes the coefficient of \(\nu\) at fixed time.
+Write \(L=L_\infty+L_1\nu+L_2\nu^2+O(\nu^3)\) and \(\gamma_2=\pi^2(L_2-L_1^2/L_\infty)/L_\infty^2\).
+The first coefficient of \(\phi^+-\phi^-\) in \(Z=\eul^{-t_*d}\) has the formal expansion
+\begin{equation}\label{eq:firstcoef}
+ E_\phi(\nu)=2i\,\eul^{(t_*-\pi^2/L)/\nu}\,\Im\bigl(\mathsf h(\nu)\rho_\phi(\nu)\bigr),
+\end{equation}
+with the imaginary part taken coefficientwise on the real formal solution.
+Indeed, replacing the action in the perturbation by the action at the unperturbed data costs only the second exponential order.
+The half-step of Lemma~\ref{le:halfstep} holds for the straight clocks before expansion, hence coefficientwise, and it fixes the phase as in Lemma~\ref{le:transfer}.
+The factor \(q^\nu\) in the multiplier constraint supplies the implicit term \(2\nu\widehat\phi'c_L/(1-2\nu\widehat L')\) of the proof of Proposition~\ref{pr:lateral}, so no derivative of the action is added a second time.
+Under \(W\mapsto W+\epsilon\eta_1(W)\) the inverse time at a prescribed value \(s\) is \(s-\epsilon\eta_1(s)\) modulo \(\epsilon^2\), which gives the sign below.
+It is the expansion of the upper-minus-lower difference of \(\mathsf kM_\phi\) in the proof of Proposition~\ref{pr:lateral}, so Proposition~\ref{pr:lateral}(3) gives \(R_\phi=-[\nu^0]E_\phi/(2\pi i)\) and \(B_\phi(0)=-[\nu^1]E_\phi/(2\pi i)\).
+It is also the coefficient \(C_{\phi,1}\) of Theorem~\ref{th:bankcoef}.
+Expanding the exponential to first order, with \(\mathsf k=\exp(\pi^2L_1/L_\infty^2)\),
+\begin{equation}\label{eq:IN}
+ I_\phi=\Im(\mathsf h\rho_\phi),\quad
+ N_\phi=\gamma_2I_\phi+\Im\bigl(\dot{\mathsf h}\rho_\phi+\mathsf h\dot\rho_\phi\bigr),\qquad
+ R_\phi=-\frac{\mathsf k}{\pi}I_\phi,\quad B_\phi(0)=-\frac{\mathsf k}{\pi}N_\phi .
+\end{equation}
+The variation of \(\mathsf h\) is along the unforced solution, since its variation with the forcing enters only at the second exponential order.
+The constrained jets are essential.
+A free first response \(\rho(\nu)=\rho_0(1-(\gamma_2+\dot{\mathsf h}/\mathsf h)\nu)\) with \(\Im(\mathsf h\rho_0)\ne0\) would give the same nonzero residue and \(N=0\).
+
+\begin{proposition}\label{pr:firstindex}
+One has \(15.63644<-L_1<15.63647\), \(70.09<\gamma_2<70.10\),
+\[
+ |\mathsf h-(-.000392217-.084493714\,i)|<10^{-7},\qquad|\dot{\mathsf h}-(-.029507158-.010676518\,i)|<.0005,
+\]
+and
+\[
+ .00734<I_q<.00735,\quad .387<N_q<.390,\quad -7<I_\delta<-6,\quad -164<N_\delta<-158 .
+\]
+Consequently \(B_q(0)<0\), \(B_{q^{-1}}(0)>0\) and \(B_\delta(0)>0\).
+\end{proposition}
+
+The proof occupies the rest of this subsection.
+We use the notation of Section~\ref{su:root}.
+Let \(g\) be the corrected map \(\widehat G\) with \(1\) in its derivative constraint replaced by \(q^\nu\).
+In \(t=x-c\) its square at the unperturbed multiplier has cubic coefficient \(-\beta\), which we keep at its base value.
+On the attracting petal use \(Y=1/(2\beta t^2)\) and the square.
+On the repelling petal use \(Y=-1/(2\beta t^2)\) and the inverse square, whose increasing coordinate is minus forward time.
+
+\begin{lemma}\label{le:clockjet}
+Let the anchor satisfy \(260<\Re Y_a\) and \(|Y_a|<400\), and consider paths in the data and \(\nu\) whose coefficients of degrees one and two have sum norms below \(25\) and \(3000\).
+Suppose that the first two path coefficients of the anchor, in the unperturbed time of the moving centered point, are below \(10^{18}\) and \(10^{34}\).
+Then the inverse time \(\Pi(n+w)\) has path coefficients of degrees \(0,1,2\) holomorphic on \(|w|\le125\) and bounded there by \(1\), \(10^{24}\) and \(10^{49}\).
+The same bounds hold on the repelling petal with time reversed, under the corresponding anchor bounds.
+In the repelling application we use only the coefficients of degrees zero and one, so only the first anchor bound is needed there.
+For the interpolant on the nodes \(-48,\dots,48\), the error divided by the respective bound is at most \(\frac r{125-r}\prod_{j=1}^{48}\frac{r^2+j^2}{125^2-j^2}\) on \(|w|\le r\), which is below \(3\cdot10^{-80}\) at \(r=1\) and \(6\cdot10^{-75}\) at \(r=5\).
+\end{lemma}
+
+\begin{proof}
+At the base, on \(\Re Y>80\), the forward step in the chosen orientation is \(Y+1+\mathsf d(Y)\) with \(|\mathsf d|<.125\) and \(|\mathsf d'|\le.52|Y|^{-3/2}\).
+For the attracting step this is the estimate of Section~\ref{su:root}.
+For the repelling step invert the same expansion on the circle of radius \(.125\) about \(-Y-1\).
+The displacement bound of Section~\ref{su:root} is a power-series bound in \(t\), so it applies there, with strict room in \(.75r/1.1+3.2(.019)^2/(2.2r^2)<.125\).
+Inversion loses a factor below \(1/(1-.5\cdot80^{-3/2})\), which \(.52\) covers.
+So the derivative of the limiting relative time \(\mathcal U\), zero at the anchor, differs from one by less than \(.16\), since \(.52(80^{-3/2}+2/(.875\sqrt{80}))\) bounds the sum of the derivative errors.
+In time the distance of the \(j\)-th iterate to the edge is at least \(.84(180+.875j)>146+.70j\), so the inverse is defined on \(|w-j|\le146+.70j\), where \(|Y|\le2(500+j)\).
+
+In the base time the varied step is \(w+1+\varphi_1(w)\omega+\varphi_2(w)\omega^2\) in the path variable \(\omega\), with \(|\varphi_1|\le10^9(500+j)\) and \(|\varphi_2|\le10^{19}(500+j)^2\) on these disks.
+Indeed on the path circle of radius \(10^{-7}\) the data move by less than \(2.6\cdot10^{-6}\), and the centered varied square and its local inverse at fixed \(Y\) have values of modulus below \(3|Y|\), by Rouch\'e's theorem on \(|t|\le.076\) with the centered expansion of Section~\ref{su:root}.
+Cauchy's estimate bounds the two coefficients in \(Y\) by \(6\cdot10^7(500+j)\) and \(6\cdot10^{14}(500+j)\), and composition with \(\mathcal U\), where \(|\mathcal U'|<1.16\) and \(|\mathcal U''|<2\), gives the bounds.
+Write the moving inverse as \(w+V_1(w)\omega+V_2(w)\omega^2\).
+With \(\Delta V(w)=V(w+1)-V(w)\),
+\[
+ \Delta V_1=\varphi_1,\qquad\Delta V_2=\varphi_2+\varphi_1'V_1 .
+\]
+The required solutions are those of polynomial growth on narrow cones about the positive time ray, which have no periodic summand once the value at \(0\) is fixed.
+On the attracting side this follows from the primitive and defect of Lemma~\ref{le:abel}.
+In a narrow attracting sector the primitive coefficients through degree two grow polynomially, and on disks of radius \(c_0/(|Y|+m)\) up to step \(m\) a defect of degree \(k\) is \(O((|Y|+m)^{-7+k})\).
+This is summable through \(k=2\), and the bound at \(k=3\) on the retained part controls the Taylor remainder of order two.
+The real tail beyond \(m\asymp|A|^{-1}\) is \(O(|A|^6)\) on the ray where the center attracts, which identifies the jets of the primitive with those of the cylinders.
+
+For the reversed step put \(\zeta=-z,\ u=iv,\ A'=-A\) in the model chart.
+The inverse model in \(v\) is the time-one map with linear term \(-A'v\) and cubic term \(-Bv^3\).
+The inverse exact map differs from the inverse model by \(u^3(A+Bu^2)\) times a bounded analytic function.
+The inverse maps have the same linear and quadratic jets and fix the same two noncentral roots, so uniform division on a fixed circle gives the factorization.
+The finite band comparison therefore applies on the reversed side.
+On the ray \(A'<0\) use its normalized outer end and on \(A'>0\) its normalized central end.
+At the outer end the matched factor gives \(O(|A'|\eul^{-2|A'||\Re\zeta|})\) for the deviation from the limiting translation and \(O(|\Re\zeta|^{-2})\) for the derivative error.
+Multiplying by the inverse limiting displacement normalizes the translation to one.
+The normalized clock has derivative \(1+O(1/R+|A'|)\) on the band.
+Comparing it with the same finite cylinder via the periodic difference gives an error \(O(\eul^{-\gamma n})\) in relative values at either straight end for \(|A'|n<\pi-\epsilon\).
+The Taylor disks about zero give the same coefficient jets on both rays.
+No absolute time constant is differentiated.
+For the last implication choose \(n=\lfloor c/|A'|\rfloor\) inside a smaller Taylor disk.
+The successive differences have Taylor bounds by Cauchy's estimate with radius comparable with \(1/n\) and exponentially decaying numerators, and they sum with all Taylor remainders of fixed order, with a further fixed margin in \(c\).
+
+For the bounds, continue from the narrower cone by the recurrence.
+A high derivative tends to zero under large positive translations, by polynomial growth and Cauchy's estimate.
+Integrating back, the difference between \(V_1'''\) and \(-\sum_{l\ge0}\varphi_1'''(w+l)\) is a periodic polynomial, hence a constant.
+A nonzero constant would give growth \(j^3\) at the integers, while the right side sums to \(O(j^2)\) and integrating the decaying derivative sum costs at most \(O(j^2\log j)\).
+So, with Cauchy radii \(.015(500+j+l)\), \(|V_1'''|\le3\cdot10^{15}/(499+j)\) on \(|w-j|\le137+.67j\).
+The values at \(0,1,2\) give \(|V_1'(0)|,|V_1''(0)|<10^{15}\), and integration gives \(|V_1|<10^{16}(500+j)^3\), hence \(|\varphi_2+\varphi_1'V_1|<10^{28}(500+j)^3\).
+The same argument at order five, with growth \(j^5\) against \(O(j^4\log j)\), gives \(|V_2^{(5)}|<10^{40}/(499+j)\) on \(|w-j|\le128+.64j\).
+The values of \(V_2\) at \(0,\dots,4\) are below \(10^{38}\), and interpolation at these nodes with remainder at most \(10^{40}\,129^5/(499\cdot5!)\) gives \(|V_2|<10^{48}\) on \(|w|\le125\).
+Composing the spatial inverse, with Cauchy's estimate at margin one for its first and second derivatives, gives the lemma.
+The interpolation bound is the nodal Cauchy formula on \(|w|=125\), applied separately to the three degrees.
+\end{proof}
+
+\emph{The matching jets.}
+Use commuting variables \(u,v\) with \(u^2=v^2=0\), and the three substitutions \(\nu=u+v,\ \epsilon=0\) and \(\nu=u,\ \epsilon=v\) with the real and the imaginary part of \(\eta_1\).
+In each, solve
+\begin{equation}\label{eq:jetsys}
+ G(c)-c=0,\qquad G'(c)+q^\nu=0,\qquad\bigl\{\Pi(n+\mathsf s-\epsilon\eta_1(\mathsf s))-g^{\circ2n}(qx)\bigr\}/\tau=0 .
+\end{equation}
+The mixed slot \(uv\) of the first substitution is twice the ordinary second coefficient.
+This row is equivalent to the first matching row, because the time shift of period one commutes with translation and vanishes at the base.
+At degree zero it is \eqref{eq:rootsys}, and at each later degree the same inverse of norm below \(12\) applies.
+The trial jets \(X_{0*},X_{u*},X_{v*},X_{uv*}\) have the following coefficients of \(q\) and \(c\).
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrrrr}
+ & \(\nu\) & \(\nu^2\) & \(\Re\eta_1\) & \(\Im\eta_1\) & mixed \(\Re\eta_1\) & mixed \(\Im\eta_1\)\\
+\hline
+\(q\) & \(.52196144\) & \(-1.06009204\) & \(-.08682111\) & \(-.01646285\) & \(1.49942831\) & \(2.31668979\)\\
+\(c\) & \(1.15416572\) & \(-4.38120849\) & \(-.85143725\) & \(.58524861\) & \(-.62336897\) & \(.33800930\)
+\end{tabular}
+\end{center}
+The script \texttt{match.py} uses spatial cutoff \(132\).
+It verifies that the computed unscaled defects are below \(10^{-69}\), \(10^{-65}\), \(10^{-40}\) and \(10^{-37}\) in the four slots.
+It also verifies the following bounds: the map tails above degree \(110\) are below \(10^{-55}\), the orbit arguments are within \(.54\) of \(1/2\), the first and mixed argument slots are below \(10^4\) and \(10^7\), the derivatives on the orbit are below \(2.4\), and the products of aligned pairs are below \(.996\).
+So a local error per step propagates with total factor below \(4000\), by pairing.
+The derivative of a composition in the mixed slot is \(f_0'x_{uv}+f_0''x_ux_v+f_u'x_v+f_v'x_u+f_{uv}\), with all terms kept.
+The base defect, the exponential defect of Section~\ref{su:root}, the cardinal bound \(5\) and Lemma~\ref{le:clockjet} give a true base defect below \(2\cdot10^{-69}\), and the inverse gives the first bound below.
+Next replace only the base by the true one.
+Its corrected map changes by at most \(2000\cdot10^{-63}\), so the orbit arguments move by less than \(10^{-56}\).
+For the two first slots the additional local error is below \(5\cdot10^{-51}\) per step, by \(|g''|<21\), first argument slots below \(10^4\), first map derivatives below \(1001\), and the second and third differentials \(10^{12}\) and \(10^{18}\) of the corrected map in the free data on a ball of radius \(10^{-5}\), from Cauchy's estimate.
+So the first orbit errors are below \(2\cdot10^{-47}\), and the true unscaled row errors are below \(4\cdot10^{-46}\) in the unforced direction and \(2\cdot10^{-40}\) in the forcing direction, where the trigonometric error \(10^{-44}\) is multiplied by the time derivative, of norm below \(.001\).
+Finally replace both first slots by the true ones.
+The first orbit errors become \(10^{-27}\), the local mixed error per step is below \(10^{-21}\), dominated by \(2\cdot21\cdot10001\cdot10^{-27}\), and the mixed orbit errors are below \(4\cdot10^{-18}\).
+In the interpolation row the mixed nodal error costs less than \(3\cdot10^{-17}\), the other slots less than \(10^{-18}\), and the scalar constraints obey the same bound \(10^{-17}\).
+The inverse of norm below \(12\), used only at the base, then gives the true jets with
+\begin{equation}\label{eq:jeterr}
+ \|X_0-X_{0*}\|<10^{-63},\quad\|X_u-X_{u*}\|<10^{-40},\quad\|X_v-X_{v*}\|<10^{-34},\quad\|X_{uv}-X_{uv*}\|<10^{-10} .
+\end{equation}
+
+These are the jets of the first-row chart of Lemma~\ref{le:firstrow}.
+Restrict both to a common thin neighborhood of the interval.
+At the first unmatched degree their difference is a homogeneous solution, whose forcing cancels.
+The unknown in the derivative of the reconstruction is evaluated at the points \(G^{\circ j}(qz)\) and at fixed central points, by the Abel orbit sum.
+All the maps \(G^{\circ j}Q\) take a slightly enlarged connected working interior of \(K\) into a common compact subset of it, contained in a relatively compact subdomain.
+The ratio of the hyperbolic densities of the ambient domain and the subdomain is strictly below one on that compact set, so these maps contract the hyperbolic metric by a uniform factor.
+Real orbits remain real, so long compositions enter the thin tube uniformly on compacta.
+Pullback extends a thin-tube kernel vector to the whole domain, with the same normally convergent defects and central evaluations.
+So it vanishes by Lemma~\ref{le:firstrow}, and the jets agree by induction.
+The inverse applies after division by the fixed \(\tau\), in the coordinates of Section~\ref{su:root}.
+
+\emph{The horn coefficient and its order derivative.}
+On the left lower-time overlap put \(T(W)=\Psi(X_-(W))\), where \(X_-\) is the inverse attracting time.
+By Lemma~\ref{le:halfstep} the left coefficient of \(T-W\) is \(-\mathsf h\), so
+\[
+ T'(W)=1+2\pi i\,\mathsf h\,\eul^{-2\pi iW}+\cdots,
+\]
+and the same holds for the varied coefficient.
+Indeed the reversing map gives a half step on the attracting side and a constant shift between the repelling coordinates, by commuting with the square at the backward end, where the two outer multipliers coincide.
+The constant of the repelling clock drops out of the derivative.
+Take the sixteen points \(W_j=n-1/2+j/16-4i\), \(0\le j<16\).
+Interpolate the attracting inverse at \(W_j\), with its time derivative and their order variations, and follow \(1248\) inverse steps of the reversing map.
+With positions \(x_i\), order variations \(u_i\), time derivatives \(w_i\) and mixed derivatives \(z_i\), put \(a_i=G'(x_i)\) and
+\[
+ G(x_i)=x_{i-1},\quad u_i=\frac{u_{i-1}-\dot G(x_i)}{a_i},\quad w_i=\frac{w_{i-1}}{a_i},\quad z_i=\frac{z_{i-1}-(\dot G'(x_i)+G''(x_i)u_i)w_i}{a_i}.
+\]
+At \(J=1152\) interpolate the inverse repelling velocity \(b\) from \(x_{J-2k}\), \(|k|\le48\), by differentiation at zero, and \(\dot b\) with the same weights on \(u_{J-2k}\), which accounts for the motion of the terminal point.
+Translation of the repelling coordinate through \(J/2\) full steps gives
+\begin{equation}\label{eq:Tprime}
+ T'=w_J/b,\qquad\dot T'=(z_J-T'\dot b)/b .
+\end{equation}
+The script \texttt{horn.py} verifies, at the sixteen points and at the control \(n-2.5i\), forward defects of the inverse steps below \(10^{-90}\), \(|x_i-1/2|<1/\sqrt2\), \(|x_i-c_*|<.5\), \((-1)^{i+1}\Im x_i>10^{-4}\), \(|a_i|>1/\sqrt{10}\), prefix products of modulus between \(1/\sqrt{1600000}\) and \(2\), and \(|b|>5\cdot10^{-5}\).
+At \(J\) the real part relative to the center is below \(.002\) and \(.037<-\Im x_J<.039\), so the repelling anchor satisfies Lemma~\ref{le:clockjet}.
+Measure the error at step \(i\) after multiplication by the trial prefix product, so that the homogeneous factor is one.
+The initial errors are \(10^{-48},2\cdot10^{-27},10^{-48},10^{-26}\) by Lemma~\ref{le:clockjet}, \eqref{eq:jeterr} and the cardinal bound \(10^6\) on \(|w|\le4.3\).
+The true maps differ from the trial ones on the orbit by at most \(10^{-58}\) and \(10^{-35}\) through two spatial derivatives.
+The preimages are the actual inverse branch, as in Lemma~\ref{le:horn}.
+Summing the four recurrences over \(1248\) steps gives scaled errors below \(3\cdot10^{-45}\), \(3\cdot10^{-27}\), \(10^{-38}\) and \(4\cdot10^{-19}\).
+With the nodal derivative weights of absolute sum below \(10\), the errors of \(T'\) and \(\dot T'\) from \eqref{eq:Tprime} are below \(10^{-28}\) and \(3\cdot10^{-14}\).
+
+The limiting \(X_-\) extends to the lower time half-plane as a holomorphic map into the lower spatial half-plane, by translating far to the right and applying a power of \(I^{\circ2}\).
+On the line \(\Im W=-2.5\) the left samples and the intermediate half steps satisfy \(|x-c_\infty|<.501\), and the infinite tails stay on their petals by Lemma~\ref{le:clockjet}.
+Schwarz--Pick for the inverses and the maximum principle then give \(|x-c_\infty|<.62\) on and below the line.
+The first variations continue there: translate to a deep attracting entry and differentiate the finite inverse chain, and go back to a deep repelling entry for the repelling time.
+On overlaps the prescriptions agree by the differentiated Abel equations, with one common repelling constant.
+Near the lower imaginary end the two sectorial time expansions meet in the sector about \(\arg t=-3\pi/4\), where the primitive and defect construction works on each side because \(|Y\pm j|\gtrsim|Y|+j\).
+This identifies the differentiated constructions with the coefficient of Lemma~\ref{le:recursion} and gives polynomial growth as \(\Im W\to-\infty\) on a period.
+So \(T'-1\) and \(\dot T'\) have only negative frequencies.
+On the disk of radius \(.6\) about \(n-2.5i\), Schwarz--Pick bounds the inverse derivative products by \(2\cdot10^4\).
+With the starting variation below \(10^{24}\) and \(|\dot G|<51\), the terminal variation is below \(10^{30}\), and \(|T'|<2\) there by the coefficient bound for schlicht functions.
+Differentiating the inverse identity and Cauchy's estimate give \(|\dot T'|<10^{39}\) on the line \(\Im W=-2.5\).
+The mean of \((T'-1)\eul^{2\pi iW}/(2\pi i)\) over the sixteen points gives \(\mathsf h\) plus the aliased modes \(1+16l\), \(l\ge1\), and likewise for \(\dot T'\).
+Their total is at most \(10^{39}\eul^{5\pi}\eul^{-48\pi}/(2\pi(1-\eul^{-48\pi}))<10^{-19}\).
+The error \(3\cdot10^{-14}\) costs at most \(1.4\cdot10^{10}\cdot3\cdot10^{-14}<.00042\) after multiplication by \(\eul^{8\pi}/(2\pi)\).
+The script computes the Fourier weights with Machin's formula and \(240\) Taylor terms, and places the averages within \(2\cdot10^{-9}\) of the centers in Proposition~\ref{pr:firstindex}.
+This proves the bounds on \(\mathsf h\) and \(\dot{\mathsf h}\).
+As a control, \(2\pi i\mathsf h\) satisfies both inequalities of Lemma~\ref{le:horn}.
+
+\emph{The spectral jet.}
+Let \(v(0)=1\), \(\Lambda=\delta\), \(M=1/G'\) and \(Tv=v(qx)/q+Mv(G)\), with \(C^j\) norms on \([0,1]\).
+Lift the induced eigenfunction by the series of Theorem~\ref{th:allorders} at the base.
+After a fixed entry \(|G'|^{\pm1}\) are close to one, so any fixed number of spatial and parameter derivatives of a word of length \(j\) is \(O((1+\varepsilon)^j)\) for every \(\varepsilon>0\).
+So the factor \(\Lambda^{-j}\) permits the formal lift through both variations.
+The script \texttt{spectrum.py} forms, for trial polynomials \(v_*\) of degree \(80\) in each slot and trial scalars \(\Lambda_*\), the whole polynomial
+\[
+ \mathcal H=G'\{q\Lambda_*v_*-v_*(qx)\}-qv_*(G)
+\]
+on the dyadic map jets.
+For each derivative it writes \(x-1/2=(\mathsf z+\mathsf z^{-1})/4\) and bounds the real norm by the sum of the absolute Laurent coefficients up to input degree \(550\) plus the monomial tail at radius \(1/2\).
+This avoids estimating a cancelling polynomial by its monomial norm.
+The residuals are below \(10^{-28}\) in \(C^3\) for the base, \(10^{-28}\) in \(C^2\) for both first slots, and \(10^{-29}\) in \(C^1\) for the mixed slot.
+The trial scalars, within \(2\cdot10^{-6}\), are
+\[
+ 29.576303,\qquad-470.390745,\qquad80.770604+12.836770\,i,\qquad-3760.880304-2549.992118\,i,
+\]
+for the base, the order, the forcing and the mixed slot.
+By \eqref{eq:jeterr} the uncorrected map slots change by at most \(2\cdot10^{-61},2\cdot10^{-38},2\cdot10^{-32},2\cdot10^{-8}\).
+With \(|M|\le7\), \(|M'|\le15\), \(|M''|\le55\) and \(|M'''|<10^4\) at the base, the residual \(R=\Lambda_*v_*-Tv_*=M\mathcal H/q\) of the actual operator satisfies
+\[
+ \|R_0\|_3<4\cdot10^{-21},\qquad\|R_a\|_2<10^{-16},\qquad\|R_{uv}\|_1<.02,
+\]
+for \(a=u,v\).
+The same product estimate separately gives \(\|R_0\|_1<2\cdot10^{-24}\) and \(\|R_0\|_2<10^{-23}\).
+For a normalized difference \(e(0)=0\) with \((\Lambda-T)e+bv_{0*}=F\), evaluation at zero and differentiation give \(|b|\le\|F\|_0+.45\|e'\|\) and \(12\|e'\|\le\|F'\|+1.01|b|\).
+They use \((Te)'=e'(qx)+e'(G)+M'e(G)\), \(MG'=1\), \(G(0)=1\) and \(\Lambda>29\).
+So \(\max(\|e\|_1,|b|)\le2\|F\|_1\).
+Two further differentiations give
+\[
+ 26\|e''\|\le\|F''\|+2.01|b|+91\|e'\|,\qquad
+ 23\|e'''\|\le\|F'''\|+6.01|b|+11000\|e'\|+110\|e''\|.
+\]
+For the last inequality use \(0<G''<5\).
+The first of these two bounds gives \(\max(\|e\|_2,|b|)\le10\|F\|_2\).
+For \(F=-R_0\) the separate residual bounds now give \(\|e_0\|_3,|b_0|<10^{-20}\).
+The first-slot forcing \(-R_a-b_0v_{a*}+(T_a-\Lambda_{a*})e_0\) gives errors below \(2\cdot10^{-11}\), since \(T_a\) has norm below \(10^8\) from \(C^{j+1}\) to \(C^j\).
+The mixed forcing is
+\[
+ -R_{uv}-b_0v_{uv*}+(T_{uv}-\Lambda_{uv*})e_0
+ +\sum_{(a,b)=(u,v),(v,u)}\bigl((T_a-\Lambda_{a*})e_b-b_av_b\bigr).
+\]
+Here \(\|T_{uv}\|<10^{13}\) from \(C^3\) to \(C^1\), and with the restored base inequalities \(\|e_0'\|,|b_0|<4\cdot10^{-24}\) and \(\|e_0''\|<10^{-22}\), so the forcing has \(C^1\) norm below \(.03\).
+So the mixed eigenvalue error is below \(.06\) in each real computation.
+This bounds the actual simple marked eigenvalue, independently of the rest of the spectrum of the collocation matrix.
+
+\emph{Signs.}
+Put \(L_1=-q_1/q_\infty\) and \(L_2=-q_2/q_\infty+L_1^2/2\).
+The script \texttt{controls.py} combines \eqref{eq:jeterr}, the bounds on \(\mathsf h,\dot{\mathsf h}\) and the spectral errors in exact rational comparisons.
+It gives the bounds on \(L_1\), \(\gamma_2\), \(I_\phi\) and \(N_\phi\) in Proposition~\ref{pr:firstindex}.
+For the marked response, the same comparison gives \(-6.830<I_\delta<-6.829\), which will be used in \eqref{eq:gammaineq}.
+By \eqref{eq:IN}, \(B_q(0)<0\) and \(B_\delta(0)>0\).
+For the reciprocal, differentiating \(-q^{-2}\) gives
+\[
+ B_{q^{-1}}(0)=-q_\infty^{-2}B_q(0)+2q_1q_\infty^{-3}R_q=\frac{\mathsf k}{\pi q_\infty^2}\Bigl(N_q-2\frac{q_1}{q_\infty}I_q\Bigr),
+\]
+and the parenthesis exceeds \(.15\).
+The scale has \(B_{|\alpha|}(0)=-R_q/q_\infty>0\), consistent with the same calculation.
+This proves Proposition~\ref{pr:firstindex}.
+
+\subsection{The marked input and the vertical mode}\label{su:vertinput}
+
+This subsection proves the two facts used in Proposition~\ref{pr:vertical}: the left eigenfunctional detects the neutral mode, and the true limiting forcing excites it.
+The finite inequalities are exact integer comparisons, verified by the ancillary scripts \texttt{strip\_input.py} and \texttt{strip\_mode.py}, which read the witnesses \texttt{vector.json} and \texttt{testpolys.json} and the base data of \texttt{jets.json}.
+The script \texttt{strip\_controls.py} checks the rational margins of \eqref{eq:gammaineq} and of the moment bound below.
+Only the integer tests on the actual witnesses are used.
+Polynomial norms are sums of absolute coefficients on the unit disk of the independent variable unless qualified, with the arithmetic of Section~\ref{su:root}: integer numerators over \(D_*=2^{384}\), full integer convolutions followed by truncation, and one downward rounding per coefficient.
+The reference solution is that of Lemmas~\ref{le:root} and~\ref{le:identify}, with the base error \(10^{-63}\) of \eqref{eq:jeterr}.
+
+\emph{The marked input.}
+Write \(\Lambda_0=\delta_\infty\), \(\ell_0=2\log\Lambda_0\), and \(w(x)=v(qx)\) with \(w(0)=1\), where \(v\) is the cone eigenvector.
+On \(K_1=\{|x-1/2|\le1\}\) put \(x_j=G^{\circ j}(qx)\) and \(p_j=1/(G^{\circ j})'(qx)\).
+Then \(w=\mathcal K_{\Lambda_0}w\), with the induced operator \(\mathcal K_\Lambda\) of the proof of Theorem~\ref{th:allorders}, that is, \(q\Lambda\,\mathcal K_\Lambda W=\sum_{j\ge0}\Lambda^{-j}p_jW(x_j)\).
+
+\begin{lemma}\label{le:projection}
+Let \(\Lambda_*\) and \(w_*\) be the dyadic number and polynomial of \texttt{vector.json}.
+Then \(|\Lambda_*-\Lambda_0|<3\cdot10^{-29}\) and \(\sup_{K_1}|w-w_*|<2\cdot10^{-30}\).
+In particular \(29.5763032000988108519<\delta_\infty<29.576303200098810852\).
+Let \(s\) be the time series of Section~\ref{su:root} at \(X_\infty\), so that \(W(qx)=s(x)\), and put \(\mathsf P(x)=q\,\eul^{\ell_0s(x)}/s'(x)\).
+Then the left eigenfunctional of Proposition~\ref{pr:cone} does not annihilate \(\mathsf P\).
+\end{lemma}
+
+\begin{proof}
+The logarithms use the odd series after reduction by \(32\), with ratio at most \(1/9\), so the error through degree \(319\) is below \(10^{-149}\).
+The degree-\(110\) polynomial \(g_*\) checked by \texttt{strip\_input.py} satisfies \(|g_*(-1/2)-1|+\|g_*'-f_*'g_*\|<2\cdot10^{-78}\) with \(f_*=-2L_*s_*\), in translated coordinates.
+By \eqref{eq:expdefect}, with \(\|\eul^{\pm f_*}\|\le\eul^{4.4}\), its distance to the normalized exponential is below \(10^{-70}\), and since \(s(-1/2)=0\) in translated coordinates the base displacement gives \(\|G-g_*\|<10^{-57}\) and derivative error below \(10^{-55}\) on radius \(.55\).
+The norms of \(g_*\) through two derivatives are below \(3\), \(6\) and \(21\), and \(|1/G'|<10\) on radius \(.55\), since \(\|s_*\|_{.55}<.42\) and \(2s_*'(0)-\|s_*'\|_{.55}>.30\).
+
+All \(x_j\) have translated modulus below \(.55\) on \(K_1\).
+Through \(512\) steps this is the orbit estimate of Section~\ref{su:root}.
+Afterwards the even orbit lies in the half-plane \(\Re Y>260\) at entry, which is forward invariant for the square, and the odd images are within \(.07\) of \(c\).
+So the words are strictly interior disk maps.
+They contract the disk metric uniformly and preserve the real interval, so every sufficiently long composition maps \(K_1\) into the tube of Theorem~\ref{th:allorders}, and substituting the induced equation that many times extends \(w\) to \(K_1\), by normal convergence and \(\Lambda_0>29\).
+
+For the first \(22\) words the script verifies \(\|p_1\|<.50\), \(\|p_2\|<2.2\), \(\|p_j\|<21\) for \(1\le j\le22\), and
+\[
+ \Bigl\|\sum_{j<22}\Lambda_*^{-j}p_jw_*(x_j)-q\Lambda_*w_*\Bigr\|<10^{-35} .
+\]
+The orbit computations use degree \(55\), argument norms below \(.539\), inverse norms below \(6\), Horner intermediate norms below \(4\), discarded norms below \(10^{-59}\) per product and reciprocal defects below \(10^{-108}\).
+Each Horner error costs at most three product errors, the orbit error is below \(10^{-47}\) by the pair bound of Section~\ref{su:root}, the reciprocal errors are below \(10^{-43}\), and the propagated product errors are at most \(6.1^j\cdot22\cdot22\cdot10^{-43}\) at step \(j\), within the stated margins after the geometric weights.
+The polynomial \(w_*\) has norm below \(1.01\), derivative norm below \(.002\) and anchor defect below \(10^{-48}\).
+The tail of the series is at most \(1.01\cdot21\cdot29^{-22}/(1-10/29)\).
+So the full residual is below \(3\cdot10^{-31}\).
+
+Now use the supremum norm on \(K_1\).
+For real \(\Lambda\ge29\) the part of \(q\Lambda\mathcal K_\Lambda\) with \(j>0\) has norm below \(.021\) and \(\Lambda\)-derivative below \(.001\), by the bounds above and the same tail with the factor \(j/\Lambda\).
+On functions vanishing at \(0\) the word with \(j=0\) has norm at most \(.07\), by the Schwarz lemma at \(0\), since \(|qx|\le1.5q\) and the disk coordinate is \(qx/(.75+.5qx)\).
+Write \(E_w=\|w-w_*\|_\infty\) and \(d_0=|\Lambda_0-\Lambda_*|\).
+Subtracting the two equations and evaluating at \(0\) gives
+\[
+ .96E_w\le.091E_w+.035d_0+3.1\cdot10^{-31},\qquad.03338\,d_0\le.021E_w+.0011d_0+3.1\cdot10^{-31},
+\]
+using \(q\Lambda_0>1-q\) in the first.
+These give the two bounds and, with the slack in \(\Lambda_*\), the enclosure of \(\delta_\infty\).
+
+In attracting time the homogeneous field \(\eul^{\ell_0W}\), pulled back to the induced section, is a nonzero multiple of \(\mathsf P\), since \(W(qx)=s(x)\) and a field in time is divided by the derivative of time in space.
+Applying the left eigenfunctional to \((\delta-T)\mathcal U=(I-\mathcal B\mathcal U)/q\) in the proof of Theorem~\ref{th:allorders} shows that its restriction to the input space annihilates the range of \(I-\mathcal K_{\Lambda_0}\), and this restriction is nonzero by density.
+Suppose it annihilated \(\mathsf P\).
+Then \((\Lambda_0-T)e=\mathsf P\), \(e(0)=0\), has a solution \(e\in C^1\), by Fredholm simplicity, after subtracting a multiple of the eigenvector.
+With \(M=1/G'\), \(|M(0)|<.45\) and \(|M'|G\le1\) by Lemma~\ref{le:root}.
+Evaluation at \(0\) gives \(\mathsf P(0)\le.45\|e'\|_\infty\).
+Differentiating, the two transported derivatives cost \(2\) and the remaining term at most \(1\) in units of \(\|e'\|_\infty\), so \(26\|e'\|_\infty\le\|\mathsf P'\|_\infty\).
+But \(s'>0\), \(s''>0\), \(s(1)<2.67/6.799\), \(s'<3.21/6.799\) and \(s''/s'<1.11/2.23\), by Lemma~\ref{le:root}, so \(\mathsf P/\mathsf P(0)<15\) and \(0<\mathsf P'/\mathsf P<3.21\).
+Since \(.45\cdot15\cdot3.21<26\), the two inequalities are incompatible.
+\end{proof}
+
+\emph{The repelling integral.}
+In the remainder of this subsection \(\ell=\ell_0\) and \(\Lambda=\Lambda_0\).
+Let \(a_c=G''(c)/4\) and \(\mu_a(u)=u/(1-a_cu)\).
+In the coordinate \(x=c+\mu_a(u)\) the reversing map \(\tilde g\) has no quadratic term and its square \(\widetilde D=\tilde g\circ\tilde g\) has no quartic term.
+Write \(\widetilde D(u)=u-\beta u^3+\cdots\), \(b=1/(2\beta)\) and \(Z=-b/u^2\), and on the upper repelling petal take \(u=i\sqrt{b/Z}\).
+Then \(Z(\widetilde D)=Z-1+\varsigma/Z+O(Z^{-3/2})\), where \(\varsigma=b[u^2]\Delta_Z\) and \(\Delta_Z=Z-Z(\widetilde D)=b((\widetilde D/u)^{-2}-1)/u^2\).
+Put
+\[
+ p_w(u)=\frac{(1-a_cu)^2w(c+\mu_a(u))}{q\Lambda},\qquad f_w(u)=p_w(u)+\frac{p_w(\tilde g(u))}{\Lambda\,\tilde g'(u)} .
+\]
+The square equation for a vector field in this coordinate has forcing \(f_w\), since the transported unknown is \(v(c+\mu_a(u))/\mu_a'(u)\), and a coboundary is \(V-\Lambda^{-2}V(\widetilde D)/\widetilde D'\).
+Let \(Q_0\) and \(V_*\) be the second and first polynomials of \texttt{testpolys.json}, put
+\[
+ U_0=-Z-\varsigma\log Z+Q_0(u),\qquad e_1=\Delta_Z-1+2\varsigma\log(\widetilde D/u)+Q_0(\widetilde D)-Q_0 ,
+\]
+with the logarithm vanishing at \(u=0\), so that \(e_1=U_0(\widetilde D)-U_0-1\), and put \(r_0=.29\), \(R_0=b/r_0^2\), \(\kappa_1=3/2+\varsigma\ell\) and \(X_1=\ell R_0\).
+
+\begin{lemma}\label{le:repelling}
+After subtraction of a polynomial coboundary, the forcing \(f_w\) has a residual \(R_f\) vanishing to order \(16\) at \(u=0\), and the integral
+\[
+ \mathbf I_{\rm rep}=\int_{R_0-i\infty}^{R_0+i\infty}\eul^{-\ell U(Z)}U_Z^2\,\frac{-2Z}u\,R_f(u)\,dZ ,
+\]
+with \(U\) the normalized repelling clock, is nonzero.
+Up to orientation and a nonzero factor it is the difference of the two tilted particular solutions across the tilt zero, after removal of the homogeneous factor, and the integral on the other repelling arm is its conjugate up to orientation and normalization.
+\end{lemma}
+
+\begin{proof}
+\emph{The clock.}
+In the coefficient norm of radius \(.34\) the integer tests give \(\|\Delta_Z-1\|<.09\), \(\|e_1\|<8\cdot10^{-7}\), \(\|Q_0\|<.085\) and \(\|uQ_0'\|<.111\), with the errors described below.
+The coefficients of \(e_1\) through degree two vanish identically, by the choice of \(\varsigma\) and the missing quartic term.
+For \(\Re Z>4\) the branch \(u=i\sqrt{b/Z}\) stays within \(.34\), and the inverse step is \(Z\mapsto Z+1+\epsilon(Z)\) with \(|\epsilon|<.09\), by Rouch\'e's theorem.
+With \(Z_j\) the \(j\)-th inverse iterate, \(U=U_0-\sum_{j\ge1}e_1(u(Z_j))\) is the exact forward Abel coordinate, by shifting the summation index in \(U(\widetilde D)-U\).
+The correction has modulus below \(8\cdot10^{-6}\), since \(\sum_{j\ge1}(4/(4+.91j))^{3/2}\le8/.91\), it tends to zero at infinity in the half-plane, and its \(Z\)-derivative on \(\Re Z\ge5.3\) is below \(8\cdot10^{-6}\) by Cauchy's estimate.
+So \(U\) is the normalized repelling clock up to a constant, by pulling back the limiting derivative along inverse iterates, and the lower arm is obtained by conjugation.
+
+\emph{The residual.}
+In \(z=u/r_0\) let \(\mathsf W\) be the degree-\(212\) polynomial of \texttt{strip\_mode.py}.
+It approximates
+\[
+ \eul^{-\ell Q_0(u)}U_{0,Z}^2\bigl[f_w-V_*+\Lambda^{-2}V_*(\widetilde D)/\widetilde D'\bigr],\qquad U_{0,Z}=-1-\frac{\varsigma+uQ_0'/2}Z .
+\]
+The script verifies \(3.586<\kappa_1<3.587\), \(36.52<X_1<36.53\), and, with \(\mathsf W_{\ge n}\) and \(\mathsf W_{<n}\) the parts of degree at least \(n\) and below \(n\),
+\[
+\begin{gathered}
+ \|\mathsf W\|<1.04\cdot10^{-23},\qquad\|\mathsf W_{\ge110}\|<3.7\cdot10^{-26},\qquad\|\mathsf W_{<80}\|<10^{-67},\\
+ (-1)^j\mathsf W_{81+2j}>2\cdot10^{-26}\ (0\le j\le14),\qquad \mathsf W_{81}>9.5\cdot10^{-25} .
+\end{gathered}
+\]
+The residual before multiplication has norm below \(9.6\cdot10^{-24}\) and norm below \(10^{-70}\) through degree \(79\), and the multiplier has norm below \(1.55\).
+
+The errors are controlled as follows.
+The two spatial changes are evaluated as \(y=G(c+\mu_a)-c\) and \(\tilde g=y/(1+a_cy)\), then \(\widetilde D=\tilde g\circ\tilde g\), \(\Delta_Z\) by the displayed quotient, and the logarithm by integrating \((\widetilde D/u)'/(\widetilde D/u)\).
+The known jets of \(\tilde g\) and \(\widetilde D\) are set exactly, with tested discrepancies below \(10^{-75}\) and \(10^{-85}\).
+At radius \(.34\) the norms of \(\mu_a\), \(\tilde g\) and \(\widetilde D\) are below \(.421\), \(.370\) and \(.391\), and at \(.29\) those of \(\tilde g\) and \(\widetilde D\) are below \(.307\) and \(.32\).
+Intermediate Horner norms are below \(2\), reciprocals have product defect below \(10^{-108}\), the tail per product is below \(10^{-65}\) in the clock tests and \(10^{-50}\) elsewhere, and \(\eul^{-\ell Q_0}\) has constant term \(1\) and differential defect below \(2\cdot10^{-50}\).
+The composition \(\tilde g\circ\tilde g\) needs the outer map beyond radius \(.34\).
+The script rescales the retained coefficients of each copy of \(\tilde g\) to radius \(.40\) and verifies the defining identity \((1+a_cy_4)\tilde g_4-y_4=0\) there, with \(\|y_4\|<1.18\), \(\|\tilde g_4\|<.46\) and defect plus largest tail below \(10^{-70}\).
+For the true \(y_4\) the substitution error is below \(10^{-51}\), by \(\|c-1/2+\mu_a\|<.63\) at radius \(.40\) and the bound on \(G-g_*\), and the inverse of \(1+a_cy_4\) has norm below \(3\).
+So each outer polynomial has error below \(10^{-49}\) on radius \(.40\), its derivative on \(.37\) has norm below \(200\), and all errors before the final evaluation of \(V_*(\widetilde D)\) on radius \(.29\) are below \(10^{-40}\).
+Differentiation of retained polynomials costs at most \(212/.29\), an error \(\epsilon\) in \(\widetilde D/u\) changes the logarithm by at most \(2\epsilon\), since \(\|\widetilde D/u-1\|<.2\), and the derivative cost for \(V_*(\widetilde D)\) is at most \(80\cdot1.42/.34\).
+These leave errors below \(10^{-38}\) for \(\widetilde D\), below \(10^{-30}\) for the clock tests and below \(10^{-35}\) for the chart errors in the residual, all for the analytic map and the fixed trial pair.
+Finally substitute the true pair.
+At the arguments \(c+\mu_a(u)\) and \(c+\mu_a(\tilde g(u))\) the translated norm is below \(.49\), so Lemma~\ref{le:projection} costs at most \(2\cdot10^{-30}/(1-.49)\) per evaluation, and with \((1+.5571\cdot.307)^2<1.38\), \(q\Lambda>.96\) and the inverse bounds the total change of the residual is below \(2\cdot10^{-29}\).
+Cancel its first \(16\) coefficients by adding to \(V_*\) a polynomial of degree at most \(15\).
+On that space the pullback \(\Lambda^{-2}V(\widetilde D)/\widetilde D'\) has norm at most \(1.33(.32/.29)^{15}/29^2<.008\), so the correction costs at most \(2.1\cdot10^{-29}\).
+Denote the resulting residual by \(R_f\).
+On the line \(\Re Z=R_0\), with \(z=i\sqrt{R_0/Z}\),
+\begin{equation}\label{eq:repres}
+ \bigl|\eul^{-\ell(U+Z+\varsigma\log Z)}U_Z^2R_f(u)-\mathsf W_{\ge80}(z)\bigr|<10^{-26}|z|^{16} ,
+\end{equation}
+since before correcting the clock the error has norm below \(2\cdot10^{-28}\) and order at least \(16\), \(|U_{0,Z}|<1.1\) and \(|\eul^{-\ell Q_0}|<1.8\) on the line, and the clock correction changes the multiplier by less than \(.0002\).
+
+\emph{Identification.}
+Take the left seam far into the repelling petal and subtract the particular polynomial vector, which is admissible on either tilt by its polynomial growth.
+By uniqueness under the mode gap, the remaining solution on each tilt is the kernel integral of Step~5 of the proof of Proposition~\ref{pr:cylinder} for the corrected forcing, which in time is \(U_uR_f\).
+The kernels with indices \(0\) and \(-1\) differ by \(2\pi i\eul^{\ell v}\).
+Move both contours to a common vertical seam before subtracting, with the unit strip of evaluation between the seam and its translate, so that no pole crosses.
+On the ends the zero mode of each kernel is on its decaying side up to vertical, and the other side has a strict margin \(2\pi\).
+On the neutral edge the integrand is \(O(|Z|^{\kappa_1-8})\) and the closing arcs have length \(O(|Z|)\), so they tend to zero.
+For \(|\Im Z|\) large and \(\Re Z\ge-\epsilon|\Im Z|\) the first \(2\epsilon|\Im Z|+O(1)\) inverse steps keep \(|Z_j|\ge|\Im Z|/2\) with increments \(1+O(1/|Z_j|)\), after which the half-plane estimates apply, so the common line can be taken in \(Z\).
+The Jacobian is \(U_Z\,dZ\), and \(1/u_Z=-2Z/u\).
+This proves the identification, and the same contour calculation gives zero for a translated exact coboundary.
+
+\emph{Nonvanishing.}
+Divide \(\mathbf I_{\rm rep}\) by the nonzero common factor coming from \(-2Z/u=2iZ^{3/2}/\sqrt b\), \(Z=R_0(1+iy)\), the differential and \(\eul^{X_1}R_0^{\kappa_1}\).
+By \eqref{eq:repres} and the tail bound, the resulting integral differs from that of the terms of degrees \(80\) to \(109\) of \(\mathsf W\) by at most
+\[
+ (10^{-26}+3.7\cdot10^{-26})\int_\R(1+y^2)^{(\kappa_1-8)/2}dy<1.5\cdot10^{-25} .
+\]
+The monomial of degree \(n\) contributes exactly \(i^n\mathsf W_n\,2\pi\eul^{-X_1}X_1^{s_n-1}/\Gamma(s_n)\), with \(s_n=n/2-\kappa_1\), by Fourier inversion of the gamma density.
+In the imaginary part the fifteen odd terms have the same sign.
+For \(n=81\), \(36.913<s_{81}<36.914\), and Stirling's upper bound with the factor \(\exp(1/(12s))\), together with \(\log(X_1/s)\ge1-s/X_1\), shows that the positive weight exceeds \(.35\).
+Since \(.35\cdot9.5\cdot10^{-25}>1.5\cdot10^{-25}\), \(\mathbf I_{\rm rep}\ne0\), whatever the even components.
+\end{proof}
+
+The exact coboundary is the control here: an analytic coboundary has zero transfer even at a resonant tilt, so the change of tilt alone does not produce a jump.

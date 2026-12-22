@@ -1,5 +1,5 @@
 """Exact rational comparisons for Lemmas B.1 and B.3 and the proof of
-Proposition 6.1 of 'The Feigenbaum fixed point at the ends of its
+Proposition 6.2 of 'The Feigenbaum fixed point at the ends of its
 parameters' (Appendix B). Standard library only. Run: python -B period_bounds.py
 Each upper bound uses a positive exponential majorant or squaring.
 No approximate profile or parameter samples enter these calculations.

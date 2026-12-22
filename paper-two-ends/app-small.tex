@@ -2,7 +2,8 @@
 
 This appendix treats the slices \(p=m+2\) with \(m\) small, on the quadratic slice \(d=2\).
 It proves Proposition~\ref{pr:smallperiodlower}.
-It then gives a shape coordinate in the free spatial scale, a sufficient criterion for the exact radius, and, for period two, the asymptotics of a real continuation that reaches the end \(s=-1\).
+It then gives a shape coordinate in the free spatial scale and a sufficient criterion for the exact radius, and proves Theorem~\ref{th:smallperiods} with it.
+For period two it gives a conjugate pair of local folds of a split form of the equations.
 
 \emph{Inverse coordinates.}
 Let \(\varphi\) be even, near \(\varphi_0\) on a stadium about \([-1,1]\), with \(\varphi(x)=f(x^2)\).
@@ -367,328 +368,512 @@ The same argument applies to \(X\) under the stated hypothesis.
 The radius in \(\varrho=t/16\) is \(\Xi(1)/16\).
 \end{proof}
 
-\emph{Period two.}
-On the slice \(m=0\) one has \(t=s\).
-Put \(R=-s\) and \(\rho=1/\omega\), and write \(T=\rho\mathcal K\), so that \(\mathcal K\circ\sigma=T\).
-The readout is \(Y=\pi R/(8a)\).
-The next three results concern a real continuation of the marked solution toward \(s=-1\).
-They are conditional on the stated properties of the continuation.
+\emph{Periods three and four.}
+We now prove Theorem~\ref{th:smallperiods}.
+For \(m=1,2\) we construct the marked shape and its marked eigenvector at fixed \(t\) on the whole disk \(|z|\le1\) of the bent free scale, with error bounds and a bound for the inverse of the derivative that hold at every point of the disk.
+Proposition~\ref{pr:bentfold} then gives the radius.
+At \(m=0\) the same shape gives the lower bound.
+The proof is computer-assisted.
+Its inequalities are verified in ball arithmetic (Arb, through python-flint) on exact rational and dyadic data, by the scripts in the folder \texttt{smallperiods} of the ancillary files.
+Each inequality is stated where it is used, with the script that checks it, and the scalar comparisons between the stated bounds are repeated in \texttt{scalar\_bounds.py}.
+All numerical bounds below are rounded outward from the computed balls.
 
-\begin{proposition}\label{pr:negativeedgecomparison}
-For the slice \(m=0\) suppose a connected real continuation of the marked solution has \(0<R,\rho,a,b<1\), \(\beta=-b\), \(\mathcal K(\beta)=0\), \(\mathcal K'(\beta)=1\), \(\mathcal K'>0\) and \(\mathsf S\mathcal K\ge0\) on \([-1,1)\).
-Suppose it has the endpoint identities
-\[
- -\mathcal K(-1)=RT(a),\qquad a\mathcal K'(-1)=RT'(a),\qquad \mathcal K(-p_0)=-RT(-a),\qquad \sigma(p_0)=a\sigma(-1)
-\]
-with \(p_0=\mathsf P(-1)\in(0,1)\), \(\sigma(-1)\in[-1,\beta)\), and \(\mathcal K(\sigma(y))=T(y)\) at the arguments in these identities.
-Assume \(a<b\) somewhere along the continuation.
-Then \(a<b\) throughout it.
-As \(a\to1\), with \(\mathsf h=1-a\) and \(w=(b-a)/\mathsf h^2\), one has
-\[
- w=O(1),\qquad \frac{1-R}{\mathsf h^2}\le\frac14-(w-1)^2+o(1) .
-\]
-In particular \(R\to1\), and \(Y=\pi R/(8a)\) is singular there.
-The spatial singularity also follows if, instead of assuming \(a\to1\), one assumes \(\rho\to0\) as \(R\to1\) along this continuation.
-\end{proposition}
-
-\begin{proof}
-Put \(D_0=1+b\), \(\eta=1-b\), \(j=(\mathcal K')^{-1/2}\), \(A=-\mathcal K(-1)\) and \(C=\mathcal K'(-1)\).
-Then \(j''=-j\,\mathsf S\mathcal K/2\le0\), so \(j\) is positive and concave on \([-1,1)\), with \(j(\beta)=1\).
-For \(y_1<y_2<z<1\), concavity gives \(j(y_2)\ge(z-y_2)j(y_1)/(z-y_1)\), and \(z\to1\) shows that \(j(y)/(1-y)\) is nondecreasing.
-So \(j\le(1-y)/D_0\) left of \(\beta\) and \(j\ge(1-y)/D_0\) right of \(\beta\).
-Integrating \(\mathcal K'=j^{-2}\) gives
-\begin{equation}\label{eq:edgekernel}
- A\ge A_0:=\frac{\eta D_0}2,\qquad C\ge C_0:=\frac{D_0^2}4,\qquad \mathcal K(a\beta)\le B_0:=\frac{\mathsf hbD_0}{D_0-\mathsf hb} .
+\emph{A gauge at the repeller.}
+Let \(b_{\rm rep}=-\beta\) and \(\rho=1/\omega\), and let \(\mathcal H\) be the inverse of \(\mathcal K\), extended as in the proof of Theorem~\ref{th:quad}.
+Put \(\mathsf g(x)=f(b_{\rm rep}^2x)/b_{\rm rep}\) and \(\mathsf H(z)=\mathcal H(b_{\rm rep}z)/b_{\rm rep}\).
+Then \(\mathsf g(1)=-1\), \(\mathsf H(0)=-1\), \(\mathsf H'(0)=1\) and \(\omega=-2\mathsf g'(1)\).
+With \(q=a^2\), a solution of \eqref{eq:invchart} near the marked germ is the same as a solution of
+\begin{equation}\label{eq:gauge}
+ \mathsf H(z)=\mathsf g\bigl(\mathsf H(\rho z)^2\bigr),\qquad \mathsf H(v(x))=a\,\mathsf g(x),\qquad \mathsf H(\tau v(x))=-\mathsf g(qx),
 \end{equation}
-Also \(\mathcal K(a)\le(a+b)D_0/\mathsf h\), and \(j(y)\le j(a)(1-y)/\mathsf h\) on \([\beta,a]\) gives \(\mathcal K(a)\ge\mathcal K'(a)\mathsf h(a+b)/D_0\).
-The function \(\mathcal K'=j^{-2}\) is convex, and \(\mathcal L=\mathcal K''/\mathcal K'\) increases, since \(\mathcal L'=\mathsf S\mathcal K+\mathcal L^2/2\).
+where \(v(x)=b_{\rm rep}^{-1}\mathcal K(ay)\) for \(y=f(b_{\rm rep}^2x)\).
+Indeed \(ay=ab_{\rm rep}\,\mathsf g(x)\) and \(\mathsf P(y)=\varphi(ab_{\rm rep}\sqrt x)=b_{\rm rep}\,\mathsf g(qx)\).
+So the last identity of \eqref{eq:invchart} is the third equation of \eqref{eq:gauge} after division by \(b_{\rm rep}\), and the first equation is the Koenigs equation.
+As in Proposition~\ref{pr:freeslice} we treat \(a\) as a free parameter and \(\tau\) as an unknown.
+The shape then does not depend on \(m\), and the slice enters only through \(t=\tau\omega^{m+1}/4^m\).
+On the slice the readouts are \(Y=-\pi t/(8a)\) and \(X=3\pi^2t^2\zeta/128\), where \(\zeta\) is the marked eigenvalue of the fixed-slice derivative (proof of Proposition~\ref{pr:smallperiodlower}).
 
-Whenever \(a\le b\), \(-a\ge\beta\) gives \(\mathcal K(-a)\ge0\), so \(\mathcal K(-p_0)\le0\) and \(p_0\ge b\).
+\emph{The fixed-slice derivative in the gauge.}
+For an input \(\mathsf g\) and a scale \(a\), let \(v\) solve the third equation of \eqref{eq:gauge}.
+The fixed-slice return is \(a^{-1}\mathsf H(v)\), with \(a\) chosen so that its value at \(1\) is \(-1\).
+Differentiating in \(a\) and eliminating \(\partial_av\) by the derivatives in \(x\) of the last two equations of \eqref{eq:gauge} shows that a change of \(a\) changes the return by \(\mathcal V\,\dot a/a\), where
+\[
+ \mathcal V(x)=2x\mathsf g'(x)-\mathsf g(x),\qquad \mathcal V(1)=1-\omega\ne0 .
+\]
+Hold \(t\) fixed, so that \(\tau=4^mt\rho^{m+1}\).
+Let \(k\) be a tangent to \(\mathsf g\) with \(k(1)=0\), let \(\dot{\mathsf H}\) be the induced variation of \(\mathsf H\), and put \(r=\dot\rho/\rho=2\rho k'(1)\) and \(\mathsf y=\tau\dot v\), where \(\dot v\) is the variation of \(v\) at fixed \(a\).
+The variation of the return at fixed \(a\) is \(a^{-1}(\dot{\mathsf H}(v)+\mathsf H'(v)\dot v)\), and \(\dot v\) is determined by the variation of the third equation, in which \(\tau\) moves by \((m+1)r\tau\).
+This return is conjugate, by the dilation \(b\) of its input and output, to the fixed-slice return of \eqref{eq:chebT}.
+So \(k\) is an eigenvector of the fixed-slice derivative with eigenvalue \(\zeta\) exactly when, for some scalar \(\upsilon\),
+\begin{equation}\label{eq:gaugespec}
+ \tau\bigl(\dot{\mathsf H}(v)+\mathsf H'(v)\,\mathsf y/\tau\bigr)-\hat\zeta k-\upsilon\mathcal V=0,\qquad \dot{\mathsf H}(\tau v)+\mathsf H'(\tau v)\bigl(\mathsf y+(m+1)r\tau v\bigr)+k(qx)=0,
+\end{equation}
+together with the linearized Koenigs equation for \(\dot{\mathsf H}\), where \(\hat\zeta=a\tau\zeta\).
+The scalar \(\upsilon\) is \(-\tau\dot a\), and the condition \(k(1)=0\) on the output fixes it.
+We normalize \(k(0)=1\).
+On the slice the readouts become
+\begin{equation}\label{eq:gaugereadouts}
+ Y=-\frac{\pi\hat\tau\omega^{m+1}}{8\cdot4^m},\qquad X=\frac{3\pi^2\hat\tau\omega^{2m+2}}{128\cdot16^m}\,\hat\zeta,\qquad \hat\tau=\frac\tau a .
+\end{equation}
+The only term of \eqref{eq:gaugespec} that is not linear in the spectral unknowns is \(\hat\zeta k\).
+
+\emph{The centered chart.}
+Power series about \(x=0\) do not converge on the images that occur, so we center the spatial variable.
+Write \(x=.45+1.1\xi\), \(G(\xi)=\mathsf g(x)\) and \(H(Z)=\mathsf H(.46Z)\).
+Put \(v=v_0+a\tilde v\) with \(\tilde v(0)=0\).
+Define eight inputs \(u_i\) and four intermediate values \(I_i\) by
+\[
+ (u_0,u_1,u_2)=\Bigl(\rho Z,\frac{\rho^2v}{.46},\frac{\rho\tau v}{.46}\Bigr),\qquad I_i=H(u_i)\ (i\le2),\qquad I_3=G(u_4),
+\]
+\[
+ u_{i+3}=\frac{I_i^2-.45}{1.1}\ (0\le i\le3),\qquad u_7=\frac{qx-.45}{1.1} .
+\]
+Then \(\mathsf L_2=G(u_6)\) is \(\mathsf H(v)\) computed through two steps of the Koenigs equation, and \(\mathsf L_1=G(u_5)\) is \(\mathsf H(\tau v)\) computed through one step.
+The shape system consists of the rows
+\begin{equation}\label{eq:centrows}
+ \mathsf L_2-aG,\qquad H-G(u_3),\qquad \mathsf L_1+G(u_7),\qquad G(.5)+1,
+\end{equation}
+in the unknowns \(G\), the coefficients of order at least two of \(H\), \(v_0\), \(\tilde v\) and \(\hat\tau\).
+Here \(H(0)=-1\) and \(H'(0)=.46\) are fixed, \(\omega=-2G'(.5)/1.1\) and \(\rho=1/\omega\).
+The second row is kept in the orders at least two in \(Z\).
+At a solution its two remaining orders follow from \(G(.5)=-1\) and \(\rho\omega=1\).
+The positive degrees in \(\xi\) of the first and third rows are divided by \(-a\) and by \(a^2\), respectively.
+These divisions are removable throughout a neighborhood of the data used below, since \(v-v_0\) carries the factor \(a\), \(\tau(v-v_0)\) carries \(a^2\), and so do the nonconstant terms of \(\mathsf g(qx)\).
+The spectral system is \eqref{eq:gaugespec} in the same chart, in the unknowns \(k\), the variation \(j\) of \(H\) in the orders at least two, \(\mathsf y\), \(\hat\zeta\) and \(\upsilon\), with the two scalar rows \(k(1)=0\) and \(k(0)=1\).
+Its first row is the variation of \(\mathsf L_2\) multiplied by \(\tau\), and its second row the variation of \(\mathsf L_1\) plus \(k(qx)\).
+No division by \(a\) or \(\tau\) occurs in it.
+
+\emph{Data and norms.}
+The scale is \(a=-u(z)\), with \(u\) as in Theorem~\ref{th:smallperiods}, and for \(m=0\) we use the circle of \(m=1\).
+The predictors are polynomials in \(z\).
+Their coefficients are the decimal strings of \texttt{data1.txt}, \texttt{data2.txt} and \texttt{data0.txt}, read as exact rationals.
+After a header line, each line gives one polynomial in increasing powers of \(z\).
+In order they are \(40\) coefficients of \(G\), \(30\) free coefficients of \(H\), then \(v_0\) and \(39\) coefficients of \(\tilde v\), then \(\hat\tau\), and then the same blocks for \(k,j,\mathsf y\) followed by \(\hat\zeta\) and \(\upsilon\).
+The first \(111\) lines of \texttt{data0.txt} and \texttt{data1.txt} agree, which \texttt{real0.py} checks, so the three slices share one shape.
+How the predictors were computed plays no role.
+Coefficient sequences in \(\xi\) and \(Z\) carry the sum norm of the Wiener algebra, in which multiplication has norm one.
+Tuples carry the sum of the norms of their entries, and operators the maximum column sum.
+The following lemma passes from roots of unity to the disk.
+
+\begin{lemma}\label{le:mesh}
+Let \(f\) be holomorphic on a neighborhood of \(|z|\le1.08\) with values in a Banach space, and \(\|f\|\le K\) there.
+For integers \(0<D<N\) put \(E=K\,1.08^{-D}/.08\).
 Then
-\begin{equation}\label{eq:edgeTb}
- T(b)\le T(p_0)=\mathcal K(a\sigma(-1))<\mathcal K(a\beta)\le B_0 .
-\end{equation}
-If \(a=b\), the first row gives \(R=A/T(b)>A_0/B_0=(1+a^2)/(2a)\ge1\), which is impossible.
-So \(a<b\) persists along the connected continuation.
-
-Now let \(a\to1\) and put \(v=b-a\in(0,\mathsf h)\).
-By \eqref{eq:edgeTb}, \(T(a)\le T(b)<B_0=\mathsf h(1+O(\mathsf h))\), and \(RT'(a)=aC\ge1-O(\mathsf h)\).
-The tangent bound \(j(y)\le j(a)(1+\tfrac12\mathcal L(a)(a-y))\) on \([\beta,a]\), integrated, gives \(\mathcal K(a)\ge\mathcal K'(a)(a+b)/(1+\tfrac12(a+b)\mathcal L(a))\).
-Hence
 \[
- \frac{T''(a)}{2T'(a)}\ge\frac{T'(a)}{T(a)}-\frac1{a+b}\ge\frac{1-O(\mathsf h)}{\mathsf h} .
+ \sup_{|z|\le1}\|f(z)\|\le E+\sec\frac{\pi D}{2N}\Bigl(\max_{z^N=1}\|f(z)\|+E\Bigr) .
 \]
-Since \(T''/T'=\mathcal L\) increases, \(T''\ge T''(a)\) on \([a,b]\), and Taylor's formula gives
-\begin{equation}\label{eq:edgeTaylor}
- RB_0\ge RT(b)\ge A_0+aC_0v+(1-O(\mathsf h))\frac{v^2}{\mathsf h} .
-\end{equation}
-Uniformly for \(0\le v\le\mathsf h\), \(B_0-A_0-aC_0v=2\mathsf hv-v^2/2+O(\mathsf h^3)\).
-This expansion and the one for bounded \(w\) below follow by clearing the denominator \(D_0-\mathsf hb\), and the ancillary script \texttt{edge\_identities.py} checks them in exact arithmetic.
-With \(R<1\), \eqref{eq:edgeTaylor} gives \(v^2\le O(\mathsf h^2v+\mathsf h^4)\), so \(v=O(\mathsf h^2)\) and \(1-R=O(\mathsf h^2)\).
-In particular \(A\sim\mathsf h\).
-
-From \(A=R\rho\mathcal K(a)\) and \(aC=A\mathcal K'(a)/\mathcal K(a)\) we get \(\rho\ge(1-o(1))\mathsf h^2/4\) and \(C\le1+o(1)\).
-So \(\mathcal K'\le1+o(1)\) on \([-1,\beta]\) by convexity.
-Since \(\mathcal K(\sigma(-1))=-\rho A\), \(\beta-\sigma(-1)\ge(1-o(1))\mathsf h^3/4\).
-On \([\beta,a\beta]\), convexity and the secant of \(\mathcal K'\) from \(-1\) to \(\beta\) give \(\mathcal K'\ge1-o(1)\), since \(\eta\sim\mathsf h\).
-Also \(a\sigma(-1)>\beta\), because \(T(b)>0\).
-So \eqref{eq:edgeTb} improves to \(T(b)\le B_0-(1-o(1))\mathsf h^3/4\).
-For bounded \(w\), \(B_0-A_0-aC_0v=(2w-1/2)\mathsf h^3+O(\mathsf h^4)\).
-Substituting both facts in \eqref{eq:edgeTaylor} gives \((1-R)B_0\le\mathsf h^3(\tfrac14-(w-1)^2+o(1))\), which is the claim since \(B_0\sim\mathsf h\).
-
-If \(Y\) extended analytically to \(R=1\), then \(a=\pi R/(8Y)\) would be analytic there with \(a\to1\), forcing \(\mathsf h=O(1-R)\), contrary to \(1-R=O(\mathsf h^2)\).
-Finally suppose \(\rho\to0\) as \(R\to1\), and that \(Y\) is analytic.
-Then \(a\) stays away from zero.
-If \(a\) stayed away from \(1\) along a sequence, \(\mathcal K'(a)\le D_0^2/\mathsf h^2\) would stay bounded, contrary to \(aC=R\rho\mathcal K'(a)\) and \(C\ge1/4\).
-So \(a\to1\), and the previous contradiction applies.
-\end{proof}
-
-\begin{proposition}\label{th:negativeedgerigidity}
-Under the hypotheses of Proposition~\ref{pr:negativeedgecomparison}, assume that the real matching identities
-\[
- \mathcal K(-\mathsf P(y))=-R\rho\mathcal K(ay),\qquad \sigma(\mathsf P(y))=a\sigma(y),\qquad \mathcal K(\sigma(y))=\rho\mathcal K(y)
-\]
-hold on \([-1,1)\), with real analytic branches there, \(0<\mathsf P(y)<1\) and \(\sigma(y)\in[-1,1)\).
-If \(a\to1\), then
-\[
- b-a\sim(1-a)^2,\qquad 1+s\sim\rho\sim\frac{(1-a)^2}4,\qquad Y(s)=\frac\pi8\bigl(1+2\sqrt{1+s}+o(\sqrt{1+s})\bigr).
-\]
-\end{proposition}
+If \(f\) is a polynomial of degree at most \(D\), the same holds with \(E=0\).
+For any \(f\), linear interpolation between adjacent \(N\)th roots of unity on the unit circle has error at most \(5\sup\|\partial_\theta^2f\|/N^2\).
+\end{lemma}
 
 \begin{proof}
-We keep the notation of the previous proof.
-
-\emph{The derivative row at \(-1\).}
-Keeping \(A\) in \eqref{eq:edgeTaylor} gives \(A-A_0=O(\mathsf h^3)\).
-Write \(j=(1-y)/D_0+g\).
-Then \(g\) is concave, \(g(\beta)=0\), \(g\le0\) on \([-1,\beta]\) and \(g\ge0\) on \([\beta,1)\), so \(g'(\beta)\ge0\).
-Since \(A-A_0=\int_{-1}^\beta(j^{-2}-((1-y)/D_0)^{-2})\) and \(j\le(1-y)/D_0\le2\) there, \(\int_{-1}^\beta|g|=O(\mathsf h^3)\).
-The tangent bound \(g(y)\le g'(\beta)(y-\beta)\) gives \(g'(\beta)=O(\mathsf h)\), and \(0\le g(y)\le O(\mathsf h)(y-\beta)\) for \(y\ge\beta\).
-On the left, \(-g\) is convex and vanishes at \(\beta\), hence nonincreasing, so \(|g(\beta-\eta/2)|=O(\mathsf h^2)\), and concavity bounds the slope of \(g\) closer to \(\beta\) by \(O(\mathsf h)\).
-Hence \(\mathcal K'=1+O(\mathsf h^2)\) within \(O(\mathsf h^2)\) of \(\beta\), and \(\mathcal K'(y)=1+(y-\beta)+O(\mathsf h^2)\) for \(0\le y-\beta=O(\mathsf h)\).
-
-Put \(J_0=D_0j/(1-y)\), nondecreasing with \(J_0(\beta)=1\).
-The substitution \(y=1-\mathsf h\mathsf x\) gives
-\[
- \frac{\mathcal K(a)}{\mathsf h\mathcal K'(a)}=\int_1^{D_0/\mathsf h}\Bigl(\frac{J_0(a)}{J_0(1-\mathsf h\mathsf x)}\Bigr)^2\frac{d\mathsf x}{\mathsf x^2}=\frac A{aC\mathsf h}\longrightarrow1 .
-\]
-The ratio inside is at least \(1\).
-For fixed large \(M\), \(J_0(1-\mathsf h\mathsf x)\le1+O(1/M)\) on \([M,2M]\) by the bound on \(g\).
-If \(J_0(a)\ge1+\epsilon\) along a sequence, the integral would exceed \(1\) by a fixed amount.
-So \(J_0(a)\to1\), \(\mathcal K'(a)\sim4/\mathsf h^2\), and the derivative row \(aC=R\rho\mathcal K'(a)\) gives \(\rho\sim\mathsf h^2/4\).
-
-Since \(\mathcal K(-a)=O(\mathsf h^2)\), the value row gives \(p_0=b+O(\mathsf h^4)\), and similarly \(\sigma(-1)=\beta+O(\mathsf h^3)\).
-Differentiating the first two matching identities at \(y=-1\) and using \(\mathcal K'(\sigma)\sigma'=\rho\mathcal K'\) gives
-\[
- C=RT'(p_0)\,\frac{\mathcal K'(-a)\,\mathcal K'(\sigma(-1))}{\mathcal K'(-p_0)\,\mathcal K'(a\sigma(-1))} .
-\]
-Here \(\mathcal K'(a\sigma(-1))=1+\mathsf h+O(\mathsf h^2)\) and the other three factors are \(1+O(\mathsf h^2)\).
-Since \(A\le aC\mathsf h(1+O(\mathsf h))\), the tangent bound above gives \(\mathcal L(a)\ge2/\mathsf h-O(1)\).
-Concavity and positivity of \(j\) give \(\mathcal L=-2j'/j\le2/(1-y)\).
-So \(\mathcal L=2/\mathsf h+O(1)\) on \([a,p_0]\), and \(T'(p_0)/T'(a)=1+2w\mathsf h+O(\mathsf h^2)\).
-Dividing the last display by \(aC=RT'(a)\) gives \(1/a=1+(2w-1)\mathsf h+O(\mathsf h^2)\), so \(w=1+O(\mathsf h)\).
-
-\emph{The stretched coordinate.}
-Logarithmic differentiation of the three matching identities gives
-\begin{equation}\label{eq:edgeL}
- \mathcal L(y)-a\mathcal L(ay)=\mathsf P'(y)\bigl(\mathcal L(\mathsf P(y))+\mathcal L(-\mathsf P(y))\bigr)+\sigma'(y)\bigl(\mathcal L(\sigma(y))-a\mathcal L(a\sigma(y))\bigr).
-\end{equation}
-On each fixed \([-1,z]\), \(0\le z<1\), \(\mathcal K\) and \(\mathcal K'\) are bounded.
-So \(\mathsf P=b+O(\mathsf h^2)\), \(\sigma=\beta+O(\mathsf h^2)\) and \(\mathsf P',\sigma'=O(\mathsf h^2)\), using \(\mathsf P'=R\rho a\mathcal K'(ay)/\mathcal K'(-\mathsf P)\).
-Also \(\mathsf P\ge b>a\), and \(\mathcal L(\mathsf P)=2/\mathsf h+O(1)\).
-Concavity bounds \(g'\) by \(O(\mathsf h)\) from \(\beta-O(\mathsf h^2)\) to \(z\), using the left slope bound and a chord to \(1\).
-So \(\mathcal L=2/(1-y)+O(\mathsf h)\) there.
-For \(y\in[-1,\beta]\) one has \(ay\ge-a>\beta\), and \eqref{eq:edgeL} gives \(\mathcal L(y)=1+O(\mathsf h)\).
-Hence \(C=1-\mathsf h+O(\mathsf h^2)\).
-At \(y=0\), \eqref{eq:edgeL} reads \(\mathsf h(2+O(\mathsf h))=R\rho a(4+O(\mathsf h))(2/\mathsf h+O(1))+O(\mathsf h^2)\), so \(4\rho/\mathsf h^2=1+O(\mathsf h)\).
-
-For \(\mathsf x\ge\mathsf h/D_0\) put
-\[
- F_{\mathsf h}(\mathsf x)=\frac{T(1-\mathsf h/\mathsf x)}{\mathsf h},\qquad f_{\mathsf h}(\mathsf x)=\frac{F_{\mathsf h}(\mathsf x)-\mathsf x}{\mathsf h} .
-\]
-The substitution is fractional linear, so \(\mathsf SF_{\mathsf h}\ge0\), and \(F_{\mathsf h}'(\mathsf x)=\rho D_0^2/(\mathsf h^2J_0(1-\mathsf h/\mathsf x)^2)\) is nonincreasing and convex.
-At \(\mathsf x=1\), from \(A-A_0=O(\mathsf h^3)\), \(w=1+O(\mathsf h)\) and the two scalar rows,
-\[
- F_{\mathsf h}(1)=1-\tfrac32\mathsf h+O(\mathsf h^2),\qquad F_{\mathsf h}'(1)=1-2\mathsf h+O(\mathsf h^2),\qquad F_{\mathsf h}''(1)=F_{\mathsf h}'(1)(\mathsf h\mathcal L(a)-2)=O(\mathsf h).
-\]
-Monotonicity and the value \(\rho D_0^2/\mathsf h^2=1+O(\mathsf h)\) at \(\mathsf x=\mathsf h/D_0\) give \(F_{\mathsf h}'=1+O(\mathsf h)\) on \([\mathsf h/D_0,1]\).
-Right of \(1\) the same holds on compacta, by monotonicity and the tangent of the convex \(F_{\mathsf h}'\) at \(1\).
-On each compact subinterval of \((0,\infty)\), \(f_{\mathsf h}''\) is nonpositive, nondecreasing and bounded by secant estimates.
-So every sequence \(\mathsf h\to0\) has a subsequence with \(f_{\mathsf h}\to f\) in \(C^1\) on compacta.
-The limit has \(f(1)=-3/2\) and \(f'(1)=-2\), and \(f'\) is nonincreasing, convex and bounded near \(0\).
-
-\emph{Rigidity.}
-For \(\mathsf x\) in a compact subinterval of \((0,\infty)\) put \(y=1-\mathsf h/\mathsf x\) and \(\mathsf z=\mathsf x/(1+\mathsf x)\).
-For increments \(\mathsf u=O(\mathsf h)\), \(\mathcal K(\beta+\mathsf u)=\mathsf u+\mathsf u^2/2+O(\mathsf h^3)\), since \(\mathcal L=1+O(\mathsf h)\) there.
-The stretched coordinate of \(ay\) is \(\mathsf h/(1-ay)=\mathsf x/(\mathsf x+a)=\mathsf z+\mathsf h\mathsf x/(1+\mathsf x)^2+O(\mathsf h^2)\).
-On the chosen subsequence the first matching identity and \(R=1+O(\mathsf h^2)\) give
-\[
- \mathsf P(y)=b+\mathsf h\mathsf z+\mathsf h^2\bigl(f(\mathsf z)+\mathsf x/(1+\mathsf x)^2+\mathsf z^2/2\bigr)+o(\mathsf h^2),
-\]
-hence, with \(\eta=\mathsf h-\mathsf h^2+o(\mathsf h^2)\),
-\[
- \frac{\mathsf h}{1-\mathsf P(y)}=1+\mathsf x+\mathsf h\bigl((1+\mathsf x)^2(1+f(\mathsf z))+\mathsf x+\mathsf x^2/2\bigr)+o(\mathsf h).
-\]
-The Koenigs identity gives \(\sigma(y)=\beta+\mathsf h\mathsf x+\mathsf h^2(f(\mathsf x)-\mathsf x^2/2)+o(\mathsf h^2)\), whence
-\[
- T(\mathsf P(y))=\mathcal K(a\sigma(y))=\mathsf h(1+\mathsf x)+\mathsf h^2(f(\mathsf x)-1/2)+o(\mathsf h^2).
-\]
-Substituting the expression for \(\mathsf h/(1-\mathsf P(y))\) into \(T(\mathsf P(y))=\mathsf hF_{\mathsf h}(\mathsf h/(1-\mathsf P(y)))\) gives, for \(\mathcal G=f+3/2\),
-\begin{equation}\label{eq:edgerig}
- \mathcal G(\mathsf x)=\mathcal G(\mathsf x+1)+(1+\mathsf x)^2\mathcal G\Bigl(\frac{\mathsf x}{1+\mathsf x}\Bigr)\qquad(\mathsf x>0).
-\end{equation}
-The distributional derivative \(\nu=\mathcal G'''\) is a nonnegative measure, by convexity of \(f'\).
-It has finite mass on \((1,\infty)\), since \(f''\) is nonpositive and nondecreasing, and \(\int_{(0,1)}\mathsf x^2d\nu<\infty\), by integration by parts and the integrability of \(-f''\) near \(0\).
-For smooth \(\mathcal G\), the third derivative of \((1+\mathsf x)^2\mathcal G(\mathsf x/(1+\mathsf x))\) is \((1+\mathsf x)^{-4}\mathcal G'''(\mathsf x/(1+\mathsf x))\), and local smoothing transfers this to \(\nu\).
-Differentiating \eqref{eq:edgerig} three times and changing variables gives, for nonnegative test functions \(\phi\),
-\[
- \int\phi\,d\nu=\int_{(1,\infty)}\phi(y-1)\,d\nu(y)+\int_{(0,1)}(1-y)^2\phi\Bigl(\frac y{1-y}\Bigr)d\nu(y).
-\]
-By monotone convergence this extends to \(\phi(y)=y^2/(1+y^2)\), for which both sides are finite.
-For \(y>1\), \(\phi(y-1)<\phi(y)\), and for \(y<1\), with \(y'=y/(1-y)>y\), \((1-y)^2\phi(y')=y^2/(1+y'^2)<\phi(y)\).
-A possible atom at \(1\) appears only on the left.
-So \(\nu=0\), and \(\mathcal G\) is quadratic.
-Substitution in \eqref{eq:edgerig} gives \(\mathcal G=g_0(1-\mathsf x^2)\), and \(\mathcal G'(1)=-2\) gives \(f=-1/2-\mathsf x^2\).
-The limit is unique, so the convergence holds without passing to subsequences.
-The nonnegative measures \(f_{\mathsf h}'''\) tend to zero on compact sets, and \(0\le\mathsf SF_{\mathsf h}\le\mathsf hf_{\mathsf h}'''/F_{\mathsf h}'\).
-Hence \(\int_I\mathsf SF_{\mathsf h}=o(\mathsf h)\) on each compact \(I\subset(0,\infty)\).
-
-\emph{Return to the spatial interval.}
-Fix \(0<z<1\) and put \(I_z=[-1,z]\) and \(W=\mathsf S\mathcal K\ge0\).
-The Schwarzian chain rule applied to the three matching identities gives
-\[
- W(y)=a^2W(ay)+\mathsf P'(y)^2\bigl(W(\mathsf P(y))-W(-\mathsf P(y))\bigr)+\sigma'(y)^2\bigl(W(\sigma(y))-a^2W(a\sigma(y))\bigr).
-\]
-Discard the two negative terms.
-On \(\mathsf P(I_z)\) the stretched coordinate lies in \([1/2,2]\), and \(\mathsf SF_{\mathsf h}(\mathsf x)=\mathsf h^2W(1-\mathsf h/\mathsf x)/\mathsf x^4\), so \(\int_{\mathsf P(I_z)}W\le(4/\mathsf h)\int_{1/2}^2\mathsf SF_{\mathsf h}=o(1)\).
-Since \(\mathsf P',\sigma'=O(\mathsf h^2)\) and \(aI_z,\sigma(I_z)\subset I_z\) for small \(\mathsf h\), integration gives \((1-a-O(\mathsf h^2))\int_{I_z}W\le o(\mathsf h^2)\), so \(\int_{I_z}W=o(\mathsf h)\).
-As \(j''=-Wj/2\), \(g'=g'(\beta)+o(\mathsf h)\) uniformly on \(I_z\).
-The formula for \(F_{\mathsf h}'(1)\) and \(4\rho/\mathsf h^2=1+O(\mathsf h)\) give \(J_0(a)=1+O(\mathsf h)\).
-By monotonicity \(0\le g(z)\le C_1\mathsf h(1-z)\) with \(C_1\) independent of \(z\).
-So \(\limsup g'(\beta)/\mathsf h\le C_1(1-z)/(1+z)\), and \(z\uparrow1\) gives \(g'(\beta)=o(\mathsf h)\).
-Hence \(g=o(\mathsf h^2)\) on \(O(\mathsf h)\)-neighborhoods of \(\beta\), and there
-\[
- \mathcal K(\beta+\mathsf u)=\frac{\mathsf u}{1-\mathsf u/D_0}+o(\mathsf h^3),\qquad \mathcal K'(\beta+\mathsf u)=(1-\mathsf u/D_0)^{-2}+o(\mathsf h^2).
-\]
-Now \(p_0-b=O(\mathsf h^4)\), \(T'\) is bounded on \([a,p_0]\), and \(\sigma(-1)=\beta-\rho A+o(\mathsf h^3)\).
-So \(T(b)=\mathcal K(a\sigma(-1))+O(\mathsf h^4)=B_0-\mathsf h^3/4+o(\mathsf h^3)\).
-The same formulas give \(A=A_0+o(\mathsf h^3)\) and \(C=C_0+o(\mathsf h^2)\).
-On \([a,b]\), \(\mathcal L=2/\mathsf h+O(1)\) and \(RT'=1+O(\mathsf h)\), so \(RT(b)=A_0+aC_0v+v^2/\mathsf h+o(\mathsf h^3)\).
-Subtracting, \((1-R)B_0=(2w-\tfrac12-w^2-\tfrac14)\mathsf h^3+o(\mathsf h^3)\sim\mathsf h^3/4\), since \(w\to1\).
-As \(B_0\sim\mathsf h\) and \(1+s=1-R\), this proves the first two equivalents.
-Substituting in \(Y=\pi R/(8a)\) gives the last.
+By Cauchy's estimate the Taylor coefficients of \(f\) beyond degree \(D\) contribute at most \(E\) on the unit disk.
+So it suffices to treat a polynomial \(f\) of degree at most \(D\), with maximum modulus \(M\) on the unit circle attained at \(\eul^{\mathrm i\theta_0}\).
+Choose a norming functional \(\ell\) of norm one with \(\ell(f(\eul^{\mathrm i\theta_0}))=M\).
+Then \(T(\theta)=\Re\bigl(\eul^{-\mathrm iD\theta}\ell(f(\eul^{\mathrm i(\theta_0+2\theta)}))\bigr)/M\) is a real trigonometric polynomial of degree at most \(D\), with \(|T|\le1\) and \(T(0)=1\).
+We claim \(T(\theta)\ge\cos(D\theta)\) for \(|\theta|\le\pi/D\).
+Suppose \(T(\theta_1)<\cos(D\theta_1)\) with \(0<\theta_1<\pi/D\), the negative side being symmetric.
+Choose \(\gamma>0\) small, and then \(\epsilon>0\) small, so that \(T(\theta_1)<(1+\epsilon)\cos(D\theta_1+\gamma)\) and \((1+\epsilon)\cos\gamma<1\).
+The difference \(T-(1+\epsilon)\cos(D\theta+\gamma)\) has the sign of \((-1)^{k+1}\) at the \(2D\) points \(\theta=(k\pi-\gamma)/D\) of a period, and so changes sign \(2D\) times.
+On the interval between \(\theta=-\gamma/D\) and \(\theta=(\pi-\gamma)/D\) it is negative, positive at \(0\), negative at \(\theta_1\), and positive.
+This gives two more sign changes, so the nonzero trigonometric polynomial of degree at most \(D\) would have more than \(2D\) zeros in a period.
+So the claim holds.
+Every point of the unit circle is within angle \(\pi/N\) of an \(N\)th root of unity, which corresponds to \(|\theta|\le\pi/(2N)\).
+Hence \(\max_{z^N=1}\|f\|\ge M\cos(\pi D/(2N))\), which is the polynomial case.
+For linear interpolation over an arc of length \(2\pi/N\) the error is at most \((2\pi/N)^2/8<5/N^2\) times the bound for the second derivative.
 \end{proof}
 
-\begin{proposition}\label{pr:negativeedgeshape}
-On a real marked \(m=0\) continuation with \(s\to-1\) through \((-1,0)\), suppose \(a\to1^-\), \(\beta\to-1^+\) and \(\rho\to0^+\).
-Let \(b=-\beta\), \(\mathsf h=1-a\), \(\eta=1-b\), \(y_0=\beta/a\), and \(\mathsf V(y)=(1-y)/U(y)\).
-Assume the real matching identities of Proposition~\ref{th:negativeedgerigidity}, together with the two scalar rows of Proposition~\ref{pr:negativeedgecomparison}, on the arguments used, including matching at \(y_0\).
-Assume the indicated negative square-root branches for \(\sigma\), \(\mathcal K'(\beta)=1\), and a real increasing injective Koenigs chart on the intervening intervals.
-No Schwarzian assumption on \(\mathcal K\) is imposed in this proposition.
-On the interval spanning \([-1,a]\), \(b\), and \(y_0\), suppose either \(\sup|\mathsf V''|=o(\rho)\), or \(\sup|\mathsf V''|=O(\rho)\) with \(\mathsf V''/\rho\to0\) locally uniformly away from \(1\), including the moving left endpoint.
-Then \(\mathsf h^2\sim4\rho\), \(\eta\sim\mathsf h\), and \(1+s=o(\mathsf h)\), so \(Y\) is singular at \(s=-1\).
-In the second case, if in addition \(\mathsf V''=o(\mathsf h\rho)\) on every \(O(\mathsf h)\) neighborhood of \(\beta\) in the indicated interval, then
+\emph{Defects.}
+The rows are evaluated on truncated spatial series.
+Since every outer function is a known polynomial, the retained coefficients are exact.
+For the omitted coefficients we use the following rule.
+If a series has sum norm at most \(K_\Delta\) on the spatial radius \(\Delta>1\), its coefficients from degree \(n\) on contribute at most \(K_\Delta\Delta^{-n}\) on the unit radius.
+The inputs at radius \(\Delta\) are bounded by their finite sums plus their tails estimated at \(\Delta+.07\), by composing polynomials with absolute coefficients.
+We use \(\Delta=1.6\) on the unit parameter circle and \(\Delta=1.22\) on the circle \(|z|=1.08\).
+With \(1024\) roots of unity and spatial truncation \(128\), \texttt{bounds.py} gives at every node, for both predictors, the input norms
 \[
- \eta=\mathsf h-\mathsf h^2+o(\mathsf h^2),\qquad 1+s\sim\mathsf h^2/4\sim\rho,\qquad Y(s)=\frac\pi8\bigl(1+2\sqrt{1+s}+o(\sqrt{1+s})\bigr).
+ \|u_i\|<(.400,.667,.696,.856,.522,.717,.647,.575)_{i=0,\dots,7},
 \]
-Alternatively, in place of the uniform hypotheses suppose \(1/U\) is Pick, real regular from \(z_*=\min(-1,y_0)\) to \(1\) except for its simple pole at \(1\), \(\mathsf V\) is analytic through \(1\), and \(|\mathsf V''(z_*)|=O(\rho^2)\).
-Then \(\mathsf h^2\sim4\rho\), \(1+s=O(\mathsf h^2)\), and \(Y\) is singular at \(s=-1\).
-With \(|\mathsf V''(z_*)|=o(\rho^2)\) the three displayed asymptotics follow.
+and the defects \(\|F\|<1.26\cdot10^{-20}\) and \(\|F_\zeta\|<2.84\cdot10^{-10}\) of the shape and spectral systems (\texttt{unit1.out}, \texttt{unit2.out}).
+On the circle \(|z|=1.08\), with \(2048\) roots and truncation \(64\), the same script gives input norms below \((.441,.775,.891,.893,.556,.775,.750,.609)\) (\texttt{outer1.out}, \texttt{outer2.out}).
+To pass to the whole circle \(|z|=1.08\), \texttt{transfer.py} propagates bounds for each input and its first two angular derivatives through the compositions, from the absolute coefficient sums with weights \(j^k1.08^j\), \(k\le2\).
+After each input the interpolation estimate of Lemma~\ref{le:mesh} sharpens the bound on the input itself.
+The resulting suprema are below \((.442,.776,.892,.894,.559,.778,.871,.610)\), all strictly less than one.
+The constant coefficient of \(\omega\) dominates its tail there by more than \(1.8\).
+On the unit circle the Cauchy bound for the second angular derivative is \(.9(2/.08^2+1/.08)\), and the \(1024\) nodes give the uniform bounds
+\begin{equation}\label{eq:unitinputs}
+ \|u_i\|<(.402,.669,.697,.858,.524,.719,.649,.577)_{i=0,\dots,7}\qquad(|z|\le1),
+\end{equation}
+On \(|z|=1.08\) the coefficient sums give \(\|G\|<4.3\), \(\|G'\|<5.6\), \(\|H\|<1.7\), \(\|H'\|<1\), \(\|v\|<4.5\), \(|\tau|<.49\), \(|\rho|<.53\), a spectral tuple of norm below \(20\), and \(.2\le|a|<.46\).
+Write \(b_i=2I_iG'(u_{i+3})/1.1\) and \(h_i=H'(u_i)\), and let
+\[
+ \mathsf m_2=\frac{b_3b_1h_1\rho^2}{.46},\qquad \mathsf m_1=\frac{b_2h_2\rho}{.46}
+\]
+be the derivatives of \(\mathsf L_2\) and \(\mathsf L_1\) in their scalar arguments \(v\) and \(\tau v\).
+Then \(\|b_i\|<44\), \(\|\mathsf m_2\|<1200\) and \(\|\mathsf m_1\|<51\) there, so \(\|F\|<300\).
+A unit variation of \(G\) gives \(|\dot\rho/\rho|<1\), since \(\max_jj(.5)^{j-1}=1\).
+The lifted argument variations have norm below \(20\) per unit variation, so the variations of the three lifts are below \(21\), \(925\) and \(40701\) before the row scales, which are at most \(25\).
+Thus \(10^7\) bounds either derivative in its own unknowns and the spectral defect on \(|z|=1.08\).
+Lemma~\ref{le:mesh} with \(D=825\) and \(N=1024\) gives on the closed unit disk
+\begin{equation}\label{eq:unitdefects}
+ \|F\|<5\cdot10^{-20},\qquad \|F_\zeta\|<10^{-9} .
+\end{equation}
+
+\emph{The inverse of the derivative on the disk.}
+Let \(D_*\) be either the derivative of the shape system in its unknowns, or the derivative of the spectral system in its own unknowns at frozen shape.
+Let \(P_f\) keep the orders below \(48\), \(36\) and \(48\) in the three spatial blocks and all scalars, and let \(Q_f=1-P_f\) and \(D_f=P_fD_*P_f\).
+The columns of \(D_*\) are the direct derivatives of the rows.
+On the tail only multiplication survives at leading order: a high column of the argument block acts by multiplication with \((-\mathsf m_2,\hat\tau\mathsf m_1)\) in the shape system and with \((\mathsf m_2,\mathsf m_1)\) in the spectral system, since a high shape column moves \(v\) by \(a\) times its input.
+The script \texttt{inverse.py} converts floating-point inverse proposals \(A_i\) at the \(640\)th roots of unity to exact complex dyadics and multiplies them by \(D_f\) in ball arithmetic.
+No floating-point solver is used as a proof of invertibility.
+In the order shape, spectrum, it gives at every node
+\[
+ \|D_f\|<14,\qquad \|A_i\|<(18.19,11.29),\qquad \|A_iD_f-I\|<10^{-12},\qquad \|Q_fD_*P_f\|<.881
+\]
+(\texttt{inverse1.out}, \texttt{inverse2.out}, \texttt{extra.out}).
+For the last bound the omitted rows through spatial degree \(95\) are summed, and the rest cost at most \(10^8(1.6)^{-96}\) by the tail rule at radius \(1.6\), where \texttt{extra.py} bounds all eight inputs by \(1.12\).
+The same nodes give the multiplier bounds
+\[
+ \|\mathsf m_2\|<1.741,\qquad \|\mathsf m_1-1\|<.305,\qquad \|b_3b_1\|<28.01,\qquad \|b_2\|<6.23,\qquad \|b_3\|<5.07 .
+\]
+These five are below \(2000\) on \(|z|=1.08\).
+Lemma~\ref{le:mesh} with \(D=245\) for them, and with \(D=300\), \(K=10^7\) for the off-diagonal block, gives on the closed unit disk
+\begin{equation}\label{eq:unitmult}
+ \|\mathsf m_2\|<2.2,\quad \|\mathsf m_1-1\|<.39,\quad \|b_3b_1\|<35,\quad \|b_2\|<8,\quad \|b_3\|<7,\quad \|Q_fD_*P_f\|<1.3 .
+\end{equation}
+
+Next we exclude interior singularities of \(D_f\).
+Let \(A\) be the discrete Fourier interpolation polynomial of the \(A_i\) in the degrees \(0,\dots,639\), truncated after degree \(155\) for the shape and \(205\) for the spectrum.
+The interval discrete Fourier transform in \texttt{inverse.py} bounds the largest column sum of the discarded coefficients by \(2.3\cdot10^{-6}\).
+No holomorphic inverse is assumed in this step.
+By the polynomial case of Lemma~\ref{le:mesh}, \(A\) has norm below \(20\) and \(13\) on the disk.
+Truncate \(D_f\) after degree \(400\) in \(z\).
+The remainder is below \(5.34\cdot10^{-6}\) on the unit disk, by the bound \(10^7\) on \(|z|=1.08\).
+The product of \(A\) with the truncation is a polynomial of degree at most \(605\).
+At the nodes it differs from the identity by less than \(10^{-12}+14(2.3\cdot10^{-6})+20(5.34\cdot10^{-6})\).
+The polynomial case of Lemma~\ref{le:mesh} with \(\sec(605\pi/1280)<11.66\), and the omitted product, give \(\|AD_f-I\|<.002\) on the closed disk.
+So \(D_f^{-1}\) exists at every point of the disk, with norm below \(21\) for the shape and \(14\) for the spectrum.
+
+On the infinite tail keep only the block multiplications
+\[
+ M_{\rm s}(k,j,\mathsf y)=(k-\mathsf m_2\mathsf y,\ j,\ \hat\tau\mathsf m_1\mathsf y),\qquad M_{\rm e}(k,j,\mathsf y)=(-\hat\zeta k+\mathsf m_2\mathsf y,\ j,\ \mathsf m_1\mathsf y),
+\]
+where tail variables are increments.
+The scalar margins in \texttt{transfer.out} give \(|\hat\tau|>.280\) and \(|\hat\zeta|>.146\) on the disk, by dominance of the constant terms.
+So \eqref{eq:unitmult} gives inverse norms below \(19\) and \(27\).
+The error made by keeping only this action on tail inputs, including the finite output rows, has norm below \(.00066\).
+For a profile monomial of degree \(i\ge48\) one has \(|2\rho k'(1)|<4\cdot10^{-13}\), and by \eqref{eq:unitinputs} the error is at most
+\[
+ .858^{48}+5(.649^{48}+7\cdot.524^{48})+25(.719^{48}+.577^{48})+10^{-8}<.00066 ,
+\]
+where \(10^{-8}\) covers the endpoint evaluations and the terms in \(r\).
+For a Koenigs monomial of degree at least \(36\) the bound is \(15(.402)^{36}+175(.669)^{36}+200(.697)^{36}<.00066\), using \(\|b_0\|<15\).
+The argument block is exact, and the factors \(5\) and \(25\) bound the row scales on the boundary.
+The resulting block lower triangular operator has inverse norm at most \(\max(19,(1+19\cdot1.3)21)\) for the shape and \(\max(27,(1+27\cdot1.3)14)\) for the spectrum, both below \(540\).
+A Neumann series now gives, for both derivatives at the predictors, uniformly on the closed disk,
+\begin{equation}\label{eq:unitinverse}
+ \|D_*^{-1}\|<850 .
+\end{equation}
+
+\emph{The shape and the eigenvector.}
+The coefficient totals in \texttt{transfer.out} give on the unit disk
+\[
+ \|G\|<3.89,\quad\|G'\|<4.86,\quad\|G''\|<3.59,\quad \|H\|<1.599,\quad\|H'\|<.765,\quad\|H''\|<.395,
+\]
+and \(|\rho|<.459\), \(\|v\|<3.8\), \(|\hat\tau|<.994\), \(|\tau|<.412\).
+For shape increments of norm \(l\le10^{-4}\) one has \(|\Delta\rho|\le.4l\), \(|\Delta\omega|\le2l/1.1\), \(\|\Delta v\|\le l\) and \(|\Delta\tau|\le.412l\).
+Substituting successively gives, per unit \(l\), the changes \(4\) in \(u_0,u_1,u_2\), \(4.1\) in \(I_0,I_1,I_2\), \(13\) in \(u_3,u_4,u_5\), \(65\) in \(I_3\), \(461\) in \(u_6\) and \(0\) in \(u_7\).
+Each difference of compositions costs the norm of the derivative times the change of argument, plus \(l\) for the change of the outer function, and the last square costs \(2(3.9)65/1.1<461\).
+So the inputs stay below \(.86\) by \eqref{eq:unitinputs}, the rows are holomorphic on the ball of radius \(10^{-4}\), and \(\|F\|<300\) there.
+Take the preconditioned Newton map with the inverse of \eqref{eq:unitinverse} on the ball of radius \(10^{-16}\) about the shape predictor.
+Its displacement at the center is at most \(850\cdot5\cdot10^{-20}\), by \eqref{eq:unitdefects}.
+On that ball the derivative varies by at most \(4\cdot300\cdot10^{-16}/(10^{-4}-10^{-16})^2\), by Cauchy's estimate on a polydisk in two variables with equal radii.
+After multiplication by \(850\) this is below \(.011\).
+So the map contracts the ball into itself, and it gives a shape solution holomorphic in \(z\) on the closed disk, within \(10^{-16}\) of the predictor.
+
+The spectral rows contain \(\mathcal V\), and so a spatial derivative of \(\mathsf g\), which is not a bounded operation on the Wiener algebra.
+Let \(E_1\) and \(E_2\) be the scaled rows of \eqref{eq:centrows} containing \(\mathsf L_2\) and \(\mathsf L_1\).
+Differentiating both unscaled rows in \(x\) and eliminating \(v'\) gives
+\begin{equation}\label{eq:gprime}
+ \mathsf g'(x)=\frac{\mathsf m_2}{\hat\tau\mathsf m_1}\bigl(E_2'(x)-\mathsf g'(qx)\bigr)+E_1'(x) .
+\end{equation}
+At the solution the residual derivatives vanish, and \eqref{eq:gprime} expresses \(\mathsf g'\) through \(\mathsf g'(qx)\), whose argument has norm below \(.577\).
+At the predictor the two residual derivatives have combined norm at most \(128(1.26\cdot10^{-20}+3\cdot10^{-24})\) on the \(1024\) nodes.
+Indeed the retained degrees cost at most a factor \(128\), and on the omitted part \(i\,1.6^{-i}\) decreases from \(i=128\) on.
+On \(|z|=1.08\) their sum is below \(10^8\), so Lemma~\ref{le:mesh} with \(D=900\) bounds the combined derivative on the disk by \(10^{-17}\).
+For the change from the predictor to the solution, differences of outer functions at arguments of norm at most \(.86\) cost a factor \(\max_ii(.86)^{i-1}<3\).
+So \(\Delta h_i\) costs at most \(5\), the first three \(\Delta b_i\) at most \(190\) each and \(\Delta b_3\) at most \(13000\), per unit \(l\).
+The first three \(b_i\) have norm below \(15\) and the last below \(36\).
+The product rule gives costs below \(80000\) for \(\mathsf m_2\) and \(240\) for \(\mathsf m_1\), and \(\|(\hat\tau\mathsf m_1)^{-1}\|<6\) on both shapes by \eqref{eq:unitmult}.
+So \(\Delta(\mathsf m_2/(\hat\tau\mathsf m_1))\) costs below \(510000\), the change of \(\mathsf g'(qx)\) costs at most \(3\), and \eqref{eq:gprime} with \(\|x\|=1.55\) gives \(\|\Delta\mathcal V\|<8\cdot10^{-10}\).
+
+The part of the spectral system that is linear in its unknowns, apart from the term \(\upsilon\mathcal V\), has norm below \(400\) on the shape ball of radius \(10^{-4}\).
+Indeed \(\|\mathsf m_2\|<10.2\), \(\|\mathsf m_1\|<1.414\) and \(|r|\le1\) per unit input there, the first row costs less than \(.413(1+36+36\cdot15)+10.2(1+2\cdot.413\cdot3.81)<282\), the second less than \(30\), the Koenigs row less than \(32\), and the two scalar rows at most \(2\).
+By Cauchy's estimate this part varies by at most \(4.1\cdot10^{-10}\) between the predictor and the solution.
+The spectral predictor has norm below \(8.6\), so by \eqref{eq:unitdefects} the spectral defect at the solution shape is below \(1.2\cdot10^{-8}\).
+The derivative at the center varies by less than \(1.3\cdot10^{-9}\), and the only quadratic term is \(\hat\zeta k\).
+With the inverse of \eqref{eq:unitinverse}, the Newton map on the ball of radius \(2\cdot10^{-5}\) about the spectral predictor has displacement below \(1.03\cdot10^{-5}\) and Lipschitz constant at most \(850(1.3\cdot10^{-9}+4\cdot10^{-5})<.035\).
+So it gives a spectral solution holomorphic in \(z\) on the closed disk.
+All estimates are strict, so both solutions extend to a neighborhood of the closed disk.
+
+\emph{Marking.}
+At \(z=0\) we have \(a=\tau=0\) and \(\mathsf L_2(v)=0\), and the constant term of the third row gives \(\mathsf g(0)=1\).
+The positive degrees of the third row then see only the linear term of \(\mathsf g\) and the argument variation times \(\hat\tau\mathsf m_1=\hat\tau\ne0\), so \(\tilde v\) is linear, and the first row forces \(\mathsf g\) to be affine.
+Hence \(\mathsf g=1-2x\), \(\omega=4\), and \(\mathsf H(v)=-\cos\sqrt{2v}\) is the unique normalized Koenigs series.
+The validated \(v_0\) lies within \(.001\) of \(\pi^2/8\), so it is that zero of \(\mathsf H\), and the first derivatives give \(\hat\tau=-2/\pi\).
+The derivative of the shape system is invertible at \(z=0\) by \eqref{eq:unitinverse}, and the marked shape branch of Proposition~\ref{pr:freeslice} solves the same equations for small \(a\) and tends to these data.
+So the validated shape is the marked branch near \(z=0\), by the implicit function theorem, and on the disk it is the continuation of the marked shape along \(u\).
+At \(z=0\), before the output projection, the rescaled fixed-slice derivative is the constant function \(A(x)=-(2/\pi)k(0)\), since \(\mathsf H'(v_0)=2/\pi\) and \(\mathsf y=-k(0)\) in the short row.
+The endpoint projection subtracts \(\mathcal V A(1)/\mathcal V(1)\), where \(\mathcal V=-1-2x\).
+Thus the limiting operator sends \(k\) to \(-4k(0)(1-x)/(3\pi)\), and its simple nonzero eigenvalue is \(-4/(3\pi)\) on \(k=1-x\).
+So \(\hat\zeta/(a\tau)\) is the marked eigenvalue near \(z=0\), and \(X\) in \eqref{eq:gaugereadouts} continues the marked spectral readout.
+This identification uses the normalization \(k(0)=1\) at \(z=0\), not an ordering of the spectrum elsewhere on the disk.
+
+\emph{The folds.}
+Here \(\Xi_m(z)=t=a\hat\tau\omega^{m+1}/4^m\).
+Let \(\Xi_{m,0}\) be the same expression at the predictor.
+The checks below are in \texttt{fold.py} (\texttt{fold.out}).
+The relative error of \(\Xi_m/z\) on the unit disk is below \(10^{-15}\) in logarithm, since \(\hat\tau\) and \(\omega\) change by at most \(10^{-16}\) and \(2\cdot10^{-16}/1.1\), and are bounded below by \(.280\) and \(2.18\).
+The absolute error in \(\Xi_m\) is below \(5\cdot10^{-15}\), by \(|a|\le.412\) (\(.340\) for \(m=2\)), \(|\hat\tau|<.994\) and \(|\omega|<5.82\).
+Cauchy's estimate bounds the error in \(\Xi_m'\) on the brackets by \(9\cdot10^{-12}\).
+At the bracket endpoints \(\Xi_{m,0}'\) is positive on the left and negative on the right, with modulus above \(3.8\cdot10^{-11}\).
+So \(\Xi_m\) has a real critical point in the bracket.
+On the bracket \(|\Xi_{m,0}'|<10^{-8}\), so the value of \(\Xi_{m,0}\) at the midpoint, with error \(6\cdot10^{-15}\), encloses the critical value.
+Division by \(16\) gives the stated decimals.
+
+Let \(z_m\) be a critical point in the bracket, and put \(z=z_mZ\).
+Then \(u(z_mZ)=r'Z/(1+b'(1-Z))\) with \(r'>0\) and \(b'=bz_m/(1+b-bz_m)\ge0\), so \(Z\mapsto\Xi_m(z_mZ)\) has the form of Proposition~\ref{pr:bentfold}, with critical point \(Z=1\).
+Its logarithmic coefficients are \(l_jz_m^j\), where \(\sum_{j\ge1}l_jz^j\) is the nonconstant part of \(\log(\Xi_m/z)\), the sum of those of \(\log(-\hat\tau)\), of \((m+1)\log\omega\), and of \(-\log(1+b-bz)\).
+At the predictor each relative nonconstant part has norm below \(.7\) on \(|z|=1.08\), so the nonconstant logarithm is bounded by \(10\) there.
+The first \(640\) coefficients, computed by logarithmic differentiation, give \(l_1+\sum_{2\le j\le640}j^2\max(l_j,0)<-.0437\) for \(m=1\) and \(<-.2181\) for \(m=2\).
+The omitted terms add at most \(10\sum_{j>640}j^2(1.08)^{-j}<2.18\cdot10^{-14}\).
+Since \(z_m^j\le z_m\) for \(j\ge1\), the corresponding sum for the coefficients \(l_jz_m^j\) is at most \(z_m\) times the sum for \(l_j\).
+The change from the predictor to the solution costs at most \(10^{-15}\sum_{j\ge1}j^2(.99942)^j<.000011\), by Cauchy's estimate on the unit disk.
+So the coefficient inequality of Proposition~\ref{pr:bentfold} holds strictly.
+In particular every critical point in the bracket is a strict simple maximum of \(\Xi_m\) on the real axis, so there is only one.
+Proposition~\ref{pr:bentfold} gives the radius and the square-root singularity for \(Y\).
+
+For \(X\) write \(X=\mathcal A\hat\zeta\) with \(\mathcal A=3\pi^2\hat\tau\omega^{2m+2}/(128\cdot16^m)\), by \eqref{eq:gaugereadouts}.
+On each bracket \texttt{fold.py} gives \((\mathcal A_0\hat\zeta_0)'<-.66\), \(|\mathcal A_0|<1\), \(|\mathcal A_0'|<4\) and \(|\hat\zeta_0|,|\hat\zeta_0'|<1\) at the predictor.
+The shape estimates give \(\|\mathcal A-\mathcal A_0\|<10^{-12}\) on the unit disk, and \(\|\hat\zeta-\hat\zeta_0\|\le2\cdot10^{-5}\).
+The derivative errors on the brackets are at most these bounds divided by \(.00058\).
+So the derivative of \(X\) on the brackets differs from that of the predictor, near \(-1.1870\) for \(m=1\) and \(-.66841\) for \(m=2\), by less than \(.036\).
+The marked eigenvalue therefore does not cancel the fold, and the spectral part of Proposition~\ref{pr:bentfold} gives the radius and the square-root singularity for \(X\).
+This uses the motion of the multiplier at fixed \(t\), and it does not use any unit mode.
+The physical parameter of period three is \(4^{-3}=.015625\), inside the disk of convergence.
+This proves part~(1) of Theorem~\ref{th:smallperiods}.
+
+\emph{Period two.}
+For \(m=0\) the shape data and bend are those for \(m=1\).
+The spectral defect and the outgoing block satisfy the same bounds, by \texttt{unit0.out} and \texttt{inverse0.out}, and the spectral tuple has norm below \(7.27\) on the unit circle and \(9.21\) on \(|z|=1.08\).
+For the finite spectral inverse, the candidate norms are below \(13.59\) at the nodes and the discarded part of the interpolation is below \(7\cdot10^{-14}\).
+Lemma~\ref{le:mesh} gives \(\|A\|<16\).
+The same degree-\(605\) product estimate gives \(\|AD_f-I\|<.002\), and hence \(\|D_f^{-1}\|<17\).
+The coefficient margin of the spectral predictor excludes zeros of \(\hat\zeta_0\) on the disk.
+The boundary estimate \(|\hat\zeta_0|^2>.09718\) from \texttt{real0.out} and the minimum principle give \(|\hat\zeta_0|>.31\) on the disk at the predictor.
+The spectral multiplication inverse therefore has norm below
+\[
+ \frac{1+2.2/.61}{.31}+\frac1{.61}<17 .
+\]
+The triangular bound is at most \(17(1+17\cdot1.3)<540\).
+The same \(.00066\) tail correction gives the full inverse bound \(850\), so the spectral contraction applies as above.
+Now \(\Xi_0=a\hat\tau\omega\), and at the predictor \(\Xi_{0,0}=p_0/q_0\) with polynomials \(p_0\) and \(q_0=1+b-bz\).
+On the unit circle \texttt{real0.py} gives \(|p_0|^2-.59714^2|q_0|^2>.000013\).
+The two sides are evaluated as Laurent polynomials on \(16384\) nodes, with the interpolation correction \(5\sum j^2|c_j|/16384^2\) of Lemma~\ref{le:mesh} for the coefficients \(c_j\).
+The error in \(\Xi_0\) is below \(5\cdot10^{-15}\), as above.
+So \(|\Xi_0|>.59714\) on the unit circle, and \(\Xi_0/z\) has no zero in the disk.
+By Rouch\'e's theorem every \(t\) in a disk about \(0\) of radius slightly larger than \(.59714\) has exactly one preimage under \(\Xi_0\) in the unit disk, and it is simple.
+So \(Y\) and \(X\) are holomorphic functions of \(t\) there, and their radii in \(\varrho=t/16\) exceed \(.59714/16=.03732125\).
+On \([0,.99]\) the numerator of \(\Xi_{0,0}'\) exceeds \(1.07\) at \(200\) interval evaluations, and \(\Xi_{0,0}(.99)>1.014\).
+Cauchy's estimate bounds the error in the derivative by \(5\cdot10^{-13}\).
+The predictors have real coefficients, so by uniqueness in the balls above the solutions are real on the real axis.
+So the real inverse of \(\Xi_0\) continues along \([0,1]\) in \(t\), and the readouts continue along the segment \(0\le\varrho\le1/16\).
+This proves part~(2) of Theorem~\ref{th:smallperiods}.
+
+\emph{A split form and local folds at period two.}
+The disk construction above does not locate the nearest singularity of the readouts at period two.
+We give a local result toward it.
+On the slice \(m=0\) one has \(t=s\).
+We keep the scale \(a\) free, put \(\rho=1/\omega\), so that \(s=\tau/\rho\) by \eqref{eq:invchart}, and represent the inverse profile on two disks.
+Let \(\Omega_+=\{|w-c_+|\le r_+\}\) and \(\Omega_-=\{|y-c_-|\le r_-\}\), with \(c_+=.831-.164\mathrm i\), \(r_+=.491\), \(c_-=-.293-.477\mathrm i\) and \(r_-=1.221\).
+On \(\Omega_+\) write \(U=(1-w)/V\) and \(\mathsf P_+(w)=1+(w-1)E(w)\).
+On \(\Omega_-\) write \(U=\sigma^2\), with the map \(\mathsf P_-\) and the Koenigs coordinate \(\mathcal K\).
+For a function \(F\) put \([F]_c(z)=(F(z)-F(c))/(z-c)\), with its removable value at \(c\).
+The split system consists of the five function rows
+\begin{equation}\label{eq:splitsys}
+\begin{gathered}
+ EV-qV(\mathsf P_+),\qquad \mathsf P_-+q\sigma^2V(\mathsf P_-)-1,\qquad -E[\mathcal K]_{-1}(-\mathsf P_+)-a\tau[\mathcal K]_a(aw),\\
+ \mathcal K(-\mathsf P_-)-\tau\mathcal K(ay),\qquad \mathcal K(\sigma)-\rho\mathcal K,
+\end{gathered}
+\end{equation}
+the first and third on \(\Omega_+\) and the others on \(\Omega_-\), and the three scalar rows \(\sigma(\beta)=\beta\), \(\mathcal K'(\beta)=1\) and \(\mathcal K(-1)=\tau\mathcal K(a)\).
+The unknowns are \(V,E\) on \(\Omega_+\), \(\sigma,\mathsf P_-,\mathcal K\) on \(\Omega_-\), and \(\beta,\tau,\rho\).
+The first two rows are obtained from \(U(\mathsf P)=qU\), with \(q=a^2\), in \eqref{eq:invchart}.
+On \(\Omega_+\) cancel \(1-w\) and clear \(V(w)V(\mathsf P_+(w))\).
+On \(\Omega_-\) clear \(V(\mathsf P_-(y))\) and multiply by \(-1\).
+The third row is the identity \(\mathcal K(-\mathsf P_+)=\tau\mathcal K(aw)\) minus its value at \(w=1\), divided by \(w-1\), and the fourth is the same identity on \(\Omega_-\).
+The last row is the Koenigs equation, and at a solution \(\sigma(\beta)=\beta\) and \(\rho\ne1\) force \(\mathcal K(\beta)=0\).
+At fixed \(s\) put \(u=\dot a/a\) and \(\dot\tau=s\dot\rho\).
+The fixed-slice eigenvalue problem differentiates the rows of \eqref{eq:splitsys} and multiplies by \(\zeta\) the two explicit output terms \(E\dot V\) and \(2q\sigma V(\mathsf P_-)\dot\sigma\) of the first two rows.
+These are the two inverse forms of the output profile equation \eqref{eq:Uout}, and all other occurrences of the variations are input variations.
+We normalize \(u=1\).
+
+\begin{proposition}\label{pr:localfold}
+Let \(a_c=.612446284766661-.267121142507579\mathrm i\).
+For \(|a-a_c|\le10^{-11}\) the split system \eqref{eq:splitsys} has a solution, holomorphic in \(a\), near the base data described in the proof.
+On it \(s=\tau/\rho\) has exactly one critical point with \(|a-a_c|<2\cdot10^{-13}\), and this critical point is simple, with
+\[
+ \bigl|s-(-.98465605816340665+.04364912511471135\,\mathrm i)\bigr|<10^{-16},
+\]
+\[
+ \bigl||s|/16-.06160144069823652\bigr|<10^{-16} .
+\]
+The two disk representations glue to a local inverse profile \(U\) on a connected domain, with \(U(1)=0\), \(U'(1)\ne0\), \(U(\beta)=\beta^2\) and \(U'(\beta)=2\beta\rho\ne0\).
+The fixed-slice derivative of this local system has an eigenvalue \(\zeta\), holomorphic in \(a\), near \(1.98262345+1.08695025\mathrm i\), and in particular different from \(1\).
+The local readouts \(Y=-\pi s/(8a)\) and \(X=3\pi^2s^2\zeta/128\) have nonzero derivatives in \(a\) at the critical point.
+So, as functions of \(s\), both have square-root branch points at the critical value.
+Complex conjugation gives a second solution with the conjugate critical value.
 \end{proposition}
 
+The proposition concerns the split system near \(a_c\).
+It does not identify this solution with the continuation of the marked germ, and it gives no upper bound for the radii of Theorem~\ref{th:smallperiods}.
+The radii at \(m=0\) remain open (Section~\ref{se:open}).
+A fold of \(s\) branches a readout only if that readout does not cancel it, as \(s=z^2\) shows: the readout \(z\) branches, while \(z^2\) is entire in \(s\).
+This is why each readout is tested separately.
+
 \begin{proof}
-Put \(B=\mathsf V+(1-y)\mathsf V'=(1-y)^2(1/U)'\) and \(\Delta=|1+s|\).
-Then \(B'=(1-y)\mathsf V''\), and \(U'(\beta)=2\beta\rho\) gives \(B(\beta)=-2\rho(1-\beta)^2/\beta^3\sim8\rho\).
-Also \(\sigma'=B/(2\sqrt{1-y}\,\mathsf V^{3/2})\) and
-\begin{equation}\label{eq:sigmalog}
- \frac{\sigma''}{\sigma'}=\frac{B'}B+\frac1{2(1-y)}-\frac32\frac{\mathsf V'}{\mathsf V} .
-\end{equation}
+The base data and the predictor are the decimal strings of \texttt{base-tip.txt} and \texttt{tip-series.txt}, read as exact complex rationals, with real and imaginary parts separated by commas.
+The first gives one point \(\mathcal X_c\) at \(a_c\), and the second a polynomial predictor \(\bar{\mathcal X}(\vartheta)\) of degree seven in \(\vartheta\), where \(a=a_c+10^{-11}\vartheta\).
+Each of the five functions has \(680\) Taylor coefficients, in the normalized variables \((w-c_+)/r_+\) and \((y-c_-)/r_-\), in the order \(V,E,\sigma,\mathsf P_-,\mathcal K\), followed by \(\beta,\tau,\rho\).
+We use the sum norm on both disks, as before.
+The normalized inputs of the functions are
+\[
+ \Bigl(\frac{\mathsf P_+-c_+}{r_+},\frac{\mathsf P_--c_+}{r_+},\frac{-\mathsf P_+-c_-}{r_-},\frac{-\mathsf P_--c_-}{r_-},\frac{aw-c_-}{r_-},\frac{ay-c_-}{r_-},\frac{\sigma-c_-}{r_-}\Bigr),
+\]
+and the endpoint arguments \(-1\), \(a\) and \(\beta\) have normalized moduli below \(.699\), \(.762\) and \(.552\) at the base point.
+For a normalized input of norm at most one and an endpoint of modulus \(\mu<1\), the divided difference \([F]_c\) costs at most \(\|F\|/(1-\mu)\), by the formula for monomials.
+So the third row is holomorphic on the open input disks.
 
-\emph{First order, first case.}
-Since \(\sup|\mathsf V''|=o(\rho)\), \(B\sim8\rho\) uniformly, \(\mathsf V'=-1+o(1)\), because \(\mathsf V(\beta)=(1-\beta)/\beta^2\to2\), and \(\mathsf V(a)=B(a)-\mathsf h\mathsf V'(a)\sim\mathsf h+8\rho\).
-On a fixed small interval about \(-1\), \(\mathsf V\) is bounded away from zero, so \(\sigma'=O(\rho)\) and \(\sigma''/\sigma'\) is bounded.
-Summing the distortion of the iterates of \(\sigma\) toward \(\beta\) gives \(|\log\mathcal K'(y)|\le C|y-\beta|\) there.
-The scalar rows give \(\mathcal K(-1)=s\mathcal K(\sigma(a))\), with \(\mathcal K(-1)\to0\).
-If \(\sigma(a)\) stayed a fixed distance right of \(\beta\), monotonicity of \(\mathcal K\) would bound \(\mathcal K(\sigma(a))\) below by a positive number.
-It cannot stay left of \(\beta\) either, since \(\sigma(a)=-\sqrt{\mathsf h/\mathsf V(a)}\ge-1-o(1)\).
-So \(\sigma(a)\to-1\), and \(\mathcal K'\to1\) uniformly between \(-1\) and \(\sigma(a)\).
-The derivative row \(a\mathcal K'(-1)=-s\mathcal K'(\sigma(a))\sigma'(a)\) gives \(\sigma'(a)\to1\).
-From \(\sigma(a)\to-1\), \(\mathsf V(a)\sim\mathsf h\), so \(\rho=o(\mathsf h)\), and \(\sigma'(a)=B(a)/(2\sqrt{\mathsf h}\,\mathsf V(a)^{3/2})\sim4\rho/\mathsf h^2\) gives \(\mathsf h^2\sim4\rho\).
-Since \(\mathsf V(y)\sim1-y\) on \([\beta,a]\), integration of \(\sigma'\) gives \(\sigma(a)-\beta\sim4\rho/\mathsf h\sim\mathsf h\).
-The first scalar row and \(\mathcal K'\to1\) then give \(\eta\sim\mathsf h\).
+\emph{The inverse at the base point.}
+The checks are in \texttt{tipinverse.py} (\texttt{tipinverse.out}).
+The seven input norms are below \((.904,.854,.862,.777,.903,.884,.898)\), and below one even at the spatial radius \(1.06\).
+The only monomial that can be missing in the computed inputs is the last one of \(\mathsf P_+\), and the last coefficient of \(E\) has modulus below \(3\cdot10^{-127}\) (\texttt{tipcheck.out}), so it costs less than \(10^{-108}\) at radius \(1.06\).
+At radius \(1.06\) the five functions have norms below \((2.83,.709,1.207,1.048,10.015)\), and at radius one their derivatives have norms below \((1.101,.589,1.613,.662,30.55)\).
+On increments \((\dot V,\dot E,\dot\sigma,\dot{\mathsf P}_-,\dot{\mathcal K})\) the multiplication part of the derivative is
+\[
+ \bigl(E\dot V+\mathcal E\dot E,\ M\dot\sigma+I\dot{\mathsf P}_-,\ L\dot E,\ N\dot{\mathsf P}_-,\ W\dot\sigma-\rho\dot{\mathcal K}\bigr),
+\]
+with \(\mathcal E=V-qV'(\mathsf P_+)(w-1)\), \(M=2q\sigma V(\mathsf P_-)\), \(I=1+q\sigma^2V'(\mathsf P_-)\), \(L=-\mathcal K'(-\mathsf P_+)\), \(N=-\mathcal K'(-\mathsf P_-)\) and \(W=\mathcal K'(\sigma)\).
+At radius one \(\|\mathcal E\|<2.54\), \(\|I\|<1.5\) and \(\|W\|<1.91\), and the reciprocals of \(E,M,L,N\) have norms below \(4.14\), \(2.63\), \(1.68\) and \(1.41\).
+For these the script multiplies a truncated reciprocal back, with retained defect below \(10^{-26}\).
+At radius \(1.06\) the multipliers have norm below \(32\) and the proposed reciprocals below \(5\), so the missing product terms cost at most \(160(1.06)^{-680}\).
+Also \(|\rho|>.085\).
+By back substitution the multiplication is invertible on any common high tail, with inverse norm below \(1.41(1+2.63\cdot1.5(1+1.91/.085))<135\).
+Let \(P_f\) keep the degrees below \(164\) in the five blocks and the three scalars, let \(Q=1-P_f\), and let \(F_{\mathcal X}\) be the derivative in the unknowns.
+For the finite section \(D_f\) a dyadic candidate inverse \(A\) of norm below \(417\) gives \(\|AD_f-I\|<3\cdot10^{-13}\) and \(\|QF_{\mathcal X}P_fA\|<3.20\) through spatial degree \(409\), in ball arithmetic.
+At radius \(1.06\) every function column of \(F_{\mathcal X}P_f\) has norm below \(100(1.06)^{164}\), since at most two multipliers act on a monomial and the other compositions and divided differences have arguments of norm below one.
+So the outgoing degrees from \(410\) on cost at most \(41700(1.06)^{-246}<.026\) after \(A\), and \(\|QF_{\mathcal X}P_fD_f^{-1}\|<3.3\).
+Keeping these columns and only the multiplication on the high tail gives an inverse of norm below \(418+135\cdot3.3<864\).
+The omitted parts of the high columns have norm below \(10^{-6}\).
+For a monomial of degree \(i\ge164\) they are bounded by \(|q|(.904^i+1.092^2\cdot.854^i)\) in the \(V\) block, by \(.552^i\) in the \(\sigma\) block, and in the \(\mathcal K\) block by
+\[
+\begin{gathered}
+ \frac{.672}{r_-}\frac{.862^i}{.862-.699}+\frac{.669\cdot.085}{r_-}\frac{.903^i}{.903-.762}+.777^i+.085\cdot.884^i\\
+ +.898^i+\frac{i\,.552^{i-1}}{r_-}+.699^i+.085\cdot.762^i ,
+\end{gathered}
+\]
+all decreasing for \(i\ge164\).
+Hence \(\|F_{\mathcal X}^{-1}\|<900\) at the base point.
 
-\emph{The rate, first case.}
-Matching at \(y_0\) gives \(\mathcal K(-\mathsf P(y_0))=0\), so \(\mathsf P(y_0)=b\) and \(\sigma(b)=a\sigma(y_0)\).
-On an \(O(\mathsf h)\) interval about \(\beta\), \eqref{eq:sigmalog} gives \(\sigma''/\sigma'=1+o(1)\), and summing \(\mathcal L=\sigma''/\sigma'+\sigma'\mathcal L(\sigma)\) along iterates gives \(\mathcal L=1+o(1)\).
-Hence \(\sigma'(a)=1+O(\mathsf h+\Delta)\) by the derivative row.
-On \([\beta,\max(a,b)]\), \(\mathsf V/(1-y)=1+O(\mathsf h)\), since its derivative is \(B/(1-y)^2\) and its value at \(\beta\) is \(\beta^{-2}\).
-Also \(B(y)/B(a)=1+o((1-y)^2+\mathsf h^2)\).
-Integrating \(\sigma'\),
+\emph{The solution and the critical point.}
+On the ball of radius \(.03\) about the base data, in the sum norm including \(a\), the seven input norms stay below one and the three endpoint moduli below \(.70\), \(.79\) and \(.58\).
+There \(\|F\|<80\), using the function norms \((2.8,.71,1.13,1.04,7.74)\), \(|a|<.70\) and \(|\tau|,|\rho|<.116\).
+The checks are in \texttt{tipcheck.py} (\texttt{tipcheck.out}).
+The eight coefficients of \(\bar{\mathcal X}-\mathcal X_c\) have masses below
 \[
- \sigma(b)-\beta=\frac{B(a)}{2\eta}(1+O(\mathsf h)),\qquad \sigma'(a)=\frac{B(a)}{2\mathsf h^2}(1+O(\mathsf h)).
+ (8\cdot10^{-39},\ 6\cdot10^{-10},\ 1.9\cdot10^{-20},\ 6.7\cdot10^{-31},\ 2\cdot10^{-40},\ 10^{-43},\ 6\cdot10^{-44},\ 1.1\cdot10^{-43}),
 \]
-Since \(\sigma(b)-\beta=a\sigma(y_0)-\beta=\mathsf hb+O(\rho\mathsf h)=\mathsf h+O(\mathsf h^2)\), these give \(|\eta-\mathsf h|=O(\mathsf h(\mathsf h+\Delta))\).
-Between \(a\) and \(b\) the formula for \(\sigma'\) gives \(\sigma'=1+O(\mathsf h+\Delta)\).
-So, with \(a-b=\eta-\mathsf h\),
-\[
- \sigma(a)-\beta=\eta-\mathsf h^2+O(\mathsf h(\mathsf h+\Delta)^2)+o(\mathsf h^2).
-\]
-The expansion \(\mathcal K(\beta+\mathsf z)=\mathsf z+\mathsf z^2/2+o(\mathsf h^2)\) for the two increments of size \(O(\mathsf h)\) shows that the terms of order \(\mathsf h^2\) cancel in \(\mathcal K(-1)+\mathcal K(\sigma(a))=(1+s)\mathcal K(\sigma(a))\).
-Dividing by \(|\mathcal K(\sigma(a))|\sim\mathsf h\) gives \(\Delta\le o(\mathsf h)+O((\mathsf h+\Delta)^2)\), so \(\Delta=o(\mathsf h)\).
-If \(Y=-\pi s/(8a)\) were analytic at \(s=-1\), \(a\) would be analytic there with nonzero limit, and \(\mathsf h=O(\Delta)\), a contradiction.
+so the predictor stays in the ball for \(|\vartheta|\le10^5\).
+At the eighth roots of unity the spatial terms of the defect through degree \(1509\) have norm below \(10^{-38}\), and the rest cost at most \(100(1.06)^{-1510}<6.14\cdot10^{-37}\).
+The parameter terms from degree eight cost at most \(80\cdot10^{-40}/(1-10^{-5})\), and the truncation of degree seven is bounded on the disk by eight times its maximum on the nodes, by Fourier inversion.
+So the defect is below \(6\cdot10^{-36}\) for \(|\vartheta|\le1\).
+The Newton map with the base inverse on the ball of radius \(10^{-32}\) about the predictor has displacement below \(5.4\cdot10^{-33}\).
+The derivative varies there by at most \(4\cdot80\cdot6.2\cdot10^{-10}/(.03-6.2\cdot10^{-10})^2\) from the base point, by Cauchy's estimate in two variables, so the Lipschitz constant is below \(.20\).
+This gives the solution, within \(10^{-32}\) of the predictor.
 
-\emph{Second case.}
-Splitting \(\int(1-y)\mathsf V''\) into a compact part away from \(1\) and a short end gives \(\sup|B-B(\beta)|=o(\rho)\), so the first-order argument applies verbatim.
-In the rate argument the ratio \(B(y)/B(a)\) is now \(1+O((1-y)^2+\mathsf h^2)\), whose integrated contribution still has relative size \(O(\mathsf h)\).
-So \(\eta-\mathsf h=O(\mathsf h^2)\) and \(1+s=o(\mathsf h)\).
-Assume now also \(\mathsf V''=o(\mathsf h\rho)\) near \(\beta\), and put \(r=\eta-\mathsf h\), \(D_0=1-\beta\) and \(\mathcal J(\mathsf t)=\mathsf V(1-\mathsf t)/\mathsf t\).
-The derivative row and \(\mathcal L=1+o(1)\) give \(\sigma'(a)=1-3\mathsf h+o(\mathsf h)\).
-Since \(\mathcal J'(\mathsf t)=-B(1-\mathsf t)/\mathsf t^2\) and \(B\sim2\mathsf h^2\),
-\[
- \mathcal J(\mathsf h)-\mathcal J(\mathsf t)=2\mathsf h^2(1/\mathsf h-1/\mathsf t)+o(\mathsf h),\qquad
- \sigma'(1-\mathsf t)=\frac{\mathsf h^2}{\mathsf t^2}\,\frac{B(1-\mathsf t)}{B(a)}\Bigl(1-\frac{3\mathsf h^2}{\mathsf t}+o(\mathsf h)\Bigr)
-\]
-for \(\min(\eta,\mathsf h)\le\mathsf t\le D_0\).
-In the integral from \(\eta\) to \(D_0\) the ratio of the \(B\) values may be replaced by \(1\) with error \(o(\mathsf h^2)\), by dominated convergence, since its difference from \(1\) divided by \(\mathsf t^2\) is bounded and tends to zero at each fixed \(\mathsf t>0\).
-So \(\sigma(b)-\beta=\mathsf h^2/\eta-\mathsf h^2/D_0-3\mathsf h^4/(2\eta^2)+o(\mathsf h^2)=\mathsf h-r-2\mathsf h^2+o(\mathsf h^2)\).
-Comparison with \(\mathsf hb+O(\rho\mathsf h)\) gives \(r=-\mathsf h^2+o(\mathsf h^2)\).
-To the next order \(\sigma(y_0)=\beta+\rho(y_0-\beta)+O(\rho\mathsf h^2)\), so \(\sigma(b)-\beta=\mathsf h-\mathsf h^2-\mathsf hr-\rho\mathsf h+O(\mathsf h^4)\).
-Between \(a\) and \(b\), \eqref{eq:sigmalog} gives \(\sigma''=(2+o(1))/\mathsf h\), and Taylor's formula from \(a\) gives
-\[
- \mathsf v:=\sigma(a)-\beta=\eta-\mathsf h^2-4\mathsf hr-\rho\mathsf h-r^2/\mathsf h+o(\mathsf h^3).
-\]
-Near \(\beta\), \(B'/B=o(\mathsf h)\) and \(\mathsf V'/\mathsf V=-1/(1-y)+O(\rho)\), so \(\mathcal L=2/(1-y)+o(\mathsf h)\), and integrating twice gives \(\mathcal K(\beta+\mathsf z)=\mathsf z/(1-\mathsf z/D_0)+o(\mathsf h^3)\).
-The cubic terms cancel in \(\mathcal K(-1)+\mathcal K(\sigma(a))\), and the sum is
-\[
- \mathsf v-\eta+\frac{\eta^2+\mathsf v^2}{D_0}+o(\mathsf h^3)=-2\mathsf hr-\frac{r^2}{\mathsf h}-\frac34\mathsf h^3+o(\mathsf h^3)=\frac14\mathsf h^3+o(\mathsf h^3).
-\]
-Dividing by \(\mathcal K(\sigma(a))\sim\mathsf h\) gives \(1+s\sim\mathsf h^2/4\), and \(Y=-\pi s/(8a)\) gives the expansion.
+Let \(\bar s=\bar\tau/\bar\rho\) at the predictor.
+On the unit disk in \(\vartheta\), \(|s-\bar s|<3\cdot10^{-31}\).
+On \(|\vartheta|=10^5\) the predictor ratio is bounded by \(2\), and its first two nonconstant coefficients have moduli below \(3.7\cdot10^{-24}\) and in \([1.55\cdot10^{-22},1.58\cdot10^{-22}]\).
+The terms of \(\bar s'\) coming from degrees \(3\) to \(15\) cost below \(2.4\cdot10^{-32}\) on the unit disk, and the higher ones less than \(10^{-76}\).
+On \(|\vartheta|=.02\) the linear term of \(\bar s'\) therefore exceeds the sum of all the other terms and of the correction \(3\cdot10^{-31}/.98\), with slack above \(2.6\cdot10^{-24}\).
+By Rouch\'e's theorem \(s'\) has exactly one zero in \(|\vartheta|<.02\), and it is simple.
+The same estimates give the stated values from the constant term.
+Since \(a,s\ne0\) and \(s'=0\) there, \(\partial_aY=\pi s/(8a^2)\ne0\).
 
-\emph{The Pick alternative.}
-Remove the atom at \(1\) from the Herglotz representation of \(1/U\).
-It adds a constant to \(\mathsf V\).
-A linear term of slope \(m_1\ge0\) contributes \(-2m_1\) to \(\mathsf V''\), and a kernel with pole \(p\) outside \([z_*,1]\) contributes \(2(1-p)/(p-y)^3\le0\).
-Comparing each kernel with its value at \(z_*\) gives
+\emph{Gluing.}
+By \texttt{gluetip.out} the constant coefficients of \(V\), \(\sigma\) and \(E\) at the base point exceed the rest of their norms by more than \(.63\), \(.18\) and \(.044\).
+The solution differs from the base data by less than \(6.1\cdot10^{-10}\), so these functions do not vanish, and \(U=(1-w)/V\) on \(\Omega_+\) and \(U=\sigma^2\) on \(\Omega_-\) are defined.
+At \(y=.50-.20\mathrm i\) both normalized arguments have modulus below \(.69\).
+The base values of \(\mathsf P_+(y)\) and \(\mathsf P_-(y)\) agree within \(10^{-38}\), the normalized argument \((-\mathsf P_-(y)-c_-)/r_-\) has modulus below \(.586\), and the normalized derivative of the base \(\mathcal K\) there has modulus above \(1.02\).
+The base \(\mathcal K''\) has norm below \(205\) in normalized coordinates, so on the disk of radius \(.001\) about that argument the derivative of the actual \(\mathcal K\) differs from this base value by less than \(.21\), using \(\max_jj(.59)^{j-1}<2\) for the correction.
+So \(\mathcal K\) is injective on that disk.
+Both actual normalized arguments lie in it, and \(\mathcal K(-\mathsf P_+)=\tau\mathcal K(ay)=\mathcal K(-\mathsf P_-)\) there, also on a neighborhood of the chosen \(y\).
+So \(\mathsf P_+=\mathsf P_-\) near that point, and on the connected overlap \(\Omega_+\cap\Omega_-\) by the identity theorem.
+The first two rows give \(U(\mathsf P_\pm)=qU\) on the respective disks, and \(q\ne0\), so the two expressions for \(U\) agree on the overlap.
+This is a local inverse profile with \(U(1)=0\), \(U'(1)\ne0\) and \(U(\beta)=\beta^2\).
+Since \(\sigma(\beta)=\beta\) and \(\rho\ne1\), \(\mathcal K(\beta)=0\), and then \(\mathcal K'(\beta)=1\) gives \(\sigma'(\beta)=\rho\) and \(U'(\beta)=2\beta\rho\ne0\).
+This also fixes the branch of the square root.
+
+The solution is a fixed point of a local inverse return.
+Indeed the simple fixed point \(\beta\) of \(\sigma\) determines \(\rho\) and the normalized linearizer.
+The strict inclusion of \(\sigma(\Omega_-)\) in a disk about \(\beta\) brings every point into a small Koenigs neighborhood after finitely many iterates, by Schwarz's lemma in a disk chart centered at \(\beta\).
+The scalar row \(\mathcal K(-1)=\tau\mathcal K(a)\) determines \(a\) at fixed \(s\), since \(-\tau\mathcal K'(a)\ne0\).
+The multipliers \(L,N\) let the third and fourth rows determine \(\mathsf P_\pm\) locally, and the nonvanishing \(E,\sigma\) let the first two rows determine the output profile.
+So the fixed-slice derivative of this local return is the linearization described before the proposition.
+
+\emph{The eigenvalue.}
+Let \(\mathcal Z=(\dot V,\dot E,\dot\sigma,\dot{\mathsf P}_-,\dot{\mathcal K},\dot\beta,u,\dot\rho,\zeta)\) and
 \[
- 0\le-\mathsf V''(y)\le|\mathsf V''(z_*)|\Bigl(\frac{1-z_*}{1-y}\Bigr)^3\qquad(z_*\le y<1).
+ \mathcal G(\mathcal Z)=\Bigl(DF\,[au,\dot V,\dot E,\dot\sigma,\dot{\mathsf P}_-,\dot{\mathcal K},\dot\beta,s\dot\rho,\dot\rho]+(\zeta-1)\bigl(E\dot V,M\dot\sigma,0,\dots,0\bigr),\ u-1\Bigr),
 \]
-Also \(B=(1-y)^2(1/U)'>0\), and integrating \(B'\) gives \(B(1-\mathsf t)=B(\beta)+O(\rho^2/\mathsf t)\).
-Near \(-1\), \(\mathsf V''=O(\rho^2)\), so the estimates of the first case near \(-1\) hold, \(\sigma(a)\to-1\), \(\sigma'(a)\to1\) and \(\sigma(b)=a\sigma(y_0)\to-1\).
-Next \(\min(\mathsf h,\eta)/\rho\to\infty\).
-Otherwise, for a large fixed \(M\), one of \(a,b\) would be at least \(1-M\rho\) along a sequence.
-But \(B(1-\mathsf t)\ge4\rho\) on \([M\rho,1-\beta]\), which forces an increase of \(1/U\) from \(\beta\) to that point bounded below, whereas both values tend to \(1\).
-So \(B\sim8\rho\) up to \(\max(a,b)\), and the first-order argument gives \(\mathsf h^2\sim4\rho\) and \(\eta\sim\mathsf h\).
-The ratio \(B(1-\mathsf t)/B(a)\) differs from \(1\) by \(O(\rho/\mathsf h)=O(\mathsf h)\) in the integration range, and \(B'/B=O(1)\) between \(a\) and \(b\).
-So the rate argument gives \(1+s=o(\mathsf h)\) and \(r=O(\mathsf h^2)\).
-The bound \(\mathsf V''=O(\rho^2)\) near \(\beta\) is \(o(\rho\mathsf h)\), and the computation of the second case, which uses only \(r=O(\mathsf h^2)\) until its last substitution, gives
-\[
- \frac{1+s}{\mathsf h^2}=\frac14-\Bigl(1+\frac r{\mathsf h^2}\Bigr)^2+o(1).
-\]
-So \(1+s=O(\mathsf h^2)\), and \(Y\) cannot be analytic at \(s=-1\).
-If \(|\mathsf V''(z_*)|=o(\rho^2)\), the ratio error is \(o(\mathsf h)\) uniformly, its contribution to the integral is \(o(\mathsf h^2)\), \(r=-\mathsf h^2+o(\mathsf h^2)\), and the full conclusion follows.
+where \(DF\) includes the derivative in \(a\).
+This is the fixed-slice system described before the proposition.
+The base data \(\mathcal Z_c\) and the predictor \(\bar{\mathcal Z}\) are in \texttt{base-spec.txt} and \texttt{spec-series.txt}, with \(420\) terms per function and the four scalars last, and the predictor has degree four in \(\vartheta\).
+The derivative \(\mathcal G_{\mathcal Z}\) at the base is inverted as \(F_{\mathcal X}\) was, with these changes.
+In the multiplication part \(E\) and \(M\) become \(\zeta E\) and \(\zeta M\), and the bound \(135\) persists since \(|\zeta|>2\).
+The \(\dot\rho\) column includes \(s\) times the \(\tau\) column, the \(u\) column is \(a\partial_aF\), and the \(\zeta\) column is \((E\dot V,M\dot\sigma,0,\dots,0)\) at \(\mathcal Z_c\).
+In \texttt{specinverse.out} the candidate has norm below \(377\), the defect is below \(3\cdot10^{-13}\), and the outgoing norm is below \(3.20\) through degree \(429\).
+The five spectral functions have norm below \(15\) at radius \(1.06\), and the column bound holds with \(1000\) in place of \(100\), by \(\|\mathcal K'\|<30.55\).
+This adds at most \(377000(1.06)^{-266}<.071\), and the same triangular inversion gives \(\|\mathcal G_{\mathcal Z}^{-1}\|<900\).
+
+The residual checks are in \texttt{speccheck.py} and \texttt{tipspec.py}.
+The five coefficients of \(\bar{\mathcal Z}-\mathcal Z_c\) have masses below \((3\cdot10^{-26},1.24\cdot10^{-9},7.9\cdot10^{-20},6.5\cdot10^{-30},3.3\cdot10^{-34})\).
+For \(|\vartheta|\le10^5\) they keep \(\|\mathcal Z\|<16\), the shape stays within \(.01\) of its base data, and \(|s|<1.3\).
+For \(|\zeta|\le3\) the part of \(\mathcal G\) linear in the first eight variables has norm below \(5300\), by Cauchy's estimate \(80/.02\) for \(DF\) on the ball of radius \(.03\), the bound \(1.3\) for the direction map and the bound \(4\) for \(E\) and \(M\).
+So \(\|\mathcal G\|<10^5\) there.
+At the five roots of unity the five shape functions and the five spectral functions each have total norm below \(16\) at radius \(1.06\), with inputs below \(.993\).
+Along the direction used in \(DF\), a complex step of modulus at most \(10^{-6}\) changes each input by less than \(.0001\), and the shape defect stays below \(100\) at radius \(1.06\).
+So \(\mathcal G\) at the nodes has spatial norm below \(2\cdot10^8\) at radius \(1.06\), and its spatial terms from degree \(1140\) cost below \(2.84\cdot10^{-21}\) at radius one.
+For the retained terms \texttt{tipspec.py} uses a forward difference with step \(10^{-29}\) in the direction, with \(s\) fixed, and the computed norms are below \(8\cdot10^{-26}\) at each node.
+Since \(1.3\cdot16\cdot.0005<.02\), Cauchy's estimate on the step radius \(.0005\) bounds the error of replacing the difference by the derivative by \(80\cdot10^{-29}/(.0005^2(1-10^{-29}/.0005))<3.3\cdot10^{-21}\).
+The parameter terms from degree five cost at most \(10^5\cdot10^{-25}/(1-10^{-5})\), and Fourier inversion on the five nodes gives \(\|\mathcal G(\bar{\mathcal Z})\|<10^{-18}\) for \(|\vartheta|\le1\).
+The shape correction of size \(10^{-32}\) raises this to at most \(1.1\cdot10^{-18}\), since the spectral operator varies by at most \(5300\,l/(.01-l)\) for a shape change \(l\).
+On the ball of radius \(2\cdot10^{-15}\) about the spectral predictor the derivative differs from that at the base by less than \(5300(6.2\cdot10^{-10})/(.01-6.2\cdot10^{-10})+8(1.3\cdot10^{-9})<.00034\).
+So the Newton map with the base inverse has displacement below \(10^{-15}\) and Lipschitz constant below \(.31\) there, which gives a spectral solution holomorphic in \(\vartheta\).
+
+The spectral variations glue across the overlap.
+Differentiating \(\mathcal K(-\mathsf P_\pm)=\tau\mathcal K(ay)\) at the comparison point, where \(\mathcal K'\ne0\), shows that the two variations of \(\mathsf P\) agree near it, and then the variations of \(U\) given by the first two rows agree.
+Since \(\zeta\ne0\), the input variations agree.
+They do not vanish identically.
+Otherwise the fixed point, the multiplier and the normalized linearizer would not vary, by local uniqueness, and the row at \(1\) would force \(u=0\), since \(|\mathcal K'(a)|>5.62\) at the base by \texttt{gluetip.out}.
+This contradicts \(u=1\).
+The reciprocal bounds for \(L\) and \(N\) persist under the correction, by the bound on \(\mathcal K''\) and the strict input margins, so these differentiations are legitimate on the disks.
+
+Finally, the coefficient of \(\vartheta\) in \(\bar\zeta\) has modulus above \(5\cdot10^{-11}\).
+On \(|\vartheta|\le.02\) the higher terms of \(\bar\zeta'\) cost below \(10^{-19}\), and the correction adds at most \(2\cdot10^{-15}/.98\).
+So \(\zeta'\ne0\) at the critical point.
+Since \(s'=0\) there, the derivative of \(X=3\pi^2s^2\zeta/128\) is \(3\pi^2s^2\zeta'/128\ne0\).
+The eigenvalue lies near \(1.98262345+1.08695025\mathrm i\), separated from \(1\).
+Conjugating all data gives a solution of the same equations on the conjugate disks, with the conjugate critical value.
 \end{proof}
-
-None of these results decides the radii at \(m=0,1,2\).
-For \(m=1,2\), Proposition~\ref{pr:bentfold} needs analytic control of the marked shape on a full disk and the coefficient inequality.
-For \(m=0\), Proposition~\ref{th:negativeedgerigidity} needs a continuation of the actual marked germ in the stated real class.
 

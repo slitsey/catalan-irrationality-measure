@@ -1,5 +1,5 @@
 """Exact rational comparisons used in Appendix C (Lemma C.1,
-Lemma C.2 and Proposition C.3, for Theorem 17) of 'The Feigenbaum fixed point at
+Lemma C.2 and Proposition C.3, for Theorem 18) of 'The Feigenbaum fixed point at
 the ends of its parameters'. Standard library only. Run: python -B quadratic_bounds.py
 Every decimal constant of the paper is the exact rational written here."""
 from fractions import Fraction as Q
@@ -53,4 +53,4 @@ for t in (0,1):
     print('x =',t,' upper',pos,' lower magnitude',neg)
     assert pos<r([672,971][t])<r(730)+r(270)*t
     assert neg<r([662,675][t])<r(680)
-print("Two-sided bounds of Theorem 17 PASS")
+print("Two-sided bounds of Theorem 18 PASS")

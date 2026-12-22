@@ -152,17 +152,14 @@ Consequently \(|\alpha(d)|=1+L/d+(L^2/2-q_1/q)d^{-2}+o(d^{-2})\).
 \end{theorem}
 
 \begin{remark}[Numerical values]\label{re:firstnum}
-The coefficients of Theorem~\ref{th:first} can be estimated from fixed points at finite order.
-We computed \(q_d\) and \(\delta(d)\) at the thirteen orders \(d=400/j\), \(4\le j\le16\), in \(512\)-bit floating-point arithmetic.
-The fixed point was solved in the form \eqref{eq:EHG} by Chebyshev collocation and Newton's method, and \(\delta(d)\) was computed as the dominant eigenvalue of a collocation of \eqref{eq:T}.
-By Theorem~\ref{th:allorders} below, \(q_d\) and \(\delta(d)\) have asymptotic expansions in \(\nu=1/d\), so polynomial extrapolation in \(\nu\) to \(\nu=0\) estimates the limits and the first coefficients.
-This gives
+Polynomial extrapolation in \(\nu=1/d\), justified by Theorem~\ref{th:allorders} below, of \(q_d\) and \(\delta(d)\) at the thirteen orders \(d=400/j\), \(4\le j\le16\), gives
 \begin{equation}\label{eq:firstnum}
  q\approx0.03338106,\qquad q_1\approx0.521961,\qquad \delta_\infty\approx29.57630,\qquad \delta_1\approx-470.39 .
 \end{equation}
-For extrapolation degrees \(6\) through \(12\), successive differences decrease by a factor of about \(0.4\). This suggests an error of at most one unit in the last digit for each displayed value.
-These are numerical values, not enclosures, and no proof in this paper uses them.
-The limits agree with the estimates \(q\approx0.0333810598\) and \(\delta_\infty\approx29.576303\) of Briggs, Dixon and Szekeres \cite{BDS} to the digits shown in \eqref{eq:firstnum}.
+The fixed points were computed in the form \eqref{eq:EHG} by Chebyshev collocation and Newton's method in \(512\)-bit floating point, and \(\delta(d)\) as the dominant eigenvalue of a collocation of \eqref{eq:T}.
+Successive differences over extrapolation degrees \(6\) to \(12\) suggest an error of at most one unit in the last digit.
+The limits agree to these digits with the estimates \(q\approx0.0333810598\) and \(\delta_\infty\approx29.576303\) of Briggs, Dixon and Szekeres \cite{BDS}.
+These are numerical values, not enclosures, and no proof uses them.
 The ancillary script \texttt{first\_order\_values.py} carries out the computation.
 \end{remark}
 
@@ -301,33 +298,28 @@ Singular Schr\"oder matching at the critical point was used by Thompson and McGu
 Those works concern the spatial variable at \(d=\infty\), not the first order in \(1/d\).
 \end{remark}
 
-The projection in \eqref{eq:delta1} involves the whole outer return.
-The next proposition shows that no finite amount of inner information can replace it.
-
-\begin{proposition}\label{pr:outer}
+\begin{remark}[The response is not local]\label{re:outer}
+The projection in \eqref{eq:delta1} involves the whole outer return, and no finite amount of inner information can replace it.
 Fix \(m\ge3\).
 There are real polynomials \(g_m\), vanishing at \(0\) and \(1\) and to order \(m+1\) at \(c\), such that \(G_\tau=G+\tau g_m\) satisfies the cone inequalities of Proposition~\ref{pr:cone} for small \(\tau\ge0\), and the right derivative at \(\tau=0\) of the positive cone eigenvalue of \(T_\tau v=v(qx)/q+v(G_\tau)/G_\tau'\) is strictly positive.
-\end{proposition}
-
 So the first-order spectral response is not a function of \(q\), the endpoint values of the return and any fixed finite jet of the return at \(c\).
 The physical response is fixed by the global equation \(G=H(q\,\cdot)\), which these completions violate.
 
-\begin{proof}
-In the coordinates \(u\mapsto(u(1),-u')\), Riesz representation gives \(\ell(f)=\kappa_0f(1)+\int(-f')\,d\mu\) with \(\kappa_0\ge0\) and a positive measure \(\mu\).
-The measure is nonzero, since otherwise the cone function \(1-x\) would contradict the eigen-identity, \(T(1-x)\) being positive at \(1\).
-Applying the derivative formula to nonnegative derivative data vanishing at \(1\) gives \(\delta_\infty\mu\ge(x\mapsto qx)_*\mu\), so \(\mu([0,q^n])\ge\delta_\infty^{-n}\mu([0,1])\).
-Put \(D_0=(G'/v(G))^2\).
-Let \(\psi_n\ge0\) be smooth and decreasing with derivative \(-1\) on \([0,q^n]\), supported in \([0,2q^n]\), with values \(O(q^n)\).
-Fix a nonnegative bump \(\chi\ne0\) supported in a compact subinterval of \((0,c)\), and let
-\(\widetilde\psi_n=\psi_n-\kappa_n\chi\) with \(\kappa_n=\int_0^1D_0\psi_n/\int_0^1D_0\chi=O(q^{2n})\).
+To construct \(g_m\), write \(\ell(f)=\kappa_0f(1)+\int(-f')\,d\mu\) in the coordinates \(u\mapsto(u(1),-u')\), by Riesz representation, with \(\kappa_0\ge0\) and \(\mu\) a positive measure.
+The measure \(\mu\) is nonzero, since otherwise the cone function \(1-x\) would contradict the eigen-identity, \(T(1-x)\) being positive at \(1\).
+The derivative formula on nonnegative derivative data vanishing at \(1\) gives \(\delta_\infty\mu\ge(x\mapsto qx)_*\mu\), so \(\mu([0,q^n])\ge\delta_\infty^{-n}\mu([0,1])\).
+Put \(D_0=(G'/v(G))^2\), and let \(\psi_n\ge0\) be smooth and decreasing with derivative \(-1\) on \([0,q^n]\), support in \([0,2q^n]\) and values \(O(q^n)\).
+For a nonnegative bump \(\chi\ne0\) supported in a compact subinterval of \((0,c)\) put \(\widetilde\psi_n=\psi_n-\kappa_n\chi\), with \(\kappa_n=\int_0^1D_0\psi_n/\int_0^1D_0\chi=O(q^{2n})\).
 Then \(\ell(\widetilde\psi_n)>0\) for large \(n\), since \(\delta_\infty q^2<1\).
-Define \(g(x)=-v(G(x))\int_0^xD_0\widetilde\psi_n\).
-It is \(C^2\), vanishes at \(0\), and vanishes near \(c\) and up to \(1\), since the weighted integral is zero.
-Writing \(g=v(G)k\), the perturbation term in \eqref{eq:delta1} at fixed \(q\) equals \(-v(G)^2k'/(G')^2=\widetilde\psi_n\).
-Divide \(g\) by \((x-c)^{m+1}\), approximate the quotient in \(C^2\) by polynomials with the same endpoint values, and multiply back.
-The resulting polynomial \(g_m\) keeps a positive projection and \(g_m''(0)>0\).
+The function \(g(x)=-v(G(x))\int_0^xD_0\widetilde\psi_n\) is \(C^2\), vanishes at \(0\), and vanishes near \(c\) and up to \(1\), since the weighted integral is zero.
+With \(g=v(G)k\), the perturbation term in \eqref{eq:delta1} at fixed \(q\) is \(-v(G)^2k'/(G')^2=\widetilde\psi_n\).
+At \(0\) the correcting bump vanishes, \(\widetilde\psi_n'(0)=-1\), and \(G''(0)=0\).
+Differentiating the weighted primitive twice gives \(g''(0)=G'(0)^2/v(G(0))>0\).
+Dividing \(g\) by \((x-c)^{m+1}\), approximating the quotient in \(C^2\) by polynomials with the same endpoint values and multiplying back gives \(g_m\), with a positive projection and \(g_m''(0)>0\).
 For small \(\tau\ge0\) the strict inequalities \(G_\tau'<-q\), \(G_\tau(x)>qx\) and convexity persist, using \(G''>0\) on \((0,1]\) and \(g_m''(0)>0\) near \(0\).
-The operator \(T_\tau\) is positive with essential radius at most \(2\).
-By the Krein--Rutman theorem for positive bounded operators whose essential spectral radius is smaller than the spectral radius \cite[\S5.2]{GM}, its spectral radius is an eigenvalue with positive right and left eigenvectors.
-Comparing \(T_\tau v\) with \((\delta_\infty\pm O(\tau))v\) in the order-unit norm and the dual limit argument of Proposition~\ref{pr:cone} give the right derivative \(\ell(\partial_\tau T_\tau v)>0\).
-\end{proof}
+The operator \(T_\tau\) is positive with essential radius at most \(2\), below its spectral radius, so by the Krein--Rutman theorem for such operators \cite[\S5.2]{GM} its spectral radius is an eigenvalue with positive right and left eigenvectors.
+The order-unit comparison of \(T_\tau v\) with \((\delta_\infty\pm O(\tau))v\) gives \(\delta_\tau=\delta_\infty+O(\tau)\).
+Normalize the positive dual functional \(\ell_\tau\) by \(\ell_\tau(v)=1\).
+These functionals are bounded in the order-unit norm, and strong convergence of \(T_\tau\) on each fixed vector makes every weak-star limit the functional \(\ell\) of Proposition~\ref{pr:cone}.
+Thus the identity \(\delta_\tau-\delta_\infty=\ell_\tau((T_\tau-T)v)\), together with differentiability of \(T_\tau v\) in \(C^1\), gives the right derivative \(\ell(\partial_\tau T_\tau v)>0\).
+\end{remark}

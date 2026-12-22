@@ -109,17 +109,20 @@ reciprocal grid `x_j = 1/j` without tilt first appeared in version 1 of paper 18
 S. Litsey, *The Feigenbaum fixed point at the ends of its parameters* (2026), Hexagon preprint
 [`hexagon:2612.05228`](https://hexagonmath.org/2612.05228): LaTeX source and PDF in [`paper-two-ends/`](paper-two-ends/)
 (`two-ends-hexagon.tex` is the single-file version). This paper has no Lean proof. It studies the period-doubling fixed point
-at the degenerate ends of its two parameters, the critical order `d` and the return period `p`. The main theorem is that
-the Feigenbaum constants `δ` and `α` are differentially algebraically independent functions of the order near order one,
-an independence that persists, together with non-definability in the real exponential field, on the arcs of a real
-analytic joining curve on which the order is a local coordinate. As `d ↓ 1` the scale and the eigenvalue are convergent
+as a function of its two parameters, the critical order `d` and the return period `p`. For every real order `d > 1` there
+is exactly one doubling Epstein fixed point; these fixed points form one regular real-analytic curve over `1 < d < ∞`, the
+marked eigenvalue is simple, and `δ` and `α` are real-analytic functions of the order (version 3). The proof excludes a
+unit eigenvalue at every solution and counts solutions once; it does not use Borzenkov's computer-assisted branch on
+`[2, 4]`, which agrees with it. The Feigenbaum constants `δ` and `α` are differentially algebraically independent functions
+of the order, together with non-definability in the real exponential field, along the whole curve. As `d ↓ 1` the scale and the eigenvalue are convergent
 series in a Lambert-`W` variable whose coefficients have exact denominators, and the physical germ has arbitrarily many
 determinations with square-root branch points accumulating at 1. As `d → ∞` it gives Gevrey-one expansions in `1/d`; the
 profile series diverges, and the Borel transforms of `q`, `1/q` and `δ` have a simple pole and a logarithmic branch at
-the explicit first singularity `π²/(−log q_∞)`, so none of these series is Borel summable in the positive direction. It
-also treats long returns, proves that the doubling Epstein solution is unique and regular for `1 < d ≤ 2`, and bounds the
-number of algebraic points on the joining curve. Six scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) check steps of
-the proofs in exact arithmetic, and a seventh gives the numerical first-order values.
+the explicit first singularity `π²/(−log q_∞)`, so none of these series is Borel summable in the positive direction; the
+paper determines all bank coefficients and the singular set on every sheet, which for `δ` is exactly the lattice
+`t_*ℤ + i t_δℤ`. It also treats long returns, determines the Taylor radii of the marked readouts at periods three and four,
+and bounds the number of algebraic points on the curve. The scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) check
+the computer-assisted steps of the proofs with exact integer or ball arithmetic; `anc/README.md` maps each to its statement.
 
 ### 19. Period doubling over the p-adic numbers
 
@@ -133,7 +136,10 @@ given norm invariants are computable, and membership in the set of scale valuati
 the simple fixed points of each primitive period `m ≥ 3` for primes `p ≥ m` and large multiples `d` of `p`. At a normalized
 fixed point the renormalization derivative has exactly two expanding eigenvalues, a superstable cascade converges at the rate
 `δ`, the scale and the eigenvalues generate `ℚ_p(ζ_p)`, and the critical orbit closure is a binary adding machine with sharp
-Hölder exponent `v_p(a) log₂ p`.
+Hölder exponent `v_p(a) log₂ p`. Version 3 determines the free scalar at every prime `p` dividing `d`: the exact valuation
+law of its coefficients, its radius `p^(−v_p(d) − p/(p²−1))`, divergence on the boundary circle, and its value at every
+branch; it also gives exact valuations for small tails of the field tests and explains what OpenAI's p-adic Schanuel
+theorem does and does not decide here.
 
 ### 18. Convergent subsequences of diagonal Padé approximants in the unit disk
 
