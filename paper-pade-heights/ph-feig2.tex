@@ -4,7 +4,7 @@ We now apply Section~\ref{se:heights} to the two functions.
 For $\mathcal R$ the even slots carry the exact nodes $q^{2l}$, which supply the relations of Theorem~\ref{h:th:height}.
 For the companion, the relative drift is of order $j^{-3/2}$.
 Proposition~\ref{p:pr:Cstructure} rules out late square pairs and a quadratic density of progression triples on any fixed bulk interval.
-For $\mathcal C$ we prove weaker height bounds, show that the drift alone cannot give more, and reduce the remaining question to an exact test.
+For $\mathcal C$ we prove weaker height bounds and show that the drift alone cannot give more.
 All statements of this subsection concern the heights of polynomials and matrices that approximate the Pad\'e denominators and Hankel blocks.
 They give no information about the arithmetic of the Feigenbaum constants $\delta$ and $\alpha=1/a$, or of the coefficients $d_k$.
 
@@ -279,149 +279,16 @@ By Proposition~\ref{h:pr:fixed}(a) for $\widetilde{\mathcal C}$, the radius $ce^
 Proposition~\ref{h:pr:floor} gives the matching lower bound $L_0r^2/2+o(r^2)$.
 \end{proof}
 
-\subsection{An exact test for exceptional pairs}\label{p:su:test}
-
+\begin{remark}[Locating an exceptional pair]\label{p:re:test}
 Whether the actual companion has exceptional pairs is open.
-The last result reduces this question, on each range of orders and shifts, to three steps.
-The first uses only the unshifted nodes, the second a short initial segment of the poles of $\mathcal C$ at coarse accuracy, and the third one scalar condition on the amplitudes of $\mathcal R$.
-
-Fix $b_0=1.04$.
-For $R,N\ge1$ the \emph{tile} is the set of integer pairs $(r,n)$ with $R\le r\le b_0R$ and $N\le n\le b_0N$.
-Since $b_0^{18}>2$, eighteen tiles per axis cover a doubling range.
-Let $K\subset\C$ be a number field of degree $D$, let $0<t_{n,r}\le T_{n,r}=L_0nr/24$, and let the radius $e_{n,r}\ge0$ be either $ce^{-\Psi_r(x)}$ at a fixed simple slot $x$ of $\mathcal C$ or prescribed with $-\log e_{n,r}\ge(L_0-o(1))nr$ uniformly on the tile.
-A pair $(r,n)$ of the tile is \emph{exceptional} if some monic $V\in K[X]$ of degree $r$ has
-\begin{equation}\label{p:eq:exception}
-DH_r(V)<t_{n,r},\qquad\|V-p_{n,r}\|_1\le e_{n,r}.
-\end{equation}
-For a pair $(r,n)$ and a tail slot $i\le r$ put
-\[
-P_i(r,n)=n(\ell_{r+1}-\ell_i)+2\sum_{j=i+1}^r(\ell_j-\ell_i)+L_0(r+1-i).
-\]
-Put $J_R=[0.005R,0.995R]\cap\mathbb Z$, $d_R=\lfloor b_0R\rfloor$ and $U_{R,N}=L_0b_0^2NR/24$.
-A \emph{witness} is a nonzero $W\in K[X]$ of degree at most $d_R$ with
-\begin{equation}\label{p:eq:witness}
-D\bigl(h(W)+\log(R+1)\bigr)\le U_{R,N},\qquad|W(x_i)|\le\max_j|W_j|\,e^{-0.99L_0N(R-i)}\quad(i\in J_R).
-\end{equation}
-A zero $z\ne x_i$ of $W$ in $B_i$ \emph{votes} for $(r,n)$ if $\bigl|-\log|z/x_i-1|-P_i(r,n)\bigr|\le\sqrt R$.
-The witness \emph{locates} $(r,n)$ if zeros of $W$ vote for $(r,n)$ in more than $0.54R$ of the disks $B_i$, $i\in J_R$.
-
-\begin{theorem}[Exact test]\label{p:th:test}
-Let $R\to\infty$ and $N/R\to\infty$.
-For all large terms of such a sequence, and every number field $K$, the following hold.
-\begin{enumerate}
-\item[(a)] \emph{Location.} A witness locates at most one pair.
-If $(r,n)$ is exceptional with polynomial $V$, then $V$ is a witness, and every witness locates $(r,n)$.
-\item[(b)] \emph{Reconstruction.} For a pair $(r,n)$ let $v^0$ be the lower coefficient vector of the monic solution of size $r$ at shift $n$ for the moments of the head of $\mathcal C$ and its slots up to $\lceil1.1r\rceil$, with their exact principal parts.
-If $(r,n)$ is exceptional with polynomial $V$, then each coefficient $V_j$, $j<r$, is the unique $\alpha\in K$ with $Dh(1,\alpha)\le T_{n,r}$ and $|\alpha-v^0_j|\le e^{-0.09L_0nr}$.
-\item[(c)] \emph{Acceptance.} Let $V$ be monic of degree $r$ with lower coefficient vector $v$, and put $M=n+2r+1$.
-Using $d_j$ for $j<M$ define $u_k=d_{k+2}-d_1d_{k+1}-\sum_{i=1}^kd_iu_{k-i}$ for $k\le M-3$.
-In the same formula for $k=M-2$ and $k=M-1$ replace $d_M$ by a variable $y$ and $d_{M+1}$ by a variable $s$.
-Let $H=(u_{n+i+j})_{i,j<r}$, $f(y)=(u_{n+r+i})_{i<r}=f(0)+ye_{r-1}$, $g=H^{-1}e_{r-1}$, $A=v+H^{-1}f(0)$ and $Q(y,s)=u_{M-1}(y,s)-f(y)^{\mathsf T}H^{-1}f(y)$.
-Then, with $d_j=\sum_\lambda\mathbf a_\lambda\lambda^j$ over all poles of $\mathcal R$,
-\[
-\|V-p_{n,r}\|_1=\sum_{j<r}|A_j+yg_j|,\qquad\frac{\Delta_{n,r+1}}{\Delta_{n,r}}=Q(y,s),\qquad(y,s)=(d_M,d_{M+1}).
-\]
-So for the radius $ce^{-\Psi_r(x)}$ the polynomial $V$ satisfies the second condition of~\eqref{p:eq:exception} exactly when
-\begin{equation}\label{p:eq:accept}
-\sum_{j<r}|A_j+yg_j|\le c\,|x|^{-(n+r)}\max(1,|x|)^{-r}\,|Q(y,s)|,\qquad(y,s)=(d_M,d_{M+1}).
-\end{equation}
-For a prescribed radius the admissible $y$ form a closed interval, possibly empty or a point, of length at most $2e_{n,r}/\|g\|_1$, which is $\exp(-(2L_0+o(1))nr)$ when $e_{n,r}=\exp(-(L_0+o(1))nr)$.
-For the radius $ce^{-\Psi_r(x)}$ and fixed $s$, the admissible $y$ form a finite union of closed intervals and points.
-\item[(d)] \emph{Fields.} If each $V$ is required to generate $K$, then the possible fields are among the finitely many embedded fields of degree $D\le U_{R,N}/\log(R+1)$ generated by a number of degree $D$ and height at most $U_{R,N}/D+\log(d_R\max(1,D^2))$.
-\end{enumerate}
-Consequently a tile contains an exceptional pair if and only if a witness exists, it locates a pair, the reconstruction~(b) succeeds for that pair, the resulting $V$ satisfies $DH_r(V)<t_{n,r}$, and~\eqref{p:eq:accept}, or the prescribed-radius condition, holds.
-When testing the minimal-field convention in~(d), also require the reconstructed coefficient vector to generate $K$.
-In a fixed field there is at most one exceptional pair in each doubling range, by Theorem~\ref{p:th:C}(c).
-\end{theorem}
-
-\begin{proof}
-\emph{(a)} Suppose two pairs $(r,n)\ne(k,m)$, $r\le k$, are both located by $W$.
-Choosing one voting zero in each voting disk gives two sets of more than $0.54R$ distinct zeros of $W$, which has at most $1.04R$ distinct zeros.
-So more than $0.04R$ zeros vote for both pairs, each in its own disk $B_i$, and there $|P_i(k,m)-P_i(r,n)|\le2\sqrt R$.
-The difference $P_i(k,m)-P_i(r,n)$ is affine in $\ell_i$ with slope $-(m-n+2(k-r))$, as in the proof of Theorem~\ref{h:th:twopair}.
-A nonzero slope allows only $O(\sqrt R)$ such slots, and a zero slope forces $k>r$ and a difference of at least $cN$.
-Both contradict $0.04R$ for large $R$.
-
-Now let $V$ give an exception at $(r,n)$.
-On $J_R$ we have $0.0048r\le i\le0.995r$, so Lemma~\ref{h:le:eval} applies with fixed fractions.
-As in~\eqref{p:eq:evalR}, $-\log|p(x_i)|=L_0n(r-i)+O(n+r^2)$, and $\|V-p\|_1\le\frac12|p(x_i)|$ since $-\log e_{n,r}-L_0n(r-i)\ge0.0048L_0nr-o(nr)-O(r^2)$.
-So $V$ has one zero $\rho_i$ in each $B_i$, with
-\begin{equation}\label{p:eq:profile}
--\log|\rho_i/x_i-1|=\Theta_i(n,r)+O(1)=P_i(r,n)+O(1),
-\end{equation}
-since $\varpi_{r+1}-\varpi_i-L_0(r+1-i)=\frac32\log((r+1)/i)+O(1)=O(1)$ on $J_R$.
-The shift term keeps the exact $\ell$'s, which matters for large $n$.
-Also $V$ is a witness: $\deg V\le d_R$, $DH_r(V)<t_{n,r}\le U_{R,N}$, $\max_j|V_j|\ge1$, and $|V(x_i)|\le2|p(x_i)|\le e^{-0.99L_0N(R-i)}$ because $L_0n(r-i)\ge L_0N(R-i)$ and $0.01L_0N(R-i)\ge0.00005L_0NR$ dominates $O(N+R^2)$.
-
-Let $W$ be any witness of degree $l$, and let $I\subseteq J_R$ be the set of $i$ with $W(\rho_i)\ne0$.
-By~\eqref{p:eq:profile} and the bounded derivative of $W/\max_j|W_j|$ on $|t|\le1/2$, $|W(\rho_i)|\le2\max_j|W_j|e^{-0.99L_0N(R-i)}$ for $i\in J_R$.
-Let $Z$ be the product of the nonzero values $W(\rho_a)$ over the root labels $a$ of $V$, so $Z\in K^\times$, with $\nu\le r$ factors.
-By~(H2) and~(H3), $|Z|_w\le(l+1)^{r[w\mid\infty]}(r+1)^{l[w\mid\infty]}C_w(W)^\nu C_w(V)^l$, where $C_w$ is the largest coefficient.
-At $v_0$ the factors with $i\in I$ improve this bound by $2e^{-0.99L_0N(R-i)}$ each, and the bound for each factor is at least $\max_j|W_j|$.
-The product formula, with $\sum_vD_v\log C_v(W)=Dh(W)$, gives
-\begin{align*}
-0.99L_0N\sum_{i\in I}(R-i)&\le D\bigl(rh(W)+lh(V)+r\log(l+1)+l\log(r+1)\bigr)+O(R)\\
-&\le(r+l)U_{R,N}+O(DR).
-\end{align*}
-Since $D\le U_{R,N}/\log(R+1)$, the error is $o(NR^2)$, and $(r+l)U_{R,N}\le(2b_0^3/24)L_0NR^2<0.0938L_0NR^2$.
-If at most $0.54R$ slots of $J_R$ had $W(\rho_i)=0$, then $|I|\ge0.45R-2$, and the left side would be at least
-\[
-0.99L_0NR^2\int_{0.545}^{0.995}(1-t)\,dt-O(NR)=0.102465\,L_0NR^2-O(NR),
-\]
-a contradiction.
-So $W(\rho_i)=0$ for more than $0.54R$ slots $i\in J_R$.
-Each such $\rho_i$ is a zero of $W$ in $B_i$, different from $x_i$, and votes for $(r,n)$ by~\eqref{p:eq:profile}.
-
-\emph{(b)} The omitted slots change every moment $u_k$ with $k\ge n$ by at most $C|\omega_{m+1}x_{m+1}^n|=\exp(-L_0mn+O(n+r))$, with $m=\lceil1.1r\rceil$, by geometric summation.
-This is much smaller than $c_{\rm st}S_{n,r}=\exp(-L_0nr+O(n+r^2))$.
-By Lemma~\ref{h:le:stab}(b) at $z=1$, the truncated matrix $H+E$ has $\|(H+E)^{-1}\|_\Sigma\le CS_{n,r}^{-1}$.
-Subtracting the two monic systems gives $v^0-v=-(H+E)^{-1}(\varepsilon-Ev)$, where $\varepsilon$ is the change of $f$ and $v$ the coefficient vector of $p$, with $\|v\|_1=O(1)$.
-So $\|v^0-v\|_1\le\exp(-0.1L_0nr+O(n+r^2))$.
-For an exception, $Dh(1,V_j)\le Dh(V)<t_{n,r}\le T_{n,r}$ and $|V_j-v^0_j|\le e_{n,r}+\|v^0-v\|_1\le e^{-0.09L_0nr}$.
-If $\alpha\ne\beta$ both qualify, then (H1) and the height inequality $h(1,\alpha-\beta)\le h(1,\alpha)+h(1,\beta)+\log2$ give
-\[
--\log|\alpha-\beta|\le2T_{n,r}+D\log2\le\Bigl(\frac1{12}+o(1)\Bigr)L_0nr,
-\]
-since $D\log(r+1)<t_{n,r}$ forces $D=O(nr/\log r)$.
-This contradicts $|\alpha-\beta|\le2e^{-0.09L_0nr}$, since $0.09>1/12$.
-
-\emph{(c)} Equating coefficients in $z^2\mathcal R\mathcal C=(1-d_1z)\mathcal R-1$, with $d_0=1$, gives the recursion for the coefficients $u_k$ of $\mathcal C$.
-The entry $u_k$ depends on $d_0,\dots,d_{k+2}$.
-The matrix $H$ uses $u_k$ up to $k=M-3$ and does not depend on $(y,s)$.
-The last entry of $f$ is $u_{M-2}=y+{}$terms without $y$.
-The entry $u_{M-1}$ is affine in $(y,s)$, with slope one in $s$ and $-2d_1$ in $y$, one copy of $-d_1$ coming from $-d_1d_M$ and one from the summand $-d_1u_{M-2}$.
-By Lemma~\ref{le:hankel} the lower coefficients of $p_{n,r}$ are $-H^{-1}f(y)=-H^{-1}f(0)-yg$, which gives the formula for $\|V-p\|_1$.
-The Hankel matrix of size $r+1$ has the block form with $H$, the column $f(y)$ and the corner $u_{M-1}$, and the Schur complement gives $\Delta_{n,r+1}/\Delta_{n,r}=Q(y,s)$.
-By Proposition~\ref{p:pr:moments}(a), $d_j=\sum_\lambda\mathbf a_\lambda\lambda^j$.
-Since $ce^{-\Psi_r(x)}=c|\Delta_{n,r+1}/\Delta_{n,r}||x|^{-(n+r)}\max(1,|x|)^{-r}$, this proves~\eqref{p:eq:accept}.
-The coefficient of $y^2$ in $Q$ is $-(H^{-1})_{r-1,r-1}=-\Delta_{n,r-1}/\Delta_{n,r}\ne0$.
-
-For a prescribed radius $e$, the function $y\mapsto\sum_j|A_j+yg_j|$ is convex and continuous, and it tends to infinity at both ends since $g\ne0$.
-So its sublevel set is a closed bounded interval, and two admissible points $y_1,y_2$ satisfy $|y_1-y_2|\|g\|_1\le2e$.
-Lemma~\ref{h:le:stab}(b) gives $\|g\|_1\le\|H^{-1}\|_\Sigma\le CS_{n,r}^{-1}$, and $\|g\|_1\ge|g_{r-1}|=|\Delta_{n,r-1}/\Delta_{n,r}|\ge cS_{n,r}^{-1}$.
-By~\eqref{p:eq:pivotRC}, $S_{n,r}=\exp(-(L_0+o(1))nr)$ when $n/r\to\infty$, which gives the length.
-For the other radius let $\Phi(y)=\sum_j|A_j+yg_j|-\kappa|Q(y,s)|$ with $\kappa=c|x|^{-(n+r)}\max(1,|x|)^{-r}$.
-Each $|A_j+yg_j|$ is the square root of a nonnegative real quadratic in $y$, and $|Q|$ is the modulus of a real quadratic.
-So $\Phi$ is real analytic off finitely many points, analytic from each side at those points, and $\Phi(y)/y^2$ is analytic in $1/y$ near $1/y=0$ from each side.
-Hence either $\Phi$ vanishes identically on a piece, or its zeros there are finite in number.
-In both cases $\{\Phi\le0\}$ is a finite union of closed intervals and points.
-
-\emph{(d)} Let $V$ generate $K$.
-The $D$ embeddings of $K$ give $D$ distinct vectors of conjugates of the coefficients.
-The product over pairs of embeddings of the linear forms $\sum_k(\sigma(V_k)-\sigma'(V_k))X_k$ is a nonzero polynomial of degree $\binom D2$.
-It cannot vanish on the grid $\{0,\dots,D^2\}^r$, by interpolation in one variable at a time.
-So some combination $\beta=\sum_km_kV_k$ with integers $0\le m_k\le D^2$ has $D$ distinct conjugates and generates $K$.
-The local triangle inequalities give $h(1,\beta)\le h(V)+\log(rD^2)$, and $h(V)<U_{R,N}/D$ and $r\le d_R$.
-Also $D\log(R+1)\le D\log(r+1)<t_{n,r}\le U_{R,N}$.
-A number $\beta$ of degree $D$ and height $h(1,\beta)\le h_0$ has a primitive minimal polynomial over $\mathbb Z$ whose Mahler measure is $e^{Dh(1,\beta)}$, by~(H2) at every place and the product formula.
-Its coefficients are therefore at most $2^De^{Dh_0}$.
-So there are finitely many such fields.
-
-The final assertion combines~(a), (b) and~(c): an exception passes every step, and a pair that passes every step satisfies~\eqref{p:eq:exception} by~(c).
-When testing the minimal-field convention in~(d), the final acceptance step also requires the reconstructed coefficient vector to generate $K$.
-\end{proof}
-
-The location step uses only upper bounds for linear forms at the fixed nodes $x_i$, and any witness will do.
-The majority argument is what lets an arbitrary witness find the only possible pair.
-The test~\eqref{p:eq:accept} cannot be replaced by a statement about the constant coefficient or by the leading asymptotics of the amplitudes, since Proposition~\ref{p:pr:modified} keeps those and passes the test at its constructed pairs.
-For $\mathcal R$ itself, with its own slots, the same steps apply, and Theorem~\ref{p:th:heights}(e) excludes acceptance at any fixed deficit from $L_0/24$ for large $R$.
+In a fixed field, Theorem~\ref{p:th:C}(c) allows at most one in each doubling range of orders and shifts, and that pair can be located from the unshifted nodes alone.
+Indeed, if $V$ is exceptional at $(r,n)$, then by Lemma~\ref{h:le:eval}(c) it has one zero $\rho_i$ in each bulk disk $B_i$, with $-\log|\rho_i/x_i-1|=\Theta_i(n,r)+O(1)$.
+A polynomial $W$ that is small at the nodes $x_i$, with degree and height below the bounds of~\cite[Theorem~37]{LitseyCombined2612}, must vanish at more than half of these zeros, by the product formula applied to the nonzero values $W(\rho_i)$.
+This is the argument in the proof of Theorem~\ref{h:th:twopair}.
+As in that proof, the displacement profiles $\Theta_i$ of two distinct pairs differ either by an affine function of $\ell_i$ with nonzero slope or by a constant of order $n$.
+So the zeros of $W$ near the nodes determine the pair.
+Theorem~37 of the original combined Pad\'e paper~\cite{LitseyCombined2612} completes this location step to a decision procedure.
+It reconstructs $V$ from a short initial segment of the poles of $\mathcal C$, and it accepts or rejects by one scalar condition that involves the Taylor coefficients $d_{n+2r+1}$ and $d_{n+2r+2}$ of $\mathcal R$.
+That procedure needs these coefficients exactly, so it is not an effective test, and no result of the present paper uses it.
+Proposition~\ref{p:pr:modified} shows that the acceptance condition cannot be replaced by a condition on the poles of $\mathcal R$, the leading laws or the drift of the companion nodes.
+\end{remark}

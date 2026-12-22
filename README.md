@@ -65,7 +65,9 @@ degree and the height of any polynomial that detects the poles is at least a con
 rational coefficients the bound is attained on suitable moment data. On the `q`-harmonic grid the value at 1 of the
 Padé approximant of type `[N−1/r]` is the sum of the Lambert double series `∑ a^(−ij)` over two strips, and the integer
 linear form attached to its reduced value grows like `a^((3/π² + o(1))N²)`; a moving evaluation recovers Van Assche's
-construction and the irrationality measure `2π²/(π² − 2)` of Bundschuh and Väänänen. For the resolvent of paper 15 and
+construction and the irrationality measure `2π²/(π² − 2)` of Bundschuh and Väänänen. For the squared-moment table of
+`ζ_q(2)`, version 2 proves that for every `ε > 0` at most `O(log X)` rows `1 ≤ r ≤ N ≤ X` have reduced denominator
+`log_a v ≤ (1 − ε)(N + 1)(r + 1)`. For the resolvent of paper 15 and
 its companions at real critical orders `d` near 2, the Hankel determinants have the coefficient `2 − 1/d` of `r log r`,
 so they determine the critical order. The paper claims no new irrationality measure.
 

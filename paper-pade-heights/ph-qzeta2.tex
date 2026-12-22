@@ -51,6 +51,9 @@ Let $X_1,\dots,X_s,Y_1,\dots,Y_s$ be distinct and $M=(1/(X_i-Y_j))_{i,j\le s}$.
 Then the matrix $M^{\circ2}$ of squared entries satisfies $\det M^{\circ2}=\det M\cdot\operatorname{per}M$.
 \end{lemma}
 
+The determinant--permanent identity is due to Borchardt~\cite{Borchardt1857}.
+Singer gives a bijective proof~\cite[Theorem~1.1]{Singer2004}.
+
 \begin{proof}
 We use induction on $s$, and the case $s=1$ is clear.
 Regard $f=\det M^{\circ2}/\det M$ as a rational function of $X_s$.
@@ -65,6 +68,9 @@ Hence $f=\sum_j\operatorname{per}M_{\hat s\hat\jmath}/(X_s-Y_j)$, which is the e
 Let $1\le r\le N$, $\mu(f)=\sum_iiq^{(n+1)i}f(q^i)$ and $\nu(f)=\mu(f/(1-X))$.
 Then $\mathcal A_{N,r}=Z_n+z^{\mathsf T}H^{-1}z$, and $Z-\mathcal A_{N,r}$ is the least value of $\nu(f^2)$ over the real polynomials $f$ of degree at most $r$ with $f(1)=1$.
 \end{lemma}
+
+The minimum is the Christoffel variational principle at $1$ for the positive measure representing the row functional~\cite[Theorem~9.2]{SimonCDKernel}.
+The explicit squared pair, the matching count, the greatest common divisor and the two-sided error are the contributions here.
 
 \begin{proof}
 We have $\mu(X^k)=m_{n+k+1}$.
@@ -171,3 +177,297 @@ If $r^2\le(6/\pi^2-\epsilon)N$, then $\log_a\mathcal E_{N,r}\ge6N^2/\pi^2-r^2N(1
 For larger $r$ the factor $\Pi_{N,r}$ has $\log_a\Pi_{N,r}=r(r+1)(N-(r-1)/3)+O_a(r)$, and the only unknown is the cancellation $g$ of Theorem~\ref{q:th:qzeta}(d), which can be genuine.
 At $(a,N,r)=(2,4,4)$ the coefficients $B_i$ have the common factor $4$ and $g=252$, and at $(a,N,r)=(22,15,4)$ both $\gcd_iB_i$ and $g$ equal $328=8\cdot41$, where $41$ divides neither $a$ nor any $a^j-1$ with $j\le N+r$, since $22$ has order $40$ modulo $41$.
 These values come from exact rational computation, and they are finite controls only.
+
+\subsection{Rows with an exponential saving}\label{q:su:qcount}
+
+We do not determine $g$, but a fixed fractional saving below $K$ can still occur only on few rows.
+Two distinct reduced values with small denominators approximate $\zeta_q(2)$ well in $\R$, and at each prime of $a$ they approximate one $p$-adic number to order about $eK$.
+Their cross determinant is then a nonzero integer that is too divisible.
+The $p$-adic approximation holds outside a logarithmic set of rows, and its proof is the main work of this subsection.
+
+\begin{theorem}[Rows with an exponential saving]\label{q:th:qcount}
+Fix $a\ge2$ and $\epsilon>0$.
+For $N_0\ge1$, at most $O_{a,\epsilon}(\log(2N_0))$ rows $1\le r\le N\le N_0$ satisfy
+\begin{equation}\label{q:eq:saving}
+\log_av\le(1-\epsilon)(N+1)(r+1).
+\end{equation}
+\end{theorem}
+
+The theorem concerns the reduced denominator $v$, and its proof uses no estimate of $g$.
+
+\begin{corollary}[Regular scales]\label{q:co:qregular}
+Fix $a\ge2$ and $Z=\zeta_q(2)$ with $q=1/a$.
+There is no selection of ordinary reduced rows, each used at most a uniformly bounded number of times, and positive scales $t_j\to\infty$ with $t_{j+1}/t_j\to1$, such that for some $C,c>0$ one has $\log_av_j\le Ct_j$ and $\log_a(v_jZ-u_j)\le-ct_j$ eventually.
+In particular the usual regular-scale exponential linear-form criterion cannot furnish an irrationality-measure bound from these reduced rows.
+\end{corollary}
+
+So arguments of this kind with the ordinary reduced rows cannot improve on the bound $\mu(\zeta_q(2))\le10\pi^2/(5\pi^2-24)$ of Smet and Van Assche~\cite[Theorem~1.1]{SmetVanAssche}.
+The proof uses that bound only to know that $\mu(\zeta_q(2))$ is finite.
+Irregular scales and other approximants are outside the corollary.
+Theorem~\ref{q:th:qcount} also allows isolated rows with bounded $\mathcal E_{N,r}$ on arbitrarily large scales, so the uniform question of Section~\ref{se:open} below remains open.
+
+Throughout the rest of this subsection $p$ is a prime dividing $a$ and $e=v_p(a)$.
+We write $\mathbb Z_p\subset\mathbb Q_p\subset\mathbb C_p$ for the $p$-adic integers, the $p$-adic numbers and the completed algebraic closure, with $|x|_p=p^{-v_p(x)}$.
+In $\mathbb Q_p$ we have $m_j=a^j/(1-a^j)^2=\sum_{i\ge1}ia^{ij}$ and $v_p(m_j)=ej$, so $Z^{(p)}=\sum_{j\ge1}m_j$ converges in $\mathbb Q_p$.
+For a partition $\lambda$ we write $\ell(\lambda)$ for its length, $|\lambda|$ for its size, $\lambda'$ for the conjugate partition, $h(c)$ for the hook length of a cell $c$, and
+\[
+\varsigma_n(\lambda)=(n+1)|\lambda|+2\sum_i(i-1)\lambda_i\ge\ell(\lambda)\bigl(n+\ell(\lambda)\bigr).
+\]
+The lower bound is attained by $\lambda=(1^\ell)$.
+We use the classical description of hook lengths.
+Fix $s\ge\ell(\lambda)$ and put $\chi_i=\lambda_i+s-i$ for $i\le s$.
+Walk along the boundary of the diagram, padded to $s$ rows, from the bottom left corner to the top right corner, and number the unit steps $0,1,\dots,\lambda_1+s-1$.
+The vertical steps get the numbers $\chi_i$, the horizontal steps get the numbers $y_j=s-1+j-\lambda'_j$, and $h(i,j)=\chi_i-y_j$.
+So the hook lengths in row $i$ are the numbers $\chi_i-y$ over the horizontal steps $y<\chi_i$, and together with the numbers $\chi_i-\chi_k$, $k>i$, they are $1,\dots,\chi_i$.
+
+\begin{lemma}[The $p$-adic error]\label{q:le:padic}
+Let $1\le r\le N$ and $s\ge1$.
+For a partition $\lambda$ with $\ell=\ell(\lambda)\le s$ put
+\[
+\psi^\pm_s(\lambda)=a^{\varsigma_n(\lambda)}\prod_{(i,j)\in\lambda}\Bigl(\frac{1-a^{s+j-i}}{1-a^{h(i,j)}}\Bigr)^2\prod_{i=1}^{\ell}\frac{s+1-i+\lambda_i}{s+1-i}\Bigl(\frac{1-a^{s+1-i+\lambda_i}}{1-a^{s+1-i}}\Bigr)^{\pm1},
+\]
+and $\Upsilon^\pm_s=\sum_{\ell(\lambda)\le s}\psi^\pm_s(\lambda)$, a convergent sum in $\mathbb Q_p$.
+\begin{enumerate}
+\item[(a)] $\Upsilon^+_r\ne0$ and
+\[
+Z^{(p)}-\mathcal A_{N,r}=\frac{(r+1)a^K}{1-a^{r+1}}\cdot\frac{\Upsilon^-_{r+1}}{\Upsilon^+_r}.
+\]
+\item[(b)] For the empty partition $\psi_s^\pm(\emptyset)=1$. If $\ell\ge1$, then $v_p(\psi^\pm_s(\lambda))\ge e\varsigma_n(\lambda)-v_p\bigl(s(s-1)\cdots(s-\ell+1)\bigr)$, and $v_p(s(s-1)\cdots(s-\ell+1))\le\log_ps+v_p((\ell-1)!)$.
+Hence $v_p(\psi^\pm_s(\lambda))\ge e\ell(n+\ell)-\log_ps-\ell+1\ge-\log_ps$ and $v_p(\psi^\pm_s(\lambda))\ge|\lambda|\,(e(n+1)-\log_ps)$.
+\item[(c)] $v_p(\Upsilon^-_{r+1})\ge-\log_p(r+1)$.
+If $e(n+1)>\log_p(r+1)$, then $v_p(Z^{(p)}-\mathcal A_{N,r})=eK+v_p(r+1)$.
+If $\theta\ge1$, $e(n+1)\ge\theta+\log_p(r+1)$ and $r+1\ge\theta$, then $Z^{(p)}-\mathcal A_{N,r}\in a^K\bigl(r+1+p^\theta\mathbb Z_p\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\mu_p(f)=\sum_iia^{(n+1)i}f(a^i)$ and $\nu_p(f)=\mu_p(f/(1-X))$ for polynomials $f$, both convergent in $\mathbb Q_p$.
+Since $\mu_p(X^k)=m_{n+k+1}$, the Gram matrix of $\nu_p$ on the basis of Lemma~\ref{q:le:gram} has the same rational entries $z_j$ and $H_{ij}$ as that of $\nu$, and the corner $\nu_p(1)=\sum_{k>n}m_k=Z^{(p)}-Z_n$.
+The matrix $H$ is the Gram matrix of a positive functional, so $\det H>0$.
+By Lemma~\ref{q:le:gram}, $Z^{(p)}-\mathcal A_{N,r}=Z^{(p)}-Z_n-z^{\mathsf T}H^{-1}z$ is the quotient of the two Gram determinants.
+The change from $1,X,\dots,X^r$ to that basis has determinant $\pm1$.
+So the numerator is the Gram determinant of the weights $\varpi^-(i)=ia^{(n+1)i}/(1-a^i)$ at the nodes $a^i$ on $1,\dots,X^r$, and $\det H$ is that of the weights $\varpi^+(i)=ia^{(n+1)i}(1-a^i)$ on $1,\dots,X^{r-1}$.
+By the Cauchy--Binet formula, which applies since the terms tend to $0$ in $\mathbb Q_p$, a Gram determinant of size $s$ is the sum over $i_1>\dots>i_s\ge1$ of $\prod_k\varpi(i_k)\prod_{k<l}(a^{i_k}-a^{i_l})^2$.
+Write $i_k=s+1-k+\lambda_k$.
+The term of $\lambda=\emptyset$ is nonzero, and for the weights $\varpi^\pm$ the quotient of the terms of $\lambda$ and $\emptyset$ is $\psi^\pm_s(\lambda)$.
+Indeed $a^{i_k}-a^{i_l}=a^{i_l}(a^{i_k-i_l}-1)$ gives the power $a^{2\sum_l(l-1)\lambda_l}$, the weights give $a^{(n+1)|\lambda|}$ and the linear and weight ratios, and the row-by-row description of hook lengths gives
+\[
+\prod_{k<l\le s}\frac{1-a^{\chi_k-\chi_l}}{1-a^{l-k}}=\prod_{k=1}^{\ell}\frac{\prod_{m\le\chi_k}(1-a^m)}{\prod_{m\le s-k}(1-a^m)\prod_{j\le\lambda_k}(1-a^{h(k,j)})}=\prod_{(k,j)\in\lambda}\frac{1-a^{s+j-k}}{1-a^{h(k,j)}}.
+\]
+So $\det H=t_r^+\Upsilon^+_r$ and the numerator is $t_{r+1}^-\Upsilon^-_{r+1}$, where $t_s^\pm=\prod_{i\le s}\varpi^\pm(i)\prod_{1\le k<l\le s}(a^l-a^k)^2$.
+Since $\prod_{k\le r}(a^{r+1}-a^k)^2=a^{r(r+1)}\prod_{j\le r}(1-a^j)^2$ and $(n+1)(r+1)+r(r+1)=K$, the quotient $t^-_{r+1}/t^+_r$ is $(r+1)a^K/(1-a^{r+1})$.
+
+(b) For $x\ge1$ the number $1-a^x$ is a $p$-adic unit, and the numerators $s+1-i+\lambda_i$ are integers, which gives the first inequality.
+Removing from $\ell$ consecutive positive integers one of maximal valuation leaves at most $\lfloor(\ell-1)/p^t\rfloor$ multiples of each $p^t$, which gives the second.
+The remaining bounds follow from $\varsigma_n(\lambda)\ge\ell(n+\ell)$, $v_p((\ell-1)!)\le\ell-1$, and, for the last bound, from $\varsigma_n(\lambda)\ge(n+1)|\lambda|$, $\ell\le|\lambda|$ and the bound $\log_ps$ for each denominator factor.
+
+(c) The first statement follows from (b), since the term of $\emptyset$ is $1$.
+If $e(n+1)>\log_p(r+1)$, then by (b) every nonempty term in $\Upsilon^\pm_s$, $s\in\{r,r+1\}$, has positive valuation, so both are units, and (a) gives the valuation.
+Under the last hypothesis every nonempty term has valuation at least $\theta$, so $\Upsilon^\pm_s\in1+p^\theta\mathbb Z_p$, and $(1-a^{r+1})^{-1}\in1+p^{r+1}\mathbb Z_p\subset1+p^\theta\mathbb Z_p$.
+\end{proof}
+
+For the large shifts we need a Taylor determinant that encodes the arithmetic of the same squared moments.
+For $k\ge1$ and a partition $\lambda$ put $\kappa_\lambda(X)=X^{|\lambda|}a^{\varsigma_0(\lambda)}\prod_{c\in\lambda}(1-a^{h(c)})^{-2}$ and
+\[
+G_k(y,X)=y\sum_\lambda\kappa_\lambda(X)\prod_{i=1}^{\ell(\lambda)}\frac{k-i+\lambda_i+y}{k-i+y}.
+\]
+When $\ell(\lambda)\ge k$ the factor $i=k$ cancels the prefactor $y$, and the factors with $i\ne k$ are expanded at $y=0$.
+This gives $G_k=y+\sum_{b\ge1,\,j\ge0}\omega_{b,j}X^by^j$ in $\mathbb Q[[X,y]]$, and there is a unique $f_k\in X\mathbb Q[[X]]$ with $G_k(f_k(X),X)=0$.
+Iterating $f_k=-\sum\omega_{b,j}X^bf_k^j$ expresses $[X^d]f_k^b$ as a sum over ordered forests of $b$ rooted plane trees, with a label $b_v\ge1$ at each vertex $v$ and $\sum_vb_v=d$, of the products of the numbers $-\omega_{b_v,j_v}$, where $j_v$ is the number of children of $v$.
+A forest has at most $d$ vertices, so $\sum_vj_v\le d-b$.
+In turn $\omega_{b,j}$ is a sum over $\lambda$ of size $b$ and over the distributions of $y^j$ among the factors, at most $4^{b+j}e^{O(\sqrt b)}$ terms.
+Each is $\pm a^{\varsigma_0(\lambda)}\prod_c(1-a^{h(c)})^{-2}$ times at most $b$ integers of modulus at most $k+b$ and the reciprocals of at most $b+j$ nonzero integers $k-i$ with $i\le\ell(\lambda)$.
+
+\begin{lemma}[A Taylor determinant]\label{q:le:taylor}
+Fix an integer $w\ge2$.
+For all sufficiently large $M\equiv1\pmod{w!}$ and all $1\le k\le M$, the determinant
+\[
+\Xi_{M,k,w}=\det\bigl([X^d]X^jf_k^b\bigr)_{0\le d<wM;\ 0\le j<M,\ 0\le b<w}
+\]
+is nonzero, and its valuation at every prime is at most $C_{a,w}M^3$.
+\end{lemma}
+
+\begin{proof}
+\emph{Hooks.}
+For a partition $\lambda$ and $t\ge1$, at most $|\lambda|/t$ cells have hook length divisible by $t$.
+Indeed, take $s=\ell(\lambda)$.
+By the description of hook lengths, such cells in row $i$ correspond to the horizontal steps $y<\chi_i$ with $y\equiv\chi_i\pmod t$.
+In each residue class modulo $t$, slide the vertical steps down to the lowest positions of the class, keeping their order.
+The total displacement is $t$ times the number of such cells.
+It equals $\sum_i\chi_i$ minus a sum of $s$ distinct nonnegative integers, so it is at most $\sum_i\chi_i-s(s-1)/2=|\lambda|$.
+Applied with $t=1,\dots,b$ this also shows that $\prod_{c\in\lambda}(a^{h(c)}-1)$ divides $\prod_{t\le b}(a^t-1)$ for $|\lambda|=b$, since the cyclotomic factor $\Phi_t(a)$ occurs at most $\lfloor b/t\rfloor$ times on the left.
+
+\emph{Size.}
+The entries use $[X^{d'}]f_k^b$ with $d'<wM$, so the vertex labels and the partitions have size less than $wM$, and the integers $k-i$ have modulus less than $2wM$.
+By the hook divisibility, the inequality $\sum_v\lfloor b_v/t\rfloor\le\lfloor d/t\rfloor$ and the forest expansion, $\mathcal D=L_{2wM}^{2wM}\prod_{t<wM}(a^t-1)^2$ is a common denominator of all entries, and $\log\mathcal D=O_{a,w}(M^2)$ by Lemma~\ref{l:le:lcm}.
+Each term of the expansion has modulus at most $a^{\sum_v b_v^2}(2wM)^{2wM}$, and there are $e^{O_w(M\log(2M))}$ terms.
+So $\mathcal D^{wM}\Xi_{M,k,w}$ is an integer of modulus $e^{O_{a,w}(M^3)}$, and the valuation bound follows once $\Xi_{M,k,w}\ne0$.
+
+\emph{A prime of order $M$.}
+By the theorem of Bang and Zsigmondy~\cite{Bang1886,Zsigmondy1892}, for $M>6$ the number $a^M-1$ has a prime factor $P$ that divides no $a^j-1$ with $j<M$, so $\operatorname{ord}_P(a)=M$.
+Then $P=tM+1$, and $t\ge w$: for $1\le t<w$ the number $t+1$ divides $w!$, so $tM+1\equiv t+1\equiv0\pmod{t+1}$.
+Hence $P>wM$, and every integer $k-i$ above is a $P$-unit.
+Put $b_P=v_P(a^M-1)$.
+For $j<wM$, $v_P(a^j-1)$ is $b_P$ if $M\mid j$ and $0$ otherwise.
+By the hook count, $v_P([X^d]f_k^b)\ge-2b_P\lfloor d/M\rfloor$ for $d<wM$, since $\sum_v\lfloor b_v/M\rfloor\le\lfloor d/M\rfloor$.
+In $[X^M]f_k$ every term is $P$-integral except a one-vertex term with $\lambda$ a hook $(M-l+1,1^{l-1})$, whose other hook lengths are less than $M$.
+Its $y^0$ coefficient is $\lambda_k\prod_{i\ne k}(k-i+\lambda_i)/(k-i)$ if $l\ge k$ and $0$ if $l<k$.
+For $l>k$ it vanishes by the factor $i=k+1$, where $\lambda_{k+1}=1$.
+For $l=k$ it equals $M$, by telescoping, also for $k=1$.
+So $v_P([X^M]f_k)=-2b_P$.
+
+\emph{Triangularity.}
+Multiply the row $d=tM+i$, $0\le i<M$, $0\le t<w$, by $(a^M-1)^{2t}$, so that the matrix is $P$-integral.
+Group the rows by $i$ and the columns by $j$.
+For $i<j$ the entry at index $tM+i-j$ has valuation at least $2b_P$, so these blocks vanish modulo $P$.
+In the diagonal block $i=j$ the entry $(t,b)$ is $(a^M-1)^{2t}\sum\prod_{l\le b}[X^{d_l}]f_k$ over $d_1+\dots+d_b=tM$ with $d_l\ge1$.
+A product reaches the valuation $-2b_Pt$ only if $\sum_l\lfloor d_l/M\rfloor=t$, that is, only if every $d_l$ is a positive multiple of $M$.
+This is impossible for $t<b$, and for $t=b$ it leaves the unit $((a^M-1)^2[X^M]f_k)^b$.
+So the scaled determinant is a $P$-adic unit, and $\Xi_{M,k,w}\ne0$.
+\end{proof}
+
+\begin{lemma}[The $p$-adic contact]\label{q:le:qcontact}
+There is $C_a$ such that for $N_0\ge1$, outside a set of $O_a(\log(2N_0))$ rows with $N\le N_0$, every row satisfies $v_p(Z^{(p)}-\mathcal A_{N,r})\ge eK-C_a\log^2(2N)$ for every prime $p\mid a$.
+\end{lemma}
+
+\begin{proof}
+Fix $p$.
+By Lemma~\ref{q:le:padic}(c) the claim holds when $e(n+1)>\log_p(r+1)$.
+The rows with bounded $r$ and bounded $n$ are finitely many.
+For $\eta=2^t$ with an integer $t\ge0$ consider the block $p^{\eta/2}<r\le p^\eta$, where $\log_p(r+1)\le\eta+1$, so only $0\le n\le\eta+1$ matter.
+We show that at most $O_a(\eta)$ rows of the block, for large $\eta$, have $v_p(\Upsilon^+_r)\ge4\eta^2$.
+Outside them Lemma~\ref{q:le:padic}(a),(c) gives $v_p(Z^{(p)}-\mathcal A_{N,r})\ge eK-\eta-1-4\eta^2$, and summing $O_a(\eta)$ over the blocks with $p^{\eta/2}<N_0$ proves the lemma.
+
+\emph{Reduction to a polynomial.}
+Put $\kappa_\lambda=\kappa_\lambda(a^n)$, $Y^{\underline j}=Y(Y-1)\cdots(Y-j+1)$, and for $j\ge1$
+\[
+\mathcal P_j(Y)=\sum_{\ell(\lambda)\le j}\kappa_\lambda\prod_{i\le\ell(\lambda)}(Y+1-i+\lambda_i)\prod_{\ell(\lambda)<i\le j}(Y+1-i).
+\]
+This is a polynomial of degree $j$ over $\mathbb Z_p$ with leading coefficient in $1+p\mathbb Z_p$.
+Then $v_p(\Upsilon^+_r-\mathcal P_{3\eta}(r)/r^{\underline{3\eta}})\ge5\eta^2$ for large $\eta$.
+Indeed the terms of $\Upsilon^+_r$ with $\ell(\lambda)>3\eta$ have valuation at least $\ell^2-\eta-1-\ell>5\eta^2$ by Lemma~\ref{q:le:padic}(b).
+For $\ell(\lambda)\le3\eta$, $\psi^+_r(\lambda)$ is the corresponding term of $\mathcal P_{3\eta}(r)/r^{\underline{3\eta}}$ times a factor in $1+p^{r+1-3\eta}\mathbb Z_p$, and it has valuation at least $-\eta-1$, while $r+1-3\eta-\eta-1>5\eta^2$.
+So $v_p(\Upsilon^+_r)\ge4\eta^2$ implies $v_p(\mathcal P_{3\eta}(r))\ge4\eta^2$.
+Since $\mathcal P_{3\eta}$ is a unit times the product of $Y-\rho$ over its $3\eta$ roots $\rho\in\mathbb C_p$, which are integral, some root satisfies $|r-\rho|_p<p^{-\eta}$.
+Two integers $r\ne r'$ of the block have $v_p(r-r')<\eta$, so each root serves at most one $r$.
+
+\emph{Small shifts.}
+Let $n\le C\sqrt\eta$ for a constant $C$ fixed below.
+Put $J=\lceil4\sqrt\eta\rceil$, $\tau=\lceil\log_p(3\eta+1)\rceil$ and $Q=\mathcal P_J\prod_{J<i\le3\eta}(Y+1-i)$.
+Every term of $\mathcal P_{3\eta}-Q$ comes from a $\lambda$ with $J<\ell(\lambda)\le3\eta$, so it is an integral polynomial times $\kappa_\lambda$, and $v_p(\kappa_\lambda)\ge(J+1)^2$.
+Distinct integers in $[0,3\eta)$ are more than $p^{-\tau}$ apart, so at most $J$ of the centers $c=i-1$, $J<i\le3\eta$, lie within $p^{-\tau}$ of a root of $\mathcal P_J$.
+At every other center, on the circle $|Y-c|_p=p^{-\eta-2}$ in $\mathbb C_p$ we have
+\[
+v_p(Q(Y))<\eta+2+\tau J+v_p((3\eta)!)<(J+1)^2
+\]
+for large $\eta$.
+After the substitution $Y=c+p^{\eta+2}u$ the polynomial $Q$ has a unique coefficient of maximal absolute value, the linear one, and this persists after adding $\mathcal P_{3\eta}-Q$.
+So $\mathcal P_{3\eta}$ has exactly one root in the disk $|Y-c|_p\le p^{-\eta-2}$, by counting roots in the closed unit disk with the Gauss norm.
+Such a root serves no $r$, since $0<r-c\le p^\eta$ gives $v_p(r-c)\le\eta$.
+The disks are disjoint, so at most $2J$ roots remain, and the shifts $n\le C\sqrt\eta$ cost $O_a(\eta)$ rows.
+
+\emph{Large shifts: a contact for an implicit function.}
+Let $C\sqrt\eta<n\le\eta+1$ and $v_p(\Upsilon^+_r)\ge4\eta^2$.
+Some nonempty term of $\Upsilon^+_r$ then has valuation at most $0$, and by the reduction its length $\ell$ is at most $3\eta$.
+By Lemma~\ref{q:le:padic}(b) some $k\le\ell$ has $v_p(r+1-k)\ge e\ell(n+\ell)-(\ell-1)\ge en\ell$, and $en\ell\le\eta+1$ gives $k\le2\eta/n$.
+Such a $k$ is unique, since $p^{en}>3\eta$.
+Put $z=r+1-k$, so that $v_p(z)\ge en$.
+Let $G_{k,\eta}$ and $f_{k,\eta}$ be defined as $G_k$ and $f_k$ with only the partitions of length at most $3\eta$.
+Their coefficients have $v_p(\omega_{b,j})\ge-(b+j)\tau$, since the hook factors are units, so $v_p([X^d]f_{k,\eta}^b)\ge-2d\tau$ by the forest expansion.
+At $X=a^n$ the map $y\mapsto G_{k,\eta}(y,a^n)-y$ is a strict contraction of the disk $v_p(y)>\tau$ into itself.
+Indeed $v_p(\omega_{b,j}a^{nb})\ge enb-(b+j)\tau$, and $y^j-y'^j$ is $y-y'$ times a sum of valuation at least $(j-1)\tau$, so the gain is at least $enb-(b+1)\tau>0$.
+So $f_{k,\eta}(a^n)$ converges to the unique zero in that disk, and $v_p(G_{k,\eta}(z,a^n))=v_p(z-f_{k,\eta}(a^n))$, where the expansions in $y$ converge at $z$ since $v_p(z)>\tau$.
+Since $G_{k,\eta}(z,a^n)=z\,\mathcal P_{3\eta}(r)/r^{\underline{3\eta}}$,
+\begin{equation}\label{q:eq:implicit}
+v_p\bigl(r+1-k-f_{k,\eta}(a^n)\bigr)\ge4\eta^2.
+\end{equation}
+For fixed $(k,n)$ at most one $r$ of the block satisfies~\eqref{q:eq:implicit}.
+
+\emph{Large shifts: interpolation.}
+Let $\gamma=\log_pa$, choose an integer $w\ge8\gamma/e+4$ and choose $A\ge2\,w!$ sufficiently large in terms of $a,w$ that $M\ge A/2$ exceeds the threshold in Lemma~\ref{q:le:taylor} and $wM\ge20$. Let $C$ be large in terms of $a,w,A$.
+Group the shifts in intervals $[T,1.1T)$ with $C\sqrt\eta\le T\le\eta+1$.
+Fix $k\le2\eta/T$, let $M\equiv1\pmod{w!}$ be least with $M\ge A\eta/T$, so that $k\le M\le2A\eta/T$ and $wM\le3\eta$ for large $\eta$, and put $M_1=\lceil3wM/4\rceil$.
+Suppose that $2wM$ distinct shifts $n_i$ in the interval have rows with~\eqref{q:eq:implicit}, and put $x_i=a^{n_i}$ and $z_i=r_i+1-k$.
+Consider the integer matrix with rows indexed by $i$ and columns $(x_i^jz_i^b)_i$, $0\le j<M$, $0\le b<w$.
+Take a minor of order $M_1$.
+Replacing each $z_i$ by $f_{k,\eta}(x_i)$ changes it by a multiple of $p^{4\eta^2}$.
+After the replacement, expand each column in powers of $x_i$.
+Only distinct powers survive, so the minor has valuation at least $(eT-2\tau)M_1(M_1-1)/2$.
+This bound is less than $4\eta^2$, since $T(wM)^2=O_a(\eta^{3/2})$, so it also holds for the original minor.
+A nonzero minor has $\log_p$ of its modulus at most
+\[
+\log_p(M_1!)+M\eta\frac{w(w-1)}2+1.1\gamma Tw\frac{M(M-1)}2,
+\]
+by summing the exponents of $x_i$ and $z_i\le p^\eta$ over all columns.
+Dividing by $eT(wM)^2$, the real upper bound is at most $1/(2eA)+0.55\gamma/(ew)+o(1)<1/8$ for large $\eta$. The lower bound after the same division is at least
+\[
+\left(1-\frac{2\tau}{eT}\right)\left(\frac9{32}-\frac3{8wM}\right)>\frac15,
+\]
+since $wM\ge20$ and $2\tau/(eT)\le1/10$ for large $\eta$.
+Since the valuation of a nonzero integer is at most $\log_p$ of its modulus, every such minor vanishes, and the rank is less than $M_1$.
+The kernel in $\mathbb Z_p^{wM}$ is saturated, so a basis of it of size at least $wM-M_1+1$ extends to a basis of $\mathbb Z_p^{wM}$.
+
+For a kernel vector $(c_{jb})$ put $R(X)=\sum c_{jb}X^jf_{k,\eta}(X)^b$.
+Then $v_p([X^d]R)\ge-2d\tau$ and $v_p(R(x_i))\ge4\eta^2$ for all $i$.
+We claim that $v_p([X^d]R)\ge wMeT/2$ for $d<wM$.
+Put $X=p^{2\tau+1}Y$ and $y_i=x_ip^{-2\tau-1}$.
+Then $\tilde R(Y)=R(p^{2\tau+1}Y)$ has integral coefficients tending to $0$, and $v_p(y_i-y_{i'})\le1.1eT$ for $i\ne i'$.
+The Lagrange interpolant of $\tilde R$ at the $2wM$ points has coefficients of valuation at least $4\eta^2-2.2wMeT$.
+The difference vanishes at every $y_i$, and division by the factors $Y-y_i$ keeps integral coefficients tending to $0$, by the formula for $Y^m-y^m$.
+So the difference is $\prod_i(Y-y_i)$ times such a series, and its coefficient of degree $d<wM$ has valuation at least $(2wM-d)(eT-2\tau-1)$.
+Undoing the substitution loses at most $wM(2\tau+1)$, which proves the claim for large $\eta$.
+
+The coefficients of degree less than $wM$ of the functions $X^jf_k^b$ form the matrix of $\Xi_{M,k,w}$, since $wM\le3\eta$.
+Change its columns by the unimodular basis.
+At least $wM-M_1+1\ge wM/4$ columns have entries of valuation at least $wMeT/2$, and the others at least $-2wM\tau$.
+So $v_p(\Xi_{M,k,w})\ge(wM)^2(eT/8-2\tau)$.
+This contradicts Lemma~\ref{q:le:taylor} once $C$ is large, since $T/M\ge T^2/(2A\eta)\ge C^2/(2A)$.
+Hence each interval has fewer than $2wM=O_a(\eta/T)$ shifts for each of the $O(\eta/T)$ values of $k$, hence $O_a((\eta/T)^2)$ rows.
+Summing over the intervals gives $O_a(\eta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{q:th:qcount}]
+We may assume $\epsilon<1$.
+By Theorem~\ref{q:th:qsize}, for large $N$ the rows with $r\le\sqrt N/2$ have $\log_a\mathcal E_{N,r}>0$, hence $\log_av>K-\log_a(r+1)-O_a(1)$, and they violate~\eqref{q:eq:saving}.
+For the other rows $K\le(4r^2+1)(r+1)$, so $r\gg_aK^{1/3}$.
+By Theorem~\ref{q:th:qzeta}(c) there is $c_a\ge1$ with $c_a^{-1}(r+1)a^{-K}\le Z-\mathcal A_{N,r}\le c_a(r+1)a^{-K}$.
+Group the remaining rows by $Y\le K<(1+\epsilon)Y$ with $Y$ large.
+Since $K\le(N_0+1)^2$, there are $O_\epsilon(\log(2N_0))$ groups.
+
+\emph{Distinct values.}
+Let two rows of a group outside the set of Lemma~\ref{q:le:qcontact} satisfy~\eqref{q:eq:saving} and have distinct values $u_1/v_1$ and $u_2/v_2$, with $K_1\le K_2$.
+The nonzero integer $u_1v_2-u_2v_1$ equals $v_1v_2\bigl((Z^{(p)}-\mathcal A_2)-(Z^{(p)}-\mathcal A_1)\bigr)$, so it has $p$-adic valuation at least $v_p(a)K_1-C_a\log^2(2K_2)$ for every $p\mid a$.
+In $\R$ its modulus is at most $2c_a\sqrt{K_2}\,v_1v_2a^{-K_1}$.
+Hence $\log_a(v_1v_2)\ge2K_1-O_a(\log^2(2K_2))$.
+But~\eqref{q:eq:saving} gives $\log_a(v_1v_2)\le(1-\epsilon)(2+\epsilon)K_1=(2-\epsilon-\epsilon^2)K_1$, a contradiction for large $Y$.
+So the rows of a group outside the exceptional set have one value.
+
+\emph{Multiplicity.}
+Let two rows of a group have the same value, with $K_1\le K_2$, and put $\delta=K_2-K_1$.
+We treat separately the rows with $n<10\log_2(2Y)$ and those with $n\ge10\log_2(2Y)$.
+The real estimate gives $a^{\delta}(r_1+1)/(r_2+1)\le c_a^2$.
+If $n_1,n_2<10\log_2(2Y)$, then $r_l+1=\sqrt{K_l}+O(\log Y)$, so $\delta$ is bounded in terms of $a$.
+In this range $K$ determines the row, since $(N+r+2)^2=4K+n^2$ and consecutive squares near $4K$ differ by more than $100\log_2^2(2Y)$, so the sum and the difference of $N+1$ and $r+1$ are determined.
+If $n_1,n_2\ge10\log_2(2Y)$, put $\theta=\lfloor3\log_2(2Y)\rfloor$.
+Then $r_l+1\ge\theta$ and $e(n_l+1)\ge\theta+\log_p(r_l+1)$ for large $Y$, since $r_l+1\le\sqrt{2Y}$.
+Lemma~\ref{q:le:padic}(c) gives $a^{K_1}(r_1+1+\varepsilon_1)=a^{K_2}(r_2+1+\varepsilon_2)$ with $\varepsilon_l\in p^\theta\mathbb Z_p$, for every $p\mid a$.
+As $p^\theta>r_l+1$, comparing valuations gives $v_p(a)\delta\le v_p(r_1+1)$ for every $p\mid a$, so $a^\delta\mid r_1+1$.
+Then $r_1+1-a^\delta(r_2+1)$ is an integer divisible by $p^\theta$ and of modulus less than $4Y<p^\theta$, so $r_1+1=a^\delta(r_2+1)$.
+The real estimate now gives $a^{2\delta}\le c_a^2$.
+So the row of least $K$ determines the others through $\delta$, which is bounded.
+These rows have $v_p(Z^{(p)}-\mathcal A)=v_p(a)K+v_p(r+1)$ by Lemma~\ref{q:le:padic}(c), so they lie outside the exceptional set.
+
+Hence each group contains $O_a(1)$ rows with~\eqref{q:eq:saving} outside the set of Lemma~\ref{q:le:qcontact}, in each of the two ranges of $n$, and the theorem follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{q:co:qregular}]
+Suppose such a selection exists, write $(N_j,r_j)$ for its rows and $K_j$ for $(N_j+1)(r_j+1)$, and let each row occur at most $B$ times.
+Since $Z$ is irrational and $v_jZ-u_j\to0$, we have $v_j\to\infty$.
+Fix $\lambda_0>10\pi^2/(5\pi^2-24)$.
+By~\cite[Theorem~1.1]{SmetVanAssche}, $Z-u_j/v_j\ge v_j^{-\lambda_0}$ eventually, and Theorem~\ref{q:th:qzeta}(c) gives $Z-u_j/v_j\le c_a(r_j+1)a^{-K_j}$.
+So $K_j\le\lambda_0Ct_j+O_a(\log K_j)$, and $K_j=O(t_j)$.
+By Theorem~\ref{q:th:qzeta}(d), $K_j-\log_av_j\ge ct_j-O_a(\log K_j)$.
+So the rows satisfy~\eqref{q:eq:saving} with a fixed $\epsilon>0$ for large $j$, and $N_j\le K_j=O(t_j)$.
+By Theorem~\ref{q:th:qcount}, the number of indices $j$ with $t_j\le t$ is $O(B\log t)$.
+But $t_{j+1}/t_j\to1$ gives $\log t_j=o(j)$, so taking $t=\max_{j\le J}t_j$ gives $J=O(B\log t)=o(J)$, a contradiction for large $J$.
+\end{proof}
