@@ -1,0 +1,1073 @@
+\section{The interface theorem}\label{p2:sec:interface}
+
+This section proves a transcendence statement at a single level.
+It contains no tower, no transformation and no level index.
+In Section~\ref{p5:sec:levels} the tower supplies, at every large level, the data listed below.
+The inequality of this section, evaluated on these data, fails for large level when the inequality \eqref{p6:eq:6.1} of the Main Theorem holds with $r=s+1$. This is how the Main Theorem is proved.
+
+\subsection*{What the level datum abstracts}
+Suppose that the values of the tower at a point of the orbit generate a field of transcendence degree $s\ge1$.
+Let $\theta\in\C^s$ be a transcendence basis chosen among these values.
+Near $\theta$ the values at a fixed point of the orbit become holomorphic functions $\Pw=(\Pw_1,\dots,\Pw_n)$ of $s$ variables $T$, the \emph{branch}, defined on a polydisc $\Delta$ of center $\theta$ and radius $R$.
+The branch and the field $K$ generate a field $\Lw$ of germs whose degree over $\Q(T)$ is at most a constant times $B$.
+The coordinates of the branch are quotients of elements of a ring $\Aw$ that is integral over $\Z[T]$.
+These are conditions (D1) and (D2) below.
+The base point $x$ is an algebraic number of controlled height (D3).
+For every degree $\ell\le D$ an auxiliary polynomial $Q^{(\ell)}$ takes at $(x,P)$ a value of size $\exp(-\ell^{n+1}N)$, up to constants in the exponent (D4).
+This is the gain, and $N$ is its scale.
+After multiplication by a denominator, the function $\varphi^{(\ell)}=Q^{(\ell)}(x,\Pw)$ becomes an element of $\Aw$ of degree at most a constant times $\ell\varpi$ in $T$, whose logarithmic size per unit of degree is the \emph{unit} $U$ (D5).
+Values of the branch at algebraic points of $\Delta$ have heights of the same order (D6).
+Condition (D7) relates the scales $N$, $U$ and the radius $R$.
+The Interface Theorem says that the gain cannot exceed what this arithmetic allows: $D^{n+1}N\le C_*(D\varpi)^{s+1}BU$.
+
+\subsection*{How the proof goes}
+Suppose that the inequality fails.
+The auxiliary function $\varphi^{(D)}$ is then very small at $\theta$.
+Jensen's formula on the polydisc, in the form of Lelong, converts this smallness into a lower bound for the mass of the zero divisor of $\varphi^{(D)}$ near $\theta$, weighted by its closeness to $\theta$.
+The norm of $\varphi^{(D)}$ to $\Q(T)$ bounds the arithmetic weight of the same divisor from above, by an arithmetic B\'ezout inequality.
+So some irreducible component, a cycle of dimension $s-1$, is close to $\theta$ relative to its weight.
+This cycle is cut by the auxiliary function $\varphi^{(\ell)}$ whose degree $\ell$ is chosen according to how close the cycle comes to $\theta$.
+Then $\varphi^{(\ell)}$ does not vanish identically on the cycle, and it is small on the part of the cycle near $\theta$.
+Jensen's formula on the cycle and the same B\'ezout inequality give a component of dimension one less, again close to $\theta$ relative to its weight.
+This is the chain of cuts.
+After $s$ cuts one reaches finitely many points with algebraic coordinates near $\theta$.
+At these points the branch gives algebraic points $y$ near $P$, conjugate over $K$, at which $Q^{(D)}(x,\cdot)$ vanishes.
+A last auxiliary polynomial, again chosen by closeness, does not vanish at these points and is small there.
+The Liouville inequality then gives the contradiction.
+Each cut costs a factor of order $D\varpi$, and the passage from the points to the values of the branch costs one more factor $\varpi$.
+This is the final count $(D\varpi)^{s+1}BU$.
+
+Subsection~\ref{p2:sec:2.1} states the theorem and proves its companion for $s=0$.
+Subsections~\ref{p2:sec:2.2}--\ref{p2:sec:2.5} prove the analytic and arithmetic tools: bounds for the auxiliary functions, the norm to $\Q(T)$, the Lelong--Jensen formula with a boundary measure dominated by coordinate projections, the mean of an integer polynomial, and the arithmetic B\'ezout inequality.
+Subsection~\ref{p2:sec:2.6} introduces the cycles that the cuts produce, and Subsection~\ref{p2:sec:2.7} runs the chain.
+Only standard facts are cited, each where it is used.
+
+\subsection{Statement}\label{p2:sec:2.1}
+
+\begin{definition}[Fixed data]\label{p2:def:fixed}
+The \emph{fixed data} $\Kw$ consist of integers $n\ge2$ and $1\le s\le n-1$, a number field $K\subset\C$ with ring of integers $\OO_K$, a point $\theta\in\C^s$ whose coordinates are algebraically independent over $\Q$, the variables $T=(T_1,\dots,T_s)$, and positive constants $\ell_0$ (an integer), $c_0$, $C_L$, $C_f$, $C_\mu$, $C_3\ge1$, $C_3'$, $C_0'$, $C_h$.
+\end{definition}
+
+On $\C^s$, $|\cdot|$ is the sup norm and $\|\cdot\|$ the Euclidean norm.
+
+\begin{definition}[Level datum]\label{p2:def:D}
+A \emph{level datum} consists of real numbers $N,B,\varpi,U\ge1$, a radius $0<R\le1$, an integer $D\ge\ell_0$, and the following objects.
+\begin{itemize}
+\item[(D1)] \emph{Field and ring.}
+$\Delta$ is the closed polydisc of center $\theta$ and radius $R$, and $\Delta^\circ$ is its interior.
+$\Lw$ is a field of germs at $\theta$ of meromorphic functions, containing $\Q(T)$ and $K$, with $\mu:=[\Lw:\Q(T)]\le C_\mu B$.
+$\Aw\subset\Lw$ is a subring, integral over $\Z[T]$, containing $\Z[T]$ and $\OO_K$, all of whose elements are holomorphic on a neighborhood of $\Delta$.
+$\Lw$ is the field of fractions of $\Aw$, so the elements of $\Lw$ are meromorphic on a neighborhood of $\Delta$.
+($\Aw$ is then a finitely generated $\Z[T]$-module. It lies in the integral closure of $\Z[T]$ in $\Lw$, which is a finite $\Z[T]$-module because $\Z[T]$ is a normal noetherian domain and $\Lw/\Q(T)$ is finite separable.)
+\item[(D2)] \emph{Branch.}
+$\Pw=(\Pw_1,\dots,\Pw_n)$ is holomorphic on a neighborhood of $\Delta$, $P:=\Pw(\theta)$, $|P_i|\le C_f$ and $\sup_\Delta|\Pw_i-P_i|\le1$.
+Moreover $\Pw_i=\mathfrak n_i/\mathfrak d_i$ with $\mathfrak n_i,\mathfrak d_i\in\Aw$ and $\mathfrak d_i$ without zero on $\Delta$.
+\item[(D3)] \emph{Base point.}
+$x\in K$, $0<|x|\le1$, and $h(x)\le C_h\varpi U$.
+\item[(D4)] \emph{Auxiliary polynomials.}
+For $\ell_0\le\ell\le D$ there is $Q^{(\ell)}\in\Z[z,Y]\setminus\{0\}$ of total degree at most $\ell$ with $\log\|Q^{(\ell)}\|_1\le\ell N/2$ and
+\[
+\exp(-C_L\ell^{n+1}N)\le|Q^{(\ell)}(x,P)|\le\exp(-c_0\ell^{n+1}N).
+\]
+\item[(D5)] \emph{Sizes.}
+Put $\varphi^{(\ell)}:=Q^{(\ell)}(x,\Pw)$ and $\bar M_\ell:=\lceil C_3\ell\varpi\rceil$.
+There is $\mathfrak c^{(\ell)}\in\Aw$ without zero on $\Delta$ such that $g^{(\ell)}:=\mathfrak c^{(\ell)}\varphi^{(\ell)}\in\Aw$, $\log|\mathfrak c^{(\ell)}|\le\bar M_\ell U$ on $\Delta$, and
+\[
+\log|\chi(g^{(\ell)})|\le\bar M_\ell\,(U+\log^+|\chi(T)|)
+\]
+for every ring homomorphism $\chi\colon\Aw\to\C$.
+\item[(D6)] \emph{Heights.}
+For every point $q\in\Delta$ with algebraic coordinates, $h(\Pw_i(q))\le C_3'\varpi\,(U+\sum_l h(q_l))$.
+\item[(D7)] \emph{Scales.}
+$N\ge\log(C_f+2)$, $N\le\varpi U$, $\log(4/R)\le C_0'U$ and $\log(4/R)\le C_0'N$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Interface Theorem]\label{p2:thm:interface}
+There is a constant $C_*$ depending only on $\Kw$ such that every level datum satisfies
+\begin{equation}\label{p2:eq:2.1}
+D^{n+1}N\le C_*\,(D\varpi)^{s+1}BU.
+\end{equation}
+\end{theorem}
+
+The proof occupies the rest of this section and ends in Subsection~\ref{p2:sec:2.7}.
+When the values are all algebraic there is no branch, and the argument reduces to the Liouville inequality.
+
+\begin{proposition}[Companion for $s=0$]\label{p2:prop:companion}
+Let $K$ and $x$ be as in \textup{(D3)}, with a number $U^\circ\ge1$ in place of $U$.
+Let $P\in\Qbar^{\,n}$ with $[K(P):\Q]\le C_\mu B$ and $h(P_i)\le C_3'\varpi U^\circ$.
+Let $Q\in\Z[z,Y]\setminus\{0\}$ have total degree at most $D$, $\log\|Q\|_1\le DN/2$ and $0<|Q(x,P)|\le\exp(-c_0D^{n+1}N)$.
+Suppose $N\le\varpi U^\circ$.
+Then $c_0D^{n+1}N\le C\,BD\varpi U^\circ$ with $C=C_\mu(1+C_h+(n+1)C_3')$.
+\end{proposition}
+
+\begin{proof}
+The number $\beta:=Q(x,P)$ is nonzero and lies in $K(P)$.
+At every place $v$ one has $|\beta|_v\le\|Q\|_1^{\epsilon_v}\max(1,|x|_v)^D\prod_i\max(1,|P_i|_v)^D$, with $\epsilon_v=1$ at the archimedean places and $\epsilon_v=0$ at the others.
+Hence $h(\beta)\le\log\|Q\|_1+D\,h(x)+D\sum_ih(P_i)\le D\varpi U^\circ(1+C_h+(n+1)C_3')$, where $N\le\varpi U^\circ$ was used for the first term.
+The Liouville inequality gives $-\log|\beta|\le[\Q(\beta):\Q]\,h(1/\beta)=[\Q(\beta):\Q]\,h(\beta)$ \cite[Section~1.5]{BombieriGubler}.
+So $\log|\beta|\ge-[K(P):\Q]\,h(\beta)$.
+Together with $\log|\beta|\le-c_0D^{n+1}N$ this is the claim.
+\end{proof}
+
+\begin{remark}\label{p2:rem:scales}
+The scale $N$ occurs only through the gain (D4), the sup norms of Lemma~\ref{p2:lem:2.1} and the three relations of (D7).
+Everything arithmetic is measured by $\varpi U$: denominators, conjugates, $h(x)$ and the heights of the branch.
+\end{remark}
+
+\subsection{Analytic consequences of the datum}\label{p2:sec:2.2}
+
+The first lemma records the size of the auxiliary functions on $\Delta$ and how fast they can change.
+Its parts (c) and (d) say that $\varphi^{(\ell)}$ and $Q^{(\ell)}(x,\cdot)$ cannot vanish too close to $\theta$ and to $P$.
+This is what decides the choice of $\ell$ in each cut.
+
+\begin{lemma}\label{p2:lem:2.1}
+Let $\ell_0\le\ell\le D$.
+\begin{itemize}
+\item[(a)] $\sup_\Delta|\varphi^{(\ell)}|\le\exp(2\ell N)$, and $|Q^{(\ell)}(x,Y)|\le\exp(2\ell N)$ for $|Y-P|\le2$.
+\item[(b)] For $|T-\theta|\le R/2$: $|\varphi^{(\ell)}(T)-\varphi^{(\ell)}(\theta)|\le|T-\theta|\exp(2\ell N+\log(4/R))$.
+\item[(c)] Put $C_L':=C_L+C_0'+4$. If $|T-\theta|\le\exp(-C_L'\ell^{n+1}N)$, then $\varphi^{(\ell)}(T)\ne0$.
+\item[(d)] For $|Y-P|\le1$: $|Q^{(\ell)}(x,Y)-Q^{(\ell)}(x,P)|\le|Y-P|\exp(2\ell N+2)$.
+Put $C_L'':=C_L+5$. If $|Y-P|\le\exp(-C_L''\ell^{n+1}N)$, then $Q^{(\ell)}(x,Y)\ne0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) We have $|x|\le1$ and $|Y_i|\le C_f+2$.
+So $|Q^{(\ell)}(x,Y)|\le\|Q^{(\ell)}\|_1(C_f+2)^\ell\le\exp(\ell N/2+\ell N)$ by (D4) and (D7).
+On $\Delta$ one has $|\Pw-P|\le1$ by (D2), which gives the bound for $\varphi^{(\ell)}$.
+
+(b) Restrict $\varphi^{(\ell)}$ to the complex line through $\theta$ and $T$.
+On the disc of radius $R$ of that line it is bounded by $\exp(2\ell N)$.
+So its derivative on the disc of radius $R/2$ is at most $2\exp(2\ell N)/R$.
+
+(c) By $\log(4/R)\le C_0'N$ we have $\exp(-C_L'\ell^{n+1}N)\le R/2$.
+By (b) the difference $|\varphi^{(\ell)}(T)-\varphi^{(\ell)}(\theta)|$ is at most $\exp(-C_L'\ell^{n+1}N+2\ell N+C_0'N)$.
+This is less than $\exp(-C_L\ell^{n+1}N)$, which is at most $|\varphi^{(\ell)}(\theta)|$ by (D4).
+
+(d) Argue as in (b) on the complex line through $P$ and $Y$ inside the polydisc $|Y-P|\le2$.
+The derivative on $|Y-P|\le1$ is at most $\exp(2\ell N)$.
+Then $-C_L''\ell^{n+1}N+2\ell N+2<-C_L\ell^{n+1}N$, and (D4) gives the second statement.
+\end{proof}
+
+\subsection{The norm to \texorpdfstring{$\Q(T)$}{Q(T)}}\label{p2:sec:2.3}
+
+The first cut needs a polynomial in $T$ with integer coefficients that controls $\varphi^{(\ell)}$ from below on average.
+It is the norm of $g^{(\ell)}$ from $\Lw$ to $\Q(T)$.
+
+\begin{lemma}[Norm]\label{p2:lem:2.2}
+Let $\ell_0\le\ell\le D$, $g=g^{(\ell)}$ and $\bar M=\bar M_\ell$.
+The characteristic polynomial of $g$ over $\Q(T)$ is $X^\mu+\sum_{\kappa=1}^{\mu}c_\kappa(T)X^{\mu-\kappa}$ with $c_\kappa\in\Z[T]$ of total degree at most $\kappa\bar M$.
+The norm $S^{(\ell)}:=N_{\Lw/\Q(T)}(g)=\pm c_\mu$ lies in $\Z[T]\setminus\{0\}$ and has total degree at most $\mu\bar M$.
+Moreover $S^{(\ell)}=\hat C\varphi^{(\ell)}$ on $\Delta$, with $\hat C$ holomorphic and $\log\sup_\Delta|\hat C|\le C\mu\bar MU$.
+\end{lemma}
+
+\begin{proof}
+The element $g$ is integral over the integrally closed ring $\Z[T]$, so the $c_\kappa$ lie in $\Z[T]$.
+Let $\bar\Omega$ be an algebraic closure of $\Q(T)$, let $\epsilon_1,\dots,\epsilon_\mu$ be the embeddings of $\Lw$ in $\bar\Omega$ over $\Q(T)$, and let $\OO$ be the integral closure of $\Z[T]$ in $\bar\Omega$.
+For $t_0\in\C^s$ the homomorphism $\Z[T]\to\C$, $T\mapsto t_0$, extends to a ring homomorphism $\mathrm{sp}\colon\OO\to\C$.
+This uses the following fact: every ring homomorphism $\chi$ from a ring $A$ into an algebraically closed field $\Omega$ extends to every ring $B\supseteq A$ that is integral over $A$.
+Indeed, by lying-over there is a prime $\mathfrak P$ of $B$ over $\ker\chi$ \cite[Tag~00GQ]{Stacks}.
+The field of fractions of $B/\mathfrak P$ is algebraic over that of $A/\ker\chi$, which $\chi$ embeds in $\Omega$.
+Since $\Omega$ is algebraically closed, this embedding extends to $B/\mathfrak P$.
+The maps $\chi_m:=\mathrm{sp}\circ\epsilon_m$, restricted to $\Aw$, are ring homomorphisms $\Aw\to\C$ with $\chi_m(T)=t_0$.
+Moreover $c_\kappa(t_0)=\pm e_\kappa(\chi_1(g),\dots,\chi_\mu(g))$, where $e_\kappa$ is the elementary symmetric function.
+By (D5), $|c_\kappa(t_0)|\le2^\mu\exp(\kappa\bar M(U+\log^+|t_0|))$.
+A polynomial bounded by $C\max(1,|t_0|)^m$ on $\C^s$ has total degree at most $m$.
+So $\deg c_\kappa\le\kappa\bar M$.
+
+$S^{(\ell)}\ne0$ because $g\ne0$: indeed $\varphi^{(\ell)}(\theta)\ne0$ by (D4), and $\mathfrak c^{(\ell)}$ has no zero.
+By the Cayley--Hamilton identity, $S^{(\ell)}=\mp g\,(g^{\mu-1}+c_1g^{\mu-2}+\dots+c_{\mu-1})$.
+So $\hat C=\mp\mathfrak c^{(\ell)}(g^{\mu-1}+\dots+c_{\mu-1})$.
+The evaluation at a point of $\Delta$ is a ring homomorphism $\chi$ with $|\chi(T)|\le|\theta|+1$.
+So on $\Delta$ we have $|g|\le\exp(\bar M(U+C))$, $|c_\kappa|\le2^\mu\exp(\kappa\bar M(U+C))$ and $|\mathfrak c^{(\ell)}|\le\exp(\bar MU)$.
+Hence $\log|\hat C|\le\mu\bar M(U+C)+\mu\log2+\log\mu\le C'\mu\bar MU$.
+\end{proof}
+
+\subsection{Analytic tools}\label{p2:sec:2.4}
+
+The cuts are controlled by a Jensen formula on analytic cycles in $\Delta^\circ$.
+To keep every form smooth, the logarithm of the distance to $\theta$ is truncated by a convex function.
+The boundary term of the formula is then a measure on a spherical shell, and it is dominated by the pull-backs of uniform measures under the coordinate projections.
+This domination lets the boundary term be estimated by norms of $g^{(\ell)}$ to subfields $\Q(T_I)$.
+
+\subsubsection*{Conventions}
+We write $d^c=(i/2\pi)(\bar\partial-\partial)$, so that $dd^c=(i/\pi)\partial\bar\partial$.
+For a holomorphic function $F$ on a manifold, $dd^c\log|F|=[\operatorname{div}F]$ (the Poincar\'e--Lelong formula \cite{Chirka}), and $(dd^c\log\|x\|)^s=\delta_0$ on $\C^s$.
+Positivity of forms is in the sense of Lelong.
+A product of positive $(1,1)$-forms is positive.
+So $0\le\alpha_m\le\beta_m$ for $1\le m\le k$ implies $\alpha_1\wedge\dots\wedge\alpha_k\le\beta_1\wedge\dots\wedge\beta_k$, by telescoping.
+\emph{In this subsection and in Subsections~\ref{p2:sec:2.5}--\ref{p2:sec:2.7} the letter $k$ denotes the dimension of a cycle, $0\le k\le s$.}
+It has no relation to the local degree of the transformation $p$.
+
+\subsubsection*{Exhaustion and truncation}
+Put $r_0:=R/4$, $x:=T-\theta$, and $\tau:=\log(\|x\|/r_0)$ on $\C^s\setminus\{\theta\}$.
+For $q\in\C^s$ put $\lambda_q:=\log(1/|q-\theta|)$.
+Since $|x|\le\|x\|$ and $r_0\le1$, we have $\lambda_q\ge-\tau(q)$.
+Fix once and for all a smooth convex nondecreasing function $\vartheta\colon\R\to\R$ with $\vartheta(t)=t$ for $t\ge0$, $\vartheta$ constant equal to $c_\vartheta\in(-1,0)$ for $t\le-1$, $0\le\vartheta'\le1$ and $0\le\vartheta''\le2$.
+Put $u:=\vartheta(\tau)-\tau$.
+Then $u\ge0$, and $u=0$ for $\tau\ge0$.
+On the \emph{shell} $\Shell:=\{-1\le\tau\le0\}=\{r_0/e\le\|x\|\le r_0\}$ one has $0\le u\le1$.
+For $\tau\le-1$ one has $u=c_\vartheta-\tau\le-\tau$.
+The closed ball $\bar B:=\{\tau\le0\}$ lies in $\{|T-\theta|\le R/4\}\subset\Delta^\circ$.
+
+\begin{lemma}[Pointwise]\label{p2:lem:2.3}
+On $\C^s\setminus\{\theta\}$ put $\Omega_0:=(i/2\pi)\sum_idx_i\wedge d\bar{x}_i/\|x\|^2$.
+\begin{itemize}
+\item[(a)] $dd^c\tau+2\,d\tau\wedge d^c\tau=\Omega_0$, and both terms on the left are positive.
+So $dd^c\tau\le\Omega_0$ and $d\tau\wedge d^c\tau\le\Omega_0/2$.
+\item[(b)] For $k\ge1$: $(dd^c\vartheta(\tau))^k=\vartheta'(\tau)^k(dd^c\tau)^k+\hat\nu_k$, where
+$\hat\nu_k:=k\,\vartheta'(\tau)^{k-1}\vartheta''(\tau)\,d\tau\wedge d^c\tau\wedge(dd^c\tau)^{k-1}\ge0$ is supported in $\Shell$.
+\item[(c)] $\Omega_0^k=k!\,\|x\|^{-2k}\sum_{|I|=k}\pi_I^*\beta_I$.
+Here $\pi_I\colon\C^s\to\C^I$ is the coordinate projection $x\mapsto x_I$, and $\beta_I=\prod_{i\in I}(i/2\pi)dx_i\wedge d\bar{x}_i=\pi^{-k}\cdot(\text{Lebesgue measure of }\C^I)$.
+\item[(d)] On $\Shell$: $\hat\nu_k\le k\,\Omega_0^k\le k\,e^{2k}\sum_{|I|=k}\pi_I^*\mathfrak u_I$ and $(dd^c\tau)^k\le e^{2k}\sum_I\pi_I^*\mathfrak u_I$.
+Here $\mathfrak u_I:=k!\,\pi^{-k}r_0^{-2k}\,1_{\|x_I\|\le r_0}\cdot\Leb$ is the uniform probability measure on the ball of radius $r_0$ in $\C^I$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Put $L:=\log\|x\|^2$, so that $\tau=L/2-\log r_0$.
+Then $dd^c\tau=(i/2\pi)\partial\bar\partial L$ and $d\tau\wedge d^c\tau=(i/\pi)\partial\tau\wedge\bar\partial\tau=(i/4\pi)\partial L\wedge\bar\partial L$.
+Moreover
+\[
+i\partial\bar\partial L=\frac{i\partial\bar\partial\|x\|^2}{\|x\|^2}-\frac{i\partial\|x\|^2\wedge\bar\partial\|x\|^2}{\|x\|^4}=\frac{i\sum_idx_i\wedge d\bar{x}_i}{\|x\|^2}-i\partial L\wedge\bar\partial L.
+\]
+This is the identity.
+The function $\tau$ is plurisubharmonic, and $i\partial\tau\wedge\bar\partial\tau\ge0$.
+
+(b) $dd^c\vartheta(\tau)=\vartheta'dd^c\tau+\vartheta''d\tau\wedge d^c\tau$, and $(d\tau\wedge d^c\tau)^2=0$.
+
+(c) The forms $\omega_i=(i/2\pi)dx_i\wedge d\bar{x}_i/\|x\|^2$ satisfy $\omega_i^2=0$.
+
+(d) By (a), $d\tau\wedge d^c\tau\wedge(dd^c\tau)^{k-1}\le\Omega_0^k/2$.
+Also $\vartheta'\le1$ and $\vartheta''\le2$.
+On $\Shell$ one has $\|x\|^{-2k}\le e^{2k}r_0^{-2k}$ and $\|x_I\|\le r_0$.
+The unit ball of $\C^k$ has volume $\pi^k/k!$.
+\end{proof}
+
+\begin{definition}[Analytic chains]\label{p2:def:chain}
+A \emph{$k$-chain} in $\Delta^\circ$ is a locally finite family $(X_a,\nu_a)_a$ of connected normal complex spaces $X_a$ of dimension $k$ with finite holomorphic maps $\nu_a\colon X_a\to\Delta^\circ$.
+Its current is $[\Gamma]:=\sum_a\nu_{a*}[X_a]$, that is $\langle[\Gamma],\omega\rangle=\sum_a\int_{X_a^{\mathrm{reg}}}\nu_a^*\omega$.
+We put $\supp\Gamma:=\bigcup_a\nu_a(X_a)$.
+For $k=0$ the $X_a$ are points.
+\end{definition}
+
+Each $\nu_{a*}[X_a]$ is a positive integer multiple of the integration current of the irreducible analytic set $\nu_a(X_a)$.
+It is therefore closed and positive, by Lelong's theorem \cite{Chirka}.
+
+\begin{lemma}[Lelong--Jensen formula, smooth form]\label{p2:lem:2.4}
+Let $1\le k\le s-1$, let $(X_a,\nu_a)$ be a $k$-chain in $\Delta^\circ$ with $\theta\notin\supp\Gamma$, and let $F$ be holomorphic on $\Delta^\circ$ with $F\circ\nu_a\not\equiv0$ for every $a$.
+Write $\operatorname{div}(F\circ\nu_a)=\sum_Em_EE$, where $E$ runs over the irreducible components of the zero set of $F\circ\nu_a$ in $X_a$ and $m_E$ is the order of $F\circ\nu_a$ along $E$.
+Put $V:=\log|F|$ and $\Theta_k:=\sum_{a+b=k-1}(dd^c\vartheta(\tau))^a\wedge(dd^c\tau)^b$.
+Then
+\begin{equation}\label{p2:eq:2.2}
+\sum_a\sum_{E\subset X_a}m_E\int_E\nu_a^*(u\,\Theta_k)=\int_\Gamma V\,\hat\nu_k-\int_\Gamma V\,(1-\vartheta'(\tau)^k)\,(dd^c\tau)^k,
+\end{equation}
+and, in the case $F=1$,
+\begin{equation}\label{p2:eq:2.3}
+\int_\Gamma(1-\vartheta'(\tau)^k)\,(dd^c\tau)^k=\int_\Gamma\hat\nu_k=:\nu_k(\Gamma).
+\end{equation}
+All integrals over $\Gamma$ are sums over $a$ of integrals over $X_a^{\mathrm{reg}}$ of $\nu_a^*(\cdot)$.
+On $X_a^{\mathrm{reg}}$ the function $V\circ\nu_a$ is locally integrable against smooth forms.
+\end{lemma}
+
+\begin{proof}
+The form $\Theta_k$ is smooth, real and $d$-closed on $\C^s\setminus\{\theta\}$, since each factor is $dd^c$ of a function.
+Hence it is also $d^c$-closed.
+By telescoping, $dd^cu\wedge\Theta_k=(dd^c\vartheta(\tau))^k-(dd^c\tau)^k$.
+The set $\supp\Gamma$ is closed in $\Delta^\circ$ and misses a ball about $\theta$.
+Multiply $u$ by a cut-off function that vanishes near $\theta$ and equals $1$ off that ball.
+Then $u\Theta_k$ is a smooth form with compact support in $\Delta^\circ$, because $u=0$ off $\bar B$.
+Near $\supp\Gamma$ we have $dd^c(u\Theta_k)=dd^cu\wedge\Theta_k$.
+
+For $\varepsilon>0$ the function $V_\varepsilon:=\frac12\log(|F|^2+\varepsilon^2)$ is smooth and plurisubharmonic.
+So $dd^c(V_\varepsilon[\Gamma])=dd^cV_\varepsilon\wedge[\Gamma]\ge0$.
+By the definition of the derivative of a current, $\langle dd^c(V_\varepsilon[\Gamma]),u\Theta_k\rangle=\langle V_\varepsilon[\Gamma],dd^cu\wedge\Theta_k\rangle$.
+As $\varepsilon\to0$, $V_\varepsilon$ decreases to $V$.
+The function $V$ is locally integrable on each analytic set $\nu_a(X_a)$ for the area measure, since $F\not\equiv0$ on it (Lelong \cite{Chirka}).
+So $V_\varepsilon[\Gamma]\to V[\Gamma]$ weakly.
+The right side tends to the right side of \eqref{p2:eq:2.2}, by Lemma~\ref{p2:lem:2.3}(b).
+Also $dd^c(V_\varepsilon[\Gamma])\to dd^c(V[\Gamma])$ weakly.
+It remains to show
+\begin{equation}\label{p2:eq:2.4}
+dd^c(V[\Gamma])=\sum_a\sum_Em_E\,\nu_{a*}[E].
+\end{equation}
+The left side is a weak limit of positive closed currents.
+So it is positive and closed, hence normal.
+The right side is positive and closed.
+Both have bidimension $(k-1,k-1)$.
+Both are supported in the analytic set $A:=\bigcup_a\nu_a(Z(F\circ\nu_a))$, which has pure dimension $k-1$.
+Let $A'\subset A$ be the image of those points of the sets $Z(F\circ\nu_a)$ that are singular on $X_a$ or singular on $Z(F\circ\nu_a)_{\mathrm{red}}$.
+Since $X_a$ is normal, $A'$ is analytic of dimension at most $k-2$.
+Take a test form $\omega$ supported in a small ball about a point of $A\setminus A'$.
+Then $\nu_a^{-1}(\supp\omega)$ is a finite union of compact sets in coordinate charts of $X_a^{\mathrm{reg}}$ in which $F\circ\nu_a=\sigma^{m_E}\cdot(\text{unit})$, with $\sigma$ a coordinate.
+There the Poincar\'e--Lelong formula on a manifold gives
+$\langle dd^c(V[\Gamma]),\omega\rangle=\sum_a\int_{X_a^{\mathrm{reg}}}\log|F\circ\nu_a|\,dd^c(\nu_a^*\omega)=\sum m_E\int_E\nu_a^*\omega$.
+So the two sides of \eqref{p2:eq:2.4} agree off $A'$.
+Their difference is a normal current of bidimension $(k-1,k-1)$, that is, of real dimension $2k-2$, supported in an analytic set of complex dimension at most $k-2$.
+Such a set has vanishing $(2k-2)$-dimensional Hausdorff measure.
+By the support theorem \cite[4.1.20]{Federer69}, a normal current of dimension $m$ whose support has vanishing $m$-dimensional Hausdorff measure is zero.
+So the difference is zero.
+
+For \eqref{p2:eq:2.3}, take $F=1$ and $V=0$ in the same computation, with $dd^c(1\cdot[\Gamma])=0$.
+This gives $\int_\Gamma[(dd^c\vartheta(\tau))^k-(dd^c\tau)^k]=0$.
+Then apply Lemma~\ref{p2:lem:2.3}(b).
+\end{proof}
+
+When $k=s$ the chain is $\Delta^\circ$ itself, $\theta$ lies on it, and the formula takes the classical form with the value at the center.
+
+\begin{lemma}[The case $k=s$]\label{p2:lem:2.4prime}
+Let $F$ be holomorphic on $\Delta^\circ$ with $F(\theta)\ne0$ and $\operatorname{div}F=\sum_Em_EE$ in $\Delta^\circ$.
+Then
+\[
+\sum_Em_E\int_Eu\,\Theta_s=\int\log|F|\,\hat\nu_s-\log|F(\theta)|.
+\]
+Moreover $\hat\nu_s=(dd^c\vartheta(\tau))^s$ is a smooth probability measure on $\Shell$, invariant under the unitary group about $\theta$.
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon>0$ put $\tau_\varepsilon:=\frac12\log((\|x\|^2+\varepsilon^2)/r_0^2)$, which is smooth and plurisubharmonic on $\C^s$.
+Put $u_\varepsilon:=\vartheta(\tau_\varepsilon)-\tau_\varepsilon$, which is smooth and supported in $\bar B$, and let $\Theta_{s,\varepsilon}$ be the corresponding form.
+Argue as in Lemma~\ref{p2:lem:2.4}, now with the manifold $\Delta^\circ$ itself and the Poincar\'e--Lelong formula on it.
+With $V:=\log|F|$ this gives $\sum m_E\int_Eu_\varepsilon\Theta_{s,\varepsilon}=\int V\,[(dd^c\vartheta(\tau_\varepsilon))^s-(dd^c\tau_\varepsilon)^s]$.
+Let $\varepsilon\to0$.
+On compact sets not containing $\theta$ all forms converge in $C^\infty$.
+Near $\theta$ we have $\vartheta(\tau_\varepsilon)=c_\vartheta=\vartheta(\tau)$.
+The form $(dd^c\tau_\varepsilon)^s$ is the image under $x\mapsto\varepsilon x$ of the Fubini--Study volume form $(dd^c\frac12\log(1+\|x\|^2))^s$, a positive form of total mass $1$ on $\C^s$.
+So it tends to $\delta_\theta$, and it tends to $0$ uniformly in $C^0$ on compact sets not containing $\theta$.
+The function $V$ is continuous near $\theta$ and locally integrable.
+This gives the formula.
+Finally $(dd^c\vartheta(\tau))^s=\hat\nu_s$, because $(dd^c\tau)^s=0$ off $\theta$ and $\vartheta'=0$ near $\theta$.
+The mass of $\hat\nu_s$ is $\int s\,\vartheta'^{\,s-1}\vartheta''(\tau)\,d\tau=1$, because $d^c\tau\wedge(dd^c\tau)^{s-1}$ induces the invariant probability measure on every sphere about $\theta$.
+\end{proof}
+
+\begin{lemma}[Domination of the boundary measure by coordinate projections]\label{p2:lem:2.5}
+In the situation of Lemma~\ref{p2:lem:2.4}, for every measurable $h\ge0$ on $\Shell$,
+\[
+\int_\Gamma h\,\hat\nu_k\le k\,e^{2k}\sum_{|I|=k}\int_{\C^I}\Bigl(\sum_a\sum_{\substack{y\in X_a:\ \nu_a(y)\in\Shell,\\ \pi_I(\nu_a(y))=\theta_I+z}}h(\nu_a(y))\Bigr)\,d\mathfrak u_I(z).
+\]
+If $\pi_I\circ\nu_a$ has rank less than $k$ everywhere on $X_a$, the chain member $a$ contributes nothing to the $I$-th term.
+The same holds with $h\,(dd^c\tau)^k$ restricted to $\Shell$ on the left and the factor $e^{2k}$.
+It also holds with $h\,\Omega_0^k$ restricted to $\Shell$ and the factor $k!\,e^{2k}$.
+(This last factor is a safe over-bound: by Lemma~\ref{p2:lem:2.3}(c) and the definition of $\mathfrak u_I$ the factor $e^{2k}$ suffices.)
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{p2:lem:2.3}(c),(d), pulled back to $X_a^{\mathrm{reg}}$, we have $\nu_a^*\hat\nu_k\le k\,e^{2k}\sum_I(\pi_I\circ\nu_a)^*\mathfrak u_I$ as positive forms of top degree on $\Shell$.
+Likewise $\nu_a^*\Omega_0^k\le k!\,e^{2k}\sum_I(\pi_I\circ\nu_a)^*\mathfrak u_I$.
+Let $G$ be a holomorphic map between complex manifolds of the same dimension $k$ and $\varrho$ a nonnegative density.
+Then $\int h\,G^*(\varrho\beta)=\int\varrho(z)\bigl(\sum_{y\in G^{-1}(z)}h(y)\bigr)\beta(z)$.
+This is the area formula \cite[3.2.3]{Federer69}.
+The Jacobian determinant of $G$ as a real map is $|\det G'|^2\ge0$.
+Moreover $G^*\beta=0$ where the rank of $G$ is less than $k$.
+The image of the singular set of $X_a$, of dimension at most $k-2$, has measure zero.
+\end{proof}
+
+The last tool bounds from below the mean of $\log|P|$ for an integer polynomial $P$ over these measures.
+It is what makes an integer norm useful on average over the shell.
+
+\begin{lemma}[Mean of an integer polynomial]\label{p2:lem:2.6}
+Let $P\in\Z[T_1,\dots,T_k]\setminus\{0\}$ have total degree $\delta$.
+Let $c\in\C^k$, and let $m$ be a probability measure on $\{z\in\C^k:|z_i|\le1\text{ for all }i\}$ invariant under $z\mapsto(e^{i\psi_1}z_1,\dots,e^{i\psi_k}z_k)$.
+Then
+\[
+\int\log|P(c+z)|\,dm(z)\ge\delta\int\log\min_i|z_i|\,dm(z).
+\]
+For $m=\mathfrak u_I$ and $0<r_0\le1$: $\int\log|P(c+z)|\,d\mathfrak u_I\ge-\delta(\log(1/r_0)+C_k')$, where $C_k':=k\int_{\|z\|\le1}\log(1/|z_1|)\,k!\,\pi^{-k}\,d\Leb<\infty$.
+For $m=\hat\nu_s$, in the coordinates $x$: $\int\log|P(c+x)|\,\hat\nu_s\ge-\delta(\log(e/r_0)+C_s'')$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat the Haar measure of a polycircle $|z_i|=\rho_i$ with $0<\rho_i\le1$.
+Put $Q(\zeta):=P(c+\rho\zeta)$, where $\rho\zeta=(\rho_i\zeta_i)$ and $\zeta$ runs over the unit torus.
+Let $P_\delta\ne0$ be the homogeneous part of $P$ of degree $\delta$.
+For fixed $\zeta$, $\lambda\mapsto Q(\lambda\zeta)$ is a polynomial of degree at most $\delta$ in $\lambda$, whose coefficient of $\lambda^\delta$ is $P_\delta(\rho\zeta)$.
+By Jensen's formula \cite{Ransford}, the mean of $\log|Q(\lambda\zeta)|$ over $|\lambda|=1$ is at least $\log|P_\delta(\rho\zeta)|$ whenever $P_\delta(\rho\zeta)\ne0$.
+Average over $\zeta$.
+Haar measure is invariant under $\zeta\mapsto\lambda\zeta$.
+So the mean of $\log|Q|$ over the torus is at least the logarithmic Mahler measure of $P_\delta(\rho_1z_1,\dots,\rho_kz_k)$.
+The Mahler measure of a nonzero polynomial is at least the absolute value of the coefficient of its lexicographically leading monomial, by Jensen's formula in one variable at a time.
+That coefficient is $a_\nu\rho^\nu$ with $a_\nu\in\Z\setminus\{0\}$ and $|\nu|=\delta$.
+So its logarithm is at least $\delta\log\min_i\rho_i$.
+For $\mathfrak u_I$, scale by $r_0$.
+For $\hat\nu_s$, use $\|x\|\ge r_0/e$ on $\Shell$ and the integrability of $\log(\|x\|/|x_i|)$ on the sphere.
+\end{proof}
+
+\subsection{Fields with coordinates: weight, norms, arithmetic B\'ezout}\label{p2:sec:2.5}
+
+Each cut produces a cycle whose function field is a finitely generated field of lower transcendence degree, still carrying the images of the coordinates $T_l$.
+The arithmetic size of such a cycle is measured by a weight built from the degrees over the subfields $\Q(T_I)$ and from the relations among the coordinates.
+The arithmetic B\'ezout inequality of this subsection says that cutting by $g^{(\ell)}$ multiplies the weight by at most a constant times $\bar M_\ell$.
+
+\begin{definition}[Coordinatized fields and their weight]\label{p2:def:weight}
+A \emph{coordinatized field} of dimension $k$ ($0\le k\le s$) is a finitely generated field $\kappa$ of transcendence degree $k$ over $\Q$ together with a ring homomorphism $\varrho\colon\Aw\to\kappa$.
+We write again $T_l$, $\bar g^{(\ell)}$, and so on, for the images under $\varrho$.
+For $I\subset\{1,\dots,s\}$ the \emph{rank} of $I$ is the transcendence degree of $\Q(T_I)\subset\kappa$.
+We assume that the full set has rank $k$, so that $\kappa$ is finite over $\Q(T_1,\dots,T_s)$.
+A \emph{basis} is a $k$-subset of rank $k$.
+For a basis $I$ put $d_I:=[\kappa:\Q(T_I)]$.
+For a $(k+1)$-subset $J$ of rank $k$, the ideal of relations of $T_J$ in $\Q[T_J]$ is a prime of height one.
+It is generated by an irreducible primitive polynomial $A_J\in\Z[T_J]$, unique up to sign.
+Put $f_J:=[\kappa:\Q(T_J)]$.
+The \emph{weight} of $\kappa$ is
+\[
+\tw(\kappa):=\sum_{I\text{ basis}}d_I\,U+\sum_{J:\ |J|=k+1,\ \text{rank }k}f_J\,(\deg A_J\cdot U+\log M(A_J)).
+\]
+\end{definition}
+
+\begin{example}\label{p2:ex:weight}
+For $\kappa=\Lw$ ($k=s$, $\varrho$ the inclusion) there is one basis and no $J$, and $\tw(\Lw)=\mu U$.
+For $k=0$ and $\kappa$ a number field, the only basis is $\emptyset$ with $d_\emptyset=[\kappa:\Q]$.
+Then $J=\{l\}$, $A_J$ is the minimal polynomial of $T_l$ over $\Z$, $f_J\deg A_J=[\kappa:\Q]$ and $\log M(A_J)=\deg A_J\cdot h(T_l)$.
+So $\tw(\kappa)=[\kappa:\Q]\,((s+1)U+\sum_lh(T_l))$.
+\end{example}
+
+If $I$ is a basis and $l\notin I$, then $J=I\cup\{l\}$ has rank $k$ and $d_I=f_J\deg_{T_l}A_J$.
+We write $A_{I,l}:=A_J$ and $f_{I,l}:=f_J$, and $\lc_{I,l}\in\Z[T_I]$ for the leading coefficient of $A_J$ in $T_l$.
+So $d_IU\le\tw(\kappa)$ always, and $\sum_Id_I\le\tw(\kappa)/U$.
+
+By Lemma~\ref{p2:lem:2.2}, $\bar g=\bar g^{(\ell)}$ satisfies in $\kappa$ the monic equation
+\begin{equation}\label{p2:eq:2.5}
+\bar g^\mu+\sum_{\kappa'=1}^{\mu}c_{\kappa'}(T)\,\bar g^{\mu-\kappa'}=0,\qquad c_{\kappa'}\in\Z[T],\quad\deg c_{\kappa'}\le\kappa'\bar M_\ell.
+\end{equation}
+
+The following facts on extensions of discrete valuations are standard.
+
+\begin{lemma}[Valuations]\label{p2:lem:2.7}
+Let $F_0$ be a field of characteristic $0$ with a discrete valuation $v_0$ with value group $\Z$, and let $\kappa/F_0$ be finite.
+For each extension $v'$ of $v_0$ to $\kappa$, normalized with value group $\Z$, let $f(v')$ be its residue degree.
+\begin{itemize}
+\item[(a)] $v_0(N_{\kappa/F_0}(h))=\sum_{v'}f(v')\,v'(h)$ for $h\in\kappa^\times$.
+\item[(b)] Let $\xi\in\kappa$ have minimal polynomial $A(X)=\sum_ma_mX^m\in F_0[X]$ of degree $\delta$, and put $f':=[\kappa:F_0(\xi)]$.
+Then $\sum_{v'}f(v')\max(0,-v'(\xi))=f'\,(v_0(a_\delta)-\min_mv_0(a_m))$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $\bar v$ be the extension of $v_0$ to an algebraic closure of the completion of $F_0$.
+Each of the $[\kappa:F_0]$ embeddings $\epsilon$ of $\kappa$ over $F_0$ induces $\bar v\circ\epsilon=v'/e(v')$ for one $v'$.
+Exactly $e(v')f(v')$ embeddings induce $v'$.
+So $\sum_\epsilon\bar v(\epsilon h)=\sum_{v'}f(v')v'(h)$, and the left side is $v_0(N(h))$.
+For (b), $\sum_\epsilon\max(0,-\bar v(\epsilon\xi))=f'\sum_{\xi_m}\max(0,-\bar v(\xi_m))$, the sum over the roots $\xi_m$ of $A$.
+By Gauss's lemma, that is the multiplicativity of the Gauss valuation, $\min_mv_0(a_m)=v_0(a_\delta)+\sum_m\min(0,\bar v(\xi_m))$.
+\end{proof}
+
+The next lemma replaces the norm of Lemma~\ref{p2:lem:2.2} on a cycle of lower dimension.
+On a coordinatized field the coordinates outside a basis $I$ are only algebraic over $\Q(T_I)$.
+Their leading coefficients must be cleared, and this is the role of the factors $\lc_{I,l}$.
+
+\begin{lemma}[Norm to $\Q(T_I)$]\label{p2:lem:2.8}
+Let $\kappa$ be a coordinatized field of dimension $k$, $I$ a basis, $\ell_0\le\ell\le D$, $\bar M=\bar M_\ell$, and $\bar g=\bar g^{(\ell)}\ne0$.
+Put
+\[
+S^{(I)}:=\prod_{l\notin I}\lc_{I,l}^{\bar Mf_{I,l}}\cdot N_{\kappa/\Q(T_I)}(\bar g).
+\]
+\begin{itemize}
+\item[(a)] $S^{(I)}\in\Z[T_I]\setminus\{0\}$.
+\item[(b)] For every $t_0\in\C^I$,
+\[
+\log|S^{(I)}(t_0)|\le\mathfrak B_I(t_0):=\bar M\Bigl[d_I(U+\log^+|t_0|)+\sum_{l\notin I}f_{I,l}\,(\log\|A_{I,l}\|_1+\deg A_{I,l}\cdot\log^+|t_0|)\Bigr].
+\]
+\item[(c)] $\deg S^{(I)}\cdot U+\log\|S^{(I)}\|_1\le C_4\bar M\tw(\kappa)$, and $\mathfrak B_I(t_0)\le C_4\bar M\tw(\kappa)$ for $|t_0|\le|\theta|+1$.
+\item[(d)] Let $t_0\in\C^I$ have algebraically independent coordinates, and let $\epsilon^{(1)},\dots,\epsilon^{(m)}$ be distinct field embeddings $\kappa\to\C$ with $\epsilon(T_I)=t_0$.
+Then
+\[
+\sum_{\mu'\le m}\log|\epsilon^{(\mu')}(\bar g)|\ge\log|S^{(I)}(t_0)|-\mathfrak B_I(t_0).
+\]
+\item[(e)] Let $v_0$ be a discrete valuation of $\Q(T_I)$ that is nonnegative on $\Z[T_I]$: either $v_P$ for an irreducible $P\in\Z[T_I]$, or the Gauss valuation of a prime number.
+Then $v_0(S^{(I)})\ge\sum_{v'|v_0,\ v'(T_l)\ge0\ \forall l}f(v')\,v'(\bar g)$, and each term of the sum is nonnegative.
+\end{itemize}
+For $k=s$ ($\kappa=\Lw$ and $I$ everything) there are no factors $\lc$, $S^{(I)}=S^{(\ell)}$ and $\mathfrak B=\bar M\mu(U+\log^+|t_0|)$.
+\end{lemma}
+
+\begin{proof}
+(e) Let $v'$ extend $v_0$.
+Put $p(v'):=\max(0,\max_{l\notin I}(-v'(T_l)))$.
+By \eqref{p2:eq:2.5} and $v'\ge0$ on $\Z[T_I]$ we have
+\[
+v'(c_{\kappa'}(T))\ge-\kappa'\bar Mp(v').
+\]
+Hence $v'(\bar g)\ge-\bar Mp(v')\ge-\bar M\sum_{l\notin I}\max(0,-v'(T_l))$.
+Otherwise the term $\bar g^\mu$ of \eqref{p2:eq:2.5} would have strictly smaller valuation than all the others.
+The polynomial $A_{I,l}$ is primitive and irreducible.
+So, as a polynomial in $T_l$ over $\Z[T_I]$, the minimum of $v_0$ over its coefficients is $0$.
+Lemma~\ref{p2:lem:2.7}(b) then gives $\sum_{v'}f(v')\max(0,-v'(T_l))=f_{I,l}\,v_0(\lc_{I,l})$.
+With Lemma~\ref{p2:lem:2.7}(a),
+\[
+v_0(S^{(I)})=\sum_{v'|v_0}f(v')\Bigl[v'(\bar g)+\bar M\sum_{l\notin I}\max(0,-v'(T_l))\Bigr].
+\]
+Every bracket is nonnegative.
+Where all $v'(T_l)\ge0$ the bracket is $v'(\bar g)$, which is therefore nonnegative.
+
+(a) By (e), $v_P(S^{(I)})\ge0$ for every irreducible $P$, and the Gauss valuation of every prime number is nonnegative on $S^{(I)}$.
+The ring $\Z[T_I]$ is factorial.
+So $S^{(I)}\in\Z[T_I]$, and $S^{(I)}\ne0$ since $\bar g\ne0$.
+
+(b) Let $\bar\Omega$ be an algebraic closure of $\Q(T_I)$, and let $\epsilon_1,\dots,\epsilon_{d_I}$ be the embeddings of $\kappa$ in $\bar\Omega$ over $\Q(T_I)$.
+Put $\lc_I:=\prod_l\lc_{I,l}$, and let $\OO$ be the integral closure of $\Z[T_I,1/\lc_I]$ in $\bar\Omega$.
+The ring $\varrho(\Aw)$ is integral over $\Z[T_1,\dots,T_s]$, and $\lc_{I,l}T_l$ is integral over $\Z[T_I]$.
+So $\epsilon_m(\varrho(\Aw))\subset\OO$.
+For $t_0$ with $\lc_I(t_0)\ne0$, extend $T_I\mapsto t_0$ to a ring homomorphism $\mathrm{sp}\colon\OO\to\C$, by the lying-over fact recalled in the proof of Lemma~\ref{p2:lem:2.2} \cite[Tag~00GQ]{Stacks}.
+Then $\chi_m:=\mathrm{sp}\circ\epsilon_m\circ\varrho$ are ring homomorphisms $\Aw\to\C$.
+Since $\prod_m(X-\epsilon_m(T_l))=(A_{I,l}(T_I,X)/\lc_{I,l})^{f_{I,l}}$, the numbers $\chi_m(T_l)$ are the roots of $A_{I,l}(t_0,\cdot)$, each counted $f_{I,l}$ times its multiplicity.
+The norm $N(\bar g)=\prod_m\epsilon_m(\bar g)$ lies in the integrally closed ring $\Z[T_I,1/\lc_I]$, and its value at $t_0$ is $\prod_m\chi_m(g)$.
+By (D5), $\log|\chi_m(g)|\le b_m:=\bar M(U+\log^+|t_0|+\sum_{l\notin I}\log^+|\chi_m(T_l)|)$, and $b_m\ge0$.
+Moreover
+\begin{align*}
+\sum_m\log^+|\chi_m(T_l)|&=f_{I,l}\bigl(\log M(A_{I,l}(t_0,\cdot))-\log|\lc_{I,l}(t_0)|\bigr)\\
+&\le f_{I,l}\bigl(\log\|A_{I,l}\|_1+\deg A_{I,l}\cdot\log^+|t_0|-\log|\lc_{I,l}(t_0)|\bigr).
+\end{align*}
+The powers of $\lc_{I,l}(t_0)$ cancel exactly:
+\begin{equation}\label{p2:eq:2.6}
+\begin{gathered}
+\log|S^{(I)}(t_0)|=\sum_l\bar Mf_{I,l}\log|\lc_{I,l}(t_0)|+\sum_m\log|\chi_m(g)|,\\
+\sum_l\bar Mf_{I,l}\log|\lc_{I,l}(t_0)|+\sum_mb_m\le\mathfrak B_I(t_0).
+\end{gathered}
+\end{equation}
+This is (b) off $\{\lc_I=0\}$, hence everywhere by continuity.
+
+(c) By (b), $\deg S^{(I)}\le\bar M(d_I+\sum_lf_{I,l}\deg A_{I,l})$.
+Also $\log\|S^{(I)}\|_1\le k\log(\deg S^{(I)}+1)+(\text{the maximum over the unit torus})\le k\deg S^{(I)}+\bar M[d_IU+\sum_lf_{I,l}\log\|A_{I,l}\|_1]$.
+We use Mahler's inequality $\|A\|_1\le2^{\,d_1+\dots+d_v}M(A)$ for a polynomial $A$ in $v$ variables with degree $d_i$ in the $i$-th variable \cite[inequality~(4)]{Mahler62}.
+For $A=A_{I,l}$, a polynomial in the $k+1$ variables $(T_I,X)$, it gives $\log\|A\|_1\le C_k(\deg A+1)+\log M(A)$ with $C_k:=(k+1)\log2$, a constant depending only on $k$.
+We also use $d_I\le f_{I,l}\deg A_{I,l}$ and $U\ge1$.
+This gives the bound $C_4\bar M\tw(\kappa)$ for a suitable constant $C_4$.
+The same holds for $\mathfrak B_I(t_0)$ when $|t_0|\le|\theta|+1$.
+
+(d) We have $\lc_I(t_0)\ne0$.
+The map $T_I\mapsto t_0$ is a field embedding of $\Q(T_I)$.
+Fix an extension $\mathrm{sp}_0\colon\bar\Omega\to\C$ and put $\mathrm{sp}:=\mathrm{sp}_0|_\OO$.
+Every embedding of $\kappa$ above $T_I\mapsto t_0$ is $\mathrm{sp}_0\circ\epsilon_m$ for exactly one $m$.
+So the $\epsilon^{(\mu')}$ are $\chi$-maps for distinct indices $m_{\mu'}$, that is $\epsilon^{(\mu')}\circ\varrho=\chi_{m_{\mu'}}$.
+In \eqref{p2:eq:2.6} keep the true values for the indices $m_{\mu'}$, bound the other terms by $b_m$, and add the nonnegative numbers $b_{m_{\mu'}}$.
+\end{proof}
+
+The other sheets enter only through the bounds $b_m\ge0$.
+A small value of $g$ on another sheet makes (d) weaker, never false.
+
+\begin{lemma}[Arithmetic B\'ezout by coordinate projections]\label{p2:lem:2.9}
+Let $\kappa$, $\ell$, $\bar M$ and $\bar g\ne0$ be as in Lemma~\ref{p2:lem:2.8}, and let $1\le k\le s$.
+Let $\Vw$ be a set of discrete valuations $v$ of $\kappa$, normalized, with $v(T_l)\ge0$ for all $l$ and $v(\bar g)>0$, whose residue field $\kappa_v$ has transcendence degree $k-1$ over $\Q$ and in which some $(k-1)$-subset $I'$ of the $T_l$ is algebraically independent.
+Each $\kappa_v$ is then a coordinatized field of dimension $k-1$, finite over $\Q(T_1,\dots,T_s)$, with $\varrho_v:=\text{residue}\circ\varrho$.
+(The ring $\Aw$ is integral over $\Z[T]$, so $\varrho(\Aw)$ lies in the valuation ring.)
+Then
+\[
+\sum_{v\in\Vw}v(\bar g)\,\tw(\kappa_v)\le C_5\bar M\tw(\kappa).
+\]
+\end{lemma}
+
+\begin{proof}
+First, $\kappa_v$ is finite over the image of $\Q(T)$, hence finitely generated.
+Indeed, $I'$ is independent in $\kappa$, since a relation in $\kappa$ would hold in $\kappa_v$.
+So $I'\subset I$ for a basis $I$ of $\kappa$.
+The restriction $v_0$ of $v$ to $\Q(T_I)$ is nonnegative on $\Q[T_I]$.
+The polynomials of positive valuation form a prime $\mathfrak p$ with $\Q[T_{I'}]\cap\mathfrak p=0$, so $\mathfrak p$ has height at most $1$.
+Moreover $\mathfrak p\ne0$, since otherwise $\Q(T_I)\subset\kappa_v$ would have transcendence degree $k$.
+So $\mathfrak p=(P)$.
+The valuation ring of $v_0$ dominates the discrete valuation ring $\Q[T_I]_{(P)}$ and therefore equals it.
+Its residue field $\Frac(\Q[T_I]/(P))$ is finite over $\Q(T_{I'})$.
+The field $\kappa_v$ is finite over this residue field, of degree at most $d_I$.
+So the full set has rank $k-1$ in $\kappa_v$.
+
+For a basis $I'$ of $\kappa_v$ and $J'=I'\cup\{l\}$ one has $d_{I'}(\kappa_v)U\le f_{J'}(\kappa_v)\deg A^v_{J'}\cdot U$.
+So it suffices to bound, for each $k$-subset $J'$ of $\{1,\dots,s\}$, the sum
+\[
+\Sigma_{J'}:=\sum_{v\in\Vw:\ J'\text{ has rank }k-1\text{ in }\kappa_v}v(\bar g)\,f_{J'}(v)\,(\deg A^v_{J'}\cdot U+\log M(A^v_{J'})),
+\]
+where $A^v_{J'}$ and $f_{J'}(v)$ are formed in $\kappa_v$.
+The rank of $J'$ in $\kappa$ is at least its rank in $\kappa_v$.
+There are two cases.
+
+\emph{Case (a): $J'=I$ is a basis of $\kappa$.}
+For $v$ in the sum, the polynomials in $T_I$ of positive valuation form the prime ideal $(A^v_I)$ of height one.
+So $v$ restricted to $\Q(T_I)$ dominates, hence is equivalent to, $v_P$ with $P=A^v_I$.
+Moreover $f(v|v_P)=[\kappa_v:\Frac(\Q[T_I]/(P))]=f_I(v)$.
+By Lemma~\ref{p2:lem:2.8}(e), $\sum_{v|v_P}f(v|v_P)\,v(\bar g)\le v_P(S^{(I)})$.
+Degrees add and Mahler measures multiply over the factorization of $S^{(I)}$ in $\Z[T_I]$.
+Also $M\ge1$ on $\Z[T_I]\setminus\{0\}$ and $M\le\|\cdot\|_1$ \cite[Section~1.6]{BombieriGubler}, \cite[inequality~(5)]{Mahler62}.
+So $\Sigma_I\le\sum_Pv_P(S^{(I)})(\deg P\cdot U+\log M(P))\le\deg S^{(I)}\cdot U+\log\|S^{(I)}\|_1\le C_4\bar M\tw(\kappa)$.
+
+\emph{Case (b): $J'$ has rank $k-1$ in $\kappa$.}
+Let $A'\in\Z[T_{J'}]$ be the irreducible relation of $T_{J'}$ in $\kappa$, and put $E:=\Q(T_{J'})\subset\kappa$.
+The relation holds in $\kappa_v$, so $A^v_{J'}=\pm A'$.
+Every $v$ in the sum is trivial on $E$, and $f_{J'}(v)=[\kappa_v:E]$.
+The field $\kappa$ is a function field in one variable over $E$.
+For every discrete valuation $v'$ of $\kappa$ trivial on $E$, \eqref{p2:eq:2.5} gives $v'(\bar g)\ge-\bar M\max_m\max(0,-v'(T_m))$.
+We use the product formula $\sum_{v'}[\kappa_{v'}:E]\,v'(\bar g)=0$ and the degree of the pole divisor of a transcendental element.
+They give
+\begin{align*}
+\sum_{v\text{ in the sum}}v(\bar g)\,[\kappa_v:E]&\le\bar M\sum_m\sum_{v'}[\kappa_{v'}:E]\max(0,-v'(T_m))\\
+&=\bar M\sum_{m:\ T_m\text{ transcendental over }E}[\kappa:E(T_m)].
+\end{align*}
+(An element $T_m$ algebraic over $E$ has no pole.)
+For such $m$ the set $J'\cup\{m\}$ has rank $k$.
+Moreover $A_{J'\cup\{m\}}=\pm A'$, because the relation ideal of $T_{J'\cup\{m\}}$ is a prime of height one containing the irreducible $A'$.
+Also $[\kappa:E(T_m)]=f_{J'\cup\{m\}}$.
+So $\Sigma_{J'}\le\bar M\sum_mf_{J'\cup\{m\}}(\deg A_{J'\cup\{m\}}\cdot U+\log M(A_{J'\cup\{m\}}))\le\bar M\tw(\kappa)$.
+
+There are at most $2^s$ sets $J'$.
+\end{proof}
+
+\subsection{Marked cycles}\label{p2:sec:2.6}
+
+A cut produces an analytic cycle in $\Delta^\circ$ together with an algebraic description of its function field.
+The two must stay linked: the evaluation maps at the points of the cycle over a generic value of the coordinates must be distinct field embeddings.
+This separation property is what lets the norms of Lemma~\ref{p2:lem:2.8} bound sums of values over the points of a fiber.
+A level datum is fixed throughout this subsection, and $k$ denotes the dimension of a cycle.
+
+\begin{definition}[Marked cycles]\label{p2:def:marked}
+A \emph{marked $k$-cycle} ($0\le k\le s$) is a datum $\Mw=(\kappa,\varrho;(X_a,\nu_a,\iota_a)_a)$.
+Here $(\kappa,\varrho)$ is a coordinatized field of dimension $k$, $(X_a,\nu_a)$ is a $k$-chain in $\Delta^\circ$, and $\iota_a\colon\kappa\to\Mer(X_a)$ are field embeddings with $\iota_a(\varrho(h))=h\circ\nu_a$ for $h\in\Aw$.
+The following separation condition is required.
+\begin{itemize}
+\item[(Sep)] For every basis $I$ of $\kappa$ there is a Lebesgue-null set $N_I\subset\C^I$ with the following property.
+For $t_0\notin N_I$ the coordinates of $t_0$ are algebraically independent over $\Q$, and the evaluation maps $\ev_y\colon\kappa\to\C$ at the points $y$ of the disjoint union $\bigsqcup_aX_a$ with $T_I(\nu_a(y))=t_0$ are pairwise distinct.
+For $k=0$ the $X_a$ are points, the $\iota_a$ are embeddings $\kappa\to\C$, and they are required to be pairwise distinct.
+\end{itemize}
+$\Gamma$ denotes the chain of $\Mw$.
+\end{definition}
+
+Evaluation is defined.
+Let $t_0$ have algebraically independent coordinates and let $h\in\kappa^\times$.
+Then $h$ is algebraic over $\Q(T_I)$.
+The leading and the constant coefficients of its minimal equation over $\Z[T_I]$ do not vanish at $y$.
+So $\iota_a(h)$ and $\iota_a(h)^{-1}$ are integral over the local ring of $X_a$ at $y$, hence holomorphic at $y$, because $X_a$ is normal.
+So $\ev_y$ is a field embedding with $\ev_y(T_I)=t_0$ and $\ev_y(\varrho(h))=h(\nu_a(y))$ for $h\in\Aw$.
+
+\begin{example}[The initial marked cycle]\label{p2:ex:initial}
+The initial marked cycle $\Mw_0$ has $\kappa=\Lw$, $\varrho$ the inclusion, one member $X=\Delta^\circ$, $\nu=\mathrm{id}$, and $\iota$ the inclusion $\Lw\subset\Mer(\Delta^\circ)$.
+The last makes sense by (D1): $\Lw$ is the field of fractions of $\Aw$, whose elements are holomorphic near $\Delta$.
+The only basis is $I=\{1,\dots,s\}$.
+There is one point over each $t_0$, and (Sep) holds.
+\end{example}
+
+\begin{lemma}[Rank, fibers, masses]\label{p2:lem:2.10}
+Let $\Mw$ be a marked $k$-cycle with $1\le k\le s$.
+\begin{itemize}
+\item[(a)] A $k$-subset $I$ is a basis of $\kappa$ if and only if $\pi_I\circ\nu_a$ has generic rank $k$ on $X_a$, for one $a$, equivalently for all $a$.
+\item[(b)] For a basis $I$ and $t_0\notin N_I$, the number of points of $\bigsqcup X_a$ over $t_0$ is at most $d_I$.
+\item[(c)] If $k<s$, then $\nu_k(\Gamma)\le C_6\sum_{I\text{ basis}}d_I\le C_6\tw(\kappa)/U$ and $\int_{\Gamma\cap\Shell}\Omega_0^k\le C_6\tw(\kappa)/U$, with $C_6:=s!\,s\,e^{2s}$.
+For $k=0$ the number of points is at most $[\kappa:\Q]\le\tw(\kappa)/U$.
+\item[(d)] $\theta\notin\supp\Gamma$ when $k<s$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) If the rank is $k$, the functions $T_I\circ\nu_a$ have an open image, so they satisfy no polynomial relation, and $I$ is a basis.
+Conversely let $I$ be a basis.
+Every $T_l$ is algebraic over $\Q(T_I)$, with equation $A_{I,l}(T_I,T_l)=0$.
+Suppose that $\pi_I\circ\nu_a$ had rank less than $k$ everywhere.
+Then every point of $\nu_a(X_a)$ would lie on a positive-dimensional fiber of $\pi_I$ restricted to $\nu_a(X_a)$.
+But the fiber of $\pi_I$ over $t_0$ on $\{A_{I,l}=0\ \forall l\}$ is finite unless $\lc_{I,l}(t_0)=0$ for some $l$.
+So $\prod_l\lc_{I,l}(T_I)$ would vanish on $\nu_a(X_a)$, hence in $\kappa$, because $\iota_a$ is injective.
+This is a relation among $T_I$, a contradiction.
+
+(b) This follows from (Sep) and the count of the embeddings of $\kappa$ above $T_I\mapsto t_0$.
+
+(d) The point $\theta$ has algebraically independent coordinates.
+For $k<s$ some $k+1$ coordinates are dependent in $\kappa$, so some nonzero polynomial with integer coefficients vanishes on $\supp\Gamma$.
+
+(c) Apply Lemma~\ref{p2:lem:2.5} with $h=1$, then (a), (b) and \eqref{p2:eq:2.3}.
+For $k=0$ use (Sep).
+\end{proof}
+
+\begin{lemma}[Fiber sums are bounded below by the norm]\label{p2:lem:2.11}
+Let $\Mw$ be a marked $k$-cycle with $1\le k\le s$, let $I$ be a basis, and let $\ell_0\le\ell\le D$ with $\bar g^{(\ell)}\ne0$ in $\kappa$.
+Put $V:=\log|\varphi^{(\ell)}|$.
+For $t_0\notin N_I$ and any set $Y$ of points of $\bigsqcup X_a$ over $t_0$,
+\[
+\sum_{y\in Y}V(\nu(y))\ge\log|S^{(I)}(t_0)|-\mathfrak B_I(t_0)-d_I\bar M_\ell U.
+\]
+\end{lemma}
+
+\begin{proof}
+The maps $\ev_y$, $y\in Y$, are distinct embeddings above $T_I\mapsto t_0$, and $\ev_y(\bar g)=g^{(\ell)}(\nu(y))$.
+Apply Lemma~\ref{p2:lem:2.8}(d), or Lemma~\ref{p2:lem:2.8}(b) when $Y$ is empty.
+Then use $V=\log|g^{(\ell)}|-\log|\mathfrak c^{(\ell)}|\ge\log|g^{(\ell)}|-\bar M_\ell U$, by (D5), and $|Y|\le d_I$.
+\end{proof}
+
+The next lemma is the cut itself.
+It shows that the components of the zero divisor of $\varphi^{(\ell)}$ on a marked cycle are again marked cycles, one dimension lower, and that the multiplicities are the valuations of $\bar g$.
+
+\begin{lemma}[Cutting a marked cycle]\label{p2:lem:2.12}
+Let $\Mw$ be a marked $k$-cycle with $1\le k\le s$, and let $\ell$ be such that $\bar g=\bar g^{(\ell)}\ne0$ in $\kappa$.
+Put $F:=\varphi^{(\ell)}$.
+Then $F\circ\nu_a\not\equiv0$ for all $a$.
+For each $a$ and each irreducible component $E$ of the zero set of $F\circ\nu_a$, let $\tilde E\to E$ be the normalization and $\nu_E\colon\tilde E\to\Delta^\circ$ the composite with $\nu_a$.
+Let $v_{a,E}$ be the normalized discrete valuation of $\kappa$ proportional to $\ord_E\circ\iota_a$, with $\ord_E\circ\iota_a=e_{a,E}v_{a,E}$.
+\begin{itemize}
+\item[(a)] The valuation $v=v_{a,E}$ satisfies $v(T_l)\ge0$ and $v(\bar g)>0$.
+Its residue field $\kappa_v$ has transcendence degree $k-1$ over $\Q$, and some $k-1$ of the $T_l$ are algebraically independent in $\kappa_v$.
+Restriction to $E$ gives a field embedding $\bar\iota_{a,E}\colon\kappa_v\to\Mer(\tilde E)$ compatible with $\varrho_v$.
+\item[(b)] $e_{a,E}=1$.
+So the order of $F\circ\nu_a$ along $E$ is $v_{a,E}(\bar g)$.
+\item[(c)] Let $\Vw$ be the set of the valuations $v_{a,E}$.
+For $v\in\Vw$,
+\[
+\Mw_v:=(\kappa_v,\varrho_v;(\tilde E,\nu_E,\bar\iota_{a,E})_{(a,E):\,v_{a,E}=v})
+\]
+is a marked $(k-1)$-cycle.
+\item[(d)] In \eqref{p2:eq:2.2}, and in Lemma~\ref{p2:lem:2.4prime} when $k=s$, the left side equals $\sum_{v\in\Vw}v(\bar g)\int_{\Gamma_v}u\,\Theta_k$, where $\Gamma_v$ is the chain of $\Mw_v$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We have $\iota_a(\bar g)=g^{(\ell)}\circ\nu_a=(\mathfrak c^{(\ell)}F)\circ\nu_a$, with $\mathfrak c^{(\ell)}$ zero-free, and $\iota_a$ is injective.
+This gives $F\circ\nu_a\not\equiv0$.
+The space $X_a$ is normal.
+So its local ring at a generic point of $E$ is a discrete valuation ring, and $\ord_E$ is a discrete valuation of $\Mer(X_a)$.
+It is nontrivial on $\kappa$ because $\ord_E(\iota_a\bar g)>0$.
+
+(a) Elements of $\Aw$ are holomorphic, so $v\ge0$ on $\varrho(\Aw)$.
+The map $\nu_a$ restricted to $E$ is finite, so its image has dimension $k-1$.
+Hence some $k-1$ coordinates $T_{I'}$ have generic rank $k-1$ on $E$.
+They are algebraically independent on $E$, so no nonzero polynomial in $T_{I'}$ has positive valuation.
+Thus $T_{I'}$ is independent in $\kappa_v$ and $\trdegw\kappa_v\ge k-1$.
+Also $\trdegw\kappa_v<\trdegw\kappa$ for a nontrivial valuation.
+Now let $h\in\kappa$ with $v(h)\ge0$ and residue $\bar h$.
+The residue $\bar h$ is algebraic over $\Q(T_{I'})\subset\kappa_v$.
+So $P(T_{I'},h)$ has positive valuation for some irreducible $P\ne0$ whose coefficients $P_m(T_{I'})$ are units.
+The order of $\iota_a(h)$ along $E$ is $e_{a,E}v(h)\ge0$, so $E$ is not contained in the polar set of $\iota_a(h)$.
+Off its polar set, $\iota_a(h)$ restricted to $E$ satisfies $P(T_{I'},\cdot)=0$, with coefficients not all vanishing identically on $E$.
+So the restriction is meromorphic on $\tilde E$.
+Indeed, a function that is holomorphic off a nowhere dense analytic subset of a normal space, and integral over the holomorphic functions after multiplication by a holomorphic function, extends meromorphically \cite[Chapter~7, \S4]{GrauertRemmert84}.
+The restriction depends only on $\bar h$.
+This defines $\bar\iota_{a,E}$, a ring homomorphism from a field, and $\bar\iota_{a,E}(\varrho_v(h))=h\circ\nu_E$ for $h\in\Aw$.
+
+(b), (c) Fix $v\in\Vw$ and a basis $I'$ of $\kappa_v$, with $k-1$ elements (empty if $k=1$).
+Fix $l$ such that $I:=I'\cup\{l\}$ is a basis of $\kappa$.
+It exists because $I'$ is independent in $\kappa$ and $\kappa$ has rank $k$.
+Fix a uniformiser $\Pi\in\kappa$ of $v$, and finitely many field generators $h_1,\dots,h_m$ of $\kappa$ over $\Q$, the $T_l$ among them.
+
+\emph{Expansion.}
+The completion $\hat\kappa$ of $\kappa$ at $v$ contains $\Q(T_{I'})$ with the trivial valuation.
+The field $\kappa_v$ is finite over $\Q(T_{I'})$, by the first paragraph of the proof of Lemma~\ref{p2:lem:2.9}.
+So by Hensel's lemma \cite{Neukirch,Serre79} the algebraic closure $\Kw_v$ of $\Q(T_{I'})$ in $\hat\kappa$ maps isomorphically onto $\kappa_v$, and $\hat\kappa=\Kw_v((\Pi))$.
+Indeed, in characteristic $0$ the finite extension $\kappa_v$ of $\Q(T_{I'})$ is generated by one element $\bar c$, with minimal polynomial $P_c$ over $\Q(T_{I'})$.
+The coefficients of $P_c$ have valuation $0$ or are $0$, and $\bar c$ is a simple root of the reduction of $P_c$, which is $P_c$ itself.
+By Hensel's lemma $P_c$ has a root $c\in\hat\kappa$ with residue $\bar c$.
+A nonzero element of $\hat\kappa$ that is algebraic over $\Q(T_{I'})$ has valuation $0$, because the valuation is trivial on $\Q(T_{I'})$.
+So the residue map is injective on $\Kw_v$.
+Its image contains $\Q(T_{I'})(\bar c)=\kappa_v$, since $c\in\Kw_v$.
+Hence $\Kw_v$ maps isomorphically onto $\kappa_v$.
+So $\Kw_v$ is a field of representatives of the complete discrete valuation ring of $\hat\kappa$, and $\hat\kappa=\Kw_v((\Pi))$ \cite{Serre79}.
+So every $h\in\kappa$ has a unique expansion $h=\sum_{m\ge m_0}c_m(h)\Pi^m$ with $c_m(h)\in\kappa_v$.
+The coefficients $c_m(h)$ depend only on $(\kappa,v,I',\Pi)$.
+
+\emph{Good points.}
+For a pair $(a,E)$ with $v_{a,E}=v$, call $y\in E$ \emph{good} if the following hold.
+The point $y$ is a regular point of $X_a$ and of $E$.
+It lies on no other component of the zero set of $F\circ\nu_a$.
+It lies on no component other than $E$ of the support of the divisor of zeros or of poles of $\iota_a(\Pi)$ or of any $\iota_a(h_\mu)$, $\mu=1,\dots,m$.
+The map $T_{I'}|_E$ has rank $k-1$ at $y$.
+The point $t_0':=T_{I'}(\nu_a(y))$ has algebraically independent coordinates.
+The points of $E$ that are not good have images under $T_{I'}\circ\nu_a$ in a null set $N'\subset\C^{I'}$.
+Indeed, they lie in analytic subsets of $E$ of dimension at most $k-2$, or in the critical points of $T_{I'}|_{E^{\mathrm{reg}}}$ (Sard's theorem), or over a null set of $t_0'$.
+The analytic subsets in question are the singular loci, the intersections of $E$ with the other components, and the intersections of $E$ with the components other than $E$ of the finitely many divisors named.
+Each of these components is an analytic set of pure dimension $k-1$ not containing $E$.
+The pairs $(a,E)$ are countably many.
+Over $t_0'\notin N'$ the points of $\tilde E$ correspond bijectively to points of $E$, and all of them are good.
+
+Let $y$ be a good point and $\sigma_0$ a local equation of $E$ in $X_a$.
+Then $\iota_a(\Pi)=\sigma_0^e\cdot(\text{holomorphic unit})$ near $y$, with $e=e_{a,E}$, since no other component of its divisor passes through $y$.
+So $\sigma:=\sigma_0\cdot\text{unit}^{1/e}$ is a local equation of $E$ with $\iota_a(\Pi)=\sigma^e$.
+Put $y':=T_{I'}-t_0'$.
+Then $(y',\sigma)$ is a coordinate system of $X_a$ at $y$.
+Let $M$ be the field of germs at $0$ of meromorphic functions of $y'$.
+Every meromorphic germ at $y$ on $X_a$ has a Laurent expansion in $\sigma$ with coefficients in $M$: write it as $a/b$ with $b=\sigma^mb_1$, $b_1\not\equiv0$ on $E$.
+This is a field embedding $\Lambda_y\colon\Mer(X_a)_y\to M((\sigma))$ with $\ord_\sigma\circ\Lambda_y=\ord_E$.
+The map $\Lambda_y\circ\iota_a$ is continuous for $v$ and $\ord_\sigma$, so it extends to $\hat\kappa$.
+It sends $\Pi$ to $\sigma^e$.
+It sends $\Kw_v$ into the elements of $M((\sigma))$ algebraic over $\Q(T_{I'})\subset M$.
+Such an element lies in $M$.
+Indeed, the valuation $\ord_\sigma$ is trivial on $M$, hence on every algebraic extension of $M$ inside $M((\sigma))$.
+An element $w$ with constant term $w_0$ has $\ord_\sigma(w-w_0)>0$, so $w=w_0$.
+So on $\Kw_v\cong\kappa_v$ the map is reduction modulo $\sigma$, that is, the germ at $y$ of $\bar\iota_{a,E}$.
+For $t_0'\notin N'$ these germs are holomorphic.
+Write $\beta_y\colon\kappa_v\to\OO_{\C^{k-1},0}$ for the resulting embedding into germs in $y'$.
+Its value at $y'=0$ is $\ev_y$ on $\kappa_v$.
+Hence
+\begin{equation}\label{p2:eq:2.7}
+\Lambda_y(\iota_ah)=\sum_m\beta_y(c_m(h))(y')\,\sigma^{em}\qquad\text{for all }h\in\kappa.
+\end{equation}
+
+\emph{Proof that $e=1$.}
+Suppose $e>1$, and let $\zeta^e=1$ with $\zeta\ne1$.
+By \eqref{p2:eq:2.7} the germs $\iota_a(h_\mu)$ are invariant under $\sigma\mapsto\zeta\sigma$.
+The map $T_I\circ\nu_a$ has generic rank $k$ near $y$, by Lemma~\ref{p2:lem:2.10}(a) and because $X_a$ is irreducible.
+So there are points $(y',\sigma)$ with $\sigma\ne0$, arbitrarily near $y$, at which $T_I\circ\nu_a$ is a local biholomorphism with $T_I$-value $t_0\notin N_I$, and at which all the germs $\iota_a(h_\mu)$ are holomorphic.
+The distinct points $(y',\sigma)$ and $(y',\zeta\sigma)$ of $X_a$ then have the same $T_I$-value, since the $T_l$ are among the $h_\mu$.
+They also have the same values of $h_1,\dots,h_m$, hence the same evaluation embedding.
+This contradicts (Sep) for $\Mw$.
+So $e=1$, which is (b).
+
+\emph{(Sep) for $\Mw_v$.}
+Let $t_0'\notin N'$.
+Let $y_1\in E_1\subset X_{a_1}$ and $y_2\in E_2\subset X_{a_2}$ be points over $t_0'$, necessarily good, with $\ev_{y_1}=\ev_{y_2}$ on $\kappa_v$.
+Write $\kappa_v=\Q(T_{I'})(c)$ with $c$ separable over $\Q(T_{I'})$.
+Enlarge $N'$ by the null set where the discriminant of the minimal polynomial of $c$, or its leading coefficient, vanishes.
+Then the roots of that polynomial near $t_0'$ are distinct holomorphic germs, each fixed by its value at $t_0'$.
+Hence $\beta_{y_1}(c)=\beta_{y_2}(c)$ and $\beta_{y_1}=\beta_{y_2}$.
+By \eqref{p2:eq:2.7} with $e=1$, the following holds for each $\mu$.
+The germ of $\iota_{a_1}(h_\mu)$ at $y_1$ in the coordinates $(y',\sigma_1)$ and the germ of $\iota_{a_2}(h_\mu)$ at $y_2$ in the coordinates $(y',\sigma_2)$ are the same meromorphic germ $G_\mu$ at $0\in\C^k$.
+(A meromorphic germ is determined by its Laurent expansion.)
+As before, choose $(y',\sigma)$ arbitrarily near $0$ with $\sigma\ne0$, $T_I$-value $t_0\notin N_I$, and all $G_\mu$ holomorphic.
+Let $p_1$ be the point of $X_{a_1}$ with coordinates $(y',\sigma)$ in the first chart, and $p_2$ the point of $X_{a_2}$ with the same coordinates in the second chart.
+They lie over the same $t_0$ and have the same evaluation embedding.
+By (Sep) for $\Mw$, $a_1=a_2$ and $p_1=p_2$.
+Letting $(y',\sigma)\to0$ gives $y_1=y_2$.
+A good point lies on one component only, so $E_1=E_2$, and the points of $\tilde E$ over it coincide.
+The chain $(\tilde E,\nu_E)$ is locally finite, $\tilde E$ is normal and connected, and $\nu_E$ is finite.
+For $k=1$ the same argument with $I'=\emptyset$ shows that the embeddings $\ev_y$, for the points $y\in E$, are pairwise distinct.
+This proves (c).
+
+(d) By (b), $\sum_{a,E}m_E\,\nu_{a*}[E]=\sum_{a,E}v_{a,E}(\bar g)\,\nu_{E*}[\tilde E]$.
+Group the terms by $v$.
+\end{proof}
+
+The closeness of a marked cycle to $\theta$ is the mass of $-\tau$ on the part of the cycle well inside the ball $\bar B$.
+
+\begin{definition}[Closeness]\label{p2:def:closeness}
+For a marked $k$-cycle $\Mw$ with $k<s$ (so that $\theta\notin\supp\Gamma$) put
+\[
+\clm(\Mw):=\int_{\Gamma\cap\{\tau\le-1\}}(-\tau)\,(dd^c\tau)^k\quad(k\ge1),\qquad\clm(\Mw):=\sum_{\textup{points }q,\ \tau(q)\le-1}(-\tau(q))\quad(k=0).
+\]
+\end{definition}
+
+\begin{lemma}[Comparison]\label{p2:lem:2.13}
+Let $\Mw'$ be a marked $k'$-cycle with chain $\Gamma'$, where $k'=k-1\le s-1$.
+Then
+\begin{equation}\label{p2:eq:2.8}
+\int_{\Gamma'}u\,\Theta_k\le\clm(\Mw')+C_8\,\tw(\kappa')/U.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $k'=0$, then $\Theta_1=1$ and $\sum_qu(\tau(q))\le\sum_{\tau(q)\le-1}(-\tau(q))+\#\{q\in\Shell\}$.
+The number of points is at most $\tw(\kappa')/U$, by Lemma~\ref{p2:lem:2.10}(c).
+Let $k'\ge1$.
+By Lemma~\ref{p2:lem:2.3}(b),
+\[
+\Theta_k=\Bigl(\sum_{a<k}\vartheta'^{\,a}\Bigr)(dd^c\tau)^{k'}+\Bigl(\sum_{a<k}a\,\vartheta'^{\,a-1}\Bigr)\vartheta''\,d\tau\wedge d^c\tau\wedge(dd^c\tau)^{k'-1}.
+\]
+On $\{\tau\le-1\}$ we have $\vartheta'=\vartheta''=0$, $\Theta_k=(dd^c\tau)^{k'}$ and $u\le-\tau$.
+On $\Shell$ we have $u\le1$ and $\Theta_k\le(k+k^2)\Omega_0^{k'}$, by Lemma~\ref{p2:lem:2.3}(a).
+Moreover $\int_{\Gamma'\cap\Shell}\Omega_0^{k'}\le C_6\tw(\kappa')/U$, by Lemma~\ref{p2:lem:2.10}(c).
+On $\{\tau>0\}$ we have $u=0$.
+\end{proof}
+
+\subsection{Proof of the interface theorem}\label{p2:sec:2.7}
+
+Suppose that $D^{n+1}N>C_*(D\varpi)^{s+1}BU$.
+The constant $C_*$ is fixed at the end.
+It is larger than finitely many thresholds, each depending only on $\Kw$.
+Since $D\varpi\ge1$, $N\le\varpi U$ and $\bar M_D\le2C_3D\varpi$, we have
+\begin{equation}\label{p2:eq:2.9}
+\bar M_D^{\,i}BU\le(2C_3)^{s+1}D^{n+1}N/C_*\quad(1\le i\le s+1),\qquad\bar M_D^{\,i}B\le(2C_3)^{s+1}D^{n}/C_*\quad(0\le i\le s).
+\end{equation}
+For the second inequality,
+\[
+\bar M_D^{\,i}BDN\le\bar M_D^{\,i}BD\varpi U\le(2C_3)^i(D\varpi)^{i+1}BU<(2C_3)^{s+1}D^{n+1}N/C_*.
+\]
+
+\subsubsection*{Step 1 (first cut)}
+Let $\Vw_1$ be the set of valuations of Lemma~\ref{p2:lem:2.12} for the initial marked cycle $\Mw_0$ and $\ell=D$.
+Here $g^{(D)}\ne0$ in $\Lw$, and we put $m_w:=w(g^{(D)})$.
+We claim
+\[
+\sum_{w\in\Vw_1}m_w\clm(\Mw_w)\ge c_0D^{n+1}N-C_7B\bar M_DU,\qquad\sum_{w\in\Vw_1}m_w\tw(\kappa_w)\le C_7B\bar M_DU.
+\]
+The second inequality is Lemma~\ref{p2:lem:2.9} for $\kappa=\Lw$, with $\tw(\Lw)=\mu U\le C_\mu BU$.
+Its hypotheses on the valuations are Lemma~\ref{p2:lem:2.12}(a).
+For the first, put $\varphi:=\varphi^{(D)}$, so that $\varphi(\theta)\ne0$.
+Lemmas~\ref{p2:lem:2.4prime} and \ref{p2:lem:2.12}(d) give
+\[
+\sum_wm_w\int_{\Gamma_w}u\,\Theta_s=\int\log|\varphi|\,\hat\nu_s-\log|\varphi(\theta)|,
+\]
+and $-\log|\varphi(\theta)|\ge c_0D^{n+1}N$ by (D4).
+On $\Shell\subset\Delta$ we have $\log|\varphi|=\log|S^{(D)}|-\log|\hat C|\ge\log|S^{(D)}|-C\mu\bar M_DU$, by Lemma~\ref{p2:lem:2.2}.
+By Lemma~\ref{p2:lem:2.6} and $\log(4/R)\le C_0'U$,
+\[
+\int\log|S^{(D)}(T)|\,\hat\nu_s\ge-\deg S^{(D)}\,(\log(e/r_0)+C_s'')\ge-C\mu\bar M_DU.
+\]
+So $\sum_wm_w\int_{\Gamma_w}u\,\Theta_s\ge c_0D^{n+1}N-CB\bar M_DU$.
+By Lemma~\ref{p2:lem:2.13} and the second inequality, $\sum_wm_w\int_{\Gamma_w}u\,\Theta_s\le\sum_wm_w\clm(\Mw_w)+C_8C_7B\bar M_D$.
+Enlarging $C_7$ gives the first inequality.
+
+By \eqref{p2:eq:2.9} with $i=1$ and $C_*$ large, $C_7B\bar M_DU\le c_0D^{n+1}N/2$.
+Hence there is $w_1\in\Vw_1$ with
+\[
+\clm(\Mw^{(1)})\ge\Xi_1\,\tw(\kappa^{(1)}),\qquad\Mw^{(1)}:=\Mw_{w_1},\qquad\Xi_1:=\frac{c_0D^{n+1}N}{2C_7B\bar M_DU}.
+\]
+Otherwise $\sum_wm_w\clm(\Mw_w)<\Xi_1\sum_wm_w\tw(\kappa_w)\le c_0D^{n+1}N/2$.
+The marked cycle $\Mw^{(1)}$ has dimension $s-1$, and its support consists of zeros of $\varphi^{(D)}$.
+
+\subsubsection*{Step 2 (a later cut)}
+Let $1\le k\le s-1$, and let $\Mw$ be a marked $k$-cycle with $\clm(\Mw)>0$ whose support consists of zeros of $\varphi^{(D)}$.
+Put $\rho_*:=\max\{\lambda_q:q\in\supp\Gamma,\ \tau(q)\le0\}$, and assume $\rho_*\ge C_L'\ell_0^{n+1}N$.
+The maximum exists and is finite.
+Indeed, $\supp\Gamma\cap\bar B$ is compact and does not contain $\theta$, by Lemma~\ref{p2:lem:2.10}(d), and it is nonempty because $\clm(\Mw)>0$.
+Let $\ell$ be the largest integer in $[\ell_0,D]$ with $C_L'\ell^{n+1}N\le\rho_*$.
+Put $F:=\varphi^{(\ell)}$ and $\bar g:=\bar g^{(\ell)}$, and let $\Vw$ be the set of valuations of Lemma~\ref{p2:lem:2.12}.
+We claim that $\bar g\ne0$ in $\kappa$, that $\ell<D$, and that, with $c_1:=\min(1,c_0/(2^{n+1}C_L'))$,
+\[
+\sum_{v\in\Vw}v(\bar g)\clm(\Mw_v)\ge c_1\clm(\Mw)-C_9'\bar M_D\tw(\kappa),\qquad\sum_{v\in\Vw}v(\bar g)\tw(\kappa_v)\le C_9'\bar M_D\tw(\kappa).
+\]
+We also claim that the supports of the $\Mw_v$ consist of zeros of $\varphi^{(D)}$.
+
+\emph{(2a) Nonvanishing, and the bound on all sheets.}
+Let $q_*\in\supp\Gamma$ with $\lambda_{q_*}=\rho_*$, on $\nu_{a_*}(X_{a_*})$.
+It is a zero of $\varphi^{(D)}$.
+So $\rho_*<C_L'D^{n+1}N$ by Lemma~\ref{p2:lem:2.1}(c).
+Hence $\ell<D$ and $\rho_*<C_L'(\ell+1)^{n+1}N\le2^{n+1}C_L'\ell^{n+1}N$.
+By Lemma~\ref{p2:lem:2.1}(c), $F(q_*)\ne0$.
+So $\iota_{a_*}(\bar g)\ne0$ and $\bar g\ne0$ in $\kappa$.
+Hence $F\circ\nu_a\not\equiv0$ for every $a$, by Lemma~\ref{p2:lem:2.12}.
+Let $q\in\supp\Gamma$ with $\tau(q)\le0$.
+Then $|q-\theta|\le R/4$ and $\lambda_q\le\rho_*$, so $c_0\ell^{n+1}N\ge c_1\lambda_q$.
+By (D4) and Lemma~\ref{p2:lem:2.1}(b), $|F(q)|\le\exp(-c_0\ell^{n+1}N)+|q-\theta|\exp(2\ell N+\log(4/R))$.
+Therefore
+\[
+\log|F(q)|\le-c_1\lambda_q+E_2,\qquad E_2:=2DN+\log(4/R)+3\le(C_0'+5)DN,\qquad\lambda_q\ge-\tau(q)\ge0.
+\]
+
+\emph{(2b) The formula.}
+We have $\theta\notin\supp\Gamma$.
+Lemmas~\ref{p2:lem:2.4} and \ref{p2:lem:2.12}(d) with $V:=\log|F|$ give
+\[
+\sum_vv(\bar g)\int_{\Gamma_v}u\,\Theta_k=\int_\Gamma V\,\hat\nu_k-\int_\Gamma V\,(1-\vartheta'(\tau)^k)\,(dd^c\tau)^k.
+\]
+
+\emph{(2c) Interior.}
+The measure $(1-\vartheta'^{\,k})(dd^c\tau)^k$ is positive on $\Gamma\cap\bar B$.
+It equals $(dd^c\tau)^k$ on $\{\tau\le-1\}$, and it has total mass $\nu_k(\Gamma)$ by \eqref{p2:eq:2.3}.
+On its support $-V\ge c_1(-\tau)-E_2$, with $-\tau\ge0$.
+By Lemma~\ref{p2:lem:2.10}(c) and $N\le\varpi U$,
+\begin{align*}
+-\int_\Gamma V\,(1-\vartheta'^{\,k})\,(dd^c\tau)^k&\ge c_1\clm(\Mw)-E_2\,\nu_k(\Gamma)\ge c_1\clm(\Mw)-(C_0'+5)DN\,C_6\tw(\kappa)/U\\
+&\ge c_1\clm(\Mw)-C\,D\varpi\,\tw(\kappa).
+\end{align*}
+
+\emph{(2d) Boundary.}
+On $\Delta$ we have $V\le\mathsf A:=2DN$, by Lemma~\ref{p2:lem:2.1}(a).
+Apply Lemma~\ref{p2:lem:2.5} to $h:=\mathsf A-V\ge0$, together with Lemma~\ref{p2:lem:2.10}(a):
+\[
+\int_\Gamma V\,\hat\nu_k\ge\int_\Gamma(V-\mathsf A)\,\hat\nu_k\ge k\,e^{2k}\sum_{I\text{ basis}}\int\Bigl(\sum_{y\in Y_I(z)}(V(\nu(y))-\mathsf A)\Bigr)\,d\mathfrak u_I(z).
+\]
+Here $Y_I(z)$ is the set of points $y$ of $\bigsqcup X_a$ with $\nu(y)\in\Shell$ over $t_0=\theta_I+z$.
+The sets $I$ that are not bases contribute nothing.
+For almost every $z$ (those with $t_0\notin N_I$), Lemma~\ref{p2:lem:2.11} and $|Y_I(z)|\le d_I$ give
+\[
+\sum_{Y_I(z)}(V-\mathsf A)\ge\log|S^{(I)}(\theta_I+z)|-\mathfrak B_I(t_0)-d_I(\bar M_\ell U+\mathsf A).
+\]
+By Lemmas~\ref{p2:lem:2.6} and \ref{p2:lem:2.8}(a),(c), and $\log(4/R)\le C_0'U$,
+\[
+\int\log|S^{(I)}(\theta_I+z)|\,d\mathfrak u_I(z)\ge-\deg S^{(I)}\,(\log(4/R)+C_k')\ge-C\bar M_\ell\,(\tw(\kappa)/U)\,C_0'U.
+\]
+Moreover $\mathfrak B_I\le C_4\bar M_\ell\tw(\kappa)$, $d_IU\le\tw(\kappa)$ and $d_I\mathsf A\le2DN\tw(\kappa)/U\le2D\varpi\tw(\kappa)$.
+So $\int_\Gamma V\,\hat\nu_k\ge-C\bar M_D\tw(\kappa)$.
+
+\emph{(2e) Conclusion.}
+Lemma~\ref{p2:lem:2.13} for each $\Mw_v$ and Lemma~\ref{p2:lem:2.9} give
+\[
+\sum_vv(\bar g)\int_{\Gamma_v}u\,\Theta_k\le\sum_vv(\bar g)\clm(\Mw_v)+C_8C_5\bar M_\ell\tw(\kappa)/U.
+\]
+The hypotheses of Lemma~\ref{p2:lem:2.9} on the valuations are Lemma~\ref{p2:lem:2.12}(a).
+With (2b)--(2d) and $D\varpi\le\bar M_D$, this is the first inequality of the claim.
+The second is Lemma~\ref{p2:lem:2.9}.
+The support of $\Mw_v$ lies in $\supp\Gamma$.
+
+\subsubsection*{Step 3 (the chain)}
+Suppose that, for some $2\le i\le s$, $\Mw^{(i-1)}$ is a marked cycle of dimension $k=s-i+1\ge1$ supported on zeros of $\varphi^{(D)}$, with
+\[
+\clm(\Mw^{(i-1)})\ge\Xi_{i-1}\,\tw(\kappa^{(i-1)})>0,\qquad\Xi_{i-1}\ge c\,D^{n+1}N/(B\bar M_D^{\,i-1}U).
+\]
+On $\supp\Gamma\cap\{\tau\le-1\}$ one has $-\tau(q)\le\lambda_q\le\rho_*$, and $(dd^c\tau)^k=(1-\vartheta'^{\,k})(dd^c\tau)^k$ there.
+So $\clm\le\rho_*\nu_k(\Gamma)\le\rho_*C_6\tw/U$.
+Hence $\rho_*\ge\Xi_{i-1}U/C_6\ge cD^{n+1}N/(C_6B\bar M_D^{\,i-1})\ge C_L'\ell_0^{n+1}N$, by the second part of \eqref{p2:eq:2.9} (exponent $i-1\le s$) and $C_*$ large.
+So Step~2 applies.
+Moreover $\Xi_{i-1}\ge2C_9'\bar M_D/c_1$, by the first part of \eqref{p2:eq:2.9} (exponent $i\le s$) and $C_*$ large.
+So $\sum_vv(\bar g)\clm(\Mw_v)\ge(c_1/2)\clm(\Mw^{(i-1)})\ge(c_1/2)\Xi_{i-1}\tw(\kappa^{(i-1)})$, and $\sum_vv(\bar g)\tw(\kappa_v)\le C_9'\bar M_D\tw(\kappa^{(i-1)})$.
+Hence there is $v$ with
+\[
+\clm(\Mw^{(i)})\ge\Xi_i\,\tw(\kappa^{(i)}),\qquad\Mw^{(i)}:=\Mw_v,\qquad\Xi_i:=c_1\Xi_{i-1}/(2C_9'\bar M_D),
+\]
+and $\tw(\kappa^{(i)})>0$.
+By induction from Step~1 we obtain, after $s$ cuts, a marked $0$-cycle $\Mw^{(s)}=(\kappa_s,\varrho_s;\text{points }q_a\in\Delta^\circ,\text{ embeddings }\sigma_a\colon\kappa_s\to\C)$.
+Here $\kappa_s$ is a number field, $\varrho_s\colon\Aw\to\kappa_s$ is a ring homomorphism, $\sigma_a\circ\varrho_s$ is the evaluation at $q_a$, and the $q_a$ are zeros of $\varphi^{(D)}$.
+Moreover
+\begin{equation}\label{p2:eq:2.10}
+\begin{gathered}
+\sum_{a:\ \tau(q_a)\le-1}(-\tau(q_a))\ge\Xi_s\tw(\kappa_s),\qquad\Xi_s\ge c_{11}\frac{D^{n+1}N}{B(D\varpi)^sU},\\
+\tw(\kappa_s)=[\kappa_s:\Q]\Bigl((s+1)U+\sum_lh(\varrho_s(T_l))\Bigr).
+\end{gathered}
+\end{equation}
+
+\subsubsection*{Step 4 (the algebraic point)}
+The $\sigma_a$ are pairwise distinct, by (Sep) for $k=0$.
+On $\OO_K\subset\Aw$ the evaluation at $q_a$ is the identity.
+So $\varrho_s$ embeds $K$ in $\kappa_s$, and every $\sigma_a$ is the identity on $K$.
+Put $y:=(\varrho_s(\mathfrak n_i)/\varrho_s(\mathfrak d_i))_{1\le i\le n}\in\kappa_s^{\,n}$.
+This is defined, since $\sigma_a\varrho_s(\mathfrak d_i)=\mathfrak d_i(q_a)\ne0$.
+Then $\sigma_a(y)=\Pw(q_a)$.
+The coordinates $q_{a,l}=\sigma_a(\varrho_s(T_l))$ are algebraic, with $h(q_{a,l})=h(\varrho_s(T_l))$, and $h(y_i)=h(\Pw_i(q_a))$.
+Let $O$ be the set of images of $y$ under the $K$-embeddings of $K(y)$ in $\C$, and put $\gamma_O:=[\kappa_s:K(y)]$.
+Then $[\kappa_s:\Q]=[K:\Q]\,\gamma_O\,|O|$, and each point of $O$ equals $\sigma_a(y)$ for at most $\gamma_O$ indices $a$.
+
+\subsubsection*{Step 5 (closeness carries over without loss)}
+Let $q$ satisfy $\tau(q)\le-1$.
+Then $|q-\theta|\le\|q-\theta\|=(R/4)e^{\tau(q)}$.
+On the complex line through $\theta$ and $q$, the function $\Pw_i-P_i$ is bounded by $1$ on the disc of radius $R$, by (D2).
+The Schwarz lemma gives $|\Pw(q)-P|\le|q-\theta|/R\le e^{\tau(q)}/4$.
+So $|\sigma_a(y)-P|<1$ and $\log(1/|\sigma_a(y)-P|)\ge-\tau(q_a)$.
+With \eqref{p2:eq:2.10},
+\[
+\gamma_O\sum_{y'\in O,\ |y'-P|\le1}\log(1/|y'-P|)\ge\Xi_s\tw(\kappa_s).
+\]
+
+\subsubsection*{Step 6 (the weight, where the factor $\varpi$ enters once more)}
+Put $C_3'':=\max(1,C_3')$.
+By (D6), $h(y):=\sum_ih(y_i)\le(n+1)C_3''\varpi(U+\sum_lh(\varrho_s(T_l)))$.
+Since $(n+1)C_3''\ge1$, also $\varpi U\le(n+1)C_3''\varpi(s+1)U$.
+So $\varpi U+h(y)\le2(n+1)C_3''\varpi((s+1)U+\sum_lh(\varrho_s(T_l)))$, and $\tw(\kappa_s)\ge\gamma_O|O|(\varpi U+h(y))/(2(n+1)C_3''\varpi)$.
+With $\lambda':=\log(1/|y'-P|)$ this gives
+\begin{equation}\label{p2:eq:2.11}
+\sum_{y'\in O,\ |y'-P|\le1}\lambda'\ge\Xi'\,|O|\,(\varpi U+h(y)),\qquad\Xi':=\frac{\Xi_s}{2(n+1)C_3''\varpi}\ge c_{12}\frac{D^{n+1}N}{B(D\varpi)^s\varpi U}.
+\end{equation}
+Every $y'\in O$ is a zero of $Q^{(D)}(x,\cdot)\in K[Y]$.
+Indeed, $\sigma_a(y)$ is one, as $\varphi^{(D)}(q_a)=0$, and $O$ is one orbit over $K$.
+
+\subsubsection*{Step 7 (the last polynomial)}
+Put $\rho_O:=\max_{y'\in O}\lambda'$.
+By \eqref{p2:eq:2.11}, \eqref{p2:eq:2.9} and $C_*$ large,
+\[
+\rho_O\ge\Xi'\varpi U\ge c_{12}D^{n+1}N/(B(D\varpi)^s)\ge C_L''\ell_0^{n+1}N.
+\]
+Also $\rho_O<C_L''D^{n+1}N$, by Lemma~\ref{p2:lem:2.1}(d), since the nearest point of $O$ is a zero of $Q^{(D)}(x,\cdot)$.
+Let $\ell''$ be the largest integer in $[\ell_0,D]$ with $C_L''\ell''^{n+1}N\le\rho_O$, and put $E'':=Q^{(\ell'')}(x,\cdot)\in K[Y]$.
+By Lemma~\ref{p2:lem:2.1}(d), $E''$ does not vanish at the nearest point of $O$.
+The points of $O$ are conjugate over $K$ and $E''$ has coefficients in $K$.
+So $E''$ vanishes at no point of $O$.
+For $y'$ with $|y'-P|\le1$ we have $\lambda'\le\rho_O<2^{n+1}C_L''\ell''^{n+1}N$.
+So, by (D4) and Lemma~\ref{p2:lem:2.1}(d), $\log|E''(y')|\le-c_1''\lambda'+2DN+3$, with $c_1'':=\min(1,c_0/(2^{n+1}C_L''))$.
+For every $y'$ we have $|E''(y')|\le\|Q^{(\ell'')}\|_1\prod_i\max(1,|y'_i|)^{\ell''}$, because $|x|\le1$.
+So $\log|E''(y')|\le DN+D\sum_i\log^+|y'_i|$.
+Also $\sum_{y'\in O}\sum_i\log^+|y'_i|\le[K(y):\Q]\,h(y)=[K:\Q]\,|O|\,h(y)$.
+So, by $N\le\varpi U$ and \eqref{p2:eq:2.11},
+\[
+\log\Bigl|\prod_{y'\in O}E''(y')\Bigr|\le-c_1''\Xi'\,|O|\,(\varpi U+h(y))+C\,D\,|O|\,(\varpi U+h(y)).
+\]
+
+\subsubsection*{Step 8 (Liouville)}
+The number $\beta:=\prod_{y'\in O}E''(y')=N_{K(y)/K}(E''(y))$ lies in $K^\times$.
+By (D3) and $N\le\varpi U$,
+\begin{align*}
+h(\beta)&\le|O|\,(\log\|Q^{(\ell'')}\|_1+\ell''h(x)+\ell''h(y))\le C\,D\,|O|\,(N+C_h\varpi U+h(y))\\
+&\le C'\,D\,|O|\,(\varpi U+h(y)).
+\end{align*}
+So $\log|\beta|\ge-[K:\Q]\,h(\beta)\ge-[K:\Q]\,C'D\,|O|\,(\varpi U+h(y))$, by the Liouville inequality \cite[Section~1.5]{BombieriGubler}.
+Hence $c_1''\Xi'\le C''D$.
+By \eqref{p2:eq:2.11} this says $D^{n+1}N\le C'''(D\varpi)^{s+1}BU$, with $C'''$ depending only on $\Kw$ and not on $C_*$.
+Take $C_*\ge C'''$, and larger than the thresholds used in Steps~1, 3 and~7.
+This contradicts the supposition, and the Interface Theorem is proved.
+\qed

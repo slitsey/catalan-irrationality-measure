@@ -1,6 +1,6 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Twenty-three papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
+Twenty-four papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
 measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 23 concern
 polynomial dynamics and Padé approximation: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions and Padé approximants. The
 irrationality exponent `μ(ξ)` of
@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation and do not concern periods.
+independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation, and paper 24 is about Mahler's method. They do not concern periods.
 
 ## Results
 
@@ -51,6 +51,27 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 24. Values of functions satisfying nonlinear Mahler equations
+
+S. Litsey, *On the algebraic independence of values of functions satisfying nonlinear Mahler equations* (2026),
+Hexagon preprint [`hexagon:2612.07039`](https://hexagonmath.org/2612.07039): LaTeX source and PDF in
+[`paper-mahler-towers/`](paper-mahler-towers/) (`mahler-towers-hexagon.tex` is the single-file version). This paper
+has no Lean proof. Let `p` be a rational map over a number field with a superattracting fixed point at 0, of local
+degree `k` and degree `d`, and let `f_1, …, f_n` be power series, algebraically independent over `C(z)`, linked by
+an algebraic correspondence between `f(z)` and `f(p(z))`. The paper proves an inequality between the root degree of
+the correspondence, a size factor, `k`, `d` and the exponent `a` of a Siegel lemma which implies that the values
+`f_1(α), …, f_n(α)` at an algebraic point `α` of the basin with nondegenerate orbit have transcendence degree at
+least `r`. The same inequality holds at every finite place. For one function with `G(z) = φ(z, G(z^d))`, `φ` a
+polynomial of degree `t` in the second variable, it gives the transcendence of `G(α)` for `d > t^√2`; for
+`G(z) = z + G(z^d)^t` the conditions of Nishioka and Becker read `d > t²`. For triangular towers over `z^d` whose
+fibers have degrees multiplying to `t`, at least `r` of the `n` values are algebraically independent when
+`(n+1)ρ² − (n−r)ρ − (n+1−r) < 0` with `ρ = log_d t`, and all `n` are when `d > t^√(n+1)`. The proof uses an
+interface theorem proved by a Jensen formula on analytic cycles, a zero estimate with exponent `n + 1` deduced from
+algebraic independence alone, and a Siegel exponent `a = (1 + (n+1)ρ)/(1 + ρ)` computed from conformal and
+arithmetic radii. A criterion for the algebraic independence of solutions of nonlinear Mahler equations supplies
+the hypothesis for jets, Hénon-type towers and Möbius fibers. For linear systems the published theorems of Zorin and
+others are stronger, and the paper does not solve Mahler's third problem.
 
 ### 23. Hankel pivots and Padé heights
 

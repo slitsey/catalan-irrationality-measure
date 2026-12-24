@@ -1,0 +1,320 @@
+\section{The zero estimate}\label{p3:sec:3}
+
+This section proves that the algebraic independence (Ind) of $z,f_1,\dots,f_n$ alone bounds the order of vanishing at $0$ of every polynomial in $z$ and $f$. The bound is $C_Z\ell^{n+1}$ for polynomials of total degree at most $\ell$, and the exponent $n+1$ is the dimension count. The main theorem needs this bound twice. In the construction of auxiliary polynomials (Section~\ref{p4:sec:4}) the order $m$ of $Q^{(\ell)}(z,f(z))$ at $0$ fixes the size of $|Q^{(\ell)}(x_j,f(x_j))|$, and the upper bound $m\le C_Z\ell^{n+1}$ is the lower half of the two-sided estimate in (AUX$_a$). Through the constant $C_L=2g_2C_Z$ it then enters every lower bound for values used in the proof of the main theorem.
+
+Throughout the section $K_0$ is a number field and $p=A/B$ is a rational map with $\ord_0 p=k\ge 2$, as in Section~\ref{p1:sec:1.2}. We assume (C) and (Ind) and nothing else. The letter $\lambda$ denotes in this section a generic linear change of coordinates, not the size factor of a resolution.
+
+\subsection{Statement}\label{p3:sec:3.1}
+
+\begin{theorem}[zero estimate]\label{p3:thm:3.1}
+Assume \textup{(C)} and \textup{(Ind)}. There is a constant $C_Z$, depending only on the correspondence, such that
+\[
+\ord_0 P(z,f(z))\le C_Z\,\ell^{n+1}
+\]
+for every nonzero $P\in\C[z,Y]$ of total degree at most $\ell$.
+\end{theorem}
+
+The exponent $n+1$ cannot be lowered. The polynomials of total degree at most $\ell$ form a space of dimension $\binom{\ell+n+1}{n+1}\ge \ell^{n+1}/(n+1)!$, so some nonzero one has order at least $\binom{\ell+n+1}{n+1}-1$.
+
+Theorem~\ref{p3:thm:3.1} shows that the zero estimate is a consequence of algebraic independence for every correspondence over $p$. This covers rational transports, root towers, forward towers with any leading coefficients, and mixtures of these. The proof uses neither a transference lemma nor a multiplicity estimate from the literature. The constant is given by an explicit recursion in invariants of the correspondence and is of tower-exponential size (Section~\ref{p3:sec:3.7}). Its true order is an open problem (Section~\ref{p11:sec:open}).
+
+For comparison, the zero estimates of Nishioka and T\"opfer for forward systems $f_i(Tz)=A_i/A_0$ require a condition between the degree of the system and the order of $T$ at its fixed point \cite{Nishioka90acta,Topfer98}. Zorin obtains the exponent $n+1$ under a hypothesis on $T$-stable varieties, and unconditionally for linear systems \cite{ZorOrd}. Correspondences that are not forward rational maps are not covered by these results.
+
+\subsection{Conventions and standard facts}\label{p3:sec:3.2}
+
+Let $x=(x_1,\dots,x_{n+1})$ be the coordinates of $\mathbb A^{n+1}$, which contains the point $\Gamma=(z,f_1,\dots,f_n)$. So $x_1$ is the coordinate of $z$ and $x_{i+1}$ is the coordinate of $f_i$. When the coordinate of $z$ is used separately we write a point as $(\xi_z,\xi_1,\dots,\xi_n)$, with $\xi_z$ in the place of $x_1$ and $\xi_i$ in the place of $x_{i+1}$. A variety is an irreducible Zariski closed subset of $\mathbb A^{n+1}$ defined over $\Qbar$. Closed sets and ideals are over $\Qbar$ unless said otherwise. We write $I(S)$ for the ideal of $S$ and $I(S)_{\le E}$ for its part of total degree at most $E$. The symbol $\ord$ is the order at $z=0$. Let $\zK:=\bigcup_N\C((z^{1/N}))$ be the field of Puiseux series. It is algebraically closed, and $\ord$ extends to it with $\ord z=1$. Let $\OO$ be its valuation ring. For $\alpha\in\OO^{n+1}$ put
+\[
+\zclos(\alpha):=\min_i \ord(\alpha_i-\Gamma_i)\in[0,\infty].
+\]
+This quantity is unchanged by an invertible $\C$-linear change of coordinates. Put $p_0:=\Gamma(0)\in K_0^{n+1}$.
+
+\emph{The substitution.} Choose an $N$-th root of $p(z)=c z^k(1+\cdots)$ in $\zK$ for every $N$, compatibly in $N$. Then $z^{1/N}\mapsto p(z)^{1/N}$ defines an injective field homomorphism $\zK\to\zK$ over $\C$. We write $\alpha\circ p$ for the image of $\alpha\in\zK^{n+1}$. The homomorphism multiplies $\ord$ by $k$, and $(\alpha\circ p)_i-(\Gamma\circ p)_i=(\alpha_i-\Gamma_i)\circ p$.
+
+\emph{Reduction to $\Qbar$.} For each $\ell$ and $M$ the set $\{P:\deg P\le\ell,\ \ord P(\Gamma)\ge M\}$ is the solution space of a system of linear equations with coefficients in $K_0$. It is nonzero over $\C$ if and only if it is nonzero over $\Qbar$. So Theorem~\ref{p3:thm:3.1} need only be proved for $P\in\Qbar[x]$.
+
+\emph{Standard facts.} Let $\zk$ be an algebraically closed field of characteristic $0$, and let $X\subset\mathbb A^{n+1}$ be an affine variety over $\zk$ of dimension $j$ and degree $N=\deg X$.
+\begin{itemize}
+\item[(F1)] \emph{Generic linear projections.} There is a nonempty Zariski open set $\mathcal U_X\subset GL_{n+1}$, defined over the field of definition of $X$, with the following properties for $\lambda=(\lambda_1,\dots,\lambda_{n+1})\in\mathcal U_X(\zk)$. The map $(\lambda_1,\dots,\lambda_j)\colon X\to\mathbb A^j$ is finite and surjective. The projective closure of $X$ has no point at infinity on $\lambda_1=\dots=\lambda_j=0$. We have $[\zk(X):\zk(\lambda_1,\dots,\lambda_j)]=N$. The function $\lambda_{j+1}$ generates $\zk(X)$ over $\zk(\lambda_1,\dots,\lambda_j)$. For $j=0$ we have $N=1$. These are Noether normalization in generic linear coordinates, the definition of the degree, and the primitive element theorem \cite[Tag~00OY]{Stacks}.
+\item[(F2)] \emph{Krull.} If $H\notin I(X)$, every irreducible component of $X\cap Z(H)$ has dimension $j-1$. A finite morphism is closed and preserves dimension. These are Krull's principal ideal theorem \cite[Tag~00KV]{Stacks}, the invariance of dimension under integral extensions \cite[Tag~00OK]{Stacks} and lying-over \cite[Tag~00GQ]{Stacks}.
+\item[(F3)] \emph{Hilbert function bound.} For all $E\ge 0$,
+\[
+\dim_{\zk}\zk[x]_{\le E}/I(X)_{\le E}\le N\binom{E+j}{j}
+\]
+\cite[Th\'eor\`eme, p.~306]{Chardin89}. Chardin's theorem is stated for a homogeneous equidimensional geometrically reduced ideal of dimension $D$; apply it with $D=j$ to the homogeneous prime ideal of the projective closure of $X$, whose degree is $N$ and whose Hilbert function in degree $E$ is the left side. An earlier bound of the same shape, with the factor $4^{j}E^{j}$ in place of $\binom{E+j}{j}$ for $E\ge1$, is due to Nesterenko \cite[Theorem~1]{Nesterenko84}.
+\end{itemize}
+Two consequences of (F3) follow from the inequality $\binom{E+n+1}{n+1}\big/\binom{E+j}{j}\ge (j!/(n+1)!)(E+1)^{n+1-j}$.
+\begin{itemize}
+\item[(F3a)] Let $a(X)$ be the least degree of a nonzero element of $I(X)$. Then $a(X)\le ((n+1)!\,N)^{1/(n+1-j)}$. Indeed, for $E=a(X)-1$ we have $\binom{E+n+1}{n+1}\le N\binom{E+j}{j}$, so $a(X)^{n+1-j}\le (n+1)!\,N$.
+\item[(F3b)] If $I(X)$ has no nonzero element of degree less than $a$, then $N\ge a^{n+1-j}/(n+1)!$. Take $E=a-1$.
+\end{itemize}
+
+\emph{One coordinate system for everything.} Fix $\lambda=(\lambda_1,\dots,\lambda_{n+1})\in GL_{n+1}(\C)$ whose $(n+1)^2$ entries are algebraically independent over $\Q$. Then $\lambda$ lies in every nonempty Zariski open subset of $GL_{n+1}$ defined over $\Qbar$. Hence $\lambda\in\mathcal U_X$ for every variety $X$. Let $\zk:=\zk_\lambda$ be the algebraic closure in $\C$ of $\Q(\text{entries of }\lambda)$. A variety over $\Qbar$ remains irreducible over $\zk$, with the same dimension and degree. We apply (F1)--(F3) over $\zk$ with this $\lambda$. Polynomials in the coordinates $y_i:=\lambda_i(x)$, $y_{\le j}:=(y_1,\dots,y_j)$, are taken with coefficients in $\zk$. Since $\Gamma'(0)$ is a nonzero vector of $K_0^{n+1}$, we have $\lambda_1(\Gamma'(0))\ne 0$. Hence
+\begin{equation}\label{p3:eq:3.1}
+\ord\bigl(\lambda_1(\Gamma(z))-\lambda_1(p_0)\bigr)=1,\qquad \lambda_1(b)\ne\lambda_1(p_0)\ \text{ for every } b\in\Qbar^{n+1},\ b\ne p_0.
+\end{equation}
+By (Ind) the functions $\lambda_1(\Gamma),\dots,\lambda_{n+1}(\Gamma)$ are algebraically independent over $\C$.
+
+\emph{Order functions of closed sets.} For a closed set $S\ne\mathbb A^{n+1}$ put
+\[
+\theta(S):=\min\{\ord H(\Gamma):0\ne H\in I(S)\},\qquad c(S):=\sup\{\zclos(\alpha):\alpha\in S(\zK)\cap\OO^{n+1}\}.
+\]
+We call $\zclos(\alpha)$ the closeness of $\alpha$ and $c(S)$ the closeness of $S$. The minimum $\theta(S)$ is finite by (Ind). Let $0\ne G\in I(S)$ and $\alpha\in S(\zK)\cap\OO^{n+1}$. Then $G(\Gamma)-G(\alpha)$ lies in the ideal of $\OO$ generated by the $\Gamma_i-\alpha_i$, so $\ord G(\Gamma)=\ord(G(\Gamma)-G(\alpha))\ge\zclos(\alpha)$. Hence $c(S)\le\theta(S)<\infty$, and $\ord G(\Gamma)\ge c(S)$ for every $G\in I(S)$. If $S\subset S'$, then $c(S)\le c(S')$. For a point $b\in\Qbar^{n+1}$ we have $c(\{b\})\le\ord(b_1-z)\le 1$.
+
+\subsection{Contact of a variety with \texorpdfstring{$\Gamma$}{Gamma}}\label{p3:sec:3.3}
+
+Let $X$ be a variety of dimension $j$, $0\le j\le n$, and put $N=\deg X$. Let $g_X\in\zk[y_1,\dots,y_{j+1}]$ be the minimal polynomial of $\lambda_{j+1}|_X$ over $\zk[y_{\le j}]$. By (F1) it is irreducible and monic of degree $N$ in $y_{j+1}$, since $\zk[X]$ is integral over the normal ring $\zk[y_{\le j}]$. Define the \emph{contact}
+\[
+I(X):=\ord g_X\bigl(\lambda_1(\Gamma),\dots,\lambda_{j+1}(\Gamma)\bigr).
+\]
+It is finite because $j+1\le n+1$. For a point $b$ we have $g=y_1-\lambda_1(b)$, so by \eqref{p3:eq:3.1}
+\begin{equation}\label{p3:eq:3.2}
+I(\{p_0\})=1,\qquad I(\{b\})=0\ \text{ for } b\ne p_0.
+\end{equation}
+For a hypersurface $X=Z(P)$ with $P$ irreducible we have $j+1=n+1$. Then $g_X$ is $P$ written in the coordinates $y$, up to a constant, $I(X)=\ord P(\Gamma)$ and $\deg X=\deg P$.
+
+\emph{The fiber.} Let $j\ge 1$ and $y^*:=(\lambda_1(\Gamma),\dots,\lambda_j(\Gamma))\in\C[[z]]^j$. More generally, let $y^*$ be any point of $\OO^j$ whose coordinates are algebraically independent over $\zk$. The discriminant of $g_X$ in $y_{j+1}$ is a nonzero polynomial in $y_{\le j}$, so it does not vanish at $y^*$. Hence $g_X(y^*,T)$ has $N$ distinct roots $\eta_1,\dots,\eta_N\in\zK$. They lie in $\OO$ because $g_X$ is monic. Since $\lambda_{j+1}$ is primitive, there is $0\ne\Delta\in\zk[y_{\le j}]$ with $\zk[X][1/\Delta]=\zk[y_{\le j}][1/\Delta][T]/(g_X)$, and $\Delta(y^*)\ne 0$. So the $\zK$-points of $X$ lying over $y^*$ are exactly $N$ points $\alpha_1,\dots,\alpha_N$ with $\lambda_{j+1}(\alpha_i)=\eta_i$. Their coordinates lie in $\OO$, since each coordinate function is integral over $\zk[y_{\le j}]$. For $y^*=(\lambda_1(\Gamma),\dots,\lambda_j(\Gamma))$ this set of points is denoted $\zFib(X)$.
+
+Let $F$ be a polynomial function on $X$ and $\chi_F(y_{\le j};T)\in\zk[y_{\le j}][T]$ its characteristic polynomial over $\zk(y_{\le j})$. Then $\chi_F(y^*;T)=\prod_i(T-F(\alpha_i))$. To see this, write $\Delta F=h(y_{\le j},\lambda_{j+1})$ on $X$ with $h\in\zk[y_{\le j}][T]$, after enlarging $\Delta$. Then $\Delta^N\chi_F(y_{\le j};T)$ is the product of $\Delta T-h(y_{\le j},\eta)$ over the roots $\eta$ of $g_X$. This is an identity in $\zk[y_{\le j}][T]$. Specialize $y_{\le j}\mapsto y^*$ and divide by $\Delta(y^*)^N$.
+
+\begin{lemma}\label{p3:lem:3.2}
+\begin{enumerate}
+\item[(a)] $I(X)=\sum_{\alpha\in\zFib(X)}\zclos(\alpha)$, and every $\zclos(\alpha)$ is finite.
+\item[(b)] $\theta(X)\ge\max_{\alpha\in\zFib(X)}\zclos(\alpha)$.
+\item[(c)] For $H\in\Qbar[x]$ and $\alpha\in\OO^{n+1}$, $\ord H(\alpha)\ge\min(\ord H(\Gamma),\zclos(\alpha))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(c) The difference $H(\alpha)-H(\Gamma)$ lies in the ideal of $\OO$ generated by the $\alpha_i-\Gamma_i$.
+
+(b) This was shown in Section~\ref{p3:sec:3.2}, since $\zFib(X)\subset X(\zK)\cap\OO^{n+1}$.
+
+(a) We have $g_X(y^*,\lambda_{j+1}(\Gamma))=\prod_i(\lambda_{j+1}(\Gamma)-\eta_i)=\prod_i\lambda_{j+1}(\Gamma-\alpha_i)$. The vector $\Gamma-\alpha_i\in\OO^{n+1}$ is nonzero, because $\Gamma$ is not a point of $X$ by (Ind). Let $c_i:=\zclos(\alpha_i)$, and let $v_i\in\C^{n+1}$, $v_i\ne0$, be the coefficient vector of $\Gamma-\alpha_i$ at $z^{c_i}$. The points $\alpha_i$ are determined by $X$ and $\lambda_1,\dots,\lambda_j$, and $\Gamma$ has coefficients in $K_0$. So the coordinates of $v_i$ are algebraic over $\Q(\text{entries of }\lambda_1,\dots,\lambda_j)$. The entries of $\lambda_{j+1}$ are algebraically independent over that field. Hence $\lambda_{j+1}(v_i)\ne 0$ and $\ord\lambda_{j+1}(\Gamma-\alpha_i)=c_i$.
+\end{proof}
+
+\subsection{Cutting by a hypersurface}\label{p3:sec:3.4}
+
+The induction of Section~\ref{p3:sec:3.7} cuts a variety by a hypersurface and compares the contact of the pieces with the contact of the variety. The comparison goes through the norm of $H$ from $\zk(X)$ to $\zk(y_{\le j})$.
+
+\begin{lemma}[norm]\label{p3:lem:3.3}
+Let $X$ be a variety of dimension $j\ge1$, $N=\deg X$, $H\in\Qbar[x]\setminus I(X)$, and $N_H:=\zNorm_{\zk(X)/\zk(y_{\le j})}(H|_X)$. Then:
+\begin{enumerate}
+\item[(a)] $N_H\in\zk[y_{\le j}]$, $N_H\ne0$, and $\deg N_H\le N\deg H$.
+\item[(b)] $N_H(y^*)=\prod_{\alpha\in\zFib(X)}H(\alpha)$.
+\item[(c)] The zero set of $N_H$ in $\mathbb A^j$ is the image of $X\cap Z(H)$ under $y_{\le j}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $H|_X$ is a nonzero element of $\zk[X]$, integral over the normal ring $\zk[y_{\le j}]$. So the coefficients of its characteristic polynomial lie in $\zk[y_{\le j}]$, and $N_H\ne0$. For the degree we work over $\C$. The closure of $X$ has no point at infinity on $y_{\le j}=0$. Hence there is a constant $c$ with $|x|\le c(1+|y_{\le j}(x)|)$ for all $x\in X(\C)$. Otherwise a sequence $x_m\in X$ with $|x_m|/(1+|y_{\le j}(x_m)|)\to\infty$ would give a limit point at infinity with $y_{\le j}=0$. For $y$ in the dense set where the fiber has $N$ points $x^{(1)},\dots,x^{(N)}$ we have $N_H(y)=\prod_iH(x^{(i)})$, so $|N_H(y)|\le c'(1+|y|)^{N\deg H}$. A polynomial with this growth on a dense set has degree at most $N\deg H$.
+
+(b) By the last paragraph before Lemma~\ref{p3:lem:3.2}, with $F=H$ and $T=0$, we have $\chi_H(y^*;0)=(-1)^N\prod_{\alpha\in\zFib(X)}H(\alpha)$. The norm is $N_H=(-1)^N\chi_H(y_{\le j};0)$, the sign $(-1)^N$ coming from the constant term of the characteristic polynomial. This gives (b).
+
+(c) By the Cayley--Hamilton theorem $N_H\in H\cdot\zk[X]$, so $N_H$ vanishes on the image of $X\cap Z(H)$. Conversely, let $y^0\in\C^j$ be such that $H\ne0$ at every point of $X$ over $y^0$. The fiber over $y^0$ is finite. By the bound $|x|\le c(1+|y|)$, the points of $X$ over a neighborhood of $y^0$ stay in a compact set and accumulate only on the fiber over $y^0$. So $|H|\ge\varepsilon$ on all fibers over a neighborhood of $y^0$, and $|N_H|\ge\varepsilon^N$ on a dense subset of it. Hence $N_H(y^0)\ne0$.
+\end{proof}
+
+\begin{lemma}[cut]\label{p3:lem:K}
+Let $X$ be a variety of dimension $j\ge1$, $H\in\Qbar[x]\setminus I(X)$, and $q:=\ord H(\Gamma)$. Let $X_1,\dots,X_m$ be the irreducible components of $X\cap Z(H)$. They have dimension $j-1$ and are varieties over $\Qbar$. There are integers $\mu_i\ge1$ with
+\begin{align}
+&\textstyle\sum_i\mu_i\deg X_i\le\deg X\cdot\deg H, \tag{K1}\\
+&\textstyle\sum_i\mu_iI(X_i)\ge\sum_{\alpha\in\zFib(X)}\min(q,\zclos(\alpha)). \tag{K2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{p3:lem:3.3}(c) and (F2), the zero set of $N_H$ is the union of the irreducible hypersurfaces $y_{\le j}(X_i)\subset\mathbb A^j$. The polynomial $g_{X_i}\in\zk[y_1,\dots,y_j]$ is irreducible and vanishes on $y_{\le j}(X_i)$, so it is the equation of that hypersurface. Its degree is $\deg X_i$. Indeed, it is monic of that degree in $y_j$, and of total degree at most $\deg X_i$ by the growth argument of Lemma~\ref{p3:lem:3.3}(a) applied to $X_i$ and $H=\lambda_j$.
+
+Distinct components have distinct images. Fix $i\ne i'$. We show that the set of $\lambda'\in GL_{n+1}$ for which $y'_{\le j}(X_i)\ne y'_{\le j}(X_{i'})$ contains a nonempty open set defined over $\Qbar$, so that it contains $\lambda$. Choose $a\in X_i\setminus X_{i'}$ with coordinates in $\Qbar$. The pairs $(\lambda',x)$ with $x\in X_{i'}$ and $\lambda'_1(x-a)=\dots=\lambda'_j(x-a)=0$ form a set of dimension $\dim GL_{n+1}-j+(j-1)$. So its projection to $GL_{n+1}$ is not dense. For $\lambda'$ outside the closure of this projection, $y'_{\le j}(a)\notin y'_{\le j}(X_{i'})$. Hence
+\[
+N_H=c\prod_ig_{X_i}^{\mu_i},\qquad c\in\zk^\times,\ \mu_i\ge1.
+\]
+Comparing degrees with Lemma~\ref{p3:lem:3.3}(a) gives (K1). Evaluate at $y^*=(\lambda_1(\Gamma),\dots,\lambda_j(\Gamma))$ and use Lemma~\ref{p3:lem:3.3}(b), the definition of $I(X_i)$ and Lemma~\ref{p3:lem:3.2}(c):
+\[
+\sum_i\mu_iI(X_i)=\ord N_H(y^*)=\sum_\alpha\ord H(\alpha)\ge\sum_\alpha\min(q,\zclos(\alpha)).
+\]
+If $X\cap Z(H)$ is empty, then $N_H$ is a constant and both sides are $0$. For $j=1$ the $X_i$ are points and $g_{X_i}=y_1-\lambda_1(X_i)$.
+\end{proof}
+
+\begin{lemma}[components of a zero set]\label{p3:lem:3.4}
+Let $\mathfrak L$ be a set of polynomials of degree at most $E$ and $V:=Z(\mathfrak L)$. The degrees of the irreducible components of $V$ of codimension $c$ have sum at most $E^c$.
+\end{lemma}
+
+\begin{proof}
+We build a tree of varieties. The root is $\mathbb A^{n+1}$, of degree $1$. For the root, (K1) is the statement that the irreducible factors of $H$ have degree sum at most $\deg H$. A node $Z\subset V$ is a leaf. For any other node $Z$ choose $H\in\mathfrak L$ not vanishing on $Z$. The children of $Z$ are the components of $Z\cap Z(H)$. A node at depth $c$ has codimension $c$ by (F2), and by (K1) the degrees at depth $c$ have sum at most $E^c$. Let $C$ be a component of $V$. Follow a chain of nodes containing $C$ from the root. This is possible: if a node $Z$ that is not a leaf contains $C$, then $C\subset Z\cap Z(H)$, so some child contains $C$. The chain ends at a leaf $Z\supset C$. Since $Z\subset V$ is irreducible, $Z=C$, and $Z$ lies at depth $\operatorname{codim}C$. Distinct components give distinct leaves.
+\end{proof}
+
+\subsection{Generic close points}\label{p3:sec:3.5}
+
+The transfer step of Section~\ref{p3:sec:3.7} needs a point of a variety that is close to $\Gamma$ and generic over $\Qbar$. The next lemma produces one without losing closeness.
+
+\begin{lemma}[generic close points]\label{p3:lem:3.5}
+Let $C$ be a variety of dimension $s\ge1$ and $\alpha_0\in C(\zK)\cap\OO^{n+1}$. There is $\alpha\in C(\zK)\cap\OO^{n+1}$ with $\zclos(\alpha)\ge\zclos(\alpha_0)$ and $\operatorname{trdeg}_{\Qbar}\Qbar(\alpha)=s$. That is, $\alpha$ is a $\Qbar$-generic point of $C$.
+\end{lemma}
+
+\begin{proof}
+Let $N_C:=\deg C$ and let $y_{\le s}=(\lambda_1,\dots,\lambda_s)\colon C\to\mathbb A^s$ be the finite projection of (F1), of degree $N_C$. Put $u_0:=y_{\le s}(\alpha_0)\in\OO^s$ and $c_0:=\zclos(\alpha_0)$. The number $c_0$ is finite because $\Gamma\notin C(\zK)$. Put $M:=N_Cc_0$. The coefficients of the Puiseux series $u_{0,i}$ and the entries of $\lambda$ generate a countable field. Let $k_1$ be its algebraic closure in $\C$, and choose $\eta_1,\dots,\eta_s\in\C$ algebraically independent over $k_1$. Put $u:=u_0+z^M\eta\in\OO^s$.
+
+The $\eta_i$ are algebraically independent over $\zF_{N'}:=k_1((z^{1/N'}))$ for every $N'$. Indeed, a relation $\sum c_\nu(z)\eta^\nu=0$ gives relations with coefficients in $k_1$ at each power of $z$. Since $\zF_{N'}(u)=\zF_{N'}(\eta)$, the coordinates $u_1,\dots,u_s$ are algebraically independent over $\zk$. By the paragraph on the fiber in Section~\ref{p3:sec:3.3}, the points of $C(\zK)$ over $u$ are $N_C$ distinct points $\alpha'_1,\dots,\alpha'_{N_C}\in\OO^{n+1}$. For every linear form $\lambda'$ with rational coefficients, the characteristic polynomial $\chi_{\lambda'}(y_{\le s};T)\in\zk[y_{\le s}][T]$ of $\lambda'|_C$ satisfies $\chi_{\lambda'}(u;T)=\prod_i(T-\lambda'(\alpha'_i))$. By the Cayley--Hamilton theorem $\chi_{\lambda'}(u_0;\lambda'(\alpha_0))=0$. Hence
+\[
+\prod_i\bigl(\lambda'(\alpha_0)-\lambda'(\alpha'_i)\bigr)=\chi_{\lambda'}(u;\lambda'(\alpha_0))-\chi_{\lambda'}(u_0;\lambda'(\alpha_0))
+\]
+has order at least $M$. So some index $i=i(\lambda')$ has $\ord\lambda'(\alpha_0-\alpha'_i)\ge M/N_C=c_0$.
+
+Take $nN_C+1$ rational linear forms, any $n+1$ of them linearly independent. Some index $i$ is chosen by $n+1$ of them. Inverting a rational matrix, we get $\ord(\alpha_0-\alpha'_i)\ge c_0$ in every coordinate. So $\zclos(\alpha'_i)\ge c_0$. Moreover $\operatorname{trdeg}_{\Qbar}\Qbar(\alpha'_i)\ge\operatorname{trdeg}_{\zk}\zk(\alpha'_i)\ge\operatorname{trdeg}_{\zk}\zk(u)=s$, because $u=y_{\le s}(\alpha'_i)$ has coordinates in $\zk(\alpha'_i)$. The transcendence degree is at most $s$ because $\alpha'_i\in C(\zK)$.
+\end{proof}
+
+\subsection{The two projections of \texorpdfstring{$\zGbar$}{the closure of the germ}}\label{p3:sec:3.6}
+
+The correspondence enters the proof only through the variety $\zGbar\subset\mathbb A^{2n+1}$ of Lemma~\ref{p1:lem:1.2}, with coordinates $(z,W,Y)$. It has two projections to $\mathbb A^{n+1}$. One sends the germ $\gamma$ to $\Gamma$, the other sends it to $\Gamma\circ p$. Let $\zGbar^\circ:=\zGbar\setminus\{B(z)=0\}$. It is a nonempty open subset of $\zGbar$, and $\zGbar^\circ=\zGbar$ when $p$ is a polynomial. Put
+\[
+a:=(z,W)\colon\zGbar\to\mathbb A^{n+1},\quad a(\gamma)=\Gamma;\qquad b:=(p(z),Y)\colon\zGbar^\circ\to\mathbb A^{n+1},\quad b(\gamma)=\Gamma\circ p.
+\]
+Both maps are dominant by Lemma~\ref{p1:lem:1.2}, hence generically finite. Let $\zF:=\Qbar(\zGbar)$, let $\xi=(\xi_z,\xi_1,\dots,\xi_n)$ be the coordinates of the target of $b$, and put $D_b:=[\zF:b^*\Qbar(\xi)]$.
+
+\begin{lemma}[integral multiples and the characteristic polynomial]\label{p3:lem:3.6}
+There are $c\in\Qbar[\xi]\setminus\{0\}$ and an integer $\kappa_1\ge1$ with the following property. For every $H\in\Qbar[x]$ of degree at most $E$ the function
+\[
+F_H:=c(p(z),Y)^E\cdot H(z,W)\quad\text{on }\zGbar^\circ
+\]
+is integral over $b^*\Qbar[\xi]$, and $H\mapsto F_H$ is linear. The characteristic polynomial of $F_H\in\zF$ over $b^*\Qbar(\xi)$ is $V^{D_b}+\sum_{l\ge1}(-1)^l(G_l\circ b)V^{D_b-l}$ with $G_l\in\Qbar[\xi]$ and $\deg G_l\le\kappa_1El\le t'E$, where $t':=2\kappa_1D_b$ is a safe over-bound. Finally
+\begin{equation}\label{p3:eq:3.3}
+\sum_{l=0}^{D_b}(-1)^lG_l(b(y))\,F_H(y)^{D_b-l}=0
+\end{equation}
+at every point $y$ of $\zGbar^\circ$, with coordinates in any field.
+\end{lemma}
+
+\begin{proof}
+On $\zGbar^\circ$ we have $A(z)-\xi_zB(z)=0$ with $\xi_z=p(z)$. As a polynomial in $z$ over $\Qbar[\xi_z]$ it has degree $d$ and leading coefficient $c_z(\xi_z):=a_d-\xi_zb_d\ne0$. Here $a_d,b_d$ are the coefficients of $z^d$ in $A,B$, and they are not both zero. So $(c_z\circ b)\,z$ is integral over $b^*\Qbar[\xi]$. Each $W_i\in\zF$ is algebraic over $b^*\Qbar(\xi)$, so there is $c_i\in\Qbar[\xi]\setminus\{0\}$ with $(c_i\circ b)W_i$ integral over $b^*\Qbar[\xi]$. Put $c:=c_z\prod_ic_i$. Then $F_H$ is a polynomial with coefficients in $\Qbar$ in $(c\circ b)z$, $c\circ b$ and the $(c\circ b)W_i$, so it is integral. The coefficients of its characteristic polynomial lie in $b^*\Qbar(\xi)$ and are integral over the normal ring $b^*\Qbar[\xi]$. Hence $G_l\in\Qbar[\xi]$. The identity \eqref{p3:eq:3.3} is the Cayley--Hamilton identity in $\zF$. Both sides are regular functions on $\zGbar^\circ$, so it holds at every point.
+
+For the degree, the root bound for monic equations over $\Qbar[\xi]$ gives $C$ and an integer $\kappa_1$ with $|(c\circ b)z|,|c\circ b|,|(c\circ b)W_i|\le C(1+|b(y)|)^{\kappa_1}$ for $y\in\zGbar^\circ(\C)$. Each monomial of $F_H$ is a product of $E$ such factors. So $|F_H(y)|\le C_H(1+|b(y)|)^{\kappa_1E}$, with $C_H$ depending on $H$. Over a nonempty Zariski open set of $\xi\in\C^{n+1}$ the map $b$ is finite étale of degree $D_b$. There the fiber of $b$ consists of $D_b$ points $y_1,\dots,y_{D_b}$, and $G_l(\xi)=e_l(F_H(y_1),\dots,F_H(y_{D_b}))$. So $|G_l(\xi)|\le C'(1+|\xi|)^{\kappa_1El}$ on a dense set, and $\deg G_l\le\kappa_1El\le t'E$.
+\end{proof}
+
+\begin{lemma}[the branches over $\Gamma\circ p$]\label{p3:lem:3.7}
+The coordinates of $\Gamma\circ p\in\OO^{n+1}$ are algebraically independent over $\C$ by Lemma~\textup{\ref{p1:lem:1.2}(a)}, so $\xi\mapsto\Gamma\circ p$ is an embedding $\iota\colon\Qbar(\xi)\to\zK$. It has exactly $D_b$ extensions $\varepsilon_1,\dots,\varepsilon_{D_b}\colon\zF\to\zK$ along $b^*$. One of them, $\varepsilon_1$, is the evaluation at the germ, $G\mapsto G(\gamma(z))$. Let $F\in\zF$ be integral over $b^*\Qbar[\xi]$, and let $G_l$ be the coefficients of its characteristic polynomial as above. Then $\varepsilon_\beta(F)\in\OO$ for all $\beta$, and
+\[
+G_l(\Gamma\circ p)=e_l\bigl(\varepsilon_1(F),\dots,\varepsilon_{D_b}(F)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The field $\zK$ is algebraically closed of characteristic $0$. So a finite extension of degree $D_b$ has $D_b$ embeddings over $\iota$, and the image under $\iota$ of the characteristic polynomial of $F$ is $\prod_\beta(V-\varepsilon_\beta(F))$. Evaluation at the germ is a field embedding of $\zF$, because the germ is Zariski dense in $\zGbar$ (Lemma~\ref{p1:lem:1.2}(c)). It restricts to $\iota$ on $b^*\Qbar(\xi)$ since $b(\gamma)=\Gamma\circ p$. Finally $\varepsilon_\beta(F)$ is integral over $\iota(\Qbar[\xi])\subset\OO$, and $\OO$ is integrally closed.
+\end{proof}
+
+The next lemma lifts a point close to $\Gamma\circ p$ through $b$ to a point of $\zGbar$ close to the germ. Its image under $a$ is then close to $\Gamma$, with a fixed loss of closeness. This is where the factor $k$ of the zero estimate comes from: closeness to $\Gamma$ becomes $k$ times larger closeness to $\Gamma\circ p$.
+
+\begin{lemma}[lifting through $b$, and back through $a$]\label{p3:lem:3.8}
+Put $M_W:=\ord_0\zJW(\gamma)$, $M_{\zJ}:=\ord_0\zJ(\gamma)$ and $M_c:=\ord_0c(\Gamma\circ p)$. These are finite by \textup{(C)}, Lemma~\textup{\ref{p1:lem:1.2}(c), (d)} and Lemma~\textup{\ref{p1:lem:1.2}(a)}. Let $G_0\in\Qbar[z,W,Y]$ vanish on every irreducible component of $\zZ$ other than $\zGbar$ and not on $\zGbar$ \textup{(}Lemma~\textup{\ref{p1:lem:1.2}(b))}, and put $M_G:=\ord_0G_0(\gamma)$. Let $M_{\mathrm{tot}}:=(k-1)+M_W$. Let $P=(P_z,P_1,\dots,P_n)\in\OO^{n+1}$ with
+\[
+e:=\min\bigl(\ord(P_z-p(z)),\ \min_i\ord(P_i-f_i(p(z)))\bigr)>2M_{\mathrm{tot}}+M_G+M_c+M_{\zJ}.
+\]
+Then there is $y'=(z',W',Y')\in\OO^{2n+1}$ with the following properties.
+\begin{enumerate}
+\item[(i)] $y'\in\zGbar^\circ(\zK)$, $b(y')=P$, and $\ord(y'-\gamma)\ge e-M_{\mathrm{tot}}$ in every coordinate. Hence $\zclos(a(y'))\ge e-M_{\mathrm{tot}}$.
+\item[(ii)] $c(P)\ne0$ and $\zJ(y')\ne0$.
+\item[(iii)] The coordinates of $y'$ are algebraic over $\Qbar(a(y'))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All series involved lie in a complete discrete valuation ring $\C[[z^{1/N'}]]$.
+
+\emph{First coordinate.} Put $g(x):=A(x)-P_zB(x)$. Then $g(z)=B(z)(p(z)-P_z)$ has order at least $e$. Its derivative $g'(z)=B(z)p'(z)+(p(z)-P_z)B'(z)$ has order exactly $k-1<e/2$. Hensel's lemma gives $z'$ with $g(z')=0$ and $\ord(z'-z)\ge e-(k-1)=:e_1$. Since $B(z')\equiv B(0)\ne0$ modulo positive order, $p(z')=P_z$.
+
+\emph{The $W$-coordinates.} Put $Y':=(P_1,\dots,P_n)$. The point $(z';f(z),Y')$ differs from $\gamma$ by order at least $e_1$. So $R(z';f(z),Y')$ has order at least $e_1$, and $\det(\partial R/\partial W)$ at this point has order exactly $M_W$, as $e_1>M_W$. Since $e_1>2M_W$, Hensel's lemma in $n$ variables, that is Newton's iteration started at $W=f(z)$, gives $W'$ with $R(z';W',Y')=0$ and $\ord(W'-f(z))\ge e_1-M_W=e-M_{\mathrm{tot}}$. So $y':=(z',W',Y')\in\zZ(\zK)$, $\ord(y'-\gamma)\ge e-M_{\mathrm{tot}}$, and $b(y')=(p(z'),Y')=P$.
+
+\emph{The point $y'$ lies on $\zGbar$.} We have $G_0(y')\equiv G_0(\gamma)$ modulo order $e-M_{\mathrm{tot}}>M_G$, so $G_0(y')\ne0$. The point $y'$ lies on some component of $\zZ$, and $G_0$ vanishes on all of them except $\zGbar$.
+
+(ii) We have $\ord(c(P)-c(\Gamma\circ p))\ge e>M_c$ and $\ord(\zJ(y')-\zJ(\gamma))\ge e-M_{\mathrm{tot}}>M_{\zJ}$.
+
+(iii) Put $F':=\Qbar(a(y'))$. Every $F'$-derivation $\partial$ of $F'(Y')$ satisfies $0=\partial(R_i(y'))=\sum_m(\partial R_i/\partial Y_m)(y')\,\partial Y'_m$. The matrix has determinant $\zJ(y')\ne0$. So $\partial=0$, and $Y'$ is algebraic over $F'$.
+\end{proof}
+
+\subsection{The main proposition}\label{p3:sec:3.7}
+
+The zero estimate follows from a bound for the contact $I(X)$ of every variety $X$ in terms of its degree. The bound is proved by induction on $\dim X$. If the contact were too large, the ideal of $X$ would contain every polynomial of moderate degree that is small along $\Gamma$ (a gap principle). The varieties cut out by the low-degree part of $I(X)$ would then be mapped among themselves by the substitution $z\mapsto p(z)$, with closeness to $\Gamma$ increasing by at least one at each step. This is impossible for a finite list. Put
+\begin{gather*}
+\kappa_0:=\max\bigl(k(2D_b)^{D_b},\ 2M_{\mathrm{tot}}+M_G+M_c+M_{\zJ}+3\bigr),\qquad t'=2\kappa_1D_b,\\
+A_0:=1,\quad A_{i+1}:=t'^{\,(n+1)!A_i^{n+1}+1}A_i,\quad \zA:=A_n,\\
+C_0:=1,\quad C_j:=\kappa_0\,C_{j-1}\,\zA^{(n+1)/(n-j+2)}\,((n+1)!)^{(n+1)/((n+1-j)(n-j+2))}\quad(1\le j\le n).
+\end{gather*}
+
+\begin{proposition}\label{p3:prop:3.9}
+For $0\le j\le n$ and every variety $X$ of dimension $j$,
+\[
+I(X)\le C_j(\deg X)^{(n+1)/(n+1-j)}.
+\]
+\end{proposition}
+
+\begin{proof}
+The case $j=0$ is \eqref{p3:eq:3.2}. Let $1\le j\le n$ and assume the statement in dimension $j-1$. Let $X$ have dimension $j$, put $N:=\deg X$ and $a:=a(X)$, so that $1\le a\le((n+1)!N)^{1/(n+1-j)}$ by (F3a), and put
+\[
+\zB:=\kappa_0\,C_{j-1}\,(N\zA a)^{(n+1)/(n-j+2)}.
+\]
+Since $(Na)^{(n+1)/(n-j+2)}\le((n+1)!)^{(n+1)/((n+1-j)(n-j+2))}N^{(n+1)/(n+1-j)}$, it suffices to show $I(X)\le\zB$. Suppose $I(X)>\zB$, and put $\delta:=\max_{\alpha\in\zFib(X)}\zclos(\alpha)$.
+
+\emph{Step 1 ($\delta$ is large).} By Lemma~\ref{p3:lem:3.2}(a), $\delta\ge I(X)/N>\kappa_0$. By Lemma~\ref{p3:lem:3.2}(b), $\ord H(\Gamma)\ge\delta$ for every $H\in I(X)$. Also $c(X)\ge\delta$, because $\zFib(X)\subset X(\zK)\cap\OO^{n+1}$.
+
+\emph{Step 2 (gap).} We claim: if $H\in\Qbar[x]$, $\deg H\le\zA a$ and $\ord H(\Gamma)\ge\delta/\kappa_0$, then $H\in I(X)$. Suppose not, and apply Lemma~\ref{p3:lem:K}. For every $\alpha\in\zFib(X)$ we have $\zclos(\alpha)\le\delta\le\kappa_0\ord H(\Gamma)$, so $\min(\ord H(\Gamma),\zclos(\alpha))\ge\zclos(\alpha)/\kappa_0$. By (K2) and Lemma~\ref{p3:lem:3.2}(a), $\sum_i\mu_iI(X_i)\ge I(X)/\kappa_0$. Put $\varkappa:=(n+1)/(n-j+2)\ge1$. By the induction hypothesis, the superadditivity of $x\mapsto x^\varkappa$ and (K1),
+\[
+\sum_i\mu_iI(X_i)\le C_{j-1}\sum_i\mu_i(\deg X_i)^\varkappa\le C_{j-1}\Bigl(\sum_i\mu_i\deg X_i\Bigr)^\varkappa\le C_{j-1}(N\zA a)^\varkappa=\zB/\kappa_0.
+\]
+So $I(X)\le\zB$, a contradiction.
+
+\emph{Step 3 (hulls and selection).} For $a\le E\le\zA a$ let $V_E:=Z(I(X)_{\le E})$. Then $X\subset V_E\ne\mathbb A^{n+1}$, and $V_{E'}\subset V_E$ for $E'\ge E$. Call an irreducible component $C$ of $V_E$ \emph{selected} if $c(C)\ge\delta$.
+\begin{itemize}
+\item A component containing $X$ is selected, by Step 1.
+\item A selected $C$ is not a point, since $c\le1<\delta$ for points. So $1\le\dim C\le n$. Moreover $I(C)$ has no nonzero element $G$ of degree less than $a$. Such a $G$ would have $\ord G(\Gamma)\ge c(C)\ge\delta$ and degree at most $\zA a$, so $G\in I(X)$ by Step 2, against the definition of $a$. By (F3b), $\deg C\ge a^{\operatorname{codim}C}/(n+1)!$. By Lemma~\ref{p3:lem:3.4}, the number of selected components of a given codimension is at most $(n+1)!(E/a)^{n+1}$.
+\item Let $s_E$ be the largest dimension of a selected component, and $\zL_E$ the list of selected components of dimension $s_E$. Let $E\le E'\le\zA a$ and let $C'$ be selected at $E'$. Then $C'\subset V_E$ lies in a component $C$ of $V_E$, and $c(C)\ge c(C')\ge\delta$. Hence $s_{E'}\le s_E$, and if $s_{E'}=s_E$ then $\zL_{E'}\subset\zL_E$.
+\end{itemize}
+
+\emph{Step 4 (stabilization).} Put $L_i:=(n+1)!A_i^{n+1}+1$, so that $A_{i+1}=t'^{L_i}A_i$. For $0\le i\le n-1$ consider the block of degrees $E=aA_it'^l$, $0\le l\le L_i$. All of them are at most $a\zA$. Since $1\le s_E\le n$ and $s_E$ does not increase with $E$, it cannot drop inside each of the $n$ blocks. Fix a block on which $s_E$ is constant. On it the lists $\zL_E$ are nonempty, nested and decreasing in $l$. The first has at most $(n+1)!A_i^{n+1}=L_i-1$ members. So two consecutive lists coincide. Hence there is $E$ with $a\le E$ and $t'E\le\zA a$ such that
+\[
+s_{t'E}=s_E=:s,\qquad \zL_{t'E}=\zL_E=:\zL\ne\emptyset.
+\]
+
+\emph{Step 5 (the transfer of one component).} We claim: for every $C\in\zL$ there is $\tau(C)\in\zL$ with $c(\tau(C))\ge c(C)+1$.
+
+In this step $c(P)$ denotes the value at $P$ of the polynomial $c$ of Lemma~\ref{p3:lem:3.6}, while $c(C)$, $c(Z)$ denote closeness of closed sets. Let $\zW:=I(X)_{\le E}$, a finite-dimensional $\Qbar$-vector space. For $H\in\zW$ let $F_H$ be as in Lemma~\ref{p3:lem:3.6}. Then $\varepsilon_1(F_H)=c(\Gamma\circ p)^EH(\Gamma)$ has order at least $\delta$ by Step 1.
+
+(i) \emph{Low and high branches.} For $1\le\beta\le D_b$ let $m_\beta:=\min_{H\in\zW}\ord\varepsilon_\beta(F_H)\in[0,\infty]$. It is nonnegative by Lemma~\ref{p3:lem:3.7}, and it is attained because $H\mapsto\varepsilon_\beta(F_H)$ is linear on a finite-dimensional space. We have $m_1\ge\delta$. Put $\delta_i:=\delta/(2D_b)^i$. The $D_b$ disjoint intervals $[\delta_{i+1},\delta_i)$, $0\le i<D_b$, contain at most $D_b-1$ of the numbers $m_\beta$, $\beta\ge2$. Fix $i$ such that $[\delta_{i+1},\delta_i)$ contains none of them. Let $\mathcal A_{\mathrm{hi}}:=\{\beta:m_\beta\ge\delta_i\}$, which contains $1$, and $\zKK:=|\mathcal A_{\mathrm{hi}}|$. The other branches are low, that is $m_\beta<\delta_{i+1}$. Then $\mu:=\sum_{\beta\text{ low}}m_\beta<D_b\delta_{i+1}=\delta_i/2$. For each low $\beta$ the set $\{H\in\zW:\ord\varepsilon_\beta(F_H)>m_\beta\}$ is a proper subspace, the kernel of the coefficient at $z^{m_\beta}$. Let $\zW^\circ$ be the complement of the union of these subspaces. Then $\zW^\circ$ spans $\zW$.
+
+(ii) \emph{The symmetric functions.} Fix $H\in\zW^\circ$, put $F:=F_H$, and let $G_l$ be as in Lemma~\ref{p3:lem:3.6}. Let $l>D_b-\zKK$. By Lemma~\ref{p3:lem:3.7}, every term of $e_l(\varepsilon_1(F),\dots,\varepsilon_{D_b}(F))$ contains a high factor, and all factors lie in $\OO$. So $\ord G_l(\Gamma\circ p)\ge\delta_i$, hence
+\[
+\ord G_l(\Gamma)=\ord G_l(\Gamma\circ p)/k\ge\delta/(k(2D_b)^{D_b-1})\ge\delta/\kappa_0.
+\]
+Also $\deg G_l\le t'E\le\zA a$. By Step 2, $G_l\in I(X)_{\le t'E}$ for $l>D_b-\zKK$. For $l=D_b-\zKK$ we have $\ord G_l(\Gamma\circ p)=\mu$ exactly. Indeed, the product over the low branches has order $\mu<\delta_i/2$ by the choice of $H$, and every other term has order at least $\delta_i$.
+
+(iii) \emph{A generic close point and its lift.} Let $C\in\zL=\zL_{t'E}$. It is a component of $V_{t'E}$ of dimension $s\ge1$ with $c(C)\ge\delta$. By the definition of $c$ and Lemma~\ref{p3:lem:3.5} there is a $\Qbar$-generic point $\alpha$ of $C$ in $\OO^{n+1}$ with $\zclos(\alpha)\ge c(C)-1/2$. Put $P:=\alpha\circ p$. Then $P\in C(\zK)\cap\OO^{n+1}$, because $C$ is defined over $\Qbar$ and $g\mapsto g\circ p$ is a homomorphism over $\C$. Also $\operatorname{trdeg}_{\Qbar}\Qbar(P)=s$. By (ii), $G_l(P)=0$ for $l>D_b-\zKK$, since these $G_l$ vanish on $V_{t'E}\supset C$. Finally
+\[
+e:=\min\bigl(\ord(P_z-p(z)),\ \min_i\ord(P_i-f_i(p(z)))\bigr)=k\,\zclos(\alpha)\ge2c(C)-1\ge2\delta-1>2\kappa_0-1,
+\]
+which exceeds the bound required in Lemma~\ref{p3:lem:3.8}. Let $y'$ be the point given by Lemma~\ref{p3:lem:3.8}.
+
+(iv) \emph{Vanishing at the lift.} Put $v:=F(y')=c(P)^EH(a(y'))$. The function $F$ is a polynomial over $\Qbar$ in $(z,1/B(z),W,Y)$. The points $y'$ and $\gamma$ lie in $\OO^{2n+1}$, and $B(z')$, $B(z)$ are units of $\OO$. So $\ord v\ge\min(\ord F(\gamma),\ord(y'-\gamma))\ge\min(\delta,e-M_{\mathrm{tot}})\ge\delta$. By \eqref{p3:eq:3.3} at $y'$, with $b(y')=P$ and $G_l(P)=0$ for $l>D_b-\zKK$,
+\[
+v^{\zKK}R_*(v)=0,\qquad R_*(V):=\sum_{l=0}^{D_b-\zKK}(-1)^lG_l(P)\,V^{D_b-\zKK-l}.
+\]
+We have $G_l(P)\in\OO$ and $\ord(G_l(P)-G_l(\Gamma\circ p))\ge e>\mu$. So the constant term of $R_*$ has order exactly $\mu<\delta\le\ord v$, while every other term of $R_*(v)$ has order at least $\ord v$. Hence $R_*(v)\ne0$ and $v=0$. If $\zKK=D_b$, then $R_*=1$. This holds for every $H\in\zW^\circ$ with the same $y'$. Since $F_H(y')$ is linear in $H$ and $\zW^\circ$ spans $\zW$, we get $F_H(y')=0$ for all $H\in\zW$. As $c(P)\ne0$, $H(a(y'))=0$ for every $H\in I(X)_{\le E}$, that is $a(y')\in V_E(\zK)$.
+
+(v) \emph{The image component.} By Lemma~\ref{p3:lem:3.8}(iii), $\operatorname{trdeg}_{\Qbar}\Qbar(a(y'))=\operatorname{trdeg}_{\Qbar}\Qbar(y')\ge\operatorname{trdeg}_{\Qbar}\Qbar(P)=s$. Let $Z$ be the smallest closed set over $\Qbar$ with $a(y')\in Z(\zK)$. It is a variety of dimension at least $s$, and $Z\subset V_E$. Moreover
+\[
+c(Z)\ge\zclos(a(y'))\ge e-M_{\mathrm{tot}}\ge2c(C)-1-M_{\mathrm{tot}}\ge c(C)+1\ge\delta,
+\]
+as $c(C)\ge\delta>M_{\mathrm{tot}}+2$. The variety $Z$ lies in a component $\hat C$ of $V_E$ with $c(\hat C)\ge c(Z)\ge\delta$. So $\hat C$ is selected, and $\dim\hat C\le s$. Hence $\hat C=Z$, $\dim Z=s$ and $Z\in\zL_E=\zL$. Put $\tau(C):=Z$.
+
+\emph{Step 6 (contradiction).} Iterating Step 5 gives $c(\tau^m(C))\ge c(C)+m$ for all $m$. But $\zL$ is finite and $c$ is finite on each member. So $I(X)\le\zB$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{p3:thm:3.1}, and remarks}\label{p3:sec:3.8}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{p3:thm:3.1}}]
+Let $0\ne P\in\Qbar[x]$ have total degree at most $\ell$. This suffices by the reduction to $\Qbar$ in Section~\ref{p3:sec:3.2}. Factor $P=c\prod_iP_i^{e_i}$ with $P_i$ irreducible. By Section~\ref{p3:sec:3.3} and Proposition~\ref{p3:prop:3.9} with $j=n$,
+\[
+\ord P(\Gamma)=\sum_ie_iI(Z(P_i))\le C_n\sum_ie_i(\deg P_i)^{n+1}\le C_n\ell^{n+1}.
+\]
+So $C_Z:=C_n$. Since $A_{i+1}=t'^{\,(n+1)!A_i^{n+1}+1}A_i$, the number $\zA=A_n$ is a tower of exponentials of height $n$ in $t'$, and $C_n=\kappa_0^{\,n}\,\zA^{\,\epsilon_{n+1}}\,((n+1)!)^{\epsilon_{n+1}'}$ for exponents $\epsilon_{n+1},\epsilon_{n+1}'$ depending only on $n$. This is the size referred to in Section~\ref{p3:sec:3.1}. The invariants $\kappa_0$ and $t'$ are not computed here. If $P$ has degree at most $D$ in each variable, then $\ell\le(n+1)D$ and $\ord P(\Gamma)\le(n+1)^{n+1}C_nD^{n+1}$.
+\end{proof}
+
+\emph{Where each hypothesis enters.} The independence (Ind) gives the finiteness of all orders, the fact that $\Gamma\notin X(\zK)$, the relation \eqref{p3:eq:3.1}, and the dominance of $a$ and $b$. The correspondence enters through Lemmas~\ref{p3:lem:3.6}--\ref{p3:lem:3.8} only. The factor $k$ acts once, in $e=k\,\zclos(\alpha)$ in Step 5(iii). The degree $d$ of $p$ enters only through $D_b$, hence only through the constants. Nothing is assumed about the other $D_b-1$ branches over $\Gamma\circ p$. They include the far preimages under $p$ and the other sheets of $\zGbar$ over $(z,Y)$. The dichotomy of Step 5(i) absorbs them. For a rational map $p$ the only changes against the polynomial case are the factor $c_z$ in Lemma~\ref{p3:lem:3.6} and the form of Hensel's lemma for the first coordinate in Lemma~\ref{p3:lem:3.8}.
+
+\emph{Special shapes.} Let $p=z^d$ and let $f(z)=\varphi(z;f(z^d))$ be a polynomial transport with $\varphi$ of degree at most $t$. Then $\zGbar$ is the graph of $\varphi$ over $(z,Y)$, $a=\varphi$ on that graph, $b=(z^d,Y)$ is finite of degree $D_b=d$, and $c=1$. For this shape the same statement has a shorter proof. It uses the group $z\mapsto\zeta z$ of the fibers of $z\mapsto z^d$, through the splitting $H\circ\varphi=\sum_{i<d}x_1^iH_i(x_1^d,x_2,\dots)$, and gives $\kappa_0=2d$ and $t'=t$. The result and the form of the constant are the same, and the general proof above covers this case.
