@@ -70,8 +70,13 @@ fibers have degrees multiplying to `t`, at least `r` of the `n` values are algeb
 interface theorem proved by a Jensen formula on analytic cycles, a zero estimate with exponent `n + 1` deduced from
 algebraic independence alone, and a Siegel exponent `a = (1 + (n+1)ρ)/(1 + ρ)` computed from conformal and
 arithmetic radii. A criterion for the algebraic independence of solutions of nonlinear Mahler equations supplies
-the hypothesis for jets, Hénon-type towers and Möbius fibers. For linear systems the published theorems of Zorin and
-others are stronger, and the paper does not solve Mahler's third problem.
+the hypothesis for jets, Hénon-type towers and Möbius fibers. Above the threshold, for `G(z) = z + G(z^d)^t`, the
+integers `b` at which `G(1/b)` has an algebraic approximation of bounded degree and small height are sparse: the sum
+of `log b` over them is at most `K·T^η` with `η < 1`. This gives a transcendence measure uniform in `b` for
+`d > t^√2`, and a lower bound for the height of algebraic values above it. Over `z^d` the constant of the zero
+estimate is made explicit; for `G` the constant `dt` is the least one valid for every degree, and it is attained in
+degree 1. For linear systems the published theorems of Zorin and others are stronger, and the paper does not solve
+Mahler's third problem.
 
 ### 23. Hankel pivots and Padé heights
 

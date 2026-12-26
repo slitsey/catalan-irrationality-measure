@@ -1,0 +1,301 @@
+\section{Algebraic values above the threshold}\label{sec:heights}
+
+This section proves Theorem~\ref{intro:thm:heights} and its consequences for the values $G(1/b)$ of
+\[
+G(z)=z+G(z^d)^t,\qquad G(0)=0,
+\]
+at the reciprocals of integers $b\ge2$. Theorem~\ref{intro:thm:scalar} gives the transcendence of $G(1/b)$ when $2\rho^2<1$, where $\rho=\log_dt$. In the proof of the Main Theorem the analytic gain of an auxiliary polynomial at level $j$ is compared with the degree $t^j$ of the level field. Above the threshold the gain no longer pays for this degree at a single base. The idea of this section is to let one auxiliary polynomial serve many bases at once. This is the strategy of Masser and of Boxall, Jones and Schmidt for counting algebraic values \cite{Masser11,BoxallJones15,BJS22}, carried out along the tower of the functional equation. A block of its coefficients is a polynomial $Q(z)$ that must vanish at $z=b^{-d^n}$ for every base $b$ at which $G(1/b)$ has a good algebraic approximation. The factors $b^{d^n}z-1$ of $Q$ are then paid for together, by the Mahler measure of $Q$. The argument uses the two ingredients of the proof of Theorem~\ref{intro:thm:scalar}. The first is a Siegel lemma driven by the growth of $G$, which produces the exponent $a(\rhog)$ of Theorem~\ref{p12:thm:A} with $n=1$ and $\rhog=\rho$. The second is a zero estimate, here in the sharper form of Theorem~\ref{p3:thm:one}(b). The threshold $2\rho^2=1$ reappears as the sign of the exponent $\eta_1$ in Theorem~\ref{intro:thm:heights}.
+
+\subsection{Notation}\label{h:sec:notation}
+
+Throughout the section $d,t\ge2$ are integers, $G\in\Z[[z]]$ is the series above, and
+\[
+\rho:=\log_dt,\qquad\theta_g:=\frac{\rho}{1+\rho},\qquad a:=1+\theta_g=\frac{1+2\rho}{1+\rho}.
+\]
+These are the growth exponent $\rhog=\rho$ of $G$ (Example~\ref{p12:ex:A}), the number $\theta_g$ of Proposition~\ref{p12:prop:A.3}, and the Siegel exponent $a(\rhog)$ of Theorem~\ref{p12:thm:A} for $n=1$. Note that $t=d^\rho$, $t^n=(dt)^{n\theta_g}$ and $d^n=(dt)^{n(1-\theta_g)}$. Logarithms in this section are natural logarithms. For an integer $b\ge2$ put
+\[
+L:=\log b,\qquad x_i:=b^{-d^i},\qquad y_i:=G(x_i)\qquad(i\ge0).
+\]
+The functional equation at $x_i$ reads $y_i=x_i+y_{i+1}^t$.
+
+For an algebraic number $\beta$ in a number field $F$ we use the normalization of Section~\ref{p1:sec:1.1} and write $h(\beta)=h_\infty(\beta)+h_f(\beta)$, with
+\[
+h_\infty(\beta):=\frac1{[F:\Q]}\sum_\sigma\log^+|\sigma\beta|,\qquad h_f(\beta):=\frac1{[F:\Q]}\sum_v\log^+\nrm{\beta}_v,
+\]
+the sums running over the embeddings $\sigma$ of $F$ and over its finite places $v$. Both parts are independent of $F$ and invariant under conjugation. For $\beta\in\Q$ with $\beta=u/v$ in lowest terms we have $h_f(\beta)\le\log|v|$, with equality when $|u|\le|v|$. In particular $h_f(x_i)=d^iL$.
+
+Two constants are fixed for the whole section:
+\[
+c_0:=128(dt+2),\qquad A:=6c_0.
+\]
+
+\subsection{Growth and spanning}\label{h:sec:span}
+
+The first lemma is the explicit form of Proposition~\ref{p12:prop:A.2} for $G$, with a bound for the coefficients of the powers of $G$.
+
+\begin{lemma}\label{h:lem:growth}
+\begin{enumerate}
+\item[(a)] $x\le G(x)\le2x$ for $0\le x\le1/2$. In particular $G(1/2)\le1$, and $y_i\le\frac32x_i$ for all $i$.
+\item[(b)] $G$ converges on the unit disc, and $\log\max(1,G(e^{-s}))\le t\,s^{-\rho}$ for all $s>0$.
+\item[(c)] For all integers $u,v\ge0$,
+\[
+0\le[z^u]G^v\le\exp\bigl((1+t)\,u^{\theta_g}v^{1-\theta_g}\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $G_0:=0$ and $G_{k+1}:=z+G_k(z^d)^t$. The coefficients of the $G_k$ are nonnegative integers and increase to those of $G$.
+
+(a) Suppose $G_k(x)\le2x$ on $[0,1/2]$. For $0\le x\le1/2$ we have $2x^d\le1/2$ and $4x^3\le1/2$, so
+\[
+G_{k+1}(x)\le x+(2x^d)^t\le x+(2x^d)^2\le x+4x^4\le2x.
+\]
+Letting $k\to\infty$ gives $G(x)\le2x$, and $G(x)\ge x$ is clear. Then $y_i=x_i+y_{i+1}^t\le x_i+(2x_i^d)^2\le x_i+4x_i^4\le\frac32x_i$.
+
+(b) Put $l_k(s):=\log\max(1,G_k(e^{-s}))$. Since $G_{k+1}(e^{-s})\le1+\max(1,G_k(e^{-ds}))^t$, we get $l_{k+1}(s)\le t\,l_k(ds)+\log2$. By (a), $l_k(s)=0$ for $s\ge\log2$. For $s<\log2$ let $j\ge1$ be least with $d^js\ge\log2$. Iterating $j$ times gives $l_k(s)\le(1+t+\dots+t^{j-1})\log2\le t^j\log2$. Since $d^{j-1}s<\log2$, we have $t^{j-1}=(d^{j-1})^\rho<(\log2/s)^\rho$. So $l_k(s)\le t(\log2)^{1+\rho}s^{-\rho}\le ts^{-\rho}$, uniformly in $k$. Letting $k\to\infty$ gives the bound and the convergence.
+
+(c) The coefficients of $G^v$ are nonnegative. So $[z^u]G^v\le e^{us}G(e^{-s})^v\le\exp(us+vts^{-\rho})$ for every $s>0$, by (b). For $u\ge v\ge1$ take $s=(v/u)^{1/(1+\rho)}$. Then $us=u^{\theta_g}v^{1-\theta_g}$ and $vs^{-\rho}=u^{\theta_g}v^{1-\theta_g}$. For $u<v$ the coefficient is $0$, since $\ord G=1$. For $v=0$ the bound is clear.
+\end{proof}
+
+The auxiliary polynomials below need a large set of monomials $z^iY^k$ whose values $z^iG^k$ are independent modulo a power of $z$. The zero estimate provides it. Theorem~\ref{p3:thm:one}(b) bounds the order of a polynomial of small degree, and orders add under multiplication. So polynomials of every order can be built from a few of small degree.
+
+\begin{lemma}\label{h:lem:span}
+Let $\alpha\ge\beta\ge4dt+8$ be integers, and let $V(\alpha,\beta)$ be the $\Q$-span of the series $z^iG^k$ with $0\le i\le\alpha$ and $0\le k\le\beta$. Every integer $j$ with $0\le j\le\alpha\beta/c_0$ is the order of a nonzero element of $V(\alpha,\beta)$. Hence, for every $\mu\le\alpha\beta/c_0+1$, there is a set of $\mu$ monomials $z^iY^k$ with $i\le\alpha$ and $k\le\beta$ whose values $z^iG^k$ form a basis of $\Q[[z]]/(z^\mu)$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda:=\alpha/\beta\ge1$, $C_3:=4\sqrt{2dt+4}$ and $\eta':=1/(4dt+8)$. Then $c_0=4C_3^2$.
+
+\emph{Step 1.} For every real $s\ge1$ there is $0\ne Q_s\in\Q[z,Y]$ with $\deg_zQ_s\le\lambda s$, $\deg_YQ_s\le s$ and
+\[
+\lambda s^2/2\le\ord Q_s(z,G)\le(2dt+4)\lambda s^2.
+\]
+Indeed, let $\alpha':=\lfloor\lambda s\rfloor$ and $\beta':=\lfloor s\rfloor$. The space $V(\alpha',\beta')$ has dimension $n':=(\alpha'+1)(\beta'+1)>\lambda s^2$, because $G$ is transcendental over $\C(z)$ (Proposition~\ref{p7:prop:5.5}). The nonzero elements of an $n'$-dimensional space of power series take exactly $n'$ distinct orders. So some element has order at least $n'-1\ge\max(3,\lambda s^2-1)\ge\lambda s^2/2$. By Theorem~\ref{p3:thm:one}(b) every nonzero element has order at most $(1+dt)\alpha'\beta'+\beta'^2+\alpha'\le(dt+3)\lambda s^2\le(2dt+4)\lambda s^2$.
+
+\emph{Step 2.} For every integer $j\ge0$ there is $0\ne R_j\in\Q[z,Y]$ with $\ord R_j(z,G)=j$,
+\[
+\deg_zR_j\le C_3\sqrt{\lambda j}+(2dt+4)\lambda,\qquad\deg_YR_j\le C_3\sqrt{j/\lambda}.
+\]
+We argue by induction on $j$. If $j<(2dt+4)\lambda$, take $R_j=z^j$. Otherwise put $s:=\sqrt{j/((2dt+4)\lambda)}\ge1$ and $v:=\ord Q_s(z,G)$. By Step 1, $\eta'j\le v\le j$, and $v\ge1$ since $\eta'j\ge1/2$. Put $R_j:=Q_sR_{j-v}$. Orders add, so $\ord R_j(z,G)=j$. Since $j-v\le(1-\eta')j$,
+\[
+\deg_YR_j\le s+C_3\sqrt{(1-\eta')j/\lambda}=\sqrt{j/\lambda}\,\Bigl(\frac1{\sqrt{2dt+4}}+C_3\sqrt{1-\eta'}\Bigr)\le C_3\sqrt{j/\lambda},
+\]
+because $C_3(1-\sqrt{1-\eta'})\ge C_3\eta'/2=1/\sqrt{2dt+4}$. The bound for the degree in $z$ is the same computation with $\lambda s=\sqrt{\lambda j}/\sqrt{2dt+4}$.
+
+\emph{Step 3.} Let $j\le\alpha\beta/c_0=\alpha\beta/(4C_3^2)$. Then $C_3\sqrt{j/\lambda}\le\beta/2$ and $C_3\sqrt{\lambda j}\le\alpha/2$. Also $(2dt+4)\lambda\le\alpha/2$, because $\beta\ge4dt+8$. So $R_j\in V(\alpha,\beta)$. The elements $R_0,\dots,R_{\mu-1}$ have the orders $0,\dots,\mu-1$. So the values of the monomials span $\Q[[z]]/(z^\mu)$, and a basis can be chosen among them.
+\end{proof}
+
+\subsection{Auxiliary polynomials}\label{h:sec:aux}
+
+The auxiliary polynomial has two scales. The scale $N$ is the number of powers $Y,\dots,Y^{N-1}$ whose coefficients form the block $Q_1,\dots,Q_{N-1}$. These coefficients have degree at most $M/12$, and the rest of the polynomial is divisible by $z^M$. The extra powers of $z$ make the block cheap.
+
+\begin{proposition}\label{h:prop:aux}
+There is a constant $C_P$, depending only on $d$ and $t$, with the following property. Let $N\ge2$ and $M\ge N$ be powers of two, and put $J:=\lfloor M/12\rfloor$ and $m:=4ANM$. There is $P\in\Z[z,Y]$ with
+\[
+P(z,Y)=P(z,0)+\sum_{k=1}^{N-1}Q_k(z)Y^k+z^MV(z,Y),\qquad V\in\Z[z,Y],\ V(z,0)=0,
+\]
+such that $\deg Q_k\le J$ for all $k$, some $Q_k$ is nonzero, $\deg_zP\le AM$, $\deg_YP\le(A-1)N$, $\ord P(z,G)\ge m$, and $\log\nrm{P}_1\le C_PNM^{\theta_g}$.
+\end{proposition}
+
+We fix such a $P$ for each pair $(N,M)$, and one nonzero block coefficient $Q^*_{N,M}$ of it. Both depend only on $d$, $t$, $N$ and $M$.
+
+\begin{proof}
+Let $T_k$ be the truncation of $G^k$ below order $M$. The first group of generators consists of the polynomials $z^i(Y^k-T_k(z))$ with $0\le i\le J$ and $1\le k\le N-1$. There are $F:=(J+1)(N-1)>MN/24$ of them. Put $\mu:=m-M$. By Lemma~\ref{h:lem:span} with $\alpha=(A-1)M$ and $\beta=(A-1)N\ge4dt+8$, there is a set $S$ of $\mu$ monomials $z^iY^k$ with $i\le(A-1)M$ and $k\le(A-1)N$ whose values form a basis of $\Q[[z]]/(z^\mu)$. The lemma applies because $\mu-1<4ANM\le(A-1)^2NM/c_0$, which follows from $(6c_0-1)^2\ge24c_0^2$. The second group consists of the polynomials $z^Mz^iY^k$ with $z^iY^k\in S$.
+
+After the substitution $Y=G$ every generator has order at least $M$. Let $\Phi$ be the $\Z$-linear map that sends a vector of coefficients on the $F+\mu$ generators to the Taylor coefficients of the combination at $z^M,\dots,z^{m-1}$. Its matrix entries are $0$ or coefficients $[z^u]G^k$ with $u<m$ and $k\le(A-1)N$. By Lemma~\ref{h:lem:growth}(c) they lie in $[0,e^\Xi]$, with
+\[
+\Xi:=(1+t)\,m^{\theta_g}(AN)^{1-\theta_g}\le4(1+t)ANM^{\theta_g}.
+\]
+Let $H\ge1$ be the integer with $H+1=\lceil\exp(96A(\Xi+\log(5ANM)))\rceil$. There are $(H+1)^{F+\mu}$ vectors with entries in $\{0,\dots,H\}$. Each coordinate of their images lies in $[0,(F+\mu)He^\Xi]$, so there are at most $((H+1)(F+\mu)e^\Xi)^\mu$ images. We have $\mu/F<96A$ and $F+\mu<5ANM$. Hence $(H+1)^F>((F+\mu)e^\Xi)^\mu$, and two vectors have the same image. Their difference is a nonzero vector $e$ with entries in $[-H,H]$ and $\Phi(e)=0$. It has a nonzero entry on the first group. Otherwise a nonzero combination of the values $z^iG^k$, $z^iY^k\in S$, would vanish modulo $z^\mu$, against the choice of $S$.
+
+Let $P$ be the combination with coefficients $e$. Then $\ord P(z,G)\ge m$. The terms of $P$ with $k\ge1$ and degree less than $M$ in $z$ come from the first group only. They are the terms $e_{ik}z^iY^k$ with $i\le J$, and they define the $Q_k$, which are not all zero. The terms $-e_{ik}z^iT_k(z)$ and the terms of the second group with $k=0$ are put into $P(z,0)$. The terms of the second group with $k\ge1$ are divisible by $z^M$, and they define $V$. The polynomial $z^iT_k$ has degree less than $J+M\le AM$. So $\deg_zP\le AM$ and $\deg_YP\le(A-1)N$. Finally $\nrm{T_k}_1\le Me^\Xi$, so $\nrm P_1\le H\bigl(F(1+Me^\Xi)+\mu\bigr)\le10ANM^2He^\Xi$. Since $\log(5ANM)\le\log(5A)+2\log M\le\log(5A)+(2/\theta_g)M^{\theta_g}$, this gives $\log\nrm P_1\le C_PNM^{\theta_g}$.
+\end{proof}
+
+\subsection{The tower of an approximation}\label{h:sec:tower}
+
+Let $\xi$ be a real number close to $G(1/b)$. Following the functional equation downwards produces numbers $z_i$ close to $y_i$, and their heights stay under control.
+
+\begin{lemma}\label{h:lem:tower}
+Let $b\ge2$, let $\xi$ be real, $\varepsilon_0:=|\xi-y_0|$, and let $n\ge1$ with $\varepsilon_0\le b^{-3td^n}$.
+\begin{enumerate}
+\item[(a)] The positive real numbers $z_0:=\xi$ and $z_{i+1}:=(z_i-x_i)^{1/t}$ are defined for $i<n$, and $|z_i-y_i|\le\varepsilon_0b^{2(t-1)d^i}$ for $i\le n$. In particular $x_n/2\le z_n\le2x_n$.
+\item[(b)] Let $\xi$ be algebraic. Then $\Q(\xi)\subset\Q(z_1)\subset\dots\subset\Q(z_n)$, and $D_n:=[\Q(z_n):\Q]\le[\Q(\xi):\Q]\,t^n$. With $\Lambda:=d^nL$,
+\[
+h_f(z_n)\le\frac{\Lambda}{dt-1}+\frac{h_f(\xi)}{t^n},\qquad h_\infty(z_n)\le\frac{h_\infty(\xi)}{t^n}+\log2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $|z_i-y_i|\le\varepsilon_0b^{2(t-1)d^i}$ for some $i<n$. The right side is less than $b^{-td^n}\le x_{i+1}^t\le y_{i+1}^t$. So $z_i-x_i=y_{i+1}^t+(z_i-y_i)>0$, and $z_{i+1}$ is defined. All terms of $\sum_{l<t}z_{i+1}^ly_{i+1}^{t-1-l}$ are positive, so
+\[
+|z_{i+1}-y_{i+1}|=\frac{|z_i-y_i|}{\sum_{l<t}z_{i+1}^ly_{i+1}^{t-1-l}}\le|z_i-y_i|\,y_{i+1}^{-(t-1)}\le|z_i-y_i|\,b^{(t-1)d^{i+1}}.
+\]
+The exponents add up to $(t-1)(d+\dots+d^i)\le2(t-1)d^i$. At $i=n$ we get $|z_n-y_n|\le b^{-(t+2)d^n}\le x_n/2$. With Lemma~\ref{h:lem:growth}(a) this gives $x_n/2\le z_n\le2x_n$.
+
+(b) The relation $z_i=x_i+z_{i+1}^t$ gives the inclusions. The number $z_{i+1}$ is a root of $Y^t-(z_i-x_i)$, which gives the bound for $D_n$. At a finite place $v$ we have $\nrm{z_{i+1}}_v^t\le\max(\nrm{z_i}_v,\nrm{x_i}_v)$, so $t\log^+\nrm{z_{i+1}}_v\le\log^+\nrm{z_i}_v+\log^+\nrm{x_i}_v$. Averaging over the finite places gives $t\,h_f(z_{i+1})\le h_f(z_i)+d^iL$. Hence
+\[
+h_f(z_n)\le\frac{h_f(\xi)}{t^n}+L\sum_{i<n}\frac{d^i}{t^{n-i}}=\frac{h_f(\xi)}{t^n}+\Lambda\sum_{l=1}^n(dt)^{-l}\le\frac{h_f(\xi)}{t^n}+\frac{\Lambda}{dt-1}.
+\]
+At an embedding $\sigma$ we have $|\sigma z_{i+1}|^t\le|\sigma z_i|+1\le2\max(1,|\sigma z_i|)$. So $t\log^+|\sigma z_{i+1}|\le\log^+|\sigma z_i|+\log2$, and $h_\infty(z_n)\le h_\infty(\xi)/t^n+\log2\sum_{l\ge1}t^{-l}$.
+\end{proof}
+
+\subsection{The vanishing of the block}\label{h:sec:vanish}
+
+The next proposition is the heart of the argument. At a base $b$ with a good approximation $\xi$, the auxiliary polynomial vanishes at $(x_n,z_n)$, and then its whole block vanishes at $x_n$. The second step uses the product formula on the differences $q(z_n)-q(z_n')$ over the conjugates $z_n'$ of $z_n$. It needs only that the degree of the block in $Y$ is less than $[\Q(z_n):\Q]$.
+
+\begin{proposition}\label{h:prop:van}
+Let $b\ge2$, $T\ge1$, and let $\xi$ be real algebraic with $h(\xi)\le TL$. Let $n\ge1$ and let $N,M$ be powers of two. Put $\Lambda:=d^nL$, $x:=x_n$, $\tau:=T/(dt)^n$ and $m:=4ANM$. Assume
+\begin{enumerate}
+\item[(H1)] $\Lambda\ge96A\log2$,
+\item[(H2)] $M\ge N$ and $M\ge96AN\tau$,
+\item[(H3)] $C_PNM^{\theta_g}\le M\Lambda/24$,
+\item[(H4)] $|\xi-G(1/b)|\le b^{-(m+2t)d^n}$,
+\item[(H5)] $2\le N\le D_n<2N$, where $D_n$ is the degree of Lemma~\textup{\ref{h:lem:tower}}.
+\end{enumerate}
+Then $Q^*_{N,M}(x)=0$.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the polynomial of Proposition~\ref{h:prop:aux} for $(N,M)$, put $D_Y:=(A-1)N$, and write $z:=z_n$. Hypothesis (H4) implies $\varepsilon_0\le b^{-3td^n}$, so Lemma~\ref{h:lem:tower} applies. It gives $|z-y_n|\le b^{-(m+2)d^n}=x^{m+2}$, and $z,y_n\in[0,2x]$. By Lemma~\ref{h:lem:tower}(b), $h(\xi)/t^n\le TL/t^n=\tau\Lambda$. With (H1) and (H2),
+\begin{equation}\label{h:eq:small}
+D_Y\,\frac{h(\xi)}{t^n}\le AN\tau\Lambda\le\frac{M\Lambda}{96},\qquad D_Y\log2\le\frac{N\Lambda}{96}.
+\end{equation}
+
+\emph{Step 1: $P(x,z)=0$.} Suppose that $\beta:=P(x,z)$ is not $0$. On $|z|\le1/2$ we have $|G|\le G(1/2)\le1$, so $|P(z,G(z))|\le\nrm P_1$ there. The zero of order $m$ at $0$ and Schwarz's lemma give $|P(x,y_n)|\le\nrm P_1(2x)^m$. Also $|P(x,z)-P(x,y_n)|\le D_Y\nrm P_1|z-y_n|\le\nrm P_1x^m2^m$, because $D_Y\le m$. Hence $|\beta|\le2^{m+1}\nrm P_1x^m$. By (H1) and (H3),
+\[
+-\log|\beta|\ge m\Lambda-(m+1)\log2-\log\nrm P_1\ge4ANM\Lambda-NM\Lambda/8.
+\]
+On the other hand $\beta$ is a nonzero element of $F:=\Q(z)$, and the identity embedding of $F$ is real. By the product formula, $-\log|\beta|\le D_n\,h(\beta)$. At an embedding $\sigma$ we have $|\sigma\beta|\le\nrm P_1\max(1,|\sigma z|)^{D_Y}$. At a finite place $v$ we have $\nrm\beta_v\le\max(1,\nrm x_v)^{AM}\max(1,\nrm z_v)^{D_Y}$, because $P$ has integer coefficients. Since $h_f(x)=\Lambda$,
+\[
+-\log|\beta|\le D_n\bigl(\log\nrm P_1+AM\Lambda+D_Yh(z)\bigr).
+\]
+By Lemma~\ref{h:lem:tower}(b) and \eqref{h:eq:small}, $D_Yh(z)\le D_Y\Lambda/3+M\Lambda/96+N\Lambda/96\le(A-1)N\Lambda/3+M\Lambda/48$. With (H3), (H5) and $N\le M$ the right side is less than $2N(AM\Lambda+AM\Lambda/3+M\Lambda/16)\le3ANM\Lambda$. This contradicts the lower bound.
+
+\emph{Step 2: the block vanishes.} Put $q(Y):=\sum_{k=1}^{N-1}Q_k(x)Y^k\in\Q[Y]$. The polynomial $P(x,Y)=P(x,0)+q(Y)+x^MV(x,Y)$ has rational coefficients and vanishes at $z$. So it vanishes at every conjugate $z'$ of $z$, and
+\begin{equation}\label{h:eq:diff}
+q(z)-q(z')=-x^M\bigl(V(x,z)-V(x,z')\bigr).
+\end{equation}
+Suppose that $q\ne0$. Since $\deg q\le N-1<D_n$ and $q(0)=0$, the number $q(z)$ is not rational. Indeed, if $q(z)=c\in\Q$, then $q-c$ is a polynomial of degree less than $D_n$ vanishing at $z$, so $q$ is constant, and $q(0)=0$ gives $q=0$. So there is a conjugate $z'$ with $\delta:=q(z)-q(z')\ne0$. We apply the product formula to $\delta$ in $F':=\Q(z,z')$. At every embedding $\sigma$ of $F'$, \eqref{h:eq:diff} gives
+\[
+|\sigma\delta|\le2x^M\nrm V_1\max(1,|\sigma z|)^{D_Y}\max(1,|\sigma z'|)^{D_Y}.
+\]
+At every finite place $v$, since the $Q_k$ have integer coefficients and degree at most $J$,
+\[
+\nrm\delta_v\le\max(1,\nrm x_v)^J\max(1,\nrm z_v)^{N-1}\max(1,\nrm{z'}_v)^{N-1}.
+\]
+The numbers $z$ and $z'$ have the same $h_\infty$ and the same $h_f$, and $\nrm V_1\le\nrm P_1$. Summing over all places gives
+\[
+0\le-M\Lambda+\log2+\log\nrm P_1+J\Lambda+2D_Yh_\infty(z)+2(N-1)h_f(z).
+\]
+By Lemma~\ref{h:lem:tower}(b), \eqref{h:eq:small} and $N-1\le D_Y$,
+\[
+2D_Yh_\infty(z)+2(N-1)h_f(z)\le2D_Y\frac{h(\xi)}{t^n}+2D_Y\log2+\frac{2N\Lambda}{dt-1}\le M\Lambda\Bigl(\frac1{24}+\frac23\Bigr).
+\]
+With $J\le M/12$ and (H3) we get $0\le M\Lambda(-1+\frac1{12}+\frac1{24}+\frac1{24}+\frac23)+\log2=-M\Lambda/6+\log2<0$, by (H1). This contradiction shows $q=0$, that is $Q_k(x)=0$ for every $k$.
+\end{proof}
+
+The bound $h_f(z_n)\le\Lambda/(dt-1)$ is where the equation of $G$ enters. It uses that the forcing term $z$ has degree $1$.
+
+\begin{lemma}\label{h:lem:irr}
+Assume \textup{(H1)}, $(dt)^n\ge96AT$, $\varepsilon_0\le b^{-3td^n}$, and $h(\xi)\le TL$ with $\xi$ real algebraic. Then $D_n\ge2$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $z_n$ is rational. Since $0<z_n\le2x_n<1$, Lemma~\ref{h:lem:tower}(a) gives $h(z_n)\ge-\log z_n\ge\Lambda-\log2$. By Lemma~\ref{h:lem:tower}(b), $h(z_n)\le\Lambda/3+TL/t^n+\log2\le\Lambda/3+\Lambda/(96A)+\log2$. So $\Lambda(2/3-1/(96A))\le2\log2\le2\Lambda/(96A)$, which is false.
+\end{proof}
+
+\begin{lemma}\label{h:lem:charge}
+Let $n\ge0$, and let $N,M$ be powers of two as in Proposition~\textup{\ref{h:prop:aux}}. The integers $b\ge2$ with $Q^*_{N,M}(b^{-d^n})=0$ satisfy
+\[
+d^n\sum_b\log b\le\log\nrm{Q^*_{N,M}}_1\le C_PNM^{\theta_g}.
+\]
+\end{lemma}
+
+\begin{proof}
+The polynomial $Q^*:=Q^*_{N,M}$ is a nonzero element of $\Z[z]$. Each polynomial $b^{d^n}z-1$ with $Q^*(b^{-d^n})=0$ is primitive and divides $Q^*$ in $\Q[z]$, hence in $\Z[z]$ by Gauss's lemma. These polynomials are pairwise coprime, so their product divides $Q^*$ in $\Z[z]$. Comparing leading coefficients gives $\prod_bb^{d^n}\le\nrm{Q^*}_1\le\nrm P_1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{intro:thm:heights}}\label{h:sec:proof}
+
+We now prove Theorem~\ref{intro:thm:heights}. Let $n_0$ be the least integer with $d^{n_0}\ge96A$. Then (H1) holds for every $b\ge2$ and every $n\ge n_0$. For $T\ge1$ let $n_1=n_1(T)$ be the least $n\ge n_0$ with $(dt)^n\ge96AT$. Then
+\[
+96AT\le(dt)^{n_1}\le c_1T,\qquad c_1:=\max\bigl((dt)^{n_0},96Adt\bigr).
+\]
+Let $b\in E_r(T;C_r,e)$ with witness $\xi$, where $e=a$ in part (a) and $e=1$ in part (b). The constant $C_r$ is chosen below so that (H4) holds at every level used, and that $\varepsilon_0\le b^{-3td^{n_1}}$. Each base is assigned to a level $n$ and a pair $(N,M)$ of powers of two. By Proposition~\ref{h:prop:van} and Lemma~\ref{h:lem:charge}, the bases assigned to $(n,N,M)$ satisfy
+\begin{equation}\label{h:eq:class}
+\sum_b\log b\le C_PNM^{\theta_g}/d^n.
+\end{equation}
+
+\emph{Part (a).} Use the level $n:=n_1$ for every base. By Lemma~\ref{h:lem:irr}, $D_n\ge2$. Let $N$ be the power of two with $N\le D_n<2N$, so that $2\le N\le rt^n$. Let $M$ be the least power of two with
+\[
+M\ge N\quad\text{and}\quad M\ge\bigl(24C_PN/(d^nL)\bigr)^{1+\rho}.
+\]
+Then (H2) holds because $\tau\le1/(96A)$, and (H3) holds because $M^{1-\theta_g}=M^{1/(1+\rho)}$. Since $L\ge\log2$, the pairs that occur have $M\le M_{\max}(N):=2\max\bigl(N,(24C_PN/(d^n\log2))^{1+\rho}\bigr)$. Summing \eqref{h:eq:class} over the powers of two $M\le M_{\max}(N)$ and then over $N\le rt^n$, and using $\theta_g(1+\rho)=\rho$, we get
+\[
+\sum_b\log b\le K'\,\frac{(rt^n)^{1+\theta_g}+(rt^n)^{1+\rho}d^{-n\rho}}{d^n}=K'r^{1+\theta_g}(dt)^{n\eta_1}+K'r^{1+\rho}(dt)^{n(\rho-1)},
+\]
+with $K'$ depending on $d$ and $t$. Here we used $\theta_g(1+\theta_g)-(1-\theta_g)=(2\rho^2-1)/(1+\rho)^2=\eta_1$ and $(t/d)^{n(1+\rho)}=(dt)^{n(\rho-1)}$. For $\rho\le(1+\sqrt5)/2$ we have $\rho-1\le\eta_1$, since $\eta_1-(\rho-1)=\rho(1+\rho-\rho^2)/(1+\rho)^2$. Now $96AT\le(dt)^n\le c_1T$ bounds the powers of $(dt)^n$ by powers of $T$ for exponents of either sign. So the sum is at most $K_rT^{\eta_1}$ with $K_r=K(d,t)r^{1+\rho}$.
+
+It remains to choose $C_r$. With $m=4ANM\le4Art^nM_{\max}(rt^n)$,
+\[
+(m+2t)d^n\le C\bigl(r^2t^{2n}d^n+r^{2+\rho}t^{n(1+\rho)}\bigr)=C\bigl(r^2(dt)^{na}+r^{2+\rho}(dt)^{n\rho}\bigr).
+\]
+For $\rho\le(1+\sqrt5)/2$ we have $\rho\le a$. So $(m+2t)d^n\le C_rT^a$ with $C_r=C(d,t)r^{2+\rho}$, and (H4) follows from $b\in E_r(T;C_r,a)$.
+
+\emph{Part (b).} By Lemma~\ref{h:lem:irr} there is a least level $s$ with $n_0\le s\le n_1$ and $D_s\ge2$. If $s=n_0$, then $D_s\le rt^{n_0}$. If $s>n_0$, then $D_{s-1}=1$, and $D_s\le t$ because $z_s^t=z_{s-1}-x_{s-1}$ is rational. Let $N$ be the power of two with $N\le D_s<2N$, so that $2\le N\le rt^{n_0}$. Let $M=M(s,N)$ be the least power of two with
+\[
+M\ge N,\qquad M\ge96ANT/(dt)^s,\qquad M\ge(C_PN)^{1+\rho}.
+\]
+Hypothesis (H2) holds by construction. Hypothesis (H3) holds because $\Lambda\ge24$. By \eqref{h:eq:class}, the bases assigned to $(s,N)$ satisfy
+\[
+\sum_b\log b\le\frac{C_PNM^{\theta_g}}{d^s}\le2C_PN\,\frac{N^{\theta_g}+(96ANT/(dt)^s)^{\theta_g}+(C_PN)^\rho}{d^s}.
+\]
+The sums over $s\ge n_0$ and over the powers of two $N\le rt^{n_0}$ are geometric. They give $\sum_b\log b\le K_rT^{\theta_g}$ with $K_r=K(d,t)r^{1+\rho}$. For (H4), note that $d^s\le(dt)^{n_1}\le c_1T$ and
+\[
+m\,d^s\le8AN\max\bigl(Nd^s,\,96ANT,\,(C_PN)^{1+\rho}d^s\bigr).
+\] So $(m+2t)d^s\le C_rT$ with $C_r=C(d,t)r^{2+\rho}$. The same bound gives $3td^{n_1}\le C_rT$, so the tower exists up to the level $n_1$.
+
+\emph{The combined statement.} For $\rho\le(1+\sqrt5)/2$ it is part (a). For $\rho\ge(1+\sqrt5)/2$ it is part (b), since $E_r(T;C_r,a)\subset E_r(T;C_r,1)$ for $T\ge1$. The exponent $\eta(d,t)$ is less than $1$ in both cases. This proves Theorem~\ref{intro:thm:heights}.\qed
+
+\begin{remark}\label{h:rem:limits}
+In part (a) the largest charge comes from the bases whose tower value $z_n$ has the full degree $t^n$ at the level where $(dt)^n$ is of the size of $T$. In part (b) it comes from the bases whose approximation is already irrational at the bounded level $n_0$. For the degree profile $D_n=t^n$ the charge at level $n$ decreases with $n$ exactly when $\rho$ is less than $(1+\sqrt5)/2$. This is why the two rules meet there. The method decides no single base when $2\rho^2>1$.
+\end{remark}
+
+\subsection{Consequences}\label{h:sec:cor}
+
+\begin{corollary}\label{h:cor:values}
+Let $d,t\ge2$, $\rho=\log_dt$ and $a=(1+2\rho)/(1+\rho)$, and let $\eta=\eta(d,t)$ be the exponent of Theorem~\textup{\ref{intro:thm:heights}}.
+\begin{enumerate}
+\item[(a)] Let $2\rho^2<1$. For every $r\ge1$ there is $C'_r$ such that
+\[
+\bigl|G(1/b)-\xi\bigr|>b^{-C'_r\max(1,h(\xi)/\log b)^a}
+\]
+for every integer $b\ge2$ and every real algebraic $\xi$ of degree at most $r$.
+\item[(b)] Let $2\rho^2>1$ and $r\ge1$. There is $c_r>0$ such that $h(G(1/b))\ge c_r(\log b)^{1+1/\eta}$ for every integer $b\ge2$ for which $G(1/b)$ is algebraic of degree at most $r$.
+\item[(c)] There is $K$ such that, for every $T\ge1$, the product of the integers $b\ge2$ for which $G(1/b)$ is a rational number with denominator at most $b^T$ is at most $\exp(KT^\eta)$. In particular, for $Q\ge2$ at most $K(\log Q)^\eta$ integers $b\ge2$ give a rational $G(1/b)$ with denominator at most $Q$.
+\end{enumerate}
+\end{corollary}
+
+Part (a) is a transcendence measure for $G(1/b)$ that is uniform in $b$. It contains the transcendence of $G(1/b)$ given by Theorem~\ref{intro:thm:scalar}.
+
+\begin{proof}
+(a) Here $\eta=\eta_1<0$, and part (a) of Theorem~\ref{intro:thm:heights} applies. Every base contributes at least $\log2$ to the sum. Put $T_0:=\max\bigl(1,2(K_r/\log2)^{-1/\eta_1}\bigr)$. For $T\ge T_0$ we have $K_rT^{\eta_1}<\log2$, so $E_r(T;C_r,a)$ is empty. Given $b$ and $\xi$, put $T:=\max(T_0,h(\xi)/\log b)$. Then $h(\xi)\le T\log b$ and $b\notin E_r(T;C_r,a)$, so $|\xi-G(1/b)|>b^{-C_rT^a}$. Since $T\le T_0\max(1,h(\xi)/\log b)$, the claim holds with $C'_r:=C_rT_0^a$.
+
+(b) Here $\eta>0$. Let $\xi=G(1/b)$ be algebraic of degree at most $r$, and put $T:=\max(1,h(\xi)/\log b)$. Then $b\in E_r(T;C_r,a)$, so $\log b\le K_rT^\eta$. If $T>1$ this reads $h(\xi)\ge K_r^{-1/\eta}(\log b)^{1+1/\eta}$. If $T=1$, then $\log b\le K_r$, so there are finitely many such $b$. For each of them $h(\xi)>0$, because $0<G(1/b)<1$ and the only algebraic numbers of height $0$ are $0$ and the roots of unity. Decreasing the constant covers these $b$.
+
+(c) If $G(1/b)=u/v$ in lowest terms with $v\le b^T$, then $0<u<v$ and $h(G(1/b))=\log v\le T\log b$. So $b\in E_1(T;C_1,a)$, with the approximation $\xi=G(1/b)$ itself. Theorem~\ref{intro:thm:heights} with $r=1$ gives $\sum_b\log b\le K_1T^\eta$. For the count take $T=\log Q/\log2$, and use $\log b\ge\log2$.
+\end{proof}
+
+Table~\ref{h:tab:eta} lists the exponent for some pairs. A negative value means that Corollary~\ref{h:cor:values}(a) applies. The pairs with $2\rho^2<1$ are those of Theorem~\ref{intro:thm:scalar}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccccccc}
+$(d,t)$ & $(3,2)$ & $(5,3)$ & $(7,4)$ & $(12,6)$ & $(9,5)$ & $(4,3)$ & $(2,2)$ & $(3,3)$ & $(2,3)$ & $(2,4)$\\
+\hline
+$\eta(d,t)$ & $<0$ & $<0$ & $0.0051$ & $0.0135$ & $0.0244$ & $0.0797$ & $0.25$ & $0.25$ & $0.6020$ & $0.6667$
+\end{tabular}
+\caption{The exponent $\eta(d,t)$ of Theorem~\ref{intro:thm:heights}.}\label{h:tab:eta}
+\end{table}
