@@ -1,56 +1,15 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Twenty-four papers on irrationality exponents, transcendence and arithmetic dynamics, with a Lean 4 formalization of the
-measures of papers 1 to 7. Papers 1 to 9 concern irrationality exponents of explicit constants. Papers 10 to 23 concern
-polynomial dynamics and Padé approximation: the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions and Padé approximants. The
-irrationality exponent `μ(ξ)` of
-a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for all integers `p` and all
-sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's constant and
-`L₋₃ = L(2, χ₋₃) = ∑_{k ≥ 0} (1/(3k+1)^2 − 1/(3k+2)^2)` the Calegari–Dimitrov–Tang constant.
+Twenty-five papers. Papers 10 to 25 are the current work, listed first and newest first: polynomial dynamics and
+Padé approximation (the Feigenbaum fixed point and its renormalization spectrum, postcritically finite parameters,
+Böttcher coordinates, Poincaré functions and Padé approximants), Mahler's method (paper 24), and ramification in
+towers of function fields (paper 25). None of these papers has a Lean proof.
 
-## OpenAI's theorem on curve periods
+Papers 1 to 9 concern irrationality exponents of explicit constants, with a Lean 4 formalization of the measures of
+papers 1 to 7. Their measures are superseded by OpenAI's December 2026 theorem on curve periods, and they are kept
+below as an [archive](#archive-irrationality-exponents-papers-1-to-9).
 
-On 12 December 2026 OpenAI proved in Lean that every irrational real number in the field generated over the
-algebraic numbers by iterated integrals along paths with algebraic endpoints on smooth affine curves has
-irrationality exponent exactly 2 (`OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent` in
-[openai/math](https://github.com/openai/math)). Every number in papers 1 to 7 lies in this field: `G`, `L₋₃`,
-`ψ′(a/q)`, `π²`, `ζ(3)`, `ζ(5)` and `Li₂(a/b)` are iterated integrals on the projective line minus finitely many
-points. So every measure in papers 1 to 7 is superseded by μ = 2, and the tables below record what these papers
-proved before that theorem. Where papers 2, 5 and 6 give the first proof that a number is irrational, that proof
-remains, and together with OpenAI's theorem it gives exponent 2 for that number.
-
-Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
-concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation, paper 24 is about Mahler's method, and paper 25 is about ramification in towers of function fields. They do not concern periods.
-
-## Results
-
-The best bound that papers 1 to 7 prove for each constant, all superseded by OpenAI's theorem above. Papers 6 and 7 supersede every bound of papers 1 and 2.
-The column *Lean* names the Lake project: the root project on Lean `v4.35.0-rc2`, or [`lean-4.37/`](lean-4.37/)
-on Lean `v4.37.0-rc1`. In the plane rows `u` and `v` are rationals, and `1 ≤ a ≤ 4`. The last column gives the best
-bound from other work that we know.
-
-| Number | μ ≤ | Paper | Lean | Other bound |
-|---|---|---|---|---|
-| `G` | 238.9791 | 7 | `lean-4.37/` | 267.58 (Petersen, Lean-verified), 280.59 (Carreira) |
-| `G ± 5π²/48` | 18.856 | 6 | `lean-4.37/` | none |
-| `24G ± 13π²/6` | 247.841 | 6 | `lean-4.37/` | none |
-| `L₋₃` | 12.839 | 6 | `lean-4.37/` | 24781 (Calegari–Dimitrov–Tang) |
-| `u L₋₃ + v π²`, `u ≠ 0` | 16.720 | 6 | `lean-4.37/` | 24781 |
-| `L₋₃ ± π²/9` | 8.649 | 6 | `lean-4.37/` | 24781 |
-| `L₋₃ ± 2π²/27`, `L₋₃ ± π²/27`, `L₋₃ ± π²/18` | 12.047, 12.831, 15.507 | 6 | `lean-4.37/` | 24781 |
-| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | 6 | `lean-4.37/` | 24781 |
-| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | 6 | `lean-4.37/` | none |
-| `ψ′(a/5) − π²/6` | 15.607 | 6 | `lean-4.37/` | none |
-| `4ψ′(a/5) − π²`, `3ψ′(a/5) − 7π²/6`, `ψ′(a/5) − π²/2` | 87.443, 89.342, 414.642 | 6 | `lean-4.37/` | none |
-| `ψ′(a/7) − π²/6`, `1 ≤ a ≤ 6` | 43.937 | 6 | `lean-4.37/` | none |
-| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | 6 | `lean-4.37/` | none (irrational by Q. Tang) |
-| `ζ(5)` | 87 | 3 | root | 171 (Giraudin) |
-| `a ζ(3) + b π⁴`, nonzero rationals `a, b` | 27.49 | 4 | root | 66.3 (Leibtag et al.) |
-| `(a ζ(3) + b π⁴)/(c ζ(3) + d π⁴)`, `ad − bc ≠ 0` | 35.35 | 4 | root | none (irrational by Lai) |
-| `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
-
-## The papers
+## Papers 10 to 25
 
 ### 25. Ramification and Galois groups of nonlinear Witt towers
 
@@ -344,6 +303,56 @@ algebraically independent over `ℂ(a, d)`. A computer-assisted proposition iden
 family with the physical fixed point; the script in [`paper-hypertranscendence/anc/`](paper-hypertranscendence/anc/)
 verifies its inequalities in exact rational arithmetic. The paper says nothing about the
 arithmetic of the Feigenbaum constants α and δ, whose irrationality remains open.
+
+# Archive: irrationality exponents (papers 1 to 9)
+
+The irrationality exponent `μ(ξ)` of a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for
+all integers `p` and all sufficiently large integers `q`. Let `G = ∑_{j ≥ 0} (−1)^j / (2j+1)^2` be Catalan's
+constant and `L₋₃ = L(2, χ₋₃) = ∑_{k ≥ 0} (1/(3k+1)^2 − 1/(3k+2)^2)` the Calegari–Dimitrov–Tang constant.
+
+## OpenAI's theorem on curve periods
+
+On 12 December 2026 OpenAI proved in Lean that every irrational real number in the field generated over the
+algebraic numbers by iterated integrals along paths with algebraic endpoints on smooth affine curves has
+irrationality exponent exactly 2 (`OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent` in
+[openai/math](https://github.com/openai/math)). Every number in papers 1 to 7 lies in this field: `G`, `L₋₃`,
+`ψ′(a/q)`, `π²`, `ζ(3)`, `ζ(5)` and `Li₂(a/b)` are iterated integrals on the projective line minus finitely many
+points. So every measure in papers 1 to 7 is superseded by μ = 2, and the tables below record what these papers
+proved before that theorem. Where papers 2, 5 and 6 give the first proof that a number is irrational, that proof
+remains, and together with OpenAI's theorem it gives exponent 2 for that number.
+
+Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
+concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
+independent of it.
+
+## Results
+
+The best bound that papers 1 to 7 prove for each constant, all superseded by OpenAI's theorem above. Papers 6 and 7 supersede every bound of papers 1 and 2.
+The column *Lean* names the Lake project: the root project on Lean `v4.35.0-rc2`, or [`lean-4.37/`](lean-4.37/)
+on Lean `v4.37.0-rc1`. In the plane rows `u` and `v` are rationals, and `1 ≤ a ≤ 4`. The last column gives the best
+bound from other work that we know.
+
+| Number | μ ≤ | Paper | Lean | Other bound |
+|---|---|---|---|---|
+| `G` | 238.9791 | 7 | `lean-4.37/` | 267.58 (Petersen, Lean-verified), 280.59 (Carreira) |
+| `G ± 5π²/48` | 18.856 | 6 | `lean-4.37/` | none |
+| `24G ± 13π²/6` | 247.841 | 6 | `lean-4.37/` | none |
+| `L₋₃` | 12.839 | 6 | `lean-4.37/` | 24781 (Calegari–Dimitrov–Tang) |
+| `u L₋₃ + v π²`, `u ≠ 0` | 16.720 | 6 | `lean-4.37/` | 24781 |
+| `L₋₃ ± π²/9` | 8.649 | 6 | `lean-4.37/` | 24781 |
+| `L₋₃ ± 2π²/27`, `L₋₃ ± π²/27`, `L₋₃ ± π²/18` | 12.047, 12.831, 15.507 | 6 | `lean-4.37/` | 24781 |
+| `ψ′(1/6)`, `ψ′(5/6)` | 16.614 | 6 | `lean-4.37/` | 24781 |
+| `u ψ′(a/5) + v π²`, `u ≠ 0` | 669.271 | 6 | `lean-4.37/` | none |
+| `ψ′(a/5) − π²/6` | 15.607 | 6 | `lean-4.37/` | none |
+| `4ψ′(a/5) − π²`, `3ψ′(a/5) − 7π²/6`, `ψ′(a/5) − π²/2` | 87.443, 89.342, 414.642 | 6 | `lean-4.37/` | none |
+| `ψ′(a/7) − π²/6`, `1 ≤ a ≤ 6` | 43.937 | 6 | `lean-4.37/` | none |
+| `u ζ(3) + v π²`, `uv ≠ 0` | 149.965 | 6 | `lean-4.37/` | none (irrational by Q. Tang) |
+| `ζ(5)` | 87 | 3 | root | 171 (Giraudin) |
+| `a ζ(3) + b π⁴`, nonzero rationals `a, b` | 27.49 | 4 | root | 66.3 (Leibtag et al.) |
+| `(a ζ(3) + b π⁴)/(c ζ(3) + d π⁴)`, `ad − bc ≠ 0` | 35.35 | 4 | root | none (irrational by Lai) |
+| `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
+
+## Papers 3 to 9
 
 ### 9. Reciprocal sums along integer quadratic orbits
 
@@ -1035,6 +1044,8 @@ lake build
 ruby ../scripts/validate-formalization.rb formalization-catalan.yaml
 ruby ../scripts/validate-formalization.rb formalization-moving-lowner.yaml
 ```
+
+# About this repository
 
 ## Authorship and use of AI
 
