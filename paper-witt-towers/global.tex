@@ -1,0 +1,754 @@
+% Section 7: the global closure, branch orders and group sizes (writer W4).
+\section{The global closure, branch orders and group sizes}\label{sec:global}
+
+Section~\ref{grp:sec:3.7} determined the local group $\Gamma$ at $y=0$.
+This section passes from $\Gamma$ to three further objects.
+The first is the Galois group of the compositum of the Galois closures of all the $k_N$, over $\overline{\F}_q(y)$ and over $\Fq(y)$.
+We show that it is the full group of the Schwarzian congruence inside $\cA$ exactly when an Artin--Schreier independence condition (I$_g$) holds, and that the geometric and arithmetic closures differ only by a tame constant extension.
+The second object is the Galois group of the normal closure of each branch at $y=0$, at every length.
+Its order is an index of lattices of $\Zp$-valued functions on a $p$-adic ball, and a weighted form of Bhargava's $p$-orderings computes it in closed form.
+The third is the order of the global groups at each finite length, which grows like $p^{(p-1)N^2/(2p)}$.
+
+All three computations rest on one structural fact.
+The groups involved are groups of fractional linear maps whose four entries are power series in a fixed coefficient ring.
+Section~\ref{grp:sec:5.1} recalls these rings and proves this description.
+The orders then follow from a linearization lemma (Section~\ref{grp:sec:5.2}), which reduces the order of a group of such maps on a finite quotient to the index of a module of functions.
+
+Throughout the section $p$ is odd, $n\ge2$ and $p\nmid n$, and the hypotheses of Theorem~\ref{gen:thm:B} hold at $y=0$.
+No hypothesis is imposed at the critical places.
+The letter $q$ denotes the cardinality of the field of definition $\Fq$, and the power $p^{\kappa'}$ is always written out.
+The letter $N$ denotes a length in the tower.
+
+\subsection{Coefficient rings and the M\"obius form}\label{grp:sec:5.1}
+
+Let $C$ be a ring of power series of the form $C=\{\sum_{j\ge0}c_jz^j:\ c_j\in p^{\epsilon_j}\Zp\}$ for integers $\epsilon_j\ge0$ with $\epsilon_0=0$.
+As in Section~\ref{grp:sec:3.7}, $\cA(C)$ is the set of elements of $\cA$ that can be written as $(\alpha z+\beta)/(\gamma z+\delta)$ with $\alpha,\beta,\gamma,\delta\in C$ and $\delta(0)\in\Zp^\times$, and $P(C)=\cA(C)\cap\Nott(\Zp)$.
+We write $C_0$ and $C_{00}$ for the ideals of series in $C$ that vanish through degree $0$ and through degree $1$, respectively, and
+\[
+ E_j=\min(\epsilon_{j-1},\epsilon_j,\epsilon_{j+1})\qquad(j\ge1).
+\]
+Three rings occur.
+\begin{enumerate}
+\item The \emph{usual ring}, with $\epsilon_j=\max(0,\kappa'-v_p(j))$ for $j\ge1$. It consists of the series $F$ with $F'\in p^{\kappa'}\Zp[[z]]$. Here $E_j=e_j$ for all $j\ge1$.
+\item In the situation \eqref{grp:eq:3.4}, the ring with $\epsilon_j=[Q\nmid j]$ for all $j\ge0$, that is, $C=\Zp[[z^Q]]+p\Zp[[z]]$. Here $E_j=0$ for $j\equiv0,\pm1\bmod Q$ and $E_j=1$ otherwise.
+\item For $p\ge5$ and $\kappa\ge1$, the ring $C^1$ of series in the usual ring whose coefficients of $z$, $z^2$ and $z^3$ lie in $p^{\kappa+1}\Zp$. Here $\epsilon_1=\epsilon_2=\epsilon_3=\kappa+1$, and $E_j=e_j$ for $j\ne2$ while $E_2=\kappa+1$, because $\epsilon_4=\kappa$ for $p\ge5$.
+\end{enumerate}
+Each of these is a ring that is stable under inversion of units.
+The first two are stable under substitution of elements of $\cA$, and $C^1$ is stable under substitution of elements of $\cA$ that fix $0$.
+For the usual ring this holds because $(F\circ h)'=(F'\circ h)\,h'$ and $(1/F)'=-F'/F^2$.
+For $C^1$ the coefficients of degree at most $3$ of $F\circ h$ and of $1/F$ are polynomials over $\Zp$ in $F_1,F_2,F_3$ without constant term when $h(0)=0$.
+For the second ring the reduction modulo $p$ lies in $\Fp[[z^Q]]$, which is stable under both operations.
+
+\emph{In the rest of this section $e_j$ denotes the exponent $E_j$ of the ring in use.}
+For the usual ring this is the $e_j$ of Section~\ref{grp:sec:0}.
+With this convention the statements below hold uniformly for the three rings.
+
+Write $\epsilon_K(c)$ for the elementary elements of Section~\ref{grp:sec:3.3} and $P^1=\ker\chi_{n^3}=\{h\in P_\kappa:\ \Schw(h)(0)\equiv0\bmod p^{\kappa+1}\}$ as in Proposition~\ref{grp:prop:3.7D}.
+In each ring, if $\delta$ is a unit of $C$, then
+\begin{equation}\label{grp:eq:5.1}
+ \frac{\alpha z+\beta}{\gamma z+\delta}=b+a\,\frac{z}{1+cz},\qquad b=\frac\beta\delta,\quad c=\frac\gamma\delta,\quad a=\frac{\alpha\delta-\beta\gamma}{\delta^2}\in C .
+\end{equation}
+\Needspace{6\baselineskip}
+Consider the sets
+\begin{gather*}
+ B^+=\{b+az\},\qquad U^-=\Big\{\frac z{1+cz}\Big\},\\
+ U^+_0=\{z+\beta:\ \beta\in C_{00}\},\qquad B^-_1=\Big\{\frac z{a+\gamma z}:\ a(0)=1\Big\},
+\end{gather*}
+with $a,b,c,\gamma\in C$, and $B^+_{\rm adm}=\{b+az\in B^+:\ b(0),b'(0)\in p\Zp,\ a(0)\in1+p\Zp\}$.
+The coefficients $a,b,c,\beta,\gamma$ are themselves series in $z$.
+Under composition they are composed with the inner map, and they stay in $C$ by the stability just noted.
+So $B^+$, $U^-$ and $B^+_{\rm adm}$ are groups for the first two rings, and $U^+_0$ and $B^-_1$ are groups for all three.
+
+\begin{lemma}\label{grp:lem:5.1}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For the usual ring, $\cA^\kappa=\cA(C)$. In particular $P(C)=P_\kappa$.
+\item[(b)] For $p\ge5$ and $\kappa\ge1$, $P(C^1)=P^1$.
+\item[(c)] For the first two rings, $\cA^+\cap\cA(C)=B^+_{\rm adm}\cdot U^-$.
+\item[(d)] For each of the three rings, $P(C)=B^-_1\cdot U^+_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $h=(\alpha z+\beta)/(\gamma z+\delta)$ with entries in the usual ring and $\delta(0)$ a unit.
+The derivatives of the four entries lie in $p^{\kappa'}\Zp[[z]]$, and so do all their higher derivatives.
+So, modulo $p^{\kappa'}$, the entries behave as constants under $d/dz$.
+Put $\Delta=\alpha\delta-\beta\gamma$.
+Then, modulo $p^{\kappa'}$,
+\[
+ h'\equiv\frac{\Delta}{(\gamma z+\delta)^2},\qquad \frac{h''}{h'}\equiv\frac{-2\gamma}{\gamma z+\delta},\qquad \Big(\frac{h''}{h'}\Big)'\equiv\frac{2\gamma^2}{(\gamma z+\delta)^2}.
+\]
+Since $h'$ is a unit of $\Zp[[z]]$, these congruences can be combined, and $6\Schw(h)=(h''/h')'-\tfrac12(h''/h')^2\equiv0\bmod p^{\kappa'}$.
+As $\kappa'=\kappa+v_p(6)$, this says $\Schw(h)\equiv0\bmod p^\kappa$, so $h\in\cA^\kappa$.
+
+Conversely, let $h\in\cA$ with $6\Schw(h)\equiv0\bmod p^{\kappa'}$.
+Put $y_1=(h'/h'(0))^{-1/2}$, a unit of $\Zp[[z]]$ because $p$ is odd, and $y_2=hy_1$.
+By the classical linearization of the Schwarzian, $y_1''=-3\Schw(h)\,y_1$ and $y_2''=-3\Schw(h)\,y_2$.
+Hence $y_1''\equiv y_2''\equiv0\bmod p^{\kappa'}$.
+A series $y$ with $y''\in p^{\kappa'}\Zp[[z]]$ can be written $y=\gamma z+\delta$ with $\gamma=y'$ and $\delta=y-y'z$.
+Both lie in the usual ring, because $\gamma'=y''$ and $\delta'=-y''z$.
+Writing $y_2=\alpha z+\beta$ and $y_1=\gamma z+\delta$ in this way gives $h=y_2/y_1=(\alpha z+\beta)/(\gamma z+\delta)$ with $\delta(0)=y_1(0)=1$.
+
+(b) First, $P(C^1)\subseteq P^1$.
+The usual ring contains $C^1$, so $P(C^1)\subseteq P_\kappa$ by~(a).
+Let $h=(\alpha z+\beta)/(\gamma z+\delta)\in P(C^1)$.
+Modulo $p^{\kappa+1}$ the four entries are constant through degree $3$.
+So $h$ agrees modulo $(p^{\kappa+1},z^4)$ with the M\"obius map whose entries are the constant terms of $\alpha,\beta,\gamma,\delta$.
+For $h\in\Nott(\Zp)$, the value $\Schw(h)(0)$ is a polynomial over $\Zp$ in the coefficients of $z^2$ and $z^3$, because $6$ is a unit for $p\ge5$.
+A M\"obius map has vanishing Schwarzian.
+Hence $\Schw(h)(0)\equiv0\bmod p^{\kappa+1}$ and $h\in P^1$.
+
+Conversely, let $h\in P^1$.
+We remove the leading terms of $h$ one weight at a time by fractional linear factors that lie in $P(C^1)$.
+At weight $1$ we use the M\"obius factor $\epsilon_1(b_1(h))$.
+Let $j\ge2$ and let $\beta$ be the leading coefficient at weight $j$ of the current element of $P^1\cap\Nott_{(j)}$.
+For $j=2$, $\beta=\Schw(\cdot)(0)\in p^{\kappa+1}\Zp=p^{E_2}\Zp$.
+For $j\ge3$, $\beta\in p^{e_j}\Zp=p^{E_j}\Zp$ by Section~\ref{grp:sec:3.3}(a), since $E_j=e_j$ for $j\ne2$.
+Choose a slot of degree $j-1$, $j$ or $j+1$ at which $\epsilon$ attains the minimum $E_j$.
+For the slot $j+1$ use $z+\beta z^{j+1}$, with $\beta$ in the numerator constant.
+For the slot $j$ use $(1+\beta z^j)z$, with $\beta$ in the numerator coefficient of $z$.
+For the slot $j-1$ use the reciprocal factor $z/(1-\beta z^{j-1}\cdot z)$, with $\beta$ in the denominator coefficient of $z$.
+In each case the factor lies in $P(C^1)$ and has leading coefficient $\beta$ at weight $j$.
+By the first inclusion it lies in $P^1$, so the elimination continues inside $P^1$.
+The ordered product of the factors converges to $h$ coefficientwise.
+The corresponding products of matrices also converge coefficientwise, since the factor at weight $j$ differs from the identity matrix by a term of order at least $j-1$.
+Their entries stay in $C^1$, and the limit has $\delta(0)=1$.
+Hence $h\in P(C^1)$.
+
+(c) Let $h\in\cA^+\cap\cA(C)$ and write $h=b+a\,z/(1+cz)$ as in \eqref{grp:eq:5.1}.
+The map $u=z/(1+cz)$ lies in $U^-$.
+Let $\varphi$ be its inverse, again in $U^-$.
+Then $h=F\circ u$ with $F=b\circ\varphi+(a\circ\varphi)\,z\in B^+$.
+For the usual ring with $\kappa'\ge1$ and for the second ring, $b'(0)\in p\Zp$ holds automatically and $a(0)\equiv h'(0)\bmod p$, so $F\in B^+_{\rm adm}$.
+For $\kappa'=0$ the usual ring is $\Zp[[z]]$, and we take $c=0$ and $b=h(0)$, so that $a(0)=h'(0)\in1+p\Zp$.
+
+(d) Let $h\in P(C)$ and write $h=(\alpha z+\beta)/(\gamma z+\delta)$.
+Since $h(0)=0$, $\beta(0)=0$.
+We may assume $\beta'(0)=0$ by moving $\beta'(0)z$ into $\alpha z$.
+This keeps $\alpha$ in $C$, because $\beta'(0)\in p^{\epsilon_1}\Zp$ and $\epsilon_0=0$.
+Then $\alpha(0)=\delta(0)$ is a unit, because $h'(0)=1$.
+Put $\tau=z+\beta/\alpha\in U^+_0$.
+Since $U^+_0$ is a group, $\tau^{-1}(z)-z\in C_{00}$.
+Then
+\[
+ h\circ\tau^{-1}=\frac{z}{\big((\gamma/\alpha)\circ\tau^{-1}\big)\cdot\tau^{-1}(z)+(\delta/\alpha)\circ\tau^{-1}},
+\]
+and the denominator has the form $a+\gamma_1z$ with $a,\gamma_1\in C$ and $a(0)=1$.
+So $h\circ\tau^{-1}\in B^-_1$.
+\end{proof}
+
+\subsection{The global closure}\label{grp:sec:4}
+
+Let $\lambda$, $E_g=\overline{\F}_q(y,\lambda)$, the classes and the criteria (I) and (I$_g$) be as in Section~\ref{grp:sec:0}.
+Let $T_g\subseteq T_a\subseteq\Fp^\times$ be the Galois groups of
+\[
+ \overline{\F}_q(y)\big(\Phibar'(y^p)^{1/(p-1)}\big)/\overline{\F}_q(y)\qquad\text{and}\qquad \Fq(y)\big(\Phibar'(y^p)^{1/(p-1)}\big)/\Fq(y),
+\]
+identified with subgroups of $\Fp^\times$ by Kummer theory, and put $e=[T_a:T_g]$.
+For monomials $|T_g|=d$, and $e$ is the order of $(ta)^d$ in $\Fq^\times/(\Fq^\times)^{p-1}$.
+For $T\subseteq\Fp^\times$ let $\cA_T=\{h\in\cA:\ h'(0)\bmod p\in T\}$.
+
+Fix $g_0\in\Sol$ and a normalized chart at $g_0$ with $A\equiv1\bmod p$ (Section~\ref{grp:sec:3.6}).
+Let $G=G^\geo$ and $G^\arith$ be the images of $\Gal(\Omega/\overline{\F}_q(y))$ and of $\Gal(\Omega/\Fq(y))$ acting on $\Sol\cong p\Zp$ through this chart.
+Both lie in $\cA^\kappa$ (Section~\ref{grp:sec:3.4}).
+For $\gamma$ in either Galois group, its action $h_\gamma$ satisfies $h_\gamma'(0)\equiv\gamma\lambda/\lambda\bmod p$, by Section~\ref{grp:sec:3.1} and \eqref{grp:eq:2.2}.
+Put
+\[
+ \cG=\cA^+\cap\cA^\kappa,\qquad H_0=G\cap\cA^+ .
+\]
+Thus $H_0$ is the image of $\Aut(\Omega/E_g)$.
+Let $P_1\in\Fq[y]$ be the polynomial of Lemma~\ref{gen:lem:1.1}, the Witt coordinate of index $1$ of $[X]+\Phi([y^p])$, and put
+\[
+ \pi=P_1/\lambda^p\in E_g .
+\]
+We call $\pi$ the \emph{level-two class}.
+Recall that (I$_g$) asks that $\pi$ and the classes be linearly independent over $\Fp$ in $E_g/\wpAS E_g$.
+Let $\tau_b(z)=z+b$ and $\mu_c(z)=cz$, and define
+\[
+ \tau(h)=\frac{h(0)}p\bmod p\in\Fp\qquad(h\in\cA,\ h(0)\in p\Zp).
+\]
+
+The same argument controls the homomorphisms of $\cA^+\cap\cA(C)$ for both global coefficient rings.
+We prove it once.
+
+\begin{lemma}\label{grp:lem:4.0}
+Let $C$ be the usual ring or the ring of \eqref{grp:eq:3.4}, and put $\cG_C=\cA^+\cap\cA(C)$.
+\begin{enumerate}
+\item[(i)] $\cG_C$ is a closed pro-$p$ subgroup of $\cA$. Its image on $p\Zp/p^N$ lies in the iterated wreath product of $N-1$ copies of $C_p$.
+\item[(ii)] $\tau$ is a continuous homomorphism $\cG_C\to\Fp$, and it vanishes on $P(C)$.
+\item[(iii)] Every $h\in\cG_C$ equals $\tau_{h(0)}\circ\mu_{h'(0)}\circ g$ with $g\in P(C)$.
+\item[(iv)] Every continuous homomorphism $\cG_C\to\Fp$ that vanishes on $P(C)$ is a multiple of $\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For the usual ring $\cA(C)=\cA^\kappa$ by Lemma~\ref{grp:lem:5.1}(a), and $\cA^\kappa$ is a closed group because the condition on $\Schw$ is closed and $\Schw$ satisfies the cocycle rule.
+For the second ring $\cA(C)$ is a closed subgroup by Lemma~\ref{grp:lem:ring}(4).
+Let $h\in\cA^+$.
+For $z\in p\Zp$ we have $h'(z)\equiv h'(0)\equiv1\bmod p$.
+So on every ball $x+p^j\Zp$ the map $h$ acts on the next $p$-adic digit by a translation.
+Hence the images of $\cA^+$ on $p\Zp/p^N$ lie in the iterated wreath product of copies of $C_p$, a $p$-group, and $\cG_C$ is pro-$p$.
+
+(ii) For $f,g\in\cG_C$, $(f\circ g)(0)=f(g(0))\equiv f(0)+g(0)\bmod p^2$, because $g(0)\in p\Zp$ and $f'(0)\equiv1\bmod p$.
+Elements of $P(C)$ fix $0$.
+
+(iii) Translations and scalings are M\"obius maps with constant entries, so they lie in $\cA(C)$.
+Put $g=\mu_{h'(0)}^{-1}\circ\tau_{-h(0)}\circ h$.
+Then $g\in\cA(C)$, $g(0)=0$ and $g'(0)=1$, so $g\in P(C)$.
+
+(iv) Let $\chi$ be such a homomorphism and put $\chi'=\chi-\chi(\tau_p)\tau$.
+Then $\chi'$ vanishes on $P(C)$, by~(ii), and on $\tau_p$.
+By continuity it vanishes on every $\tau_b$, $b\in p\Zp$, and hence on the conjugates of elements of $P(C)$ by the $\tau_b$.
+In particular it vanishes on the M\"obius parabolics
+\[
+ \mu_{x,c}=\tau_x\circ\epsilon_1(c)\circ\tau_x^{-1},\qquad \mu_{x,c}(z)=x+\frac{z-x}{1-c(z-x)}\qquad(x\in p\Zp,\ c\in\Zp),
+\]
+since $\epsilon_1(c)=z/(1-cz)$ is a M\"obius map in $P(C)$.
+Put $f_1=\mu_{p,1}$ and $f_2=\mu_{-p,c'}$ with $c'=-1/(1+2p)$.
+Then $f_1(0)=y_0:=p^2/(1+p)$ and $f_2(y_0)=0$.
+Since $\mu_{x,c}'(z)=(1-c(z-x))^{-2}$, we get $f_1'(0)=(1+p)^{-2}$ and $f_2'(y_0)=\big((1+p)/(1+2p)\big)^2$.
+So $f_2\circ f_1$ fixes $0$ with derivative $c_0=(1+2p)^{-2}$.
+As $p$ is odd, $c_0\equiv1-4p\bmod p^2$ is a topological generator of $1+p\Zp$.
+Now $f_2\circ f_1=\mu_{c_0}\circ g$, where $g=\mu_{c_0}^{-1}\circ f_2\circ f_1$ is a M\"obius map in $\Nott(\Zp)$, hence in $P(C)$.
+So $\chi'(\mu_{c_0})=0$, and $\chi'$ vanishes on all scalings $\mu_c$, $c\in1+p\Zp$.
+By~(iii), $\chi'=0$.
+\end{proof}
+
+We also use three facts about the action on the solutions.
+
+\begin{enumerate}
+\item[(F1)] $G$ is transitive on each $\Sol_N$, because $k_N\otimes\overline{\F}_q$ is a field of degree $p^{N-1}$ over $\overline{\F}_q(y)$ (Theorem~\ref{gen:thm:A}). The subgroup $H_0$ is normal of index dividing $p-1$. Its orbits on $\Sol_N$ are blocks for $G$, all of the same size, and their number divides both $p-1$ and $p^{N-1}$. So $H_0$ is transitive on every $\Sol_N$, and, being closed, on $p\Zp$. In particular $\tau(H_0)=\Fp$, since $H_0$ is transitive on $\Sol_2\cong p\Zp/p^2$.
+\item[(F2)] The image of $G$ under $h\mapsto h'(0)\bmod p$ is $T_g$, and the image of $G^\arith$ is $T_a$. This follows from $h_\gamma'(0)\equiv\gamma\lambda/\lambda\bmod p$ and $\lambda^{p-1}=1/\Phibar'(y^p)$.
+\item[(F3)] For $N\ge2$ the multiplier $h'(0)\bmod p$ of $h\in\cA$ is determined by the action of $h$ on $p\Zp/p^N$, because $h(p)-h(0)\equiv ph'(0)\bmod p^2$. So, if $G^\geo$ contains $G^\arith\cap\cA^+$, then the multiplier induces an isomorphism $G^\arith_N/G^\geo_N\cong T_a/T_g$ of the images at every length $N\ge2$.
+\end{enumerate}
+
+\begin{theorem}\label{grp:thm:4.1}
+\leavevmode
+\begin{enumerate}
+\item[(a)] The continuous homomorphisms $\cG\to\Fp$ are the linear combinations of $\tau$, $\chi_1$ and the $\chi_h$, $h$ basic. These are linearly independent, and $\cG$ is a pro-$p$ group.
+\item[(b)] For $\chi=\beta_\tau\tau+\beta\chi_1+\sum_h\beta_h\chi_h$, the homomorphism $\gamma\mapsto\chi(h_\gamma)$ of $\Aut(\Omega/E_g)$ is the Artin--Schreier character over $E_g$ of $-A_g(\chi)$, where
+\[
+ A_g(\chi)=\beta_\tau\pi+\beta a+\beta_{n^3}w_0+\sum_m\beta_{\sn^m}c_m\in E_g .
+\]
+So $\chi$ is trivial on $H_0$ if and only if $A_g(\chi)\in\wpAS E_g$, and $H_0\Frat(\cG)$ is the common kernel of these $\chi$.
+\item[(c)] $G^\geo=\cA_{T_g}\cap\cA^\kappa$ if and only if \textup{(I$_g$)} holds. In that case $G^\arith=\cA_{T_a}\cap\cA^\kappa$, and for $N\ge2$ the constant field of the Galois closure of $k_N/\Fq(y)$ is $\F_{q^e}$, the constant field of $\Fq(y)\big(\Phibar'(y^p)^{1/(p-1)}\big)$.
+\item[(d)] \textup{(I)} implies \textup{(I$_g$)}. Condition \textup{(I$_g$)} holds for $p=5$ and $\Phi=T^{24}+T^{84}$, and for $p=5$ and $\Phi=[4]T^{49}+T^{110}+T^{174}$, where \textup{(I)} fails.
+\item[(e)] Let $C$ be the usual ring or, in the situation \eqref{grp:eq:3.4}, the ring of that situation. Suppose that $\Gamma=P(C)$ in a normalized chart, respectively in a $C$-chart, at $g_*$. Then, in that chart,
+\[
+ G^\geo=\cA_{T_g}\cap\cA(C),\qquad G^\arith=\cA_{T_a}\cap\cA(C),
+\]
+and for $N\ge2$ the constant field of the Galois closure of $k_N/\Fq(y)$ is $\F_{q^e}$.
+\end{enumerate}
+\end{theorem}
+
+For the usual ring the hypothesis of~(e) is (I), by Theorem~\ref{grp:thm:3.7B}.
+For the ring of \eqref{grp:eq:3.4} it is the independence in \eqref{grp:eq:3.6}.
+By Proposition~\ref{grp:prop:3.7C}, (I) and hence (I$_g$) hold under (H0) and under (H$^*$).
+In the two examples of~(d) the global closure is as large as for a generic $\Phi$, although the local group at $y=0$ is not.
+
+\begin{proof}
+(a) By Sections~\ref{grp:sec:3.5} and~\ref{grp:sec:3.6}, $\chi_1$ and the $\chi_h$ are homomorphisms of $\cG$.
+Lemma~\ref{grp:lem:4.0} with the usual ring shows that $\tau$ is one and that $\cG$ is pro-$p$.
+Let $\chi$ be a continuous homomorphism $\cG\to\Fp$.
+By Proposition~\ref{grp:prop:3.7A}, after subtracting a combination of $\chi_1$ and the $\chi_h$, $\chi$ vanishes on $P_\kappa$.
+Then $\chi$ is a multiple of $\tau$ by Lemma~\ref{grp:lem:4.0}(iv).
+For independence, $\tau(\tau_p)=1$ while $\chi_1$ and the $\chi_h$ vanish on $\tau_p$, and on $P_\kappa$ we use Proposition~\ref{grp:prop:3.7A}.
+
+(b) For $\chi_1$ and the $\chi_h$ this is Lemma~\ref{grp:lem:3.6A} with $\mathfrak E=E_g$.
+Now take $\chi=\tau$ and $\gamma\in\Aut(\Omega/E_g)$.
+Then $h_\gamma(0)=z_{g_0}(\gamma g_0)=\Theta(u/L)$ with $u=(\gamma g_0-g_0)/g_0\in pW(\Omega)$.
+Since $\Theta(x)\equiv x\bmod x^2$, we get $h_\gamma(0)\equiv(\gamma g_0-g_0)/([\lambda]A)\bmod p^2$.
+In this paragraph let $\xi$ denote the Witt coordinate of index $1$ of $g_0$.
+The coordinates of index $0$ of $\gamma g_0$ and $g_0$ are both $y$, so $\gamma g_0-g_0\equiv p\,[(\gamma\xi-\xi)^{1/p}]\bmod p^2$.
+As $\gamma\lambda=\lambda$ and $A\equiv1\bmod p$, this gives $\tau(h_\gamma)=\gamma\eta_1-\eta_1$ with $\eta_1=\xi^{1/p}/\lambda$.
+By Lemma~\ref{gen:lem:1.1}, $\xi=\Phibar'(y^p)^p\xi^p+P_1$.
+Substitute $\xi=\lambda^p\eta_1^p$ and use $\Phibar'(y^p)^p\lambda^{p^2}=\lambda^p$.
+This gives $\eta_1^p=\eta_1^{p^2}+P_1/\lambda^p$, that is, $\wpAS(\eta_1^p)=-\pi$.
+So $\gamma\eta_1^p-\eta_1^p\in\Fp$.
+Hence $\gamma\eta_1-\eta_1$ lies in $\Fp$ and equals its $p$-th power $\gamma\eta_1^p-\eta_1^p$.
+So $\tau(h_\gamma)$ is the Artin--Schreier character of $-\pi$.
+The remaining assertions follow from~(a) as in Theorem~\ref{grp:thm:3.7B}(b): $\cG$ is pro-$p$, so a closed subgroup containing $\Frat(\cG)$ is the common kernel of the homomorphisms to $\Fp$ that vanish on it.
+
+(c) By (F2), $G\subseteq\cA_{T_g}\cap\cA^\kappa$ and $G$ maps onto $T_g$.
+The kernel of the multiplier on $\cA_{T_g}\cap\cA^\kappa$ is $\cG$.
+So equality holds if and only if $H_0=\cG$.
+Now $H_0$ is a closed subgroup of the pro-$p$ group $\cG$.
+Hence $H_0=\cG$ if and only if $H_0\Frat(\cG)=\cG$, if and only if no nonzero $\chi$ is trivial on $H_0$.
+By~(b) this is (I$_g$).
+Suppose $H_0=\cG$.
+Then $G^\arith$ lies in $\cA^\kappa$, contains $G\supseteq\cG$ and maps onto $T_a$ by (F2), so $G^\arith=\cA_{T_a}\cap\cA^\kappa$.
+Moreover $G^\arith\cap\cA^+\subseteq\cG=H_0\subseteq G$, so (F3) gives $G^\arith_N/G^\geo_N\cong T_a/T_g$ for $N\ge2$.
+The constant field of the Galois closure of $k_N$ is therefore the extension of $\Fq$ of degree $e$.
+
+(d) Let $\chi$ satisfy $A_g(\chi)\in\wpAS E_g$.
+Embed $E_g$ into $K$ at a place over $y=0$.
+There $\pi=P_1(y)\Phibar'(y^p)/\lambda$, since $\lambda^p=\lambda/\Phibar'(y^p)$.
+Both $1/\lambda$ and $\Phibar'(y^p)$ vanish at $y=0$, so $\pi$ is integral and lies in $\wpAS K$.
+Hence $\beta a+\beta_{n^3}w_0+\sum_m\beta_{\sn^m}c_m\in\wpAS K$.
+Under (I) this gives $\beta=\beta_h=0$.
+Then $\beta_\tau\pi\in\wpAS E_g$, so $\beta_\tau\tau$ is trivial on $H_0$.
+As $\tau(H_0)=\Fp$ by (F1), $\beta_\tau=0$.
+So (I$_g$) holds.
+
+For the two examples the relations among the classes at $y=0$ are spanned by $w_0$, respectively by $w_0-\zeta a$ (Proposition~\ref{grp:prop:3.7D}).
+So $A_g(\chi)=\beta_\tau\pi+\beta_0w_0$, respectively $\beta_\tau\pi+\beta_0(w_0-\zeta a)$, for some $\beta_0\in\Fp$.
+Now localize at a place over a zero $y_1\ne0$ of $\Phibar'(y^p)$.
+There $\lambda$ has a pole, so $\pi$ vanishes and lies locally in~$\wpAS$.
+Hence $\beta_0w_0$, respectively $\beta_0(w_0-\zeta a)$, must lie locally in~$\wpAS$.
+
+For $T^{24}+T^{84}$ we have $\Phibar'(y^p)=4y^{115}(1+y^{60})^5$.
+Take $y_1$ with $y_1^{60}=-1$, a simple zero of $1+y^{12}$, of multiplicity $5$ in $1+y^{60}$.
+The tame ramification index there is $4$.
+Set $y=y_1(1+\varpi_1^4)$.
+Then $\ord\lambda=-25$ and $\ord\bar Q=-20$, since $\bar Q=2T^{60}/(1+T^{60})$.
+Up to a nonzero scalar,
+\[
+ w_0=y^{60-2-115/2}(1+y^{60})^{-7/2}\ \sim\ \varpi_1^{-70}(1+\varpi_1^4)^{1/2}\big(1+O(\varpi_1^{20})\big),
+\]
+where fractional powers of units are taken with residue $1$.
+The coefficient at $\varpi_1^{-66}$ relative to the leading coefficient is $1/2\ne0$.
+The pole of order $70$ reduces modulo $\wpAS$ to a pole of order at most $14$.
+So the reduced pole of $w_0$ is $66$, which is positive and prime to $5$, and $\beta_0=0$.
+
+For $[4]T^{49}+T^{110}+T^{174}$ we have $\Phibar'(y^p)=y^{240}(1-y)^{625}$.
+Take $y_1=1$ and $\varpi_1^4=1-y$.
+Then $\lambda=\zeta'y^{-60}\varpi_1^{-625}$ with $\zeta'\in\Fp^\times$, $\bar Q(y)=4y^{61}\varpi_1^{-500}$, and $w_0=4\zeta'^2y^{-61}\varpi_1^{-1750}$.
+Expand $y^{-61}=\sum_{n\ge0}\binom{60+n}n\varpi_1^{4n}$.
+The term $n=1$ gives a pole of order $1746$, prime to $5$, with coefficient $4\zeta'^2\cdot61\ne0$.
+Among the terms of larger pole order only $n=0$ has an exponent divisible by $5$, and its pole of order $1750$ reduces to order $350$.
+The class $a=-\lambda/y$ has pole order $625$.
+So $w_0-\zeta a$ does not lie locally in~$\wpAS$, and $\beta_0=0$.
+
+In both cases $\beta_\tau\pi\in\wpAS E_g$ remains, and $\beta_\tau=0$ as before.
+
+(e) Work in a normalized chart, respectively a $C$-chart, at $g_0=g_*$.
+Here $g_*$ is regarded as an element of $\Sol$ through an embedding of $\Omega$ into an algebraic closure of $K$.
+The coordinates of $g_*$ and $\lambda$ are algebraic over $\Fq(y)$, and $A$ and $\Theta$ lie in $W(\Omega)$.
+By Section~\ref{grp:sec:3.4} and Lemma~\ref{grp:lem:5.1}(a) for the usual ring, and by Lemma~\ref{grp:lem:ring}(7) for the second ring, $G^\geo\subseteq\cA_{T_g}\cap\cA(C)$ and $G^\arith\subseteq\cA_{T_a}\cap\cA(C)$.
+Restriction to $\Omega$ maps $\Gal(\bar K/K)$ into $\Aut(\Omega/E_g)$, as $E_g\subseteq K$.
+So $H_0=G^\geo\cap\cA^+$ is a closed subgroup of $\cG_C$ that contains $\Gamma=P(C)$.
+Let $\chi:\cG_C\to\Fp$ be a continuous homomorphism that vanishes on $H_0$.
+It vanishes on $P(C)$, so $\chi=\chi(\tau_p)\tau$ by Lemma~\ref{grp:lem:4.0}(iv).
+By (F1), $\tau(H_0)=\Fp$, so $\chi(\tau_p)=0$.
+Hence $H_0\Frat(\cG_C)=\cG_C$, and $H_0=\cG_C$ because $\cG_C$ is pro-$p$.
+Now $\cG_C$ is the kernel of the multiplier on $\cA_{T}\cap\cA(C)$ for every $T$, and $G^\arith\cap\cA^+\subseteq\cG_C=H_0$.
+As in the proof of~(c), (F2) and (F3) give $G^\geo=\cA_{T_g}\cap\cA(C)$, $G^\arith=\cA_{T_a}\cap\cA(C)$ and the constant field $\F_{q^e}$.
+\end{proof}
+
+\begin{corollary}\label{grp:cor:4.1}
+Let $p=5$ and $H=y^{25}+y^{50}$, and let $\Phi_1$ and $\Phi_2$ be the two polynomials of Proposition~\ref{grp:prop:3.7D}\textup{(5)}.
+For both, $T_g=T_a=\F_5^\times$.
+For $\Phi_1$, \textup{(I$_g$)} fails and, with $C$ the ring of \eqref{grp:eq:3.4} for $Q=25$,
+\[
+ G^\geo=G^\arith=\cA_{\F_5^\times}\cap\cA(C)
+\]
+in a $C$-chart.
+For $\Phi_2$, \textup{(I)} holds and $G^\geo=G^\arith=\cA_{\F_5^\times}\cap\cA^1$.
+\end{corollary}
+
+\begin{proof}
+Both polynomials have the same reduced derivative.
+For $\Phi_1$ it is $\Phibar_1'(T)=T^{25}(T-H(T))^{23}$ up to a unit scalar, because $H'\equiv0$ and $-24\equiv1\bmod5$.
+Since $H(y^5)=H(y)^5$, $\Phibar_1'(y^5)=y^{125}(y-H(y))^{115}$.
+The polynomial $y-H(y)$ has derivative $1$, so its roots are simple, and it has nonzero roots.
+At a nonzero root the order $115$ of $\Phibar_1'(y^5)$ is odd.
+So $\lambda^4=1/\Phibar_1'(y^5)$ defines an extension that is totally ramified of degree $4$ there, and $T_g=\F_5^\times$, hence $T_a=\F_5^\times$.
+By Proposition~\ref{grp:prop:3.7D}(5), for $\Phi_1$ condition (I$_g$) fails and $\Gamma=P(C)$ in a $C$-chart, and for $\Phi_2$ condition (I) holds.
+Theorem~\ref{grp:thm:4.1}(e) gives the groups.
+\end{proof}
+
+So global independence is not automatic, while the global closure of $\Phi_1$ is still the full group of its coefficient ring.
+
+\begin{remark}\label{grp:rem:4.2}
+The global groups at every finite length, with or without (I$_g$), are determined by finitely many scalar data and computable by a finite procedure.
+One writes the tower on the curve $\lambda^{p-1}\Phibar'(y^p)=1$ through the Witt substitution
+\begin{equation}\label{grp:eq:4.1}
+ B(z)=\frac{[X]-[y]+\Phi\big([y]^p+[\lambda]^pz\big)}{[\lambda]},
+\end{equation}
+so that $g=[y]+[\lambda]Z(z)$ solves $g=[X]+\Phi(\sigma g)$ whenever $Z=B\circ\sigma Z$.
+Generators of $G^\geo$ and $G^\arith$ are then explicit substitutions obtained from $B$ at one point of the curve, and the order at length $N$ is found by sifting them.
+For $p=3$ and $\Phi=[2]T^2$, Theorem~\ref{grp:thm:5.3} gives $|G^\geo_3|=162$, and this agrees with a direct computation.
+\end{remark}
+
+\subsection{A linearization lemma}\label{grp:sec:5.2}
+
+The orders of the finite images are indices of modules of functions. The
+reduction rests on the following lemma, applied once to the whole space
+$p\Zp$ and once to the ball of a branch.
+
+\begin{lemma}\label{grp:lem:5.2}
+Let $\mathcal E$ be a set, $\Int$ the ring of functions $\mathcal E\to\Zp$,
+$\nu:\mathcal E\to\Q_p$ a function, $\cC\subseteq\Int$ a subring, and
+$X,X',X''$ ideals of $\cC$ with
+\[
+ X''X\subseteq X',\qquad X'\subseteq p\Int,\qquad \nu X''\subseteq p\Int,\qquad \nu^2X''\subseteq\Int .
+\]
+For $N\ge0$ let $\mathsf A$ be the set of classes modulo $p^N\Int$ of the
+functions $\nu+x+\nu x'$ with $x\in X$, $x'\in X'$, and $\mathsf U$ the set of
+classes of the functions $\nu/(1+\nu\Gamma)$ with $\Gamma\in X''$. Then
+\[
+ \frac{|\mathsf A|\cdot|\mathsf U|}{|\mathsf A\cap\mathsf U|}=\big[X+\nu X'+\nu^2X''+p^N\Int:p^N\Int\big].
+\]
+\end{lemma}
+
+\begin{proof}
+Put $V=X+\nu X'+p^N\Int$, a $\cC$-module. Then $|\mathsf A|=[V:p^N\Int]$.
+Since $\nu/(1+\nu\Gamma)-\nu/(1+\nu\Gamma')=\nu^2(\Gamma'-\Gamma)$ times a unit,
+$|\mathsf U|=|X''/\mathfrak b|$ with $\mathfrak b=\{\Gamma:\nu^2\Gamma\in p^N\Int\}$, and
+$|\mathsf A\cap\mathsf U|=|\mathfrak s/\mathfrak b|$ with
+$\mathfrak s=\{\Gamma\in X'':\mathsf e(\Gamma)\in V\}$ and
+$\mathsf e(\Gamma)=\nu/(1+\nu\Gamma)-\nu=-\nu^2\Gamma/(1+\nu\Gamma)$. Let
+$\mathfrak a_m=\{\Gamma\in X'':\nu^2\Gamma\in X+\nu X'+p^m\Int\}$, an ideal of
+$\cC$ with $\mathfrak a_0=X''$, and $\mathfrak a=\mathfrak a_N$. We claim
+$\mathfrak s=\mathfrak a$. Then
+$|\mathsf A||\mathsf U|/|\mathsf A\cap\mathsf U|=[V:p^N\Int]\cdot|X''/\mathfrak a|$,
+and $X''/\mathfrak a\cong(\nu^2X''+V)/V$, which is the assertion.
+
+($\mathfrak a\subseteq\mathfrak s$.) Let $\Gamma\in\mathfrak a$ and
+$M_k=(\nu\Gamma)^k\nu^2\Gamma$. Then $M_0\in V$. If
+$M_{k-1}\equiv x+\nu x'\bmod p^N\Int$, then
+$M_k\equiv\nu(\Gamma x)+\nu^2(\Gamma x')$. Here $\Gamma x\in X'$ and
+$\Gamma x'\in\mathfrak a$, since $\mathfrak a$ is an ideal, so $M_k\in V$, using
+that $\nu\Gamma\in\Int$ preserves $p^N\Int$. Now
+$\mathsf e(\Gamma)=\sum_k(-1)^{k+1}M_k$ with $M_k\in p^k\Int$.
+
+($\mathfrak s\subseteq\mathfrak a$.) Let $\Gamma\in\mathfrak s$ with
+$\mathsf e(\Gamma)\equiv x+\nu x'\bmod p^N$. Then
+$-\nu^2\Gamma=\mathsf e(\Gamma)(1+\nu\Gamma)\equiv\mathsf e(\Gamma)+\nu(\Gamma x)+(\nu^2\Gamma)x'$.
+If $\Gamma\in\mathfrak a_m$ with $m<N$, write
+$\nu^2\Gamma=x_1+\nu x_1'+p^m\iota$. Then
+$(\nu^2\Gamma)x'=x_1x'+\nu x_1'x'+p^m\iota x'\in X+\nu X'+p^{m+1}\Int$,
+because $x'\in p\Int$. So $\Gamma\in\mathfrak a_{m+1}$, and induction from
+$\mathfrak a_0$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{grp:cor:5.2}
+Let a group $\cG$ of bijections of a set $\mathcal E$ with coordinate $\nu$ be a
+product $\cG=\mathcal B\cdot\mathcal U$ of two subgroups acting by
+$\nu\mapsto\nu+x+\nu x'$ and $\nu\mapsto\nu/(1+\nu\Gamma)$, with all
+$(x,x')\in X\times X'$ and all $\Gamma\in X''$ occurring. Then the image of
+$\cG$ on $\mathcal E$ modulo $p^N$ has order
+$[X+\nu X'+\nu^2X''+p^N\Int:p^N\Int]$.
+\end{corollary}
+
+\begin{proof}
+For subgroups $\mathsf A,\mathsf U$ of a finite group,
+$|\mathsf A\mathsf U|=|\mathsf A||\mathsf U|/|\mathsf A\cap\mathsf U|$. Apply
+Lemma~\ref{grp:lem:5.2}.
+\end{proof}
+
+\subsection{The order of the global group}\label{grp:sec:5.3}
+
+Apply Corollary~\ref{grp:cor:5.2} to the usual ring and to the ring of
+\eqref{grp:eq:3.4}, with $\mathcal E=\Zp\ni w$, $\nu=pw$,
+$\cC=\{F(pw):F\in C\}$, $X=\{b(pw):b\in C,\ b(0),b'(0)\in p\Zp\}$,
+$X'=\{a(pw):a\in C,\ a(0)\in p\Zp\}$ and $X''=\cC$. By
+Lemma~\ref{grp:lem:5.1}(c), $\cA^+\cap\cA(C)=B^+_{\rm adm}U^-$, and $B^+_{\rm
+adm}$ acts by $\nu\mapsto\nu+b+(a-1)\nu$ while $U^-$ acts by
+$\nu\mapsto\nu/(1+c\nu)$. The hypotheses of Lemma~\ref{grp:lem:5.2} hold,
+since $X\subseteq X'\subseteq p\Int$. So the image of $\cA^+\cap\cA(C)$ on
+$p\Zp/p^N$ has the order of $\mathfrak T$ modulo $p^N$, where
+$\mathfrak T=X+pwX'+p^2w^2\cC$ is the closed span of
+\[
+ p,\qquad p^2w,\qquad p^{\,j+e_{j-1}}w^j\quad(j\ge2),
+\]
+because $\min(\epsilon_j,\epsilon_{j-1},\epsilon_{j-2})=e_{j-1}$ for $j\ge2$,
+with $\epsilon_0=0$.
+
+\begin{lemma}\label{grp:lem:5.3}
+$\mathfrak T=\widehat\bigoplus_{j\ge0}p^{T(j)}\Zp\binom wj$ with $T(0)=1$,
+$T(1)=2$ and $T(j)=j+v_p(j!)+e_{j-1}$ for $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+We have $w^j=\sum_{i\le j}S(j,i)\,i!\binom wi$, with $S$ the Stirling numbers of
+the second kind. The claim is unitriangularity: for $2\le i<j$,
+$j-i+v_p(S(j,i))\ge e_{i-1}-e_{j-1}$. The components at $i=1$ have valuation at
+least $j\ge2$, $S(j,0)=0$, and the entries tend to $0$ away from the diagonal.
+For the ring of \eqref{grp:eq:3.4} this is immediate, since all exponents are
+$0$ or $1$. For the usual ring let $a=v_p(j(j-1)(j-2))=v_p(j_0)$ with
+$j_0\in\{j,j-1,j-2\}$, and $m=j-i$. The right side is at most
+$\min(\kappa',a)$. If $m\ge\min(\kappa',a)$ we are done. If $m\le2$ and
+$j_0\in\{i,i-1,i-2\}$, then $e_{i-1}\le e_{j-1}$. The remaining cases with
+$m\le2$ are $m=1$, $j_0=j$, where $S(j,j-1)=\binom j2$ has valuation $a$, and
+$m=2$, $j_0\in\{j,j-1\}$, where $S(j,j-2)=\binom j3+3\binom j4$ has valuation at
+least $a-1$. For $3\le m<a$ write $S(j,j-m)=\sum_{r=1}^mS_2(m+r,r)\binom j{m+r}$,
+with $S_2$ the associated Stirling numbers, and
+$\binom js=\sum_{i'\le2}\binom{j-j_0}{i'}\binom{j_0}{s-i'}$ with $s-i'\ge2$. Then
+$v_p\binom{j_0}{s'}\ge a-v_p(s')\ge a-\lfloor\log_p(2m)\rfloor\ge a-m$.
+\end{proof}
+
+\begin{theorem}\label{grp:thm:5.3}
+Let $C$ be the usual ring, or the ring of \eqref{grp:eq:3.4}, and suppose that
+$G^\geo=\cA_{T_g}\cap\cA(C)$, as under \textup{(I$_g$)}
+(Theorem~\ref{grp:thm:4.1}(c)) or in the situation of
+Theorem~\ref{grp:thm:4.1}(e). For $N\ge2$, with $e_j$ the exponents of $C$,
+\begin{multline*}
+ \log_p|G^\geo_N|-\log_p|T_g|=(N-1)+(N-2)+\sum_{j\ge2}\max\big(0,\,N-j-v_p(j!)-e_{j-1}\big)\\
+ =\frac{p-1}{2p}N^2+O(N\log N),
+\end{multline*}
+and $|G^\arith_N|=e\,|G^\geo_N|$. For the usual ring the value for $\kappa$
+differs from the value for $\kappa=0$ by at most $\kappa N$.
+\end{theorem}
+
+\begin{proof}
+By (F3) the multiplier is determined on $p\Zp/p^N$ for $N\ge2$, so
+$|G^\geo_N|=|T_g|\cdot|\mathrm{Im}_N(\cA^+\cap\cA(C))|$. By
+Lemma~\ref{grp:lem:5.3} the second factor is $p^{\sum_j\max(0,N-T(j))}$, which
+is the displayed sum. Since $j+v_p(j!)=jp/(p-1)+O(\log j)$, the terms are
+nonzero only for $j\le N(p-1)/p+O(\log N)$, the exponents $e_j$ are bounded,
+and the sum is $(p-1)N^2/(2p)+O(N\log N)$. The arithmetic group is (F3) with
+(F2). Since $0\le e_j\le\kappa$ and $x\mapsto\max(0,x)$ is $1$-Lipschitz, at
+most $N$ terms change, each by at most $\kappa$.
+\end{proof}
+
+For the iterated wreath product of $N-1$ copies of $C_p$, the Sylow
+$p$-subgroup of $\Sym(p^{N-1})$, the exponent is $(p^{N-1}-1)/(p-1)$. For the
+pair of Proposition~\ref{grp:prop:3.7D}(5) at $p=5$ and $N=7$ the wild
+exponents are $21$ for $\Phi_1$, with $e_1,\dots,e_5=0,1,1,1,1$ for the ring of
+\eqref{grp:eq:3.4} with $Q=25$, and $22$ for $\Phi_2$, with
+$e_1,\dots,e_5=0,1,1,0,0$ for the usual ring with $\kappa=1$. The terms are
+$6,5,5,3,2,0$ and $6,5,5,3,2,1$.
+
+\begin{proposition}\label{grp:prop:5.5}
+In the situation of Theorem~\ref{grp:thm:5.3}, length one is trivial and
+length two has group $\Fp\rtimes T_g$. The wild part of $G^\geo_N$ is a Sylow
+$p$-subgroup of the symmetric group on $\Sol_N$ exactly for $N\le2$, and for
+$N=3$ when $p=3$. For every $\Phi$ satisfying the hypotheses of
+Theorem~\ref{gen:thm:B}, the derived lengths of the finite images of $\Gamma$
+are unbounded.
+\end{proposition}
+
+\begin{proof}
+Write $W_N$ for the wild exponent of Theorem~\ref{grp:thm:5.3}. Then $W_1=0$,
+$W_2=1$, and $W_3=2+1+1=4$ since $e_1=0$. This equals $(p^2-1)/(p-1)=p+1$ if
+and only if $p=3$. In general
+$W_N\le(N-1)+(N-2)+\sum_{j=2}^{N-1}(N-j)$, so $W_{N+1}-W_N\le N+1$, while the
+Sylow exponent grows by $p^{N-1}\ge N+1$. Since $W_3=4<p+1$ for $p\ge5$ and
+$W_4\le8<13$ for $p=3$, the wild order is strictly smaller than the Sylow
+order from $N=3$ for $p\ge5$ and from $N=4$ for $p=3$, even for the ambient
+group $\cA^+\cap\cA(C)$.
+
+If a closed subgroup of $\Nott(\Zp)$ has nonzero graded pieces at all weights
+$\ge a$, its derived group has nonzero graded pieces at all weights
+$j\ge2a+1$, by bracketing the weights $a$ and $j-a$: the leading coefficient
+$\pm(j-2a)xy$ of Section~\ref{grp:sec:3.2} is nonzero in $\Zp$. By
+Proposition~\ref{grp:prop:lie} every $\gr_j\Gamma$ is nonzero, so every
+derived subgroup of $\Gamma$ is nontrivial. As $\Gamma$ acts faithfully on the
+inverse limit of the finite balls, the derived lengths of its finite images
+are unbounded.
+\end{proof}
+
+By Proposition~\ref{grp:prop:3.7A} the Frattini quotient of $P_\kappa$ has a
+basis dual to $\chi_1$, $\chi_{n^3}$ (for $p\ge5$) and the $\chi_{\mathsf n^m}$.
+By the triangularity of Lemma~\ref{grp:lem:3.5}(2), the form $\chi_{\mathsf
+n^m}$ first sees the weight $pm-1$. So minimal topological generators of
+$P_\kappa$ can be chosen in the weights $1$, $2$ and $pm-1$,
+$1\le m\le p^{\kappa'-1}$ (for $p=3$: $1$ and $3m-1$).
+
+\subsection{The groups of the branches}\label{grp:sec:5.4}
+
+Fix a departure $\ell$ and a branch $z_0$ with $v_p(z_0)=\ell$ in a normalized
+chart at $g_*$. By Theorem~\ref{gen:thm:B} and Proposition~\ref{grp:prop:2},
+the $\Gamma$-orbit of $z_0$ is the ball $z_0+p^{2\ell}\Zp$, with labels
+$n_0+\Zp$. It is the set of embeddings of the branch. So the Galois group of
+the normal closure of $M_r/K$ is the image of $\Gamma$ on this ball modulo
+$p^{2\ell+r}$, and over $F$ it is the image of $\Gamma\rtimes\mu_d$ on the $d$
+balls $sz_0+p^{2\ell}\Zp$, of order $d$ times the order of the image of
+$\Gamma$ on their union.
+
+Let $C$ be the usual ring, the ring $C^1$ in the situation of
+Proposition~\ref{grp:prop:3.7D}(3), or the ring of \eqref{grp:eq:3.4}. Apply
+Corollary~\ref{grp:cor:5.2} with $\mathcal E$ the ball, or the $d$ balls, in the
+label coordinate $\nu=n=1/z$, with $N=r$, $\cC=X=\{F(1/n):F\in C\}$,
+$X'=\{F(1/n):F\in C_0\}$, $X''=\{F(1/n):F\in C_{00}\}$, and
+$\cG=P(C)=B^-_1U^+_0$ (Lemma~\ref{grp:lem:5.1}(d)). Here $B^-_1$ acts by
+$n\mapsto\gamma+an=n+\gamma+n(a-1)$ and $U^+_0$ by $n\mapsto n/(1+n\beta)$. The
+hypotheses of Lemma~\ref{grp:lem:5.2} hold: since $z\in p^\ell\Zp$,
+$C_0\subseteq p\Int$ on the ball, $n\beta=\beta(z)/z\in p\Int$,
+$n^2\beta=\beta(z)/z^2\in\Int$, and $C_{00}C\subseteq C_0$. So the image of
+$P(C)$ has the order of
+$X+nX'+n^2X''=\{\gamma(z)+a(z)/z+\beta(z)/z^2\}$ modulo $p^r$. In this module
+the coefficient of $z^k$ ranges over
+$p^{\min(\epsilon_k,\epsilon_{k+1},\epsilon_{k+2})}\Zp=p^{e_{k+1}}\Zp$. In the
+label coordinate, it is the set
+\[
+ \mathfrak L=\Big\{\,n\mapsto\sum_{k\ge0}t_kn^{-k}\ :\ t_k\in p^{e_{k+1}}\Zp\Big\},
+\]
+the set of first-order displacements of $P(C)$. So, if $\Gamma=P(C)$,
+\begin{equation}\label{grp:eq:5.3}
+\begin{gathered}
+ |G_K(M_r)|=\big[\mathfrak L+p^r\Int:p^r\Int\big]\ \text{on the ball},\\
+ |G_F(M_r)|=d\cdot\big[\mathfrak L+p^r\Int:p^r\Int\big]\ \text{on the $d$ balls},
+\end{gathered}
+\end{equation}
+where $G_K(M_r)$ and $G_F(M_r)$ are the Galois groups of the normal closures of
+$M_r$ over $K$ and over $F$. Without this hypothesis these are upper bounds.
+
+\emph{Elementary divisors.} On the ball write $z=z_0Y$ with
+$Y=(1+z_0x)^{-1}$, where $n=n_0+x$. Then $Y$ ranges over
+$1+p^\ell\Zp=\gamma^{\Zp}$ with $\gamma=1+p^\ell$. Write $Y=\gamma^\xi$, which
+identifies the ball with $\Zp$. So $\mathfrak L$ on the ball is the closed span
+of the functions $p^{E_k}\gamma^{k\xi}$ times units, with $E_k=k\ell+e_{k+1}$,
+$k\ge0$. Over $F$, the functions on the $d$ balls decompose into the
+eigenspaces of $\mu_d$, for the characters $s\mapsto s^c$, $c\in\Z/d$, since
+$p\nmid d$. The eigenspace $c$ of $\mathfrak L$ is spanned by the
+$p^{e_{k+1}}z^k$ with $k=c+dj$. On the ball $s=1$ factor out the unit $Y^c$ and
+write $Y^d=\gamma^\xi$. This gives the span of $p^{E^{(c)}_j}\gamma^{j\xi}$
+with $E^{(c)}_j=(c+dj)\ell+e_{c+dj+1}$, $j\ge0$.
+
+\begin{lemma}[Weighted orderings]\label{grp:lem:5.4}
+Let $\ell\ge1$, $\gamma=1+p^\ell$, and $E:\Z_{\ge0}\to\Z_{\ge0}$ with
+$E_k\to\infty$. Choose $k'_0,k'_1,\dots$ successively so that
+$k'_i\notin\{k'_t:t<i\}$ minimizes $E_k+\sum_{t<i}v_p(k-k'_t)$, and let
+$\mathsf w_i$ be this minimum. Then $\mathsf w_0\le\mathsf w_1\le\cdots$, and the
+closed $\Zp$-span $\mathfrak L_E$ of the functions $p^{E_k}\gamma^{k\xi}$,
+$k\ge0$, in $\Int=C(\Zp,\Zp)$ is $\widehat\bigoplus_ip^{i\ell+\mathsf w_i}\Zp\,b_i$
+for a suitable orthonormal basis $(b_i)$ of $\Int$. So the numbers
+$\mathsf w_i$ do not depend on the choices, and
+$\log_p[\mathfrak L_E+p^r\Int:p^r\Int]=\sum_i\max(0,r-i\ell-\mathsf w_i)$.
+\end{lemma}
+
+\begin{proof}
+$\mathsf w_{i+1}\ge\mathsf w_i$, as the minimum of a larger function over a
+smaller set. Put $\gamma^k-1=p^\ell t_k$. Then $t_k\in\Zp$ and
+$v_p(t_k-t_{k'})=v_p(k-k')$, since $\gamma^k-\gamma^{k'}=\gamma^{k'}(\gamma^{k-k'}-1)$.
+In the Mahler basis,
+$p^{E_k}\gamma^{k\xi}=\sum_ip^{E_k+i\ell}t_k^i\binom\xi i$, so the matrix of
+$\mathfrak L_E$ is $\mathsf A_{k,i}=p^{E_k}t_k^ip^{i\ell}$. Let
+$Q_i(T)=\prod_{t<i}(T-t_{k'_t})=\sum_{j\le i}u_{ji}T^j$, with $u_{ji}\in\Zp$
+and $u_{ii}=1$. The matrix $\mathsf U=\big(u_{ji}p^{(i-j)\ell}\big)_{j\le i}$ is
+integral and upper unitriangular, and so is $\mathsf U^{-1}$, with
+$(\mathsf U^{-1})_{ij}\in p^{(j-i)\ell}\Zp$. So
+$b_i'=\sum_{j\ge i}(\mathsf U^{-1})_{ij}\binom\xi j$ converges, and $(b_i')$ is
+again an orthonormal basis of $\Int$. In it the matrix is
+$\mathsf A'=\mathsf A\mathsf U$ with $\mathsf A'_{k,i}=p^{E_k+i\ell}Q_i(t_k)$. By
+the choice of the $k'_i$,
+$v_p(\mathsf A'_{k,i})=i\ell+E_k+\sum_{t<i}v_p(k-k'_t)\ge i\ell+\mathsf w_i$ for
+$k\notin\{k'_t:t<i\}$, with equality for $k=k'_i$, and $\mathsf A'_{k'_t,i}=0$
+for $t<i$. So $\mathsf A'=\mathsf B\cdot\mathrm{diag}(p^{i\ell+\mathsf w_i})$ with
+$\mathsf B$ integral, and the rows $k'_0,k'_1,\dots$ of $\mathsf B$ form a lower
+triangular matrix with unit diagonal. Hence the span of the rows of $\mathsf B$
+is dense in $\Int$, since modulo $p^r$ only the columns with $i\ell<r$ matter,
+and $\mathfrak L_E=\widehat\bigoplus p^{i\ell+\mathsf w_i}\Zp b_i'$. The
+exponents $i\ell+\mathsf w_i$ increase strictly, so they are determined by
+$\mathfrak L_E$.
+\end{proof}
+
+For $E=0$ and $\ell=0$ this is the description of integer-valued polynomials
+by $p$-orderings due to Bhargava \cite{Bhargava1997,Bhargava2009}. The
+independence of the greedy values from the choices in the weighted case is
+also proved by Grinberg and Petrov \cite[Corollary~5.1]{GrinbergPetrov2021}.
+
+\begin{theorem}[Branch orders]\label{grp:thm:5.4}
+Suppose $\Gamma=P(C)$ for one of the rings above, which includes the case
+\textup{(I)}, the case of Proposition~\ref{grp:prop:3.7D}(3) with the ring
+$C^1$, and the case of \eqref{grp:eq:3.4} with \eqref{grp:eq:3.6}. Let
+$\mathsf w_i$ and $\mathsf w^{(c)}_i$ be the numbers of Lemma~\ref{grp:lem:5.4}
+for the weights $E_k=k\ell+e_{k+1}$ and $E^{(c)}_j=(c+dj)\ell+e_{c+dj+1}$. Then
+\begin{equation}\label{grp:eq:5.4}
+\begin{gathered}
+ \log_p|G_K(M_r)|=\sum_{i\ge0}\max(0,r-i\ell-\mathsf w_i),\\
+ \log_p\frac{|G_F(M_r)|}d=\sum_{c=0}^{d-1}\sum_{i\ge0}\max(0,r-i\ell-\mathsf w^{(c)}_i).
+\end{gathered}
+\end{equation}
+If $\sup_je_j\le\ell$, in particular if $\kappa\le\ell$, then $k'_i=i$,
+$\mathsf w_i=i\ell+e_{i+1}+v_p(i!)$ and
+$\mathsf w^{(c)}_i=(c+di)\ell+e_{c+di+1}+v_p(i!)$, so
+\begin{gather*}
+ \log_p|G_K(M_r)|=\sum_{a\ge0}\max\big(0,\,r-2\ell a-v_p(a!)-e_{a+1}\big),\\
+ \log_p\frac{|G_F(M_r)|}d=\sum_{c=0}^{d-1}\sum_{a\ge0}\max\big(0,\,r-\ell(c+(d+1)a)-v_p(a!)-e_{c+da+1}\big).
+\end{gather*}
+\end{theorem}
+
+\begin{proof}
+By Section~\ref{grp:sec:3.8} the group over $F$ is $\Gamma\rtimes\mu_d$, so the
+index formula \eqref{grp:eq:5.3} applies, and Lemma~\ref{grp:lem:5.4} computes
+the indices on each eigenspace. If $\sup_je_j\le\ell$, then for $k>i$
+\[
+ E_k+\sum_{t<i}v_p(k-t)=k\ell+e_{k+1}+v_p\Big(\binom kii!\Big)\ge i\ell+\ell+v_p(i!)\ge i\ell+e_{i+1}+v_p(i!),
+\]
+the value at $k=i$. So $k'_i=i$ is a valid choice. The same argument applies
+with $(c+dk)\ell\ge(c+di)\ell+\ell$. For the usual ring $e_j\le\kappa$, so
+$\kappa\le\ell$ suffices.
+\end{proof}
+
+For $\kappa>\ell$ the diagonal formulas can fail. For $p=5$, $\kappa=2$ and
+$\ell=1$, the diagonal exponents at $a=22,23$ are $50,50$, with $e_{23}=2$ and
+$e_{24}=0$. In Lemma~\ref{grp:lem:5.4} the index $k=23$, with $e_{24}=0$, is
+chosen at step $22$ before $k=22$, and the elementary divisors there are
+$49,51$. So the order at $r=50$ exceeds the diagonal count by a factor $p$.
+For the pair of Proposition~\ref{grp:prop:3.7D}(5) at $\ell=1$ and $r=7$ the
+exponents of \eqref{grp:eq:5.4} are $13$ for $\Phi_1$ and $14$ for $\Phi_2$.
+
+\begin{remark}\label{grp:rem:5.4}
+Without the hypothesis $\Gamma=P(C)$ the orders $|G_K(M_r)|$ and $|G_F(M_r)|$
+are still determined by finitely many scalar residues and computable by a
+finite procedure, by the difference quotients of the label action on the
+ball. We do not use this.
+\end{remark}
+
+\emph{Consistency with Theorem~\ref{gen:thm:C}.} Assume (I). On the ball write
+$Y=1+p^\ell x''$ with $x''\in\Zp$. The rows $k\ge1$ are congruent to
+$p^{e_{k+1}+k\ell}$ times constants plus $kp^{e_{k+1}+(k+1)\ell}x''$ modulo
+$p^{e_{k+1}+(k+2)\ell}$, and $e_{k+1}+(k+1)\ell+v_p(k)\ge2\ell+\kappa$ with
+equality for $k=1$, since $e_2=\kappa$. The quadratic terms have exponent at
+least $4\ell+\kappa$. So the image is cyclic of order $p^r$ exactly for
+$r\le2\ell+\kappa$, and it has order $p^{r+1}$ at $r=2\ell+\kappa+1$, as in
+Theorem~\ref{gen:thm:C}(1) with $h=2\ell+\kappa$. Over $F$ the eigenspace $c=1$
+starts at exponent $\ell+e_2=\ell+\kappa$, as in Theorem~\ref{gen:thm:C}(2)
+with $m=\ell+\kappa$.
+
+\emph{The dependent tie of Proposition~\ref{grp:prop:3.7D}(4).} Here
+$\Gamma=M_2$ is a proper subgroup of $P_1$, and the ball matters even at fixed
+departure.
+
+\begin{proposition}\label{grp:prop:5.5tie}
+Let $p=5$ and $\Phi=[4]T^{49}+T^{110}+T^{174}$, with $\zeta=1$ in
+Proposition~\ref{grp:prop:3.7D}(4). Let $u_0=z_0/5^\ell\bmod5$ and let $P(r)$
+be the first sum of \eqref{grp:eq:5.4} with $p=5$ and $\kappa=1$. Here $d=1$.
+The exponent of $|G_K(M_r)|=|G_F(M_r)|$ is
+\begin{equation}\label{grp:eq:5.5}
+ P(r)-[r>2\ell+1]-
+ \begin{cases}
+ [r>4\ell+1]&\ell\ge2,\\
+ [r>6]+[r=6][u_0=3]&\ell=1.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $J$ be the pointwise stabilizer of the ball modulo $5^{2\ell+r}$ in $P_1$.
+For the inclusions $M_2\subset M\subset P_1$, each of index $5$, each index
+survives on the ball if and only if the corresponding character vanishes on
+the intersection of the larger group with $J$. Write
+$f(z)=1/h(z)-1/z=\sum C_iz^i$, so that $C_0=-b_1$, $C_1=-\Schw(0)$ and
+$C_2=-\Schw_1/4$, with $5\mid C_1,C_2$. Membership in $J$ means
+$f(z_0+5^{2\ell}x)\equiv0\bmod5^r$ for all $x$. Modulo the precisions used below
+the Taylor terms of degree at least $4$ vanish: we need at most $4\ell+2$ for
+$\ell\ge2$, and $7$ for $\ell=1$. The remaining Taylor coefficients must vanish
+separately, by interpolation. By Lemma~\ref{grp:lem:3.3} we may prescribe
+$C_0,C_1,C_2,C_3$ freely subject to the stated divisibilities, and adjust
+$C_0$ last by a translation of the label.
+
+On $J$, $5\mid C_0$. So the first character detects $C_1/5$. It is free
+through $r=2\ell+1$ and forced to vanish modulo $5$ afterwards by the linear
+Taylor term. On $J\cap M$, when $r\ge2$, $25\mid C_0$, and the second character
+detects $C_1/25+8C_2/5\bmod5$. This is free through $r=2\ell+2$, by varying
+$C_1$ in $25\Z_5$, which also gives nonvanishing at smaller $r$ by nesting. For
+$\ell\ge2$ and larger $r$ the linear term forces $125\mid C_1$. Until
+$r=4\ell+1$ we may set $C_2=5$ and choose $C_1$ to cancel the linear term.
+Indeed, for fixed higher elementary factors, the derivative as a function of
+$C_1$ is $C_1$ plus an integral convergent series whose nonconstant
+coefficients are divisible by $5$, so the cancellation lifts one digit at a
+time. At $r=4\ell+2$ the quadratic term forces $25\mid C_2$.
+
+For $\ell=1$, at $r=5$ the linear term gives
+$C_1/25\equiv-2u_0C_2/5-3u_0^2C_3\bmod5$, which still leaves the second
+character free. At $r=6$ also $C_2/5\equiv-3u_0C_3\bmod5$, and the character
+becomes $3u_0(u_0-8)C_3$. Every $C_3\bmod5$ occurs here, by choosing $C_2$
+accordingly, lifting the linear cancellation in $C_1$ and then adjusting
+$C_0$. At $r=7$ the cubic term forces $5\mid C_3$. This proves
+\eqref{grp:eq:5.5}.
+\end{proof}
+

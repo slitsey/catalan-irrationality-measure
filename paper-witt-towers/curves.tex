@@ -1,0 +1,786 @@
+% Section 9: genus, p-rank and a-number of the curves C_N (writer W6).
+\section{Genus, \texorpdfstring{$p$}{p}-rank and \texorpdfstring{$a$}{a}-number of the curves \texorpdfstring{$C_N$}{C\_N}}\label{sec:curves}
+
+Let $C_N$ be the smooth projective curve over $\Fq$ with function field $k_N$.
+By Theorem~\ref{gen:thm:A}(1) the place $y=\infty$ has a unique place of
+$k_N$ above it, and this place has degree one. Hence $\Fq$ is algebraically
+closed in $k_N$, and $C_N$ is geometrically integral. Its genus $g_N$, its
+$p$-rank $f_N$ and its $a$-number $a_N$ are geometric invariants. We compute
+them over $k=\Fpbar$ and keep the notation $C_N$ for the base change to $k$.
+
+This section turns the ramification data of Theorems~\ref{gen:thm:A}
+and~\ref{gen:thm:B} and of Section~\ref{sec:critical} into these invariants.
+The genus comes from the Riemann--Hurwitz formula. The $p$-rank comes from an
+Euler characteristic computation in \'etale cohomology with coefficients in
+$k$, in the manner of Crew's proof of the Deuring--Shafarevich formula
+\cite{Crew1984}. It needs only the number of places over each branch point
+and a fixed point count for one tame element of the Galois closure. Both
+results hold for every $\Phi$, and both become closed formulas when every
+critical place has $X(y_i)\ne0$ and $\mu_i\le p-2$. For the $p$-rank this formula contains the $p$-rank of an
+explicit tame Kummer cover of $\mathbb P^1$. For the $a$-number we prove
+a lower bound by pulling back differentials along $C_N\to C_{N-1}$. When the
+steps of the tower are Galois we combine it with the bounds of Booher and Cais
+for Artin--Schreier covers \cite{BooherCais2020}.
+
+\subsection*{Hypotheses and notation}
+Throughout this section $\Phi$ satisfies the hypotheses of
+Theorems~\ref{gen:thm:A} and~\ref{gen:thm:B}: $0,1\notin S$, $p\nmid t$,
+$t\not\equiv1\pmod p$ and $p\nmid n$. Nothing else is assumed. Three kinds of
+places carry ramification, and each kind has its own constants. We write
+$c_0=c(t)$, $d_0=d(t)$, $D_0=D(t)$ for the constants of $t$ at $y=0$, and
+$c_\infty=c(n)$, $d_\infty=d(n)$, $D_\infty=D(n)$ for the constants of $n$ at
+$y=\infty$. Let $y_1,\dots,y_s$ be the critical places and $\mu_i$ the
+multiplicity of $y_i$. At $y_i$ we write
+\[
+ c_i=\gcd(p-1,\mu_i),\qquad d_i=\frac{p-1}{c_i},\qquad
+ \rho_i=1+\frac{p\mu_i}{p-1},\qquad D_i=d_i\rho_i ,
+\]
+and $j(y_i)$, $u^\chi_m(y_i)$ for the invariants of
+Theorem~\ref{crit:thm:1.2}. In Section~\ref{sec:critical} these constants
+carry no subscript, and the letter $t$ there also denotes a Teichm\"uller
+element. In this section the subscript names the place, and $t=\min S$. As in
+Section~\ref{sec:setting}, $B_j(D)=D(p^{2j+1}+1)/(p+1)$. Finally
+$M=\lfloor(N-1)/2\rfloor$.
+
+\subsection{The ramification of \texorpdfstring{$C_N\to\mathbb P^1$}{C\_N -> P1}}
+
+The cover $C_N\to\mathbb P^1_y$ is separable by Lemma~\ref{gen:lem:1.1}. We
+first locate its branch points and then compute the different exponents over
+$\infty$ and over $0$.
+
+\begin{lemma}\label{inv:lem:0}
+The morphism $C_N\to\mathbb P^1_y$ is unramified outside the points $0$,
+$\infty$ and $y_1,\dots,y_s$. Moreover $s=0$ if and only if $\Phi=[a]T^t$ is a
+monomial.
+\end{lemma}
+
+\begin{proof}
+Let $y_0\ne0$ be a finite point. Since $\Phibar'(y^p)=\tPhi'(y)^p$, the
+condition $\Phibar'(y_0^p)\ne0$ of Lemma~\ref{gen:lem:1.3} fails exactly when
+$\tPhi'(y_0)=0$, that is, when $y_0$ is a critical place. This proves the first
+statement. Next,
+\[
+ \tPhi'(y)=y^{t-1}\big(t\,a_t^{1/p}+\dots+n\,a_n^{1/p}\,y^{n-t}\big),
+\]
+where $t\,a_t^{1/p}\ne0$ because $p\nmid t$ and $n\,a_n^{1/p}\ne0$ because
+$p\nmid n$. The second factor has degree $n-t$. It has a root if and only if
+$n>t$, and every root is nonzero because its constant term is nonzero. Finally
+$n=t$ means that $\Phi$ is a monomial.
+\end{proof}
+
+At $\infty$ and at $0$ the ramification is given by Theorems~\ref{gen:thm:A}
+and~\ref{gen:thm:B} for every $\Phi$. The next proposition sums the different
+exponents of all places over these two points.
+
+\begin{proposition}\label{inv:prop:1}
+Let $N\ge1$.
+\begin{enumerate}
+\item There is one geometric place of $C_N$ over $\infty$. Its ramification
+index is $p^{N-1}$ and its different exponent is
+\begin{equation}\label{crit:eq:deltainf}
+ \delta_\infty(N)=\frac1{d_\infty}\Big[\frac{D_\infty(p^{2N}-1)}{p+1}-(p-1)p^{N-1}D_\infty+(p^{N-1}-1)d_\infty\Big].
+\end{equation}
+\item Over $0$ there is the formal place, which is unramified. For each
+$1\le\ell\le N-1$ there are $n_\ell=c_0\,p^{\min(\ell,N-\ell)-1}$ places with
+departure $\ell$. Each has ramification index $d_0p^{r_\ell}$, with
+$r_\ell=\max(0,N-2\ell)$, and different exponent
+\[
+ \delta_\ell(N)=(d_0-1)p^{r_\ell}+E(r_\ell),\qquad
+ E(r)=\frac{D_0(p^{2r}-1)}{p+1}+p^r-1 .
+\]
+These are all the places over $0$. The sum of their different exponents is
+\begin{equation}\label{crit:eq:ZN}
+\begin{aligned}
+ Z_N&=\frac{(d_0-1)(p^{N-1}-1)}{d_0}
+ +c_0\Big[\frac{D_0}{p+1}\Big(\frac{p^{2N-1}-p^{2N-1-3M}}{p^3-1}-\frac{p^M-1}{p-1}\Big)\\
+ &\qquad+\frac{(p^M-1)(p^{N-1-M}-1)}{p-1}\Big].
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Theorem~\ref{gen:thm:A}(1) each step $k_{i+1}/k_i$ has degree $p$, and
+$\infty$ is totally ramified in $k_N/k_1$ with a unique place above it. Hence
+there is one geometric place, of index $p^{N-1}$. By
+Theorem~\ref{gen:thm:A}(3) the different exponent of $k_{i+1}/k_i$ at this
+place is $\delta_i=c_\infty\big(B_i(D_\infty)+d_\infty\big)$. Every step is
+totally ramified at $\infty$, so transitivity of the different gives
+\[
+ \delta_\infty(N)=\sum_{i=1}^{N-1}p^{N-1-i}\,\delta_i .
+\]
+For every $D$,
+\[
+\begin{aligned}
+ \sum_{i=1}^{N-1}p^{N-1-i}B_i(D)&=\frac{D}{p+1}\sum_{i=1}^{N-1}\big(p^{N+i}+p^{N-1-i}\big)\\
+ &=\frac{D\,(p^{N-1}-1)(p^{N+1}+1)}{p^2-1},
+\end{aligned}
+\]
+and $\sum_{i=1}^{N-1}p^{N-1-i}=(p^{N-1}-1)/(p-1)$. Since
+$c_\infty/(p-1)=1/d_\infty$, we obtain
+\[
+ \delta_\infty(N)=\frac{p^{N-1}-1}{d_\infty}\Big[\frac{D_\infty(p^{N+1}+1)}{p+1}+d_\infty\Big].
+\]
+The identity $(p^{N-1}-1)(p^{N+1}+1)=(p^{2N}-1)-(p^2-1)p^{N-1}$ turns this into
+\eqref{crit:eq:deltainf}.
+
+(2) Theorem~\ref{gen:thm:B}(3) gives the formal place, the numbers $n_\ell$
+and the indices. In both ranges of $\ell$ we have
+$n_\ell p^{r_\ell}=c_0p^{N-\ell-1}$. Since $c_0d_0=p-1$, the degrees add up to
+\[
+ 1+\sum_{\ell=1}^{N-1}n_\ell\,d_0p^{r_\ell}=1+\sum_{\ell=1}^{N-1}(p-1)p^{N-\ell-1}=p^{N-1}.
+\]
+So these places form the whole fibre. Fix a place with departure $\ell$ and
+put $r=r_\ell$. By Theorem~\ref{gen:thm:B}(1)--(2) its completion is
+$M_r\supset K\supset F$. Here $K/F$ is tame and totally ramified of degree
+$d_0$, and $M_r/K$ is a tower of $r$ cyclic steps of degree $p$ with breaks
+$B_0(D_0),\dots,B_{r-1}(D_0)$. A cyclic step of degree $p$ with break $b$ has
+different exponent $(p-1)(b+1)$. Transitivity of the different gives
+\[
+ \delta_\ell(N)=p^r(d_0-1)+(p-1)\sum_{j=0}^{r-1}p^{r-1-j}\big(B_j(D_0)+1\big).
+\]
+As above,
+\[
+ \sum_{j<r}p^{r-1-j}B_j(D)=\frac{D}{p+1}\sum_{j<r}(p^{r+j}+p^{r-1-j})=\frac{D(p^{2r}-1)}{p^2-1},
+\]
+and $(p-1)\sum_{j<r}p^{r-1-j}=p^r-1$. This is the stated value $E(r)$.
+
+It remains to add up. The tame parts give
+\[
+ \sum_{\ell=1}^{N-1}n_\ell(d_0-1)p^{r_\ell}=(d_0-1)\,c_0\sum_{\ell=1}^{N-1}p^{N-\ell-1}=\frac{(d_0-1)(p^{N-1}-1)}{d_0}.
+\]
+The term $E(r_\ell)$ vanishes unless $r_\ell>0$, that is, unless $\ell\le M$.
+For $\ell\le M$ we have $n_\ell=c_0p^{\ell-1}$ and $r_\ell=N-2\ell$, so the
+wild parts give
+\[
+ c_0\sum_{\ell=1}^{M}p^{\ell-1}\Big[\frac{D_0(p^{2N-4\ell}-1)}{p+1}+p^{N-2\ell}-1\Big].
+\]
+We use
+\begin{gather*}
+ \sum_{\ell=1}^{M}p^{2N-1-3\ell}=\frac{p^{2N-1}-p^{2N-1-3M}}{p^3-1},\\
+ \sum_{\ell=1}^{M}p^{\ell-1}=\frac{p^M-1}{p-1},\\
+ \sum_{\ell=1}^{M}p^{N-1-\ell}=\frac{p^{N-1}-p^{N-1-M}}{p-1}.
+\end{gather*}
+The last two combine to
+$\big(p^{N-1}-p^{N-1-M}-p^M+1\big)/(p-1)=(p^M-1)(p^{N-1-M}-1)/(p-1)$. This
+gives \eqref{crit:eq:ZN}.
+\end{proof}
+
+\subsection{The genus}
+
+At a critical place $y_i$ we write $\Cr_N(y_i)$ for the sum of the different
+exponents of $k_N/\Fq(y)$ at all geometric places of $C_N$ over $y_i$. The
+Riemann--Hurwitz formula then has four kinds of terms. For general $\Phi$ the
+critical terms are determined by the results of Section~\ref{sec:critical}
+(Remark~\ref{crit:rem:4}). The next theorem gives them in closed form at
+lengths two and three for every critical place, and at every length under the
+condition $X(y_i)\ne0$, $\mu_i\le p-2$.
+
+\begin{theorem}\label{crit:thm:4}
+For every $\Phi$ and every $N\ge1$,
+\begin{equation}\label{crit:eq:RH}
+ 2g_N-2=-2p^{N-1}+\delta_\infty(N)+Z_N+\sum_{i=1}^{s}\Cr_N(y_i),
+\end{equation}
+with $\delta_\infty(N)$ and $Z_N$ given by \eqref{crit:eq:deltainf} and
+\eqref{crit:eq:ZN}. Moreover the following hold.
+\begin{enumerate}
+\item $\Cr_1(y_i)=0$ and $\Cr_2(y_i)=p-1-c_i$ for every critical place.
+\item For every critical place,
+\[
+ \Cr_3(y_i)=c_i(d_i-1)+\sum_{\etabar\in\Fp^\times/\mu_{d_i}}\delta(\etabar),\qquad
+ \delta(\etabar)=\begin{cases}(d_i-1)p+(p-1)\big(b(\etabar)+1\big),& b(\etabar)>0,\\ p\,(d_i-1),& b(\etabar)=0,\end{cases}
+\]
+where $b(\etabar)$ is the break of Theorem~\ref{crit:thm:1.6} at $y_i$. If
+$p\nmid\mu_i$, and $d_i\ge2$ or $j(y_i)\ge2$ or $u^\chi_0(y_i)\ne\rho_i$, then
+\[
+ \Cr_3(y_i)=p^2-1-2c_i+(p-1)\,c_i\max\big(d_i\,u^\chi_0(y_i),\,D_i\big),
+\]
+with the convention $u^\chi_0(y_i)=0$ if $j(y_i)\ge2$.
+\item If $X(y_i)\ne0$ and $\mu_i\le p-2$, then for $N\ge2$
+\begin{equation}\label{crit:eq:CrN}
+\begin{multlined}
+ \Cr_N(y_i)=\frac{p\,(p^{2N-2}-1)}{(p+1)^2}+(N-1)\Big(\frac{p-1}{p+1}-c_i\Big)\\
+ +\big[\mu_i=p-2\big]\,\frac{(p-2)(p^{2N-4}-1)}{p+1}.
+\end{multlined}
+\end{equation}
+\item If every critical place satisfies $X(y_i)\ne0$ and $\mu_i\le p-2$, and
+$s'$ is the number of $i$ with $\mu_i=p-2$, then
+\begin{gather*}
+g_N=C_g\,p^{2N}+O(p^{N}),\\
+C_g=\frac{D_\infty}{2d_\infty(p+1)}+\frac{c_0D_0}{2p(p+1)(p^3-1)}+\frac{s}{2p(p+1)^2}+\frac{s'(p-2)}{2p^4(p+1)}.
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+In \eqref{crit:eq:CrN} the bracket $[\mu_i=p-2]$ is $1$ if $\mu_i=p-2$ and $0$
+otherwise. When every critical place satisfies the condition of part~(3),
+\eqref{crit:eq:RH} gives $g_N$ in closed form at every length. By part~(2),
+$g_3$ is in closed form for every $\Phi$ whose critical places all satisfy the
+condition of the second display there. For $p=5$ and $\Phi=[2]T^2+[2]T^3$ there
+is one critical place, $y_1=1$, with $\mu_1=1$ and $X(1)=2$, and the theorem
+gives $g_2=148$ and $g_3=4442$.
+
+\begin{proof}
+The Riemann--Hurwitz formula for the separable morphism
+$C_N\to\mathbb P^1_y$ of degree $p^{N-1}$ reads
+$2g_N-2=-2p^{N-1}+\sum_P\delta_P$, the sum over all places $P$ of $C_N$. By
+Lemma~\ref{inv:lem:0} only the places over $\infty$, $0$ and the $y_i$
+contribute. Proposition~\ref{inv:prop:1} gives the first two contributions,
+and the third is $\sum_i\Cr_N(y_i)$ by definition. This proves
+\eqref{crit:eq:RH}. Fix a critical place and drop the index $i$.
+
+(1) The field $k_1=\Fq(y)$ has no ramification, so $\Cr_1=0$. At length two
+the places over $y_0$ are the formal place, which is unramified, and the
+places of the solutions with departure $1$ (Theorem~\ref{crit:thm:1.1}). By
+Theorem~\ref{crit:thm:1.1} coordinate $1$ of such a solution generates $K/F$,
+which is tame and totally ramified of degree $d$. So the $p-1$ solutions with
+departure $1$ form $(p-1)/d=c$ places of index $d$, each with different
+exponent $d-1$. Hence $\Cr_2=c(d-1)=p-1-c$.
+
+(2) By Theorem~\ref{crit:thm:2.5}, over $y_0$ the field $k_3$ has the formal
+place, $c$ places with departure $2$, and the places with departure $1$
+described as follows. The places with departure $2$ have completion $K$, so
+each has different exponent $d-1$. A place with departure $1$ belongs to a
+class of $\etabar\in\Fp^\times$ modulo $\mu_d$. If $b(\etabar)>0$, the class
+gives one place of index $dp$. Its completion is a tame step of degree $d$
+followed by one cyclic step of degree $p$ with break $b(\etabar)$, so its
+different exponent is $p(d-1)+(p-1)\big(b(\etabar)+1\big)$. If $b(\etabar)=0$,
+the class gives $p$ places of index $d$, each with different exponent $d-1$.
+This is the first formula for $\Cr_3$.
+
+Now assume $p\nmid\mu$, and $d\ge2$ or $j\ge2$ or $u^\chi_0\ne\rho$. In
+Theorem~\ref{crit:thm:1.6} we then have $w=D$, and $u=d\,u^\chi_0$ if $j=1$,
+$u=0$ if $j\ge2$. If $d=1$ then $D=\rho$, and $u\ne w$ holds because either
+$j\ge2$ and $u=0<D$, or $j=1$ and $u^\chi_0\ne\rho$. So
+Theorem~\ref{crit:thm:1.6} gives $b(\etabar)=b:=\max(d\,u^\chi_0,D)>0$ for every
+$\etabar$. With $cd=p-1$,
+\begin{align*}
+ \Cr_3&=c(d-1)+c\,p(d-1)+c(p-1)(b+1)\\
+ &=(p+1)(p-1-c)+c(p-1)+(p-1)c\,b=p^2-1-2c+(p-1)c\,b .
+\end{align*}
+
+(3) Assume $X(y_0)\ne0$ and $\mu\le p-2$. Then $p\nmid\mu$ and $d\ge2$,
+because $\gcd(p-1,\mu)<p-1$. So condition~$(\gamma)$ holds at $y_0$
+(Theorem~\ref{crit:thm:2.1}), and $j=1$ by
+Theorem~\ref{crit:thm:1.3}(a). By Theorem~\ref{crit:thm:2.1} the places of
+$k_N$ over $y_0$ are the formal place and, for each $1\le\ell\le N-1$, exactly
+$c$ places with departure $\ell$, each of index $dp^{r}$ with $r=N-1-\ell$. The
+completion of such a place is the tame extension $K/F$ followed by the steps
+that adjoin the coordinates $\ell+1,\dots,N-1$. By
+Theorem~\ref{crit:thm:1.5} these are $r$ cyclic steps of degree $p$ with breaks
+$b_0,\dots,b_{r-1}$, where $b_m=d(p^{2m+2}-1)/(p+1)$, except when $\ell=1$ and
+$\mu=p-2$. As in the proof of Proposition~\ref{inv:prop:1}, the different
+exponent is
+\[
+ (d-1)p^r+(p-1)\sum_{m<r}p^{r-1-m}(b_m+1)
+ =d\,p^r-1+d\,\frac{(p^r-1)(p^{r+1}-1)}{p+1}.
+\]
+When $\ell=1$ and $\mu=p-2$ we have $c=1$, $d=p-1$, $D=p^2-p-1$ and
+$d(\rho+1)=p^2-2$. Then Theorem~\ref{crit:thm:1.5} gives
+$b_m=D+(p^2-2)\,p\,(p^{2m}-1)/(p+1)$, and a direct computation shows that this
+exceeds $d(p^{2m+2}-1)/(p+1)$ by $(p-2)(p^{2m+1}+1)/(p+1)$. The different
+exponent of this single place therefore increases by
+\[
+ (p-1)\frac{p-2}{p+1}\sum_{m<r}\big(p^{r+m}+p^{r-1-m}\big)=\frac{(p-2)(p^{2r}-1)}{p+1},
+\]
+with $r=N-2$. Summing over the places with $r$ running over $0,\dots,N-2$,
+\[
+\begin{aligned}
+ \Cr_N&=c\sum_{r=0}^{N-2}\Big(dp^r-1+d\,\frac{(p^r-1)(p^{r+1}-1)}{p+1}\Big)\\
+ &\quad+\big[\mu=p-2\big]\frac{(p-2)(p^{2N-4}-1)}{p+1}.
+\end{aligned}
+\]
+We have $c\sum_{r=0}^{N-2}dp^r=p^{N-1}-1$ and
+\[
+ \sum_{r=0}^{N-2}(p^r-1)(p^{r+1}-1)
+ =\frac{p\,(p^{2N-2}-1)}{p^2-1}-\frac{(p+1)(p^{N-1}-1)}{p-1}+(N-1).
+\]
+Multiplying the last identity by $cd/(p+1)=(p-1)/(p+1)$ gives
+$p(p^{2N-2}-1)/(p+1)^2-(p^{N-1}-1)+(N-1)(p-1)/(p+1)$. Adding
+$p^{N-1}-1-c(N-1)$ gives \eqref{crit:eq:CrN}.
+
+(4) By \eqref{crit:eq:deltainf},
+$\delta_\infty(N)=D_\infty p^{2N}/(d_\infty(p+1))+O(p^N)$. In
+\eqref{crit:eq:ZN} the exponent $2N-1-3M$ is at most $N/2+2$, so
+$Z_N=c_0D_0\,p^{2N-1}/((p+1)(p^3-1))+O(p^N)$. By \eqref{crit:eq:CrN},
+\[
+ \Cr_N(y_i)=\frac{p^{2N-1}}{(p+1)^2}+[\mu_i=p-2]\,\frac{(p-2)p^{2N-4}}{p+1}+O(N).
+\]
+Insert these into \eqref{crit:eq:RH} and divide by $2$.
+\end{proof}
+
+\begin{remark}\label{crit:rem:4}
+For a general critical place the indices and different exponents of all
+places over $y_i$ are determined by the universal-coefficient formula
+(Theorem~\ref{crit:lem:1.3}), which gives the breaks of every step on every
+branch at $y_i$. So $\Cr_N(y_i)$, and with it $g_N$, is determined by that
+formula and is computable for given $\Phi$, $y_i$ and $N$.
+\end{remark}
+
+\subsection{The \texorpdfstring{$p$}{p}-rank}
+
+The $p$-rank of a curve covered by a $p$-group is governed by the
+Deuring--Shafarevich formula. Our cover $C_N\to\mathbb P^1$ is not Galois, and
+in general its Galois closure is not a $p$-group cover of $\mathbb P^1$. It becomes one
+after the tame Kummer extension $k(y)(\lambda)$, where $\lambda^{p-1}=\Phibar'(y^p)^{-1}$.
+This extension has its own $p$-rank, which therefore enters the answer.
+
+\begin{theorem}\label{crit:thm:5}
+Let $g_0=\gcd(p-1,t-1,\mu_1,\dots,\mu_s)$ and $\tau=(p-1)/g_0$. Let $Y_K$ be the
+smooth projective curve over $k$ with function field
+$k(y)\big(\tPhi'(y)^{1/(p-1)}\big)$, let $f_K$ be its $p$-rank, and put
+$s_K=(c_0+c_\infty+\sum_ic_i)/g_0$. Then for every $\Phi$ and every $N\ge1$
+\[
+ f_N=s+2-n_S(N)+\frac{p^{N-1}-1}{\tau}\,\big(f_K+s_K-1\big),
+\]
+where $n_S(N)$ is the number of geometric places of $C_N$ over
+$\{0,\infty,y_1,\dots,y_s\}$,
+\[
+ n_S(N)=2+s+c_0\sum_{\ell=1}^{N-1}p^{\min(\ell,N-\ell)-1}+\sum_{i=1}^{s}\nu_i(N),
+\]
+and $\nu_i(N)$ is the number of geometric places of $C_N$ over $y_i$ other than
+the formal one. Moreover the following hold.
+\begin{enumerate}
+\item $\nu_i(2)=c_i$, and
+$\nu_i(3)=c_i+\big(\#\{\etabar:b(\etabar)>0\}+p\,\#\{\etabar:b(\etabar)=0\}\big)/d_i$,
+with $\etabar\in\Fp^\times$ and $b(\etabar)$ as in Theorem~\ref{crit:thm:1.6}.
+If $p\nmid\mu_i$ and $d_i\ge2$, then $\nu_i(3)=2c_i$.
+\item The departures $\ell$ with $\ell>j(y_i)$ or $N\le2\ell$ contribute
+$c_i\,p^{\min(j(y_i),\ell,N-\ell)-1}$ places to $\nu_i(N)$. If condition~$(\gamma)$
+holds at $y_i$, then
+$\nu_i(N)=c_i\sum_{\ell=1}^{N-1}p^{\min(j(y_i),\ell,N-\ell)-1}$.
+\item If $X(y_i)\ne0$ and $\mu_i\le p-2$, then $\nu_i(N)=(N-1)c_i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Work over $k$. Let $S_0=\{0,\infty,y_1,\dots,y_s\}$,
+$U=\mathbb P^1\smallsetminus S_0$, $\pi_N\colon C_N\to\mathbb P^1$ and
+$V=\pi_N^{-1}(U)$. By Lemma~\ref{inv:lem:0}, $\pi_N$ is finite \'etale over
+$U$. All cohomology is \'etale cohomology with coefficients in $k$, and
+$\chi_c=\sum_i(-1)^i\dim H^i_c$.
+
+\emph{Step 1 (Euler characteristic).} Let $Y$ be a smooth projective connected
+curve over $k$ with $p$-rank $f_Y$, and let $V'\subset Y$ be the complement of
+$n'\ge1$ points. Then $H^0_c(V',k)=H^2_c(V',k)=0$ and
+$\chi_c(V',k)=-(f_Y-1+n')$. Indeed $H^2(Y,k)=0$, because the Artin--Schreier
+sequence identifies it with the cokernel of $F-1$ on $H^1(Y,\OO_Y)$, and
+$F-1$ is surjective there. The open curve $V'$ is affine, so $H^0_c(V',k)=0$.
+The excision sequence
+\[
+ 0\to H^0(Y,k)\to k^{n'}\to H^1_c(V',k)\to H^1(Y,k)\to0,
+\]
+with $\dim H^1(Y,k)=f_Y$, gives $\dim H^1_c(V',k)=f_Y-1+n'$, and it gives
+$H^2_c(V',k)\cong H^2(Y,k)=0$. For $Y=C_N$ we obtain
+$\chi_c(V,k)=-(f_N-1+n_S(N))$. Over $\infty$ there is one place
+(Theorem~\ref{gen:thm:A}(1)). Over $0$ there are
+$1+c_0\sum_\ell p^{\min(\ell,N-\ell)-1}$ places (Theorem~\ref{gen:thm:B}(3)).
+Over $y_i$ there are $1+\nu_i(N)$ places, the formal place being unique by
+Theorem~\ref{crit:thm:1.1}. This is the stated value of $n_S(N)$.
+
+\emph{Step 2 (the Galois closure).} Let $\lambda^{p-1}=\Phibar'(y^p)^{-1}$.
+Since $\Phibar'(y^p)=\tPhi'(y)^p$ and $\gcd(p,p-1)=1$, we have
+$k(y)(\lambda)=k(y)\big(\tPhi'(y)^{1/(p-1)}\big)=k(Y_K)$. Write
+$\tPhi'(y)=e\,y^{t-1}\prod_i(y-y_i)^{\mu_i}$ with $e\in k^\times$. Its orders
+at $0$, $y_i$ and $\infty$ are $t-1$, $\mu_i$ and $-(n-1)$, and
+$n-1=t-1+\sum_i\mu_i$. By Kummer theory $k(Y_K)/k(y)$ is cyclic with group $T$
+of order $\tau=(p-1)/g_0$. At a point $Q$ of $\mathbb P^1$ where $\tPhi'$ has
+order $m_Q$, its ramification index is $(p-1)/\gcd(p-1,m_Q)$. So it is
+unramified over $U$, and there are $\gcd(p-1,m_Q)/g_0$ points over $Q$. In
+total there are $s_K$ points over $S_0$. By Lemma~\ref{gen:lem:1.1},
+$z_i=w_i/\lambda^{p^i}$ satisfies
+\[
+ z_i-z_i^p=P_i/\lambda^{p^i},
+\]
+because $\Phibar'(y^p)^{p^i}\lambda^{p^{i+1}-p^i}=1$. Hence $k_N(\lambda)/k(\lambda)$
+is a tower of Artin--Schreier extensions. The index of $\infty$ in $k_N$ is
+$p^{N-1}$ and $\tau$ is prime to $p$, so $k_N$ and $k(\lambda)$ are linearly
+disjoint over $k(y)$. Let $\tilde Z$ be the Galois closure of $k_N(\lambda)$
+over $k(y)$ and $\tilde G=\Gal(\tilde Z/k(y))$. Each conjugate of
+$k_N(\lambda)$ over $k(y)$ contains $k(\lambda)$, which is Galois over $k(y)$,
+and is again a tower of Artin--Schreier extensions of $k(\lambda)$. If $L'$ is
+such a tower and $L''$ is the Galois closure over $k(\lambda)$ of its first
+$r$ steps, then the Galois closure of the next step is obtained from $L''$ by
+adjoining the roots of the conjugate Artin--Schreier equations, which is a
+$p$-extension of $L''$. By induction $\tilde Z/k(\lambda)$ is a $p$-extension.
+So $P=\Gal(\tilde Z/k(\lambda))$ is a normal Sylow $p$-subgroup of $\tilde G$
+with $\tilde G/P\cong T$.
+
+\emph{Step 3 (composition factors).} The sheaf $\pi_{N*}k|_U$ is the lisse
+sheaf of the permutation module $\mathsf M=k[\Omega]$, where
+$\Omega=\Sol_N$ is the set of solutions modulo $p^N$ in $\tilde Z$, which is
+also the set of $k(y)$-embeddings of $k_N$ into $\tilde Z$, and
+$|\Omega|=p^{N-1}$. Since $P$ is a normal $p$-group, $\mathsf M$ has a
+$\tilde G$-stable filtration by iterated $P$-invariants, and $P$ acts trivially
+on its graded pieces. The graded pieces are therefore modules over
+$k[T]$, which is semisimple because $\tau$ divides $p-1$. So the composition
+factors of $\mathsf M$ are characters $\chi$ of $T$. Let
+$\pi_K\colon Y_K\to\mathbb P^1$ and $V_K=\pi_K^{-1}(U)$. The character $\chi$
+corresponds to the summand $\mathcal L_\chi$ of
+$\pi_{K*}k|_U=\bigoplus_\chi\mathcal L_\chi$. Each $\mathcal L_\chi$ has
+$H^0_c=H^2_c=0$, because its cohomology is a direct summand of that of $V_K$
+(Step 1). Put $h_\chi=\dim H^1_c(U,\mathcal L_\chi)$. Then Step 1 gives
+\[
+ \sum_\chi h_\chi=\dim H^1_c(V_K,k)=f_K-1+s_K,\qquad
+ h_1=\dim H^1_c(U,k)=s+1 .
+\]
+Since $\pi_N$ is finite, $\chi_c(V,k)=\chi_c(U,\pi_{N*}k)$. By additivity of
+$\chi_c$ in short exact sequences of lisse sheaves,
+\[
+ f_N-1+n_S(N)=\sum_\chi m_\chi h_\chi,
+\]
+where $m_\chi$ is the multiplicity of $\chi$ as a composition factor of
+$\mathsf M$.
+
+\emph{Step 4 (multiplicities).} By the Schur--Zassenhaus theorem there is
+$\varsigma\in\tilde G$ of order $\tau$ that maps to a generator of $T$. On a
+composition factor with character $\chi$, the element $\varsigma$ acts through
+its image in $\tilde G/P$, that is, by the scalar $\chi(\bar\varsigma)$. Since
+$\bar\varsigma$ generates $T$, distinct characters of $T$ give distinct
+characters of $\langle\varsigma\rangle$. The algebra
+$k[\langle\varsigma\rangle]$ is semisimple, so $\mathsf M|_{\langle\varsigma\rangle}$ is
+the direct sum of its composition factors. Hence $m_\chi$ is the multiplicity
+of the character $\varsigma\mapsto\chi(\bar\varsigma)$ in
+$\mathsf M|_{\langle\varsigma\rangle}$.
+
+We claim that for $0<i<\tau$ the element $\varsigma^i$ has exactly one fixed
+point on $\Sol_r$ for every $r\ge1$. We argue by induction on $r$. The set
+$\Sol_1=\{y\}$ is a point. Let $g'\in\Sol_r$ be fixed by $\varsigma^i$. The
+fibre of $\Sol_{r+1}\to\Sol_r$ over $g'$ is the set of roots $w$ of
+$w=\Phibar'(y^p)^{p^r}w^p+P_r(g')$. Two roots differ by a root of
+$x=\Phibar'(y^p)^{p^r}x^p$, and these are the elements $a\lambda^{p^r}$ with
+$a\in\Fp$. So the fibre is a torsor under $\Fp\lambda^{p^r}$. The element
+$\varsigma^i$ fixes $y$, the constants and $g'$, so it maps the fibre to
+itself. Write $\varsigma(\lambda)=\zeta_0\lambda$ with $\zeta_0\in\Fp^\times$
+of order $\tau$. Then
+$\varsigma^i(w+a\lambda^{p^r})=\varsigma^i(w)+a\,\zeta_0^{\,i}\lambda^{p^r}$,
+since $\zeta_0^{p^r}=\zeta_0$. So $\varsigma^i$ acts on the fibre as an affine
+map of $\Fp$ with linear part $\zeta_0^{\,i}\ne1$, and such a map has exactly
+one fixed point. The fibre over a point that is not fixed is mapped to another
+fibre and contains no fixed point. This proves the claim.
+
+The fixed point of $\varsigma$ is fixed by every $\varsigma^i$, so it is the
+unique fixed point of each. Every other point of $\Omega$ has trivial
+stabilizer in $\langle\varsigma\rangle$. So $\Omega$ consists of one fixed
+point and $(p^{N-1}-1)/\tau$ free orbits, and
+\[
+ m_\chi=\frac{p^{N-1}-1}{\tau}\quad(\chi\ne1),\qquad m_1=1+\frac{p^{N-1}-1}{\tau}.
+\]
+
+\emph{Step 5.} Steps 3 and 4 give
+\[
+ f_N-1+n_S(N)=h_1+\frac{p^{N-1}-1}{\tau}\sum_\chi h_\chi=s+1+\frac{p^{N-1}-1}{\tau}\big(f_K+s_K-1\big).
+\]
+This is the formula for $f_N$.
+
+It remains to prove (1)--(3). At length two the places over $y_i$ other than
+the formal one are the $c_i$ places found in the proof of
+Theorem~\ref{crit:thm:4}(1). At length three they are the $c_i$ places with
+departure $2$ and the places with departure $1$ of Theorem~\ref{crit:thm:2.5}.
+A class of $\etabar$ modulo $\mu_{d_i}$ has $d_i$ elements and gives one place
+if $b(\etabar)>0$ and $p$ places if $b(\etabar)=0$. If $p\nmid\mu_i$ and
+$d_i\ge2$, then $b(\etabar)>0$ for every $\etabar$ by
+Theorem~\ref{crit:thm:2.5}, so $\nu_i(3)=2c_i$. Part~(2) is
+Theorem~\ref{crit:thm:2.4} together with Theorem~\ref{crit:thm:2.1}. For
+part~(3), condition~$(\gamma)$ holds and $j(y_i)=1$, as in the proof of
+Theorem~\ref{crit:thm:4}(3), so part~(2) gives $c_i$ places for each departure.
+\end{proof}
+
+\begin{remark}\label{crit:rem:5}
+The multiplicity of the slope $0$ in the Newton polygon of $C_N$ is $f_N$. By
+symmetry the slope $1$ has the same multiplicity, and all other slopes lie in
+$(0,1)$. The middle slopes are not determined here (Section~\ref{sec:open}).
+
+For a monomial $\Phi=[a]T^t$ we have $s=0$, $g_0=c_0$, $\tau=d_0$ and
+$c_\infty=c_0$. With $u^{d_0}=y$ we have $y^{t-1}=u^{(p-1)(t-1)/c_0}$, so the function
+field of $Y_K$ lies in $k(u)$. Both have degree $d_0$ over $k(y)$, so $Y_K$ is
+a projective line, $f_K=0$ and $s_K=2$. Since
+$(p^{N-1}-1)/d_0=c_0\sum_{\ell=1}^{N-1}p^{N-1-\ell}$, the formula becomes
+\[
+ f_N=c_0\sum_{1\le\ell<N/2}\big(p^{N-1-\ell}-p^{\ell-1}\big)=\frac{c_0\,(p^{M}-1)(p^{N-1-M}-1)}{p-1}.
+\]
+So $f_1=f_2=0$, $f_3=c_0(p-1)$ and $f_4=c_0(p^2-1)$.
+
+The $p$-rank is not a function of $(p,t,n,\mu_1,\dots,\mu_s)$. It contains
+$f_K$, and it contains the invariants $j(y_i)$. For $N\ge4$, under
+condition~$(\gamma)$, a critical place with $j(y_i)\ge2$ has more than $(N-1)c_i$
+places other than the formal one, since departure $2$ alone contributes
+$c_ip^{\min(j(y_i),2,N-2)-1}\ge c_ip$ places. With the other terms fixed this
+lowers $f_N$.
+\end{remark}
+
+\begin{remark}\label{crit:rem:5a}
+For $N=2$ and $g_0=1$ we have $\tau=p-1$, $n_S(2)=2+s+c_0+\sum_ic_i$ and
+$s_K=c_0+c_\infty+\sum_ic_i$, so $f_2=f_K+c_\infty-1$. The dependence on $f_K$
+is real. Let $p=5$ and take $\Phi=T^2+T^4$ or $\Phi=T^2+T^3+T^4$. Both satisfy
+the standing hypotheses with $t=2$, $n=4$, two simple critical places, $g_0=1$
+and $c_\infty=1$, so $f_2=f_K$. The curve $Y_K$ is $z^4=h(y)$ with
+$h=2y+4y^3$, respectively $h=2y+3y^2+4y^3$. Each $h$ has three simple roots, so
+$Y_K$ has genus $3$, and the differentials $y^az^{-b}\,dy$ with
+$(a,b)\in\{(0,2),(0,3),(1,3)\}$ form a basis of $H^0(Y_K,\Omega^1)$. Since
+$y^az^{-b}\,dy=z^{-5b}\,h^b\,y^a\,dy$, the Cartier operator maps
+$y^az^{-b}\,dy$ to $\sum_{a'}c_{a'}\,y^{a'}z^{-b}\,dy$, where $c_{a'}$ is the
+coefficient of $y^{5a'+4-a}$ in $h^b$. So it preserves the span for each $b$.
+For $h=2y+4y^3$ we have $h^2=4y^2+y^4+y^6$ and $h^3=3y^3+3y^5+y^7+4y^9$. The
+matrices for $b=2$ and $b=3$ are
+\[
+ (1)\qquad\text{and}\qquad\begin{pmatrix}0&3\\4&0\end{pmatrix},
+\]
+both invertible, so $f_K=3$. For $h=2y+3y^2+4y^3$ we have
+$h^2=4y^2+2y^3+4y^5+y^6$ and $h^3=3y^3+y^4+2y^5+y^6+4y^7+4y^8+4y^9$. The
+matrices are
+\[
+ (0)\qquad\text{and}\qquad\begin{pmatrix}1&3\\4&4\end{pmatrix},
+\]
+the second of determinant $2$. Since
+the entries lie in $\Fp$, the $p$-rank is the rank of a high power of the
+matrix, so $f_K=2$. Hence $f_2=3$ and $f_2=2$ for two polynomials with the same
+$(t,n;\mu_1,\mu_2)=(2,4;1,1)$.
+\end{remark}
+
+\subsection{The \texorpdfstring{$a$}{a}-number}
+
+Let $\Cart$ be the Cartier operator on $H^0(C_N,\Omega^1)$. It is
+$p^{-1}$-linear. The $a$-number is $a_N=\dim_k\ker\Cart$, and the $p$-rank
+$f_N$ is the dimension of the part of $H^0(C_N,\Omega^1)$ on which $\Cart$ is
+bijective. The lower bound below comes from differentials on $C_{N-1}$ whose
+poles are cancelled by the different of $C_N\to C_{N-1}$.
+
+\begin{lemma}\label{inv:lem:4.1}
+Let $\pi\colon Y\to X$ be a finite separable morphism of smooth projective
+curves over $k$. For a point $Q\in X$ put
+$e_Q=\min_{P\mid Q}\lfloor\delta_P/e_P\rfloor$, where $e_P$ is the
+ramification index and $\delta_P$ the different exponent at $P$, and put
+$E=\sum_Qe_QQ$. Then
+\[
+ a_Y\ \ge\ \dim\ker\big(\Cart\,|\,H^0(X,\Omega^1_X(E))\big)\ \ge\ \sum_Q\big(e_Q-\lceil e_Q/p\rceil\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For a differential $\omega$ on $X$ and $P\mid Q$ we have
+$\operatorname{ord}_P\pi^*\omega=e_P\operatorname{ord}_Q\omega+\delta_P$. This is
+nonnegative when $\operatorname{ord}_Q\omega\ge-e_Q$. So $\pi^*$ embeds
+$H^0(X,\Omega^1_X(E))$ into $H^0(Y,\Omega^1_Y)$. A separating variable of
+$k(X)$ is also separating for $k(Y)$, because $\pi$ is separable. Expanding in
+it shows that $\Cart$ commutes with $\pi^*$. This gives the first inequality.
+
+If $\operatorname{ord}_Q\omega\ge-e$, then
+$\operatorname{ord}_Q\Cart\omega\ge-\lceil e/p\rceil$. So $\Cart$ is a
+$p^{-1}$-linear endomorphism of $H^0(X,\Omega^1_X(E))$ and of
+$H^0(X,\Omega^1_X)$. Assume $E\ne0$, since otherwise there is nothing to prove.
+Let $\mathcal Q$ be the space of polar parts
+$\sum_Q\sum_{-e_Q\le m<0}c_{Q,m}x_Q^m\,dx_Q$, for local uniformizers
+$x_Q$, whose residues sum to $0$. By the Riemann--Roch theorem and the
+residue theorem, $\mathcal Q$ is the quotient
+$H^0(X,\Omega^1_X(E))/H^0(X,\Omega^1_X)$, and $\Cart$ acts on it compatibly.
+A $p^{-1}$-linear endomorphism of a finite-dimensional space has kernel and
+cokernel of the same dimension. The snake lemma therefore gives
+$\dim\ker(\Cart|H^0(X,\Omega^1_X(E)))\ge\dim\ker(\Cart|\mathcal Q)$. The polar
+parts with $c_{Q,m}=0$ for all $m\equiv-1\pmod p$ have residue $0$, and they
+are killed by $\Cart$, since $\Cart(x^m\,dx)=0$ for $m\not\equiv-1\pmod p$.
+They form a space of dimension $\sum_Q(e_Q-\lceil e_Q/p\rceil)$.
+\end{proof}
+
+We apply the lemma to the step $C_N\to C_{N-1}$. At $\infty$ and at $0$ the
+different of this step is known for every $\Phi$. At the critical places the
+terms of the lemma are nonnegative, and we drop them.
+
+\begin{theorem}\label{inv:thm:3}
+For every $\Phi$ and every $N\ge2$,
+\begin{gather*}
+ \max(a_{N-1},L_N)\ \le\ a_N\ \le\ g_N-f_N,\\
+ L_N=\big(e_\infty-\lceil e_\infty/p\rceil\big)+\sum_{1\le\ell\le\frac{N-1}2}c_0\,p^{\ell-1}\big(e_\ell-\lceil e_\ell/p\rceil\big),
+\end{gather*}
+where
+\[
+ e_\infty=\Big\lfloor\frac{c_\infty\big(B_{N-1}(D_\infty)+d_\infty\big)}{p}\Big\rfloor,\qquad
+ e_\ell=\Big\lfloor\frac{(p-1)\big(B_{N-1-2\ell}(D_0)+1\big)}{p}\Big\rfloor .
+\]
+Let $\Phi=[a]T^t$ be a monomial with $d_0=1$, and put $c=c_0$, $D=D_0$. For
+$n\ge2$ let
+$\mathcal B_n=\{(B_{n-1}(D),1)\}\cup\{(B_{n-1-2\ell}(D),\,c\,p^{\ell-1}):1\le\ell\le(n-1)/2\}$,
+a list of breaks with multiplicities. For $b\ge1$ and $1\le j\le p-1$ put
+\begin{gather*}
+ \lambda_{p,j}(b)=\sum_{i=j}^{p-1}\Big(\Big\lfloor\frac{ib}{p}\Big\rfloor-\Big\lfloor\frac{ib}{p}-\Big(1-\frac1p\Big)\frac{jb}{p}\Big\rfloor\Big),\\
+ \upsilon_p(b)=\sum_{i=1}^{p-1}\Big(\Big\lfloor\frac{ib}{p}\Big\rfloor-(p-i)\Big\lfloor\frac{ib}{p^2}\Big\rfloor\Big).
+\end{gather*}
+Then for every $1\le j\le p-1$
+\[
+ \sum_{(b,m)\in\mathcal B_N}m\,\lambda_{p,j}(b)\ \le\ a_N\ \le\ \sum_{n=2}^{N}p^{N-n}\sum_{(b,m)\in\mathcal B_n}m\,\upsilon_p(b).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{inv:lem:4.1} to $C_N\to C_{N-1}$. Every term of the lemma is
+nonnegative, so we may keep only the points of $C_{N-1}$ over $\infty$ and
+over $0$. Over $\infty$ there is one point, totally ramified in the step,
+with $e_P=p$ and $\delta_P=c_\infty(B_{N-1}(D_\infty)+d_\infty)$ by
+Theorem~\ref{gen:thm:A}(3). This gives $e_\infty$. Let $Q$ be a place of
+$C_{N-1}$ over $0$ with departure $\ell$ and $2\ell\le N-1$. Its completion is
+$M_r$ with $r=N-1-2\ell$. By Theorem~\ref{gen:thm:B}(2) the step adjoins
+coordinate $N-1=2\ell+r$ and completes to the cyclic step $M_{r+1}/M_r$ with
+break $B_r(D_0)$. So $Q$ is totally ramified, with $e_P=p$ and
+$\delta_P=(p-1)(B_{N-1-2\ell}(D_0)+1)$. There are $c_0p^{\ell-1}$ such places
+by Theorem~\ref{gen:thm:B}(3). This gives the terms $e_\ell$. The remaining
+places over $0$ are the formal place and the places with $2\ell\ge N$. The
+formal place has the formal place of $C_N$ above it, which is unramified. For
+$2\ell\ge N$ the number of places with departure $\ell$ grows by the factor
+$p$ from $C_{N-1}$ to $C_N$, and the index stays $d_0$, so each such place
+splits into $p$ unramified places. In both cases $e_Q=0$. This proves
+$a_N\ge L_N$. The case $E=0$ of the lemma gives $a_N\ge a_{N-1}$.
+
+The operator $\Cart$ decomposes $H^0(C_N,\Omega^1)$ into a part of dimension
+$f_N$ on which it is bijective and a part on which it is nilpotent. The kernel
+lies in the nilpotent part, so $a_N\le g_N-f_N$.
+
+Now let $\Phi=[a]T^t$ with $d_0=1$. Then $n=t$, so the constants at $\infty$
+are those at $0$, and there are no critical places by
+Lemma~\ref{inv:lem:0}. Since $d_0=1$, $p-1$ divides $t-1$ and
+$\Phibar'(y^p)=ta\,y^{p(t-1)}$ is a $(p-1)$-st power in $k(y)$. So
+$\lambda\in k(y)$, and by Step~2 of the proof of Theorem~\ref{crit:thm:5} each
+step $C_n\to C_{n-1}$ is an Artin--Schreier cover, Galois with group
+$\Z/p\Z$. Since $d_0=d_\infty=1$, the fields $K$ and $F$ coincide at $0$ and at
+$\infty$, and the argument of the first paragraph shows that the branch points
+of $C_n\to C_{n-1}$ and their lower breaks are listed by $\mathcal B_n$. Every
+other point is unramified. For a step of degree $p$ the upper and lower breaks
+agree. Booher and Cais proved that for a $\Z/p\Z$-cover $Y\to X$ with lower
+breaks $d_Q$ at its branch points, and for every $1\le j\le p-1$,
+\[
+ \sum_Q\lambda_{p,j}(d_Q)\le a_Y\le p\,a_X+\sum_Q\upsilon_p(d_Q)
+\]
+\cite[Theorem~1.1]{BooherCais2020}. For $n=N$ the left inequality is the
+stated lower bound. Since $C_1=\mathbb P^1$ has $a_1=0$, iterating the right
+inequality from $n=2$ to $n=N$ gives the stated upper bound.
+\end{proof}
+
+For $d_0>1$ the steps $C_N\to C_{N-1}$ are not Galois, and the only upper
+bound proved here is $g_N-f_N$. We now pass to the asymptotics. The genus grows
+like $p^{2N}$ for every $\Phi$, while the $p$-rank grows like $p^N$. For
+monomials the bounds of Theorem~\ref{inv:thm:3} have explicit limits.
+
+\begin{theorem}\label{inv:thm:4}
+\leavevmode
+\begin{enumerate}
+\item For every $\Phi$, $g_N\ge D_\infty p^{2N}/(2d_\infty(p+1))+O(p^N)$
+and $f_N=O(p^N)$. So $f_N/g_N=O(p^{-N})$.
+\item Let $\Phi=[a]T^t$ be a monomial with constants $c=c_0$, $d=d_0$,
+$D=D_0$. Then
+\[
+ g_N=\frac{D(p^2+1)}{2d(p^2+p+1)}\,p^{2N-1}+O(p^N),\qquad
+ f_N=\frac{p^{N-1}}{d}\big(1+O(p^{-N/2})\big),
+\]
+and $L_N/g_N\to2(p-1)^2/p^3$. Hence
+$\liminf_Na_N/g_N\ge2(p-1)^2/p^3$.
+\item If moreover $d=1$, then
+\[
+ \frac{(p-1)^2(p+1)}{2p^3}\ \le\ \liminf_N\frac{a_N}{g_N}\ \le\ \limsup_N\frac{a_N}{g_N}\ \le\ \frac{2p-1}{3p}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In \eqref{crit:eq:RH} the terms $Z_N$ and $\Cr_N(y_i)$ are sums of
+different exponents, hence nonnegative. So
+$2g_N-2\ge-2p^{N-1}+\delta_\infty(N)$, and \eqref{crit:eq:deltainf} gives the
+lower bound for $g_N$. In Theorem~\ref{crit:thm:5}, $n_S(N)\ge s+2$, so
+$f_N\le(p^{N-1}-1)(f_K+s_K-1)/\tau=O(p^N)$.
+
+(2) For a monomial $s=0$, $D_\infty=D$, $d_\infty=d$ and $c_0=c$. The
+leading coefficient in Theorem~\ref{crit:thm:4}(4) is
+\[
+\begin{aligned}
+ \frac{D}{2d(p+1)}+\frac{cD}{2p(p+1)(p^3-1)}&=\frac{D}{2d(p+1)}\Big(1+\frac{1}{p(p^2+p+1)}\Big)\\
+ &=\frac{D(p^2+1)}{2dp(p^2+p+1)},
+\end{aligned}
+\]
+using $cd=p-1$. This gives $g_N$. The formula for $f_N$ in
+Remark~\ref{crit:rem:5} gives
+\[
+ f_N=\frac{c}{p-1}\,p^{M+(N-1-M)}\bigl(1+O(p^{-M})\bigr),
+\]
+and
+$M\ge N/2-1$. Next,
+\[
+ e_\infty=\frac{cD}{p+1}\,p^{2N-2}+O(1),\qquad
+ e_\ell=\frac{(p-1)D}{p+1}\,p^{2N-4\ell-2}+O(1),
+\]
+and
+$e-\lceil e/p\rceil=(1-1/p)e+O(1)$. The number of terms is $O(p^{N/2})$,
+and $\sum_{\ell>M}p^{-3\ell}=O(p^{-3N/2})$. Hence
+\[
+\begin{aligned}
+ L_N&=\Big(1-\frac1p\Big)\frac{cD}{p+1}\,p^{2N-2}\Big(1+\frac{p-1}{p(p^3-1)}\Big)+O(p^N)\\
+ &=\frac{(p-1)\,c\,D\,(p^2+1)}{p^2+p+1}\,p^{2N-4}+O(p^N),
+\end{aligned}
+\]
+since
+\[
+ 1+\frac{p-1}{p(p^3-1)}=\frac{(p+1)(p^2+1)}{p(p^2+p+1)}.
+\] Dividing by
+$g_N$ and using $cd=p-1$ gives $L_N/g_N\to2(p-1)^2/p^3$. Theorem~\ref{inv:thm:3}
+gives the bound for $a_N$.
+
+(3) Let $d=1$. By Step~2 of the proof of Theorem~\ref{crit:thm:5}, each step
+$C_n\to C_{n-1}$ is Galois of degree $p$ with branch data $\mathcal B_n$. The
+Riemann--Hurwitz formula for it reads
+\[
+ 2g_n-2=p\,(2g_{n-1}-2)+(p-1)\sum_{(b,m)\in\mathcal B_n}m\,(b+1).
+\]
+Here $\sum_{(b,m)\in\mathcal B_n}m=1+c\sum_{\ell\le(n-1)/2}p^{\ell-1}=O(p^{n/2})$.
+By part~(2), $g_{N-1}/g_N\to p^{-2}$. So the formula at $n=N$ gives
+\[
+ \sum_{(b,m)\in\mathcal B_N}m\,b=\frac{2g_N}{p-1}\big(1-p^{-1}+o(1)\big)=\frac2p\,g_N\,(1+o(1)).
+\]
+For the lower bound take $j=(p+1)/2$. Each summand of $\lambda_{p,j}(b)$ is at
+least $(1-1/p)\,jb/p-1$, so
+\[
+ \lambda_{p,j}(b)\ge\frac{(p-1)(p^2-1)}{4p^2}\,b-\frac{p-1}2.
+\] Hence
+\[
+\begin{aligned}
+ a_N&\ge\frac{(p-1)(p^2-1)}{4p^2}\cdot\frac2p\,g_N\,(1+o(1))-O(p^{N/2})\\
+ &=\frac{(p-1)^2(p+1)}{2p^3}\,g_N\,(1+o(1)).
+\end{aligned}
+\]
+For the upper bound,
+\[
+ \upsilon_p(b)\le\frac{(p-1)(2p-1)}{6p}\,b+\frac{p(p-1)}2,
+\]
+because $\sum_{i=1}^{p-1}\big(i/p-(p-i)i/p^2\big)=p^{-2}\sum_{i=1}^{p-1}i^2$.
+Multiplying the Riemann--Hurwitz formula for step $n$ by $p^{N-n}$ and summing
+over $2\le n\le N$ telescopes to
+\[
+\begin{aligned}
+ (p-1)\sum_{n=2}^{N}p^{N-n}\sum_{(b,m)\in\mathcal B_n}m\,(b+1)
+ &=2g_N-2-p^{N-1}(2g_1-2)\\
+ &=2g_N-2+2p^{N-1}.
+\end{aligned}
+\]
+Since $\sum_np^{N-n}\sum_{\mathcal B_n}m=O(p^N)$, this gives
+$\sum_np^{N-n}\sum_{\mathcal B_n}m\,b=2g_N/(p-1)+O(p^N)$. Hence
+\[
+ a_N\le\frac{(p-1)(2p-1)}{6p}\cdot\frac{2g_N}{p-1}+O(p^N)=\frac{2p-1}{3p}\,g_N+O(p^N).
+\]
+Since $g_N$ grows like $p^{2N}$, the two bounds give the stated limits.
+\end{proof}
+
+\begin{remark}\label{inv:rem:5.1}
+For a monomial the lower breaks $B_{n-1}(D)$ at $\infty$ are the lower breaks
+of a basic $\Z_p$-tower with ramification invariant $D$ in the sense of Booher
+and Cais \cite[Definition~2.12, Lemma~2.13]{BooherCais2023}. The curves
+$C_N$ differ from such a tower in three ways. A basic tower has $p$-rank $0$,
+while here $f_N$ grows like $p^{N-1}/d$, because the number of wildly ramified
+places over $0$ grows. The genus $g_N$ contains terms of order $p^{N/2}$, coming
+from $p^{2N-1-3M}$, $p^M$ and $p^{N-1-M}$, so it is not of the form
+$\alpha p^{2N}+\beta p^N+\gamma$ that Kosters and Wan call genus stable
+\cite{KostersWan2018}. Booher and Cais conjectured that $a_n/g_n\to(p-1)/(2p)$
+for monodromy stable $\Z_p$-towers \cite[Conjecture~3.4]{BooherCais2023},
+and Booher, Cais, Kramer-Miller and Upton proved this limit for towers over
+$k(x)$ totally ramified over one point with minimal break ratios
+\cite{BCKU2024}. For $d=1$ the value $(p-1)/(2p)$ lies in
+the interval of Theorem~\ref{inv:thm:4}(3). For $p=3$ this interval is
+$[8/27,5/9]$ and the value is $1/3$. The curves $C_N$ are not covered by these
+results, and Theorem~\ref{inv:thm:4} does not decide whether $a_N/g_N$
+converges.
+\end{remark}

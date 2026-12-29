@@ -1,0 +1,581 @@
+% Appendix A: proof of the universal formula (Theorem crit:lem:1.3).
+\section{Proof of the universal formula}\label{sec:coefficients}
+
+This appendix proves Theorem~\ref{crit:lem:1.3}. The difficulty is that the
+readout \eqref{crit:eq:1.6} evaluates iterated additive primitives, and these
+cannot be specialized one at a time. Section~\ref{app:sec:ring} builds a ring
+of such primitives on which the evaluations $E_\xi$ are simultaneous ring
+maps. Section~\ref{app:sec:hahn} embeds the Witt vectors of the relevant fields
+in Witt vectors of Hahn series and shows that the tree sums are well defined.
+Section~\ref{app:sec:comparison} identifies the perturbed and the unperturbed
+fields with one normal field and compares valuations, which shows that the
+exponents $r$ are upper numbers. Throughout, $k=\Fpbar$ and the notation is
+that of Section~\ref{crit:sec:universal}.
+
+\subsection{The coefficient ring and its evaluations}\label{app:sec:ring}
+
+Write $x=x_*$. Let $R=k[[x^{\Z[1/p]_{\ge0}}]]$ be the ring of series
+$\sum_qc_qx^q$, $q\in\Z[1/p]_{\ge0}$, with well-ordered support. It is a perfect
+domain in which summable families have sums, and the constant term
+$E_0:R\to k$ is a ring map. Put $A_0=k[x^{\Z[1/p]_{\ge0}}]$ and
+$\mathfrak n=\ker(E_0|_{A_0})$. For $y\in R$ with $E_0y=0$ put
+$\wpAS_0(y)=\sum_{n\ge0}y^{p^n}$, which is summable because the support of $y$
+has a positive least element. It is a root of $X-X^p=y$ with $E_0X=0$, and the
+only one, since the roots in the domain $R$ differ by elements of $\Fp$.
+
+A \emph{general letter} is $\beta x^q$ with $\beta\in k^\times$ and
+$q\in\Z[1/p]_{>0}$. An \emph{ordinary letter} is $bx^a$ with $b\in\mathcal B$ and
+$a\ge1$ an integer prime to $p$. Fix a total order on the ordinary letters. For
+a word $w=A_1\cdots A_h$ in general letters put
+\[
+ \bar P(w)=\sum_{0\le n_1<\dots<n_h}A_1^{p^{n_1}}\cdots A_h^{p^{n_h}}\in R,\qquad \bar P(\varnothing)=1 .
+\]
+The family is summable, since a bound on the exponent bounds $n_h$ and hence
+every $n_i$. The element $\bar P(w)$ is the reduction modulo $p$ of the
+Witt-level sum
+$P(w)=\sum_{n_1<\dots<n_h}\sigma^{n_1}([\beta_1]Y^{q_1})\cdots\sigma^{n_h}([\beta_h]Y^{q_h})\in W(R)$,
+with $Y=[x]$. Let $\mathcal P=\sum_wA_0\bar P(w)$, with $w$ running over the
+ordinary words, including $\varnothing$.
+
+\begin{proposition}\label{crit:prop:W}
+\leavevmode
+\begin{enumerate}
+\item $\mathcal P$ is a perfect subring of $R$, and it contains $\bar P(w)$ for
+every word $w$ in general letters.
+\item The ordinary words are linearly independent over
+$\operatorname{Frac}(A_0)=k(x)^{\rm perf}$. Hence $\mathcal P$ is free over $A_0$
+on the ordinary words, and $\mathcal Q=\mathcal P/\mathfrak n\mathcal P$ has the
+classes of the ordinary words as a $k$-basis.
+\item If $f\in\mathcal P$ and $E_0f=0$, then $\wpAS_0(f)\in\mathcal P$. Hence for
+$A\in W(\mathcal P)$ with $W(E_0)A=0$ there is exactly one $X\in W(\mathcal P)$
+with $W(E_0)X=0$ and $X-\sigma X=A$. We write $X=\wpAS_0(A)$.
+\item Let $\mathfrak L$ be the set of concatenation powers $l^{p^j}$ with $l$ an
+ordinary Lyndon word and $j\ge0$. For every map $\varepsilon:\mathfrak L\to\Fp$
+there is exactly one $k$-algebra map $E_\varepsilon:\mathcal P\to k$ killing
+$\mathfrak n$ with $E_\varepsilon\bar P(g)=\varepsilon(g)$ for all $g\in\mathfrak L$.
+Every $k$-algebra map $\mathcal P\to k$ killing $\mathfrak n$ is of this form,
+and $E_0|_{\mathcal P}=E_\varepsilon$ for $\varepsilon=0$.
+\end{enumerate}
+\end{proposition}
+
+For a linear functional $\xi:k\to\Fp$, $E_\xi$ is $E_\varepsilon$ with
+$\varepsilon(bx)=\xi(b)$ on the one-letter words $bx$, $b\in\mathcal B$, and
+$\varepsilon=0$ on the rest of $\mathfrak L$. By (W3) below,
+$E_\xi\bar P(\beta x)=\xi(\beta)$ for every $\beta\in k$, and
+$E_\xi\bar P(\beta x^a)=0$ for $a\ge2$ prime to $p$. Since $\mathcal P$ and $k$
+are perfect, $W(E_\xi):W(\mathcal P)\to W(k)$ is a ring map commuting with
+$\sigma$. This is the evaluation in \eqref{crit:eq:1.6}. By (3),
+$P([b]Y)=\wpAS_0([b]Y)\in W(\mathcal P)$, and its value is $\equiv\xi(b)\bmod p$.
+
+\begin{proof}
+For general letters $A,B$, words $v=Bv''$ and $w$, and $\varepsilon=\pm1$, the
+following hold directly from the definition.
+\begin{itemize}
+\item[(W1)] $\bar P(Av)=\wpAS_0\big(A\bar P(v)^p\big)$, because
+$\sum_{n_1<n_2<\cdots}B^{p^{n_2}}\cdots=\bar P(v)^{p^{n_1+1}}$.
+\item[(W2)] $\bar P(v)\bar P(w)=\sum_u\bar P(u)$, summed with multiplicity over the
+quasi-shuffles $u$ of $v$ and $w$. These are the interleavings in which some
+letters of $v$ are merged with letters of $w$ into their product, obtained by
+splitting the pairs of index tuples according to their coincidences. The terms
+without merges are the shuffles $v\shuffle_\varsigma w$, with $\varsigma$
+running over the $(|v|,|w|)$-shuffles.
+\item[(W3)] $\bar P$ is additive in each letter among letters of equal exponent,
+since $(A+A')^{p^n}=A^{p^n}+A'^{p^n}$.
+\item[(W4)] $\bar P(A^pv)=\bar P(Av)+\bar P((AB)v'')-A\bar P(v)^p-AB\,\bar P(v'')^p$,
+where the terms containing $B$ are omitted if $v=\varnothing$. To prove it put
+$m_1=n_1+1$ and split the sum into $m_1<n_2$ and $m_1=n_2$. Replacing $A$ by
+$A^{1/p}$ expresses $\bar P(A^{1/p}v)$ in the same way.
+\item[(W5)] $\bar P(v)^{p^\varepsilon}=\bar P(v^{(p^\varepsilon)})$, where every letter
+is raised to the power $p^\varepsilon$.
+\end{itemize}
+For a word $v$ in general letters let $v_{\rm ord}$ be the $\Fp$-combination of
+ordinary words obtained by replacing each letter $\beta x^{ap^s}$, $p\nmid a$,
+$s\in\Z$, by $\beta^{p^{-s}}x^a$ and expanding $\beta^{p^{-s}}$ along $\mathcal B$
+by (W3). Let $\mathcal P'_{<h}=\sum_{|u|<h}(\Fp+\mathfrak n)\bar P(u)$ with $u$
+ordinary.
+
+\emph{Claim $C(h)$: for every word $v$ of length $h$ in general letters,
+$\bar P(v)-\bar P(v_{\rm ord})\in\mathcal P'_{<h}$.} $C(0)$ is trivial. Let
+$v=Av'$ with $|v'|=h-1$. By $C(h-1)$,
+$\bar P(v')=\bar P(v'_{\rm ord})+\sum_jc_j\bar P(u_j)$ with $c_j\in\Fp+\mathfrak n$
+and $|u_j|<h-1$. By (W1), (W5) and the additivity of $\wpAS_0$,
+$\bar P(v)=\bar P(Av'_{\rm ord})+\sum_j\sum_\mu\bar P(\mu u_j)$, where $\mu$ runs
+over the monomials of $Ac_j^p$. Each $\mu$ is a general letter, since $A$ has
+positive exponent. The words $\mu u_j$ have length less than $h$, so by $C(h-1)$
+the double sum lies in $\mathcal P'_{<h}$. For $\bar P(Au)$ with $u$ ordinary of
+length $h-1$ and $A=\beta x^{ap^s}$, apply (W4) $|s|$ times. This replaces $A$ by
+$\beta^{p^{-s}}x^a$ at the cost of terms $\bar P(A'B\cdots)$, general words of
+length $h-1$, and terms $\mathfrak n\cdot\bar P(\text{general word of length}\le h-1)$.
+Both lie in $\mathcal P'_{<h}$ by $C(h-1)$. Finally expand $\beta^{p^{-s}}$ by
+(W3).
+
+(1) By (W2) and the claim, $\mathcal P$ is closed under products. By (W5) and
+the claim, it is closed under $y\mapsto y^{p^{\pm1}}$.
+
+(2) For ordinary $w=Bu$, (W1) gives $\bar P(w)^p=\bar P(w)-B\bar P(u)^p$. By
+induction, $\bar P(w)^p$ is $\bar P(w)$ minus $B\bar P(u)$ plus an
+$A_0$-combination of ordinary words of length less than $|u|$. Suppose
+$\sum_wc_w\bar P(w)=0$ is a nontrivial relation over $L'=k(x)^{\rm perf}$. Take
+it with least maximal length $h$, then with fewest words of length $h$, and
+normalize $c_{w_0}=1$ with $|w_0|=h\ge1$. Raise to the $p$-th power, subtract,
+and expand in ordinary words. The resulting formal combination is a relation
+with no $w_0$-term and no other new words of length $h$. By minimality it is
+the zero combination. Its coefficients of length $h$ are $c_w^p-c_w$, so
+$c_w\in\Fp$ for $|w|=h$. Its coefficient at an ordinary $u$ of length $h-1$ is
+$c_u^p-c_u-\sum_Bc_{Bu}^pB$, with $B$ over the ordinary letters, and
+$c_{Bu}^p=c_{Bu}$. Hence
+$\sum_Bc_{Bu}B=\sum_a\big(\sum_bc_{(bx^a)u}b\big)x^a\in\wpAS(L')$, where
+$\wpAS(c)=c^p-c$.
+
+A polynomial $f=\sum_{p\nmid a}\beta_ax^a$, $a\ge1$, lies in $\wpAS(L')$ only if
+$f=0$. Indeed let $c^p-c=f$ with $c\in k(t')$, $t'=x^{1/p^n}$. A pole of $c$ at a
+finite point would give a pole of $c^p-c$, so $c\in k[t']$. If $c$ is not
+constant, let $i_0$ be its degree and $\nu$ the least $p$-adic valuation of a
+positive degree occurring in $c$. The term of degree $pi_0$ of $c^p$ survives,
+so $pi_0=ap^n$ with $p\nmid a$, and $v_p(i_0)=n-1$. A term of $-c$ whose degree
+$i_1$ has $v_p(i_1)=\nu$ cannot cancel against $c^p$, so $i_1=a'p^n$ and
+$\nu=n>v_p(i_0)$, which contradicts the minimality of $\nu$. So $c$ is constant,
+and $f=c^p-c$ is constant, hence $0$.
+
+Thus $\sum_bc_{(bx^a)u}b=0$ for every $a$. As $\mathcal B$ is a basis and
+$c\in\Fp$, all $c_{Bu}=0$. For $u$ the suffix of length $h-1$ of $w_0$ this
+contradicts $c_{w_0}=1$. Freeness over $A_0$ and the basis of $\mathcal Q$
+follow.
+
+(3) Write $f=\sum\mu\bar P(w)$ with monomials $\mu=\beta x^q\in A_0$ and $w$
+ordinary. The condition $E_0f=0$ excludes the term $\beta\bar P(\varnothing)$
+with $q=0$. If $q>0$, then by (W1)
+$\wpAS_0(\mu\bar P(w))=\bar P(\mu w^{(1/p)})\in\mathcal P$ by (1). If $q=0$ and
+$w=Av$, choose $j\in k$ with $j-j^p=\beta$. Then
+$X=j\bar P(w)-\bar P((j^pA)v)$ satisfies $X-X^p=\beta\bar P(w)$ by (W1), and
+$E_0X=0$, so $X=\wpAS_0(\beta\bar P(w))\in\mathcal P$. Now $\wpAS_0$ is
+additive. At the Witt level, the $n$-th coordinate of $X-\sigma X$ is
+$X_n-X_n^p+\delta_n(X_{<n})$, with $\delta_n$ an integral polynomial without
+constant term coming from Witt subtraction. So $X-\sigma X=A$ is solved
+coordinatewise, uniquely, by
+$X_n=\wpAS_0(A_n-\delta_n(X_{<n}))\in\ker E_0\cap\mathcal P$.
+
+(4) By the claim and (W2), modulo $\mathfrak n\mathcal P$ the product of
+ordinary words $v$ and $w$ is $\sum_\varsigma\bar P(v\shuffle_\varsigma w)$
+plus an $\Fp$-combination of ordinary words of length less than $|v|+|w|$. So
+the $\Fp$-span $\mathcal Q_{\Fp}$ of the words in $\mathcal Q$ is a subring,
+$\mathcal Q=k\otimes\mathcal Q_{\Fp}$ by (2), and the associated graded ring of
+the length filtration is the shuffle algebra $\Sh_{\Fp}$ on the ordinary
+letters. By (W1), $\bar P(w)^p\equiv\bar P(w)\bmod\mathfrak n\mathcal P$, so
+$y^p=y$ for every $y\in\mathcal Q_{\Fp}$.
+
+\begin{lemma}\label{crit:lem:Sh}
+The shuffle monomials $\prod_{g\in\mathfrak L}g^{\shuffle m_g}$ with $0\le m_g<p$,
+finitely many $m_g\ne0$, form an $\Fp$-basis of $\Sh_{\Fp}$.
+\end{lemma}
+
+\begin{proof}
+Work in a fixed multidegree, which is finite dimensional with the words as a
+basis, and use the lexicographic order, which is the dictionary order on words
+of equal length. By
+\cite[Theorem~6.2.2(a),(b)]{GrinbergReiner}, the largest word in the
+multiset of shuffles of two words is the decreasing concatenation of all their
+Chen--Fox--Lyndon factors, and its multiplicity is
+$\prod_l\binom{m_l(u)+m_l(v)}{m_l(u)}$, where $m_l(\cdot)$ counts the factors
+equal to $l$. For a fixed shuffle $\varsigma$, $u'<u$ of equal length implies
+$u'\shuffle_\varsigma v<u\shuffle_\varsigma v$, since the first difference sits at
+the image of the first index where $u'$ and $u$ differ. By induction on the
+number of factors, the largest word of a shuffle of $g_1,\dots,g_N$ is the
+decreasing concatenation of all their Chen--Fox--Lyndon factors, with
+multiplicity $\prod_l\big(\sum_im_l(g_i)\big)!/\prod_im_l(g_i)!$. The
+factorization of $l^{p^j}$ is $p^j$ copies of $l$. So the monomial with
+exponents $m$ has top word $w_m=\prod_ll^{n_l}$, written in decreasing order,
+with $n_l=\sum_jm_{l^{p^j}}p^j$, and coefficient
+$\prod_ln_l!/\prod_j(p^j!)^{m_{l^{p^j}}}$. This coefficient is prime to $p$ by
+Legendre's formula, since the $m_{l^{p^j}}$ are the base-$p$ digits of $n_l$. By
+uniqueness of Chen--Fox--Lyndon factorizations and of base-$p$ digits,
+$m\mapsto w_m$ is a bijection onto the words of each multidegree. So the
+monomials are unitriangular, up to units, against the words.
+\end{proof}
+
+Lift to $\mathcal Q_{\Fp}$. The symbol of $\prod_g\bar P(g)^{m_g}$ in the
+associated graded ring is the shuffle monomial of Lemma~\ref{crit:lem:Sh},
+which is nonzero. Hence these restricted monomials are linearly independent,
+by looking at the top filtration degree in a relation. They also span, by
+induction on the filtration degree, subtracting a combination with the same
+symbol. Since $\bar P(g)^p=\bar P(g)$ in $\mathcal Q_{\Fp}$, the map
+$\Fp[E_g:g\in\mathfrak L]/(E_g^p-E_g)\to\mathcal Q_{\Fp}$ sends a basis onto a
+basis, so it is an isomorphism. This gives existence and uniqueness of
+$E_\varepsilon$. A $k$-algebra map $\mathcal P\to k$ killing $\mathfrak n$
+factors through $\mathcal Q=k\otimes\mathcal Q_{\Fp}$, and its values on the
+$\bar P(g)$ are roots of $e^p=e$, so they lie in $\Fp$. Finally $E_0$ kills
+$\mathfrak n$ and every $\bar P(w)$ with $w\ne\varnothing$.
+\end{proof}
+
+\subsection{Hahn--Witt rings and the tree sums}\label{app:sec:hahn}
+
+\begin{lemma}\label{crit:lem:H}
+For a perfect domain $A'\supseteq k$ let $\Hahn_{A'}$ be the ring of series
+$\sum_{\gamma\in\Q}c_\gamma u^\gamma$, $c_\gamma\in A'$, with well-ordered support.
+Let $H_M(A')$ be the set of $\sum_\gamma a_\gamma U^\gamma$, $a_\gamma\in W_M(A')$,
+with well-ordered support, and $\hat H(A')=\varprojlim_MH_M(A')$. Put
+$\sigma(\sum a_\gamma U^\gamma)=\sum\sigma(a_\gamma)U^{p\gamma}$.
+\begin{enumerate}
+\item $H_M(A')$ is a ring and $\sigma$ is a ring endomorphism. A ring map
+$E:A'\to B'$ of perfect domains induces a coefficientwise ring map
+$H_M(A')\to H_M(B')$ commuting with $\sigma$. $\Hahn_{A'}$ is a domain with the
+valuation $v$ given by the least exponent, and $v(E(f))\ge v(f)$.
+\item $\hat H(A')\cong W(\Hahn_{A'})$ and $H_M(A')\cong W_M(\Hahn_{A'})$,
+uniquely, compatibly with $\sigma$ and with the maps in (1). So the Witt
+coordinates of elements of $H_M(A')$ lie in $\Hahn_{A'}$, and $E$ acts on them
+coefficientwise.
+\item Let $K=k((u))$. Then $W_M(K)\subset H_M(k)$ consists of series with
+exponents in $p^{1-M}\Z$, bounded below by $\min_iv(a_i)/p^i$ for the Witt
+coordinates $(a_i)$.
+\item Let $r\in\Q_{>0}$ and $\varphi:K^{\rm perf}\to\Hahn_{A_0}$,
+$u\mapsto u'=u(1+x_*u^r)$. Then $W_M(\varphi)$ is
+$\sum_ea_eU^e\mapsto\sum_ea_e[u']^e$, with $[u']^e$ given by \eqref{crit:eq:1.4}.
+Moreover $E\circ\varphi=\mathrm{id}$ on $K^{\rm perf}$ and
+$W(E)\circ W(\varphi)=\mathrm{id}$ for every $k$-algebra map $E:\mathcal P\to k$
+killing $\mathfrak n$, applied coefficientwise.
+\item The operator $\mathcal R$ of \eqref{crit:eq:1.5} is well defined on
+$H_M(\mathcal P)$ and on $H_M(k)$. It is $\Zp$-linear,
+$(1-\sigma)\mathcal R=\mathrm{id}$, and $W(E_0)\circ\mathcal R=\mathcal R\circ W(E_0)$.
+\item Let $\mathfrak D\in H_M(\mathcal P)[z]$ be $\mathsf D$ or
+$\mathsf D_r=W(\varphi)(\mathsf D)$. Modulo $z^{s+1}$, the equation
+$H=z+\mathcal R(\mathfrak D(\sigma H))$ has exactly one solution
+$H\in zH_M(\mathcal P)[z]$. It is the sum of the values of the finitely many
+trees with at most $s-1$ vertices of arity at least $2$ and at most $M-1$ unary
+vertices. These solutions are $\mathcal T_*$, resp.\ $\mathcal T_r$, and they are
+compatible in $s$ and $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Neumann's lemma \cite{Neumann1949}, a sum of two well-ordered
+subsets of $\Q$ is well ordered, and each element has finitely many
+representations. Multiplication by $p$ preserves well-ordering. Leading
+coefficients multiply because $A'$ is a domain.
+
+(2) $W_M(A')$ is flat over $\Z/p^M$, since $W(A')$ is $p$-torsion free for $A'$
+perfect. Hence $\hat H(A')$ is $p$-torsion free and $p$-adically complete,
+$\hat H(A')/p=\Hahn_{A'}$ is perfect, and $\hat H(A')/p^M=H_M(A')$. A strict
+$p$-ring with perfect residue ring $\mathcal A'$ is $W(\mathcal A')$, and maps of
+residue rings lift uniquely \cite[Ch.~II, \S5]{Serre1979}. The
+coefficientwise maps of (1) and $\sigma$ lift $E$ and Frobenius, so they agree
+with $W(E)$ and the Witt Frobenius.
+
+(3) In $W(K^{\rm perf})$, $a=\sum_{i<M}p^i[a_i^{1/p^i}]$. Modulo $p^{M-i}$,
+$[c]=\hat c^{\,p^{M-i-1}}$ for any lift $\hat c$ of $c^{1/p^{M-i-1}}$, because
+$y\equiv y'\bmod p$ implies $y^{p^n}\equiv y'^{p^n}\bmod p^{n+1}$. For
+$c=a_i^{1/p^i}=\sum_m\gamma_mu^{m/p^i}$ take
+$\hat c=\sum_m[\gamma_m^{1/p^{M-i-1}}]U^{m/p^{M-1}}$. The exponents and the
+lower bound follow.
+
+(4) Let $\psi$ be the displayed map on $\mathfrak L_M=\bigcup_jW_M(k)((U^{1/p^j}))$,
+which contains $W_M(K^{\rm perf})$ by (3). For $e\in p^{-j}\Z$,
+$[u']^e=U^e[1+x_*u^r]^e$, and $[1+x_*u^r]^e=(1+Y^{1/p^l}U^{r/p^l})^{ep^l}$ for
+$l=M-1+j$, by the lift formula of (3). This is \eqref{crit:eq:1.4}, with
+$b\in p^{-l}\Z_{\ge0}$. The exponents $e+rb$ of $\psi(f)$ lie in a discrete set
+bounded below, so $\psi$ is defined, and it is a ring map: it is
+multiplicative on monomials, additive, and compatible with products of
+summable families. On a Teichm\"uller element $[c]$, $c\in K^{\rm perf}$, take
+$\hat c$ as in (3) with $l=M-1$. Then $\psi(\hat c)$ lifts
+$\varphi(c)^{1/p^{M-1}}$, so $\psi([c])=\psi(\hat c)^{p^{M-1}}=[\varphi(c)]$. As
+$\psi$ and $W_M(\varphi)$ are additive and every element of $W_M(K^{\rm perf})$
+is $\sum_{i<M}p^i[c_i]$, they agree. Finally $E$ kills $x_*^b$ and $Y^b$ for
+$b>0$, so $E\varphi(c)=c$, coefficientwise on the summable expansion of
+$c(u')$, and $W(E)\psi(f)=f$.
+
+(5) Let $F'=\sum_\gamma F'_\gamma U^\gamma$ with support $S'$. The positive part
+of $\mathcal RF'$ has support in $\bigcup_{l\ge0}p^l(S'\cap(0,\infty))$. Below
+any bound only the $l$ with $p^l\min(S'\cap(0,\infty))$ at most that bound
+occur, so this is a finite union of well-ordered sets, with finitely many
+contributions per exponent. The negative part has support in
+$\bigcup_{l\ge1}p^{-l}(S'\cap(-\infty,0))\subseteq[-B',0)$. A strictly decreasing
+sequence there would have infinitely many terms in distinct pieces $p^{-l}S'$
+with $l\to\infty$, hence tending to $0$, which is impossible. An exponent
+$\gamma<0$ receives contributions only from the $l$ with $\gamma p^l\ge-B'$. At
+exponent $0$, Proposition~\ref{crit:prop:W}(3) gives $\wpAS_0$. Telescoping
+gives $(1-\sigma)\mathcal R=\mathrm{id}$ at $a\ne0$, and at $a=0$ it holds by the
+definitions of $J$ and $\wpAS_0$. Also $W(E_0)$ commutes with the shifts and
+with $\sigma$, fixes $J(A(0))$, and kills $\wpAS_0(\cdot)$.
+
+(6) Give $p^az^i$ the weight $a+i$. Since $\mathfrak D_1=p\cdot W(\varphi)(x)\in
+pH_M$, and since for $i\ge2$ the difference $(\sigma H)^i-(\sigma H')^i$ is
+$\sigma(H-H')$ times products of $i-1$ elements of $zH_M[z]$, the map
+$H\mapsto z+\mathcal R(\mathfrak D(\sigma H))$ raises the weight of differences by
+one. Weight at least $s+1+M$ vanishes modulo $(z^{s+1},p^M)$. So iteration from
+$H=z$ stabilizes at the unique fixed point, and unrolling the iteration gives
+the tree sum. Each tree is a finite composite of products, $\sigma$ and
+$\mathcal R$, so its value lies in $H_M(\mathcal P)$ by (1) and (5).
+\end{proof}
+
+\emph{The chart.} By Lemma~\ref{crit:lem:H}(6) and the readout,
+$\mathcal T_r=z+\mathcal R\big(\mathsf D_r(\sigma\mathcal T_r)\big)$, hence
+$\mathcal T_r=\sigma\mathcal T_r+\mathsf D_r(\sigma\mathcal T_r)$, and the same holds
+without $r$. The linear coefficients are $\equiv1\bmod p$. By
+Lemma~\ref{crit:lem:H}(5), $W(E_0)\mathcal T_r$ solves the unperturbed fixed point
+equation, so $W(E_0)\mathcal T_r=\mathcal T_*$. Since $\sigma[\lambda]=[\lambda]^p$,
+$C_*=[\lambda]\mathcal T_*$ satisfies
+\begin{equation}\label{app:eq:1.8}
+ C_*=(\sigma P_*)\circ\sigma C_* ,
+\end{equation}
+and $C'=[\varphi(\lambda)]\mathcal T_r$ satisfies $C'=(\sigma P_*)^\varphi\circ\sigma C'$,
+the equation with $W(\varphi)$ applied to the coefficients
+(Lemma~\ref{crit:lem:H}(4)). Let $E$ be $E_0$ or $E_\xi$. Since $W(E)$ is a ring
+map commuting with $\sigma$, and $W(E)\mathsf D_r=\mathsf D$ by
+Lemma~\ref{crit:lem:H}(4), $W(E)\mathcal T_r$ is a solution of
+$H=\sigma H+\mathsf D(\sigma H)$ with unit linear coefficient.
+
+\emph{Transitions.} Let $\Omega_1$ be a domain and
+$H_1,H_2\in zW_M(\Omega_1)[z]/(z^{s+1})$ solutions of the same equation
+$H=\sigma H+\mathfrak D(\sigma H)$, or of \eqref{app:eq:1.8}, with $H_1$ having a
+unit linear coefficient. Put $h=H_1^{\langle-1\rangle}\circ H_2$. Then
+$H_1\circ h=H_1\circ\sigma h$, hence $h=\sigma h$, so the coefficients of $h$ lie
+in $W_M(\Omega_1)^{\sigma=1}=W_M(\Fp)=\Z/p^M$, because the fixed points of the
+coordinatewise Frobenius in a domain are in $\Fp$. In particular
+$W(E_\xi)\mathcal T_r=\mathcal T_*\circ S_{r,\xi}$ with $S_{r,\xi}\in\Zp[[z]]$,
+$S_{r,\xi}(0)=0$ and $S'_{r,\xi}(0)\in\Zp^\times$. The series inside the
+extraction \eqref{crit:eq:1.6} is constant in $U$, and \eqref{crit:eq:1.6} is
+this $S_{r,\xi}$.
+
+\emph{Fields and Galois action.} By a theorem of Kaplansky
+\cite{Kaplansky1942}, $\Hahn_k$ is algebraically closed, since $k$ is
+algebraically closed and $\Q$ is divisible. Fix $\bar K\subset\Hahn_k$. Write
+$C_i$ for the coefficient of $z^i$ in $C_*$. The coefficient of $z^i$ in
+\eqref{app:eq:1.8} reads $C_i=c_1\sigma C_i+(\text{terms in }\sigma C_{j'},\ j'<i)$
+with $c_1=[\tau_0^p](1+px)$. In coordinate $a$ the only term in the unknown
+$C_{i,a}$ on the right is $\tau_0^{p^{a+1}}C_{i,a}^p$, and
+$\tau_0^{p^{a+1}}=(\lambda^{-p^a})^{p-1}$. So $c'=C_{i,a}/\lambda^{p^a}$ satisfies an
+Artin--Schreier equation $c'-c'^p=(\text{earlier digits})$. Let
+$L_{s,M}=K(C_{i,a}:1\le i\le s,\ a<M)\subset K^{\rm sep}$. Any
+$\gamma\in\Gal(K^{\rm sep}/K)$ maps $C_*\bmod(z^{s+1},V^M)$ to a solution of the
+same truncated system, hence, by the transitions, to $C_*\circ h_\gamma$ with
+$h_\gamma\in(\Z/p^M)[z]$. So $L_{s,M}/K$ is a finite Galois $p$-extension,
+$h_{\gamma\delta}=h_\gamma\circ h_\delta$, and $\gamma\mapsto h_\gamma$ is injective
+on $G=G_{s,M}=\Gal(L_{s,M}/K)$: if $C_*\circ h\equiv C_*$, then $h\equiv z$ degree
+by degree, because $C_1$ is a unit in $W(\Hahn_k)$. For $z\in p\Zp$,
+$g_*+C_*(z)$ solves the Witt equation, since \eqref{app:eq:1.8} is evaluated at a
+$\sigma$-fixed $z$. Modulo $V^N=p^N$ the values at $z\not\equiv z'\bmod p^N$ differ,
+since $C_*(z)-C_*(z')=(z-z')\cdot\text{unit}$. Counting the $p^{N-1}$ solutions of
+length $N$ shows that these are exactly the branches. So $C_*$ is a chart in the
+sense of Proposition~\ref{grp:prop:2}, up to a constant transition, and $I$ is
+the closure of $\{h_\gamma\}$, together with the tame and residue lifts below,
+acting on it.
+
+\subsection{Comparison and the proof}\label{app:sec:comparison}
+
+\begin{lemma}[Comparison]\label{crit:lem:C}
+Fix $s,M$, $r>0$ and $\xi$. Let $g_{r,\xi}\in G$ be the element with
+$h_{g_{r,\xi}}\equiv S_{r,\xi}\bmod(z^{s+1},p^M)$. Then $g_{r,\xi}$ exists and lies
+in $G^r$, upper numbering in $K$-units. For fixed $r$, the images of the
+$g_{r,\xi}$, $\xi\in\mathcal B^\vee$, span $G^r/G^{r+}$ over $\Fp$.
+\end{lemma}
+
+\begin{proof}
+\emph{One normal field.} Let $\Omega'$ be an algebraic closure of
+$\operatorname{Frac}(\Hahn_{\mathcal P})$. Extend $\varphi|_K$ to an embedding
+$\bar\varphi:K^{\rm sep}\to\Omega'$. Then $W(\bar\varphi)(C_*)$ and $C'$ are
+solutions in $W_M(\Omega')$ of the truncated equation
+$C=(\sigma P_*)^\varphi\circ\sigma C$, both with unit linear coefficient. By the
+transitions, $C'=W(\bar\varphi)(C_*)\circ h$ with $h\in(\Z/p^M)[z]$. The Witt
+coordinates of $C\circ h$ are integral polynomials in those of $C$ and the
+digits of the coefficients of $h$, and $h$ is invertible. So the field
+$\varphi(K)(\text{digits of }C')$ equals $\bar\varphi(L_{s,M})$. The digits of
+$C'$ lie in $\Hahn_{\mathcal P}$ by Lemma~\ref{crit:lem:H}(2), and so does
+$\varphi(K)$. A ring generated over a field by algebraic elements inside a
+domain is a field, so $\bar\varphi(L_{s,M})\subset\Hahn_{\mathcal P}$. Put
+$\theta_L=\bar\varphi|_{L_{s,M}}$. For $E\in\{E_0,E_\xi\}$, the map
+$E\circ\theta_L:L_{s,M}\to\Hahn_k$ is a ring map from a field, so it is
+injective, and $E\theta_L|_K=E\varphi|_K=\mathrm{id}$ by
+Lemma~\ref{crit:lem:H}(4). Since $L_{s,M}/K$ is normal, every $K$-embedding of
+$L_{s,M}$ into the field $\Hahn_k$ has image $L_{s,M}$. Thus
+$E\circ\theta_L=\iota_L\circ a_E$ with $a_E\in G$, where $\iota_L$ is the
+inclusion. Replacing $\theta_L$ by $\theta_L\circ a_{E_0}^{-1}$, we get
+$E_0\theta_L=\iota_L$.
+
+\emph{Digits match.} $\theta_L(C_*)$ and $C'$ both solve the perturbed system in
+$W_M(\Hahn_{\mathcal P})$, so $\theta_L(C_*)=C'\circ h$ with
+$h\in(\Z/p^M)[z]$. Applying $W(E_0)$ gives $C_*=C_*\circ h$, so $h=z$ and
+$\theta_L(C_*)=C'$. Applying $W(E_\xi)$ gives
+$a_{E_\xi}(C_*)=C_*\circ h_{a_{E_\xi}}$ on the left and
+$[\lambda]W(E_\xi)\mathcal T_r=C_*\circ S_{r,\xi}$ on the right. So
+$g_{r,\xi}:=a_{E_\xi}$ has $h_{g_{r,\xi}}=S_{r,\xi}$.
+
+\emph{Valuations.} Let $e=|G|$, let $s_0$ be a uniformizer of $L_{s,M}$, and
+let $m(S)=\sum_{i\le e}\alpha_iS^i=\prod_{g\in G}(S-gs_0)\in K[S]$ be its
+Eisenstein polynomial. Put $s'=\theta_L(s_0)$. The valuation $v$ of
+$\Hahn_{\mathcal P}$ restricts on the field $\theta_L(L_{s,M})$ to a rank-one
+valuation that agrees with $v_K$ on $\varphi(K)$, since $v(\varphi(a))=v(a)$. As
+$K$ is complete, $v\circ\theta_L=v_L$, so $v(s')=1/e$. Now $m^\varphi(s')=0$, and
+$v(\alpha-\varphi(\alpha))\ge v(\alpha)+r$ for $\alpha\in K$. Writing
+$\alpha_0=uc_0(u)$ with $c_0(0)=c\in k^\times$, we have
+$\alpha_0-\varphi(\alpha_0)=-cx_*u^{1+r}+(\text{higher})$, so
+\[
+ \prod_{g\in G}(s'-gs_0)=m(s')=\sum_{i<e}(\alpha_i-\varphi(\alpha_i))s'^i=-c\,x_*u^{1+r}+(\text{terms of valuation}>1+r).
+\]
+Let $b=\max_gv(s'-gs_0)$. We have $v(E_0(s'-gs_0))\ge v(s'-gs_0)$ and
+$E_0(s'-gs_0)=s_0-gs_0$. So a maximizing $g$ gives $v(s_0-gs_0)\ge b$, hence
+$v(s'-s_0)=b$. For every $h\in G$ this gives
+$v(s'-hs_0)=\min(b,i_G(h)/e)$, where $i_G(h)=v_L(hs_0-s_0)$ and $i_G(1)=\infty$.
+In the case $i_G(h)/e=b$ use the maximality of $b$. By additivity of $v$ in the
+domain $\Hahn_{\mathcal P}$,
+\begin{equation}\label{app:eq:1.9}
+ 1+r=\sum_{h\in G}\min(b,i_G(h)/e)=1+\varphi_{L/K}(eb-1),\qquad eb=1+\psi_{L/K}(r),
+\end{equation}
+using $\varphi_{L/K}(t'')=e^{-1}\sum_h\min(i_G(h),t''+1)-1$
+\cite[Ch.~IV, \S3]{Serre1979}. Applying $E_\xi$ to $s'-s_0$ gives
+$g_{r,\xi}s_0-s_0$. So $i_G(g_{r,\xi})\ge eb=\psi(r)+1$, that is,
+$g_{r,\xi}\in G_{\psi(r)}=G^r$.
+
+\emph{Graded spanning.} Let $Z\in\mathcal P$ be the coefficient of $u^b$ in
+$s'-s_0$, and $w_g\in k$ the coefficient of $u^b$ in $gs_0-s_0$ for $g\in G^r$.
+Since $r>0$, $G^r\subseteq G_1$, and $g\in G_1$ preserves the leading coefficients
+of elements of $L_{s,M}$. So $g\mapsto w_g$ is a homomorphism $G^r\to k$ with
+kernel $\{i_G>eb\}=G^{r+}$. Its image $V'$ is an $\Fp$-space of dimension
+$\dim G^r/G^{r+}$. The factors of $\prod_g(s'-gs_0)$ with $g\notin G^r$ have
+leading terms in $k^\times$ at exponents $i_G(g)/e<b$. The factors with
+$g\in G^r$ have support at least $b$ and coefficient $Z-w_g$ at $u^b$. Comparing
+coefficients at the exponent $1+r=\sum_g\min(b,i_G(g)/e)$ gives
+\[
+ x_*=c''\prod_{g\in G^r}(Z-w_g)=c''\prod_{w\in V'}(Z-w)^{h'},\qquad c''\in k^\times,\ h'=|G^{r+}|.
+\]
+Let $\ell'\ne0$ be a linear functional on $V'$ with kernel $V''$, and
+$w_1\in V'$ with $\ell'(w_1)=1$. Put $P_{V''}(T)=\prod_{w\in V''}(T-w)$, an
+additive polynomial. Then
+$\prod_{w\in V'}(T-w)=P_{V''}(T)^p-P_{V''}(w_1)^{p-1}P_{V''}(T)$. So
+$W'=P_{V''}(Z)/P_{V''}(w_1)\in\mathcal P$ satisfies
+$W'-W'^p=-c_{\ell'}x_*^{1/h'}$ with $c_{\ell'}\in k^\times$, using the unique
+$h'$-th root in the perfect domain $\mathcal P$. Since $E_0W'=0$,
+$W'=\wpAS_0(-c_{\ell'}x_*^{1/h'})=-\bar P(c_{\ell'}^{h'}x_*)-\sum_{n=-m'}^{-1}(c_{\ell'}^{h'}x_*)^{p^n}$,
+where $h'=p^{m'}$. Hence $E_\xi W'=-\xi(c_{\ell'}^{h'})$ by
+Proposition~\ref{crit:prop:W}(4). On the other hand
+$E_\xi W'=P_{V''}(E_\xi Z)/P_{V''}(w_1)=\ell'(w_{g_{r,\xi}})$, because
+$E_\xi Z=w_{g_{r,\xi}}$. A coordinate functional $\xi$ with
+$\xi(c_{\ell'}^{h'})\ne0$ exists. So no nonzero $\ell'$ kills all the
+$w_{g_{r,\xi}}$, and they span $V'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{crit:lem:1.3}]
+The series $S_{r,\xi}$ lie in $\Zp[[z]]$ with unit linear term, by the
+transitions. For $v>0$, $I^v$ is the image of
+$\Gal(\bar F/F)^v=\Gal(K^{\rm sep}/K)^{dv}$, by Herbrand's theorem for the tame
+extension $K/F$ of degree $d$ (Section~\ref{gen:sec:orbit}). Its image in
+$G=G_{s,M}$ is $G^{dv}$. By Lemma~\ref{crit:lem:C},
+$S_{r,\xi}\bmod(z^{s+1},p^M)\in G^r\subseteq G^{dv}$ for $r\ge dv$. The image of
+$\Gal(K^{\rm sep}/K)^r$ is compact, hence closed, so $S_{r,\xi}$ lies in it.
+Conversely, let $r_1<\dots<r_n$ be the jumps of $G$ that are at least $dv$. Then
+$G^{r_n}$ is spanned by the $g_{r_n,\xi}$, and
+$G^{r_i}=\langle G^{r_{i+1}},g_{r_i,\xi}\rangle$ by Lemma~\ref{crit:lem:C}, while
+$G^{dv}=G^{r_1}$ or $G^{dv}=1$. So the closed subgroup on the right of
+\eqref{crit:eq:1.7} and $I^v$ have the same image at every level $(s,M)$. Both
+are closed subgroups of the profinite group $\varprojlim_{s,M}J_{s,M}$, where
+$J_{s,M}$ is the group of jets $h\bmod(z^{s+1},p^M)$ with $h(0)=0$ and
+$h'(0)\equiv1\bmod p$, since a power series is determined by its jets. So they
+are equal.
+
+\emph{Tame and residue lifts.} Let $\chi_d:\Q\to k^\times$ be a homomorphism with
+$\chi_d(1)$ a primitive $d$-th root of unity, which exists since $k^\times$ is
+divisible. The maps
+$\tilde\tau(\sum c_\gamma u^\gamma)=\sum c_\gamma\chi_d(\gamma)u^\gamma$ and
+$\tilde{\mathcal F}(\sum c_\gamma u^\gamma)=\sum c_\gamma^{q'}u^\gamma$ are
+automorphisms of $\Hahn_k$. The map $\tilde\tau$ fixes $F=k((u^d))$ and
+generates $\Gal(K/F)$, and $\tilde{\mathcal F}$ fixes $\F_{q'}((\pi))$, over which
+$\Phi$, $y_0$ and $g_*$ are defined. Both preserve $\bar K$ and fix $\sigma P_*$.
+So $\tilde\alpha(C_*)=C_*\circ h_\alpha$, and in normalized form
+$h_\alpha=\mathcal T_*^{\langle-1\rangle}\big([\tilde\alpha\lambda/\lambda]\,\tilde\alpha\mathcal T_*\big)=S_\alpha$.
+Here $\tilde\alpha\lambda/\lambda\in\mu_{p-1}$, because
+$\lambda^{p-1}\in\F_{q'}((\pi))$. The $S_{r,\xi}$ for all $r>0$ generate the image of
+$\Gal(K^{\rm sep}/K)$, which is the wild part since $L_{s,M}/K$ is a
+$p$-extension, and $I$ modulo it is generated by $\tilde\tau$. The
+decomposition image modulo $I$ is topologically generated by
+$\tilde{\mathcal F}$.
+\end{proof}
+
+\subsection{Effectiveness}\label{app:sec:effective}
+
+Fix $s$ and $M$. The group $J_{s,M}$ has order $p^{sM-1}$, so $|G_{s,M}|$ divides
+$p^{sM-1}$. By Herbrand's formula $\varphi(t'')=\sum_{i=1}^{t''}|G_i|/|G_0|$ for
+integral $t''$, so the upper jumps of $G_{s,M}$ lie in $p^{1-sM}\Z$. Let
+$L=L_M\ge1$ be as in Lemma~\ref{crit:lem:H}(3), let $\epsilon=p^{2-2M}$, the
+least positive $b$ in \eqref{crit:eq:1.4} modulo $p^M$ by
+Lemma~\ref{crit:lem:H}(4) with $j=M-1$, let $V_0=s+M$, and put
+$R_0=3(L+1)V_0^2p^{V_0+1}/\epsilon$.
+
+\begin{lemma}\label{crit:lem:E}
+\leavevmode
+\begin{enumerate}
+\item For $r>R_0$ and every $\xi$, $S_{r,\xi}\equiv z\bmod(z^{s+1},p^M)$. Hence the
+jumps of $G_{s,M}$ lie in $p^{1-sM}\Z\cap(0,R_0]$.
+\item For given rational $r$ and $\xi$, $S_{r,\xi}\bmod(z^{s+1},p^M)$ is computable
+from finitely many Laurent coefficients of the $\mathsf D_i$, and it depends on
+$\xi$ only through its values on a finite subset of $\mathcal B$.
+\item Let $\mathcal H\subseteq J_{s,M}$ be a subgroup with decidable membership,
+for instance the stabilizer of a label modulo $p^c$. Then
+$\max\{r>0:\exists\xi,\ S_{r,\xi}\notin\mathcal H\}$ is attained, equals the
+largest jump $r$ of $G_{s,M}$ with $G^r\not\subseteq\mathcal H$, and $-\infty$ if
+there is none, and it is computed by checking the finitely many grid points of
+(1) against the finitely many $\xi$ of (2).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every tree has at most $V_0$ internal vertices and depth at most $V_0$. Input
+exponents are at least $-L$, $\mathcal R$ never makes a negative exponent more
+negative, and $\sigma$ multiplies exponents by $p$. So every monomial of every
+subtree value has exponent at least $-LV_0p^{V_0}$. Expand
+$\mathsf D_r=\mathsf D+\Delta_r$ multilinearly, where the monomials of $\Delta_r$ have
+exponent at least $-L+r\epsilon$ and carry a factor $Y^b$ with $b>0$. Follow a
+$\Delta_r$-input along its path to the root. At each vertex the exponent
+decreases by at most $L$ plus $p$ times the negativity of the sibling subtrees.
+These sibling subtrees are disjoint, so in total it decreases by at most
+$V_0L+pLV_0p^{V_0}\le2LV_0^2p^{V_0+1}$. So for $r>R_0$ every term containing a
+$\Delta_r$-input is positive at every vertex of its path, only positive shifts
+of $\mathcal R$ act on it, and its coefficient lies in the ideal $W_M(\mathfrak n)$
+of $W_M(A_0)$. Thus $\mathcal T_r=\mathcal T_*+\Delta$ with $W(E_\xi)\Delta=0$, and
+$W(E_\xi)\mathcal T_r=\mathcal T_*$. By Lemma~\ref{crit:lem:C}, $G^r=1$ for $r>R_0$.
+
+(2) The coefficient of $z^n$ in $W(E_\xi)\mathcal T_r=\mathcal T_*\circ S$ gives
+\[
+ \mathcal T_{*,1}S_n=(W(E_\xi)\mathcal T_r)_n-\sum_{m\ge2}\mathcal T_{*,m}[z^n]S^m .
+\]
+Taking $U^0$-coefficients, and noting $[U^0]\mathcal T_{*,1}\in1+pW(k)$ since
+$\mathcal T_{*,1}\equiv1\bmod p$, determines $S_n$ from the $U^0$-coefficients of
+finitely many tree values, the $S_j$ being constants. A \emph{derivation} of
+such a coefficient chooses an input monomial at each vertex and, at each
+$\mathcal R$-vertex, a branch: a shift $l\ge0$, a shift $l<0$, or the zero
+branch. It is consistent if the argument exponent is $>0$, $<0$ or $=0$
+respectively. The coefficient is the sum over the consistent derivations with
+root exponent $\gamma$ of explicitly computable elements of $W_M(\mathcal P)$,
+since the zero branch $J(A(0))+\wpAS_0(A-A(0))$ is additive. These derivations
+form a finite set. Indeed, for a fixed root exponent the exponent is a finite
+sum of elements of well-ordered supports, so by Neumann's finiteness of
+representations (Lemma~\ref{crit:lem:H}(1)) only finitely many exponent tuples
+occur, and at each vertex the shift $l$ is determined by the pair of argument
+exponent and output exponent.
+
+They can be enumerated as follows. By the estimate of (1), an input exponent
+larger than $|\gamma|+2LV_0^2p^{V_0+1}$ forces root exponent $>\gamma$. The input
+exponents lie in a discrete set, so there are finitely many choices of input
+monomials. For fixed inputs and a fixed set of zero branches, every argument
+exponent and the root exponent are sums $\sum_ic_ip^{n_i}$ with fixed $c_i\in\Q$
+and integral affine forms $n_i$ in the shifts. The constraints are sign
+conditions on such sums together with the condition that the root exponent is
+$\gamma$. Clear denominators. Let $g'=\lceil\log_p(1+\sum|c_i|)\rceil$. Order the
+$n_i$ and cut into blocks at gaps larger than $g'$. Then the sign of the sum is
+that of the first block, from the top, whose block sum is nonzero, and the sum
+vanishes if and only if every block sum does: a nonzero block sum has absolute
+value at least $p^{n_{\rm last}}$ and dominates all later terms. Inside a block
+the gaps take finitely many values. So the consistent derivations form a finite
+union of sets $P'\cap\Z^{k'}$ with $P'$ a rational polyhedron given by linear
+constraints on the shifts. Each such set is finite, and a rational polyhedron
+with an integral point and a nonzero recession cone has infinitely many
+integral points, so each $P'\cap\Z^{k'}$ is empty or $P'$ is bounded. Emptiness
+of $P'\cap\Z^{k'}$ is decidable by Presburger arithmetic, and a bounded $P'$ has
+computable bounds. The coefficients in $W_M(\mathcal P)$ are computed by the
+reductions in the proof of Proposition~\ref{crit:prop:W}, and $W(E_\xi)$ of
+them by expanding in the restricted basis of Proposition~\ref{crit:prop:W}(4),
+which is triangular. Only finitely many letters, hence finitely many
+$b\in\mathcal B$, occur.
+
+(3) If $S_{r,\xi}\notin\mathcal H$, then $G^r\not\subseteq\mathcal H$. If $r^*$ is the
+largest jump with $G^{r^*}\not\subseteq\mathcal H$, then $G^{r^*+}\subseteq\mathcal H$,
+and by Lemma~\ref{crit:lem:C}, $G^{r^*}=\langle G^{r^*+},g_{r^*,\xi}\rangle$, so
+some $S_{r^*,\xi}\notin\mathcal H$. For $r>r^*$, $S_{r,\xi}\in G^r\subseteq\mathcal H$.
+\end{proof}

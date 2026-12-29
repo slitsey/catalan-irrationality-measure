@@ -21,7 +21,7 @@ remains, and together with OpenAI's theorem it gives exponent 2 for that number.
 
 Paper 8 builds on OpenAI's theorem: it derives exponent bounds for Gamma values at rational points from it. Paper 9
 concerns reciprocal sums along integer quadratic orbits, which are not known to lie in this field, and is
-independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation, and paper 24 is about Mahler's method. They do not concern periods.
+independent of it. Papers 10 to 23 are about polynomial dynamics and Padé approximation, paper 24 is about Mahler's method, and paper 25 is about ramification in towers of function fields. They do not concern periods.
 
 ## Results
 
@@ -51,6 +51,29 @@ bound from other work that we know.
 | `Li₂(a/b)`, `0 < 2\|a\| ≤ b`, where the certified decay exceeds the denominator rate | see paper 5 | 5 | root | see paper 5 |
 
 ## The papers
+
+### 25. Ramification and Galois groups of nonlinear Witt towers
+
+S. Litsey, *Ramification and Galois groups of nonlinear Witt towers* (2026), Hexagon preprint
+[`hexagon:2612.10974`](https://hexagonmath.org/2612.10974): LaTeX source and PDF in
+[`paper-witt-towers/`](paper-witt-towers/) (`witt-towers-hexagon.tex` is the single-file version). This paper has
+no Lean proof. Let `p` be an odd prime and `Φ(T) = Σ_{j∈S} [a_j] T^j` a polynomial with Teichmüller coefficients
+over `W(F_q)`. Over `F_q(y)` the Witt vector equation `g = [X] + Φ(σg)`, with `X = y − Φ̄(y^p)`, defines a tower of
+function fields `k_N`, separable of degree `p^(N−1)` and not Galois. The paper determines its ramification at every
+place. At infinity the breaks are those of a cyclic Artin–Schreier–Witt extension. At `y = 0` every branch follows a
+cyclic filtration after a tame step, and under explicit conditions on `Φ` a branch of departure `ℓ` is Galois over
+the `y`-line exactly through length `3ℓ + κ`, where `p^κ` is the exact power of `p` dividing an explicit Schwarzian.
+At the critical places the local towers are governed by a unit-root character and a universal formula for
+generators of the upper ramification groups. The Galois group acts on the solutions through power series over
+`Z_p`. The local group at `y = 0` is the subgroup of the Nottingham group cut out by `S(h) ≡ 0 mod p^κ` exactly when
+an explicit finite set of Artin–Schreier classes is linearly independent, and the global geometric group is
+described by an analogous criterion; both criteria can fail, and there are pairs of polynomials with the same
+invariants and different groups. As consequences the paper gives the orders of the Galois groups of all branches
+through weighted `p`-orderings, the order `p^((p−1)N²/(2p) + O(N log N))` of the geometric group when the global
+criterion holds, the upper ramification filtration at `y = 0` through weight `p` with an eventual depth-scaling law
+at every weight, and the genus and `p`-rank of the curves of the tower for every `Φ`, with bounds for their
+`a`-numbers. The open problems state which cases of the filtration have no closed form; each is determined by a
+finite computation.
 
 ### 24. Values of functions satisfying nonlinear Mahler equations
 

@@ -1,0 +1,1766 @@
+% Section 5: critical places (writer W2)
+\section{Critical places}\label{sec:critical}\label{crit:sec:0}
+
+By Lemma~\ref{gen:lem:1.3} the tower is unramified at every finite place
+$y_0\ne0$ at which $\bar\Phi'(y_0^p)\ne0$. The remaining finite places are the
+zeros of $\bar\Phi'(y^p)$ other than $0$. This section determines the local
+tower at each of them.
+
+The structure is the same as at $y=0$. There is one integral formal branch,
+and every other branch departs from it at some coordinate $\ell$. The new
+feature is that the linear coefficient of the departure equation can have
+poles. Its Galois character over the tame line is a product of a tame
+character and an Artin--Schreier--Witt character. We show that this
+character is the character of an explicit Weierstrass polynomial, the
+critical polynomial, and we read off its conductors. They govern the
+coordinates $\ell+1,\dots,2\ell-1$ of every branch. In the stratum where the
+critical value of $X$ is nonzero and the multiplicity is at most $p-2$, a
+conjugation to small poles gives every step of every branch in closed form.
+We then count places, compute differents, and determine when the inertia
+group is as large as possible. Outside the stratum the steps are governed by
+a universal formula for filtered generators of the inertia group. It is
+stated in \S\ref{crit:sec:universal} and proved in
+Appendix~\ref{sec:coefficients}.
+
+In this section $c$, $d$, $D$ and $\rho$ denote the constants of a critical
+place defined in \S\ref{crit:sec:setting}. They are the constants of
+\S\ref{sec:setting} with $t-1$ replaced by the multiplicity $\mu$. The
+letters $F$ and $K$ denote local fields at the critical place, and from
+\S\ref{crit:sec:Q} on the letter $t$ denotes a Teichm\"uller element.
+
+\subsection{Setting and invariants}\label{crit:sec:setting}
+
+The standing hypotheses of this section are those of
+Theorems~\ref{gen:thm:A} and~\ref{gen:thm:B}, and nothing else. Thus
+$0,1\notin S$, the least exponent of $S$ is prime to $p$ and not congruent to
+$1$ modulo $p$, and $n=\max S$ is prime to $p$. Put
+\[
+ \tilde\Phi=\Phi^{\sigma^{-1}}=\sum_{j\in S}\Teich{a_j^{1/p}}T^j,\qquad
+ \tilde\Phi'(y)=\sum_{j\in S}j\,a_j^{1/p}y^{j-1}\in\Fpbar[y].
+\]
+Then $\bar\Phi'(y^p)=\tilde\Phi'(y)^p$. Recall that $dX/dy=1$.
+
+\begin{definition}\label{crit:def:critical}
+A \emph{critical place} is an element $y_0\in\Fpbar^\times$ with
+$\tilde\Phi'(y_0)=0$. Its \emph{multiplicity} $\mu=\mu(y_0)\ge1$ is the order
+of vanishing of $\tilde\Phi'$ at $y_0$.
+\end{definition}
+
+The coefficient of $(y-y_0)^\mu$ in $\tilde\Phi'$ is $\mu+1$ times the
+coefficient of $(y-y_0)^{\mu+1}$ in $\tilde\Phi$. It is nonzero, so
+$p\nmid\mu+1$. Thus $\mu\not\equiv-1\pmod p$.
+
+Fix a critical place $y_0$ of multiplicity $\mu$. Its constants are
+\[
+ c=\gcd(p-1,\mu),\qquad d=\frac{p-1}{c},\qquad h_0=\frac{\mu}{c},\qquad
+ \rho=1+\frac{p\mu}{p-1},\qquad D=d\rho=d+ph_0 .
+\]
+Put $k=\Fpbar$, $\pi=y-y_0$, $O=k[[\pi]]$ and $F=k((\pi))$. Let
+$K=F(\lambda)$ with $\lambda^{p-1}=\bar\Phi'(y^p)^{-1}$. Since
+$\bar\Phi'(y^p)$ is $\pi^{p\mu}$ times a unit, $\lambda$ has valuation
+$-p\mu/(p-1)$, and $K/F$ is tame and totally ramified of degree $d$.
+Valuations and breaks are \emph{in $F$-units} when they are normalized by
+$v(\pi)=1$, and \emph{in $K$-units} when they are multiplied by $d$.
+
+The invariants of the place are defined in \S\S\ref{crit:sec:departure}
+and~\ref{crit:sec:Q}. They are $X_0=X(y_0)$, the critical polynomial
+$\mathcal Q$, the reduced coefficients $r_a$ of an explicit Witt vector
+$\theta$, the integer $j=j(y_0)\in\{1,2,\dots\}\cup\{\infty\}$, and the
+conductors $u^\chi_m$. They exist for every $\Phi$.
+
+\subsection{The $\partial$-calculus}\label{crit:sec:partial}
+
+Breaks are read from differentials. For an $\Fp$-algebra $B$ and a Witt
+vector $T=(T_0,T_1,\dots)\in W(B)$ in ordinary coordinates put
+\[
+ \partial_mT=\sum_{i=0}^{m}T_i^{\,p^{m-i}-1}\,dT_i\ \in\Omega_B .
+\]
+
+\begin{lemma}\label{crit:lem:1.1}
+The map $\partial_m$ is additive and satisfies
+$\partial_m(RT)=R_0^{p^m}\partial_mT+T_0^{p^m}\partial_mR$. Moreover
+$\partial_m(VT)=\partial_{m-1}T$ with $\partial_{-1}=0$,
+$\partial_m(\sigma T)=0$ and $\partial_m(pT)=0$. It vanishes on
+$W(\Fp)=\Zp$, $\partial_m(cT)=\bar c\,\partial_mT$ for $c\in\Zp$, and
+$\partial_m\Teich f=f^{p^m-1}df$.
+\end{lemma}
+
+\begin{proof}
+Over the universal ring $\Z[R_i,T_i]$ the ghost components satisfy
+\begin{gather*}
+ dW_m(T)=p^m\sum_iT_i^{p^{m-i}-1}dT_i,\qquad W_m(R+T)=W_m(R)+W_m(T),\\
+ W_m(RT)=W_m(R)W_m(T),\qquad W_m(VT)=pW_{m-1}(T),\qquad
+ W_m(R)\equiv R_0^{p^m}\pmod p .
+\end{gather*} Differentiate these identities and divide
+by $p^m$. This is allowed because the module of differentials is free. Then
+specialize to $B$. The vector $\sigma T=(T_i^p)$ has zero differentials, and
+$pT=V\sigma T$.
+\end{proof}
+
+\begin{lemma}\label{crit:lem:1.2}
+Let $g$ be a solution of~\eqref{gen:eq:0.1} with coordinates in a separable
+extension of $k(y)$. Let $\Theta=\sum_jn_j\Teich{\theta_j}T^j$ with $n_j\in\Z$
+and $\theta_j\in k$, and put $\bar\Theta=\sum_jn_j\theta_jT^j$. Then
+\[
+ \partial_m\big(\Theta(g)\big)=\bar\Theta'(y)^{p^m}\,X^{p^m-1}\,dX .
+\]
+\end{lemma}
+
+\begin{proof}
+By additivity it suffices to treat $\Teich\theta g^j$. By
+Lemma~\ref{crit:lem:1.1},
+$\partial_m(\Teich\theta g^j)=\theta^{p^m}\partial_m(g^j)
+=\theta^{p^m}j\,y^{p^m(j-1)}\partial_mg$. By Lemma~\ref{gen:lem:1.2},
+$\partial_mg=X^{p^m-1}dX$. Finally
+$\sum_jn_jj\theta_j^{p^m}y^{p^m(j-1)}=\bar\Theta'(y)^{p^m}$.
+\end{proof}
+
+\emph{Pole filtration.} Extend valuations to an algebraic closure,
+normalized by $v(\pi)=1$. For $c\in\Q_{\ge0}$ let $\fil_c$ be the set of
+Witt vectors whose coordinate $i$ has pole at most $cp^i$ for every $i$.
+Coordinate $i$ of $\Teich aT$ is $a^{p^i}T_i$. So $\fil_c$ is the set of $T$
+for which $\Teich{\varpi^c}T$ is integral, where $v(\varpi)=1$. Integral Witt
+vectors form a ring. Hence
+$\fil_a+\fil_b\subset\fil_{\max(a,b)}$ and $\fil_a\fil_b\subset\fil_{a+b}$.
+Since $\sigma$ raises coordinates to the $p$-th power and $V$ shifts them,
+$\sigma\fil_c\subset\fil_{pc}$ and $V\fil_c\subset\fil_{c/p}$. Over a
+perfect field $\sigma^{-1}\fil_c\subset\fil_{c/p}$.
+
+\subsection{The formal branch and the departure}\label{crit:sec:branch}
+
+\begin{theorem}\label{crit:thm:1.1}
+Over $y_0$ there is exactly one solution $g_*$ of~\eqref{gen:eq:0.1} with all
+coordinates in $O$. It is unramified at every length. Every other solution
+$g$ first differs from $g_*$ at a coordinate $\ell\ge1$, its
+\emph{departure}, and coordinate $\ell$ of $g$ generates $K/F$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{gen:lem:1.1} the coordinate equation is
+$w_i=\bar\Phi'(y^p)^{p^i}w_i^p+P_i$ with $\bar\Phi'(y^p)\in\pi O$. Suppose
+the earlier coordinates lie in $O$. Then $P_i\in O$, and the map
+$w\mapsto\bar\Phi'(y^p)^{p^i}w^p+P_i$ is a contraction of $O$. Its fixed
+point $w_{*,i}$ is the only integral root. The roots differ by the solutions
+of $\zeta=\bar\Phi'(y^p)^{p^i}\zeta^p$, so the other $p-1$ roots are
+$w_{*,i}+\zeta$ with $\zeta^{p-1}=\bar\Phi'(y^p)^{-p^i}$, and they have a
+pole. Hence there is exactly one solution $g_*\in W(O)$, and it is
+unramified. Any other solution $g$ has a first coordinate $\ell\ge1$ at which
+it differs from $g_*$. There $w_\ell=w_{*,\ell}+(\lambda\bar\eta)^{p^\ell}$
+with $\bar\eta\in\Fp^\times$. Coordinate $\ell$ generates
+$F(\lambda^{p^\ell})=F(\lambda)=K$.
+\end{proof}
+
+The element $\bar\eta\in\Fp^\times$ is the \emph{parameter} of $g$. For a
+branch $g$ of departure $\ell$ and $m\ge0$ let $M_m$ be the completed field
+generated over $F$ by the prefix of length $\ell+1+m$ of $g$, that is, by its
+coordinates $0,\dots,\ell+m$. Thus $M_0=K$.
+
+\subsection{The linear coefficient and the departure equation}
+\label{crit:sec:departure}
+
+Write $\tilde\Phi'(y)=\pi^\mu e$ with $e\in O^\times$, and put
+\[
+ \tau=\tilde\Phi'(g_*)\in W(O),\qquad \tau_0=\tilde\Phi'(y)=\pi^\mu e,\qquad
+ \tau-\Teich{\tau_0}=V(\tau'),\quad\tau'\in W(O),
+\]
+\[
+ x=\tau'\,\Teich{\tau_0}^{-p}\in W(F),\qquad
+ c_1=\Phi'(\sigma g_*)=\sigma\tau=\Teich{\tau_0^p}(1+px).
+\]
+The last identity uses $\sigma V=p$. At $y=0$ one has
+$g_*=\Teich y\cdot$unit, so $\tau=\Teich{\tau_0}\cdot$unit and
+$x\in W(O)$. At a critical place this divisibility can fail, and $x$ can
+have poles. Its differentials are explicit.
+
+\begin{lemma}\label{crit:lem:2.1}
+One has $x\in\fil_{p\mu}$, and for all $m\ge0$
+\[
+ \partial_mx=\Big(\frac{X\,\tilde\Phi''(y)}{\tilde\Phi'(y)}\Big)^{p^{m+1}}
+ \frac{dX}{X}-\frac{d\tilde\Phi'(y)}{\tilde\Phi'(y)} .
+\]
+If $X_0\ne0$ and $p\nmid\mu$, the coefficient of $d\pi$ in $\partial_mx$ has
+pole exactly $p^{m+1}$ in $F$-units. If $X_0=0$ it has at most a simple
+pole.
+\end{lemma}
+
+\begin{proof}
+We have $\tau'\in W(O)=\fil_0$ and $\Teich{\tau_0^{-p}}\in\fil_{p\mu}$, so
+$x\in\fil_{p\mu}$. The Teichm\"uller factor is a $p$-th power, so by
+Lemma~\ref{crit:lem:1.1}
+$\partial_m(\tau'\Teich{\tau_0^{-p}})=\tau_0^{-p^{m+1}}\partial_m\tau'$.
+Also $\partial_m\tau'=\partial_{m+1}(V\tau')
+=\partial_{m+1}\tau-\tau_0^{p^{m+1}-1}d\tau_0$. By
+Lemma~\ref{crit:lem:1.2} with $\Theta=\tilde\Phi'$, whose coefficients are
+$j\Teich{a_j^{1/p}}$, we get
+$\partial_{m+1}\tau=\tilde\Phi''(y)^{p^{m+1}}X^{p^{m+1}-1}dX$. This gives
+the formula. Now $dX=dy=d\pi$. If $p\nmid\mu$, then
+$\tilde\Phi''/\tilde\Phi'=\mu/\pi+e'/e$ has a simple pole. If
+$X(y_0)\ne0$, the first term has pole exactly $p^{m+1}$ and the second has
+pole $1<p^{m+1}$. If $X(y_0)=0$, the function $X\tilde\Phi''/\tilde\Phi'$ is
+regular, and both terms have at most simple poles.
+\end{proof}
+
+Let $g$ have departure $\ell$ and put $\delta=g-g_*$. Subtracting the
+equations~\eqref{gen:eq:0.1} for $g$ and $g_*$ gives
+\[
+ \delta=\Phi(\sigma g_*+\sigma\delta)-\Phi(\sigma g_*)
+ =\sum_{k\ge1}c_k(\sigma\delta)^k,\qquad c_k=\sigma\tilde c_k,\quad
+ \tilde c_k=D^{(k)}\tilde\Phi(g_*)\in W(O),
+\]
+with the Hasse derivatives
+$D^{(k)}\tilde\Phi=\sum_j\binom jk\Teich{a_j^{1/p}}T^{j-k}$. Thus
+$\tilde c_1=\tau$. By Theorem~\ref{crit:thm:1.1},
+$\delta=p^\ell\Teich{\lambda\bar\eta}E$ with $E\equiv1\pmod V$. Put
+$\eta=\Teich{\bar\eta}\in\Zp^\times$ and
+\[
+ \tilde\kappa_k=\tilde c_k\,\Teich{\lambda^{k-1}/\tau_0}\in W(K),\qquad
+ \kappa_k=\sigma\tilde\kappa_k=c_k\,\Teich{\lambda^{p(k-1)}/\tau_0^{p}}
+ \qquad(k\ge2).
+\]
+Divide by $p^\ell\Teich{\lambda\bar\eta}$ and use
+$\Teich{\lambda^{p-1}\tau_0^p}=1$. This gives
+\[
+ E=(1+px)\,\sigma E+\sum_{k\ge2}p^{(k-1)\ell}\eta^{k-1}\kappa_k\,
+ (\sigma E)^k .
+\]
+Write $E=1+V(Y)$, so that $\sigma E=1+pY$, and apply $V^{-1}$, using
+$V^{-1}(pT)=\sigma T$. Then $Y=\sigma Q$ with
+$Q=Y+x(1+pY)+\sum_{k\ge2}p^{(k-1)\ell-1}\eta^{k-1}\kappa_k(1+pY)^k$.
+Therefore
+\begin{equation}\label{crit:eq:2.1}
+ Q-\sigma Q=x\,(1+p\,\sigma Q)+\sum_{k\ge2}p^{(k-1)\ell-1}\,\eta^{k-1}\,
+ \kappa_k\,(1+p\,\sigma Q)^k .
+\end{equation}
+The sum is finite, since $k\le n$. Coordinate $m$ of the right side involves
+only $Q_0,\dots,Q_{m-1}$, through $p\sigma Q=V\sigma^2Q$, and coordinates of
+$x$ and the $\kappa_k$. So $Q_m-Q_m^p\in K(Q_0,\dots,Q_{m-1})$.
+
+\begin{lemma}\label{crit:lem:2.2}
+For every $m\ge0$, $M_m=K(Q_0,\dots,Q_{m-1})$.
+\end{lemma}
+
+\begin{proof}
+We have $\delta=V^\ell\sigma^\ell(\Teich{\lambda\bar\eta}E)$. So the
+coordinates $\ell,\dots,\ell+m$ of $\delta$ and the coordinates
+$0,\dots,m$ of $E$ generate the same field, up to the purely inseparable
+operations $x\mapsto x^{p^\ell}$ and multiplication by powers of $\lambda$.
+From $E=1+V\sigma Q$ we get $E_0=1$, and $E_{i+1}-Q_i^p$ is a polynomial in
+$Q_0^p,\dots,Q_{i-1}^p$. The fields $K(Q_0,\dots,Q_{m-1})$ are separable over
+$K$, being built by Artin--Schreier steps. Hence they equal
+$K(Q_0^{p^{\ell+1}},\dots,Q_{m-1}^{p^{\ell+1}})$. Finally $g_*$ has
+coordinates in $O$.
+\end{proof}
+
+All Witt vectors below lie in $W(N)$ with $N=K(Q_0,Q_1,\dots)$, a separable
+algebraic extension of $K$. So $\Omega_{N/k}=N\,d\pi$, and $\partial_m$ takes
+values there. Since $\partial_m$ kills $pW(N)$ and $\sigma W(N)$, and since
+$\kappa_2=\sigma\tilde\kappa_2$, \eqref{crit:eq:2.1} gives the exact identity
+\begin{equation}\label{crit:eq:2.2}
+ \partial_mQ=\partial_mx\qquad\text{for every branch and every }m .
+\end{equation}
+The raw poles of the Artin--Schreier sources of the $Q_m$ can be too large
+for Lemma~\ref{gen:lem:1.4}. In the stratum of Theorem~\ref{crit:thm:1.5},
+\S\ref{crit:sec:stratum} replaces $Q$ by a variable with small poles.
+
+\emph{Zeroth coordinates.} We have
+$\tilde\kappa_{k,0}=D^{(k)}\tilde\Phi(y)\,\lambda^{k-1}/\tilde\Phi'(y)$.
+Assume $\mu\le p-2$. Since $\mu+1<p$, the difference
+$\tilde\Phi(y)-\tilde\Phi(y_0)=\frac{e_0}{\mu+1}\pi^{\mu+1}(1+O(\pi))$ has no
+term of degree at most $\mu$, where $e_0=e(y_0)$. So $D^{(k)}\tilde\Phi$ has
+order exactly $\mu+1-k$ for $1\le k\le\mu+1$, with leading coefficient
+$\binom{\mu+1}k\frac{e_0}{\mu+1}\ne0$. Since $\pole(\lambda)=p\mu/(p-1)$,
+\begin{equation}\label{crit:eq:2.3}
+\begin{gathered}
+ \pole(\tilde\kappa_{k,0})\le(k-1)\rho\quad(k\ge2),\text{ with equality for }k\le\mu+1,\\
+ \tilde\kappa_k\in\fil_{\alpha_k},\qquad
+ \alpha_k=\mu+\frac{(k-1)p\mu}{p-1}.
+\end{gathered}
+\end{equation}
+For $k>\mu+1$ one has $\alpha_k\le(k-1)\rho$. For every $\mu$ with $p\nmid\mu$
+the statements for $k=2$ still hold:
+$\tilde\kappa_{2,0}=\frac{\tilde\Phi''(y)}{2\tilde\Phi'(y)}\lambda$ has pole
+exactly $\rho$, that is, $D$ in $K$-units, and $D$ is prime to $p$.
+
+\begin{lemma}\label{crit:lem:2.3}
+Put $\nu_k=\lambda^{k-1}/\tau_0$. Then
+\[
+ \partial_m\tilde\kappa_k=\nu_k^{p^m}\,\big((k+1)D^{(k+1)}\tilde\Phi(y)\,
+ X\big)^{p^m}\frac{dX}{X}+\tilde c_{k,0}^{\,p^m}\nu_k^{p^m-1}d\nu_k ,
+\]
+and $\partial_m\kappa_k=0$. The pole of $\partial_m\tilde\kappa_k$ is at
+most $p^m\alpha_k+1$, and at most $p^m\big((k-1)\rho+1\big)$ if
+$\mu\le p-2$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{crit:lem:1.1} to $\tilde c_k\Teich{\nu_k}$, and
+Lemma~\ref{crit:lem:1.2} with $\Theta=D^{(k)}\tilde\Phi$, for which
+$\bar\Theta'=(k+1)D^{(k+1)}\tilde\Phi$. The Hasse derivatives are integral
+and the logarithmic differentials have at most simple poles. This gives the
+general bound. For $\mu\le p-2$, in the first term
+$\pole(\nu_k)=\alpha_k$ and $D^{(k+1)}\tilde\Phi$ has order at least
+$\max(\mu-k,0)$. So the pole is at most
+$p^m(\alpha_k-\max(\mu-k,0))\le p^m((k-1)\rho+1)$. The second term has pole
+at most $p^m(k-1)\rho+1$, since $d\nu/\nu$ has at most a simple pole. Finally
+$\partial_m\kappa_k=\partial_m\sigma\tilde\kappa_k=0$.
+\end{proof}
+
+\subsection{The critical polynomial and the unit-root character}\label{crit:sec:Q}
+
+The linear coefficient $c_1=\Phi'(\sigma g_*)$ governs the coordinates
+$\ell+1,\dots,2\ell-1$ of every branch. Its unit root $[\lambda]A$ has a Galois
+character, and this subsection computes it. The key observation is that
+$\tau=\Phit'(g_*)$ is, up to a unit of a ring of power series, a Weierstrass
+polynomial in $[X]-[X_0]$. Its character is then the Artin--Schreier--Witt
+character of an explicit logarithm.
+
+Put $X_0=X(y_0)\in k$, $\xi_0=[X_0]\in W(k)$ and $\varpi=X-X_0$, a uniformizer
+of $O$ since $dX/dy=1$. From now on in this section $t$ denotes the
+Teichm\"uller element $[\varpi]$, and $T=[X]-\xi_0\in W(O)$.
+
+\begin{lemma}\label{crit:lem:2.4}
+\leavevmode
+\begin{enumerate}
+\item There is a unique continuous injective homomorphism
+$\iota:W(k)[[T]]\to W(O)$ of $W(k)$-algebras sending the variable to $[X]-\xi_0$. Reducing the
+source modulo $p$ and the target modulo $V$, it is the isomorphism
+$k[[T]]\cong O$, $T\mapsto\varpi$. It satisfies $\sigma\circ\iota=\iota\circ\phi$,
+where $\phi$ is $\sigma$ on $W(k)$ and $\phi(T)=(T+\xi_0)^p-\xi_0^p\in(p,T)\,T$.
+\item $g_*=\iota(\Gamma_*)$ for the unique $\Gamma_*\in W(k)[[T]]$ with
+$\Gamma_*=\xi_0+T+\Phi(\phi\Gamma_*)$ and $\Gamma_*\equiv[y_0]\bmod(p,T)$.
+\item $\tau=\Phit'(g_*)=\iota\big(\mathcal Q(T)\,U(T)\big)$ with
+$U\in W(k)[[T]]^\times$ and a unique distinguished polynomial
+$\mathcal Q=T^\mu+q_1T^{\mu-1}+\dots+q_\mu$, $q_i\in pW(k)$, the \emph{critical
+polynomial} of $y_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $x,y\in W(\varpi O)$ the coordinates of $xy$ lie in $\varpi^2O$, since
+each coordinate of a product is a sum of monomials containing a coordinate of
+each factor. So $T^n\to0$ in every $W_M(O)$, which is complete for the
+coordinatewise $\varpi$-adic topology, and power series in $T$ converge. Modulo
+$V$ the map is $k[[T]]\to O$, $T\mapsto\varpi$, an isomorphism. As
+$W(k)[[T]]$ is $p$-adically separated and both rings are $p$-torsion free,
+$\iota$ is injective. Also $\sigma[X]=[X]^p$ gives
+$\sigma T=(T+\xi_0)^p-\xi_0^p$.
+
+(2) Put $J=(p,T)$, $\Gamma_0=[y_0]$ and $\Gamma_{n+1}=\xi_0+T+\Phi(\phi\Gamma_n)$.
+Then $\Gamma_1-\Gamma_0\in J$, because $X_0+\Phibar(y_0^p)=y_0$. If
+$\delta=\Gamma_n-\Gamma_{n-1}\in J^r$, then $\phi\delta\in J^r$ and
+$\Gamma_{n+1}-\Gamma_n\in\Phi'(\phi\Gamma_{n-1})\phi\delta+(\phi\delta)^2W(k)[[T]]\subseteq J^{r+1}$,
+because $\Phi'(\phi\Gamma_{n-1})=\phi(\Phit'(\Gamma_{n-1}))\equiv\Phit'(y_0)^p=0\bmod J$.
+So $\Gamma_n\to\Gamma_*$, the unique solution congruent to $[y_0]$ modulo $J$.
+The vector $\iota(\Gamma_*)$ solves \eqref{gen:eq:0.1} with coordinates in $O$.
+Its zeroth coordinate $g_0$ satisfies $g_0=X+\Phibar(g_0^p)$ and
+$g_0\equiv y_0\bmod\varpi$, hence $g_0=y$, since
+$g_0-y=\Phibar(g_0^p)-\Phibar(y^p)\in(g_0-y)^pO$. By
+Theorem~\ref{crit:thm:1.1}, $\iota(\Gamma_*)=g_*$.
+
+(3) The series $\Phit'(\Gamma_*(T))$ reduces modulo $p$ to $\Phit'(y)$, of order
+exactly $\mu$ in $\varpi$. Apply the Weierstrass preparation theorem.
+\end{proof}
+
+From now on $\iota$ is suppressed. Let $A\in W(\bar F)^\times$ with
+$A\equiv1\bmod p$ and $[\lambda]A=c_1\,\sigma([\lambda]A)$, and put
+$\mathfrak a=[\lambda]A$, so that $\mathfrak a=\sigma(\tau\mathfrak a)$.
+
+\begin{lemma}\label{crit:lem:2.5}
+There are $v\in W(k)[[T]]^\times$ and $\mathfrak a_{\mathcal Q}\in W(\bar F)^\times$
+with $\mathfrak a=\mathfrak a_{\mathcal Q}v$ and
+$\mathfrak a_{\mathcal Q}=\sigma\big(\mathcal Q(T)\mathfrak a_{\mathcal Q}\big)$. So
+$\Gal(\bar F/F)$ acts on $\mathfrak a$ and on $\mathfrak a_{\mathcal Q}$ through the
+same character, and $F(\mathfrak a\bmod V^m)=F(\mathfrak a_{\mathcal Q}\bmod V^m)$
+for all $m$.
+\end{lemma}
+
+\begin{proof}
+Write $U=U(0)(1+U_1)$ with $U_1\in TW(k)[[T]]$. Choose $c\in W(k)^\times$ with
+$c=\sigma(U(0))\sigma(c)$, by Lang's theorem, since $k$ is algebraically
+closed, and put $v=c\prod_{i\ge1}\phi^i(1+U_1)$. The product converges because
+$\phi(T)\in JT$ gives $\phi^i(T)\in J^i$. Then $v=\phi(Uv)$, and
+$\mathfrak a_{\mathcal Q}:=\mathfrak a/v$ satisfies
+$\sigma(\mathcal Q\mathfrak a_{\mathcal Q})=\sigma(\tau\mathfrak a)/\sigma(Uv)=\mathfrak a/v$.
+The coordinates of $v$ lie in $O$.
+\end{proof}
+
+\emph{Expansions in $t$.} Let $F^{\rm perf}=\bigcup_nk((\varpi^{1/p^n}))$,
+$O^{\rm perf}=\bigcup_nk[[\varpi^{1/p^n}]]$ with maximal ideal $\mathfrak m^{\rm
+perf}$, and $t^\gamma=[\varpi^\gamma]$ for $\gamma\in\Z[1/p]$. The group
+$\Gal(\bar F/F)$ is also the Galois group of $F^{\rm perf}$, with the same upper
+numbering. If $X_0=0$ then $T=t$. If $X_0\ne0$, put $\epsilon=\varpi/X_0$ and
+$s=[\epsilon]=t/\xi_0$. Then
+\begin{equation}\label{crit:eq:2.4}
+\begin{gathered}
+ T=\xi_0\big([1+\epsilon]-1\big)=tE,\qquad
+ E=1+\sum_{\gamma\in\Z[1/p],\ 0<\gamma<1}C_\gamma s^{\gamma-1},\\
+ C_{k/p^i}=\lim_{n\to\infty}\binom{p^n}{kp^{n-i}}\in\Zp,\qquad v_p(C_{k/p^i})=i\ \ (p\nmid k),
+\end{gathered}
+\end{equation}
+because $[1+\epsilon]=\lim_n(1+s^{1/p^n})^{p^n}$ in $W(F^{\rm perf})$, and
+$v_p\binom{p^n}{kp^{n-i}}=i$. Modulo $p^M$ only the $\gamma$ with denominator
+less than $p^M$ occur. So $E\equiv1\bmod p$, and
+\begin{equation}\label{crit:eq:2.5}
+ \frac{\mathcal Q(T)}{t^\mu}=E^\mu\Big(1+\sum_{i=1}^\mu q_iT^{-i}\Big)\in1+pW(F^{\rm perf}),\qquad
+ \theta:=\frac1p\log\frac{\mathcal Q(T)}{t^\mu}\in W(F^{\rm perf}).
+\end{equation}
+For $X_0=0$, $E=1$ and $\theta=p^{-1}\log(1+\sum q_it^{-i})$. Choose $\lambda_1$
+with $\lambda_1^{p-1}=\varpi^{-p\mu}$. Then $F(\lambda_1)=K$, since
+$\Phibar'(y^p)$ is $\varpi^{p\mu}$ times a unit and units of $O$ are
+$(p-1)$-th powers. Also $[\lambda_1]=\sigma(t^\mu)[\lambda_1]^p$, and
+$A_1:=\mathfrak a_{\mathcal Q}/[\lambda_1]$ satisfies
+$A_1=\sigma(\mathcal Q(T)/t^\mu)\sigma A_1=\exp(p\sigma\theta)\sigma A_1$. Hence
+\begin{equation}\label{crit:eq:2.6}
+ A_1=c\exp(pB),\qquad B-\sigma B=\sigma\theta,\qquad c\in\Zp^\times ,
+\end{equation}
+and $\gamma\mapsto\gamma B-B=:\psi(\gamma)\in\Zp$ is the Artin--Schreier--Witt
+character of $\sigma\theta$, equivalently of $\theta$. With
+Lemma~\ref{crit:lem:2.5}, the character of $[\lambda]A$ is $\omega\cdot\exp(p\psi)$,
+where $\omega$ is the character of $\Gal(K/F)$ on $\lambda_1$.
+
+\begin{lemma}\label{crit:lem:2.6}
+Let $M\ge1$.
+\begin{enumerate}
+\item $W_M(F^{\rm perf})=P_M\oplus W_M(k)\oplus W_M(\mathfrak m^{\rm perf})$ with
+$P_M=\bigoplus_{\gamma\in\Z[1/p],\ \gamma>0}W_M(k)t^{-\gamma}$. The three
+summands are stable under $\sigma$.
+\item $\sigma-1$ is surjective on $W_M(k)$ and bijective on
+$W_M(\mathfrak m^{\rm perf})$, and
+$P_M/(\sigma-1)P_M\cong\bigoplus_{a\ge1,\ p\nmid a}W_M(k)t^{-a}$ by
+$\sum_\gamma c_\gamma t^{-\gamma}\mapsto\sum_ar_at^{-a}$, $r_a=\sum_{i\in\Z}\sigma^{-i}(c_{ap^i})$.
+So every $\vartheta\in W(F^{\rm perf})$ has well-defined \emph{reduced
+coefficients} $r_a(\vartheta)\in W(k)$, $a\ge1$, $p\nmid a$, and the
+Artin--Schreier--Witt character $\psi_\vartheta$ is trivial modulo $p^M$ if and
+only if all $r_a\equiv0\bmod p^M$.
+\item For $m\ge0$, $\psi_\vartheta\bmod p^{m+1}$ is trivial if and only if
+$v_p(r_a)>m$ for all $a$. Otherwise its upper break is
+$u_m(\vartheta)=\max\{ap^{m-v_p(r_a)}:\ v_p(r_a)\le m\}$.
+\item Let $\vartheta$ be given, modulo $(\sigma-1)$, $W(k)$ and $W(\mathfrak
+m^{\rm perf})$, as a convergent sum of monomials $\mathsf M=ct^{-\beta}$ with
+$c\in W(k)$ and $\beta>0$. For a monomial put
+$b_m(\mathsf M)=a(\beta)p^{m-v_p(c)}$ if $v_p(c)\le m$ and $b_m(\mathsf M)=0$
+otherwise, where $a(\beta)$ is the prime-to-$p$ part of $\beta$. Then
+$u_m(\vartheta)\le\max_{\mathsf M}b_m(\mathsf M)$, with equality if the maximum
+is positive and attained by exactly one monomial. If $p^J\beta\in\Z$ with
+$J\ge0$, then $a(\beta)\le p^J\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) \emph{Sum.} Induction on $M$. For $x\in W_M(F^{\rm perf})$ write
+$x_0=\sum_\gamma\bar c_\gamma\varpi^{-\gamma}+g$ with a finite polar part and
+$g\in O^{\rm perf}$. Then
+$x-\sum_\gamma[\bar c_\gamma]t^{-\gamma}-[g]\in VW_{M-1}(F^{\rm perf})$, and
+$V(ct^{-\gamma})=V(c)t^{-\gamma/p}$, $VW(O^{\rm perf})\subseteq W(O^{\rm perf})$.
+Also $W_M(O^{\rm perf})=W_M(k)\oplus W_M(\mathfrak m^{\rm perf})$ by reduction to
+the residue field. \emph{Directness.} If
+$x=\sum c_\gamma t^{-\gamma}\in W_M(O^{\rm perf})$, then modulo $V$ a polar
+polynomial lies in $O^{\rm perf}$, so all $c_\gamma\in pW$ and $x=px'$ with
+$x'=\sum(c_\gamma/p)t^{-\gamma}\in P_{M-1}$. Then
+$px'=V\sigma x'\in W_M(O^{\rm perf})$ forces $x'\in W_{M-1}(O^{\rm perf})$, and
+induction gives $x'=0$.
+
+(2) Lang's theorem on $W_M(k)$. On $W_M(\mathfrak m^{\rm perf})$ the inverse of
+$1-\sigma$ is $\sum_{i\ge0}\sigma^i$. The module $P_M$ is the direct sum over
+$a$ of the modules $\bigoplus_{i\in\Z}W_M(k)t^{-ap^i}$, each free of rank one
+over the twisted Laurent ring $W_M(k)[\sigma^{\pm1}]$, with coinvariants
+$W_M(k)$ by the formula. The character of $\vartheta$ depends only on its class
+modulo $(\sigma-1)W(F^{\rm perf})$, and it is trivial modulo $p^M$ if and only if
+the class vanishes in $W_M$.
+
+(3) $\psi_\vartheta=\sum_a\psi_{r_at^{-a}}$, a finite sum modulo $p^{m+1}$. Fix
+$a$ and write $r_a=p^er'$ with $r'=\sum_{i\ge0}p^i[c_i]$ a unit, $c_0\ne0$.
+Since $p^i[c]t^{-a}=V^i\sigma^i[c\varpi^{-a}]\equiv V^i[c\varpi^{-a}]$ modulo
+$\sigma-1$, we get
+$r't^{-a}\equiv\sum_iV^i[c_i\varpi^{-a}]=(c_0\varpi^{-a},c_1\varpi^{-a},\dots)\in W(F)$,
+a Witt vector whose coordinates are monomials of degree $a$, prime to $p$, in
+$\varpi^{-1}$, with $c_0\ne0$. By the conductor formula for reduced Witt
+vectors \cite[Theorem~2.3]{ElderKeating2025}, \cite{Thomas2005,Brylinski1983},
+the character of $r't^{-a}$ modulo $p^n$ has break $ap^{n-1}$. The character of
+$r_at^{-a}=p^er't^{-a}$ modulo $p^{m+1}$ is the former modulo $p^{m+1-e}$, so
+its break is $ap^{m-e}$ if $e\le m$, and it is trivial otherwise. For different
+$a$ the numbers $ap^{m-v(r_a)}$ are different, since $a$ is their prime-to-$p$
+part, and a sum of characters with pairwise different breaks has the largest
+of them as its break.
+
+(4) $r_a$ is the sum of the $\sigma^{-i}(c)$ over the monomials with
+$\beta=ap^i$, so $v_p(r_a)\ge\min v_p(c)$ over these, and
+$ap^{m-v(r_a)}\le\max b_m$. If the maximum $b^*$ is attained only by
+$\mathsf M^*=c^*t^{-\beta^*}$, with $a^*=a(\beta^*)$, then every other monomial
+with $a(\beta)=a^*$ has $v_p(c)>v_p(c^*)$. So $v_p(r_{a^*})=v_p(c^*)$ and
+$a^*p^{m-v(r_{a^*})}=b^*$.
+\end{proof}
+
+\begin{definition}\label{crit:def:j}
+For the critical place $y_0$ put $r_a=r_a(\theta)$,
+$j=j(y_0)=1+\min_av_p(r_a)\in\{1,2,\dots\}\cup\{\infty\}$ and
+$u^\chi_m=u_m(\theta)$ for $m\ge j-1$. For $m\ge-1$ put
+$K_m=K(A\bmod V^{m+2})$, so $K_{-1}=K$, and $K_\infty=\bigcup_mK_m$.
+\end{definition}
+
+\begin{theorem}[The unit-root character]\label{crit:thm:1.2}
+The Galois character of $[\lambda]A$ is $\omega\cdot\exp(p\psi)$, where $\omega$
+is the tame character of $K/F$, of order $d$, and $\psi:\Gal(\bar F/F)\to\Zp$ is
+the Artin--Schreier--Witt character of $\theta$. The image of $\psi$ is
+$p^{j-1}\Zp$, and $0$ if $j=\infty$. For $m<j-1$, $K_m=K$. For $m\ge j-1$,
+$K_m/K_{m-1}$ is totally ramified of degree $p$, and the upper break of
+$\psi\bmod p^{m+1}$ is $u^\chi_m$ in $F$-units. Always
+\[
+ u^\chi_m\le\max\big(p^{m+1}-1,\ (\mu+1)p^m-1\big)\quad(X_0\ne0),\qquad
+ u^\chi_m\le\mu p^m\quad(X_0=0).
+\]
+\end{theorem}
+
+\begin{theorem}[Closed forms]\label{crit:thm:1.3}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If $X_0\ne0$ and $\mu\le p-2$, then $j=1$ and $u^\chi_m=p^{m+1}-1$ for
+all $m\ge0$, whatever $\mathcal Q$ is.
+\item[(b)] If $X_0\ne0$, $p\nmid\mu$, $\mu\ge p+1$ and $v_p(q_\mu)=1$, then $j=1$
+and $u^\chi_m=(\mu+1)p^m-1$.
+\item[(c)] If $X_0=0$ and $\mathcal Q=T^\mu$, then $j=\infty$ and $K_\infty=K$,
+as at $y=0$.
+\item[(d)] If $X_0=0$, $\mu=1$, $q_1\ne0$ and $s=v_p(q_1)$, then $j=s$ and
+$u^\chi_m=p^{m+1-s}$ for $m\ge s-1$.
+\end{enumerate}
+\end{theorem}
+
+In all other cases $j$ and the $u^\chi_m$ are given by
+Theorem~\ref{crit:thm:1.2}, a finite computation from $\mathcal Q$ modulo
+$p^{m+2}$ for given $m$. They depend on the valuations of the $q_i$ and, when
+several terms tie, on their residues (Remark~\ref{crit:rem:2.7}).
+
+\begin{proof}[Proof of Theorems~\ref{crit:thm:1.2} and~\ref{crit:thm:1.3}]
+The character is \eqref{crit:eq:2.6} with Lemma~\ref{crit:lem:2.5}. By
+Lemma~\ref{crit:lem:2.6} the image of $\psi$ is $p^{j-1}\Zp$. Over $K$ the
+field cut out by $\psi\bmod p^{m+1}$ is $K_m=K(A\bmod V^{m+2})=K(B\bmod V^{m+1})$.
+Indeed $\sigma\theta\in W(F)$, because $\mathcal Q(T)/t^\mu-1\in VW(F)$ and
+$\sigma V=p$, so the digits of $B$ are separable, and the same holds for $A$ by
+its defining equation. The two truncations have the same stabilizer by
+\eqref{crit:eq:2.6}, since $A/A_1\in W(O_K)^\times$ and
+$v_p(\exp(pz)-1)=1+v_p(z)$ for $z\in\Zp$. Thus $K_m=K$ for $m<j-1$, and
+$[K_m:K]=p^{m-j+2}$ for $m\ge j-1$. The tower $K_\infty/K$ is trivial or a
+totally ramified $\Zp$-extension, with positive upper breaks $u^\chi_m$ over
+$F$ by Lemma~\ref{crit:lem:2.6}(3).
+
+\emph{Case $X_0=0$.} The element
+$p\theta=\sum_{n\ge1}\frac{(-1)^{n-1}}n\big(\sum_iq_it^{-i}\big)^n$ is a sum of
+monomials $ct^{-I}$ with $I=i_1+\dots+i_n\le n\mu$ and
+$v_p(c)\ge P-v_p(n)$, $P=\sum_lv_p(q_{i_l})\ge n$. In $\theta$ such a monomial
+has valuation $e\ge n-1-v_p(n)$, so
+$b_m\le n\mu p^{m+1+v_p(n)-n}\le\mu p^m$, because $np^{v_p(n)}\le p^{n-1}$ for
+$n\ge1$ and $p\ge3$. This is the bound, by Lemma~\ref{crit:lem:2.6}(4). In case
+(c), $\theta=0$. In case (d),
+$\theta=\sum_n\frac{(-1)^{n-1}}{pn}q_1^nt^{-n}$. The $n$-th monomial has
+$v_p(c)=ns-1-v_p(n)$ and $a(n)=np^{-v_p(n)}$, so $b_m=np^{m+1-ns}$ if
+$ns-1-v_p(n)\le m$. For $n=1$ this is $p^{m+1-s}$ if $m\ge s-1$. For $n\ge2$,
+$np^{m+1-ns}<p^{m+1-s}$, since $n<p^{(n-1)s}$, and $ns-1-v_p(n)\le m<s-1$ is
+impossible. By Lemma~\ref{crit:lem:2.6}(4), $\psi\bmod p^{m+1}$ is trivial for
+$m<s-1$ and $u^\chi_m=p^{m+1-s}$ for $m\ge s-1$.
+
+\emph{Case $X_0\ne0$.} By \eqref{crit:eq:2.4}, $E-1$ is a sum of monomials of
+\emph{type $i$}, $i\ge1$: $Cs^{-\beta}$ with $v_p(C)=i$,
+$\beta=(p^i-k)/p^i$, $0<k<p^i$, $p\nmid k$. Here $s^{-\beta}=[X_0^\beta]t^{-\beta}$
+is a unit multiple of $t^{-\beta}$. By \eqref{crit:eq:2.5},
+\begin{multline*}
+ p\theta=\mu\sum_{r\ge1}\frac{(-1)^{r-1}}r(E-1)^r\\
+ +\sum_{n\ge1}\frac{(-1)^{n-1}}n
+ \sum_{i_1,\dots,i_n}q_{i_1}\cdots q_{i_n}t^{-I}\sum_{r\ge0}\binom{-I}r(E-1)^r,\qquad I=\sum i_l .
+\end{multline*}
+A monomial of $\theta$ is labelled by $n\ge0$ factors $q$, $r\ge0$ factors from
+$E-1$ of types $i'_1,\dots,i'_r$, with $J=\max i'_l$ ($J=0$ if $r=0$), and
+$n+r\ge1$. Its exponent is $\beta=I+\sum\beta_l\le I+r(1-p^{-J})$ with
+$p^J\beta\in\Z$, so $a(\beta)\le(I+r)p^J-r$. Its valuation is
+$e\ge P+\sum i'_l-1-\delta\ge P+J+\max(r-1,0)-1-\delta$, where
+$P=\sum v_p(q_{i_l})\ge n$, and $\delta=v_p(n)$ if $n\ge1$,
+$\delta=v_p(r)-v_p(\mu)$ if $n=0$. It contributes only if $e\le m$, and then
+$b_m=a(\beta)p^{m-e}$.
+
+(E1) $n=0$, $r=1$: $b_m=(p^i-k)p^{m+1-i-v_p(\mu)}\le p^{m+1}-1$, with equality if
+and only if $p\nmid\mu$ and $(i,k)=(m+1,1)$. The coefficient is $\mu
+C_{1/p^{m+1}}/p$ times a unit, of valuation exactly $m$.
+
+(E2) $n=0$, $r\ge2$: $b_m\le r(p^J-1)p^{m-e}$ with $e\ge J+r-2-v_p(r)$ and
+$J\le e\le m$. For $r=2$, $b_m\le2p^m-2$. For $r=3$,
+$b_m\le3p^{m-1+v_p(3)}(1-p^{-J})\le p^{m+1}-3$. For $r\ge4$,
+$b_m\le rp^{m+2+v_p(r)-r}\le p^m$, since $rp^{v_p(r)}\le p^{r-2}$. In all cases
+$b_m<p^{m+1}-1$.
+
+(Q0) $n\ge1$, $r=0$:
+$b_m\le Ip^{m+1+v_p(n)-P}\le n\mu p^{m+1+v_p(n)-n}\le\mu p^m$. For $n=1$ and
+$i=i_1$, $b_m=a(i)p^{m+1-v_p(q_i)}$.
+
+(Q1) $n\ge1$, $r\ge1$:
+$b_m\le\big((I+r)p^J-r\big)p^{m-e}\le(I+r)p^{m+2+v_p(n)-P-r}-r$. For $n=1$ and
+$r=1$ the monomial is $-iq_it^{-i}\cdot Cs^{-\beta}/p$, and
+$b_m=\big((i+1)p^J-k\big)p^{m+1-v_p(q_i)-J-v_p(i)}\le(\mu+1)p^m-1$, with
+equality if and only if $i=\mu$, $p\nmid\mu$, $v_p(q_\mu)=1$, $J=m\ge1$ and
+$k=1$. For $n=1$ and $r\ge2$, $b_m\le(\mu+2)p^{m-1}$. For $n\ge2$,
+$b_m\le(n\mu+1)p^{m+1+v_p(n)-n}\le\mu p^m+p^{m-1}$, and such a monomial has
+$e\ge n+J+r-2-v_p(n)\ge1$.
+
+So every monomial has $b_m\le\max(p^{m+1}-1,(\mu+1)p^m-1)$, which is the bound.
+For (a), $\mu\le p-2$, so $p\nmid\mu$. All monomials of (Q0) and (Q1) have
+$b_m\le(\mu+1)p^m-1<p^{m+1}-1$, those of (E2) and the other ones of (E1) have
+$b_m<p^{m+1}-1$, and the maximum $p^{m+1}-1$ is attained by exactly one
+monomial, with coefficient of valuation $m$. Lemma~\ref{crit:lem:2.6}(4) gives
+$u^\chi_m=p^{m+1}-1$ for all $m\ge0$, and $j=1$. For (b), let $m\ge1$. The value
+$(\mu+1)p^m-1$ is attained exactly once, in (Q1) with $n=r=1$, $i=\mu$, $J=m$
+and $k=1$, with coefficient $-\mu q_\mu C_{1/p^m}/p$ times a unit, of valuation
+$m$. All other monomials are smaller: (E) since
+$p^{m+1}-1<(\mu+1)p^m-1$, (Q0) since $\mu p^m<(\mu+1)p^m-1$, and the rest of (Q1)
+by the bounds above. For $m=0$ only monomials with $e=0$ count: (E1) with
+$i=1$, with $b_0\le p-1$, and (Q0) with $n=1$ and $v_p(q_i)=1$, with
+$b_0=a(i)\le i$. The maximum $\mu$ is attained once, at $i=\mu$. So
+$u^\chi_m=(\mu+1)p^m-1$ for all $m\ge0$.
+\end{proof}
+
+\begin{remark}\label{crit:rem:2.7}
+Before cancellation, the contributions to the maximum include, for $X_0\ne0$,
+the value $p^{m+1}-1$ from $\mu\log E$ (present if and only if $p\nmid\mu$),
+the values $a(i)p^{m+1-v(q_i)}$, and the values $(i+1)p^{m+1-v(q_i)-v(i)}-1$.
+When two of them coincide, the reduced coefficient is the sum of the
+corresponding terms and can vanish modulo $p$. The break then depends on
+residues of the $q_i$, not only on their valuations. For $X_0=0$,
+$\theta\equiv p^{-1}\sum_iq_it^{-i}$ modulo $p$, so
+$r_a\equiv\sum_{e\ge0}\sigma^{-e}(q_{ap^e}/p)$ modulo $p$. For instance, for
+$\mu=p$ the polynomials $T^p+pT^{p-1}\pm p$ have the same valuations and
+$r_1\equiv1\pm1$. So there is no formula for $u^\chi_m$ in terms of $p$, the
+exponent set $S$, the multiplicity $\mu$ and the vanishing of $X_0$: for
+$p=3$, $S=\{2,5,7,8\}$ and $y_0=1$, the polynomials
+$[2]T^2+T^5+[2]T^7+[2]T^8$ and $[2]T^2+[2]T^5+[2]T^7+T^8$ both have $\mu=1$,
+$X_0=0$ and $d=2$ at $y_0$. Substituting into the fixed point equation of
+Lemma~\ref{crit:lem:2.4} gives $(\Gamma_*(0),\Phit'(\Gamma_*(0)))\equiv(79,12)$,
+resp.\ $(7,0)$, modulo $243$, so $v_p(q_1)=1$, resp.\ $v_p(q_1)\ge5$, and
+Theorem~\ref{crit:thm:1.3}(d) gives $u^\chi_m=3^m$, resp.\ trivial layers for
+$m\le3$.
+\end{remark}
+
+\subsection{The coordinates $\ell+1,\dots,2\ell-1$}\label{crit:sec:layers}
+
+\begin{theorem}\label{crit:thm:1.4}
+Let $g$ have departure $\ell$. For $0\le m\le\ell-1$, $M_m=K_{m-1}$. That is,
+adjoining coordinate $\ell+1+m$, $0\le m\le\ell-2$, is the layer
+$K_m/K_{m-1}$. It is trivial if $m<j-1$, and totally ramified of degree $p$
+with upper orbit break $u^\chi_m$ in $F$-units if $m\ge j-1$. In $K$-units the
+lower breaks of the nontrivial steps are $b_{j-1}=du^\chi_{j-1}$ and
+$b_m=b_{m-1}+dp^{m-j+1}(u^\chi_m-u^\chi_{m-1})$.
+\end{theorem}
+
+\begin{proof}
+The equation of Section~\ref{crit:sec:departure},
+$E=(1+px)\sigma E+\sum_{k\ge2}p^{(k-1)\ell}\eta^{k-1}\kappa_k(\sigma E)^k$, holds
+without any hypothesis, and the sum lies in $p^\ell W\subseteq V^\ell W$. The
+unit $A$ satisfies $A=(1+px)\sigma A$, because $c_1=[\tau_0^p](1+px)$ and
+$[\lambda]^{p-1}[\tau_0]^p=1$. So $\varrho=E/A$ satisfies
+$\varrho\equiv\sigma\varrho\bmod V^\ell$, that is,
+$\varrho\bmod V^\ell\in W_\ell(\Fp)$, and $\varrho\equiv1\bmod V$. By
+Lemma~\ref{crit:lem:2.2} and its proof, $M_m$ is generated over $K$ by
+$E\bmod V^{m+1}$, hence by $A\bmod V^{m+1}$. So $M_m=K_{m-1}$. The step
+$M_{m+1}/M_m$ for $m\le\ell-2$ is the layer of $\psi\bmod p^{m+1}$ over
+$\psi\bmod p^m$, and the lower breaks follow from the upper breaks of the
+$\Zp$-tower by Lemma~\ref{gen:lem:orbit}(3).
+\end{proof}
+
+\subsection{The weight-one vector}\label{crit:sec:weightone}
+
+Lemma~\ref{crit:lem:2.6} holds, with the same proof, over $K=k((\varpi_K))$,
+$\varpi_K=\varpi^{1/d}$, with $t_K=[\varpi_K]$, so that $t=t_K^d$. Exponents
+and breaks are then in $K$-units, and $[\lambda_1]=t_K^{-ph_0}$. With the data
+of Section~\ref{grp:sec:1} at $g_0=g_*$,
+$f_1L=\gamma_2L=D^{(2)}\Phit(g_*)[\lambda]A/\tau$. By Lemma~\ref{crit:lem:2.5}
+and \eqref{crit:eq:2.6}, $[\lambda]A=[\lambda_1]c\,e^{pB}v$. Hence
+\begin{equation}\label{crit:eq:2.7}
+ f_1L=\mathfrak s\,e^{pB},\qquad
+ \mathfrak s:=c\,v\,\frac{D^{(2)}\Phit(\Gamma_*(T))}{\mathcal Q(T)U(T)}[\lambda_1]\in W(K^{\rm perf}),
+\end{equation}
+with $1/\mathcal Q(T)=T^{-\mu}(1+\sum_iq_iT^{-i})^{-1}$, a convergent series in
+$T^{-1}=t^{-1}E^{-1}$. Let $u^w_a=u_a(\mathfrak s)/d$, the breaks of the
+Artin--Schreier--Witt character of $\mathfrak s$ over $K$ in $F$-units, and
+$-\infty$ if the character is trivial modulo $p^{a+1}$.
+
+\begin{proposition}\label{crit:prop:2.9}
+Let $p\nmid\mu$. If $X_0=0$, then $u_a(\mathfrak s)=Dp^a$ for all $a\ge0$. If
+$X_0\ne0$, then $u_0(\mathfrak s)=D$ and $u_a(\mathfrak s)=p^a(D+d)-d$ for
+$a\ge1$. In $F$-units these are $\rho p^a$, resp.\ $\rho$ and
+$p^a(\rho+1)-1$.
+\end{proposition}
+
+\begin{proof}
+Modulo $p$, $D^{(2)}\Phit(\Gamma_*(T))$ is
+$D^{(2)}\Phit(y)=\frac12\Phit''(y)=\frac{\mu e_0}2\pi^{\mu-1}(1+O(\pi))$, of
+order exactly $\mu-1$ in $\varpi$. By Weierstrass,
+$D^{(2)}\Phit(\Gamma_*(T))=P_2(T)U_2(T)$ with $P_2$ distinguished of degree
+$\mu-1$ and $U_2$ a unit. So
+\begin{gather*}
+ \mathfrak s=[\lambda_1]T^{-1}\mathsf w(T)\mathsf R(T^{-1}),\qquad
+ \mathsf w=cvU_2/U=\sum_{n\ge0}\mathsf w_nT^n\in W(k)[[T]]^\times,\\
+ \mathsf R=\frac{P_2(T)}{T^{\mu-1}}\cdot\frac{T^\mu}{\mathcal Q(T)}=1+\sum_{i\ge1}\varrho_iT^{-i},
+\end{gather*}
+with $v_p(\varrho_i)\ge\lceil i/\mu\rceil$. Indeed a term $T^{-i}$ of the
+product comes from $n$ factors of the form $q_jT^{-j}$, with $i\le n\mu$ and
+valuation at least $n$, possibly times a non-leading term of $P_2$, and then
+$i\le(n+1)\mu-1$ and the valuation is at least $n+1$. So
+$\mathfrak s=\sum_{n,i\ge0}\mathsf w_n\varrho_i[\lambda_1]T^{n-1-i}$ with
+$\varrho_0=1$, and we apply Lemma~\ref{crit:lem:2.6}(4) over $K$.
+
+\emph{$X_0=0$}, so $T=t=t_K^d$. The monomial $(n,i)$ is
+$\mathsf w_n\varrho_it_K^{-\beta}$ with $\beta=D+d(i-n)\in\Z$, of valuation
+$e\ge\lceil i/\mu\rceil$, so $b_a\le\beta p^{a-e}$. For $i=0$,
+$b_a\le(D-dn)p^a$, with equality only for $n=0$, where the coefficient
+$\mathsf w_0$ is a unit and $D$ is prime to $p$. For $i\ge1$, with
+$e_i=\lceil i/\mu\rceil\ge1$, $b_a\le(D+de_i\mu)p^{a-e_i}<Dp^a$, because $d\mu<D$
+and $e_i\le p^{e_i}-1$. The maximum $Dp^a$ is attained once.
+
+\emph{$X_0\ne0$.} Here $T^{s'}=t^{s'}E^{s'}$ with
+$E^{s'}=\sum_{r\ge0}\binom{s'}r(E-1)^r$, and by \eqref{crit:eq:2.4} $E-1$ is a
+sum of monomials of type $i'\ge1$. A monomial of $\mathfrak s$ is labelled by
+$(n,i)$, $r\ge0$ and types $i'_1,\dots,i'_r$, with $J=\max i'_l$ ($J=0$ if
+$r=0$). Its $K$-exponent satisfies $\beta\le D+d(i-n)+dr(1-p^{-J})$ with
+$p^J\beta\in\Z$, so $a(\beta)\le p^J(D+d(i-n+r))-dr$, and its valuation is
+$e\ge e_i+J+\max(r-1,0)$ with $e_0=0$. (a) $r=0$: as before $b_a\le Dp^a$, with
+equality only for $(n,i)=(0,0)$. (b) $i=0$, $r=1$:
+$b_a\le\big(p^J(D+d-dn)-dk\big)p^{a-J}\le p^a(D+d)-d$, with equality if and only
+if $n=0$, $J=a$ and $k=1$. This monomial is
+$-\mathsf w_0C_{1/p^a}[X_0^{1-p^{-a}}][\lambda_1]t^{-2+p^{-a}}$, of valuation
+exactly $a$ and $K$-exponent $D+d-dp^{-a}$, and for $a\ge1$,
+$a(\beta)=p^a(D+d)-d$ is prime to $p$. (c) $i=0$, $r\ge2$:
+$b_a\le(D+dr)p^{a-r+1}\le(D+2d)p^{a-1}<Dp^a$. (d) $i\ge1$, $r\ge1$:
+$b_a\le(D+de_i\mu+dr)p^{a-e_i-r+1}\le(D+d\mu+d)p^{a-1}<Dp^a$, because
+$e_i\le p^{e_i-1}$, $r\le p^{r-1}$ and $d\mu+d<D(p-1)$. For $a\ge1$ the maximum
+$p^a(D+d)-d>Dp^a$ is attained exactly once. For $a=0$ only the monomials with
+$e=0$ count, that is, $r=0$ and $i=0$, and the maximum is $D$.
+\end{proof}
+
+\subsection{The first wild step of a branch of departure one}\label{crit:sec:first}
+
+\begin{theorem}\label{crit:thm:1.6}
+Let $g$ have departure $1$ and parameter $\bar\eta$. Then $M_1=K(Q_0)$ with
+$Q_0-Q_0^p=x_0+\bar\eta\,\tilde\kappa_{2,0}^{\,p}$. The step is trivial or totally
+ramified of degree $p$, and its break is the reduced pole $b(\bar\eta)$ in $K$
+of $x_0+\bar\eta\tilde\kappa_{2,0}$. Let $w$ be the reduced pole of
+$\tilde\kappa_{2,0}$ in $K$, so $w=D$ if $p\nmid\mu$, and let $u=du^\chi_0$ if
+$j=1$ and $u=0$ if $j\ge2$. If $d\ge2$ or $u\ne w$, then $b(\bar\eta)=\max(u,w)$
+for every $\bar\eta$. If $d=1$ and $u=w>0$, then $b(\bar\eta)=w$ for all
+$\bar\eta$ except at most one, for which it is smaller.
+\end{theorem}
+
+\begin{proof}
+The equation is coordinate $0$ of \eqref{crit:eq:2.1} for $\ell=1$: the terms
+$k\ge3$ carry $p^{k-2}$, and $\kappa_{2,0}=\tilde\kappa_{2,0}^p$. By
+Lemma~\ref{crit:lem:2.2}, $M_1=K(Q_0)$. Modulo $\wpAS(K)$,
+$\tilde\kappa_{2,0}^p\equiv\tilde\kappa_{2,0}$. Since $k$ is algebraically
+closed, $O_K\subset\wpAS(K)$. So the class of an element of $K$ is its reduced
+polar part $\sum_{a>0,\,p\nmid a}r_a\varpi_K^{-a}$. The extension is trivial if
+this vanishes, and otherwise totally ramified with break the largest $a$ with
+$r_a\ne0$ (Lemma~\ref{gen:lem:1.4}).
+
+\emph{The class of $x_0$.} Writing $A=1+V\sigma Q^A$ in $A=(1+px)\sigma A$ gives
+$Q^A_0-(Q^A_0)^p=x_0$, so $K(\wpAS^{-1}x_0)=K(A\bmod V^2)=K_0$. By
+Theorem~\ref{crit:thm:1.2} its reduced pole is $u$. As $x_0\in F$, its reduced
+polar part has $K$-exponents divisible by $d$. \emph{The class of
+$\tilde\kappa_{2,0}=\lambda D^{(2)}\Phit(y)/\Phit'(y)$.} Its $K$-exponents are
+$\equiv ph_0\bmod d$, and so are those of its reduced polar part, up to the
+unit factors $p^{-e}$ modulo $d$. Also $\gcd(ph_0,d)=1$. So for $d\ge2$ the two
+reduced polar parts have disjoint supports, and the reduced pole of the sum is
+$\max(u,w)$ for every $\bar\eta\ne0$. For $d=1$: if $u\ne w$ the same holds,
+and if $u=w>0$ the leading coefficients $r,r'\in k^\times$ cancel for at most
+one $\bar\eta\in\Fp^\times$, namely when $r+\bar\eta r'=0$. If $p\nmid\mu$, then
+$\tilde\kappa_{2,0}$ has pole exactly $D$, prime to $p$, by
+\eqref{crit:eq:2.3}, so $w=D$.
+\end{proof}
+
+\subsection{Orbits and the step identity}\label{crit:sec:orbits}
+
+Let $I\subset\cA$ be the image of $\Gal(\bar F/F)$ acting on $\Sol$ in the chart
+$z=z_{g_*}$ of Section~\ref{grp:sec:2} at the formal branch. It is the inertia
+group at a place over $y_0$ of the Galois closure of the whole tower. Every
+$h\in I$ fixes $0$, and the solutions of departure $\ell$ are the $z$ with
+$v_p(z)=\ell$. Since $k$ is algebraically closed, the places of $k_N$ over
+$y_0$ are the orbits of $I$ on $p\Zp/p^N$, and the ramification index of a
+place is the size of its orbit. Let $I_N=I\cap\Nott(\Zp)$, the image of
+$\Gal(\bar F/K_\infty)$.
+
+\begin{lemma}[Orbits are balls]\label{crit:lem:6.1}
+Let $\cA_0^+=\{h\in\cA:h(0)=0,\ h'(0)\equiv1\bmod p\}$ and $z\in p\Zp$,
+$z\ne0$.
+\begin{enumerate}
+\item For $h\in\cA_0^+$ with $h(z)\ne z$, the closure of $\{h^{\circ n}(z):n\ge0\}$
+is the ball $z+p^e\Zp$, where $e=v_p(h(z)-z)$.
+\item For a closed subgroup $H\subseteq\cA_0^+$ the orbit $Hz$ is the ball
+$z+p^{e_H(z)}\Zp$ with $e_H(z)=\min_{h\in H}v_p(h(z)-z)$, and $\{z\}$ if $H$
+fixes $z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\ell=v_p(z)$. Then $h(z)\equiv h'(0)z\bmod p^{2\ell}$, so
+$e\ge\ell+1\ge2$. Put $f(s)=(h(z+p^es)-z)/p^e$ for $s\in\Zp$. Then $f$ maps
+$\Zp$ to itself, $f^{\circ n}(0)=(h^{\circ n}(z)-z)/p^e$, and
+\begin{gather*}
+ f(s)=u+h'(z)s+\sum_{k\ge2}\frac{h^{(k)}(z)}{k!}p^{e(k-1)}s^k=s+u+p\,g(s),\\
+ u=\frac{h(z)-z}{p^e}\in\Zp^\times ,
+\end{gather*}
+where $g\in\Zp\langle s\rangle$ is a convergent power series with $g\equiv g_1s$
+modulo $p\Zp\langle s\rangle$. Indeed $h'(z)\equiv h'(0)\equiv1\bmod p$, and the
+coefficients of $s^k$, $k\ge2$, in $pg$ are divisible by $p^e$ with $e\ge2$.
+Modulo $p^2$, $f\equiv(1+pg_1)s+u$ is affine, so
+$f^{\circ p}\equiv(1+pg_1)^ps+u\sum_{i<p}(1+pg_1)^i\equiv s+pu$. Suppose
+$F_r=f^{\circ p^r}$, $r\ge1$, has the form $F_r=s+p^r\mathsf U$ with
+$\mathsf U\in\Zp\langle s\rangle$ and $\mathsf U\equiv u_r\bmod p$ for a unit
+constant $u_r$. The Hasse derivatives $D^{(k)}\mathsf U$, $k\ge1$, are
+$\equiv0\bmod p$, so $\mathsf U\circ(s+p^r\mathsf V)\equiv\mathsf U\bmod p^{r+1}$ for
+every $\mathsf V\in\Zp\langle s\rangle$. Hence
+$\mathsf U\circ F_r^{\circ i}\equiv\mathsf U\bmod p^{r+1}$, and
+$F_r^{\circ p}=s+p^r\sum_{i<p}\mathsf U\circ F_r^{\circ i}\equiv s+p^{r+1}\mathsf U\bmod p^{2r+1}$.
+So $f^{\circ p^{r+1}}=s+p^{r+1}\mathsf U'$ with $\mathsf U'\equiv u_r\bmod p$.
+Thus for every $r\ge0$, $f^{\circ p^r}$ acts on $\Z/p^{r+1}$ as the translation
+by $p^ru_r$ with $u_r$ a unit, and by induction on $r$ the orbit of $0$ under
+$f$ meets every class modulo $p^{r+1}$.
+
+(2) $Hz$ is compact, contained in $z+p^{e_H(z)}\Zp$ by definition, and contains
+the closure of the $\langle h\rangle$-orbit for an $h$ attaining the minimum,
+which is that ball by (1).
+\end{proof}
+
+When the steps of a branch are not Galois over $F$, the upper orbit break of a
+step and its lower break are related as follows.
+
+\begin{lemma}\label{crit:lem:5.0}
+Let $g$ be a branch, and consider a step at which adjoining a coordinate gives
+a cyclic extension of degree $p$ with break $b$. Let $E$ and $\delta$ be the
+ramification index over $F$ and the different exponent of the shorter prefix,
+in its own normalization. Then the new different exponent is
+$\delta'=p\delta+(p-1)(b+1)$, and the upper orbit break $U$ of the step, in
+$F$-units, satisfies
+\begin{equation}\label{crit:eq:5.0}
+ U=\frac{b+1+\delta}E-1 .
+\end{equation}
+The positive upper orbit breaks of successive nontrivial steps increase
+strictly, and after a nontrivial step every later step is nontrivial.
+\end{lemma}
+
+\begin{proof}
+The first identity is the transitivity of the different. Work in a finite
+local Galois closure of the longer prefix, with group $G$ and prefix
+stabilizers $H'\subset H$, $[H:H']=p$, $H'\triangleleft H$. The upper groups act
+on labels modulo the two powers of $p$ through the chart. Let $U$ be the last
+positive upper number moving the longer prefix, which exists since $p\mid E'$.
+At $U$ the shorter prefix is fixed. Indeed, if it moved, a lift of a moving
+element in the wild inertia would, by the power calculation in the proof of
+Lemma~\ref{crit:lem:6.1}, have a $p$-th power that still moves the longer
+prefix. This is impossible, since a positive ramification quotient at a jump
+has exponent $p$: in lower numbering at an integer $i>0$ the leading
+coefficient of $h(s)-s$ at degree $i+1$ in a uniformizer $s$ embeds that
+quotient in the additive residue group. So if $x$ is the lower number
+corresponding to $U$, then $G_x\subset H$ and $G_x\not\subset H'$, while
+$G_{x+}\subset H'$. Lower numbering restricts to $H$, so the break of $H/H'$ is
+$b=\varphi_H(x)$ by the upper numbering on quotients. For $g\notin H$,
+$i(g)-1<x$. Subtracting the Herbrand sums gives
+\[
+ EU-b=\frac1{|H|}\sum_{g\notin H}(i(g)-1)=\delta-(E-1),
+\]
+the last equality by subtracting the different sums for $G$ and $H$ and using
+transitivity. This is \eqref{crit:eq:5.0}. The same argument shows that the
+positive upper numbers of successive nontrivial steps increase strictly. After
+a nontrivial step every later step is nontrivial, by the same power
+calculation on the wild inertia.
+\end{proof}
+
+\subsection{The stratum $X_0\ne0$, $\mu\le p-2$}\label{crit:sec:stratum}
+
+In this subsection $y_0$ is a critical place with $X_0\ne0$ and $\mu\le p-2$.
+So $d\ge2$, $p\nmid\mu$ and $p\nmid D$. We show that every step of every branch
+is then given in closed form. The method is that of
+Section~\ref{gen:sec:3.3}: a triangular conjugation removes the inverse
+Frobenius twists from \eqref{crit:eq:2.1}, the poles of the new variable are
+small, and its differentials are dominated by one term. In this subsection the
+letters $T$, $T_j$, $K_j$, $c$ and the weights are those of the conjugation
+scheme.
+
+\emph{Monomials.} The base letters are $x$, $\tilde\kappa_k$ ($2\le k\le n$) and
+a symbol $\mathbf Y$. A monomial is a product of twisted letters
+$\sigma^b(L')$, $b\in\Z$, with a coefficient in $\Zp$. In \eqref{crit:eq:2.1},
+$x$ occurs with twist $0$ and $\kappa_k=\sigma\tilde\kappa_k$ with twist $1$. For
+a monomial $M$ let $b_{\min}(M)$ be its least twist, and call $M$
+\emph{positive} if $b_{\min}(M)\ge1$. Group the right side of
+\eqref{crit:eq:2.1} by the explicit power $p^s$: for $s=0$, the terms $x$ and,
+if $\ell=1$, $\eta\kappa_2$; type A ($s=1$), the term $x\sigma Q$; type B
+($s=(k-1)\ell-1+i\ge1$), the terms $\binom ki\eta^{k-1}\kappa_k(\sigma Q)^i$,
+$k\ge2$, $0\le i\le k$.
+
+\emph{The scheme.} Define polynomials $T_j$ and $K_j$ in the twisted letters,
+$j\ge0$, as follows. Substitute $\sigma Q=\sigma\mathbf Y+\sum_{v\ge0}p^v\sigma K_v$
+into the right side of \eqref{crit:eq:2.1}, and let $p^jT_j$ collect the
+products in which $s$ plus the orders $v$ of the chosen summands is $j$, an
+occurrence of $\sigma\mathbf Y$ having order $0$. Then $T_j$ involves only
+$K_v$ with $v<j$, since every occurrence of $\sigma Q$ lies in a term with
+$s\ge1$. For each monomial $T$ of $T_j$ put
+\[
+ K_j:=-\sum_T\sum_{a=1}^{j+b_{\min}(T)}\sigma^{-a}T .
+\]
+So $T_0=x$ ($+\eta\kappa_2$ if $\ell=1$), and $K_0=0$ (resp.\ $-\eta\tilde\kappa_2$).
+Every monomial $M$ of $\sigma K_v$, and $M=\sigma\mathbf Y$ with $v=0$, satisfies
+$1-v\le b_{\min}(M)\le1$. Indeed, by induction, a monomial $T$ of $T_j$, $j\ge1$,
+contains $x$ (twist $0$) or some $\kappa_k$ (twist $1$), and inputs $M_h$ of
+orders $v_h\le j-s\le j-1$ with $b_{\min}(M_h)\ge1-v_h\ge2-j$. So
+$1-j\le b_{\min}(T)\le1$, the sum over $a$ runs over $1\le a\le j+b_{\min}(T)$
+with $j+b_{\min}(T)\ge1$, and $\sigma^{1-a}T$ has least twist in $[1-j,1]$. Since
+$(1-\sigma)\sum_{a=1}^A\sigma^{-a}T=\sigma^{-A}T-T$, we get the identity of
+polynomials
+\[
+ \Big(\mathbf Y+\sum_jp^jK_j\Big)-\sigma\Big(\mathbf Y+\sum_jp^jK_j\Big)-\sum_jp^jT_j
+ =\mathbf Y-\sigma\mathbf Y-\sum_j\sum_{T\in T_j}p^j\sigma^{-(j+b_{\min}(T))}T,
+\]
+and $p^j\sigma^{-(j+b)}T=V^j\sigma^{-b}T$, where $\sigma^{-b_{\min}(T)}T$ has all
+twists $\ge0$ and at least one untwisted letter. Also
+$p^jK_j=\sum V^j\sigma^{j-a}T$ with $j-a\ge-b_{\min}(T)$, so only nonnegative
+twists occur.
+
+\begin{lemma}\label{crit:lem:3.1}
+There is a unique $Y'\in W(N)$ with $Q=Y'+\sum_{j\ge0}p^jK_j(Y')$. The difference
+$Q_i-Y'_i$ is a polynomial over $K$ in $Y'_0,\dots,Y'_{i-1}$, so
+$M_m=K(Y'_0,\dots,Y'_{m-1})$, and
+\begin{equation}\label{crit:eq:3.1}
+ Y'-\sigma Y'=x+[\ell=1]\,\eta\tilde\kappa_2+\sum_{j\ge1}V^j\mathcal P_j(Y'),\qquad
+ \mathcal P_j=\sum_{T\in T_j}\sigma^{-b_{\min}(T)}T .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$, coordinate $i$ of $p^jK_j(\mathbf Y)=V^j(\cdots)$ depends only on the
+coordinates of $\mathbf Y$ of index less than $i$, since the twists are
+nonnegative, and $K_0\in W(K)$. Solve coordinate by coordinate. Then
+\eqref{crit:eq:2.1} and the telescoping identity give \eqref{crit:eq:3.1}. For
+$j=0$, $T=x$ stays, and $T=\eta\kappa_2$, with $b_{\min}=1$, becomes
+$\sigma^{-1}T=\eta\tilde\kappa_2$.
+\end{proof}
+
+\emph{Weights.} Let $c$ be a function on base letters with values in
+$\Q_{\ge0}$. For a monomial $M=\prod_h\sigma^{b_h}L'_h$ of order $j$ put
+$w_c(M)=\sum_hc(L'_h)p^{b_h}$ and $\varpi_{c,j}(M)=w_c(M)p^{-b_{\min}(M)-j}$.
+Then $\varpi_{c,j}(\sigma^aM)=\varpi_{c,j}(M)$, the inputs $\sigma\mathbf Y$ and,
+for $\ell=1$, $\kappa_2$ have $\varpi_{c,0}=c(\mathbf Y)$ and $c(\tilde\kappa_2)$,
+and if the letters lie in $\fil_{c(L')}$ then
+$V^j\sigma^{-b_{\min}(T)}T\in\fil_{\varpi_{c,j}(T)}$.
+
+\begin{lemma}\label{crit:lem:3.2}
+Let $T$ be a monomial of $T_j$, $j\ge1$, with inputs $M_h$, monomials of
+$\sigma K_{v_h}$ or $\sigma\mathbf Y$ with $v_h=0$.
+\begin{enumerate}
+\item Type A, $T=xM$ with $j=v+1$: if $M$ is positive,
+$\varpi_{c,j}(T)=c(x)p^{-j}+\varpi_{c,v}(M)$, and otherwise
+$\varpi_{c,j}(T)\le c(x)p^{-2}+\varpi_{c,v}(M)p^{-1}$.
+\item Type B, $T=\kappa_k\prod_{h=1}^iM_h$:
+$\varpi_{c,j}(T)\le p^{-s}\big(c(\tilde\kappa_k)+\sum_h\varpi_{c,v_h}(M_h)\big)$
+with $s=(k-1)\ell-1+i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $b_0=b_{\min}(T)$ and note $w_c(M_h)=\varpi_{c,v_h}(M_h)p^{b_{\min}(M_h)+v_h}$.
+Type A with $M$ positive: $b_{\min}(M)=1$, $b_0=0$ and
+$w_c(M)=\varpi_{c,v}(M)p^j$. With $M$ not positive: $b_0=b_{\min}(M)\ge2-j$, so
+$c(x)p^{-b_0-j}\le c(x)p^{-2}$ and $w_c(M)p^{-b_0-j}=\varpi_{c,v}(M)/p$. Type B:
+$j=s+\sum v_h$ and $b_0\ge1-\max v_h\ge1-(j-s)$, so the letter $\kappa_k$
+contributes $c(\tilde\kappa_k)p^{1-b_0-j}\le c(\tilde\kappa_k)p^{-s}$. An input
+$M_h$ contributes $\varpi_{c,v_h}(M_h)p^{(b_{\min}(M_h)+v_h)-(b_0+j)}$, and
+$b_{\min}(M_h)+v_h\le b_0+j-s$. If $b_0=1$ this is $v_h\le\sum v$. If
+$b_0=b_{\min}(M_{h^*})$, it is an equality for $h=h^*$ up to
+$\sum_{h\ne h^*}v_h\ge0$, and for $h\ne h^*$ it follows from
+$b_{\min}(M_h)\le1\le b_{\min}(M_{h^*})+v_{h^*}$.
+\end{proof}
+
+\begin{lemma}\label{crit:lem:3.3}
+Put $a=\max(p\mu,\ \mu+\alpha_2)$ with $\alpha_2=\mu\frac{2p-1}{p-1}$. Then
+$a<p(p-1)$. If $Y'\in\fil_{a/p}$, every term of the right side of
+\eqref{crit:eq:3.1} lies in $\fil_a$, and in fact $Y'\in\fil_{a/p}$.
+\end{lemma}
+
+\begin{proof}
+We have $p\mu\le p(p-2)$, and
+$\mu+\alpha_2=\mu\frac{3p-2}{p-1}\le\frac{(p-2)(3p-2)}{p-1}<p(p-1)$ because
+$p^3-5p^2+9p-4>0$ for $p\ge3$. Take $c(x)=p\mu$, $c(\tilde\kappa_k)=\alpha_k$ and
+$c(\mathbf Y)=a/p$, by Lemma~\ref{crit:lem:2.1} and \eqref{crit:eq:2.3}. Note
+$a/p\le\alpha_2$ and $\alpha_k\le(k-1)\alpha_2$. Positive monomials: the inputs
+$\sigma\mathbf Y$ and $\kappa_2$ have $\varpi\le\alpha_2$, and a positive $T$ of
+order at least $1$ is of type B with positive inputs, so by induction
+$\varpi(T)\le p^{-s}(k-1+i)\alpha_2\le\alpha_2$, since $s\ge n':=k-2+i\ge1$ and
+$(n'+1)/p^{n'}\le\frac23$. All monomials of order $j\ge1$ have
+$\varpi\le C:=\mu+\alpha_2$: type A with positive $M$ gives at most
+$\mu p^{1-j}+\alpha_2\le C$, with non-positive $M$ at most $(\mu+C)/p\le C$, and
+type B at most $p^{-s}(\alpha_k+iC)\le(n'+1)C/p^{n'}\le C$. Since $C\le a$,
+$x\in\fil_{p\mu}$ and $\tilde\kappa_2\in\fil_{\alpha_2}$, all terms lie in
+$\fil_a$.
+
+For the last claim use induction on the coordinate $m$. Let
+$Y'_{<m}=(Y'_0,\dots,Y'_{m-1},0,\dots)$. Coordinate $m$ of
+$(Y'-\sigma Y')-(Y'_{<m}-\sigma Y'_{<m})$ is $Y'_m-Y_m'^{\,p}$, so
+\begin{equation}\label{crit:eq:3.2}
+\begin{gathered}
+ Y'_m-Y_m'^{\,p}=\mathfrak B_m,\\
+ \mathfrak B_m:=\text{coordinate $m$ of }
+ \big(\text{right side of \eqref{crit:eq:3.1}}\big)-\big(Y'_{<m}-\sigma Y'_{<m}\big)\in M_m,
+\end{gathered}
+\end{equation}
+where only $Y'_0,\dots,Y'_{m-1}$ occur on the right. If these have poles at most
+$(a/p)p^i$, the right side lies in $\fil_a$ through coordinate $m$, so
+$\pole(\mathfrak B_m)\le ap^m$ and $\pole(Y'_m)\le ap^{m-1}$.
+\end{proof}
+
+Also $Y'_0-Y_0'^{\,p}=x_0+[\ell=1]\eta\tilde\kappa_{2,0}$ has pole at most
+$\max(p\mu,\rho)=p\mu$, so
+\begin{equation}\label{crit:eq:3.3}
+ \pole(Y'_0)\le\mu .
+\end{equation}
+
+\emph{Differential weights.} Put $c^0(x)=p\mu$, $c^0(\tilde\kappa_k)=(k-1)\rho$ and
+$c^0(\mathbf Y)=\mu$, bounds for the poles of the zeroth coordinates by
+Lemma~\ref{crit:lem:2.1}, \eqref{crit:eq:2.3} and \eqref{crit:eq:3.3}. Put
+$\mathsf d(x)=p$, $\mathsf d(\tilde\kappa_k)=(k-1)\rho+1$, and let
+$\mathsf d(\mathbf Y)=\mathsf d_Y$ be a number with
+\begin{equation}\label{crit:eq:4.1}
+ \pole(\partial_{n'}Y')\le p^{n'}\mathsf d_Y\quad\text{for all }n'<m ,
+\end{equation}
+an induction hypothesis at the level $m$ under study. By
+Lemmas~\ref{crit:lem:2.1} and~\ref{crit:lem:2.3} the letters satisfy
+$\pole(\partial_{n'}L')\le p^{n'}\mathsf d(L')$. For a monomial
+$M=\prod\sigma^{b_h}L'_h$ of order $j$ with $b_0=b_{\min}(M)$ put
+\begin{gather*}
+ \mathsf D_j(M)=p^{-j}\max_{h:\,b_h=b_0}\Big(\sum_{h'\ne h}c^0(L'_{h'})p^{\,b_{h'}-b_0}+\mathsf d(L'_h)\Big),\\
+ \varpi^0_j(M)=\varpi_{c^0,j}(M).
+\end{gather*}
+By Lemma~\ref{crit:lem:1.1}, twisted factors are killed and a factor
+$\sigma^bL'$ has zeroth coordinate $L_0'^{p^b}$, so for $1\le j\le m$
+\begin{equation}\label{crit:eq:4.2}
+ \pole\,\partial_{m-j}\big(\sigma^{-b_{\min}(T)}T\big)\le p^m\mathsf D_j(T).
+\end{equation}
+The functions $\mathsf D_j$ and $\varpi^0_j$ are invariant under
+$M\mapsto\sigma^aM$. For the inputs, $\varpi^0_0(\sigma\mathbf Y)=\mu$,
+$\mathsf D_0(\sigma\mathbf Y)=\mathsf d_Y$, and for $\ell=1$,
+$\varpi^0_0(\kappa_2)=\rho$, $\mathsf D_0(\kappa_2)=\rho+1$.
+
+\begin{lemma}\label{crit:lem:4.1}
+Let $T$ be a monomial of $T_j$, $j\ge1$.
+\begin{enumerate}
+\item Type A, $T=xM$: if $M$ is positive, $\mathsf D_j(T)=\varpi^0_v(M)+p^{1-j}$. If
+$M$ is not positive, then $j\ge2$ and
+$\mathsf D_j(T)\le\max\big((\mu+\mathsf D_v(M))/p,\ \varpi^0_v(M)/p+p^{1-j}\big)$.
+\item Type B with $i=0$: $T=\kappa_k$ and $\mathsf D_j(T)=((k-1)\rho+1)p^{-j}$.
+Type B with $i\ge1$:
+$\mathsf D_j(T)\le p^{-s}\big((k-1)\rho+1+(i-1)\mathsf U+\max(\mathsf U,\mathsf D_I)\big)$,
+where $\mathsf U$ and $\mathsf D_I$ bound $\varpi^0$ and $\mathsf D$ of the inputs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Type A with $M$ positive: only $x$ is untwisted in $T$, so the bracket is
+$w_{c^0}(M)+p=\varpi^0_v(M)p^j+p$. With $M$ not positive: $b_0=b_{\min}(M)\ge2-j$.
+If the differentiated letter is in $M$, the bracket is
+$c^0(x)p^{-b_0}+p^v\mathsf D_v(M)$, giving
+$\mu p^{1-b_0-j}+\mathsf D_v(M)/p\le(\mu+\mathsf D_v(M))/p$. If it is $x$, then
+$b_0=0$ and the bracket is $w_{c^0}(M)+p=\varpi^0_v(M)p^v+p$. Type B: if the
+differentiated letter is $\tilde\kappa_k$, then $b_0=1$ and the bracket is
+$\sum_hw_{c^0}(M_h)p^{-1}+\mathsf d(\tilde\kappa_k)$, so
+$\mathsf D_j=\sum_h\varpi^0(M_h)p^{v_h-j}+((k-1)\rho+1)p^{-j}\le p^{-s}(i\mathsf U+(k-1)\rho+1)$.
+If it lies in $M_{h^*}$, the bracket is
+$c^0(\tilde\kappa_k)p^{1-b_0}+\sum_{h\ne h^*}w_{c^0}(M_h)p^{-b_0}+p^{v_{h^*}}\mathsf D_{v_{h^*}}(M_{h^*})$,
+and the exponents are bounded as in Lemma~\ref{crit:lem:3.2}, with
+$v_{h^*}-j\le-s$.
+\end{proof}
+
+\begin{lemma}\label{crit:lem:4.2}
+Assume \eqref{crit:eq:4.1} with $\mathsf d_Y\le p+1$, and $\mathsf d_Y\le p$ if
+$\ell\ge2$. Put $\mathsf D_*=\max(p-1,3-\frac1p)<p$. Then every monomial $T$ of
+order $j\ge1$ has $\mathsf D_j(T)\le\mathsf D_*$, except
+$T_{\rm ii}=-\eta x\kappa_2$ for $\ell=1$ and $j=1$, for which
+$\mathsf D_1=\rho+1$.
+\end{lemma}
+
+\begin{proof}
+Recall $\rho<p$, $\rho\le\frac52\mu$ and $\mu\le p-2$. Bounds for $\varpi^0$ come
+from Lemma~\ref{crit:lem:3.2} with $c=c^0$.
+
+\emph{Case $\ell\ge2$}, so $s\ge k-1+i$ in type B. Positive monomials have
+$\varpi^0\le\mu$: this holds for $\sigma\mathbf Y$, and for type B with positive
+inputs $\varpi^0\le((k-1)\rho+i\mu)p^{-(k-1+i)}\le\mu\frac{3(k-1)+i}{3^{k-1+i}}\le\mu$.
+All inputs have $\varpi^0\le\mathsf U=2\mu$: type A gives at most $\mu+\mu$,
+resp.\ $(\mu+2\mu)/p$, and type B at most $\mu(3(k-1)+2i)3^{-(k-1+i)}\le2\mu$. Now
+$\mathsf D$: type A with $M$ positive gives at most $\mu+1\le p-1$, and with $M$ not
+positive at most $\max((\mu+p)/p,(2\mu+1)/p)<2$, using $\mathsf D_v(M)\le p$ by
+induction. Type B with $i=0$ gives at most $(\rho+1)/p<2$. Type B with $i\ge1$,
+with $\mathsf D_I\le p$ from $\mathsf d_Y\le p$ and induction, gives at most
+$((k-1)p+1+2ip)p^{-(k-1+i)}<2$.
+
+\emph{Case $\ell=1$}, so $s=k-2+i\ge1$. Positive inputs:
+$\varpi^0(\sigma\mathbf Y)=\mu\le\rho$, $\varpi^0(\kappa_2)=\rho$, and a positive
+$T$ of order at least $1$ has $\varpi^0\le(k-1+i)\rho p^{-(k-2+i)}\le2\rho/p$. All
+inputs have $\varpi^0\le\mathsf U=\mu+\rho<2p-2$: type A gives at most
+$\mu p^{1-j}+\rho$, resp.\ $(\mu+\mathsf U)/p$, and type B at most
+$(n'+1)\mathsf Up^{-n'}$ with $n'=k-2+i$. The inputs have
+$\mathsf D\le\mathsf D_I=p+1\le2p-2$: $\sigma\mathbf Y$ has $\mathsf d_Y$, $\kappa_2$
+and $T_{\rm ii}$ have $\rho+1$, and the others are bounded by induction. Now:
+type A with $M=\sigma\mathbf Y$ gives $\mathsf D_1=\mu+1\le p-1$, with $M=\kappa_2$
+gives $T_{\rm ii}$, with positive $M$ of order $v\ge1$ gives at most
+$2\rho/p+1/p<2+\frac1p$, and with non-positive $M$ at most
+$\max((\mu+p+1)/p,\ \mathsf U/p+1/p)<2+\frac1p$. Type B with $i=0$ ($k\ge3$) gives
+at most $(2\rho+1)/p<2+\frac1p$. Type B with $i\ge1$: for $(k,i)=(2,1)$ it gives at
+most $(\rho+1+2p-2)/p<3-\frac1p$, and otherwise $n'\ge2$ and it gives at most
+$((k-1)p+1+i(2p-2))p^{-n'}\le(k-1+2i)/p^{n'-1}\le\frac53$.
+\end{proof}
+
+By \eqref{crit:eq:3.1} and Lemma~\ref{crit:lem:1.1},
+\begin{equation}\label{crit:eq:4.3}
+ \partial_mY'=\partial_mx+[\ell=1]\bar\eta\,\partial_m\tilde\kappa_2+\sum_{j=1}^m\sum_{T\in T_j}\partial_{m-j}\big(\sigma^{-b_{\min}(T)}T\big).
+\end{equation}
+Put $\beta_m=p^{m+1}$ if $\ell\ge2$ or $\mu\le p-3$, and $\beta_m=p^m(\rho+1)$ if
+$\ell=1$ and $\mu=p-2$. Note that $\rho+1<p$ if and only if
+$p\mu<(p-1)(p-2)$, that is, $\mu\le p-3$, and for $\mu=p-2$,
+$\rho+1=p+\frac{p-2}{p-1}>p$.
+
+\begin{proposition}\label{crit:prop:4.3}
+For every $m\ge0$, the coefficient of $d\pi$ in $\partial_mY'$ has pole exactly
+$\beta_m$ in $F$-units, and so does the coefficient of $d\pi$ in
+$dY'_m=d\mathfrak B_m$.
+\end{proposition}
+
+\begin{proof}
+Induction on $m$, with \eqref{crit:eq:4.1} for $\mathsf d_Y=p$, resp.\
+$\rho+1\le p+1$. By \eqref{crit:eq:4.2} and Lemma~\ref{crit:lem:4.2}, every term
+of the double sum in \eqref{crit:eq:4.3} except the one from $T_{\rm ii}$ has
+pole at most $p^m\mathsf D_*<p^{m+1}\le\beta_m$.
+
+If $\ell\ge2$, $\partial_mx$ has pole exactly $p^{m+1}$ (Lemma~\ref{crit:lem:2.1}).
+If $\ell=1$ and $\mu\le p-3$, in addition $\partial_m\tilde\kappa_2$ and the
+$T_{\rm ii}$-term have pole at most $p^m(\rho+1)<p^{m+1}$
+(Lemma~\ref{crit:lem:2.3}, \eqref{crit:eq:4.2}). If $\ell=1$, $\mu=p-2$ and
+$m=0$: $\partial_0Y'=dx_0+\bar\eta\,d\tilde\kappa_{2,0}$, and $\tilde\kappa_{2,0}$
+has pole exactly $\rho$, of $K$-order $D$ prime to $p$, so
+$d\tilde\kappa_{2,0}$ has pole exactly $\rho+1>p$. If $\ell=1$, $\mu=p-2$ and
+$m\ge1$: the $T_{\rm ii}$-term is
+$-\bar\eta\,\partial_{m-1}(x\kappa_2)=-\bar\eta\,\kappa_{2,0}^{p^{m-1}}\partial_{m-1}x$,
+with $\kappa_{2,0}^{p^{m-1}}=\big(\frac{\Phit''}{2\Phit'}\lambda\big)^{p^m}$. By
+Lemmas~\ref{crit:lem:2.1} and~\ref{crit:lem:2.3}, modulo terms of pole at most
+$\max(p^{m+1},p^m\rho+1)<p^m(\rho+1)$,
+\[
+ \partial_mY'\equiv\bar\eta\Big(\frac{\lambda X}{2\Phit'}\Big)^{p^m}\Big(\Phit'''-\frac{\Phit''^2}{\Phit'}\Big)^{p^m}\frac{dX}X ,
+\]
+since the first term of $\partial_m\tilde\kappa_2$ is
+$(\lambda/\Phit')^{p^m}(\frac12\Phit'''X)^{p^m}dX/X$. With $\Phit'=\pi^\mu e$,
+$\Phit'''-\Phit''^2/\Phit'=-\mu e\pi^{\mu-2}+\pi^\mu(e''-e'^2/e)$, of order exactly
+$\mu-2$. So the pole is exactly $p^m\big(\frac{p\mu}{p-1}+\mu-(\mu-2)\big)=p^m(\rho+1)$.
+
+Finally $dY'_m=\partial_mY'-\sum_{i<m}Y_i'^{\,p^{m-i}-1}dY'_i$, and by
+Lemma~\ref{crit:lem:3.3} and induction the $i$-th term has pole at most
+$(a/p)(p^m-p^i)+\beta_i$. If $a=p\mu$, this is at most
+$\mu p^m+p^{m-1}(\beta_0-\mu)<\beta_m$, because $\mu+(\beta_0-\mu)/p<\beta_0$. If
+$a=\mu+\alpha_2>p\mu$, then $p=3$, $\mu=1$ and $a/p=\frac76$, and
+$\frac76(3^m-3^i)+\beta_03^i\le3^m(\frac76+\frac{\beta_0-7/6}3)<3^m\beta_0$ for
+$\beta_0\in\{3,\frac72\}$. Finally $d\mathfrak B_m=dY'_m$ by \eqref{crit:eq:3.2}.
+\end{proof}
+
+\begin{theorem}[Every step in the stratum]\label{crit:thm:1.5}
+Let $y_0$ be a critical place with $X_0\ne0$ and $\mu\le p-2$, and let $g$ have
+departure $\ell$. For every $m\ge0$, adjoining coordinate $\ell+1+m$ is a
+totally ramified cyclic step of degree $p$ with the single break, in the
+normalization of $M_m$,
+\begin{gather*}
+ b_m=d\,\frac{p^{2m+2}-1}{p+1}\quad\text{if }\ell\ge2\text{ or }\mu\le p-3,\\
+ b_m=D+d(\rho+1)\frac{p(p^{2m}-1)}{p+1}\quad\text{if }\ell=1\text{ and }\mu=p-2 .
+\end{gather*}
+The upper orbit breaks of $M_r/F$ are $0$ (tame) and $u_m=p^{m+1}-1$,
+$0\le m<r$, resp.\ $u_m=p^m(\rho+1)-1$ when $\ell=1$ and $\mu=p-2$. In the first
+case they do not depend on $\mu$, $\ell$ or $\Phi$.
+\end{theorem}
+
+For $p=3$ and $\ell=1$ the second case occurs, with $b_m=5,47,425,\dots$.
+
+\begin{proof}
+By induction on $m$, $M_m/F$ is totally ramified of degree $dp^m$. Let
+$a_m=\ord_{M_m}(d\pi)$, so $a_0=d-1$. In the normalization of $M_m$,
+$\mathfrak B_m$ has raw pole at most $dp^m\cdot ap^m$ by Lemma~\ref{crit:lem:3.3},
+and $d\mathfrak B_m$ has pole $b_m+1$ with $b_m:=dp^m\beta_m-a_m-1$ by
+Proposition~\ref{crit:prop:4.3}. If
+\begin{equation}\label{crit:eq:5.1}
+ b_m>d\,a\,p^{2m-1},
+\end{equation}
+Lemma~\ref{gen:lem:1.4} applies to $Y'_m-Y_m'^{\,p}=\mathfrak B_m$: the step
+$M_{m+1}/M_m$ is totally ramified cyclic of degree $p$ with break $b_m$, and
+$a_{m+1}=pa_m+(p-1)(b_m+1)$. Eliminating $a_m$ gives $b_0=d(\beta_0-1)$ and
+$b_{m+1}-b_m=dp^{m+1}(\beta_{m+1}-\beta_m)$.
+
+In the first case, $\beta_m=p^{m+1}$, so
+$b_m=d(p-1)(1+p^2+\dots+p^{2m})=d(p^{2m+2}-1)/(p+1)$. Condition
+\eqref{crit:eq:5.1} reads $ap^{2m-1}(p+1)<p^{2m+2}-1$, and it holds because
+$a<p(p-1)$ gives $a(p+1)p^{2m-1}<p^{2m+2}-p^{2m}\le p^{2m+2}-1$.
+
+In the second case, $\ell=1$, $\mu=p-2$, $d=p-1$ and $\beta_m=p^m(\rho+1)$. Then
+$b_0=d\rho=D$ and $b_m=D+d(\rho+1)\frac{p(p^{2m}-1)}{p+1}$. For $m=0$,
+\eqref{crit:eq:5.1} reads $\rho>a/p$, which holds since
+$a/p\le\max(\mu,\frac76)<\rho$. For $m\ge1$,
+$b_m/d=(\rho+1)\frac{p^{2m+1}}{p+1}+\frac{\rho-p}{p+1}>\frac{p^{2m+2}}{p+1}-\frac1{p^2-1}\ge ap^{2m-1}$,
+because $\rho+1>p$, $\rho-p=-\frac1{p-1}$, and $a\le p^2-p-1$ gives
+$a(p+1)p^{2m-1}\le p^{2m+2}-2p^{2m}-p^{2m-1}$.
+
+By Lemma~\ref{crit:lem:3.1}, $M_m=K(Y'_0,\dots,Y'_{m-1})$, which gives the step
+breaks. The tower $K=M_0\subset M_1\subset\cdots$ has increasing step breaks,
+so by Lemma~\ref{gen:lem:orbit}(3) the upper orbit breaks over $K$ are $b_0$
+and $b_0+\sum_{i=1}^m(b_i-b_{i-1})/p^i=d(\beta_m-1)$. Over $F$ divide by $d$ and
+insert the tame break $0$.
+\end{proof}
+
+In the stratum $d\log\Phit'$ has a simple pole, and the leading differential
+comes from $x$, except at $\ell=1$, $\mu=p-2$, where $\tilde\kappa_2$ and the
+cross term $V(x\kappa_2)$ give the coefficient $\Phit'(\log\Phit')''$. The
+linear equation alone gives the same calculation with all $\kappa_k$ omitted
+and $\beta_m=p^{m+1}$, in agreement with Theorem~\ref{crit:thm:1.3}(a).
+
+\subsection{Places and differents}\label{crit:sec:places}
+
+Let $\F_{q'}=\Fq(y_0)$, let $e_0\in\F_{q'}^\times$ be the leading coefficient of
+$\Phit'$ at $y_0$, and let $f_0$ be the order of $e_0$ in
+$\F_{q'}^\times/(\F_{q'}^\times)^c$. Consider the condition
+\begin{itemize}
+\item[($\gamma$)] $\tilde\kappa_{2,0}\notin\wpAS(K_\infty)$, where
+$\tilde\kappa_{2,0}=\lambda D^{(2)}\Phit(y)/\Phit'(y)\in K$.
+\end{itemize}
+Let $\varrho_0\in F$ be the reduction of $p^{1-j}$ times the reduced vector of
+$\theta$, that is, $\varrho_0=\sum_a\bar\rho_a\varpi^{-a}$, reduced, of pole
+$u^\chi_{j-1}$, and $\varrho_0=0$ if $j=\infty$. The field $K_\infty/K$ is
+trivial or a $\Zp$-extension with first layer $K(\wpAS^{-1}\varrho_0)$, so
+$K\cap\wpAS(K_\infty)=\wpAS(K)+\Fp\varrho_0$, and ($\gamma$) says
+$\tilde\kappa_{2,0}\notin\wpAS(K)+\Fp\varrho_0$. By
+Section~\ref{grp:sec:3.1}, the coefficient of $z^2$ on $I_N$ is minus the
+Artin--Schreier--Witt character of $f_1L$ over $K_\infty$, and
+$(f_1L)_0=\tilde\kappa_{2,0}$ (proof of Theorem~\ref{crit:thm:3.3}). So
+($\gamma$) holds if and only if $I_N$ contains an element
+$z+bz^2+\cdots$ with $b\in\Zp^\times$.
+
+\begin{lemma}\label{crit:lem:gamma}
+($\gamma$) holds whenever $p\nmid\mu$ and $d\ge2$, and whenever $p\nmid\mu$,
+$d=1$, and $u^\chi_{j-1}\ne\rho$ or $j=\infty$. In particular it holds in the
+cases (a), (b), (c) of Theorem~\ref{crit:thm:1.3} with $p\nmid\mu$, and in case
+(d). It can fail only if $p\mid\mu$, or $d=1$ and $u^\chi_{j-1}=\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $p\nmid\mu$. Then $D^{(2)}\Phit/\Phit'=\frac{\mu}{2\pi}+\cdots$ has a simple
+pole, and $\tilde\kappa_{2,0}$ has pole exactly $D$ in $K$-units, prime to $p$,
+so $\tilde\kappa_{2,0}\notin\wpAS(K)$. If $d\ge2$, the group
+$\Gal(K/F)=\mu_d\subset\Fp^\times$ acts $\Fp$-linearly on $K/\wpAS(K)$, with
+$\varrho_0$ of weight $0$ and $\tilde\kappa_{2,0}$ of weight $1$, since
+$\lambda\mapsto\zeta\lambda$. The projector onto the weight-one part preserves
+$\wpAS(K)$, so $\tilde\kappa_{2,0}+c\varrho_0\in\wpAS(K)$ would give
+$\tilde\kappa_{2,0}\in\wpAS(K)$. If $d=1$, the reduced polar part of
+$\tilde\kappa_{2,0}$ has top pole $\rho$, an integer prime to $p$, and that of
+$\varrho_0$ has top pole $u^\chi_{j-1}$. If they differ, no combination with a
+nonzero coefficient of $\tilde\kappa_{2,0}$ has zero reduced polar part. In the
+cases of Theorem~\ref{crit:thm:1.3}: (a) has $d\ge2$, (b) has
+$u^\chi_0=\mu<\rho$, (c) has $\varrho_0=0$, and (d) has $d=p-1$.
+\end{proof}
+
+To take the tame quotient by scalar multiplication even when ($\gamma$) fails,
+choose a tame complement generated by $\tau_I$ of order $d$, by
+Schur--Zassenhaus, with $\alpha_I=\tau_I'(0)$. Replacing $z$ by
+$d^{-1}\sum_{i=0}^{d-1}\alpha_I^{-i}\tau_I^{\circ i}(z)$ gives an integral change
+of chart with linear coefficient $1$ that intertwines $\tau_I$ with
+multiplication by $\alpha_I$ and preserves all congruence distances.
+
+\begin{theorem}[Unit-root image]\label{crit:thm:3.1}
+The map $h\mapsto h'(0)$ sends $I$ onto $[\mu_d]\cdot(1+p^j\Zp)$, and onto
+$[\mu_d]$ if $j=\infty$, with kernel $I_N$. For $v>0$ the image of $I^v$ is
+$1+p^{m(v)+1}\Zp$ with $m(v)=j-1+\#\{m\ge j-1:u^\chi_m<v\}$ in $F$-units, and for
+$-1<v\le0$ it is everything. In the stratum $X_0\ne0$, $\mu\le p-2$, the image
+of $I^v$ is $1+p^{m+1}\Zp$ for $p^m-1<v\le p^{m+1}-1$.
+\end{theorem}
+
+\begin{proof}
+An element $\gamma\in\Gal(\bar F/F)$ with $\gamma\lambda=\zeta\lambda$,
+$\zeta\in\mu_d$, and $\gamma A=\chi_w(\gamma)A$, $\chi_w(\gamma)\in1+p\Zp$, sends
+$L=[\lambda]A/g_*$ to $[\zeta]\chi_w(\gamma)L$ and acts on the chart by
+$z\mapsto[\zeta]\chi_w(\gamma)z+O(z^2)$ (Section~\ref{grp:sec:3.1}). The pair
+$(\zeta,\chi_w)$ is the Galois action on $K_\infty=F(\lambda,A)$, and
+$\chi_w=\exp(p\psi)$. Theorem~\ref{crit:thm:1.2} gives the image
+$[\mu_d](1+p^j\Zp)$ and, for $v>0$, $\psi(\Gal(\bar F/F)^v)=p^{j-1+n(v)}\Zp$ with
+$n(v)=\#\{m\ge j-1:u^\chi_m<v\}$. The upper numbering passes to the quotient
+$I\to\Gal(K_\infty/F)$. The kernel of $h\mapsto h'(0)$ on $I$ is the image of
+$\Gal(\bar F/K_\infty)$. In the stratum, $u^\chi_m=p^{m+1}-1$ by
+Theorem~\ref{crit:thm:1.3}(a).
+\end{proof}
+
+\begin{theorem}\label{crit:thm:2.1}
+Assume ($\gamma$). Geometrically, the places of $k_N$ over $y_0$ are one place
+of index $1$, the formal branch, and for every $1\le\ell\le N-1$ exactly
+$c\,p^{\min(j,\ell,N-\ell)-1}$ places with departure $\ell$, each of
+ramification index $d\,p^{N-\ell-\min(j,\ell,N-\ell)}$. The orbit of $z$ with
+$v_p(z)=\ell$ under $I$ is $z[\mu_d](1+p^{\min(j,\ell)}\Zp)$. For $j=1$, for
+instance when $X_0\ne0$ and $\mu\le p-2$, there are $c$ places of index
+$dp^{N-1-\ell}$ for each $\ell$. For $j=\infty$ there are
+$c\,p^{\min(\ell,N-\ell)-1}$ places, as at $y=0$.
+\end{theorem}
+
+\begin{proof}
+Let $h_1\in I_N$ with $b(h_1)\in\Zp^\times$, and let $v_p(z)=\ell$. For $h\in I$,
+$h(z)\equiv h'(0)z\bmod p^{2\ell}$, so the orbit of $z$ is, modulo $p^{2\ell}$,
+the set $z[\mu_d](1+p^j\Zp)$ by Theorem~\ref{crit:thm:3.1}. For $z'$ with
+$v_p(z')=\ell$, $v_p(h_1(z')-z')=2\ell$, so by Lemma~\ref{crit:lem:6.1} the orbit
+contains with each point $z'$ the ball $z'+p^{2\ell}\Zp$. Hence the orbit is
+$z[\mu_d](1+p^j\Zp)+p^{2\ell}\Zp=z[\mu_d](1+p^{\min(j,\ell)}\Zp)$. Modulo $p^N$
+it has $dp^{\max(0,N-\ell-\min(j,\ell))}$ elements, and there are
+$(p-1)p^{N-1-\ell}$ classes of departure $\ell$. This gives
+$cp^{\min(j,\ell,N-\ell)-1}$ places, each of index
+$dp^{N-\ell-\min(j,\ell,N-\ell)}$. With the formal branch the degrees add up
+to $p^{N-1}$.
+\end{proof}
+
+\begin{theorem}\label{crit:thm:2.2}
+Assume ($\gamma$) and $j=1$. Over $\Fq$, the formal place has residue field
+$\F_{q'}$. For each $\ell$ the $c$ geometric places of departure $\ell$ form
+$c/f_0$ places of $k_N$, each of ramification index $dp^{N-1-\ell}$ and
+residue degree $f_0$ over $\F_{q'}$.
+\end{theorem}
+
+\begin{proof}
+Over $F_0=\F_{q'}((\pi))$ the coordinate $\ell$ is $w_{*,\ell}+\zeta$ with
+$\zeta^{p-1}=\Phibar'(y^p)^{-p^\ell}=(e\pi^\mu)^{-p^{\ell+1}}$. Then
+$\vartheta=\zeta^d\pi^{\mu p^{\ell+1}/c}$ satisfies $\vartheta^c=e^{-p^{\ell+1}}$, so
+$F_0(\zeta)$ has ramification index $d$ and residue field
+$\F_{q'}(e_0^{1/c})$, of degree $f_0$ over $\F_{q'}$, since $\mu_c\subset\Fp$. By
+Theorem~\ref{crit:thm:2.1} with $j=1$ each geometric place has index
+$dp^{N-1-\ell}$, so the later steps are totally ramified of degree $p$
+geometrically, hence over $F_0(\zeta)$, and add no residue extension.
+\end{proof}
+
+\begin{theorem}\label{crit:thm:2.3}
+In the stratum $X_0\ne0$, $\mu\le p-2$, the different exponent of
+$k_N/\Fq(y)$ at a place with departure $\ell$ is, with $r=N-1-\ell$,
+\[
+\begin{aligned}
+ \delta^{\rm crit}_\ell(N)&=dp^r-1+d\,\frac{(p^r-1)(p^{r+1}-1)}{p+1}\\
+ &\quad+[\ell=1,\ \mu=p-2]\,(p-2)\,\frac{p^{2r}-1}{p+1}.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+For $M_r/F$ the tame part is $(d-1)p^r$ and the wild part is
+$(p-1)\sum_{m<r}p^{r-1-m}(b_m+1)$ with the $b_m$ of
+Theorem~\ref{crit:thm:1.5}. In the first case
+$\sum_{m<r}p^{r-1-m}(p^{2m+2}-1)=\frac{(p^r-1)(p^{r+1}-1)}{p-1}$, so the wild part
+is $d\frac{(p^r-1)(p^{r+1}-1)}{p+1}+p^r-1$, and the total is as stated. In the
+second case $c=1$ and $d=p-1$, and $b_m$ exceeds the first-case value by
+$(p-2)\frac{p^{2m+1}+1}{p+1}$: for $m=0$ the excess is $D-d(p-1)=p-2$, and the
+increments differ by $dp^{2m+1}(p-1)(\rho+1-p)=(p-1)(p-2)p^{2m+1}$. Then
+$(p-1)\sum_{m<r}p^{r-1-m}(p-2)\frac{p^{2m+1}+1}{p+1}=(p-2)\frac{p^{2r}-1}{p+1}$.
+Unramified extension of constants preserves differents.
+\end{proof}
+
+\begin{theorem}\label{crit:thm:2.4}
+For every $\Phi$, without ($\gamma$): the geometric places of $k_N$ over $y_0$
+with departure $\ell$ correspond to the classes modulo $[\mu_d]$ of the balls
+$z+p^{\min(e(z),N)}\Zp$, $v_p(z)=\ell$, in a chart linearizing a tame complement,
+where $e(z)=\min_hv_p(h(z)-z)$ over the wild inertia. The place of $z$ has
+index $dp^{\max(0,N-e(z))}$. Always $e(z)\ge\ell+\min(j,\ell)$, with equality if
+$\ell>j$. Hence the count and the indices of Theorem~\ref{crit:thm:2.1} hold for
+every $\Phi$ for all $(\ell,N)$ with $\ell>j$ or $N\le2\ell$.
+\end{theorem}
+
+\begin{proof}
+The group $I^{0+}=\{h\in I:h'(0)\equiv1\bmod p\}$ is the wild inertia, with
+$I/I^{0+}\cong\mu_d$ by Theorem~\ref{crit:thm:3.1}, a closed subgroup of
+$\cA_0^+$. By Lemma~\ref{crit:lem:6.1}(2) its orbit through $z$ is
+$z+p^{e(z)}\Zp$, with $p^{\max(0,N-e(z))}$ elements modulo $p^N$. The quotient
+$I/I^{0+}$ permutes the wild orbits of the $z$ of valuation $\ell$ freely,
+since it multiplies $z\bmod p^{\ell+1}$ by $[\mu_d]$. For $h\in I^{0+}$,
+$h(z)-z\equiv(h'(0)-1)z\bmod p^{2\ell}$ with $h'(0)-1\in p^j\Zp$, so
+$e(z)\ge\ell+\min(j,\ell)$, and if $j<\ell$ an $h$ with $v_p(h'(0)-1)=j$ gives
+equality. If $\ell>j$, or $N\le2\ell$, the orbits modulo $p^N$ are those used in
+Theorem~\ref{crit:thm:2.1}.
+\end{proof}
+
+\begin{theorem}\label{crit:thm:2.5}
+For every $\Phi$, over $y_0$ the field $k_3$ has the formal place, $c$ places of
+departure $2$, each of index $d$, and for each of the $c$ classes of
+$\bar\eta\in\Fp^\times$ modulo $\mu_d$: one place of index $dp$ with wild break
+$b(\bar\eta)$ if $b(\bar\eta)>0$, and $p$ places of index $d$ if $b(\bar\eta)=0$,
+with $b(\bar\eta)$ as in Theorem~\ref{crit:thm:1.6}. If $p\nmid\mu$ and ($d\ge2$
+or $u\ne w$), then $b(\bar\eta)>0$ for all $\bar\eta$.
+\end{theorem}
+
+\begin{proof}
+Departure $2$ at length $3$: coordinate $2$ is $w_{*,2}+(\lambda\bar\eta)^{p^2}$,
+so there are $p-1$ prefixes, all $K$-rational and permuted freely by
+$\mu_d=\Gal(K/F)$. This gives $c$ places of index $d$. Departure $1$: the
+prefixes are the pairs $(\bar\eta,Q_0)$ with $Q_0$ a root of the equation of
+Theorem~\ref{crit:thm:1.6}. If $b(\bar\eta)>0$, the $p$ roots are conjugate over
+$K$, and $M_1/K$ is totally ramified with break $b(\bar\eta)$. If
+$b(\bar\eta)=0$, the $p$ prefixes are $K$-rational. The group $\mu_d$ acts freely
+on the $\bar\eta$, and $b(\zeta\bar\eta)=b(\bar\eta)$, since the fields are
+conjugate. The last sentence is Theorem~\ref{crit:thm:1.6}.
+\end{proof}
+
+\subsection{The inertia group}\label{crit:sec:inertia}
+
+Let $\bar S=D^{(3)}\Phit/\Phit'-(D^{(2)}\Phit/\Phit')^2$, with Hasse derivatives,
+so that $6\bar S$ is the classical Schwarzian for $p\ge5$.
+
+\begin{theorem}[The inertia group]\label{crit:thm:3.3}
+For every $\Phi$,
+\begin{gather*}
+ I=\{h\in\cA:\ h(0)=0,\ h'(0)\in[\mu_d](1+p^j\Zp)\}\\
+ \Longleftrightarrow\quad
+ \tilde\kappa_{2,0},\ \bar S\lambda^2\ \text{are $\Fp$-independent modulo }\wpAS(K)+\Fp\varrho_0 ,
+\end{gather*}
+and then $I_N=\Nott(\Zp)$. For $d\ge3$ the condition is $\tilde\kappa_{2,0}\notin\wpAS(K)$
+and $\bar S\lambda^2\notin\wpAS(K)$. It holds
+\begin{enumerate}
+\item if $X_0\ne0$ and $\mu\le p-3$, or $p=3$ and $\mu=1$: the pole of $\bar S$ at
+$y_0$ is $2$, with leading coefficient $-\mu(\mu+2)/12$, resp.\ $-\frac14$;
+\item at every critical place with $p\ge5$, $p\nmid\mu(\mu+2)$ and $d\ge3$.
+\end{enumerate}
+For $\mu=p-2$ and $p\ge5$, write $\Phit'=\pi^{p-2}e$ and $\varepsilon=e'/e=\sum_{k\ge1}\varepsilon_k\pi^k$.
+Then $\bar S=\frac\varepsilon{3\pi}+\frac{\varepsilon'}6-\frac{\varepsilon^2}{12}$, and with
+$\sum_js_j\pi^j=\bar S\,e^{-2p/(p-1)}$, $\bar S\lambda^2\in\wpAS(K)$ if and only if
+$s_j=0$ for $1\le j\le2p-5$, $j\ne p$, $s_{2p-4}=-s_0^{1/p}$ and
+$s_{2p-3}=-s_p^{1/p}$. The polynomials with
+\begin{gather*}
+ \Phit'(y)=(y-y_0)^{p-2}\Big(1+(y-y_0)^{2p}\big(a+b(y-y_0)^2\big)\Big),\\
+ 1+y_0^{2p}(a+by_0^2)=0,\quad b\ne0,\quad p\ge5,
+\end{gather*}
+are derivatives of polynomials $\Phit$ satisfying the standing hypotheses, with
+$t=2$ and $n=3p+1$, and for them $\bar S\lambda^2$ is integral: the condition
+fails at $y_0$. Whenever it fails, $I$ is a proper subgroup of the group above.
+If moreover ($\gamma$) holds, then $\gr_1(I_N)=\Zp$ and the image of $I_N$ in
+$(\Nott/\Nott_{(3)})\otimes\Fp$ is a line.
+\end{theorem}
+
+\begin{proof}
+\emph{The criterion.} The group $I_N$ is the image of $\Gal(\bar F/K_\infty)$.
+It fixes $\lambda$, $A$, $L$ and the $f_j\in W(F)$ of Section~\ref{grp:sec:1}, so
+by Section~\ref{grp:sec:3.1} it acts through $\Nott(\Zp)$, and
+$\gamma\mapsto(\gamma h_0-h_0,\gamma h_1-h_1)\in\Zp^2$ is the homomorphism given
+by the Artin--Schreier--Witt equations $h_0-\sigma^{-1}h_0=-f_1L$ and
+$h_1-\sigma^{-1}h_1=-f_2L^2$ over $K_\infty$ (Lemma~\ref{grp:lem:1.1}; $\Sigma_1$
+does not involve $h_0$). Composed with an automorphism of $\Zp^2$ it is the map
+$I_N\to\Nott/\Nott_{(3)}\cong\Zp^2$. It is onto if and only if it is onto modulo
+$p$, if and only if the zeroth coordinates
+\[
+ (f_1L)_0=\frac{D^{(2)}\Phit(y)}{\Phit'(y)}\lambda=\tilde\kappa_{2,0},\qquad
+ (f_2L^2)_0=\bar S\lambda^2
+\]
+are $\Fp$-independent modulo $\wpAS(K_\infty)$. Here
+$\bar\gamma_k=y^{k-1}D^{(k)}\Phit/\Phit'$, $L_0=\lambda/y$ and $A_0=1$. As above,
+$K\cap\wpAS(K_\infty)=\wpAS(K)+\Fp\varrho_0$. If they are independent, then
+$\gr_1(I_N)=\gr_2(I_N)=\Zp$, and the commutator rule
+$a_{i+j}\le a_i+a_j+v_p(i-j)$ of Section~\ref{grp:sec:3.2} gives
+$\gr_k(I_N)=\Zp$ for all $k$: use the weights $1,2$ for $3$, then $1,3$ for $4$,
+and for $k\ge5$ one of $k-2$ and $k-4$ is prime to $p$. So $I_N=\Nott(\Zp)$, and
+with Theorem~\ref{crit:thm:3.1}, $I$ is the full preimage of
+$[\mu_d](1+p^j\Zp)$ under $h\mapsto h'(0)$ in $\{h\in\cA:h(0)=0\}$. If they are
+dependent, the image of $I_N$ in $\Nott/\Nott_{(3)}$ is not everything modulo
+$p$, so $I_N\ne\Nott(\Zp)$ and $I$ is a proper subgroup of that preimage. Under
+($\gamma$) the image of $I_N$ in $(\Nott/\Nott_{(3)})\otimes\Fp$ is then a line,
+and $\gr_1(I_N)=\Zp$. The group $\Gal(K/F)=\mu_d\subset\Fp^\times$ acts on
+$K/\wpAS(K)$, and $\varrho_0$, $\tilde\kappa_{2,0}$ and $\bar S\lambda^2$ are
+eigenvectors of weights $0,1,2$. For $d\ge3$ the three characters are distinct,
+the projectors onto the eigenspaces preserve $\wpAS(K)$, and the condition
+becomes $\tilde\kappa_{2,0}\notin\wpAS(K)$ and $\bar S\lambda^2\notin\wpAS(K)$.
+
+\emph{The pole of $\bar S$.} Write $\Phit'=\pi^\mu e$ and $\varepsilon=e'/e$. For
+$p\ge5$ and any $\mu$,
+$\bar S=\frac{\Phit'''}{6\Phit'}-\frac{\Phit''^2}{4\Phit'^2}$,
+$\Phit''/\Phit'=\mu/\pi+\varepsilon$ and $\Phit'''/\Phit'=(\Phit''/\Phit')'+(\Phit''/\Phit')^2$,
+so
+\[
+ \bar S=-\frac{\mu(\mu+2)}{12\pi^2}-\frac{\mu\varepsilon}{6\pi}+\frac{\varepsilon'}6-\frac{\varepsilon^2}{12}.
+\]
+For $p=3$ and $\mu=1$, $D^{(2)}\Phit/\Phit'=\frac\mu{2\pi}+\cdots$ and $D^{(3)}\Phit$ is
+regular, so $\bar S=-\frac1{4\pi^2}+\cdots$. For (2): $\tilde\kappa_{2,0}$ has pole
+$D$ and $\bar S\lambda^2$ has pole $2ph_0+2d=2D$ in $K$-units, both prime to $p$,
+so neither lies in $\wpAS(K)$. For (1): in $K$-units, modulo $\wpAS(K)$,
+$\varrho_0=x_0$ is congruent to an element of pole exactly $d(p-1)$, since
+$u^\chi_0=p-1$, while $\tilde\kappa_{2,0}$ has pole exactly $D$ and
+$\bar S\lambda^2$ pole exactly $2D$. The three numbers are positive, prime to
+$p$ and pairwise distinct: $D=d(p-1)$ would mean $p\mu=(p-1)(p-2)$, and
+$2D=d(p-1)$ would mean $2p\mu=(p-1)(p-3)$, both impossible. So no nontrivial
+combination lies in $\wpAS(K)$.
+
+\emph{The case $\mu=p-2$, $p\ge5$.} Here $c=1$, $d=p-1\ge4$ and $h_0=\mu$. The
+coefficient of $\pi^{p-1}$ in $\Phit'=\pi^{p-2}(e_0+e_1\pi+\cdots)$ is $e_1$, and a
+derivative has no term of degree $\equiv-1\bmod p$, so $e_1=0$ and
+$\varepsilon_0=0$. As $\mu+2=p$,
+$\bar S=\frac\varepsilon{3\pi}+\frac{\varepsilon'}6-\frac{\varepsilon^2}{12}$ is
+regular at $y_0$. Let $\varpi_K=\pi^{1/(p-1)}$, a uniformizer of $K$. Then
+$\bar S\lambda^2=\sum_{j\ge0}s_j\varpi_K^{-P_j}$ with $P_j=2p\mu-(p-1)j$, where
+$\sum_js_j\pi^j=\bar S e^{-2p/(p-1)}$. Over the algebraically closed field $k$,
+$O_K\subset\wpAS(K)$ and $s\varpi_K^{-pP}\equiv s^{1/p}\varpi_K^{-P}$ modulo
+$\wpAS(K)$. So the class is zero if and only if its reduced polar part
+$\sum_{P>0,\ p\nmid P}r_P\varpi_K^{-P}$ vanishes, where
+$r_P=\sum_{a\ge0}s_{j(a)}^{1/p^a}$ over the $j(a)$ with $P_{j(a)}=p^aP$. Now
+$P_j>0$ if and only if $j\le2p-3$, and $P_j\equiv j\bmod p$, so $p\mid P_j$ for
+$j=0$, with $P_0=p\cdot P_{2p-4}$, and for $j=p$, with $P_p=p\cdot P_{2p-3}$,
+where $P_{2p-4}=2(p-2)$ and $P_{2p-3}=p-3$ are prime to $p$. This gives the
+stated conditions. They are polynomial conditions on
+$\varepsilon_1,\dots,\varepsilon_{2p-2}$, since $e^{-2p/(p-1)}=(e^p)^{-2/(p-1)}$ is
+constant modulo $\pi^{2p}$ because $e_1=0$.
+
+\emph{The family.} Let $p\ge5$, $y_0\in k^\times$, $b\ne0$ and $a$ with
+$1+y_0^{2p}(a+by_0^2)=0$. Then
+\begin{align*}
+ \Phit'(y)&=(y-y_0)^{p-2}\big(1+a(y^p-y_0^p)^2\big)+b(y^p-y_0^p)^3\\
+ &=(y-y_0)^{p-2}\Big(1+(y-y_0)^{2p}\big(a+b(y-y_0)^2\big)\Big).
+\end{align*}
+No exponent of $y$ in the first form is $\equiv-1\bmod p$, since the exponents
+of $(y-y_0)^{p-2}$ are at most $p-2$. So $\Phit'$ is the derivative of a
+polynomial $\Phit=\sum_{j\in S}\tilde a_jy^j$ with $p\nmid j$ for $j\in S$. Also
+$\Phit'(0)=-y_0^{p-2}(1+ay_0^{2p}+by_0^{2p+2})=0$, and the coefficient of $y$ in
+$\Phit'$ is $-2y_0^{p-3}(1+ay_0^{2p})=2by_0^{3p-1}\ne0$, so $t=2$. The degree is
+$3p$, so $n=3p+1$. So $0,1\notin S$, $p\nmid t$, $t\not\equiv1$ and $p\nmid n$,
+and the standing hypotheses hold, taking $y_0,a,b\in\Fq$ and
+$\Phi=\sum[\tilde a_j^{\,p}]T^j$. At $y_0$, $\mu=p-2$, $e=1+\pi^{2p}(a+b\pi^2)$ and
+$\varepsilon=2b\pi^{2p+1}/e$, so $\bar S\in\pi^{2p}O$, while $\lambda^2$ has pole
+$2p(p-2)/(p-1)<2p$. So $\bar S\lambda^2\in O_K\subset\wpAS(K)$, and the condition
+fails, for any value of $X(y_0)$. Since $p\nmid\mu$,
+$\tilde\kappa_{2,0}\notin\wpAS(K)$, so the image of $I_N$ in
+$(\Nott/\Nott_{(3)})\otimes\Fp$ is a line. For example $p=5$, $y_0=1$, $b=1$ and
+$a=3$ give $\Phit'=(y-1)^3\big(1+(y-1)^{10}(3+(y-1)^2)\big)$ with
+$S\subseteq\{2,\dots,16\}$.
+\end{proof}
+
+\subsection{The universal formula}\label{crit:sec:universal}
+
+Outside the stratum the steps of a branch are not given by a closed formula in
+the data of the place. They are governed instead by explicit generators of the
+upper ramification groups of $I$. We now define these generators and state the
+theorem. Its proof is in Appendix~\ref{sec:coefficients}.
+
+Put $u^d=\pi$ and $U=[u]$. All indices $r$ in this subsection are in
+$K$-units. The single input series at the place is
+\begin{equation}\label{crit:eq:1.3}
+\begin{gathered}
+ P_*(Z)=\Phit(g_*+Z)-\Phit(g_*),\\
+ \mathsf D(z)=[\lambda]^{-1}(\sigma P_*)([\lambda]^pz)-z=\sum_{i\ge1,\ e\in\Z[1/p]}\mathsf D_{i,e}U^ez^i,
+\end{gathered}
+\end{equation}
+with $\sigma$ acting on coefficients. Thus $\mathsf D_1=px$ and $\mathsf D_i=\kappa_i$ for
+$i>1$ by Section~\ref{crit:sec:departure}. The arities stop at $n$, and every
+unary vertex costs at least one digit. Each $\mathsf D_i$ lies in $W(K)$, and the
+$\mathsf D_{i,e}\in W(k)$ are its coefficients in the Hahn--Witt expansion of
+Lemma~\ref{crit:lem:H}. Modulo $p^M$ the exponents $e$ lie in $p^{1-M}\Z$ and are at
+least $-L_M$, with $L_M$ computable from the valuations of the Witt coordinates
+of the $\mathsf D_i$ (Lemma~\ref{crit:lem:H}(3)).
+
+Let $x_*$ be a formal variable independent of $u$, put $Y=[x_*]$, and use
+rational powers of $U$. For $r\in\Q_{>0}$, in a term of exponent $e$ make the
+expansion
+\begin{equation}\label{crit:eq:1.4}
+ U^e\longmapsto\sum_{b\in\Z[1/p]_{\ge0}}B(e,b)\,U^{e+rb}Y^b,\qquad
+ B(e,b)=\lim_{l\to\infty}\binom{ep^l}{bp^l}.
+\end{equation}
+Modulo $p^M$, for $e\in p^{-j}\Z$, the limit is attained at $l=M-1+j$ uniformly
+in $b$, and only $b\in p^{1-M-j}\Z_{\ge0}$ occur. The resulting series is the
+Teichm\"uller lift $[u(1+x_*u^r)]^e$, also for negative $e$
+(Lemma~\ref{crit:lem:H}(4)). For an unperturbed term use only $b=0$.
+
+\emph{Vertex rule.} A leaf has value $z$. On an ordered rooted tree mark each
+internal vertex of outdegree $i$ by $(i,e,b)$. Multiply the Frobenius
+translates of the values of its children and attach the factor
+$\mathsf D_{i,e}B(e,b)U^{e+rb}Y^b$. Apply to that product, term by term, the
+linear operator
+\begin{equation}\label{crit:eq:1.5}
+ \mathcal R(U^aA)=\begin{cases}\sum_{l\ge0}U^{ap^l}\sigma^lA&a>0,\\
+ -\sum_{l<0}U^{ap^l}\sigma^lA&a<0,\\
+ J(A(0))+\wpAS_0(A-A(0))&a=0,\end{cases}
+\end{equation}
+with $A$ independent of $U$. Here $A$ lies in $W(\mathcal P)$ for the ring
+$\mathcal P$ of Appendix~\ref{sec:coefficients}, $A(0)=W(E_0)(A)\in W(k)$ is its
+value at the origin, and $\wpAS_0$ is the canonical solution of
+Proposition~\ref{crit:prop:W}(3). Frobenius fixes $z$. Choose the basis
+$\mathcal B$ of $k$ over $\Fp$ as an increasing union of bases of the fields
+$\F_{p^{n!}}$. Then $W(\F_{p^{n!}})$ is free over $\Zp$ on the $[b]$ lying in
+it, and every element of $W(k)$ is uniquely a convergent sum $\sum_bc_b[b]$ with
+$c_b\in\Zp$. Fix $J([b])\in W(k)$ with $(1-\sigma)J([b])=[b]$, given by a fixed
+deterministic rule (the first root of each Artin--Schreier step in a fixed model
+of the finite field), and extend $J$ $\Zp$-linearly and continuously. It is a
+right inverse of $1-\sigma$ on $W(k)$.
+
+\emph{Readout.} Let $\mathcal T_r$ be the sum over these trees, including the
+lone leaf, and $\mathcal T_*$ the unperturbed sum. For a linear functional
+$\xi:k\to\Fp$ let $E_\xi$ be the evaluation of Proposition~\ref{crit:prop:W}(4),
+applied to the coefficients through $W(E_\xi)$. It kills the ideal
+$\mathfrak n$, sends the one-letter sum $\sum_{l\ge0}\sigma^l([b]Y)$ to an element
+$\equiv\xi(b)\bmod p$, and sends the sums of the other generators to elements
+$\equiv0\bmod p$. Put
+\begin{equation}\label{crit:eq:1.6}
+\begin{gathered}
+ S_{r,\xi}(z)=[U^0]\,\mathcal T_*^{\langle-1\rangle}\big(E_\xi\mathcal T_r(z)\big),\\
+ S_\alpha(z)=[U^0]\,\mathcal T_*^{\langle-1\rangle}\Big(\frac{\alpha[\lambda]}{[\lambda]}(\alpha\mathcal T_*)(z)\Big)\quad(\alpha=\tau,\mathcal F),
+\end{gathered}
+\end{equation}
+where the inverse is the compositional inverse. Here $\tau$ multiplies $U^a$ by
+the Teichm\"uller lift of a character of $\Z[1/p]$ sending $1$ to a primitive
+$d$-th root of unity and fixes $k$, and $\mathcal F$ raises constants to the
+power $q'$ and fixes $u$. The two ratios are constant Teichm\"uller units in
+$\Zp$.
+
+\begin{theorem}[Upper generators]\label{crit:lem:1.3}
+The series $S_{r,\xi}$ lie in $\Zp[[z]]$ and have unit linear terms. In a single
+chart, for every $v>0$ in $F$-units,
+\begin{equation}\label{crit:eq:1.7}
+ I^v=\overline{\langle S_{r,\xi}:\ r\in\Q_{>0},\ r\ge dv,\ \xi\in\mathcal B^\vee\rangle},
+\end{equation}
+where $\mathcal B^\vee$ consists of the coordinate functionals of $\mathcal B$.
+The $S_{r,\xi}$ for all $r>0$ generate the wild inertia, adjoining $S_\tau$
+gives $I$, and adjoining $S_{\mathcal F}$ gives the closed decomposition image.
+For fixed $r$ the elements $S_{r,\xi}$ map onto a spanning set of the graded
+group at $r/d$. This holds for every choice of $\mathcal B$, $J$ and order of the
+letters.
+\end{theorem}
+
+The coefficients of $S_{r,\xi}-z$ are universal $\Zp$-linear combinations, indexed
+by trees, of products of the scalar coordinates $d_{i,e,b}\in\Zp$ of the
+$\mathsf D_{i,e}=\sum_bd_{i,e,b}[b]$, and for each $z$-degree and precision only
+finitely many products occur (Lemma~\ref{crit:lem:E}(2)). No extension of the
+tower and no normal form of a local cocycle enters the formula.
+
+For a label $z$ of valuation $\ell$ put
+\begin{gather*}
+ T_i(z)=\frac1d\max\Big\{r>0:\ \exists\xi,\ v_p\Big(\sum_{k\ge1}\big([z^k]S_{r,\xi}-[k=1]\big)z^k\Big)\le\ell+1+i\Big\},\\
+ E_i=dp^{\#\{0\le a<i:\ T_a>0\}},
+\end{gather*}
+with $-\infty$ for the empty maximum.
+
+\begin{theorem}\label{crit:thm:determined}
+For every $\Phi$ and every critical place, the following invariants are
+determined by \eqref{crit:eq:1.7} and are computable from finitely many
+Laurent coefficients of the $\mathsf D_i$ for each length $N$. At coordinate
+$\ell+1+m$ of a branch with label $z$ the step is trivial if $T_m=-\infty$, and
+otherwise cyclic of degree $p$ with upper orbit break $U_m=T_m$ and relative
+lower break
+\[
+ b_m=dT_m+(p-1)\sum_{i<m,\ T_i>0}E_i(T_m-T_i).
+\]
+The nontrivial steps form a final interval, and their upper numbers strictly
+increase. The number of geometric places over $y_0$ of departure $\ell$ and
+index $A$ at length $N$ is $\frac1A\sum_{z}[E_{N-1-\ell}(z)=A]$, summed over the
+$z\bmod p^N$ with $v_p(z)=\ell$, and the different exponent at such a place is
+$E_{N-1-\ell}(z)-1+(p-1)\sum_{i<N-1-\ell,\ T_i>0}E_i(z)T_i(z)$. The orbit of $z$
+under $I^v$, $v>0$, is $z+p^{\ell+1+m_z(v)}\Zp$ with
+$m_z(v)=\#\{m\ge0:U_m(z)<v\}$. The upper jumps of $I$ on jets modulo
+$(z^{s+1},p^M)$ lie in a finite explicit grid.
+\end{theorem}
+
+\begin{proof}
+By \eqref{crit:eq:1.7}, the last positive number moving the prefix of length
+$\ell+2+m$ of the branch is $T_m$: fixing a label modulo a given precision is a
+closed subgroup condition, so one generator must witness any movement. By
+\eqref{crit:eq:2.1} the coordinate gives a trivial or a cyclic degree-$p$ step.
+By Lemma~\ref{crit:lem:5.0}, a nontrivial step has
+$b_m+1=E_m(1+T_m)-\delta$ and $\delta'-\delta=(p-1)E_m(1+T_m)$, where before the
+first nontrivial step all prefixes after the departure have degree $d$, so that
+$E=E_m$ with $E_m=d+(p-1)\sum_{i<m,T_i>0}E_i$. Summing from the tame different
+$d-1$ gives the different exponent, and substitution gives $b_m$. The places are
+the orbits of $I$, whose sizes are the $E_{N-1-\ell}(z)$. The orbit statement
+follows from Lemma~\ref{crit:lem:5.0} and Lemma~\ref{crit:lem:6.1}. Computability
+and the grid are Lemma~\ref{crit:lem:E}.
+\end{proof}
+
+\begin{remark}\label{crit:rem:determined}
+In the stratum $X_0\ne0$, $\mu\le p-2$, Theorem~\ref{crit:thm:determined} reduces
+to Theorem~\ref{crit:thm:1.5}, which was proved directly. For $\ell\le m+1\le2\ell-1$
+the step breaks are governed by the two-jet quotient of $I$, and for $d\ge2$
+they equal $\max(u^\chi_m,\tilde u_{m+1-\ell})$ for the translation thresholds
+$\tilde u_a$ of that quotient. The maximum $\max(u^\chi_m,u^w_{m+1-\ell})$ of the
+two conductor sequences of Theorem~\ref{crit:thm:1.2} and
+Proposition~\ref{crit:prop:2.9} is in general different. The residue degrees,
+the general genus contribution and the filtration on the Nottingham part of
+$I$ at every depth are likewise determined by \eqref{crit:eq:1.7} and
+computable.
+\end{remark}
+
+\subsection{Examples outside the stratum}\label{crit:sec:examples}
+
+The simplified expressions of Theorem~\ref{crit:thm:1.5} need their
+hypotheses. The following examples show what happens outside the stratum.
+
+\begin{theorem}\label{crit:thm:6}
+\leavevmode
+\begin{enumerate}
+\item ($X_0=0$.) For $p=7$, $\Phi=[3]T^2+[5]T^3$ and $y_0=1$, with $\mu=1$, $d=6$
+and $v_p(q_1)=1$, the first wild break on a branch with $\ell=2$ is
+$6=du^\chi_0$ with $u^\chi_0=1$. For $p=3$, $\Phi=[2]T^2+[2]T^4$ and $y_0=1$,
+with $v_p(q_1)=2$ and $j=2$, coordinate $3$ of a branch with $\ell=2$ is
+unramified, and so is coordinate $4$ of a branch with $\ell=3$ for
+$\Phi=[2]T^2+T^4+T^7$. For $p=3$, $\Phi=T^2+T^5+[2]T^7$ and $y_0=1$, one has
+$\mathcal Q=T$, and coordinate $3$ of a branch with $\ell=2$ is unramified.
+\item ($p\mid\mu$.) For $p=3$, $\Phi=T^2+T^5$ and $y_0=2$, with $\mu=3$ and
+$X_0\ne0$, the breaks are $7,61$ on a branch with $\ell=1$ and $4,40$ on a
+branch with $\ell=2$. Here $\tilde\kappa_{2,0}$ has pole $D-d=9$, divisible by
+$p$, and reduced pole $w=7\ne D=11$.
+\item ($\mu>p$, $p\nmid\mu$.) For $p=3$, $\Phi=[2]T^7+[2]T^5+T^4+T^2$ and $y_0=1$,
+with $\mu=4$, $d=1$ and $v_p(q_4)=1$, the breaks are $7,55$ on a branch with
+$\ell=1$ and $4,34$ on a branch with $\ell=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For a simple root at $X_0=0$, $v_p(q_1)=v_p(\Phit'(\Gamma_*(0)))$. For the
+first three examples the pairs $(\Gamma_*(0),\Phit'(\Gamma_*(0)))$ are
+$(1,21)\bmod49$, $(7,18)\bmod27$ and $(1,9)\bmod27$. These congruences follow by
+substituting the first entry into the fixed point equation of
+Lemma~\ref{crit:lem:2.4} and into the derivative, using
+$[a]\equiv a^{p^{h-1}}\bmod p^h$ for $a$ in the prime field. In the fourth
+example $1$ is an exact fixed point with zero derivative, so $\mathcal Q=T$ and
+$j=\infty$ by Theorem~\ref{crit:thm:1.3}(c). Theorems~\ref{crit:thm:1.3}(d)
+and~\ref{crit:thm:1.4} give the assertions.
+
+(2) and (3) We work in $K$-units. In (2), $\Phit'=2y(1+y)^3$, $\pi=y+1$,
+$e=1+2\pi$, and
+$\tilde\kappa_{2,0}=\lambda e'/(2e)=\pi^{-9/2}(1+\pi+\pi^2+O(\pi^3))$, of pole
+$D-d=9$, divisible by $p$, and of reduced pole $w=7$. Also $\Gamma_*(0)=-1$, and
+with $u'=\Gamma_*+1$ the derivative is $3-18u'+30u'^2-20u'^3+5u'^4$. Here
+$u'=T+O(T^3)\bmod3$, and in fact $u'-T$ has order at least $9$ modulo $3$, since
+the expansion of $\Phi$ at $-1$ has zero first and second derivatives modulo
+$3$. Hence $U=1+2T\bmod(3,T^3)$, and
+$(q_3+q_2T+q_1T^2)/3=(1+T^2)/(1+2T)=1+T+2T^2\bmod(3,T^3)$. This gives
+$u^\chi_0=2$ and $u^\chi_1=8$ in $F$-units. In detail, at precision $9$ in
+$\theta$ the type-one correction to $q_2T^{-2}/3$ with $k=1$ in
+\eqref{crit:eq:2.4} gives the exponent $3(2+1)-1=8$ uniquely. The $q_3$
+correction vanishes at this precision, the $q_1$ correction gives at most $5$,
+$\mu\log E/3$ gives at most $2$, and the pure integral powers from the
+logarithm of $1+\sum q_iT^{-i}$ give at most $6$, since the cubic at valuation
+$1$ reduces to a cube modulo $3$ after removing that valuation. Higher and
+mixed terms vanish at this precision. The translation character of
+$\mathfrak s$ has upper breaks $7$ and $25$: modulo $p$,
+$\mathfrak s\equiv[\lambda_1](\mathsf w_0+\mathsf w_1T+\cdots)$ with
+$\mathsf w_0\mathsf w_1\ne0$, the exponent $D-d=9$ is divisible by $p$, and
+$u_0(\mathfrak s)=7$ comes from $\mathsf w_1[\lambda_1]t$. Modulo $9$ the negative
+powers of $T$ in $\mathfrak s/[\lambda_1]$ have valuation at least $1$ and order
+at worst $-3$, since the numerator is divisible by $T^3$ modulo $3$ and only one
+denominator correction is possible, and they give at most $9+6=15$. The
+constant power gives at most $9$ after reduction, and the positive powers give
+at most $21$ from the integral exponents, with the unique maximum $25$ from the
+type-one correction to the linear power, of $K$-exponent $7+\frac43$ at depth
+$1$. In (3), $\Gamma_*(0)=1$ and $\Phit'(1)=-6$, so
+Theorem~\ref{crit:thm:1.3}(b) gives $u^\chi=4,14$, and
+Proposition~\ref{crit:prop:2.9} gives the translation breaks $7,23$. So the
+linear numbers in $K$-units are $4,16$, resp.\ $4,14$.
+
+The first breaks are proved directly: $4=du^\chi_0$ for $\ell=2$ by
+Theorem~\ref{crit:thm:1.4}, and $7$ for $\ell=1$ by Theorem~\ref{crit:thm:1.6},
+with $w=7>u=4$ in (2) and $D=7>4$ in (3). For the second breaks we determine
+the last upper number moving the prefix. The translation at the second digit
+has the same last threshold as the untwisted one. Indeed
+$\sigma\theta_0\in K$ by \eqref{crit:eq:2.4} and \eqref{crit:eq:2.5}, and $B_0$
+has pole at most $d\mu$ in $K$-units by \eqref{crit:eq:2.6}. Over $K_0$,
+$\mathfrak se^{pB}\equiv\mathfrak s+p\mathfrak s[B_0]\bmod p^2$, and the extra term
+has break at most $3(9+6)=45$, resp.\ $3(7+4)=33$. These are below
+$4+3(25-4)$, resp.\ $4+3(23-4)$. The weight-two character has pole at most
+$2ph_0+d\mu=24$, resp.\ $16$, by the integrality of $D^{(3)}\Phit$ and the bounds
+on $\tilde\kappa_{2,0}^2$. Hence the last upper movement for departure one at
+length four is at $25$, resp.\ $23$. For departure two at length five it is the
+second linear number, since only the first translation digit enters, with
+break $7$ over $K$. This uses the actual equation for $h_0$ modulo $3$, so it
+works also for $d=1$. With the first breaks above, \eqref{crit:eq:5.0} gives
+exactly $61$, resp.\ $55$, for $\ell=1$, and $40$, resp.\ $34$, for $\ell=2$.
+\end{proof}
