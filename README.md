@@ -43,7 +43,11 @@ finite computation.
 S. Litsey, *On the algebraic independence of values of functions satisfying nonlinear Mahler equations* (2026),
 Hexagon preprint [`hexagon:2612.07039`](https://hexagonmath.org/2612.07039): LaTeX source and PDF in
 [`paper-mahler-towers/`](paper-mahler-towers/) (`mahler-towers-hexagon.tex` is the single-file version). This paper
-has no Lean proof. Let `p` be a rational map over a number field with a superattracting fixed point at 0, of local
+has no Lean proof. Its first theorem: for `G(z) = z + G(z^d)^t` with `G(0) = 0` and `d > t^√2`, the numbers
+`G(α), G′(α), G″(α), …` are algebraically independent for every algebraic `α` with `0 < |α| < 1` (for instance
+`(d, t) = (8, 4)` at `α = 1/2`). It follows from a full-independence theorem for triangular polynomial systems over
+`z^d`, proved by an interpolation determinant and a zero estimate in boxes of unequal widths, in which each new
+derivative costs nothing. Let `p` be a rational map over a number field with a superattracting fixed point at 0, of local
 degree `k` and degree `d`, and let `f_1, …, f_n` be power series, algebraically independent over `C(z)`, linked by
 an algebraic correspondence between `f(z)` and `f(p(z))`. The paper proves an inequality between the root degree of
 the correspondence, a size factor, `k`, `d` and the exponent `a` of a Siegel lemma which implies that the values
@@ -52,7 +56,7 @@ least `r`. The same inequality holds at every finite place. For one function wit
 polynomial of degree `t` in the second variable, it gives the transcendence of `G(α)` for `d > t^√2`; for
 `G(z) = z + G(z^d)^t` the conditions of Nishioka and Becker read `d > t²`. For triangular towers over `z^d` whose
 fibers have degrees multiplying to `t`, at least `r` of the `n` values are algebraically independent when
-`(n+1)ρ² − (n−r)ρ − (n+1−r) < 0` with `ρ = log_d t`, and all `n` are when `d > t^√(n+1)`. The proof uses an
+`(n+1)ρ² − (n−r)ρ − (n+1−r) < 0` with `ρ = log_d t`, and all `n` are when `d > t^√(n+1)` (for the jets of `G` the triangular theorem replaces this by `d > t^√2` for every `n`). The proof uses an
 interface theorem proved by a Jensen formula on analytic cycles, a zero estimate with exponent `n + 1` deduced from
 algebraic independence alone, and a Siegel exponent `a = (1 + (n+1)ρ)/(1 + ρ)` computed from conformal and
 arithmetic radii. A criterion for the algebraic independence of solutions of nonlinear Mahler equations supplies

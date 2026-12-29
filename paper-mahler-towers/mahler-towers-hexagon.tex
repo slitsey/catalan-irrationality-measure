@@ -3,6 +3,9 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
+\usepackage{array}
+\usepackage{needspace}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \DeclareFontFamily{U}{msb}{}
 \DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
 \DeclareFontFamily{U}{msa}{}
@@ -179,12 +182,12 @@
 \title[Values of nonlinear Mahler functions]{On the algebraic independence of values of functions satisfying nonlinear Mahler equations}
 \author{Sean Litsey}
 \email{sean.litsey.math@gmail.com}
-\date{December 23, 2026}
+\date{December 29, 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $p$ be a rational map with coefficients in a number field and a superattracting fixed point at $0$, of local degree $k$ and degree $d$. Let $f_1,\dots,f_n$ be power series that are algebraically independent over $\mathbb C(z)$ and linked by an algebraic correspondence between $f(z)$ and $f(p(z))$. We prove an explicit inequality between the root degree of the correspondence, a size factor, the numbers $k$ and $d$, and the exponent of a Siegel lemma, which implies that the values $f_1(\alpha),\dots,f_n(\alpha)$ at an algebraic point $\alpha$ of the basin with nondegenerate orbit have transcendence degree at least $r$. The same inequality holds at every finite place. For a single function with $G(z)=\varphi(z,G(z^d))$, where $\varphi$ is a polynomial of degree $t$ in the second variable, it gives the transcendence of $G(\alpha)$ for $d>t^{\sqrt2}$. For $G(z)=z+G(z^d)^t$ the published condition is $d>t^2$. For triangular towers over $z^d$ whose fibers have degrees multiplying to $t$, the condition is $(n+1)\rho^2-(n-r)\rho-(n+1-r)<0$ with $\rho=\log_dt$. The proof rests on an interface theorem proved by a Jensen formula on analytic cycles, a zero estimate deduced from algebraic independence alone, and a Siegel exponent computed from conformal and arithmetic radii. A criterion for the algebraic independence of solutions of nonlinear Mahler equations supplies the hypothesis of independence for jets, H\'enon-type towers and M\"obius fibers. Above the threshold, for $G(z)=z+G(z^d)^t$, the integers $b$ at which $G(1/b)$ has an algebraic approximation of bounded degree and small height are sparse: the sum of $\log b$ over them is at most $KT^{\eta}$ with $\eta<1$. This gives a transcendence measure uniform in $b$ for $d>t^{\sqrt2}$, and a lower bound for the height of algebraic values above it. Over $z^d$ the constant of the zero estimate is made explicit. For $G$ the constant $dt$ is the least one valid for every degree, and it is attained in degree $1$.
+Let $d,t\ge2$ and let $G(z)=z+G(z^d)^t$ with $G(0)=0$. We prove that if $d>t^{\sqrt2}$, then $G(\alpha),G'(\alpha),G''(\alpha),\dots$ are algebraically independent over $\mathbb Q$ for every algebraic $\alpha$ with $0<|\alpha|<1$. This follows from a full independence theorem for triangular polynomial systems over $z^d$, whose condition charges each block by the largest degree among the later blocks. Its proof is an interpolation determinant in boxes of unequal widths, with a zero estimate in such boxes. For correspondences between $f(z)$ and $f(p(z))$ over a rational map $p$ with a superattracting fixed point, at the complex place and at every finite place, we prove an explicit lower bound for the transcendence degree of the values, from an interface theorem for analytic cycles, a zero estimate that uses only algebraic independence, and a Siegel exponent from conformal and arithmetic radii. For a single function $G(z)=\varphi(z,G(z^d))$ of degree $t$ in $G(z^d)$ this gives transcendence for $d>t^{\sqrt2}$. For $G(z)=z+G(z^d)^t$ the published condition is $d>t^2$. A criterion for the independence of solutions of nonlinear Mahler equations supplies the functional hypothesis, and above the threshold the bases $b$ at which $G(1/b)$ has good algebraic approximations are shown to be sparse.
 \end{abstract}
 
 \maketitle
@@ -195,7 +198,19 @@ Let $p$ be a rational map with coefficients in a number field and a superattract
 
 Mahler's method proves the transcendence and the algebraic independence of values of functions that satisfy functional equations relating $f(z)$ and $f(z^d)$. The basic example is $U(z)=\sum_{i\ge0}z^{d^i}$. It satisfies $U(z)=z+U(z^d)$, and Mahler proved in 1929 that $U(\alpha)$ is transcendental for every algebraic $\alpha$ with $0<|\alpha|<1$. In the classical theory the equation expresses $f(z^d)$ as a rational function of $z$ and $f(z)$. Then the values along the orbit $\alpha,\alpha^d,\alpha^{d^2},\dots$ are rational functions of the value at $\alpha$, and their heights grow in a controlled way.
 
-This paper treats equations in the other direction. The value $f(z)$ is a polynomial in $f(z^d)$, but $f(z^d)$ is determined by $f(z)$ only up to a choice among several roots. Such equations form a special case of Mahler's third problem of 1969 \cite{Mahler69}. Our first result is the following.
+This paper treats equations in the other direction. The value $f(z)$ is a polynomial in $f(z^d)$, but $f(z^d)$ is determined by $f(z)$ only up to a choice among several roots. Such equations form a special case of Mahler's third problem of 1969 \cite{Mahler69}. Our first result concerns all derivatives of the basic example.
+
+\begin{theorem}\label{intro:thm:jets}
+Let $d,t\ge2$ be integers and let $G\in\Z[[z]]$ be the solution of $G(z)=z+G(z^d)^t$ with $G(0)=0$. If $d>t^{\sqrt2}$, then for every algebraic $\alpha$ with $0<|\alpha|<1$ the numbers
+\[
+G(\alpha),\ G'(\alpha),\ G''(\alpha),\ G'''(\alpha),\ \dots
+\]
+are algebraically independent over $\Q$.
+\end{theorem}
+
+For $t=2,3,4,5,6$ the least admissible $d$ is $3,5,8,10,13$. For instance $G(1/2)$, $G'(1/2)$, $G''(1/2),\dots$ are algebraically independent for $(d,t)=(8,4)$. Theorem~\ref{intro:thm:jets} is proved in Section~\ref{p8:sec:8.1}. It combines the algebraic independence of $z$, $G$, $\delta G$, $\delta^2G,\dots$ over $\C$ (Proposition~\ref{p7:prop:5.5}) with an arithmetic comparison for triangular systems (Theorem~\ref{cmp:thm:main}). The jets $G$, $\delta G,\dots,\delta^{k-1}G$, with $\delta=z\,d/dz$, satisfy a polynomial system over $z^d$ in which the equation of $\delta^iG$ is affine in $(\delta^iG)(z^d)$ over the lower jets. Theorem~\ref{cmp:thm:main} charges such a block nothing. So the condition $d>t^{\sqrt2}$ does not depend on $k$, and the case of one value is the transcendence of $G(\alpha)$.
+
+For a single function the result holds for every polynomial equation of this direction.
 
 \begin{theorem}\label{intro:thm:scalar}
 Let $K_0$ be a number field, $d\ge2$ and $t\ge2$ integers, and $\varphi\in K_0[z][Y]$ a polynomial of degree $t$ in $Y$, with leading coefficient $\varphi_t(z)$. Let $G\in K_0[[z]]$ be a power series with positive radius of convergence, transcendental over $\C(z)$, with
@@ -228,7 +243,7 @@ with $a_i,b_i\in\Ozero[z][Y_1,\dots,Y_{i-1}]$, $b_i\neq0$ and $e_i\ge1$. Put $t:
 The $n$ values are algebraically independent if $d>t^{\sqrt{n+1}}$.
 \end{theorem}
 
-The largest admissible $r$ is about $n(1-\rho^2/(1+\rho))$ (Corollary~\ref{p6:cor:6.4}). Two examples show the shape of the result. Let $W(z)=U(z)+W(z^d)^t$. Then $U(\alpha)$ and $W(\alpha)$ are algebraically independent for $d>t^{\sqrt3}$, at every algebraic $\alpha$ in the punctured disc (Corollary~\ref{p9:thm:C1}). For $t=2$ this means $d\ge4$. Let $G(z)=z+G(z^2)^2$ and $\delta=z\,d/dz$. Then for every $k\ge3$ and every algebraic $\alpha$ with $0<|\alpha|<1$ and $G(\alpha^{2^l})\neq0$ for $l\ge1$, for instance every real $\alpha$,
+The largest admissible $r$ is about $n(1-\rho^2/(1+\rho))$ (Corollary~\ref{p6:cor:6.4}). For full independence Theorem~\ref{cmp:thm:main} gives a wider range: with $\rho_i=\max_{k\ge i}\log_de_k$ it suffices that $\rho_1(\rho_1+\rho_1+\rho_2+\dots+\rho_n)<1$, and the condition $f_i(\alpha^{d^{l+1}})\neq0$ is not needed (Remark~\ref{cmp:rem:towers}). Two examples show the shape of the result. Let $W(z)=U(z)+W(z^d)^t$. Then $U(\alpha)$ and $W(\alpha)$ are algebraically independent for $d>t^{\sqrt3}$, at every algebraic $\alpha$ in the punctured disc (Corollary~\ref{p9:thm:C1}). For $t=2$ this means $d\ge4$. Let $G(z)=z+G(z^2)^2$ and $\delta=z\,d/dz$. Then for every $k\ge3$ and every algebraic $\alpha$ with $0<|\alpha|<1$ and $G(\alpha^{2^l})\neq0$ for $l\ge1$, for instance every real $\alpha$,
 \[
 \trdeg_\Q\Q\bigl(G(\alpha),\delta G(\alpha),\dots,\delta^{k-1}G(\alpha)\bigr)\ge\bigl\lfloor(k-1)/2\bigr\rfloor
 \]
@@ -266,7 +281,9 @@ Theorems~\ref{intro:thm:scalar} and~\ref{intro:thm:towers} are special cases of 
 
 \emph{Systems.} Greuel proved a lower bound for the transcendence degree of the values of several functions satisfying implicit equations \cite[Theorem~1]{Greuel}. In his systems the equation of $f_j$ is a polynomial equation in $z$, the unshifted values $f(z)$ and the single shifted function $f_j(z^d)$, with leading coefficient in $\Q[z]$. His condition relates $d$ to the degrees of the equations. In a remark after his theorem he explains that the condition comes from the length of a sequence of auxiliary polynomials that must be built, and that an improvement of the method would give the condition of Nishioka. The pair $U,W$ and the H\'enon-type pair $F,F(z^d)$ with $F(z)=z+F(z^d)^2+F(z^{d^2})$ satisfy systems of this shape (Remark~\ref{p8:rem:henon}). The jets of $G$ do not, because the equation for $\delta G(z^d)$ also contains $G(z^d)$. Nor do fibers whose leading coefficient is a transcendental function, such as the M\"obius fiber $K_c$ over $U$ below.
 
-\emph{Zero estimates.} Nishioka \cite{Nishioka90acta} and T\"opfer \cite{Topfer98} proved zero estimates for forward systems $f_i(Tz)=A_i/A_0$ under a condition of the form $t^m<\ord T$. For one function satisfying $P(z,f(z),f(Tz))=0$, T\"opfer proved a bound $c_1M(N+m)$ for the order of $R(z,f(z))$ when $R$ has degree at most $N$ in $z$ and at most $M$ in $f$, with an effective constant $c_1$, under a condition relating $\ord T$ to the degrees of $P$ \cite{Topfer96}. For $G(z)=z+G(z^d)^t$ this condition reads $d>t$. Zorin \cite{ZorOrd,Zorin12} proved estimates with the optimal exponent $n+1$, unconditionally for linear systems and under a condition on invariant subvarieties for nonlinear ones. Theorem~\ref{p3:thm:3.1} gives the zero estimate with exponent $n+1$ for every correspondence over $p$, with algebraic independence as the only hypothesis. Over $z^d$ we compute the constant (Section~\ref{p3:sec:3.9}). For one function given by a rational transport, the constant is $dt+s+1$, where $s$ bounds the degree in $z$. There is a bidegree form, and no condition relating $d$ and $t$ is needed. For $G$ the least constant valid for every degree is $dt$. It is attained in degree $1$, and the asymptotic constant is not known. For several functions we obtain a constant polynomial in $d$ and $t$ when $(n-2)\log_dt<1$, without the condition on invariant subvarieties.
+\emph{Derivatives.} For linear Mahler equations the derivatives of finite order satisfy again a linear system, so their values are covered by the linear theory once the functions are known to be independent \cite{Nishioka96,AF17,AF,NTT26}. The independence of the functions themselves is decided by the difference Galois theory \cite{DHR,ADH,ADHW}. Brent, Coons and Zudilin proved that $F(z)$, $F(z^4)$, $F'(z)$ and $F'(z^4)$ are algebraically independent over $\C(z)$, and that the corresponding values at algebraic points are algebraically independent, where $F(z)=(1+z+z^2)F(z^4)-z^4F(z^{16})$ is the Dilcher--Stolarsky function. They expect $F(z)$ and $F(z^4)$ together with all their derivatives to be algebraically independent, and note that the present methods seem inadequate for this \cite{BCZ16}. The results on linear systems \cite{Kubota77,Nish94,Philippon15,AF,AF18} do not apply to nonlinear equations such as $G(z)=z+G(z^d)^t$. The account of the method by Nishioka, Tanaka and Tanuma \cite{NTT26} treats linear systems and records very few recent results on nonlinear equations. Theorem~\ref{intro:thm:jets} gives all derivatives of a nonlinear Mahler function at once. The jets of $G$ form a triangular system in which every derivative enters affinely over the lower ones, and Theorem~\ref{cmp:thm:main} compares the values with the functions through the own degrees of the blocks. The comparison is between the ideal of relations among the values and the functions, as in the linear lifting theorems \cite{Philippon15,AF17,AF18}, but its mechanism is an interpolation determinant with unequal box widths.
+
+\emph{Zero estimates.} Nishioka \cite{Nishioka90acta} and T\"opfer \cite{Topfer98} proved zero estimates for forward systems $f_i(Tz)=A_i/A_0$ under a condition of the form $t^m<\ord T$. For one function satisfying $P(z,f(z),f(Tz))=0$, T\"opfer proved a bound $c_1M(N+m)$ for the order of $R(z,f(z))$ when $R$ has degree at most $N$ in $z$ and at most $M$ in $f$, with an effective constant $c_1$, under a condition relating $\ord T$ to the degrees of $P$ \cite{Topfer96}. For $G(z)=z+G(z^d)^t$ this condition reads $d>t$. Zorin \cite{ZorOrd,Zorin12} proved estimates with the optimal exponent $n+1$, unconditionally for linear systems and under a condition on invariant subvarieties for nonlinear ones. Theorem~\ref{p3:thm:3.1} gives the zero estimate with exponent $n+1$ for every correspondence over $p$, with algebraic independence as the only hypothesis. Over $z^d$ we compute the constant (Section~\ref{p3:sec:3.9}). For one function given by a rational transport, the constant is $dt+s+1$, where $s$ bounds the degree in $z$. There is a bidegree form, and no condition relating $d$ and $t$ is needed. For $G$ the least constant valid for every degree is $dt$. It is attained in degree $1$, and the asymptotic constant is not known. For several functions we obtain a constant polynomial in $d$ and $t$ when $(n-2)\log_dt<1$, without the condition on invariant subvarieties. For triangular polynomial systems over $z^d$ the bound holds in boxes with a separate width for each block, with a constant independent of the ratios of the widths (Theorem~\ref{cmp:thm:zero}).
 
 \emph{Algebraic values at many points.} Bombieri and Pila \cite{BombieriPila} bounded the number of rational points of height at most $H$ on the graph of a transcendental analytic function by $C_\varepsilon H^\varepsilon$, and Pila \cite{Pila09} proved the analogous bound for algebraic points of bounded degree. Applied to $G$ on $[0,1/2]$, these bounds show that at most $C_\varepsilon B^{\varepsilon T}$ integers $b\le B$ give a value $G(1/b)$ of degree at most $r$ and height at most $T\log b$. Polylogarithmic counts were obtained by Masser for the values of the Riemann zeta function \cite{Masser11}, by Boxall and Jones \cite{BoxallJones15}, and by Boxall, Jones and Schmidt for functions on the unit disc \cite{BJS22}. Their method combines a precise zero estimate with one auxiliary polynomial that vanishes at many points, and Section~\ref{sec:heights} follows this strategy. Their hypotheses do not cover $G$. Corollary~\ref{h:cor:values}(c) gives a count with an exponent $\eta(d,t)<1$, and a bound for the product of the bases. Theorem~\ref{intro:thm:heights} applies to approximations and not only to exact values. The bases are charged through the factors $b^{d^n}z-1$ of one polynomial, after a descent along the tower of the functional equation. At a fixed point, Bell, Bugeaud and Coons proved that the value $F(1/b)$ of a Mahler function $F\in\Z[[x]]$ satisfying a linear equation is not a Liouville number \cite{BBC15}. T\"opfer proved simultaneous approximation measures at a fixed point for solutions of $P(z,f(z),f(Tz))=0$, with constants depending on the point \cite{Topfer96}. We know of no earlier bound for the number of bases at which a nonlinear Mahler function takes algebraic values.
 
@@ -293,6 +310,7 @@ So two things are needed. The first is an exponent $a<n+1$ in Siegel's lemma. Th
 \item \emph{The interface between geometry and tower.} From a correspondence we construct, for every large $j$, the data of the interface theorem. The branches come from a quantitative implicit function theorem along the orbit, with the Jacobian of the correspondence as constant. Their radius is $\exp(-C(j+1))$ when the limit point is nondegenerate and $\exp(-Ck^j)$ otherwise. Two scales are kept apart: the analytic scale $k^j$ of the gain and the radius, and the arithmetic scale $d^j$ of the heights. A resolution of the correspondence measures the degree of a level-$j$ value in the level-$0$ data by its size factor $\lambda$. The result is the exponent $\rhof+r\rhol+\upsp$ in the general theorem.
 \item \emph{A zero estimate from algebraic independence alone.} For every correspondence over $p$ with $z,f_1,\dots,f_n$ algebraically independent we prove $\ord_0P(z,f)\le C\ell^{n+1}$ for all nonzero polynomials $P$ of degree at most $\ell$ (Theorem~\ref{p3:thm:3.1}). There is no condition relating the degrees, and no transference lemma or multiplicity estimate from the literature is used. The proof follows Puiseux points close to the germ through the substitution $z\mapsto p(z)$ and uses a bound for the Hilbert function.
 \item \emph{The Siegel exponent and the defect.} The size of the auxiliary polynomials is governed by the Taylor coefficients of the functions at every place. We attach to a tower a datum of conformal radii at the complex places, arithmetic radii at the finite places, and a growth exponent $\rhog$ near the boundary. If its defect $\kappa=-\delta_0^{-1}(\sum_\tau\log R_\tau+\sum_v\log R_v)$ is at most $0$, Siegel's lemma holds with the exponent $a(\rhog)=(1+(n+1)\rhog)/(1+\rhog)<n+1$ (Theorem~\ref{p4:thm:4.6}). The defect of an independent tower is never negative. It vanishes over $c\,z^k$ for the natural datum (Theorem~\ref{p4:thm:4.9}), and for polynomial transports the growth exponent is automatic (Theorem~\ref{p12:thm:A}). This is the source of the improvement from $t^2$ to $t^{\sqrt2}$.
+\item \emph{Full independence through the growth of each block.} For a triangular polynomial system over $z^d$ a relation among the values at $\alpha$ is transported to $\alpha^{d^N}$. Its degree in the $i$-th block grows like $d^{N\rho_i}$, where $\rho_i$ is the largest exponent $\log_de_k$ among the blocks from the $i$-th on. An interpolation determinant in boxes with these widths pays the full height of the space of evaluation rows that contains the true values and earns one analytic saving (Theorem~\ref{cmp:thm:main}). Blocks of own degree $1$ after the last nonlinear block cost nothing. The zero estimate in such boxes is proved by the contact induction of Section~\ref{p3:sec:3} in an embedding by the monomials of the box, with the least scale of an equation and a second embedding to count components (Theorem~\ref{cmp:thm:zero}).
 \item \emph{A criterion for the independence of functions.} Call a field $\Lambda$ of Puiseux series a base if it is stable under the Mahler operator $\tau$ and has no proper finite $\tau$-stable extension. For a fiber $\tau f=\psi(f)$ over a base, the algebraic solutions are the $\Lambda$-rational ones (Proposition~\ref{p7:prop:2.1}). A tower of such fibers is algebraically independent if and only if no fiber has its solution in the closure of the field generated by the earlier ones, and this closure is described explicitly (Theorem~\ref{p7:thm:B}). Jets are independent in the absence of an invariant affine connection on the fiber, with an analysis of the resonant case (Theorems~\ref{p7:thm:4.3} and~\ref{p7:thm:4.7}). These statements supply the hypothesis (Ind) for the families of Section~\ref{p8:sec:8}.
 \item \emph{One auxiliary polynomial for many bases.} Above the threshold a single base cannot be decided. Following the strategy of Masser and of Boxall and Jones \cite{Masser11,BoxallJones15}, for $G(z)=z+G(z^d)^t$ we build one auxiliary polynomial $P(z,Y)$ that serves every base at once. A block of its coefficients is a nonzero polynomial $Q(z)$, protected by a power of $z$ that divides the rest of $P$. The zero estimate in bidegree form makes the block cheap. At every base $b$ with a good approximation of $G(1/b)$ the product formula forces $Q(b^{-d^n})=0$. The approximation is first followed down the tower of the functional equation to the level $n$. The factors $b^{d^n}z-1$ of $Q$ are then paid for together by the Mahler measure of $Q$ (Section~\ref{sec:heights}).
 \end{enumerate}
@@ -309,9 +327,9 @@ Besides the root towers of Theorem~\ref{intro:thm:towers}, the applications incl
 
 \subsection{Organization and notation}
 
-Section~\ref{sec:results} fixes the setting and the hypotheses and states the general theorem at the complex place and at finite places. It also deduces Theorems~\ref{intro:thm:scalar} and~\ref{intro:thm:towers}. Section~\ref{p2:sec:interface} proves the interface theorem. Section~\ref{p3:sec:3} proves the zero estimate. Section~\ref{p4:sec:4} constructs the auxiliary polynomials and computes the Siegel exponent. Section~\ref{p6:sec:6} constructs the level data of a tower and proves the general theorem and its corollaries. Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5} prove the criterion for the independence of functions and apply it to the families. Section~\ref{p8:sec:8} gives the applications and their tables. Section~\ref{sec:heights} proves Theorem~\ref{intro:thm:heights} and its corollaries. Section~\ref{p9:sec:9} treats complex points with degenerate orbit. Section~\ref{p10:sec:10} proves the theorem at finite places. Section~\ref{p11:sec:open} lists open problems.
+Section~\ref{sec:results} fixes the setting and the hypotheses and states the general theorem at the complex place and at finite places. It also deduces Theorems~\ref{intro:thm:scalar} and~\ref{intro:thm:towers}. Section~\ref{p2:sec:interface} proves the interface theorem. Section~\ref{p3:sec:3} proves the zero estimate. Section~\ref{p4:sec:4} constructs the auxiliary polynomials and computes the Siegel exponent. Section~\ref{p6:sec:6} constructs the level data of a tower and proves the general theorem and its corollaries. Section~\ref{cmp:sec} proves full independence for triangular polynomial systems over $z^d$. Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5} prove the criterion for the independence of functions and apply it to the families. Section~\ref{p8:sec:8} gives the applications and their tables. Section~\ref{sec:heights} proves Theorem~\ref{intro:thm:heights} and its corollaries. Section~\ref{p9:sec:9} treats complex points with degenerate orbit. Section~\ref{p10:sec:10} proves the theorem at finite places. Section~\ref{p11:sec:open} lists open problems.
 
-\emph{Logical dependence.} Theorem~\ref{intro:thm:heights} uses only Theorem~\ref{p3:thm:one} and Proposition~\ref{p7:prop:5.5}. Theorems~\ref{intro:thm:scalar}, \ref{intro:thm:towers}, \ref{intro:thm:general} and~\ref{intro:thm:places} are proved in Sections~\ref{sec:results}--\ref{p6:sec:6} and~\ref{p10:sec:10}. Sections~\ref{sec:results}--\ref{p6:sec:6} do not use Sections~\ref{p7:sec:7}--\ref{p9:sec:9} or~\ref{p10:sec:10}, except in remarks and examples. Condition (Ind) is a hypothesis of every value theorem. Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5} prove it for the families of Section~\ref{p8:sec:8} over $z^d$. Section~\ref{p8:sec:8} proves it for the two towers over $p=z^k+z^d$ (Proposition~\ref{p8:prop:6.3} and Remark~\ref{p8:rem:6.5}). These sections are otherwise independent of the proof of the Main Theorem. Section~\ref{p10:sec:10} repeats the proofs of Sections~\ref{p2:sec:interface} and~\ref{p6:sec:6} at a finite place. It takes every place-independent statement of that proof from Sections~\ref{sec:results}--\ref{p6:sec:6}, and its applications take (Ind) from Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5}, and from Remark~\ref{p8:rem:6.5} for $z^k+z^d$.
+\emph{Logical dependence.} Theorem~\ref{intro:thm:jets} follows from Theorem~\ref{cmp:thm:main} and Proposition~\ref{p7:prop:5.5}. Section~\ref{cmp:sec} uses only Sections~\ref{p3:sec:3.2}--\ref{p3:sec:3.4} and Propositions~\ref{p12:prop:A.1}--\ref{p12:prop:A.3}. Theorem~\ref{intro:thm:heights} uses only Theorem~\ref{p3:thm:one} and Proposition~\ref{p7:prop:5.5}. Theorems~\ref{intro:thm:scalar}, \ref{intro:thm:towers}, \ref{intro:thm:general} and~\ref{intro:thm:places} are proved in Sections~\ref{sec:results}--\ref{p6:sec:6} and~\ref{p10:sec:10}. Sections~\ref{sec:results}--\ref{p6:sec:6} do not use Sections~\ref{p7:sec:7}--\ref{p9:sec:9} or~\ref{p10:sec:10}, except in remarks and examples. Condition (Ind) is a hypothesis of every value theorem. Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5} prove it for the families of Section~\ref{p8:sec:8} over $z^d$. Section~\ref{p8:sec:8} proves it for the two towers over $p=z^k+z^d$ (Proposition~\ref{p8:prop:6.3} and Remark~\ref{p8:rem:6.5}). These sections are otherwise independent of the proof of the Main Theorem. Section~\ref{p10:sec:10} repeats the proofs of Sections~\ref{p2:sec:interface} and~\ref{p6:sec:6} at a finite place. It takes every place-independent statement of that proof from Sections~\ref{sec:results}--\ref{p6:sec:6}, and its applications take (Ind) from Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5}, and from Remark~\ref{p8:rem:6.5} for $z^k+z^d$.
 
 Logarithms of degrees are taken to base $k$, the local degree of $p$ at $0$. For $p=z^d$ this is base $d$. Transcendence degrees are over $\Q$. We write $\delta=z\,d/dz$. The notation of Section~\ref{sec:results} is used throughout the paper.
 \section{Setting, hypotheses and statements}\label{sec:results}\label{p1:sec:1}
@@ -692,7 +710,10 @@ There is $\mathfrak c^{(\ell)}\in\Aw$ without zero on $\Delta$ such that $g^{(\e
 \]
 for every ring homomorphism $\chi\colon\Aw\to\C$.
 \item[(D6)] \emph{Heights.}
-For every point $q\in\Delta$ with algebraic coordinates, $h(\Pw_i(q))\le C_3'\varpi\,(U+\sum_l h(q_l))$.
+For every point $q\in\Delta$ with algebraic coordinates,
+\[
+h(\Pw_i(q))\le C_3'\varpi\,\Bigl(U+\sum_l h(q_l)\Bigr).
+\]
 \item[(D7)] \emph{Scales.}
 $N\ge\log(C_f+2)$, $N\le\varpi U$, $\log(4/R)\le C_0'U$ and $\log(4/R)\le C_0'N$.
 \end{itemize}
@@ -720,8 +741,8 @@ Then $c_0D^{n+1}N\le C\,BD\varpi U^\circ$ with $C=C_\mu(1+C_h+(n+1)C_3')$.
 The number $\beta:=Q(x,P)$ is nonzero and lies in $K(P)$.
 At every place $v$ one has $|\beta|_v\le\|Q\|_1^{\epsilon_v}\max(1,|x|_v)^D\prod_i\max(1,|P_i|_v)^D$, with $\epsilon_v=1$ at the archimedean places and $\epsilon_v=0$ at the others.
 Hence $h(\beta)\le\log\|Q\|_1+D\,h(x)+D\sum_ih(P_i)\le D\varpi U^\circ(1+C_h+(n+1)C_3')$, where $N\le\varpi U^\circ$ was used for the first term.
-The Liouville inequality gives $-\log|\beta|\le[\Q(\beta):\Q]\,h(1/\beta)=[\Q(\beta):\Q]\,h(\beta)$ \cite[Section~1.5]{BombieriGubler}.
-So $\log|\beta|\ge-[K(P):\Q]\,h(\beta)$.
+The Liouville inequality gives ${-\log|\beta|\le[\Q(\beta):\Q]\,h(1/\beta)}={[\Q(\beta):\Q]\,h(\beta)}$ \cite[Section~1.5]{BombieriGubler}.
+So ${\log|\beta|\ge-[K(P):\Q]\,h(\beta)}$.
 Together with $\log|\beta|\le-c_0D^{n+1}N$ this is the claim.
 \end{proof}
 
@@ -1477,9 +1498,10 @@ Suppose that $D^{n+1}N>C_*(D\varpi)^{s+1}BU$.
 The constant $C_*$ is fixed at the end.
 It is larger than finitely many thresholds, each depending only on $\Kw$.
 Since $D\varpi\ge1$, $N\le\varpi U$ and $\bar M_D\le2C_3D\varpi$, we have
-\begin{equation}\label{p2:eq:2.9}
-\bar M_D^{\,i}BU\le(2C_3)^{s+1}D^{n+1}N/C_*\quad(1\le i\le s+1),\qquad\bar M_D^{\,i}B\le(2C_3)^{s+1}D^{n}/C_*\quad(0\le i\le s).
-\end{equation}
+\begin{align}
+\bar M_D^{\,i}BU&\le(2C_3)^{s+1}D^{n+1}N/C_*\quad(1\le i\le s+1),\label{p2:eq:2.9}\\
+\bar M_D^{\,i}B&\le(2C_3)^{s+1}D^{n}/C_*\quad(0\le i\le s).\label{p2:eq:2.9b}
+\end{align}
 For the second inequality,
 \[
 \bar M_D^{\,i}BDN\le\bar M_D^{\,i}BD\varpi U\le(2C_3)^i(D\varpi)^{i+1}BU<(2C_3)^{s+1}D^{n+1}N/C_*.
@@ -1599,9 +1621,9 @@ Suppose that, for some $2\le i\le s$, $\Mw^{(i-1)}$ is a marked cycle of dimensi
 \]
 On $\supp\Gamma\cap\{\tau\le-1\}$ one has $-\tau(q)\le\lambda_q\le\rho_*$, and $(dd^c\tau)^k=(1-\vartheta'^{\,k})(dd^c\tau)^k$ there.
 So $\clm\le\rho_*\nu_k(\Gamma)\le\rho_*C_6\tw/U$.
-Hence $\rho_*\ge\Xi_{i-1}U/C_6\ge cD^{n+1}N/(C_6B\bar M_D^{\,i-1})\ge C_L'\ell_0^{n+1}N$, by the second part of \eqref{p2:eq:2.9} (exponent $i-1\le s$) and $C_*$ large.
+Hence $\rho_*\ge\Xi_{i-1}U/C_6\ge cD^{n+1}N/(C_6B\bar M_D^{\,i-1})\ge C_L'\ell_0^{n+1}N$, by \eqref{p2:eq:2.9b} (exponent $i-1\le s$) and $C_*$ large.
 So Step~2 applies.
-Moreover $\Xi_{i-1}\ge2C_9'\bar M_D/c_1$, by the first part of \eqref{p2:eq:2.9} (exponent $i\le s$) and $C_*$ large.
+Moreover $\Xi_{i-1}\ge2C_9'\bar M_D/c_1$, by \eqref{p2:eq:2.9} (exponent $i\le s$) and $C_*$ large.
 So $\sum_vv(\bar g)\clm(\Mw_v)\ge(c_1/2)\clm(\Mw^{(i-1)})\ge(c_1/2)\Xi_{i-1}\tw(\kappa^{(i-1)})$, and $\sum_vv(\bar g)\tw(\kappa_v)\le C_9'\bar M_D\tw(\kappa^{(i-1)})$.
 Hence there is $v$ with
 \[
@@ -1654,7 +1676,7 @@ Indeed, $\sigma_a(y)$ is one, as $\varphi^{(D)}(q_a)=0$, and $O$ is one orbit ov
 
 \subsubsection*{Step 7 (the last polynomial)}
 Put $\rho_O:=\max_{y'\in O}\lambda'$.
-By \eqref{p2:eq:2.11}, \eqref{p2:eq:2.9} and $C_*$ large,
+By \eqref{p2:eq:2.11}, \eqref{p2:eq:2.9}, \eqref{p2:eq:2.9b} and $C_*$ large,
 \[
 \rho_O\ge\Xi'\varpi U\ge c_{12}D^{n+1}N/(B(D\varpi)^s)\ge C_L''\ell_0^{n+1}N.
 \]
@@ -1724,13 +1746,16 @@ This quantity is unchanged by an invertible $\C$-linear change of coordinates. P
 \begin{itemize}
 \item[(F1)] \emph{Generic linear projections.} There is a nonempty Zariski open set $\mathcal U_X\subset GL_{n+1}$, defined over the field of definition of $X$, with the following properties for $\lambda=(\lambda_1,\dots,\lambda_{n+1})\in\mathcal U_X(\zk)$. The map $(\lambda_1,\dots,\lambda_j)\colon X\to\mathbb A^j$ is finite and surjective. The projective closure of $X$ has no point at infinity on $\lambda_1=\dots=\lambda_j=0$. We have $[\zk(X):\zk(\lambda_1,\dots,\lambda_j)]=N$. The function $\lambda_{j+1}$ generates $\zk(X)$ over $\zk(\lambda_1,\dots,\lambda_j)$. For $j=0$ we have $N=1$. These are Noether normalization in generic linear coordinates, the definition of the degree, and the primitive element theorem \cite[Tag~00OY]{Stacks}.
 \item[(F2)] \emph{Krull.} If $H\notin I(X)$, every irreducible component of $X\cap Z(H)$ has dimension $j-1$. A finite morphism is closed and preserves dimension. These are Krull's principal ideal theorem \cite[Tag~00KV]{Stacks}, the invariance of dimension under integral extensions \cite[Tag~00OK]{Stacks} and lying-over \cite[Tag~00GQ]{Stacks}.
-\item[(F3)] \emph{Hilbert function bound.} For all $E\ge 0$,
+\item[(F3)] \emph{Hilbert function bound} \cite[Th\'eor\`eme, p.~306]{Chardin89}. For all $E\ge 0$,
 \[
 \dim_{\zk}\zk[x]_{\le E}/I(X)_{\le E}\le N\binom{E+j}{j}
 \]
-\cite[Th\'eor\`eme, p.~306]{Chardin89}. Chardin's theorem is stated for a homogeneous equidimensional geometrically reduced ideal of dimension $D$; apply it with $D=j$ to the homogeneous prime ideal of the projective closure of $X$, whose degree is $N$ and whose Hilbert function in degree $E$ is the left side. An earlier bound of the same shape, with the factor $4^{j}E^{j}$ in place of $\binom{E+j}{j}$ for $E\ge1$, is due to Nesterenko \cite[Theorem~1]{Nesterenko84}.
+Chardin's theorem is stated for a homogeneous equidimensional geometrically reduced ideal of dimension $D$; apply it with $D=j$ to the homogeneous prime ideal of the projective closure of $X$, whose degree is $N$ and whose Hilbert function in degree $E$ is the left side. An earlier bound of the same shape, with the factor $4^{j}E^{j}$ in place of $\binom{E+j}{j}$ for $E\ge1$, is due to Nesterenko \cite[Theorem~1]{Nesterenko84}.
 \end{itemize}
-Two consequences of (F3) follow from the inequality $\binom{E+n+1}{n+1}\big/\binom{E+j}{j}\ge (j!/(n+1)!)(E+1)^{n+1-j}$.
+Two consequences of (F3) follow from the inequality
+\[
+\binom{E+n+1}{n+1}\Big/\binom{E+j}{j}\ge\frac{j!}{(n+1)!}(E+1)^{n+1-j}.
+\]
 \begin{itemize}
 \item[(F3a)] Let $a(X)$ be the least degree of a nonzero element of $I(X)$. Then $a(X)\le ((n+1)!\,N)^{1/(n+1-j)}$. Indeed, for $E=a(X)-1$ we have $\binom{E+n+1}{n+1}\le N\binom{E+j}{j}$, so $a(X)^{n+1-j}\le (n+1)!\,N$.
 \item[(F3b)] If $I(X)$ has no nonzero element of degree less than $a$, then $N\ge a^{n+1-j}/(n+1)!$. Take $E=a-1$.
@@ -2572,7 +2597,7 @@ We quote four classical facts. The area theorem: $\zarea(\Omega)=\pi\sum_mm|\psi
 
 (a) We have $R_\infty(\Omega)^2\le\zarea(\Omega)/\pi\le\zarea(K_p)/\pi\le|c_d|^{-2/(d-1)}$. In case of equality $\psi$ is linear, $\Omega=\zDisc:=\{|z|<r_*\}$ with $r_*:=|c_d|^{-1/(d-1)}$, and $\zarea(K_p\setminus\zDisc)=0$. The iterates are bounded on $\zDisc$. So $\zDisc$ lies in the Fatou set, hence in the component $A_0$ containing the fixed point $0$, the immediate basin. Moreover $A_0\subset\operatorname{int}K_p$, and $\operatorname{int}K_p\setminus\bar{\zDisc}$ is open of area $0$, hence empty. Thus $A_0\subset\operatorname{int}(\bar{\zDisc})=\zDisc$ and $A_0=\zDisc$. The map $p$ sends $A_0$ properly onto itself, so $|p|=r_*$ on $|z|=r_*$. Then $p(z)\bar p(r_*^2/z)=r_*^2$ identically. Let $k=\ord_0p$. The coefficient of $z^{d-k}$ on the left is $c_d\bar c_kr_*^{2k}\ne0$, which forces $d=k$.
 
-(b) The set $\Omega$ is open, connected and contains $0$, and the iterates are bounded on it. So $\Omega\subset A_0$, and $R_\infty(\Omega)\le R_\infty(A_0)$ by Schwarz's lemma for $\Psi_{A_0}\circ\psi_\Omega$. Let $\Psi\colon A_0\to\DD$ be the conformal map and $\psi:=\Psi^{-1}$. Then $\Psi\circ p\circ\psi$ maps $\DD$ into $\DD$ and equals $\Psi'(0)c_k\psi'(0)^kw^k+\cdots$. So by Schwarz's lemma $|c_k|R_\infty(A_0)^{k-1}\le1$.
+(b) The set $\Omega$ is open, connected and contains $0$, and the iterates are bounded on it. So $\Omega\subset A_0$, and $R_\infty(\Omega)\le R_\infty(A_0)$ by Schwarz's lemma for $\Psi_{A_0}\circ\psi_\Omega$. Let $\Psi\colon A_0\to\DD$ be the conformal map and $\psi:=\Psi^{-1}$. Then $\Psi\,\circ\,p\,\circ\,\psi$ maps $\DD$ into $\DD$ and equals $\Psi'(0)c_k\psi'(0)^kw^k+\cdots$. So by Schwarz's lemma $|c_k|R_\infty(A_0)^{k-1}\le1$.
 \end{proof}
 
 \begin{proposition}[the defect of $p$]\label{p4:prop:4.11}
@@ -3106,7 +3131,7 @@ Table~\ref{p6:tab:exponents} lists where each exponent comes from.
 \centering
 \caption{Exponent bookkeeping.}\label{p6:tab:exponents}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{5.4cm}p{4.6cm}p{3.6cm}}
+\begin{tabular}{L{5.4cm}L{4.6cm}L{3.6cm}}
 \hline
 quantity & value & scale\\
 \hline
@@ -3225,6 +3250,7 @@ Finally $\Phi(n,n,\rho)=(n+1)\rho^2-1$.
 \end{proof}
 
 With $a=n+1$ in place of $a(\rho)$, that is over a general $p$ or without growth information, the corresponding proportion is $2-\lamp-\rho$.
+Over $z^d$ the values of a triangular root tower are algebraically independent in the wider range of Theorem~\ref{cmp:thm:main} (Remark~\ref{cmp:rem:towers}).
 
 \subsection{Forward towers}\label{p6:sec:6.4}
 
@@ -3262,6 +3288,292 @@ The size factor is paid $r$ times.
 The unit exponent $\upsp$ is the only place where (ND$_0$) matters.
 It matters only for $r\ge2$, and only when $\lamp-\rhol<1$.
 \end{itemize}
+\section{Full independence for triangular systems}\label{cmp:sec}
+
+The Main Theorem bounds the transcendence degree of the values from below. Its cost is governed by one exponent for the whole tower, and for full independence it requires $(n+1)\rho^2<1$ for triangular root towers. This section proves full independence for triangular polynomial systems over $z^d$ under a condition that distinguishes the blocks of the system (Theorem~\ref{cmp:thm:main}). A block whose own degree is $1$, placed after the nonlinear blocks, costs nothing. This is what gives the algebraic independence of all derivatives of $G$ (Theorem~\ref{intro:thm:jets}).
+
+The proof is an interpolation determinant. An algebraic relation among the values at $\alpha$ is transported to the point $\alpha^{d^N}$. There its degree in the $i$-th block grows like $d^{N\rho_i}$, and these rates differ from block to block. We measure the transported relation in boxes whose widths follow these rates. The determinant pays the full height of the algebraic space that contains the true evaluation vector and earns one analytic saving. The zero estimate needed for such boxes is proved by the contact induction of Section~\ref{p3:sec:3}, carried out in an embedding adapted to the widths (Theorem~\ref{cmp:thm:zero}).
+
+\subsection{Statement}\label{cmp:sec:statement}
+
+Let $K_0\subset\C$ be a number field and $d\ge2$. Let $s\ge1$ and $r_1,\dots,r_s\ge1$, and put $n=r_1+\dots+r_s$. Write $Y=(Y^{(1)},\dots,Y^{(s)})$, where the block $Y^{(i)}$ is a tuple of $r_i$ variables. For a monomial $Y^\nu$ write $\nu=(\nu^{(1)},\dots,\nu^{(s)})$ accordingly, and let $|\nu^{(i)}|$ be its total degree in the block $Y^{(i)}$.
+
+\begin{definition}[triangular systems]\label{cmp:def:tri}
+A \emph{triangular system over $z^d$} consists of $P=(P^{(1)},\dots,P^{(s)})$ with $P^{(i)}\in K_0[z,Y^{(1)},\dots,Y^{(i)}]^{r_i}$, and of $f=(f^{(1)},\dots,f^{(s)})\in K_0[[z]]^n$ with
+\begin{equation}\label{cmp:eq:sys}
+f(z)=P\bigl(z,f(z^d)\bigr).
+\end{equation}
+The \emph{own degree} $e_i\ge1$ of the $i$-th block is the maximum of $1$ and of the total degrees in $Y^{(i)}$ of the coordinates of $P^{(i)}$. Put
+\[
+\rho_i:=\max_{k\ge i}\log_de_k,\qquad \rho:=\rho_1=\log_d\max_ke_k,\qquad \Sigma:=\sum_{i=1}^sr_i\rho_i .
+\]
+For $x\in\C$ let $P_x\colon\C^n\to\C^n$ be the polynomial map $Y\mapsto P(x,Y)$.
+\end{definition}
+
+Every polynomial transport over $z^d$ in the sense of Section~\ref{p12:sec:A}, with coefficients in $K_0[z]$, is a triangular system with one block. The root towers of Theorem~\ref{intro:thm:towers} are triangular systems with $n$ blocks of size one.
+
+\begin{theorem}\label{cmp:thm:main}
+Let $(P,f)$ be a triangular system over $z^d$ such that $z$ and the $n$ coordinates of $f$ are algebraically independent over $\C$. Assume
+\begin{equation}\label{cmp:eq:cond}
+\rho(\rho+\Sigma)<1.
+\end{equation}
+Then $f$ extends to a holomorphic map on the unit disc. Let $\alpha$ be algebraic with $0<|\alpha|<1$, and assume that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Then the $n$ coordinates of $f(\alpha)$ are algebraically independent over $\Q$.
+\end{theorem}
+
+By triangularity, $\det(\partial P/\partial Y)$ is the product of the determinants $\det(\partial P^{(i)}/\partial Y^{(i)})$. In characteristic $0$ the map $P_x$ is dominant if and only if this product does not vanish identically at $z=x$. For the systems of Section~\ref{p8:sec:8} it is a nonzero constant times a polynomial in $Y$, so $P_x$ is dominant for every $x$.
+
+\begin{remark}[the shape of the condition]\label{cmp:rem:shape}
+For one block, \eqref{cmp:eq:cond} reads $(n+1)\rho^2<1$. A block $k$ with $e_k=1$ contributes $r_k\rho_k$ to $\Sigma$, and $\rho_k=0$ when every later block also has own degree $1$. So for one block of size one with own degree $t$, followed by any number of blocks of own degree $1$, the condition is $2(\log_dt)^2<1$ whatever the number of blocks. The order of the blocks matters only through the maxima $\rho_i$. A block may come early only if the later blocks depend on it.
+\end{remark}
+
+\begin{remark}[root towers]\label{cmp:rem:towers}
+Under the hypotheses of Theorem~\ref{intro:thm:towers} the map $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Indeed its Jacobian determinant is $\prod_ie_i\,b_i(\alpha^{d^l};Y_{<i})\,Y_i^{e_i-1}$, and $b_i(\alpha^{d^l};\cdot)$ is a nonzero polynomial because its value at $f_{<i}(\alpha^{d^{l+1}})$ is nonzero. Since $\rho_i\le\log_dt$ for $t=e_1\cdots e_n$, condition~\eqref{cmp:eq:cond} is implied by $(n+1)(\log_dt)^2<1$. So Theorem~\ref{cmp:thm:main} contains the full independence statement of Theorem~\ref{intro:thm:towers}, in the wider range $\rho(\rho+\Sigma)<1$ and without the condition $f_i(\alpha^{d^{l+1}})\neq0$.
+\end{remark}
+
+The rest of the section proves Theorem~\ref{cmp:thm:main}. Throughout, $(P,f)$ is a triangular system over $z^d$ with $z,f_1,\dots,f_n$ algebraically independent over $\C$. This is condition (Ind) of Definition~\ref{p1:def:T0}. Constants $c_1,c_2,\dots$ depend only on $(P,f)$, and in Section~\ref{cmp:sec:proof} also on $\alpha$, on the relation $Q$ and on a fixed $\varepsilon>0$, never on $N$ or on the widths.
+
+\subsection{Degrees, heights and growth along the orbit}\label{cmp:sec:orbit}
+
+Define polynomial maps $P^{[N]}$ by $P^{[0]}(z,Y)=Y$ and
+\[
+P^{[N+1]}(z,Y)=P\bigl(z,P^{[N]}(z^d,Y)\bigr).
+\]
+
+\begin{lemma}[iterates]\label{cmp:lem:iter}
+\begin{enumerate}
+\item[(a)] The $i$-th block of $P^{[N]}$ depends only on $z,Y^{(1)},\dots,Y^{(i)}$, and $f(z)=P^{[N]}\bigl(z,f(z^{d^N})\bigr)$ in $K_0[[z]]^n$.
+\item[(b)] For $x\in\C$, $P^{[N]}(x,\cdot)=P_x\circ P_{x^d}\circ\dots\circ P_{x^{d^{N-1}}}$.
+\item[(c)] There is $c_1$ such that for $i\le j$ every coordinate of the $j$-th block of $P^{[N]}$ has total degree at most $c_1(N+1)^{s-1}d^{N\rho_i}$ in $Y^{(i)}$. Every coordinate of $P^{[N]}$ has total degree at most $sc_1(N+1)^{s-1}d^{N\rho}$ in $Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (b) follow by induction from the definition and from~\eqref{cmp:eq:sys}. (c) Let $T$ be the $s\times s$ matrix whose entry $T_{ji}$, for $j\ge i$, is the largest total degree in $Y^{(i)}$ of a coordinate of $P^{(j)}$, and $T_{ji}=0$ for $j<i$. So $T_{jj}\le e_j$. Substituting $P^{[N]}(z^d,Y)$ into a monomial of $P^{(j)}$ shows by induction that the $j$-th block of $P^{[N]}$ has total degree at most $(T^N)_{ji}$ in $Y^{(i)}$. The entry $(T^N)_{ji}$ is a sum over sequences $j=k_0\ge k_1\ge\dots\ge k_N=i$ of $\prod_lT_{k_{l-1}k_l}$. There are at most $(N+1)^{s-1}$ such sequences, since each has at most $s-1$ strict descents. In each product at most $s-1$ factors are off the diagonal, and the diagonal factors are at most $\max_{i\le k\le j}e_k\le d^{\rho_i}$. Take $c_1=\max(1,\max T)^{s-1}$. The total degree is at most the sum of the block degrees, and $\rho_i\le\rho$.
+\end{proof}
+
+For a place $v$ of $K_0$ and $r\in(0,1]$ let $|g|_{v,r}$ be $\max_{|z|=r}|g^\tau(z)|$ if $v$ is archimedean and comes from $\tau\colon K_0\to\C$, and the Gauss norm $\sup_m|[z^m]g|_vr^m$ if $v$ is finite.
+
+\begin{lemma}[holomorphy and growth]\label{cmp:lem:growth}
+\begin{enumerate}
+\item[(a)] For every embedding $\tau$ the series $f^\tau$ converges near $0$ and extends to a holomorphic map on the unit disc that satisfies~\eqref{cmp:eq:sys}. There is a finite set $S_f$ of finite places such that $f\in\OO_v[[z]]^n$ for every finite $v\notin S_f$.
+\item[(b)] For every $\varepsilon>0$ there are $s_0\in(0,1)$ and $\Gamma\ge0$ with $\log^+|f_j|_{v,e^{-s}}\le\Gamma s^{-\rho-\varepsilon}$ for all coordinates $f_j$, all $0<s\le s_0$, and every place $v$ that is archimedean or lies in $S_f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix a place $v$, archimedean or finite. Let $A\ge1$ bound the absolute values of the coefficients of $P$, let $m_P$ be the number of monomials of $P$ in $(z,Y)$, let $t_P$ bound the total degree of $P$ in $Y$, and put $K=\max(1,\max_j|f_j(0)|_v)$. Choose $B\ge1$ with $m_PA(k+1)^{t_P}K^{t_P}\le B^{k(1-1/d)}$ for all $k\ge1$. We show $|[z^k]f_j|_v\le KB^k$ by induction on $k$. For $k\ge1$, \eqref{cmp:eq:sys} expresses $[z^k]f_j$ as a sum, over the monomials $cz^aY^\nu$ of the $j$-th coordinate of $P$, of $c$ times the coefficient of $z^{k-a}$ in $\prod f_l(z^d)^{\nu_l}$. That coefficient is a sum of at most $(k+1)^{t_P}$ products of at most $t_P$ coefficients $[z^w]f_l$ with $w\le k/d<k$. By induction it is at most $(k+1)^{t_P}K^{t_P}B^{k/d}$, and the bound follows; at a finite place the factors $m_P$ and $(k+1)^{t_P}$ are not needed. So $f^\tau$ converges near $0$. Let $S_f$ be the set of finite places at which a coefficient of $P$ or of $f(0)$ is not integral. For $v\notin S_f$ one may take $A=K=B=1$, so $f\in\OO_v[[z]]^n$. By Proposition~\ref{p12:prop:A.1} for $p=z^d$, whose basin is the unit disc, $f^\tau$ extends holomorphically to the disc and satisfies~\eqref{cmp:eq:sys} there.
+
+(b) By Lemma~\ref{cmp:lem:iter}(c) there is $h\ge1$ such that $t_h:=\max(2,\text{total degree of }P^{[h]}\text{ in }Y)$ satisfies $t_h\le d^{h(\rho+\varepsilon)}$. By Lemma~\ref{cmp:lem:iter}(a), $f$ is a polynomial transport over $z^{d^h}$ with $\varphi=P^{[h]}$, and $(\omega,\tau_\varphi)=((1,\dots,1),t_h)$ is a weighted degree bound. Put $\rho_g=\log_{d^h}t_h\le\rho+\varepsilon$. At an archimedean place, Proposition~\ref{p12:prop:A.2}(b) with $\Omega$ the unit disc and $G_\Omega=-\log|z|$ gives $\log^+|f^\tau_j(z)|\le\Gamma(-\log|z|)^{-\rho_g}$ near the circle. At $v\in S_f$, Proposition~\ref{p12:prop:A.3}(b) with $c=1$ and $R_v=1$ gives $|[z^m]f_j|_v\le\exp(\Gamma_1(m+1)^\theta)$ with $\theta=\rho_g/(1+\rho_g)$. Hence
+\[
+\log|f_j|_{v,e^{-s}}\le\sup_{m\ge0}\bigl(\Gamma_1(m+1)^\theta-ms\bigr)\le s+\sup_{y>0}(\Gamma_1y^\theta-sy)=s+c\,s^{-\theta/(1-\theta)},
+\]
+and $\theta/(1-\theta)=\rho_g$. For $s\le1$, $s^{-\rho_g}\le s^{-\rho-\varepsilon}$.
+\end{proof}
+
+For a number field $k$ and a place $v$ of $k$ let $n_v=[k_v:\Q_v]$, with $|\cdot|_v$ extending the usual absolute value of $\Q_v$. For $R\in k[Y]$ let $\nrm R_v$ be the sum of the absolute values of its coefficients if $v$ is archimedean and their maximum if $v$ is finite, and put
+\[
+h_1(R)=\frac1{[k:\Q]}\sum_vn_v\log\nrm R_v,\qquad h_1^+(\Psi)=\frac1{[k:\Q]}\sum_vn_v\log\max\bigl(1,\max_l\nrm{\Psi_l}_v\bigr)
+\]
+for a tuple $\Psi=(\Psi_l)$ of polynomials. These do not depend on $k$. Since $\nrm{\cdot}_v$ is submultiplicative, $\nrm{R\circ\Psi}_v\le\nrm R_v\max(1,\max_l\nrm{\Psi_l}_v)^{\deg R}$, and so
+\begin{equation}\label{cmp:eq:hcomp}
+h_1(R\circ\Psi)\le h_1(R)+\deg(R)\,h_1^+(\Psi).
+\end{equation}
+
+\begin{lemma}[transport of a relation]\label{cmp:lem:transport}
+Let $\alpha$ be algebraic with $0<|\alpha|<1$ such that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Let $Q\in\Qbar[Y]$ be nonzero with $Q(f(\alpha))=0$, and let $k_0$ be the field generated over $K_0$ by $\alpha$ and the coefficients of $Q$. For $N\ge0$ put $x_N=\alpha^{d^N}$ and $Q_N(Y)=Q\bigl(P^{[N]}(\alpha,Y)\bigr)\in k_0[Y]$. Then $Q_N\neq0$, $Q_N(f(x_N))=0$, and
+\[
+\deg_{Y^{(i)}}Q_N\le c_2(N+1)^{s-1}d^{N\rho_i}\quad(1\le i\le s),\qquad h_1(Q_N)\le c_3(N+1)^{s-1}d^{N(1+\rho)}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{cmp:lem:iter}(a) and Lemma~\ref{cmp:lem:growth}(a), $f(z)=P^{[N]}(z,f(z^{d^N}))$ holds on the unit disc, so $Q_N(f(x_N))=Q(f(\alpha))=0$. By Lemma~\ref{cmp:lem:iter}(b), $P^{[N]}(\alpha,\cdot)$ is a composition of dominant maps. So it is dominant, and $Q_N\neq0$. The degree bound follows from Lemma~\ref{cmp:lem:iter}(c) with $c_2=c_1\deg Q$. For the height, $Q_{N+1}=Q_N\circ P_{x_N}$ by Lemma~\ref{cmp:lem:iter}(b). Write $\nrm P_v$ for the norm of the coefficient vector of $P$ in $(z,Y)$. Then $\nrm{(P_x)_l}_v\le\nrm P_v\max(1,|x|_v)^{\deg_zP}$, so $h_1^+(P_x)\le h_1^+(P)+\deg_z(P)\,h(x)$, and $h(x_l)=d^lh(\alpha)$. The total degree of $Q_l$ is at most $sc_1\deg(Q)(l+1)^{s-1}d^{l\rho}$. By~\eqref{cmp:eq:hcomp},
+\[
+\begin{aligned}
+h_1(Q_N)&\le h_1(Q)+\sum_{l<N}sc_1\deg(Q)(l+1)^{s-1}d^{l\rho}\bigl(h_1^+(P)+\deg_z(P)\,d^lh(\alpha)\bigr)\\
+&\le c_3(N+1)^{s-1}d^{N(1+\rho)}.
+\end{aligned}\qedhere
+\]
+\end{proof}
+
+\subsection{A zero estimate in boxes}\label{cmp:sec:zero}
+
+A \emph{width vector} is $h=(h_0,h_1,\dots,h_s)\in\Z^{s+1}$ with $h_0\ge h_1\ge\dots\ge h_s\ge0$. Let $\mathfrak P(h)\subset\C[z,Y]$ be the span of the monomials $z^kY^\nu$ with $k\le h_0$ and $|\nu^{(i)}|\le h_i$ for all $i$, and $\mathfrak P_{K_0}(h)$ its part over $K_0$. Put $r_0=1$ and
+\[
+B(h)=\prod_{i=0}^s\max(1,h_i)^{r_i}.
+\]
+For real $u\ge0$ the vector $\lfloor uh\rfloor=(\lfloor uh_i\rfloor)_i$ is again a width vector. We have $\mathfrak P(h)\mathfrak P(h')\subset\mathfrak P(h+h')$. The point of the next theorem is that the constant does not depend on the ratios of the widths.
+
+\begin{theorem}[zero estimate in boxes]\label{cmp:thm:zero}
+There is $C_B\ge1$ such that $\ord_0H(z,f(z))\le C_B\,B(h)$ for every width vector $h$ and every nonzero $H\in\mathfrak P(h)$.
+\end{theorem}
+
+Replacing each $h_i$ by $\max(1,h_i)$ keeps a width vector, enlarges $\mathfrak P(h)$ and does not change $B(h)$. So we may assume $h_s\ge1$. By the reduction to $\Qbar$ in Section~\ref{p3:sec:3.2} we may assume that $H$ has algebraic coefficients.
+
+\emph{The embedding.} Let $h$ be a width vector with $h_s\ge1$, let $\mathfrak M(h)$ be the set of nonconstant monomials of $\mathfrak P(h)$, and let $\iota_h\colon\mathbb A^{n+1}\to\mathbb A^{\mathfrak M(h)}$ be the map with these coordinates. They include $z$ and all coordinates of $Y$, so $\iota_h$ is a closed embedding. Put $W_h=\iota_h(\mathbb A^{n+1})$. Splitting exponents shows that for every integer $E\ge1$ the polynomials of degree at most $E$ on $\mathbb A^{\mathfrak M(h)}$ restrict on $W_h$ exactly to $\mathfrak P(Eh)$. For an irreducible closed $Z\subset\mathbb A^{n+1}$ let $D_h(Z)$ be the degree of $\iota_h(Z)$, and let $\mathcal H_{h,Z}(E)$ be the dimension of the space of restrictions of $\mathfrak P(Eh)$ to $Z$. This is the affine Hilbert function of $\iota_h(Z)$. The $h$-degree of a polynomial $H$ is the least $E$ with $H\in\mathfrak P(Eh)$. For $Z=\mathbb A^{n+1}$,
+\begin{equation}\label{cmp:eq:hilbA}
+\begin{gathered}
+\mathcal H_{h,\mathbb A^{n+1}}(E)=(Eh_0+1)\prod_{i=1}^s\binom{Eh_i+r_i}{r_i}\ge c_5E^{n+1}B(h),\\
+D_h(\mathbb A^{n+1})=\frac{(n+1)!\,B(h)}{\prod_ir_i!}\le(n+1)!\,B(h),
+\end{gathered}
+\end{equation}
+with $c_5=1/\prod_ir_i!$. The degree is read off from the leading coefficient in $E$.
+
+\emph{Section~\ref{p3:sec:3} in the embedding.} Let $\Gamma=(z,f(z))$ and $\Gamma_h=\iota_h(\Gamma)$. For a point $\beta$ with coordinates in the valuation ring $\OO$ of the Puiseux field, the differences of monomials at $\iota_h(\beta)$ and $\Gamma_h$ lie in the ideal generated by the differences of the coordinates. So the closeness of $\iota_h(\beta)$ to $\Gamma_h$ equals $\zclos(\beta)$, and the closeness $c(Z)$ of a closed set does not depend on $h$. We apply Sections~\ref{p3:sec:3.2}--\ref{p3:sec:3.4} to subvarieties of $W_h\subset\mathbb A^{\mathfrak M(h)}$, with $\Gamma_h$ in place of $\Gamma$ and a matrix $\lambda\in GL_{\mathfrak M(h)}(\C)$ with algebraically independent entries. The germ enters those proofs only through three facts. No proper closed subset of $W_h$ contains $\Gamma_h$, by (Ind). The functions $\lambda_1(\Gamma_h),\dots,\lambda_{n+1}(\Gamma_h)$ are algebraically independent over $\C$, because $\lambda_{\le n+1}\colon W_h\to\mathbb A^{n+1}$ is finite and surjective by (F1). And $\Gamma_h'(0)\neq0$, since $z$ is a coordinate, which gives~\eqref{p3:eq:3.1}. So for every irreducible closed $Z\subsetneq\mathbb A^{n+1}$ the contact $I_h(Z):=I(\iota_h(Z))$ and the fiber $\zFib_h(Z)$ are defined, and Lemmas~\ref{p3:lem:3.2},~\ref{p3:lem:3.3} and~\ref{p3:lem:K} hold for $\iota_h(Z)$, with $\deg$ replaced by $D_h$ and $\deg H$ by the $h$-degree. Lemma~\ref{p3:lem:K} holds also for $X=W_h$, with (K2) replaced by
+\begin{equation}\label{cmp:eq:cutW}
+\textstyle\sum_i\mu_iI_h(Z_i)\ge\ord H(\Gamma).
+\end{equation}
+Indeed the fiber of $W_h$ over $\lambda_{\le n+1}(\Gamma_h)$ consists of $D_h(\mathbb A^{n+1})$ points of $\OO^{\mathfrak M(h)}$, one of which is $\Gamma_h$, so $\ord N_H(\lambda_{\le n+1}(\Gamma_h))\ge\ord H(\Gamma)$. The rest of the proof of Lemma~\ref{p3:lem:K} is unchanged. Lemma~\ref{p3:lem:3.4} holds with the root $W_h$: the components of codimension $c$ of a set cut out in $\mathbb A^{n+1}$ by polynomials of $h$-degree at most $E$ have $D_h$-degrees of sum at most $D_h(\mathbb A^{n+1})E^c$. By (F3), $\mathcal H_{h,Z}(E)\le D_h(Z)\binom{E+q}{q}$ for $q=\dim Z$. A point $\{b\}$ has $I_h(\{b\})\le1$. If $z$ is constant on $Z$, then $c(Z)\le1$, and Lemma~\ref{p3:lem:3.2}(a) gives $I_h(Z)\le D_h(Z)$.
+
+\emph{The transport.} Let $\Phi\colon\mathbb A^{n+1}\to\mathbb A^{n+1}$ be $\Phi(z,Y)=(z,P(z,Y))$.
+
+\begin{lemma}\label{cmp:lem:Phi}
+The map $\Phi$ is dominant. There is a nonzero $B_0\in K_0[z,Y]$ such that $\Phi^{-1}(D(B_0))\to D(B_0)$ is finite, where $D(B_0)$ is the complement of the zero set of $B_0$. The product $\prod_{\zeta^d=1}B_0(\zeta z,P(\zeta z,Y))$ is $G_0(z^d,Y)$ for a nonzero $G_0\in K_0[u,Y]$, and $e_0:=\ord G_0(\Gamma)$ is finite.
+\end{lemma}
+
+\begin{proof}
+The coordinates of $\Gamma_1=(z,f(z^d))$ are algebraically independent over $\C$. Indeed, if $R(z,f(z^d))=0$ with $R\neq0$, then $\prod_{\zeta^d=1}R(\zeta z,Y)$ is a nonzero polynomial $\widetilde R(z^d,Y)$ that vanishes at $(z^d,f(z^d))$, so $\widetilde R(z,f(z))=0$, against (Ind). By~\eqref{cmp:eq:sys}, $\Phi(\Gamma_1)=\Gamma$. If $H\circ\Phi=0$, then $H(\Gamma)=0$ and $H=0$. So $\Phi^*$ is injective and $\Phi$ is dominant. Then $K_0(z,Y)$ is a finite extension of $\Phi^*K_0(z,Y)$. Each of $z,Y_1,\dots,Y_n$ satisfies a monic equation with coefficients in $\Phi^*K_0[z,Y][1/\Phi^*B_0]$ for a suitable nonzero $B_0$. So $K_0[z,Y][1/\Phi^*B_0]$ is finite over $\Phi^*K_0[z,Y][1/\Phi^*B_0]$, which is the first assertion. The product is invariant under $z\mapsto\zeta z$ and under $\Gal(\Qbar/K_0)$, so it is a polynomial in $z^d$ and $Y$ over $K_0$. It is nonzero because $\Phi^*B_0\neq0$. Finally $e_0<\infty$ by (Ind).
+\end{proof}
+
+The map $\Phi$ need not be finite. For the jets $(G,\delta G)$ of Section~\ref{p8:sec:8.1}, $\Phi(z,Y_0,Y_1)=(z,z+Y_0^t,z+dtY_0^{t-1}Y_1)$ has the line $\{(z,0,Y_1)\}$ as a fiber. The proof below uses only the finiteness over $D(B_0)$ and closures of images.
+
+\begin{proposition}\label{cmp:prop:contact}
+For $0\le q\le n$ there is $C_q\ge1$ with the following property. Let $h$ be a width vector with $h_s\ge1$, and $Z\subset\mathbb A^{n+1}$ irreducible and closed of dimension $q$. Put $N=D_h(Z)$ and $R=\max(1,N/B(h))$. Then
+\[
+I_h(Z)\le C_qNR^{q/(n+1-q)}.
+\]
+\end{proposition}
+
+\begin{proof}
+For points and for sets on which $z$ is constant the bound holds with $C_q=1$. Let $1\le q\le n$, let $Z$ be such that $z$ is not constant on $Z$, and assume the statement in dimension $q-1$. Let $c_P\ge1$ bound the total degrees in $(z,Y)$ of the coordinates of $P$, and put $T=1+sc_P$. Put $C_*=n\,(n+1)\,(n+1)!\,4^{n+1}\prod_ir_i!$. Let $A_0=1$, $m_i=\lceil C_*A_i^n\rceil+1$, $A_{i+1}=A_iT^{m_i}$, and $A=A_n$. These depend only on $(P,f)$.
+
+Lemma~\ref{p3:lem:K} concerns varieties and polynomials over $\Qbar$. We therefore prove the statement for $Z$ defined over $\Qbar$. This suffices for Theorem~\ref{cmp:thm:zero}, since the components of $\{H=0\}$ for $H$ with algebraic coefficients, and the components produced by Lemma~\ref{p3:lem:K}, are defined over $\Qbar$. For such $Z$ and every width vector $h''$, the spaces $\{H\in\mathfrak P(h''):H|_Z=0\}$ and $\{H\in\mathfrak P(h''):\ord H(\Gamma)\ge c\}$ are defined by linear equations over $\Qbar$, since $f$ has coefficients in $K_0$. So it suffices to prove the implication~\eqref{cmp:eq:gap} below for $H$ with algebraic coefficients, and the sets $V_u$ below and their components are defined over $\Qbar$.
+
+\emph{Step 1 (the least scale).} The space $\mathfrak P(\lfloor uh\rfloor)$ is a right continuous step function of $u$, and it contains a nonzero polynomial vanishing on $Z$ for large $u$. Let $\mathsf t>0$ be the least $u$ for which it does, and put $a=\lceil\mathsf t\rceil$. If $a\ge2$, no nonzero element of $\mathfrak P((a-1)h)$ vanishes on $Z$. By~\eqref{cmp:eq:hilbA} and (F3),
+\[
+c_5(a-1)^{n+1}B(h)\le\mathcal H_{h,Z}(a-1)\le N\binom{a-1+q}{q}\le Na^q .
+\]
+So in all cases $a\le c_8R^{1/(n+1-q)}$ with $c_8=(2^{n+1}/c_5)^{1/(n+1-q)}$.
+
+\emph{Step 2 (gap).} Suppose that $I_h(Z)>C_qNR^{q/(n+1-q)}$, where $C_q\ge\max(4d,e_0)+1$ will be fixed below. Put $\delta=\max_{\beta\in\zFib_h(Z)}\zclos(\beta)$. By Lemma~\ref{p3:lem:3.2}(a), $\delta\ge I_h(Z)/N>\max(4d,e_0)$. By Lemma~\ref{p3:lem:3.2}(b) every polynomial vanishing on $Z$ has order at least $\delta$ along $\Gamma$. We claim:
+\begin{equation}\label{cmp:eq:gap}
+H\in\mathfrak P(\lfloor A\mathsf th\rfloor),\quad\ord H(\Gamma)\ge\delta/(2d)\quad\Longrightarrow\quad H|_Z=0 .
+\end{equation}
+Suppose not. The $h$-degree of $H$ is at most $Aa$. Lemma~\ref{p3:lem:K} gives components $Z_i$ of $Z\cap\{H=0\}$ and multiplicities $\mu_i$ with $\sum_i\mu_iD_h(Z_i)\le NAa$. Since $\zclos(\beta)\le\delta\le2d\ord H(\Gamma)$ for $\beta\in\zFib_h(Z)$, (K2) and Lemma~\ref{p3:lem:3.2}(a) give $\sum_i\mu_iI_h(Z_i)\ge I_h(Z)/(2d)$. Put $\kappa=(q-1)/(n+2-q)$. The function $x\mapsto x\max(1,x/B(h))^\kappa$ is superadditive. By the induction hypothesis, $N/B(h)\le R$ and Step~1,
+\[
+\sum_i\mu_iI_h(Z_i)\le C_{q-1}NAa\,(AaR)^\kappa\le C_{q-1}(Ac_8)^{1+\kappa}NR^{\frac{1+\kappa}{n+1-q}+\kappa}=C_{q-1}(Ac_8)^{1+\kappa}NR^{\frac q{n+1-q}},
+\]
+where the last equality is $(n+1)+(q-1)(n+1-q)=q(n+2-q)$. This contradicts the assumption if $C_q>2dC_{q-1}(Ac_8)^{1+\kappa}$, which we now impose.
+
+\emph{Step 3 (eligible components).} For $\mathsf t\le u\le A\mathsf t$ let $V_u\subset\mathbb A^{n+1}$ be the common zero set of the polynomials of $\mathfrak P(\lfloor uh\rfloor)$ that vanish on $Z$. Call an irreducible component $C$ of $V_u$ \emph{eligible} if $c(C)\ge\delta$.
+\begin{enumerate}
+\item[(i)] Some eligible component contains $Z$, since $\zFib_h(Z)\subset Z$ gives $c(Z)\ge\delta$.
+\item[(ii)] An eligible $C$ is a proper subset, and $z$ is not constant on it, since $\delta>1$. So $1\le\dim C\le n$.
+\item[(iii)] No nonzero element of $\mathfrak P(\lfloor u'h\rfloor)$ with $u'<\mathsf t$ vanishes on an eligible $C$. Such an element would have order at least $c(C)\ge\delta$, so it would vanish on $Z$ by~\eqref{cmp:eq:gap}, against the choice of $\mathsf t$.
+\item[(iv)] There are at most $C_*\lceil u/\mathsf t\rceil^n$ eligible components. To see this, put $h'=(\lceil\mathsf th_i\rceil)_i$, a width vector with $h'_s\ge1$. By (iii) with $u'=\mathsf t/2$, the space $\mathfrak P(\lfloor\mathsf th/2\rfloor)\subset\mathfrak P(h')$ restricts injectively to $C$. Since $\lfloor y/2\rfloor+1\ge\max(1,y)/2\ge\lceil y\rceil/4$ for $y\ge0$,
+\[
+(n+1)D_{h'}(C)\ge\mathcal H_{h',C}(1)\ge\prod_{i=0}^s\binom{\lfloor\mathsf th_i/2\rfloor+r_i}{r_i}\ge\frac{B(h')}{4^{n+1}\prod_ir_i!}.
+\]
+Moreover $\lfloor uh_i\rfloor\le\lceil u/\mathsf t\rceil\lceil\mathsf th_i\rceil$, so $V_u$ is cut out by polynomials of $h'$-degree at most $\lceil u/\mathsf t\rceil$. By Lemma~\ref{p3:lem:3.4} in the embedding $\iota_{h'}$ and~\eqref{cmp:eq:hilbA}, the components of codimension $c$ have $D_{h'}$-degrees of sum at most $(n+1)!\,B(h')\lceil u/\mathsf t\rceil^c$. Summing over $1\le c\le n$ gives the bound.
+\item[(v)] Let $s_u$ be the largest dimension of an eligible component of $V_u$, and $\mathcal L_u$ the list of eligible components of dimension $s_u$. If $u\le u'$, then $s_{u'}\le s_u$, and $\mathcal L_{u'}\subset\mathcal L_u$ when $s_{u'}=s_u$. Indeed $V_{u'}\subset V_u$, and an eligible component of $V_{u'}$ lies in a component of $V_u$ of at least the same closeness.
+\end{enumerate}
+
+\emph{Step 4 (transport of equations).} Let $H\in\mathfrak P(\lfloor uh\rfloor)$ vanish on $Z$, and write
+\begin{equation}\label{cmp:eq:split}
+H\bigl(z,P(z,Y)\bigr)=\sum_{l=0}^{d-1}z^lH_l(z^d,Y).
+\end{equation}
+Then $H_l\in\mathfrak P(\lfloor Tuh\rfloor)$, and if $Tu\le A\mathsf t$, every $H_l$ vanishes on $Z$. Indeed a monomial $z^kY^\nu$ of $H$ becomes a polynomial of degree at most $k+c_P\sum_i|\nu^{(i)}|\le T\lfloor uh_0\rfloor$ in $z$. Its total degree in $Y^{(j)}$ is at most $c_P\sum_{i\ge j}|\nu^{(i)}|\le sc_P\lfloor uh_j\rfloor$, because only the blocks $P^{(i)}$ with $i\ge j$ contain $Y^{(j)}$ and $h_i\le h_j$ for $i\ge j$. This is where triangularity and the order of the widths are used. Substituting $Y=f(z^d)$ in~\eqref{cmp:eq:split} gives $H(\Gamma)=\sum_lz^l(H_l(\Gamma))(z^d)$. The orders of the terms are distinct modulo $d$, so $l+d\ord H_l(\Gamma)\ge\ord H(\Gamma)\ge\delta$. Hence $\ord H_l(\Gamma)\ge(\delta-d+1)/d\ge\delta/(2d)$, and~\eqref{cmp:eq:gap} applies.
+
+\emph{Step 5 (stabilization).} For $0\le i\le n-1$ consider the scales $u=\mathsf tA_iT^l$, $0\le l\le m_i$. They lie in $[\mathsf t,A\mathsf t]$. Since $1\le s_u\le n$ is nonincreasing, it is constant on one of these $n$ blocks. On that block the lists $\mathcal L_u$ are nested and decreasing, and the first has at most $C_*A_i^n<m_i$ members by (iv). So two consecutive lists coincide: there is $u$ with $Tu\le A\mathsf t$, $s_u=s_{Tu}=:s'$ and $\mathcal L_u=\mathcal L_{Tu}=:\mathcal L$.
+
+\emph{Step 6 (contradiction).} Let $C\in\mathcal L$ have the largest closeness. It is finite by Section~\ref{p3:sec:3.2}. Since $c(C)\ge\delta>e_0$, the polynomial $G_0$ of Lemma~\ref{cmp:lem:Phi} does not vanish on $C$. Let $\widetilde C=\{(z,Y):(z^d,Y)\in C\}$. It is defined over $\Qbar$, like its components and their images under $\Phi$, since $\Phi$ is defined over $K_0$. It is finite over $C$, since it is cut out in $C\times\mathbb A^1$ by the monic equation $z^d=u$. By Krull's theorem every component $\widetilde C'$ of $\widetilde C$ has dimension $s'$ and maps onto $C$. So $G_0(z^d,Y)$, and with it its factor $B_0\circ\Phi$, does not vanish on $\widetilde C'$. Hence $\widetilde C'\cap\Phi^{-1}(D(B_0))$ is a nonempty open subset of $\widetilde C'$ of dimension $s'$. Its image is closed in $D(B_0)$ of dimension $s'$, since $\Phi$ is finite over $D(B_0)$. So the closure $Z'$ of $\Phi(\widetilde C')$ is irreducible of dimension $s'$.
+
+We have $Z'\subset V_u$. Indeed, let $H\in\mathfrak P(\lfloor uh\rfloor)$ vanish on $Z$. By Step~4 the $H_l$ of~\eqref{cmp:eq:split} belong to $\mathfrak P(\lfloor Tuh\rfloor)$ and vanish on $Z$, hence on $V_{Tu}\supset C$. So $H\circ\Phi$ vanishes on $\widetilde C$, and $H$ vanishes on $Z'$.
+
+Let $(v(z),Y(z))$ be a point of $C$ with coordinates in $\OO$ and closeness $l>c(C)-1/4$. Write $v(z^d)=z^d(1+w)$. Then $\ord w\ge dl-d$, and $x=z(1+w)^{1/d}$, defined by the binomial series, satisfies $\ord(x-z)\ge dl-d+1$. The point $\beta=(x,Y(z^d))$ lies on $\widetilde C$, hence on some component $\widetilde C'$. We have $\Phi(\beta)=(x,P(x,Y(z^d)))$ and $\Gamma=(z,P(z,f(z^d)))$, and $\ord(Y(z^d)-f(z^d))\ge dl$. So $\zclos(\Phi(\beta))\ge dl-d+1>c(C)$, because $c(C)>4d$. The set $Z'$ lies in a component $\widehat C$ of $V_u$ with $c(\widehat C)\ge c(Z')>c(C)\ge\delta$. So $\widehat C$ is eligible and $\dim\widehat C\le s'=\dim Z'$. Hence $\widehat C=Z'\in\mathcal L_u=\mathcal L$, against the choice of $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{cmp:thm:zero}}]
+Let $h_s\ge1$ and let $H\in\mathfrak P(h)$ be nonzero and nonconstant. Its $h$-degree is $1$. Lemma~\ref{p3:lem:K} for $X=W_h$, with~\eqref{cmp:eq:cutW} and~\eqref{cmp:eq:hilbA}, gives components $Z_i$ of $\{H=0\}$ and $\mu_i\ge1$ with $\sum_i\mu_iD_h(Z_i)\le(n+1)!\,B(h)$ and $\ord H(\Gamma)\le\sum_i\mu_iI_h(Z_i)$. Each $Z_i$ has dimension $n$ and $D_h(Z_i)/B(h)\le(n+1)!$. By Proposition~\ref{cmp:prop:contact}, $\ord H(\Gamma)\le C_n((n+1)!)^n\sum_i\mu_iD_h(Z_i)\le C_n((n+1)!)^{n+1}B(h)$.
+\end{proof}
+
+\subsection{Taylor spanning in boxes}\label{cmp:sec:span}
+
+\begin{proposition}\label{cmp:prop:span}
+There is $c_6\in(0,1]$ such that for every width vector $h$ and every integer $m$ with $1\le m\le1+c_6B(h)$ the map $\mathfrak P_{K_0}(h)\to K_0[[z]]/(z^m)$, $H\mapsto H(z,f(z))\bmod z^m$, is surjective.
+\end{proposition}
+
+\begin{proof}
+It suffices to construct, for every integer $0\le v_0\le c_6B(h)$, an element of $\mathfrak P_{K_0}(h)$ whose order along $\Gamma$ is exactly $v_0$. These elements give a triangular basis of $K_0[[z]]/(z^m)$. Put $C=C_B$, $C'=2C\prod_ir_i!$ and $\eta=1/(2C\prod_ir_i!)$. If $h_0<2C'$, then $B(h)\le(2C')^{n+1}$, and for $c_6<(2C')^{-n-1}$ only $v_0=0$ occurs, with $H=1$.
+
+Let $h_0\ge2C'$ and start with $v=v_0$. While $v\ge C'$, choose $z_j\in[1/h_0,1]$ with $\prod_{i=0}^s\max(1,z_jh_i)^{r_i}=v/C$. This is possible since the left side is $1$ at $z_j=1/h_0$ and $B(h)\ge v/C$ at $z_j=1$. Put $h^{(j)}=\lfloor z_jh\rfloor$. Since $\binom{\lfloor y\rfloor+r}{r}\ge\max(1,y)^r/r!$ for $y\ge0$ and $\lfloor z_jh_0\rfloor\ge1$, we have $\dim\mathfrak P_{K_0}(h^{(j)})\ge v/(C\prod_ir_i!)$. Linear algebra gives a nonzero $H_j\in\mathfrak P_{K_0}(h^{(j)})$ with $\ord H_j(\Gamma)\ge v/(C\prod_ir_i!)-1\ge\eta v$. By Theorem~\ref{cmp:thm:zero}, $\ord H_j(\Gamma)\le C\,B(h^{(j)})\le v$. Replace $v$ by $v-\ord H_j(\Gamma)\le(1-\eta)v$. When $v<C'$, multiply by $z^v$. The product $H=z^v\prod_jH_j$ has order exactly $v_0$.
+
+Since $z_j\le1$, $\prod_i\max(1,z_jh_i)^{r_i}\ge z_j^{n+1}B(h)$, and the $j$-th residual is at most $(1-\eta)^jc_6B(h)$. So
+\[
+\sum_jz_j\le\sum_{j\ge0}\Bigl(\frac{(1-\eta)^jc_6}{C}\Bigr)^{1/(n+1)}=\frac{(c_6/C)^{1/(n+1)}}{1-(1-\eta)^{1/(n+1)}}\le\frac12
+\]
+for $c_6$ small enough. Then $\prod_jH_j\in\mathfrak P(\lfloor h/2\rfloor)$ and $v<C'\le h_0/2$, so $H\in\mathfrak P_{K_0}(h)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{cmp:thm:main}}\label{cmp:sec:proof}
+
+Let $k$ be a number field and $S\subset k^D$ a subspace of dimension $e\ge1$ with basis $w_1,\dots,w_e$. The coordinates of $w_1\wedge\dots\wedge w_e$ in the standard basis of $\bigwedge^ek^D$ are the $e\times e$ minors of the matrix with rows $w_i$. Put
+\[
+h(S)=\frac1{[k:\Q]}\sum_vn_v\log\nrm{w_1\wedge\dots\wedge w_e}_v,
+\]
+with the Euclidean norm at archimedean places and the maximum norm at finite places. By the product formula $h(S)$ does not depend on the basis, and it does not depend on $k$. By Hadamard's inequality and its ultrametric form, $h(S)\le[k:\Q]^{-1}\sum_vn_v\sum_i\log\nrm{w_i}_v$ with the same norms. The annihilator $S^\perp$ of $S$ in the dual space, with the dual basis, satisfies $h(S^\perp)=h(S)$. Indeed, after a permutation of the coordinates $S$ is the row space of a matrix $(I_e\mid A)$, and then $S^\perp$ is the row space of $(-A^{\mathsf T}\mid I_{D-e})$. Every maximal minor of either matrix is, up to sign, a minor of $A$, and the minor of the first matrix on a set of columns equals, up to sign, the minor of the second on the complementary set. So the Pl\"ucker vectors of $S$ and $S^\perp$ for these bases have the same norms at every place.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{cmp:thm:main}}]
+Holomorphy is Lemma~\ref{cmp:lem:growth}(a). Suppose that $Q\in\Qbar[Y]$ is nonzero and $Q(f(\alpha))=0$. Let $k_0\subset\C$ and $Q_N$ be as in Lemma~\ref{cmp:lem:transport}, let $v_0$ be the place of $k_0$ given by the inclusion, and write $\delta_0'=[k_0:\Q]$. Fix $\varepsilon>0$ such that
+\[
+g(g+S)<1,\qquad\text{where }g_i=\rho_i+\varepsilon,\quad g=g_1,\quad S=\sum_ir_ig_i .
+\]
+This is possible by~\eqref{cmp:eq:cond}. Let $s_0$, $\Gamma$ and $S_f$ be as in Lemma~\ref{cmp:lem:growth}(b) for this $\varepsilon$, so that the growth exponent there is $g$.
+
+\emph{Parameters.} Let $N$ be large, $L=d^N$, $x=\alpha^L$, $b_i=\lceil L^{g_i}\rceil$ for $1\le i\le s$, and $M=4b_1$. Since the $g_i$ do not increase, $(2b_1,b_1,\dots,b_s)$ is a width vector. Let $\mathfrak B$ be the set of exponents $\nu$ with $|\nu^{(i)}|\le b_i$ for all $i$, so that $N_Y:=|\mathfrak B|=\prod_i\binom{b_i+r_i}{r_i}$. The columns below are indexed by the monomials $z^kY^\nu$ with $0\le k\le M$ and $\nu\in\mathfrak B$, which span $\mathfrak P_M:=\mathfrak P(M,b_1,\dots,b_s)$. Put $c_7=c_6/2^{n+1}$ and $m=\lfloor c_7MN_Y\rfloor$. Then $m\le c_6B(2b_1,b_1,\dots,b_s)$, so Proposition~\ref{cmp:prop:span} applies to $(2b_1,b_1,\dots,b_s)$ and $m$.
+
+\emph{The relation.} Let $u_i=\deg_{Y^{(i)}}Q_N$. By Lemma~\ref{cmp:lem:transport}, $u_i/b_i\le c_2(N+1)^{s-1}L^{-\varepsilon}\to0$. Let $\Pi$ be the space of polynomials over $k_0$ with exponents in $\mathfrak B$, and $\Pi'\subset\Pi$ the space of the products $Q_N\,Y^\beta$ with $|\beta^{(i)}|\le b_i-u_i$. Multiplication by $Q_N$ is injective, so $\dim\Pi'=N_Y':=\prod_i\binom{b_i-u_i+r_i}{r_i}$. Let $J\subset\Pi^*$ be the annihilator of $\Pi'$ and $e=\dim J=N_Y-N_Y'$. Since $\binom{b-u+r}{r}\ge(1-u/b)^r\binom{b+r}{r}$, we have $e/N_Y\le1-\prod_i(1-u_i/b_i)^{r_i}\to0$. And $e\ge1$, since $Q_N$ is not constant.
+
+\emph{The rows.} We identify linear forms on $\mathfrak P_M\otimes\C$ with row vectors through the monomial basis. Put
+\[
+T_\mu(H)=[z^\mu]H(z,f(z))\ \ (\mu\ge0),\qquad E_\lambda(H)=\lambda(H(x,Y))\ \ (\lambda\in J),
+\]
+and $E_*(H)=H(x,f(x))$. The entries of $T_\mu$ lie in $K_0$, and $E_\lambda(z^kY^\nu)=x^k\lambda(Y^\nu)$ lies in $k_0$. Since each $z^kf^\nu$ is holomorphic on the disc, $E_*=\sum_{\mu\ge0}x^\mu T_\mu$ entrywise. The linear form $H_1\mapsto H_1(f(x))$ on $\Pi\otimes\C$ vanishes on $\Pi'$, because $Q_N(f(x))=0$. So it lies in $J\otimes\C$, and $E_*$ is a complex linear combination of the $E_\lambda$.
+
+The rows $T_0,\dots,T_{m-1}$ and $E_{\lambda_1},\dots,E_{\lambda_e}$, for a basis $\lambda_1,\dots,\lambda_e$ of $J$, are linearly independent. Indeed, let $\sum_{\mu<m}c_\mu T_\mu+E_\lambda=0$ with $c_\mu\in\C$ and $\lambda\in J\otimes\C$. For $H\in\mathfrak P(2b_1,b_1,\dots,b_s)$ the product $(z-x)H$ lies in $\mathfrak P_M$, and $E_\lambda((z-x)H)=0$. By Proposition~\ref{cmp:prop:span} the series $H(z,f(z))$ fill $\C[[z]]/(z^m)$, and multiplication by $z-x$ is bijective there since $x\neq0$. So all $c_\mu$ vanish. Then $\lambda(Y^\nu)=E_\lambda(Y^\nu)=0$ for all $\nu\in\mathfrak B$, so $\lambda=0$. Choose $m+e$ columns on which these rows have a nonzero minor $\Delta\in k_0$.
+
+\emph{Local bounds.} Put $s_*=(b_1/m)^{1/(1+g)}$ and $H_0=m^{g/(1+g)}b_1^{1/(1+g)}$, so that $ms_*=b_1s_*^{-g}=H_0$. For large $N$ we have $s_*\le s_0$ and $|x|e^{s_*}\le1/2$. Let $v$ be a place of $k_0$. If $v$ is archimedean or lies above $S_f$, then for $\mu<m$, $k\le M$ and $\nu\in\mathfrak B$, by Cauchy's inequality or the definition of the Gauss norm on the radius $e^{-s_*}$, and since $|\nu|\le nb_1$,
+\begin{equation}\label{cmp:eq:taylor}
+\log|[z^\mu](z^kf^\nu)|_v\le ms_*+nb_1\Gamma s_*^{-g}\le(1+n\Gamma)H_0 .
+\end{equation}
+At the other finite places these coefficients are integral. In the same way, at $v_0$ every entry of $\sum_{\mu\ge m}x^\mu T_\mu$ has absolute value at most $2(|x|e^{s_*})^m\exp(n\Gamma H_0)$.
+
+At every place, the Laplace expansion of $\Delta$ along its last $e$ rows, with the Cauchy--Schwarz inequality at archimedean places, gives
+\[
+|\Delta|_v\le\prod_{\mu<m}\nrm{T_\mu}_v\cdot\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_v,
+\]
+with the Euclidean norm at archimedean places and the maximum norm at finite places. At $v_0$ we do better. Let $o_1=E_*/\nrm{E_*}$ and extend it to an orthonormal basis $o_1,\dots,o_e$ of the complex span of the $E_{\lambda_j}$. Write $E_{\lambda_j}=\sum_la_{jl}o_l$. Then $|\det(a_{jl})|=\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_{v_0}$, and $\Delta=\det(a_{jl})\Delta'$, where $\Delta'$ is the minor on the same columns of the rows $T_0,\dots,T_{m-1},o_1,\dots,o_e$. Replace $o_1$ by $o_1-\nrm{E_*}^{-1}\sum_{\mu<m}x^\mu T_\mu=\nrm{E_*}^{-1}\sum_{\mu\ge m}x^\mu T_\mu$, which does not change $\Delta'$. The entry of $E_*$ at the monomial $1$ is $1$, so $\nrm{E_*}\ge1$. By Hadamard's inequality,
+\[
+\log|\Delta|_{v_0}\le\sum_{\mu<m}\log\nrm{T_\mu}_{v_0}+\log\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_{v_0}-mL\log\frac1{|\alpha|}+(1+n\Gamma)H_0+\log\bigl(2(M+1)N_Y\bigr).
+\]
+
+\emph{The product formula.} The Euclidean norm of a row is at most $((M+1)N_Y)^{1/2}$ times its largest entry. Sum the bounds over all places with the weights $n_v/\delta_0'$. The places that are archimedean or lie above $S_f$ have total weight at most $c_9:=1+|S_f|$, and $n_{v_0}\ge1$. Let $\mathcal B\subset k_0^{(M+1)N_Y}$ be the span of the $E_\lambda$, $\lambda\in J$. The product formula $\sum_vn_v\log|\Delta|_v=0$ and~\eqref{cmp:eq:taylor} give
+\begin{equation}\label{cmp:eq:final}
+\frac{mL}{\delta_0'}\log\frac1{|\alpha|}\le c_9(m+1)\bigl((1+n\Gamma)H_0+\log(2(M+1)N_Y)\bigr)+h(\mathcal B).
+\end{equation}
+The maximal minors of the matrix of the $E_{\lambda_j}$ on columns $(k_1,\nu_1),\dots,(k_e,\nu_e)$ vanish unless the $\nu_l$ are distinct, and then equal $x^{k_1+\dots+k_e}$ times the minor of $(\lambda_j(Y^{\nu_l}))$. Summing over the choices of the $k_l$ gives $h(\mathcal B)\le h(J)+e\bigl(Mh(x)+\tfrac12\log(M+1)\bigr)$, with $h(x)=Lh(\alpha)$. By duality and Hadamard's inequality for the basis $Q_NY^\beta$ of $\Pi'$, whose Euclidean norms are at most $\nrm{Q_N}_v$, and by Lemma~\ref{cmp:lem:transport},
+\[
+h(J)=h(\Pi')\le N_Y'\,h_1(Q_N)\le c_3N_Y(N+1)^{s-1}L^{1+\rho}.
+\]
+
+\emph{Conclusion.} Divide~\eqref{cmp:eq:final} by $mL$. For large $N$, $m\ge c_7MN_Y/2$, $b_1\le2L^g$ and $N_Y\le c\,L^S$. So $H_0\le c\,L^{(g(g+S)+g)/(1+g)}$, and $H_0/L\to0$ because $g(g+S)<1$. The term $\log(2(M+1)N_Y)/L$ tends to $0$. Next,
+\[
+\frac{h(J)}{mL}\le\frac{2c_3(N+1)^{s-1}L^\rho}{c_7M}\le\frac{c_3(N+1)^{s-1}}{2c_7}L^{-\varepsilon}\to0,\qquad\frac{eMLh(\alpha)}{mL}\le\frac{2h(\alpha)}{c_7}\cdot\frac e{N_Y}\to0,
+\]
+and $e\log(M+1)/(mL)\to0$. So the right side of~\eqref{cmp:eq:final} divided by $mL$ tends to $0$, while the left side is the positive constant $\log(1/|\alpha|)/\delta_0'$. This contradiction proves the theorem.
+\end{proof}
+
+The proof uses the growth exponent $g$ for every coordinate, also in the blocks of own degree $1$. The gain comes from the widths alone. The block $i$ needs only width $L^{\rho_i+\varepsilon}$, because the transported relation has degree $O(L^{\rho_i})$ there by Lemma~\ref{cmp:lem:transport}, and the number $m$ of Taylor rows is a fixed fraction of the number of columns. With equal widths in all blocks the same argument gives $(n+1)\rho^2<1$.
 \section{Independence of the functions: the criterion}\label{p7:sec:7}
 
 The Main Theorem (Theorem~\ref{p6:thm:main}) makes, besides the analytic
@@ -5311,8 +5623,8 @@ $(\sigma h)(ze^\varepsilon)=h(z^de^{d\varepsilon})$. By Taylor's formula in
 the nilpotent variables,
 \begin{equation}\label{p7:eq:4.2}
 [\psi^\natural(F)]_j=\psi'(X_0)\,X_j+A_j,\qquad A_j\in\Lambda(X_0)[X_k:0<k<j],
-\qquad A_l=\psi_l(X_0)\ \text{for basic }l,
 \end{equation}
+with $A_l=\psi_l(X_0)$ for basic $l$, and
 \begin{equation}\label{p7:eq:4.3}
 \frac{\partial[\psi^\natural(F)]_j}{\partial X_i}=C(j;i,j-i)\cdot
 [(\psi^\natural)'(F)]_{j-i}\quad(i\le j),\qquad
@@ -5805,6 +6117,7 @@ Proposition~\ref{p7:prop:3.6}(a), the $Q_i$ with $i<k$ are independent over
 $F$. Moreover, for $m<k$, a solution in $E_m$ of an affine equation $\tau
 x=A\cdot x+B$ with $A\in F^\times$ and $B\in F[Q_0,\dots,Q_m]$ is a
 polynomial in $Q_0,\dots,Q_m$ with $\deg_{Q_m}x\le\deg_{Q_m}B+1$.
+\begingroup\setlength{\leftmargini}{4.5em}
 \begin{itemize}
 \item[(R$'$)] \emph{If $r\in E_m^\times$ with $m<k$, $\mu\in\C^\times$,
 $n\in\Z$ and $\tau r=\mu\psi'^n\cdot r$, then $n=0$ and $r\in\C$.} By
@@ -5824,6 +6137,7 @@ gives $\tau(x_1)\cdot\psi'^{-(k+1)}=\psi'^{-(k+2)}\cdot(x_1-c_k\kappa_0)$. So
 $r=-x_1/c_k\in E_{k-2}$ satisfies $\tau r=\psi'^{-1}(r+\kappa_0)$, against
 (Conn$'$).
 \end{itemize}
+\endgroup
 So (S$_k$) holds for all $k$, the $Q_k$ are independent over $F$, and (R$'$)
 and (Conn$'$) hold on $E_\infty=\bigcup E_m$. The element $y_0$ is
 transcendental over $E_\infty$: the constant term $r_0\neq0$ of a minimal
@@ -5859,9 +6173,9 @@ by $q^{(i)}$. By induction on $k$, $W_k:=Q_k-q^{(k)}(f)$ satisfies $\tau
 W_k=\psi'^{-(k+2)}\cdot W_k$. Indeed $W_i=0$ for $i<k$ gives
 $R_k(Q_0,\dots,Q_{k-1})=R_k(q,\dots,q^{(k-1)})(f)$. So $y_0^{k+2}\cdot W_k$ is
 multiplied by $\kappa^{k+2}$ under $\tau$, and it vanishes by
-Lemma~\ref{p7:lem:C}. So all $Q_k$ lie in $F$, all $y_k$ lie in
-$F(y_0,y_1)$, and Theorem~\ref{p7:thm:4.7}(b) gives transcendence degree
-$3$. \qed
+Lemma~\ref{p7:lem:C}. So $Q_k\in F$ and $y_k\in F(y_0,y_1)$, and
+the transcendence degree is $3$ by
+Theorem~\ref{p7:thm:4.7}(b).\qed
 
 So, under (Conn) and with a solution $s$ of (FO$_\delta$), the $\delta$-jets
 are independent if and only if $y\neq0$ and (Proj) has no solution.
@@ -6320,7 +6634,7 @@ If $f\equiv g\bmod\mathfrak n^r$, then $\sigma f\equiv\sigma g\bmod\mathfrak n^r
 So $\Theta$ has a unique fixed point.
 \end{proof}
 
-\paragraph{Jets.}
+\paragraph{Jets}
 As in Section~\ref{p7:sec:7.5.3a}, for a finite down-closed $I\subset\N^2$ (componentwise order, $0=(0,0)\in I$) let $\Jet_I=\C[\varepsilon,c]/(\varepsilon^ac^i:(a,i)\notin I)$.
 A jet with coefficients in $A$ is $g=\sum_{j\in I}g_j\,\varepsilon^ac^i/(a!\,i!)$ with $j=(a,i)$, and $[g]_j=g_j$.
 The automorphism $S$ is $\varepsilon\mapsto d\varepsilon$, so $[Sg]_j=d^{a_j}g_j$.
@@ -6963,7 +7277,7 @@ This is the rule of Lemma~\ref{p7:lem:H} with $k=2$, $m=4$, $e_i\in\{1,2\}$ and 
 Each $v_{j-i}$ is again a place at infinity, because $\max(A_i,B_i)>0$ for all $i$ by the proof of Lemma~\ref{p7:lem:H}.
 
 \emph{Step 5.}
-Lemma~\ref{p7:lem:H} gives $A_j\ge2^{j-l_0}$ with $l_0\le\log_2D_0+2$, against $A_j\le D_0$ for large $j$.
+Lemma~\ref{p7:lem:H} gives $A_j\ge2^{j-l_0}$ with $l_0\le\log_2D_0+2$. For large $j$ this contradicts $A_j\le D_0$.
 \end{proof}
 
 \subsection{The coupled quadratic system}\label{p7:sec:7.5.8}
@@ -7112,7 +7426,7 @@ This section turns the Main Theorem into explicit value theorems for the familie
 \item Nondegeneracy on the orbit. Condition (ND) is verified at the given point $\alpha$, and (ND$_0$) at the limit point. This fixes the unit exponent $\upsp$.
 \item The exponent $a$ of the Siegel property (AUX$_a$). Over $z^d$, for polynomial transports with integer coefficients, holomorphy on the unit disc and the growth exponent come from Propositions~\ref{p12:prop:A.1} and~\ref{p12:prop:A.2}, and Theorem~\ref{p4:thm:4.9} gives $a=a(\rhog)$. In every other case $a=n+1$ by Theorem~\ref{p4:thm:4.3}.
 \end{enumerate}
-The conclusion is then read off from the inequality~\eqref{p6:eq:6.1} of the Main Theorem~\ref{p6:thm:main}, in the form of Corollary~\ref{p6:thm:M} over $z^d$ and of Corollaries~\ref{p6:cor:6.3} and~\ref{p6:cor:6.5} for the special shapes. The zero estimate is Theorem~\ref{p3:thm:3.1}. It is not a hypothesis of any statement below.
+The conclusion is then read off from the inequality~\eqref{p6:eq:6.1} of the Main Theorem~\ref{p6:thm:main}, in the form of Corollary~\ref{p6:thm:M} over $z^d$ and of Corollaries~\ref{p6:cor:6.3} and~\ref{p6:cor:6.5} for the special shapes. The zero estimate is Theorem~\ref{p3:thm:3.1}. It is not a hypothesis of any statement below. For polynomial systems over $z^d$ that are triangular in the sense of Definition~\ref{cmp:def:tri}, full independence is obtained instead from Theorem~\ref{cmp:thm:main}. It needs (Ind), the dominance of the maps $P_x$ along the orbit, and the own degrees of the blocks.
 
 For each family the text gives the equations, the data of the Main Theorem, the inequality, the exact threshold and a table. Three remarks compare the results with the literature. Over $z^d$ the scalar case $G=z+G(z^d)^t$ needs $d>t^{\sqrt2}$, against $d>t^2$ in the theorems of Nishioka and Becker (Remark~\ref{p8:rem:scalar}). The H\'enon tower satisfies a system of the shape treated by Greuel (Remark~\ref{p8:rem:henon}). For the B\"ottcher coordinate over a general polynomial the result obtained here is weaker than Zorin's theorem for linear systems (Section~\ref{p8:sec:8.7}).
 
@@ -7141,7 +7455,13 @@ Let $d,t\ge2$, $\rho=\log_d t$, $\sigma\colon z\mapsto z^d$ and $\dlog=z\,d/dz$.
 \[
 \TTw(m,I)=(U_0,\dots,U_m;\ X_j\ (j\in I)),
 \]
-ordered by any linear extension of the componentwise order with the $U_a$ first, is a triangular root tower of shape (S1) of Section~\ref{p5:sec:5.8}. Its data $(a,b,e)$ are $(z,d^a,1)$ for $U_a$, $(z+Y_{U_0},1,t)$ for $X_{0,0}=W$, and $e=1$, $b=d^a\,t\,Y_{0,0}^{t-1}$ for every other $X_{a,i}$. All are integer polynomials, $e_1\cdots e_n=t$ and $\lambda=1$. The jets $G,\delta G,\dots,\delta^{k-1}G$ (with $D=\dlog$) form a triangular root tower with $e=t$ for $G$, and with $e=1$, $b=d^i\,t\,Y_G^{t-1}$ for $\delta^iG$. This follows by applying $D^i$ to $G=z+(\sigma G)^t$.
+ordered by any linear extension of the componentwise order with the $U_a$ first, is a triangular root tower of shape (S1) of Section~\ref{p5:sec:5.8}. Its data $(a,b,e)$ are $(z,d^a,1)$ for $U_a$, $(z+Y_{U_0},1,t)$ for $X_{0,0}=W$, and $e=1$, $b=d^a\,t\,Y_{0,0}^{t-1}$ for every other $X_{a,i}$. All are integer polynomials, $e_1\cdots e_n=t$ and $\lambda=1$. The jets $G,\delta G,\dots,\delta^{k-1}G$ form a triangular root tower with $e=t$ for $G$, and with $e=1$, $b=d^i\,t\,Y_G^{t-1}$ for $\delta^iG$. Indeed, applying $\dlog^i$ to $G=z+(\sigma G)^t$ gives
+\begin{equation}\label{p8:eq:Gjets}
+\dlog^iG(z)=z+d^i\sum_{i_1+\dots+i_t=i}\binom{i}{i_1,\dots,i_t}\prod_{l=1}^t(\dlog^{i_l}G)(z^d),
+\end{equation}
+and the terms that contain $(\dlog^iG)(z^d)$ are the $t$ terms with one $i_l$ equal to $i$.
+
+(ii$'$) \emph{Triangular systems.} In the sense of Definition~\ref{cmp:def:tri}, the jets of $G$ in their natural order form a triangular system with blocks of size one and own degrees $t,1,\dots,1$. So $\rho_1=\rho$, $\rho_i=0$ for $i\ge2$, and $\Sigma=\rho$. For $I\neq\emptyset$ the tower $\TTw(m,I)$ is a triangular system in the following order: first $U_0$ and $W=X_{0,0}$, then the other $U_a$ and $X_j$, with each $U_a$ before the $X_{a,i}$ and the $X_j$ in a linear extension of the componentwise order. This order is admissible by~\eqref{p7:eq:W1.2}, since among the $U$'s the equation of $X_{a,i}$ contains only $U_a$, and the equation of $U_a$ contains only $U_a$. The own degree is $t$ for $W$ and $1$ for every other block. So $\rho_1=\rho_2=\rho$, the other $\rho_i$ vanish, and $\Sigma=2\rho$. In both cases the Jacobian determinant of $P_x$ is a nonzero integer times a power of $Y_{0,0}$, respectively of $Y_G$. So $P_x$ is dominant for every $x$.
 
 (iii) \emph{Holomorphy and growth.} The transports are polynomial of total degree $t$ in $Y$. By Propositions~\ref{p12:prop:A.1} and~\ref{p12:prop:A.2} all these functions are holomorphic on the unit disc ($W_c$ jointly in $(z,c)$ for $|z|<1$ and $|c|$ small), and they satisfy $\log^+\max_{|z|=e^{-s}}|f|\le\Gamma s^{-\rho}$ for small $s>0$. So Theorem~\ref{p4:thm:4.9} applies with $c=1$, $S_f=\emptyset$ and $\rhog=\rho$, and gives
 \[
@@ -7158,17 +7478,26 @@ Let $d,t\ge2$, $\rho=\log_d t$, and let $\alpha$ be algebraic with $0<|\alpha|<1
 \item[(a)] Let $I\neq\emptyset$ be finite and down-closed, $m\ge\max a$ on $I$, $n=m+1+|I|$, and assume $W(\alpha^{d^l})\neq0$ for all $l\ge1$. For $1\le r\le n$: if $\Phi(n,r,\rho)<0$, then the transcendence degree over $\Q$ of the $n$ values $U_a(\alpha)$ $(a\le m)$, $X_j(\alpha)$ $(j\in I)$ is at least $r$. This applies to the tower $(U,W,V_1,\dots,V_k)$, with $n=k+2$; to the rectangle $\dlog^aU$, $\dlog^aW$, $\dlog^aV_i$ $(a\le m,\ 1\le i\le k)$, with $n=(m+1)(k+2)$; and to the column $\dlog^aU$, $\dlog^aW$ $(a\le m)$, with $n=2m+2$.
 \item[(b)] Let $k\ge1$ and assume $G(\alpha^{d^l})\neq0$ for all $l\ge1$. For $1\le r\le k$: if $\Phi(k,r,\rho)<0$, then $\trdeg_\Q\Q(G(\alpha),\delta G(\alpha),\dots,\delta^{k-1}G(\alpha))\ge r$.
 \item[(c)] For every $m\ge0$ the $m+1$ values $\dlog^aU(\alpha)$, $a\le m$, are algebraically independent. No condition on $\alpha$ is needed.
-\item[(d)] In (a) and (b) the largest admissible $r$ is
+\item[(d)] \emph{Full independence.} If $d>t^{\sqrt3}$, then for every $\TTw(m,I)$ with $I\neq\emptyset$ the $n$ values of (a) are algebraically independent over $\Q$. No condition on $\alpha$ beyond $0<|\alpha|<1$ is needed.
+\item[(e)] In (a) and (b) the largest admissible $r$ is
 \[
 \rmax(n,\rho)=\max\Bigl(0,\Bigl\lceil\frac{(n+1)(1+\rho-\rho^2)-\rho}{1+\rho}\Bigr\rceil-1\Bigr)
 \]
-(Corollary~\ref{p6:cor:6.4}). All $n$ values are algebraically independent if $d>t^{\sqrt{n+1}}$. Moreover $\rmax(n,\rho)/n\to\max(0,1-\rho^2/(1+\rho))$.
+(Corollary~\ref{p6:cor:6.4}). Moreover $\rmax(n,\rho)/n\to\max(0,1-\rho^2/(1+\rho))$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Apply Corollary~\ref{p6:cor:6.3}(iii) with the data above. Part (c) is the case $t=1$, $\rho=0$, where $\Phi(n,n,0)=-1$.
+For (a), (b) and (e) apply Corollary~\ref{p6:cor:6.3}(iii) with the data above. Part (c) is the case $t=1$, $\rho=0$, where $\Phi(n,n,0)=-1$.
+
+(d) Apply Theorem~\ref{cmp:thm:main} with the data (ii$'$) and with (Ind) from (v). For $\TTw(m,I)$ condition~\eqref{cmp:eq:cond} reads $\rho\cdot3\rho<1$, that is $d>t^{\sqrt3}$.
 \end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{intro:thm:jets}}]
+Let $k\ge1$. By (ii$'$) the jets $G,\delta G,\dots,\delta^{k-1}G$ form a triangular system with $\rho_1=\rho$ and $\Sigma=\rho$, and $P_x$ is dominant for every $x$. (Ind) holds by Proposition~\ref{p7:prop:5.5}. Condition~\eqref{cmp:eq:cond} reads $\rho\cdot2\rho<1$, that is $d>t^{\sqrt2}$, for every $k$. So Theorem~\ref{cmp:thm:main} shows that $\delta^iG(\alpha)$, $i<k$, are algebraically independent over $\Q$, for every algebraic $\alpha$ with $0<|\alpha|<1$. Moreover $\dlog^i=\sum_{j\le i}S(i,j)\,z^j(d/dz)^j$ with Stirling numbers $S(i,j)$ and $S(i,i)=1$. Since $\alpha\neq0$, the numbers $\delta^iG(\alpha)$ with $i<k$ and the numbers $G^{(j)}(\alpha)$ with $j<k$ generate the same field over $\Q(\alpha)$, so the latter are algebraically independent too. A relation among finitely many derivatives involves only orders $j<k$ for some $k$.
+\end{proof}
+
+For example, for $G(z)=z+G(z^8)^4$ the numbers $G(1/2),G'(1/2),G''(1/2),\dots$ are algebraically independent, since $8>4^{\sqrt2}=7.10\ldots$. The number of derivatives does not enter the condition on $d$ and $t$.
 
 At complex points where (ND) fails, the statements hold with a defect. This is the subject of Section~\ref{p9:sec:9}. For the statements at a finite place see Theorem~\ref{p10:thm:10.30}.
 
@@ -7204,7 +7533,7 @@ $(2,3)$, $(2,4)$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
 \end{tabular}
 \end{table}
 
-For the tower $(U,W,V_1,\dots,V_k)$ read $n=k+2$. For the jets $G,\dots,\delta^{k-1}G$ read $n=k$. For the column family read $n=2m+2$. The exact ties in Table~\ref{p8:tab:8.1} are: $n=2r$ for $d=t$; $(n,r)=(3,3)$ and $(9,8)$ for $d=t^2$ (rows $(4,2)$, $(9,3)$, $(16,4)$); $(n,r)=(8,8)$ for $d=t^3$ (rows $(8,2)$, $(27,3)$, $(64,4)$). At $d=t$ one has $\rmax=\lceil n/2\rceil-1$. For the jets of $G$ at $d=t=2$ this gives $\trdeg\ge\lfloor(k-1)/2\rfloor$.
+For the tower $(U,W,V_1,\dots,V_k)$ read $n=k+2$. For the jets $G,\dots,\delta^{k-1}G$ read $n=k$. For the column family read $n=2m+2$. The table records what the Main Theorem gives for partial independence. For the jets of $G$ all values are independent in the rows with $d>t^{\sqrt2}$, namely $(3,2)$ to $(16,2)$, $(5,3)$, $(9,3)$, $(27,3)$, $(9,4)$, $(16,4)$ and $(64,4)$, by Theorem~\ref{intro:thm:jets}. For the towers $\TTw(m,I)$ all values are independent in the rows with $d>t^{\sqrt3}$, namely $(4,2)$ to $(16,2)$, $(9,3)$, $(27,3)$, $(16,4)$ and $(64,4)$, by Theorem~\ref{p8:thm:8.1}(d). The same applies to Table~\ref{p8:tab:8.2}. The exact ties in Table~\ref{p8:tab:8.1} are: $n=2r$ for $d=t$; $(n,r)=(3,3)$ and $(9,8)$ for $d=t^2$ (rows $(4,2)$, $(9,3)$, $(16,4)$); $(n,r)=(8,8)$ for $d=t^3$ (rows $(8,2)$, $(27,3)$, $(64,4)$). At $d=t$ one has $\rmax=\lceil n/2\rceil-1$. For the jets of $G$ at $d=t=2$ this gives $\trdeg\ge\lfloor(k-1)/2\rfloor$.
 
 \begin{table}[ht]
 \centering
@@ -7231,7 +7560,7 @@ $(7,4)$ & 4/6 & 5/8 & 7/10 & 6/9 & 8/12 & 14/20\\
 Consider the tower $\dlog^aU$, $\dlog^aW$ $(a\le m)$, with $n=2m+2$. If $\rho\ge1$, then $\rmax(2m+2,\rho)\le m$. So Theorem~\ref{p8:thm:8.1}(a) never gives more than the $m+1$ independent values of part~(c). Indeed, the quantity $x(n,\rho)$ of Corollary~\ref{p6:cor:6.4} is decreasing in $\rho$, and $x(2m+2,1)=m+1$. It is not true that for $d=2$, $t\ge3$ no $r\ge1$ is admissible at any $m$. For $(d,t)=(2,3)$ one has $\rmax(n,\rho)=0$ for $n\le56$, and $\rmax=1$ from $n=57$ on. In the column family $\rmax=0$ for $m\le27$, and $\rmax=1$ at $m=28$ ($n=58$). For $\rho\ge(1+\sqrt5)/2$, for instance for $d=2$ and $t\ge4$, no $r\ge1$ is admissible at any $n$.
 
 \paragraph{Full independence}
-The least $d$ with $d>t^{\sqrt{n+1}}$, for $n=1,\dots,5$, is as follows. For $t=2$: $3,4,5,5,6$, with a tie at $n=3$, $d=4$. For $t=3$: $5,7,10,12,15$, with a tie at $n=3$, $d=9$. For $t=4$: $8,12,17,23,30$, with a tie at $n=3$, $d=16$. For the pair $(U,W)$ ($n=2$) the values $U(\alpha)$, $W(\alpha)$ are algebraically independent for $d>t^{\sqrt3}$ at every algebraic $\alpha$ in the punctured disc. There is then no exceptional point, by Theorem~\ref{p9:thm:A4}.
+For the jets of $G$ the least $d$ with $d>t^{\sqrt2}$ is $3,5,8,10,13$ for $t=2,\dots,6$, whatever the number of derivatives. For the towers $\TTw(m,I)$ the least $d$ with $d>t^{\sqrt3}$ is $4,7,12$ for $t=2,3,4$, for all $m$ and $I$. For instance $U(\alpha),W(\alpha),V_1(\alpha),\dots,V_k(\alpha)$ are algebraically independent for $d>t^{\sqrt3}$, for every $k$ and every algebraic $\alpha$ in the punctured disc. There are no ties, since $t^{\sqrt2}$ and $t^{\sqrt3}$ are transcendental for $t\ge2$ by the Gelfond--Schneider theorem.
 
 \subsection{Fibers of degree one: the M\"obius fiber with all jets, the affine fiber}\label{p8:sec:8.2}
 
@@ -7332,19 +7661,22 @@ Let $d\ge2$ and let $\alpha$ be algebraic with $0<|\alpha|<1$.
 For $r=1$ the inequality is $0<2$. For $r=2$ it is $(1+3x)x<1+x$, that is, $3x^2<1$. The value of $x=\log_d2$ is $1$, $0.6309\ldots$ and $1/2$ for $d=2,3,4$. There is no tie, since $3x^2=1$ has no rational root.
 \end{proof}
 
-The transport and its inverse are polynomial over $\Q(\alpha)$. So part (b) says that for $d\ge4$ any two consecutive values $F(\alpha^{d^l})$, $F(\alpha^{d^{l+1}})$ are algebraically independent.
+The transport and its inverse are polynomial over $\Q(\alpha)$. So part (b) says that for $d\ge4$ any two consecutive values $F(\alpha^{d^l})$, $F(\alpha^{d^{l+1}})$ are algebraically independent. In the terms of Theorem~\ref{cmp:thm:main} the pair is a triangular system with one block of size $2$ and own degree $2$, the Jacobian determinant of $P_x$ is $-1$, and condition~\eqref{cmp:eq:cond} is the inequality $3x^2<1$ of the proof above.
 
 \begin{table}[ht]
 \centering
 \caption{The H\'enon tower over $z^d$: the largest $r$ proved.}\label{p8:tab:henon}
-\begin{tabular}{p{6.2cm}|cccc}
+\begin{tabular}{L{6.4cm}|ccccc}
 \hline
-$d$ & 2 & 3 & 4--8 & $\ge9$\\
+$d$ & 2 & 3 & 4--7 & 8 & $\ge9$\\
 \hline
-largest $r$ proved, Theorem~\ref{p8:thm:8.4} ($a=a(\rhog)$) & 1 & 1 & 2 & 2\\
-with $a=3$ (no growth information): $3(r-1)x<3-r$ & 1 & 1 & 1 ($d=8$ is the tie $x=1/3$) & 2\\
+Theorem~\ref{p8:thm:8.4}, $a=a(\rhog)$ & 1 & 1 & 2 & 2 & 2\\
+$a=3$ (no growth information): $3(r-1)x<3-r$ & 1 & 1 & 1 & 1 & 2\\
 \hline
 \end{tabular}
+
+\smallskip
+{\small At $d=8$ the second row is the tie $x=1/3$.}
 \end{table}
 
 \begin{remark}[Comparison]\label{p8:rem:henon}
@@ -7366,15 +7698,15 @@ a\,r\,x<3-r.
 \]
 
 \begin{theorem}\label{p8:thm:8.5}
-Let $d\ge2$ and let $\alpha$ be algebraic with $0<|\alpha|<1$ and $A(\alpha^{d^l})\neq0$ for all $l\ge1$ (for instance $\alpha$ real in $(0,1)$).
+Let $d\ge2$ and let $\alpha$ be algebraic with $0<|\alpha|<1$.
 \begin{enumerate}
-\item[(a)] If $d\ge3$, at least one of $A(\alpha)$, $A(\alpha^d)$ is transcendental.
+\item[(a)] If $d\ge3$ and $A(\alpha^{d^l})\neq0$ for all $l\ge1$ (for instance $\alpha$ real in $(0,1)$), at least one of $A(\alpha)$, $A(\alpha^d)$ is transcendental.
 \item[(b)] If $d\ge12$, then $A(\alpha)$ and $A(\alpha^d)$ are algebraically independent over $\Q$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-One has $\Q(A(\alpha),B(\alpha))=\Q(A(\alpha),A(\alpha^d)^2)$. For $r=1$ the inequality is $6x^2-3x-2<0$. It is true for $d\ge3$ and false for $d=2$, where $x=1$ and the value is $1$. For $r=2$ it is $12x^2<1$. It is true for $d\ge12$ and false for $d\le11$. There is no tie.
+One has $\Q(A(\alpha),B(\alpha))=\Q(A(\alpha),A(\alpha^d)^2)$. (a) For $r=1$ the inequality is $6x^2-3x-2<0$. It is true for $d\ge3$ and false for $d=2$, where $x=1$ and the value is $1$. (b) The system is a triangular system with one block of size $2$ and own degree $4$ (Definition~\ref{cmp:def:tri}). So $\rho=2x$ and $\Sigma=4x$, and~\eqref{cmp:eq:cond} reads $12x^2<1$. It is true for $d\ge12$ and false for $d\le11$, with no tie. The Jacobian determinant of $P_x$ is $-2Y_1$, so $P_x$ is dominant for every $x$. (Ind) is Proposition~\ref{p7:prop:H5.2}. Theorem~\ref{cmp:thm:main} gives (b).
 \end{proof}
 
 \begin{table}[ht]
@@ -7404,21 +7736,23 @@ a\cdot2x<3-r.
 \]
 
 \begin{theorem}\label{p8:thm:8.6}
-Let $\alpha$ be real algebraic with $0<\alpha<1$. If $d\ge4$, at least one of $A(\alpha)$, $B(\alpha)$ is transcendental. If $d\ge9$, then $A(\alpha)$ and $B(\alpha)$ are algebraically independent over $\Q$.
+Let $\alpha$ be algebraic with $0<|\alpha|<1$. If $d\ge4$, then $A(\alpha)$ and $B(\alpha)$ are algebraically independent over $\Q$.
 \end{theorem}
 
 \begin{proof}
-For $r=1$ the inequality is $3x^2<1$, which holds for $d\ge4$. For $r=2$ it is $6x^2+x-1<0$, that is, $x<1/3$. This holds for $d\ge9$. At $d=8$ there is the tie $x=1/3$.
+The system is a triangular system with one block of size $2$ and own degree $2$ (Definition~\ref{cmp:def:tri}). So $\rho=x$ and $\Sigma=2x$, and~\eqref{cmp:eq:cond} reads $3x^2<1$. This holds for $d\ge4$, and fails for $d=2,3$. The Jacobian determinant of $P_x$ is $2(Y_A^2-Y_B^2)$, so $P_x$ is dominant for every $x$. (Ind) is Proposition~\ref{p7:prop:7.5.8}. Apply Theorem~\ref{cmp:thm:main}.
 \end{proof}
+
+For real $\alpha\in(0,1)$ the Main Theorem gives one transcendental value for $d\ge4$, from $3x^2<1$ at $r=1$, and independence for $d\ge9$, from $6x^2+x-1<0$ at $r=2$, with the tie $x=1/3$ at $d=8$. Theorem~\ref{p8:thm:8.6} contains both statements. Here the root degree $4$ enters the Main Theorem, while Theorem~\ref{cmp:thm:main} sees only the own degree $2$.
 
 \begin{table}[ht]
 \centering
 \caption{The coupled quadratic system over $z^d$.}\label{p8:tab:coupled}
-\begin{tabular}{l|ccc}
+\begin{tabular}{l|cc}
 \hline
-$d$ & 2, 3 & 4--8 & $\ge9$\\
+$d$ & 2, 3 & $\ge4$\\
 \hline
-largest $r$ proved & 0 & 1 & 2\\
+largest $r$ proved & 0 & 2\\
 \hline
 \end{tabular}
 \end{table}
@@ -7969,6 +8303,7 @@ Apply Proposition~\ref{p9:prop:Q1} to the tower $(U)$ with $n=1$ and $r=1$. Here
 
 Proposition~\ref{p9:prop:Q4} is due to Mahler. It is used only for the statements ``$\trdeg\ge1$'' and ``$\trdeg=1$'' below.
 
+\Needspace{8\baselineskip}
 \subsection{The exceptional set}\label{p9:sec:9.1}
 
 \subsubsection{What \Tbw{} says}\label{p9:sec:9.1.1}
@@ -9136,10 +9471,11 @@ length. So $\mathfrak t(\wLL)\le C_s\mu U$.
 For $k=0$ the field $\kappa$ is a number field, and
 $A_\kappa=a\prod_\sigma(X-c_0T^\sigma)\in\Z[c_0,X]$ with $a\in\Z$. Jensen's
 formula in $X$ and in $c_0$, and Gauss's lemma at the finite places, give
-\begin{multline}\label{p10:eq:10.9}
-  [\Q(T):\Q]\,h(1:T_1:\dots:T_s)\le\log M(A_\kappa)\le[\Q(T):\Q]\bigl(h(1:T_1:\dots:T_s)+\log(s+1)\bigr),\\
-  \text{so}\quad[\kappa:\Q]\Bigl(U+\sum_lh(T_l)\Bigr)\le s\,\mathfrak t(\kappa).
-\end{multline}
+\begin{align}
+  [\Q(T):\Q]\,h(1:T_1:\dots:T_s)&\le\log M(A_\kappa)\notag\\
+  &\le[\Q(T):\Q]\bigl(h(1:T_1:\dots:T_s)+\log(s+1)\bigr),\notag\\
+  \text{so}\quad[\kappa:\Q]\Bigl(U+\sum_lh(T_l)\Bigr)&\le s\,\mathfrak t(\kappa).\label{p10:eq:10.9}
+\end{align}
 Indeed, the mean of $\log\max(1,|c_0\cdot x|)$ over the torus is at least
 $\log^+\max_l|x_l|$ and at most $\log(1+s\max|x_l|)$. Moreover
 $\deg A_\kappa\ge\deg_XA_\kappa=[\Q(T):\Q]$ and $h(T_l)\le h(1:T)$.
@@ -9232,10 +9568,11 @@ $N(\bar g)$ lies in $\Z[c',\Lambda,1/a]$, and its value at
 $(c^\circ,\lambda^\circ)$ is $\prod_m\chi_m(g)$. By (D5)$_q$,
 $\log|\chi_m(g)|_\infty\le\bar M(U+\sum_l\log^+|\chi_m(T_l)|_\infty)$. By
 \eqref{p10:eq:10.10},
-\begin{multline*}
-  \sum_m\log^+|\chi_m(T_l)|_\infty\\
-  =f(\kappa)\bigl(\log M_X(A_\kappa(e_l,c^\circ;\lambda^\circ;X))-\log|a(c^\circ,\lambda^\circ)|_\infty\bigr),
-\end{multline*}
+\begin{align*}
+  \sum_m\log^+|\chi_m(T_l)|_\infty
+  &=f(\kappa)\bigl(\log M_X(A_\kappa(e_l,c^\circ;\lambda^\circ;X))\\
+  &\qquad-\log|a(c^\circ,\lambda^\circ)|_\infty\bigr),
+\end{align*}
 where $M_X$ is the Mahler measure in $X$. The powers of $a$ cancel, and
 \begin{align*}
   \log|S_\kappa(c^\circ,\lambda^\circ)|_\infty
@@ -9610,10 +9947,10 @@ and generic fibers are reduced.
 Suppose that $D^{n+1}N>C_*(D\varpi)^{s+1}BU$. The constant $C_*$ is fixed at the
 end, larger than finitely many thresholds that depend only on $\wKq$. Since
 $D\varpi\ge1$ one has $\bar M_D\le2C_3D\varpi$. With $N\le\varpi U$ this gives
-\begin{equation}\label{p10:eq:10.13}
-  \bar M_D^{\,i}BU\le(2C_3)^{s+1}D^{n+1}N/C_*\quad(1\le i\le s+1),\qquad
-  \bar M_D^{\,i}B\le(2C_3)^{s+1}D^{n}/C_*\quad(0\le i\le s).
-\end{equation}
+\begin{align}
+  \bar M_D^{\,i}BU&\le(2C_3)^{s+1}D^{n+1}N/C_*\quad(1\le i\le s+1),\label{p10:eq:10.13}\\
+  \bar M_D^{\,i}B&\le(2C_3)^{s+1}D^{n}/C_*\quad(0\le i\le s).\label{p10:eq:10.13b}
+\end{align}
 
 \emph{Step 1 (first cut).} One has $g^{(D)}\ne0$, because
 $\wph^{(D)}(\theta)=Q^{(D)}(x,P)\ne0$. Apply \eqref{p10:eq:10.12} to
@@ -9680,9 +10017,9 @@ $\varrho(g^{(D)})=0$,
 $\mathrm{cl}\ge\Xi_{i-1}\,\mathfrak t(\kappa^{(i-1)})>0$ and
 $\Xi_{i-1}\ge c\,D^{n+1}N/(B\bar M_\delta^{\,i-1}U)$. Then
 $\mathrm{cl}\le\rho_*|\mathrm{Pt}|\le\rho_*\,\mathfrak t/U$. So
-$\rho_*\ge\Xi_{i-1}U\ge cD^{n+1}N/(B\bar M_D^{\,i-1})\ge C_L'\ell_0^{n+1}N$, by the
-second part of \eqref{p10:eq:10.13} (exponent $i-1\le s$) and for $C_*$ large.
-Step 2 applies. Moreover $\Xi_{i-1}\ge2C_8\bar M_D/c_1$, by the first part of
+$\rho_*\ge\Xi_{i-1}U\ge cD^{n+1}N/(B\bar M_D^{\,i-1})\ge C_L'\ell_0^{n+1}N$, by
+\eqref{p10:eq:10.13b} (exponent $i-1\le s$) and for $C_*$ large.
+Step 2 applies. Moreover $\Xi_{i-1}\ge2C_8\bar M_D/c_1$, by
 \eqref{p10:eq:10.13} (exponent $i\le s$) and for $C_*$ large. Hence there is
 $v$ with
 \[
@@ -9730,7 +10067,7 @@ $\lambda'$ is finite.
 \emph{Step 5 (the last polynomial).} Put $\rho_O:=\max_{y'\in O}\lambda'$. By
 \eqref{p10:eq:10.15},
 $\rho_O\ge\Xi'\varpi U\ge cD^{n+1}N/(B(D\varpi)^s)\ge C_L''\ell_0^{n+1}N$, by
-\eqref{p10:eq:10.13} and for $C_*$ large. Also $\rho_O<C_L''D^{n+1}N$ by
+\eqref{p10:eq:10.13}, \eqref{p10:eq:10.13b} and for $C_*$ large. Also $\rho_O<C_L''D^{n+1}N$ by
 Lemma~\ref{p10:lem:10.5}(d). Let $\ell''$ be the largest integer in
 $[\ell_0,D]$ with $C_L''\ell''^{n+1}N\le\rho_O$, and put
 $E'':=Q^{(\ell'')}(x,\cdot)\in K[Y]$. Then $E''\ne0$ at the nearest point of
@@ -9829,13 +10166,11 @@ $c_b$. Put
 \delta_l:=\min(1,|\wcJ(y_l)|_q,\min_b|c_b(y_l)|_q).
 \]
 By (ND)$_q$,
-\begin{equation}\label{p10:eq:10.16}
-\begin{gathered}
-  \delta_l\ge\exp(-c_3k^l)\ \text{for all }l;\\
+\begin{gather}
+  \delta_l\ge\exp(-c_3k^l)\ \text{for all }l;\label{p10:eq:10.16}\\
   \text{under (ND$_0$): }\delta_l\ge\delta_*>0\ \text{for all }l;\qquad
-  \text{without (ND$_0$): }\delta_l\to0,\ \log(1/\delta_l)\asymp k^l.
-\end{gathered}
-\end{equation}
+  \text{without (ND$_0$): }\delta_l\to0,\ \log(1/\delta_l)\asymp k^l.\notag
+\end{gather}
 
 \begin{remark}\label{p10:rem:ND0}
 The $q$-adic Jacobian stays away from $0$ exactly when its limit
@@ -10218,7 +10553,7 @@ are fewer at $q$, and they affect no exponent.
 \centering
 \small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{p{3.2cm}p{4.1cm}p{4.3cm}p{2.2cm}}
+\begin{tabular}{L{3.2cm}L{4.1cm}L{4.3cm}L{2.2cm}}
 \hline
 quantity & at $\infty$ & at $q$ & same?\\
 \hline
@@ -10440,10 +10775,11 @@ under (Ind).
 
 \begin{proof}
 Apply Theorem~\ref{p10:thm:10.2} with the data of the following table.
+\end{proof}
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{p{2.6cm}p{11.2cm}}
+\begin{tabular}{L{2.6cm}L{11.2cm}}
 \hline
 Theorem~\ref{p10:thm:10.2} & here\\
 \hline
@@ -10470,7 +10806,6 @@ $a\rho<n+1-r$\\
 \hline
 \end{tabular}
 \end{center}
-\end{proof}
 
 The treatment of $e_i$-th roots when $q\mid e_i$ is contained in
 Lemma~\ref{p10:lem:10.16}: $|e_i|_q$ is a factor of $|\wcJ(y_l)|_q$. In the
@@ -10483,7 +10818,12 @@ $K_0=\Q$. The values are the sums of the series in $\Cq$, or the values
 that (ND)$_q$ is automatic when it holds at every algebraic $\alpha$ in the
 stated disc. The inequalities are those of \S\ref{p6:sec:6.1} and
 \S\ref{p8:sec:8.0}. The tables of \S\ref{p8:sec:8.0}--\S\ref{p8:sec:8.6}
-apply unchanged at every finite place.
+that record the Main Theorem apply unchanged at every finite place. The
+statements of \S\ref{p8:sec:8} obtained from Theorem~\ref{cmp:thm:main},
+namely Theorem~\ref{intro:thm:jets}, Theorem~\ref{p8:thm:8.1}(d), Theorem~\ref{p8:thm:8.6} and part (b) of
+Theorem~\ref{p8:thm:8.5} away from real $\alpha$, concern the complex place.
+The proof of Theorem~\ref{cmp:thm:main} uses the archimedean absolute value of
+$\alpha$, and no $q$-adic form of it is claimed.
 
 \subsubsection{Forward towers}\label{p10:sec:10.10.1}
 
@@ -10691,7 +11031,7 @@ with two truncations.
 \begin{theorem}\label{p10:thm:10.30}
 Let $q$ be a prime, $d,t\ge2$, $\rho=\log_dt$, and
 $\alpha\in\Qbar\subset\Cq$ with $0<|\alpha|_q<1$. The statements (a), (b),
-(c), (d) of Theorem~\ref{p8:thm:8.1} hold for the $q$-adic values, with no
+(c), (e) of Theorem~\ref{p8:thm:8.1} hold for the $q$-adic values, with no
 condition on $\alpha$ beyond $0<|\alpha|_q<1$. In particular the following
 hold.
 \begin{itemize}
@@ -10701,13 +11041,13 @@ $\trdeg_\Q\Q(U(\alpha),W(\alpha),V_1(\alpha),\dots,V_k(\alpha))\ge r$.
 $\trdeg_\Q\Q(G(\alpha),\delta G(\alpha),\dots,\delta^{k-1}G(\alpha))\ge r$.
 \item At $d=t=2$, $\trdeg_\Q\Q(G(\alpha),\dots,\delta^{k-1}G(\alpha))\ge\lfloor(k-1)/2\rfloor$
 for $k\ge3$.
-\item If $d>t^{\sqrt{n+1}}$, all the $n$ values are algebraically independent
-in $\Cq$.
+\item If $d>t^{\sqrt{n+1}}$, all the $n$ values of (a), respectively (b), are
+algebraically independent in $\Cq$.
 \end{itemize}
 \end{theorem}
 
 \begin{proof}
-Parts (a), (b) and (d) follow from Theorem~\ref{p10:thm:10.23} with
+Parts (a), (b), (e) and the last item follow from Theorem~\ref{p10:thm:10.23} with
 $\rhog=\rho$, Lemma~\ref{p10:lem:10.29}, and the data of \S\ref{p8:sec:8.1}
 (shape, integrality, growth, (Ind)). Part (c) follows from
 Theorem~\ref{p10:thm:10.2}(a)--(c) for the root tower $U_0,\dots,U_m$ with
@@ -10815,7 +11155,7 @@ inequality is the same as at the complex place.
 \centering
 \small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{p{3.1cm}p{1.6cm}p{2.6cm}p{2.7cm}p{3.6cm}}
+\begin{tabular}{L{3.1cm}L{1.6cm}L{2.6cm}L{2.7cm}L{3.6cm}}
 \hline
 tower & $p$ & (ND)$_q$ & at $\infty$ the condition on $\alpha$ is & $q$-adic result (same inequality)\\
 \hline
@@ -10824,7 +11164,7 @@ forward tower, leading coefficient $\Delta$ & any polynomial $p$ & $\Delta(x_l)\
 H\'enon & $z^d$ & automatic & none & $r=1$ for $d\ge2$, $r=2$ for $d\ge4$\\
 H\'enon & $z^k+z^d$ & automatic & none & $r=1$ for $d^3<k^5$, $r=2$ for $8d^3<k^4$\\
 M\"obius fiber $K$ with jets & $z^d$ & automatic & $U(x_l)\ne0$, $K$ holomorphic at $x_l$ & all $(m+1)(\nu+2)$ values independent, every $d$\\
-mixed $A$, $B$ & $z^d$ & automatic & $A(x_l)\ne0$ & $r=1$ for $d\ge3$, $r=2$ for $d\ge12$\\
+mixed $A$, $B$ & $z^d$ & automatic & $A(x_l)\ne0$ for $r=1$, none for $r=2$ & $r=1$ for $d\ge3$, $r=2$ for $d\ge12$\\
 mixed $A$, $B$ & $z^k+z^d$ & automatic & $A(x_l)\ne0$ & $r=1$ for $8d^3<k^5$, $r=2$ for $64d^3<k^4$\\
 M\"obius fiber over $U$, general $\mathbf M$ & $z^d$ & $\Delta(x_l,U(x_l))\ne0$, $Y_0\ne\infty$ & the same & $U(\alpha)$, $Y(\alpha)$ independent\\
 \hline
@@ -10913,7 +11253,7 @@ Theorem~\ref{p3:thm:3.1} gives $\ord_0P(z,f)\le C_Z\ell^{n+1}$ with a constant $
 Let $G=z+G(z^d)^t$ with $2\rho^2>1$, for instance $(d,t)=(2,2)$ or $(7,4)$. Is $G(1/b)$ irrational for some integer $b\ge2$? Theorem~\ref{intro:thm:heights} shows that the integers $b$ for which $G(1/b)$ has an algebraic approximation of bounded degree and small height are sparse. It says nothing about a single base.
 \end{problem}
 
-Several limits of scope are not problems of the same kind, and they are listed here. Condition (Ind) for root towers and M\"obius fibers over a transformation $p$ other than $z^d$ is a hypothesis in Corollary~\ref{p6:cor:6.3} and in Example~\ref{p12:ex:C.2}. It is proved over $p=z^k+z^d$ only for the two towers of Section~\ref{p8:sec:8.6}. The independence results of Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5}, the results of Sections~\ref{p8:sec:8} and~\ref{p9:sec:9}, and the applications in Section~\ref{p10:sec:10} are not stated for number-field coefficients. The existence of values (V)$_q$ outside the stable disc, for correspondences that are not rational transports, is a hypothesis of Theorem~\ref{p10:thm:10.2}. No relation is asserted between the values of one series at different places.
+Several limits of scope are not problems of the same kind, and they are listed here. Condition (Ind) for root towers and M\"obius fibers over a transformation $p$ other than $z^d$ is a hypothesis in Corollary~\ref{p6:cor:6.3} and in Example~\ref{p12:ex:C.2}. It is proved over $p=z^k+z^d$ only for the two towers of Section~\ref{p8:sec:8.6}. The independence results of Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5}, the results of Sections~\ref{p8:sec:8} and~\ref{p9:sec:9}, and the applications in Section~\ref{p10:sec:10} are not stated for number-field coefficients. The existence of values (V)$_q$ outside the stable disc, for correspondences that are not rational transports, is a hypothesis of Theorem~\ref{p10:thm:10.2}. No relation is asserted between the values of one series at different places. Theorem~\ref{cmp:thm:main} is proved at the complex place, and its proof uses the archimedean absolute value of $\alpha$.
 
 \section*{Use of AI}
 The author posed the problem, directed the work and is responsible for the
@@ -10946,9 +11286,15 @@ B.~Adamczewski, T.~Dreyfus, C.~Hardouin, and M.~Wibmer, \emph{{Algebraic
 Boris Adamczewski, \emph{{Mahler's method}}, Doc. Math. \textbf{Extra Vol.
   Mahler Selecta} (2019), 95--122.
 
+\bibitem{AF17}
+Boris Adamczewski and Colin Faverjon, \emph{{M{\'e}thode de {M}ahler :
+  relations lin{\'e}aires, transcendance et applications aux nombres
+  automatiques}}, Proc. London Math. Soc. (3) \textbf{115} (2017), no.~1,
+  55--90.
+
 \bibitem{AF18}
-Boris Adamczewski and Colin Faverjon, \emph{{Mahler's method in several
-  variables {I}: The theory of regular singular systems}},
+\bysame, \emph{{Mahler's method in several variables {I}: The theory of regular
+  singular systems}},
   \href{https://arxiv.org/abs/1809.04823}{arXiv:1809.04823}, 2018.
 
 \bibitem{AF}
@@ -11009,6 +11355,11 @@ Gareth Boxall, Gareth Jones, and Harry Schmidt, \emph{{Rational values of
 Gareth~J. Boxall and Gareth~O. Jones, \emph{{Algebraic values of certain
   analytic functions}}, Int. Math. Res. Not. IMRN \textbf{2015} (2015), no.~4,
   1141--1158.
+
+\bibitem{BCZ16}
+Richard~P. Brent, Michael Coons, and Wadim Zudilin, \emph{{Algebraic
+  independence of {M}ahler functions via radial asymptotics}}, Int. Math. Res.
+  Not. IMRN (2016), no.~2, 571--603.
 
 \bibitem{Cassels59}
 J.~W.~S. Cassels, \emph{{An Introduction to the Geometry of Numbers}},
@@ -11130,6 +11481,15 @@ Kumiko Nishioka, \emph{{On a problem of Mahler for transcendency of function
 \bibitem{Nish94}
 \bysame, \emph{{Algebraic independence by {Mahler}'s method and {$S$}-unit
   equations}}, Compos. Math. \textbf{92} (1994), no.~1, 87--110.
+
+\bibitem{Nishioka96}
+\bysame, \emph{{Mahler Functions and Transcendence}}, Lecture Notes in
+  Mathematics, vol. 1631, Springer, Berlin, 1996.
+
+\bibitem{NTT26}
+Kumiko Nishioka, Taka-aki Tanaka, and Yusuke Tanuma, \emph{{Mahler Method and
+  Vanishing Theorem}},
+  \href{https://arxiv.org/abs/2610.23435}{arXiv:2610.23435}, 2026.
 
 \bibitem{Philippon15}
 Patrice Philippon, \emph{{Groupes de Galois et nombres automatiques}}, J.
