@@ -92,11 +92,11 @@ exception if they fail.
 
 | paper (Section 9) | inequality cited | `low5.out` line, or the check in `low5.js` |
 |---|---|---|
-| fixed-point enclosure, Prop. 9.1, part (1) | normalized norms of the two inner arguments less than .497 and .699 | line 1, `xA` = .49690, `xS` = .69836 (the check that both are below 1 is silent, in `fixedPoint`) |
-| same, part (1) | on the ball of radius .001, \|F(1)\| > .398, the outer numerator has norm below 3, and \|D^2 R\| < 1.3e8 | silent, in `fixedPoint` (`composition domains`, `Newton bounds`); the Cauchy factor 1.3e8 is the constant in `lip`, printed as `lip` = 2.678e-7 on line 1 |
-| same, part (2) | derivative of the Newton update below 4e-7, as the sum 1.5e-8 + 2.8e-9 + 2.7e-7 | line 1: `low` = 1.4755e-8, `high` = 2.836e-9, `lip` = 2.678e-7; the comparison with 4e-7 is silent |
+| fixed-point enclosure, Prop. 9.1, part (1) | normalized norms of the two inner arguments less than .497 and .699 | line 1, `xA` = .49679, `xS` = .69862 (the comparisons with .497 and .699 are silent, in `fixedPoint`) |
+| same, part (1) | on the ball of radius .0009, \|F(1)\| > .398, the outer numerator has norm below 1.994, and \|D^2 R\| < 1.3e8; the slope tail, the derivative losses and the outer numerator use the absolute majorant M(P,r) = sum \|P_i\| r^i (function `majorant`) | silent, in `fixedPoint` (`composition domains on the analytic ball`, `Newton bounds`); the Cauchy factor 1.3e8 is the constant in `lip`, printed as `lip` = 2.678e-7 on line 1 |
+| same, part (2) | approximate inverse extended by -I; derivative of the Newton update below 4e-7, as the sum 1.476e-8 + 2.855e-9 + 2.7e-7, where the omitted-column bound is \|L\|\|alpha\|(\|x_S^32\| + \|factor x_A^32\|) | line 1: `low` = 1.4755e-8, `high` = 2.8544e-9, `lip` = 2.678e-7; the comparisons with 1.476e-8, 2.855e-9 (`column bounds`) and 4e-7 are silent |
 | same, part (2); Section 6.2 | displacement below 2.62e-24 on the ball of radius 1e-15 | line 1: `defect` = 2.618e-24, `radius` = 1e-15; the comparison is silent |
-| same, parts (4) and (5) | the real interval for q = F(1) is (-.4, -.399), and G(q) > .7 | silent, in `fixedPoint` (`real scaling interval`, `disjoint restrictive intervals`) |
+| same, parts (4) and (5) | F' < -1 on [0,1.001], from P_1 < -1.527 and the slope tail sum_{i>=2} i\|P_i\| 1.001^(i-1) below .305; the real interval for q = F(1) is (-.4, -.399), and G(q) > .7 | silent, in `fixedPoint` (`decreasing real branch and normalization`, `real scaling interval`, `disjoint restrictive intervals`) |
 | Section 9, local inverse | displacement below 8e-16 | line 2: `defect` = 7.885e-16 |
 | same | derivative norm below .601 | line 2: `contraction` = .60069 |
 | same | norm of (U - .56)/.33 below .882 | line 2: `ux` = .88175 |

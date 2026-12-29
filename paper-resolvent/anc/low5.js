@@ -156,12 +156,16 @@ function fixedPoint() {
     const col=columns[j], b=applyMatrix(L,col.v.slice(0,n));b[j]-=SCALE;
     low=maximum(low,sum(b)+sum(col.v.slice(n))+ceil(ln*col.e,SCALE)+BigInt(n));
   }
-  const high=norm(mul(monomial(0,ln),mul(alpha,add(b,mul(factor,a)))));
+  // The approximate inverse is L on the first n coordinates and -I on the rest.
+  // For j >= n the column of DH is alpha*(xS^j + factor*xA^j) - e_j, so the
+  // column of I - L*DH is -L*alpha*(xS^j + factor*xA^j). Both normalized
+  // arguments have norm below one, so each term is largest at j = n.
+  const high=ceil(ln*norm(alpha)*(norm(b)+norm(mul(factor,a))),SCALE*SCALE);
   const defect=norm(mul(monomial(0,ln),sub(R,p)));
-  // Analyticity of R on the complex function ball of radius 1/1000.
-  const pert=toFixed(".001");
+  // Analyticity of R on the complex function ball of radius 9/10000.
+  const pert=toFixed(".0009");
   const qmax=norm(q)+pert;
-  const slopeTail=ceil(toFixed("1.001")*norm(evalAt(derivative(coefficients).slice(1),toFixed("1.001"))),SCALE);
+  const slopeTail=ceil(toFixed("1.001")*majorant(derivative(coefficients).slice(1),toFixed("1.001")),SCALE);
   limit(coefficients[1]+slopeTail+derivativeError(toFixed(".401"),rhoForIdentification())< -SCALE,"decreasing real branch and normalization");
   const exactQ = bounded(q,rhoForIdentification());
   limit(exactQ.v[0]-exactQ.e>toFixed("-.4")&&exactQ.v[0]+exactQ.e<toFixed("-.399"),"real scaling interval");
@@ -169,13 +173,16 @@ function fixedPoint() {
   limit(gAtScale.v[0]-gAtScale.e>toFixed(".7"),"disjoint restrictive intervals");
   const dA=mul(monomial(0,ceil((2n*norm(q)+pert)*pert,SCALE)),t);
   const xAmax=norm(xA)+ceil(norm(dA)*toFixed(".4"),SCALE);
-  const dInner=norm(mul(monomial(0,norm(dA)),evalPoly(derivative(coefficients),monomial(0,norm(A)+norm(dA)))))+pert;
+  const dInner=ceil(norm(dA)*majorant(derivative(coefficients),norm(A)+norm(dA)),SCALE)+pert;
   const dS=ceil((2n*norm(inner)+dInner)*dInner,SCALE);
   const xSmax=norm(xS)+ceil(dS*toFixed(".4"),SCALE);
-  const Fmax=norm(evalPoly(coefficients,monomial(0,norm(S)+dS)))+pert;
-  limit(qmax<toFixed(".41")&&abs(q.v[0])-q.e>toFixed(".399")&&xAmax<SCALE&&xSmax<SCALE&& Fmax<toFixed(3),"composition domains");
+  const Fmax=norm(fS)+ceil(dS*majorant(derivative(coefficients),norm(S)+dS),SCALE)+pert;
+  limit(qmax<toFixed(".41") && abs(q.v[0])-q.e-pert>toFixed(".398") && xAmax<toFixed(".497") &&
+        xSmax<toFixed(".699") && Fmax<toFixed("1.994") && slopeTail<toFixed(".305"),
+        "composition domains on the analytic ball");
+  limit(low<toFixed("1.476e-8") && high<toFixed("2.855e-9"),"column bounds");
   const rho=rhoForIdentification();
-  // Cauchy at radius 1/2000 about points at distance <= rho gives ||D²R|| <= 4*(3/.398)/(1/2000)^2.
+  // Cauchy at radius 1/2000 about points at distance <= rho gives ||D²R|| <= 4*(1.994/.398)/(1/2000)^2 < 1.3e8.
   const lip=ceil(ln*toFixed("1.3e8")*rho,SCALE*SCALE);
   const k=maximum(low,high)+lip;
   limit(k<toFixed("4e-7")&&defect<toFixed("2.62e-24")&&defect<ceil((SCALE-k)*rho,SCALE),"Newton bounds");
@@ -187,18 +194,21 @@ function derivativeError(ratio,rho) {
   return ceil(rho*SCALE*SCALE*toFixed(".4"),(SCALE-ratio)**2n*SCALE);
 }
 function evalAt(coeff,x){return evalPoly(coeff,monomial(0,x));}
+// The absolute majorant sum |c_i| x^i, which bounds the polynomial with
+// coefficients c on the ball of radius x of the coefficient algebra.
+function majorant(coeff,x){return norm(evalAt(coeff.map(abs),x));}
 function absolutePower(x,j) { return norm(power(monomial(0,x),j)); }
 function verifyBorder(j,rho,center,radius,n) {
   const {t,p,q,A,S,inner,alpha,xA,xS,factor,scale}=setup(radius,center);
   const qError=rho;
   const aError=ceil((2n*norm(q)+qError)*qError*norm(t),SCALE*SCALE);
-  const innerError=rho+ceil(aError*norm(evalAt(derivative(coefficients),norm(A)+aError)),SCALE);
+  const innerError=rho+ceil(aError*majorant(derivative(coefficients),norm(A)+aError),SCALE);
   const sError=ceil((2n*norm(inner)+innerError)*innerError,SCALE);
   const axError=ceil(aError*norm(scale),SCALE), sxError=ceil(sError*norm(scale),SCALE);
   const ax=norm(xA)+axError, sx=norm(xS)+sxError;
   limit(ax<SCALE&&sx<SCALE,"border composition domains");
   const sRatio=ceil((norm(sub(S,exact(1)))+sError)*toFixed(".4"),SCALE);
-  const fpSError=derivativeError(sRatio,rho)+ceil(sError*norm(evalAt(derivative(derivative(coefficients)),norm(S)+sError)),SCALE);
+  const fpSError=derivativeError(sRatio,rho)+ceil(sError*majorant(derivative(derivative(coefficients)),norm(S)+sError),SCALE);
   const fpS=evalPoly(derivative(coefficients),S);
   const factorError=ceil(2n*(innerError*(norm(fpS)+fpSError)+norm(inner)*fpSError),SCALE);
   const qActual=bounded(q,qError);
@@ -330,14 +340,14 @@ function verifyNegativeModes(rho,index,rows) {
   const {t,q,A,S,inner,xA,xS,factor,scale}=setup(radius,center);
   const aError=ceil((2n*norm(q)+rho)*rho*norm(t),SCALE*SCALE);
   const d=derivative(coefficients);
-  const innerError=rho+ceil(aError*norm(evalAt(d,norm(A)+aError)),SCALE);
+  const innerError=rho+ceil(aError*majorant(d,norm(A)+aError),SCALE);
   const sError=ceil((2n*norm(inner)+innerError)*innerError,SCALE);
   const axError=ceil(aError*norm(scale),SCALE), sxError=ceil(sError*norm(scale),SCALE);
   const ax=norm(xA)+axError, sx=norm(xS)+sxError;
   limit(ax<SCALE&&sx<SCALE,"negative-mode composition");
   const ratio=ceil((norm(sub(S,exact(1)))+sError)*toFixed(".4"),SCALE);
   const fpS=evalPoly(d,S);
-  const fpSError=derivativeError(ratio,rho)+ceil(sError*norm(evalAt(derivative(d),norm(S)+sError)),SCALE);
+  const fpSError=derivativeError(ratio,rho)+ceil(sError*majorant(derivative(d),norm(S)+sError),SCALE);
   const factorError=ceil(2n*(innerError*(norm(fpS)+fpSError)+norm(inner)*fpSError),SCALE);
   const fp=bounded(evalPoly(d,t),derivativeError(ceil(norm(sub(t,exact(1)))*toFixed(".4"),SCALE),rho));
   const rX=mul(scale,sub(exact(1),exact(center)));

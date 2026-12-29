@@ -3279,31 +3279,62 @@ In \(\mathcal L(1,2.5)\) there is exactly one fixed point \(F\) of
 
 The proof has five parts. Below we use the radius \(10^{-15}\), and Section~\ref{se:finite} also uses the displacement and the contraction constant of part~(2).
 
-\emph{(1) Analytic estimates on a ball.} On the complex ball
-\(\|F-P_f\|_1\le.001\) the normalized norms of the two inner arguments
-are less than \(.497\) and \(.699\). The program uses the change in
-\(F(1)\) to enclose the first argument, then the derivative majorant for
-\(P\) and the radius of the input ball to enclose the second.
-On this ball \(|F(1)|>.398\), and the outer numerator has norm below \(3\).
-On the small ball, Cauchy's estimate on complex lines of radius \(.0005\)
-and polarization give \(\|D^2\mathcal R\|<1.3\cdot10^8\).
+\emph{(1) Analytic estimates on a ball.} The inner arguments of
+\(\mathcal R(F)\) are \(A=F(1)^2t\) and \(S=F(A)^2\), with normalized forms
+\(x_A=(A-1)/2.5\) and \(x_S=(S-1)/2.5\). For a polynomial
+\(P(t)=\sum_iP_it^i\) and \(r\ge0\) put \(M(P,r)=\sum_i|P_i|r^i\). If
+\(\|B\|_1\le r\) in a coefficient algebra, then \(\|P(B)\|_1\le M(P,r)\).
+If also \(\|B+\Delta\|_1\le r\), then
+\(\|P(B+\Delta)-P(B)\|_1\le\|\Delta\|_1M(P',r)\). The program uses \(M\) in
+every such bound. On the complex ball \(\|F-P_f\|_1\le.0009\) the normalized
+arguments satisfy \(\|x_A\|_1<.497\) and \(\|x_S\|_1<.699\). The program
+encloses the change in \(F(1)\), and with it the change in \(A\). It bounds
+the change in \(F(A)\) by \(\|\Delta A\|_1M(P_f',\|A\|_1+\|\Delta A\|_1)\)
+plus the radius \(.0009\) of the ball, and then encloses \(S\). On this ball
+\(|F(1)|>.398\). The outer numerator \(F(S)\) has norm at most
+\(\|P_f(S)\|_1+\|\Delta S\|_1M(P_f',\|S\|_1+\|\Delta S\|_1)+.0009\), with
+\(A\) and \(S\) formed from \(P_f\) and \(\Delta S\) the change in \(S\).
+This is below \(1.994\). The ball of radius \(.0009\) contains the complex disk of radius
+\(.0005\) in every unit direction about each point of the ball of radius
+\(10^{-15}\). Cauchy's estimate on these disks and polarization give
+\(\|D^2\mathcal R\|<4(1.994/.398)/.0005^2<1.3\cdot10^8\) on the small ball.
 
-\emph{(2) A contraction.} Let \(L_F\) be the finite approximate inverse of
-\(D\mathcal R(P_f)-I\) on the first \(32\) rows and columns, extended by the
-identity. The program verifies that the Newton update
-\(F\mapsto F-L_F(\mathcal R(F)-F)\) has displacement below
-\(2.62\cdot10^{-24}\) and derivative of norm below \(4\cdot10^{-7}\) on the
-ball of radius \(10^{-15}\). The derivative bound is the sum of three
-quantities that the program prints. They are \(1.5\cdot10^{-8}\) for the
-finite block, \(2.8\cdot10^{-9}\) for the omitted columns and
-\(2.7\cdot10^{-7}\) for the second derivative on the ball. For columns
-\(j\ge32\) the evaluation perturbation at \(1\) vanishes, and the two
-weighted powers of the normalized arguments bound the derivative tail. The
-identity defect on the first \(32\) columns is bounded column by column.
-So the update maps the ball into itself and is a contraction. The linear
-estimate also shows that \(D\mathcal R(P_f)-I\) is invertible, since its product
-with \(L_F\) is within \(1.5\cdot10^{-8}\) of the identity. The contraction
-gives a fixed point.
+\emph{(2) A contraction.} Put \(H(F)=\mathcal R(F)-F\). Let \(L_{32}\) be a
+finite approximate inverse of \(DH(P_f)\) on the first \(32\) rows and
+columns. Let \(L\) act as \(L_{32}\) on the coefficients of index below
+\(32\) and as \(-I\) on the others. The program finds \(\|L\|<2.06\). We bound
+\(I-L\,DH(P_f)\) column by column. For \(j<32\) the program applies
+\(L_{32}\) to the first \(32\) entries of the column of \(DH(P_f)\) and
+subtracts the unit vector. It adds the absolute sum of the remaining
+entries, which \(-I\) preserves. Every such column of \(I-L\,DH(P_f)\) has
+norm below \(1.476\cdot10^{-8}\). For \(j\ge32\) the monomial \(x^j\)
+vanishes at \(t=1\), so the change in \(F(1)\) does not enter, and
+\[
+ D\mathcal R(P_f)x^j=\frac{x_S^j+2P_f(A)P_f'(S)\,x_A^j}{P_f(1)} ,
+\]
+where \(A\), \(S\), \(x_A\) and \(x_S\) are formed from \(P_f\).
+Since \(L(-x^j)=x^j\), the column of \(I-L\,DH(P_f)\) is
+\(-L\,D\mathcal R(P_f)x^j\). The normalized arguments have norm below one.
+So this column has norm at most
+\[
+ \frac{\|L\|}{|P_f(1)|}
+ \bigl(\|x_S^{32}\|_1+\|2P_f(A)P_f'(S)\,x_A^{32}\|_1\bigr)<2.855\cdot10^{-9}.
+\]
+Hence \(\|I-L\,DH(P_f)\|<1.476\cdot10^{-8}\). The operator \(L\,DH(P_f)\) is
+therefore invertible, and \(L\) is onto. Then \(L_{32}\) is onto a space of
+dimension \(32\), so \(L\) and \(DH(P_f)\) are invertible.
+
+The Newton update \(U(F)=F-L\,H(F)\) has derivative \(I-L\,DH(F)\). On the
+ball of radius \(10^{-15}\) its norm is at most
+\(\|I-L\,DH(P_f)\|+\|L\|\cdot1.3\cdot10^8\cdot10^{-15}\). The program prints
+the three quantities. They are below \(1.476\cdot10^{-8}\) for the first
+\(32\) columns, \(2.855\cdot10^{-9}\) for the omitted columns and
+\(2.7\cdot10^{-7}\) for the second derivative. So the derivative of \(U\) has
+norm below \(4\cdot10^{-7}\). The displacement \(\|L\,H(P_f)\|_1\) is below
+\(2.62\cdot10^{-24}\). So \(U\) maps the ball into itself and is a
+contraction. It has exactly one fixed point there. Since \(L\) is injective,
+the fixed points of \(U\) are the solutions of \(H(F)=0\), that is, the fixed
+points of \(\mathcal R\).
 
 \emph{(3) Rounding.} A polynomial ball stores \(145\) coefficients at
 integer scale \(10^{94}\), with one norm radius for the whole error.
@@ -3317,7 +3348,10 @@ sums of columns and the final comparisons use integers.
 
 \emph{(4) The fixed point is real and normalized.} The fixed point is
 real by conjugation. Its derivative is negative on the real profile
-interval, bounded above by \(-1\) even on \([0,1.001]\). The identity
+interval, bounded above by \(-1\) even on \([0,1.001]\). Indeed for
+\(0\le t\le1.001\) we have
+\(P_f'(t)\le P_1+\sum_{i\ge2}i|P_i|\,1.001^{i-1}\), where \(P_1<-1.527\) and
+the sum is below \(.305\). Part~(3) with \(s=.401\) bounds \(F'-P_f'\). The identity
 \(\mathcal R(F)(0)=F(0)\) reads \(F(F(0)^2)=F(1)F(0)\). So \(x=F(0)\) is a
 root of \(F(x^2)-F(1)x\), whose derivative is negative near \(x=1\), and the
 ball places \(F(0)\) in that neighborhood. Hence \(F(0)=1\).
@@ -5937,15 +5971,15 @@ Genadi Levin and Grzegorz {\'S}wi{\k a}tek, \emph{Dynamics and universality of
 
 \bibitem{AxSchanuel}
 S.~Litsey, \emph{{Ax--Schanuel for inverse B\"ottcher coordinates: pairs,
-  curves and inputs that leave the disk}}, Hexagon 2612.05010v2, 2026.
+  curves and inputs that leave the disk}}, Hexagon 2612.05010, 2026.
 
 \bibitem{Hyper}
 \bysame, \emph{{Hypertranscendence of the Feigenbaum fixed point}}, Hexagon
-  2612.04495v3, 2026.
+  2612.04495, 2026.
 
 \bibitem{PadeGeometric}
 \bysame, \emph{{Strong asymptotics for the whole Pad\'e table of functions with
-  geometrically receding poles}}, Hexagon 2612.05575v1, 2026.
+  geometrically receding poles}}, Hexagon 2612.05575, 2026.
 
 \bibitem{clLyubich}
 Mikhail Lyubich, \emph{{Feigenbaum-Coullet-Tresser universality and Milnor's
