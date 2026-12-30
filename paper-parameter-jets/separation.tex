@@ -1,0 +1,158 @@
+\section{Separation of sparse powers}\label{sec:separation}
+
+This section proves the analytic upper bound: a function of the form produced by Proposition~\ref{prop:contact} cannot vanish to order much larger than $q_1$. The terms other than the leading one are removed group by group. A group of nearby exponents is eliminated by substituting $z\mapsto\zeta z$ for roots of unity $\zeta$ of $d$-power order and taking cofactors of a maximal minor. The leading coefficient survives because the divisor of a product separates rotations (Lemma~\ref{lem:rotations}). The Brownawell--Masser inequality bounds the cancellation that could occur among the rows. A section in $z^{S}$ then restores the degree budget. Each additive or derivative factor emits at most one new power of a product, which is why all groups are removed at total depth $o(k)$. No inequality between $d$ and the weights is used, and no sign condition on the exponents.
+
+\subsection{Statement}\label{ss:sepstatement}
+
+The data are over $\C$. Let $d\ge2$, and let $U_1,\dots,U_{r'}$ be products of weights $2\le t_m$ with rational multipliers $R_{U_m}$, $R_{U_m}(0)=1$, satisfying (M). Group them into classes of equal weight in decreasing order of the weight, let $t_{[b]}$ be the weight of the class $b$, and put $q_b=t_{[b]}^k$ and $\fX=\Z^{r'}$ with $D$ acting by the weights. There are finitely many \emph{derived products} $V_\iota=H_\iota U^{\kappa_\iota}$, with $H_\iota\in\C(z)$, $H_\iota(0)=1$ and $\kappa_\iota$ supported in one class, each with finitely many laws and their logarithmic parameter coefficients. A derived product is a product with multiplier $H_\iota R_U^{\kappa_\iota}/\sigma(H_\iota)^{t}$, where $R_U^{\kappa}=\prod_mR_{U_m}^{\kappa_m}$ and $t$ is the weight of its class. There are finitely many systems $Z=f+\sum_\kappa g_\kappa U^\kappa+A\,\sigma Z$, with $f$, $g_\kappa$ rational and regular at $0$, in coordinates adapted to the flags of Subsection~\ref{ss:systems} for the leading classes of the exponents $\kappa$. Finally $F=u+C\,\sigma F$ with $C$ invertible and coordinates algebraically independent over $\C(z)$. A \emph{state of level $\ge b$} is a logarithmic parameter coefficient of a derived product of a class $\ge b$, a coordinate of level $\ge b$ of one of the systems, or a coordinate of $F$. A parameter coefficient of order $m$ has weight $m$, the other states have weight $1$. Let $\mathcal C_0\subset\fX$ be a finite set containing the $\kappa_\iota$ and the exponents of the systems, and $C=\max_{\kappa\in\mathcal C_0}|\kappa|_\infty$.
+
+\begin{theorem}\label{thm:separation}
+Let $\Phi$ be of the form \eqref{eq:Phi}, with polynomial coefficients of degree at most $C_0q_1$, $|\mathbf N_m|\le C_0q_m$, and $\mathsf p_*\ne0$ of degree at most $s$ in $F$. Assume that in the $b$-th sum $|a_b-\mathbf N_b|_\infty\ge\epsilon q_b$, that $a=eD^k+\sum_{\iota\in I}\kappa_\iota D^{k-j_\iota}$ with $e$ in a fixed finite set, $\kappa_\iota\in\mathcal C_0$, $0\le j_\iota\le k$ and $|I|+\operatorname{wt}(\mathcal M)\le s$, and that $\mathcal M$ is a monomial in states of level $\ge b$. Then, uniformly for all large $k$,
+\[
+\ord_0\Phi\le q_1\exp\big(O((\log k)^{s+1})\big).
+\]
+\end{theorem}
+
+The classes are treated one at a time. Products of different weights are never assumed to be multiplicatively independent modulo rational functions. The classes after the current one only contribute $o(Q_b)$ in the estimates below.
+
+\subsection{Two tools}\label{ss:tools}
+
+For a nonzero $f\in\C(X)$ let $H(f)=\deg f$, the number of zeros, equally of poles, on $\mathbb P^1$ with multiplicity. Then $|\ord_xf|\le H(f)$ for every $x\in\C$. For $u_1,\dots,u_{n'}\in\C(X)^*$ let $h[u_1:\dots:u_{n'}]=-\sum_v\min_j\ord_vu_j$, the sum over the places of $\C(X)$. Projecting to two coordinates gives $H(u_j/u_i)=h[u_i:u_j]\le h[u_1:\dots:u_{n'}]$.
+
+\begin{theorem}[Brownawell--Masser {\cite[Theorem~A and its corollary]{BM86}}]\label{thm:BM}
+Let $\mathcal F$ be a function field of genus $g$ over a field $k_0$ of characteristic $0$. Let $u_1+\dots+u_{n'}=0$ in $\mathcal F$, with every nonempty proper subfamily of $(u_1,\dots,u_{n'})$ linearly independent over $k_0$, and all $u_j$ units outside a finite set $\mathsf S$ of places. Then $h[u_1:\dots:u_{n'}]\le(n'-1)(n'-2)\big(|\mathsf S|+2g-2\big)$.
+\end{theorem}
+
+We use it for $\C(X)$, where $g=0$ and the bound is at most $(n'-1)(n'-2)|\mathsf S|$.
+
+\begin{lemma}\label{lem:affineorder}
+There is $C_s$ such that every nonzero polynomial $\mathsf p(z,F)$ of degree at most $s$ in $F$ and at most $E$ in $z$ satisfies $\ord_0\mathsf p(z,F(z))\le C_s(E+1)$.
+\end{lemma}
+
+\begin{proof}
+Let $M_F$ be the column of monomials of degree at most $s$ in the coordinates of $F$, of length $D'$. Since $F(z^d)=C^{-1}(F(z)-u(z))$, it satisfies $M_F(z)=J_F(z)M_F(z^d)$ with $J_F$ an invertible matrix of rational functions. Write $\mathsf p(z,F(z))=p(z)M_F(z)$ with a row $p$ of polynomials of degree at most $E$. For $0\le i\le D'$ the iterates $g_i(z)=\mathsf p(z^{d^i},F(z^{d^i}))$ are rows of rational functions of degrees $O_s(E+1)$ times $M_F(z)$. These $D'+1$ rows are dependent over $\C(z)$, and minors give polynomials $c_i$, not all zero, of degrees at most $C_s(E+1)$, with $\sum_ic_ig_i=0$. The germ $g_0$ is nonzero because the coordinates of $F$ are algebraically independent over $\C(z)$. Let $v=\ord_0g_0$, so $\ord_0g_i=d^iv$. Let $i_0$ be the least index with $c_{i_0}\ne0$. If $d^{i_0}(d-1)v>C_s(E+1)$, then $c_{i_0}g_{i_0}$ has smaller order than every later summand, which is impossible. So $v\le C_s(E+1)$.
+\end{proof}
+
+\subsection{Emissions}\label{ss:emissions}
+
+Under $z\mapsto z^d$ iterated $h$ times, a parameter coefficient of order $m$ of a derived product $\iota$ becomes, by \eqref{eq:Brec} and \eqref{eq:emission}, a sum of terms each consisting of rational factors, copies of $V_\iota(z^{d^j})=H_\iota(z^{d^j})U^{\kappa_\iota}(z^{d^j})$ and of $R_{\iota\lambda}(z^{d^j})$, $j<h$, and parameter coefficients of the same product, with
+\[
+(\text{number of emitted copies})+(\text{remaining weight})\le m .
+\]
+A first coefficient of a law $\lambda\ne\lambda_0$ may be kept as a state. A coordinate of level $\ge b$ of a system persists as a combination of coordinates of level $\ge b$, or pays its weight to emit a rational function or a rational function times $U^\kappa(z^{d^j})$ with $\kappa\in\mathcal C_0$ and $\kappa_{<b}=0$, by \eqref{eq:iterate}. A coordinate of $F$ persists or emits a rational function. For $j<h$,
+\begin{equation}\label{eq:Uemission}
+U^\kappa(z^{d^j})=U(z^{d^h})^{\kappa D^{h-j}}\prod_{j\le b'<h}\big(R_U^{\,\kappa D^{b'-j}}\big)(z^{d^{b'}}) .
+\end{equation}
+So each emission adds a vector $\kappa D^{h-j}$, $\kappa\in\mathcal C_0$, to the exponent of $U$ and a rational factor. For a monomial in states of level $\ge b$, the number of emitted copies plus the number of conversions plus the final weight is at most the original weight. Only vectors with zero parts in the classes $<b$ are emitted, and the final states have level $\ge b$.
+
+\subsection{Parameters and invariants}\label{ss:invariants}
+
+Put
+\[
+b_0=\big\lceil(12s+16)\log_2(k+2)\big\rceil,\qquad S=d^{2b_0},\qquad\mathsf J=\big\lceil2b_0(1+\log_2d)\big\rceil+C_{\mathsf J},\qquad\mathcal W=k^{2s+3},
+\]
+with a constant $C_{\mathsf J}$ fixed below. The rotations act through $2b_0$ levels. Let $\mathcal R\subset\mu_S$ be a set of representatives of $\mu_S/\mu_{d^{b_0}}$. Then $|\mathcal R|=d^{b_0}$, and $b_0<i(\zeta/\zeta')\le2b_0$ for distinct $\zeta,\zeta'\in\mathcal R$. Write $R_{U_m}=A^0_m/B^0_m$ with coprime polynomials of constant term $1$. Let $\Pi_0$ be a polynomial, nonzero at $0$, divisible by all $A^0_mB^0_m$, by the numerators and denominators of the $H_\iota$, and by the denominators of the inhomogeneous terms of the systems, of $u$ and of the laws.
+
+Let $m_*\le\ord_0\Phi$ be a nonnegative integer. We transform $\Phi$ by steps of two kinds. After steps of total depth $H$ the variable is $z^{d^H}$, renamed $z$, and we write $Q_b=t_{[b]}^{k+H}$ and $\mathbf N^H=\mathbf ND^H$. We maintain a \emph{current stage} $b\in\{1,\dots,B+1\}$ and a \emph{current scale} $b_{\rm s}\le b$, and the following invariants.
+\begin{enumerate}
+\item[(I1)] The order at $0$ is at least $\lfloor m_*/d^H\rfloor$.
+\item[(I2)] All polynomial coefficients have degree at most $\mathfrak D:=\mathcal WQ_{b_{\rm s}}$.
+\item[(I3)] The top term is $U^{\mathbf N^H}\mathsf p(z,F)$ with $\mathsf p\ne0$ of degree at most $s$ in $F$.
+\item[(I4)] Every other term descends from a term $(a,\mathcal M)$ of a stage $b'\ge b$ of \eqref{eq:Phi}, carries its label $a$, contains exactly $\prod_{m\in\text{classes}<b'}U_m^{\mathbf N^H_m}$, has states of level $\ge b'$, and has the exponent
+\[
+u=aD^H+\sum_{\iota\in I'}\kappa_\iota D^{H-j_\iota}\qquad(\kappa_\iota\in\mathcal C_0,\ 0\le j_\iota<H)
+\]
+in the classes $\ge b'$, where $|I'|+v\le s-|I|$ for the weight $v$ of its state monomial.
+\item[(I5)] $d^H\mathfrak D\le\mathcal Wq_1(dt_1)^{H_{\rm e}}(\mathcal Wdt_1)^{n_{\rm s}}$, where $H_{\rm e}$ is the total depth of the elimination steps and $n_{\rm s}\le B$ the number of section steps so far.
+\end{enumerate}
+Initially $H=0$ and $b=b_{\rm s}=1$, and (I2) holds since $C_0q_1\le\mathcal Wq_1$. By (I4), for large $k$,
+\begin{equation}\label{eq:isolation}
+|u_{b'}-\mathbf N^H_{b'}|_\infty\ge\epsilon Q_{b'}-sC\,t_{[b']}^H\ge\tfrac\epsilon2Q_{b'} .
+\end{equation}
+So no term other than the top has the exponent of the top in $U$, at any depth.
+
+If no term of stage $b$ remains, increase $b$. At stage $b$ all terms contain exactly $\prod_{m\in\text{classes}<b}U_m^{\mathbf N^H_m}$ and no state that emits a $U_m$ of a class $<b$. We divide by this unit and ignore the products of the classes $<b$ from then on. If terms of stage $b$ remain and $t_{[b]}<t_{[b_{\rm s}]}$, we first make a section step (Subsection~\ref{ss:section}), which sets $b_{\rm s}=b$. Then $\mathfrak D=\mathcal WQ_b$, and we make elimination steps (Subsection~\ref{ss:elimination}) until no term of stage $b$ remains. The number $k+H$ stays $O(k)$: a section step has depth at most $k+H+O(\log k)$, there are at most $B$ of them, and the elimination steps have total depth $O((\log k)^{s+1})$.
+
+\subsection{The elimination step}\label{ss:elimination}
+
+Let the stage be $b$ with $t_{[b_{\rm s}]}=t_{[b]}$. For $m$ in the classes $\ge b$ let $\Delta_m=t_m^{k-\mathsf J}$, and group the remaining terms of stage $b$ by the vector $a_0=(\Delta_m\lfloor a_m/\Delta_m\rfloor)_m$ of their labels. Each $a_m/\Delta_m$ is the sum of an integer determined by $e$ and by the pairs $(\kappa_\iota,j_\iota)$ with $j_\iota\le\mathsf J$, and of a rest of absolute value at most $sC$. So there are $O_s((\mathsf J+2)^s)$ groups. For a term of the chosen group, $0\le a_m-a_{0m}<\Delta_m$ and (I4) give
+\begin{equation}\label{eq:groupexp}
+-sC\,t_m^H\le u_m-a_{0m}t_m^H\le(\Delta_m+sC)\,t_m^H .
+\end{equation}
+
+\emph{Rotation.} For $\zeta\in\mathcal R$ put $X_j=(\zeta X)^{d^j}$, $Y=X^S=X_{2b_0}$, and
+\[
+\mathsf A_{m,\zeta}=\prod_{j<2b_0}A^0_m(X_j)^{t_m^j},\quad\mathsf B_{m,\zeta}=\prod_{j<2b_0}B^0_m(X_j)^{t_m^j},
+\]
+\[
+g_{m,\zeta}=\mathsf A_{m,\zeta}/\mathsf B_{m,\zeta},\qquad\Pi_\zeta=\prod_{0\le j\le2b_0}\Pi_0(X_j).
+\]
+These are polynomials with nonzero value at $0$, of degrees $O((dt_m)^{2b_0})$ and $O(d^{2b_0})$, and $U_m(\zeta X)=g_{m,\zeta}\,U_m(Y)^{t_m^{2b_0}}$. By Subsection~\ref{ss:emissions} and \eqref{eq:Uemission}, a term $U^up(X)\mathcal M'$ of weight $v$ becomes in the row $\zeta$ a combination of terminal columns $U(Y)^{u'}\mathcal M''(Y)$, with coefficients $p(\zeta X)\prod_mg_{m,\zeta}^{u_m}$ times a product of at most $s$ emitted rational factors. Each factor of \eqref{eq:Uemission} has exponents $\kappa_mt_m^{b'-j}$ of absolute value at most $Ct_m^{b'}$ at $X_{b'}$, so $(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{C}$ makes it a polynomial, whatever the signs. The other emitted factors are cleared by $\Pi_\zeta$. The multiplier of a derived product at $X_j$ involves $H_\iota(X_{j+1})$, which is why $\Pi_\zeta$ includes the level $2b_0$. Multiply the row $\zeta$ by
+\[
+\mathfrak M_\zeta=\Pi_\zeta^s\prod_{m\in\text{classes}\ge b}(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC}\,g_{m,\zeta}^{-a_{0m}t_m^H},
+\]
+a unit at $0$. By \eqref{eq:groupexp}, $g^{u_m-a_{0m}t_m^H}_{m,\zeta}(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H}$ is a polynomial, and the remaining factor $\Pi_\zeta^s\prod_m(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{sC}$ clears the emitted factors. So the coefficients of the terms of the chosen group become polynomials, of degree at most
+\[
+\mathsf P:=\mathfrak D+\sum_m\big((\Delta_m+2sC)t_m^H+sC\big)\,O\big((dt_m)^{2b_0}\big)+O_s(d^{2b_0})\le\mathfrak D+3Q_b\le(\mathcal W+3)Q_b .
+\]
+Here $\Delta_mt_m^H(dt_m)^{2b_0}=Q_mt_m^{2b_0-\mathsf J}d^{2b_0}\le Q_m2^{-C_{\mathsf J}}$, because $t_m^{\mathsf J-2b_0}\ge2^{\mathsf J-2b_0}\ge d^{2b_0}2^{C_{\mathsf J}}$. This fixes $C_{\mathsf J}$. Also $Q_m\le Q_b$, and $(dt_1)^{2b_0}$ is a power of $k$.
+
+After another $2b_0$ levels each exponent is $eD^{k+H+2b_0}$ plus at most $s$ vectors $\kappa D^{k+H+2b_0-j}$ with $0\le j\le k+H+2b_0=O(k)$, and there are boundedly many state monomials of weight at most $s$. So the group has at most $k^{2s+1}$ distinct terminal columns for large $k$.
+
+\emph{Cofactors.} Let $\mathbb G$ be the matrix of the group: rows $\zeta\in\mathcal R$, columns its terminal columns, entries the polynomials just obtained, of degree at most $\mathsf P$. Only terms of the group enter $\mathbb G$, even when terms of different groups share a terminal column. Let $\rho\le k^{2s+1}<|\mathcal R|$ be its rank over $\C(X)$. Choose a nonzero $\rho\times\rho$ minor with row set $E_0$, a row $\zeta_0\in\mathcal R\setminus E_0$, and let $\varsigma_\zeta$, $\zeta\in\mathcal R_1:=E_0\cup\{\zeta_0\}$, be the signed minors of the $(\rho+1)\times\rho$ matrix on the pivot columns. Then $\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta\mathbb G_{\zeta,\cdot}=0$ on every column, because the pivot columns span the column space. Moreover $\varsigma_{\zeta_0}\ne0$ and $\deg\varsigma_\zeta\le\rho\mathsf P$. If $\rho=0$, take $\mathcal R_1=\{\zeta_0\}$ and $\varsigma_{\zeta_0}=1$.
+
+\emph{The top coefficient.} Let $\mathsf p^{[w]}$ be the part of largest degree $w$ in $F$ of the current top coefficient, and choose a monomial $F^\mu$, $|\mu|=w$, with nonzero coefficient $p_0(X)$ in $\mathsf p^{[w]}(X,C^{2b_0}F)$. It exists since $C$ is invertible. Since $F(\zeta X)=C^{2b_0}F(Y)+\sum_{j<2b_0}C^ju(X_j)$, the coefficient of the terminal column $U(Y)^{\mathbf N^{H+2b_0}}F(Y)^\mu$ in the row $\zeta$, after multiplication by $\mathfrak M_\zeta$, is
+\[
+\vartheta_\zeta=\Pi_\zeta^s\,p_0(\zeta X)\prod_{m\in\text{classes}\ge b}g_{m,\zeta}^{\gamma_m}\,(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC},\qquad\gamma_m=\mathbf N^H_m-a_{0m}t_m^H .
+\]
+No other term contributes to this column, by \eqref{eq:isolation} at depth $H+2b_0$. By the hypothesis on the stage and $0\le a_m-a_{0m}<\Delta_m$, the vector $\gamma=(\gamma_m)_{m\in\text{class }b}$ satisfies $|\gamma|_\infty\ge(\epsilon q_b-\Delta_b)t_{[b]}^H\ge\frac\epsilon2Q_b$ for large $k$. Also $|\gamma_m|\le(C_0+1)Q_m$ for all $m$.
+
+\begin{lemma}[the top survives]\label{lem:claim}
+$\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta\vartheta_\zeta\ne0$.
+\end{lemma}
+
+\begin{proof}
+For $\rho=0$ the sum is $\vartheta_{\zeta_0}\ne0$. Let $\rho\ge1$ and suppose that the sum vanishes. Then the nonzero functions $f_\zeta=\varsigma_\zeta\vartheta_\zeta$, $\zeta\in\mathcal R_1$, $\varsigma_\zeta\ne0$, are linearly dependent over $\C$. Choose a minimal linearly dependent subfamily $(f_\zeta)_{\zeta\in\mathcal R'}$. Then $n'=|\mathcal R'|\ge2$, there is a relation $\sum_{\mathcal R'}c'_\zeta f_\zeta=0$ with all $c'_\zeta\ne0$, and every proper nonempty subfamily is linearly independent. All $c'_\zeta f_\zeta$ are units outside the set $\mathsf S$ consisting of $\infty$ and the zeros of the $\varsigma_\zeta$, $p_0(\zeta X)$, $\Pi_\zeta$ and $\mathsf A_{m,\zeta}\mathsf B_{m,\zeta}$, $\zeta\in\mathcal R'$. So $|\mathsf S|\le1+(\rho+1)\big(\rho\mathsf P+\mathfrak D+k^{O(1)}\big)\le5\rho^2\mathsf P$, and Theorem~\ref{thm:BM} gives, for any two distinct $\zeta,\zeta'\in\mathcal R'$,
+\[
+H(f_\zeta/f_{\zeta'})\le(n'-1)(n'-2)|\mathsf S|\le5\rho^4\mathsf P .
+\]
+On the other hand $\omega=\zeta/\zeta'$ satisfies $b_0<i(\omega)\le2b_0$, and $b_0>e_1$ for large $k$. By Lemma~\ref{lem:rotations} for the multipliers $(R_{U_m})_{m\in\text{class }b}$, which satisfy (M), there is $x'\in\C^*$ with
+\[
+\Big|\sum_{m\in\text{class }b}\gamma_m\big(\nu_m(x')-\nu_m(\omega x')\big)\Big|\ge c_1\tfrac\epsilon2Q_bt_{[b]}^{\,b_0},
+\]
+where $\nu_m$ is the potential of $R_{U_m}$. Put $X_0=x'/\zeta'$. Since $g_{m,\zeta}(X)=\prod_{j<2b_0}R_{U_m}((\zeta X)^{d^j})^{t_m^j}$, Lemma~\ref{lem:potential}(b) gives $\ord_{X_0}(g_{m,\zeta}/g_{m,\zeta'})=\nu_m(\omega x')-\nu_m(x')$. For $m$ in a class after $b$ its absolute value is $O(t_m^{2b_0})$, so these $m$ contribute $O(Q_mt_m^{2b_0})=O\big(Q_b(t_m/t_{[b]})^{k+H}t_m^{2b_0}\big)=o(Q_b)$. Also $|\ord_{X_0}\mathsf A_{m,\zeta}\mathsf B_{m,\zeta}|=O(t_m^{2b_0})$, so the factors $(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC}$ contribute $O(Q_mt_m^{2b_0-\mathsf J}+st_m^{H+2b_0})=O(Q_b)$. The factors $\Pi_\zeta^sp_0(\zeta X)$ and their counterparts contribute at most $2\mathfrak D+O(d^{2b_0})$, and $\varsigma_\zeta/\varsigma_{\zeta'}$ at most $\rho\mathsf P$. Therefore
+\[
+H(f_\zeta/f_{\zeta'})\ge|\ord_{X_0}(f_\zeta/f_{\zeta'})|\ge c_1\tfrac\epsilon2Q_bt_{[b]}^{\,b_0}-\rho\mathsf P-2\mathfrak D-O(Q_b).
+\]
+Since $\mathsf P\le(\mathcal W+3)Q_b$, $\rho\le k^{2s+1}$ and $t_{[b]}^{b_0}\ge2^{b_0}\ge(k+2)^{12s+16}$, this contradicts the upper bound $5\rho^4\mathsf P\le6k^{10s+7}Q_b$ for large $k$.
+\end{proof}
+
+\emph{Clearing and section.} The combination $\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta(X)\mathfrak M_\zeta(X)\Phi(\zeta X)$ has order at least the current order, contains no contribution of the chosen group, and has the coefficient $\sum\varsigma_\zeta\vartheta_\zeta\ne0$ at the column $U(Y)^{\mathbf N^{H+2b_0}}F(Y)^\mu$. Multiply it by the unit $\prod_{\zeta\in\mathcal R_1}\prod_m(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{\upsilon_m}$ with $\upsilon_m=\lceil2(C_0+s+sC)Q_m\rceil$. Every exponent $u_m-a_{0m}t_m^H$ that occurs, and every $\gamma_m$, has absolute value at most $\upsilon_m$ (enlarging $C_0$ to bound the labels), so the coefficients of all terminal columns become polynomials, of degree at most
+\[
+\rho\mathsf P+\mathfrak D+(\rho+2)\,O\big(Q_b(dt_{[b]})^{2b_0}\big).
+\]
+Every terminal column is a germ in $Y=X^S$. Split each coefficient as $\sum_{r<S}X^rp_r(Y)$. The terms with different $r$ have orders in different classes modulo $S$, so each of the $S$ resulting expressions in $Y$ has order at least $\lfloor(\text{order})/S\rfloor$. Choose one whose coefficient at $U^{\mathbf N^{H+2b_0}}F^\mu$ is nonzero, and rename $Y$ as $z$. The new top coefficient is a nonzero polynomial in $z$ and $F$ of degree at most $w$ in $F$. Lower terms cannot reach the exponent $\mathbf N^{H+2b_0}$, by \eqref{eq:isolation}. Relative to $Q_bt_{[b]}^{2b_0}$, the new degree bound is
+\[
+\frac{\rho(\mathcal W+3)+\mathcal W}{(dt_{[b]})^{2b_0}}+O(\rho)\le\mathcal W
+\]
+for large $k$. So (I1)--(I4) hold at depth $H+2b_0$ with one group fewer. Subsection~\ref{ss:emissions} gives (I4). (I5) holds because $d^{H+2b_0}\mathcal WQ_bt_{[b]}^{2b_0}=(dt_{[b]})^{2b_0}d^H\mathfrak D$.
+
+\subsection{The section step}\label{ss:section}
+
+This step is made before a stage $b$ with $t_{[b]}<t_{[b_{\rm s}]}$. Then $\mathfrak D=\mathcal WQ_{b_{\rm s}}>\mathcal WQ_b$. Let $h_*\ge1$ be least with $\mathfrak D/d^{h_*}\le Q_bt_{[b]}^{h_*}$. Then
+\[
+h_*\le\log_{dt_{[b]}}\big(\mathcal W(t_{[b_{\rm s}]}/t_{[b]})^{k+H}\big)+1\le k+H+O(\log k).
+\]
+ Define $\mathsf A_{m,*}$, $\mathsf B_{m,*}$, $\Pi_*$ as in Subsection~\ref{ss:elimination} with $h_*$ in place of $2b_0$ and $\zeta=1$, put $Y=X^{d^{h_*}}$, multiply the current expression by the unit $\Pi_*^s\prod_{m\in\text{classes}\ge b}(\mathsf A_{m,*}\mathsf B_{m,*})^{\upsilon_m}$, and expand every term to the terminal level by Subsection~\ref{ss:emissions}. All coefficients become polynomials of degree at most $\mathfrak D+\sum_mO\big(Q_m(dt_m)^{h_*}\big)+O_s(d^{h_*})$. Split them by residues modulo $d^{h_*}$ as before and keep a residue with nonzero top coefficient. The top coefficient is the nonzero polynomial $\Pi_*^s\prod_m\mathsf A_{m,*}^{\upsilon_m+\mathbf N^H_m}\mathsf B_{m,*}^{\upsilon_m-\mathbf N^H_m}\,p_0(X)$ at a monomial $F^\mu$ chosen as before. As in the elimination step, $(\mathsf A_{m,*}\mathsf B_{m,*})^{sC}$ clears the factors \eqref{eq:Uemission} of at most $s$ emissions, whatever their level, since $\mathsf A_{m,*}$ contains $A^0_m(X_{b'})$ with the exponent $t_m^{b'}$. So $\upsilon_m$ suffices for all terms. The new degree is at most
+\[
+\mathfrak D/d^{h_*}+O(Q_bt_{[b]}^{h_*})+O_s(1)\le\mathcal W\,Q_bt_{[b]}^{h_*},
+\]
+since $t_m\le t_{[b]}$ for $m$ in the classes $\ge b$. So (I2) holds with $b_{\rm s}=b$ at depth $H+h_*$, and (I1), (I3), (I4) hold as before. By minimality of $h_*$, $Q_bt_{[b]}^{h_*-1}<\mathfrak D/d^{h_*-1}$, hence $d^{H+h_*}\mathcal WQ_bt_{[b]}^{h_*}<\mathcal Wdt_{[b]}\cdot d^H\mathfrak D$, which is (I5).
+
+\subsection{End of the proof}\label{ss:sepend}
+
+After the last stage only the top term $U^{\mathbf N^H}\mathsf p(z,F)$ remains, with $\mathsf p\ne0$ of degree at most $s$ in $F$ and at most $\mathfrak D$ in $z$. By Lemma~\ref{lem:affineorder}, $\ord_0\mathsf p(z,F)\le C_s(\mathfrak D+1)$, and $U(0)=1$. With (I1), $\lfloor m_*/d^H\rfloor\le C_s(\mathfrak D+1)$, so by (I5)
+\[
+m_*\le d^H(C_s\mathfrak D+C_s+1)\le3C_s\,d^H\mathfrak D\le3C_s\,\mathcal Wq_1(dt_1)^{H_{\rm e}}(\mathcal Wdt_1)^{B}.
+\]
+There are at most $B\cdot O_s((\mathsf J+2)^s)$ elimination steps, each of depth $2b_0=O(\log k)$, and $\mathsf J=O(\log k)$. So $H_{\rm e}=O((\log k)^{s+1})$ and $m_*\le q_1\exp(O((\log k)^{s+1}))$. This holds for every $m_*\le\ord_0\Phi$, which proves Theorem~\ref{thm:separation}. In particular $\Phi$ is not the zero germ.

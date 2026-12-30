@@ -1,0 +1,112 @@
+\section{The arithmetic comparison}\label{sec:comparison}
+
+This section proves that algebraic independence of the functions passes to their leading coefficients and constant terms at every algebraic point. It is the only place where the inequality $t_i<d$ is used. The proof is an interpolation determinant in the sense of Laurent, as presented in \cite{Waldschmidt00}, with two features. The putative relation, carried to depth $k$ by the change of functions, keeps its degree, and its multiples are columns of the determinant. Then only a small proportion of the evaluation rows pays the height of the point $\alpha^{d^k}$. No height of the transcendental values is used.
+
+\begin{proposition}\label{prop:comparison}
+Let $W_1,\dots,W_p$ and $F$ be as in Setting~\ref{set:functions}, with $n=p+l\ge1$, and let $\alpha\in\Qbar$ with $0<|\alpha|<1$.
+\begin{enumerate}
+\item[(a)] Assume that $A$ is invertible and that $W_1,\dots,W_p,F_1,\dots,F_l$ are algebraically independent over $\Qbar(z)$. Then $\lc_\alpha W_1,\dots,\lc_\alpha W_p,\ct_\alpha F_1,\dots,\ct_\alpha F_l$ are algebraically independent over $\Qbar$.
+\item[(b)] The same holds if $A$ is replaced by a matrix $A(z)\in GL_l(\Qbar(z))$ regular at $0$, provided that $A$ and $f$ are regular and $A$ is invertible at every point $\alpha^{d^j}$, $j\ge0$. Then $F$ is regular at $\alpha$ and $\ct_\alpha F=F(\alpha)$.
+\end{enumerate}
+\end{proposition}
+
+We prove (a) and (b) together. Write $w_i=\lc_\alpha W_i$ and $u=\ct_\alpha F$, and suppose that $P(w,u)=0$ for a nonzero $P\in\Qbar[Y_1,\dots,Y_p,T_1,\dots,T_l]$. Its degree $s$ is at least $1$. Let $K\subset\C$ be a number field containing $\alpha$ and the coefficients of $P$, of the $R_i$, of $f$ and of $A$. The place of $K$ given by the inclusion $K\subset\C$ is denoted $\iota$, and $\lambda=\log(1/|\alpha|)$. All constants $c_1,c_2,\dots$ depend on these data but not on the depth $k$.
+
+\subsection{The relation at depth \texorpdfstring{$k$}{k}}\label{sec:comparison-transport}
+
+For an integer $k$ put
+\[
+L=d^k,\quad y=\alpha^L,\quad q_i=t_i^k,\quad h=\max(1,q_1,\dots,q_p),\quad Z=(W_1^{q_1},\dots,W_p^{q_p},F_1,\dots,F_l).
+\]
+The functions $Z$ change with $k$. They are algebraically independent over $\Qbar(z)$: a relation $G(z,Z)=0$ gives the relation $G(z,Y_1^{q_1},\dots,Y_p^{q_p},T)=0$ for $(W,F)$, and this polynomial is not zero because the substitution $Y_i\mapsto Y_i^{q_i}$ maps distinct monomials to distinct monomials. They satisfy
+\begin{equation}\label{eq:powered}
+W_i^{q_i}=R_i^{q_i}\,\sigma\bigl(W_i^{q_i}\bigr)^{t_i},\qquad F=f+A\,\sigma F.
+\end{equation}
+So the large multipliers $R_i^{q_i}$ appear only in the degree in $z$, while the degree in the state stays $t_i$.
+
+By Lemma~\ref{lem:iteration}, for $k\ge k_0$ we have $w_i=c_{i,k}W_i(y)^{q_i}$ with $c_{i,k}\in K^\times$, and $u=g_k+M_kF(y)$, where $M_k=A^k$ and $g_k=\ct_\alpha h_k$ in case (a), and $M_k=A_k(\alpha)$ and $g_k=h_k(\alpha)$ in case (b). The matrix $M_k$ is invertible. Put
+\[
+P_k(Y,T)=P\bigl((c_{i,k}Y_i)_i,\ g_k+M_kT\bigr).
+\]
+This is the image of $P$ under an invertible affine change of variables over $K$. So $P_k$ is nonzero of degree exactly $s$, and $P_k(Z(y))=0$. We stress that the relation does not change degree: the expensive factors $c_{i,k}$ only rescale the variables.
+
+\begin{lemma}\label{lem:Pk}
+$\haff(P_k)\le c_1hL$ for $k\ge k_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal N_k$ be the augmented matrix $\begin{pmatrix}M_k&g_k\\0&1\end{pmatrix}$. Expanding the monomials of $P$ after the substitution, every coefficient of $P_k$ is a sum of at most $c_2$ products of one coefficient of $P$, at most $s$ factors $c_{i,k}$ and at most $s$ entries of $\mathcal N_k$, where $c_2$ depends only on $s$ and $n$. Hence $\haff(P_k)\le\haff(P)+\log c_2+s\sum_i\h(c_{i,k})+s\,\haff(\mathcal N_k)$. By Lemma~\ref{lem:iteration}, $\h(c_{i,k})\le C(t_id)^k\le ChL$ and $\haff(\mathcal N_k)\le CL$.
+\end{proof}
+
+\subsection{The interpolation matrix}\label{sec:comparison-matrix}
+
+We apply Theorem~\ref{thm:zero} to $Z$, with $n=p+l$. Write $R_i=P_i/Q_i$ with $P_i(0)=Q_i(0)=1$, and let $Q_f\in\Qbar[z]$, $Q_f(0)\ne0$, be a common denominator of $f$, and of $A$ in case (b). The polynomial $Q=Q_f\prod_iQ_i^{q_i}$ satisfies $Q(0)\ne0$ and clears all denominators in \eqref{eq:powered}, and $Q$, $QR_i^{q_i}$, $Qf$ and $QA$ have degree at most $Dh$ for a suitable $D$ independent of $k$, with $D\ge\max_it_i$. The matrix $A$ is invertible over $\Qbar(z)$. So Theorem~\ref{thm:zero} applies, and its constants $C$ and $c$ do not depend on $k$.
+
+Let $b=k$, and put
+\[
+p_0=2hb,\qquad N=\binom{b+n}{n},\qquad J=\binom{b-s+n}{n},\qquad e=N-J,\qquad m=\lfloor chb^{n+1}\rfloor.
+\]
+For large $k$ we have $1\le N\le m$ and $hb\le m$. We write $\mathbf Y=(Y,T)$ for all $n$ variables and $\beta,\gamma\in\N^n$ for exponents. Consider the matrix $\mathfrak M$ over $K$ with $m+N$ rows: $m$ \emph{Taylor rows} indexed by $0\le j<m$, and $N$ \emph{evaluation rows} indexed by $|\gamma|\le b$. It has two kinds of columns.
+\begin{itemize}
+\item For $0\le u\le p_0$ and $|\beta|\le b$, the column $(u,\beta)$ has entry $[z^j](z^uZ^\beta)$ in the Taylor row $j$ and entry $\mathbf 1_{\gamma=\beta}\,y^u$ in the evaluation row $\gamma$.
+\item For $|\gamma'|\le b-s$, the \emph{relation column} $\gamma'$ has entry $0$ in every Taylor row and, in the evaluation row $\gamma$, the coefficient of $\mathbf Y^\gamma$ in $\mathbf Y^{\gamma'}P_k(\mathbf Y)$.
+\end{itemize}
+The evaluation rows read the coefficients in $\mathbf Y$ of a polynomial in $(z,\mathbf Y)$ at $z=y$. There are $J$ relation columns. They are linearly independent, since multiplication by $P_k$ is injective on polynomials of degree at most $b-s$.
+
+\begin{lemma}\label{lem:rowrank}
+For large $k$ the columns of the first kind already span $K^{m+N}$.
+\end{lemma}
+
+\begin{proof}
+Let $(\rho_j)_{j<m}$, $(\rho'_\gamma)_{|\gamma|\le b}$ in $K$ annihilate all columns of the first kind. For a polynomial $G=\sum g_{u,\beta}z^u\mathbf Y^\beta$ with $u\le p_0$ and $|\beta|\le b$ put
+\[
+\omega(G)=\sum_{j<m}\rho_j\,[z^j]G(z,Z(z))+\sum_{\gamma}\rho'_\gamma\,[\mathbf Y^\gamma]G(y,\mathbf Y).
+\]
+Then $\omega$ vanishes on every monomial, hence on every such $G$. Take $G=(z-y)G'$ with $G'\in\mathcal L_b(K)$. The monomials of $G'$ satisfy $u\le hb$, so $G$ is admissible because $hb+1\le p_0$, and $G(y,\mathbf Y)=0$. So $\sum_j\rho_j[z^j]\bigl((z-y)G'(z,Z)\bigr)=0$ for all $G'\in\mathcal L_b(K)$. By Theorem~\ref{thm:zero}(ii) with $E=b$, the jets of $G'(z,Z)$ modulo $z^m$ fill $K[z]/(z^m)$, and multiplication by $z-y$ is bijective on $K[z]/(z^m)$ since $y\ne0$. So all $\rho_j$ vanish. Taking $G=\mathbf Y^\gamma$ then gives $\rho'_\gamma=0$.
+\end{proof}
+
+By Lemma~\ref{lem:rowrank} the $J$ relation columns can be completed by $m+e$ columns of the first kind to a basis of $K^{m+N}$. Let $\mathfrak D$ be the resulting square submatrix of $\mathfrak M$ and $\Delta=\det\mathfrak D\in K^\times$. The matrix $\mathfrak D$ uses every row of $\mathfrak M$ and all relation columns.
+
+\subsection{Heights of the rows}\label{sec:comparison-heights}
+
+Let $C_0$ be the integer of Lemma~\ref{lem:functions}(c). Then $(z^uZ^\beta)(C_0z)$ has coefficients in $\OO_K$, so $C_0^j[z^j](z^uZ^\beta)$ is integral. At the archimedean places, the conjugates of the $W_i$ and of $F$ under the embeddings of $K$ are the analogous functions for the conjugate data, and they are holomorphic near $0$. Fix $0<\rho<1$ and $B_1\ge1$ such that all of them are holomorphic and bounded by $B_1$ on $|z|\le\rho$. The function $z^uZ^\beta$ is a product of at most $\sum_iq_i\beta_i+\sum_{\nu>p}\beta_\nu\le hb$ such functions times $z^u$. Cauchy's estimate gives $|\tau([z^j](z^uZ^\beta))|\le B_1^{hb}\rho^{-j}$ for every embedding $\tau$. Hence for the Taylor row $j$
+\begin{equation}\label{eq:taylorrow}
+\sum_vn_v\log^+\max_{u,\beta}\bigl|[z^j](z^uZ^\beta)\bigr|_v\le hb\log B_1+j\log(C_0/\rho)\le c_3(hb+j).
+\end{equation}
+The entries of the evaluation rows are $0$, powers $y^u$ with $u\le p_0$, and coefficients of $P_k$. We have $\h(y)=L\h(\alpha)$.
+
+\subsection{The determinant}\label{sec:comparison-det}
+
+\emph{An upper bound at every place.} In each nonzero term of the expansion of $\Delta$, the $J$ relation columns meet $J$ distinct evaluation rows, since they vanish in the Taylor rows. The remaining $e$ evaluation rows meet columns of the first kind, and the $m$ Taylor rows meet columns of the first kind. So at every place $v$,
+\[
+\log|\Delta|_v\le\epsilon_v\log((m+N)!)+\sum_{j<m}\log^+\max_{u,\beta}\bigl|[z^j](z^uZ^\beta)\bigr|_v+J\log^+\max|P_k|_v+ep_0\log^+|y|_v,
+\]
+where $\epsilon_v=1$ at the archimedean places and $0$ otherwise, and $\max|P_k|_v$ is the largest coefficient. Summing with the weights $n_v$ and using \eqref{eq:taylorrow}, Lemma~\ref{lem:Pk}, $(m+N)!\le(2m)^{2m}$ and $hb\le m$, we get
+\begin{equation}\label{eq:detupper}
+\sum_vn_v\log|\Delta|_v\le c_4\bigl(m^2+JhL+ep_0L\bigr).
+\end{equation}
+Only $e$ evaluation rows pay the height $p_0L\h(\alpha)$. Charging all $N$ of them would destroy the argument.
+
+\emph{The saving at $\iota$.} At the place $\iota$ we compute $\Delta$ as a complex number and change it by row operations. These are made after $\mathfrak D$ has been chosen, and they do not change its determinant. First replace the evaluation row $\gamma=0$ by $\sum_\gamma Z(y)^\gamma$ times the evaluation row $\gamma$, where $Z(y)\in\C^n$ is the vector of values. The coefficient of the old row is $Z(y)^0=1$, so the determinant is unchanged. In the relation column $\gamma'$ the new entry is $Z(y)^{\gamma'}P_k(Z(y))=0$. In the column $(u,\beta)$ it is $y^uZ(y)^\beta$. Next subtract $y^j$ times the Taylor row $j$ for every $j<m$. The relation entries stay $0$. The entry in the column $(u,\beta)$ becomes the tail of the Taylor series of $z^uZ(z)^\beta$ at $z=y$, which converges since $|y|<\rho$ for large $k$:
+\[
+\Bigl|\sum_{j\ge m}y^j[z^j](z^uZ^\beta)\Bigr|\le B_1^{hb}\sum_{j\ge m}(|y|/\rho)^j\le2B_1^{hb}(|y|/\rho)^m\le e^{-mL\lambda/2}
+\]
+for large $k$, because $hb\le m$ and $L\to\infty$. Every nonzero term of the new expansion contains one entry of this row from a column of the first kind. All other rows are unchanged, and $|y|<1$. So at $\iota$ the bound above improves by $mL\lambda/2$:
+\[
+\log|\Delta|_\iota\le\log((m+N)!)+\sum_{j<m}\log^+\max_{u,\beta}\bigl|[z^j](z^uZ^\beta)\bigr|_\iota+J\log^+\max|P_k|_\iota-\frac{mL\lambda}2.
+\]
+The values $Z(y)$ are transcendental, but they enter only this local computation. No height of them is used.
+
+\emph{Conclusion.} By the product formula and $n_\iota\ge1/[K:\Q]$, the two bounds give $mL\le c_5(m^2+JhL+ep_0L)$, that is
+\[
+1\le c_5\Bigl(\frac mL+\frac{Jh}m+\frac{ep_0}m\Bigr).
+\]
+We have $m/L\le ck^{n+1}\bigl(\max(1,t_1,\dots,t_p)/d\bigr)^k$, and $Jh/m\le Nh/m=O(1/k)$. Finally $e=\sum_{0\le i<s}\binom{b-i+n-1}{n-1}=O(b^{n-1})$, so $ep_0/m=O(1/k)$. All three terms tend to $0$ as $k\to\infty$, because $\max_it_i<d$. This contradiction proves Proposition~\ref{prop:comparison}.
+
+\begin{remark}\label{rem:boundary}
+The inequality $t_i<d$ enters only through $m/L\to0$, that is $hk^{n+1}=o(d^k)$. Theorem~\ref{thm:zero} and the construction of $\mathfrak D$ use no relation between the $t_i$ and $d$, and the eigenvalues of $A$ are arbitrary. At $\max_it_i=d$ the ratio $m/L$ is of order $k^{n+1}$, and the inequality gives no contradiction. The method says nothing at $t_i=d$.
+\end{remark}
+
+\begin{remark}\label{rem:orbit}
+The orbit condition in Proposition~\ref{prop:comparison}(b) cannot be dropped. Let $F_1=f_1+c\,\sigma F_1$ be a transcendental scalar example with constant $c$, regular at $\alpha$, and put $G=(1-z/\alpha)F_1$. Then $G=(1-z/\alpha)f_1+c\,\frac{1-z/\alpha}{1-z^d/\alpha}\,\sigma G$, a normalized equation with rational matrix regular at $0$. The function $G$ is transcendental, but $G(\alpha)=0$. The new slope vanishes at $\alpha$, since $1-\alpha^{d-1}\ne0$, so it is not invertible on the orbit.
+\end{remark}

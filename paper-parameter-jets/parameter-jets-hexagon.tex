@@ -1,0 +1,1330 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{needspace}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareFontFamily{U}{euf}{}
+\DeclareFontShape{U}{euf}{m}{n}{<-> eufm10}{}
+\DeclareFontShape{U}{euf}{b}{n}{<-> eufb10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Algebraic independence of parameter derivatives and additive extensions of weighted Mahler products}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\haff}{\mathrm{h}_{\mathrm{aff}}}
+
+\begin{document}
+
+\title[Parameter derivatives of weighted Mahler products]{Algebraic independence of parameter derivatives and additive extensions of weighted Mahler products}
+\author{Sean Litsey}
+\date{30 December 2026}
+
+\begin{abstract}
+Let $d\ge3$ and let $V_i=\prod_{j\ge0}R_i(z^{d^j})^{t_i^j}$, $1\le i\le n$, be weighted Mahler products with weights $2\le t_i<d$ and rational multipliers $R_i$ over $\overline{\mathbb Q}$, $R_i(0)=1$. Each $1/V_i$ is the value at $c=0$ of nonlinear Mahler equations $H=c+((1-c)/R_i+cP)\,H(z^d)^{t_i}$ for rational laws $P$. Let $\alpha$ be algebraic with $0<|\alpha|<1$, $1/\alpha$ an algebraic integer, and $\alpha$ small at only one place. Over the field of values of linear Mahler systems with constant matrix, we compute the transcendence degree of the values at $\alpha$ of the products, of the parameter derivatives of finitely many laws, and of linear systems forced by Laurent polynomials in the products. The answer is a finite linear test on a reduced inhomogeneous term, under a necessary condition (M): the products of each weight are multiplicatively independent modulo rational functions. Under (M), with one law per product or a linear independence condition on several laws, all parameter derivatives and all derivatives in $z$ are algebraically independent at such points for every $t_i<d$, for instance $d=7$, $t=4$. Under the same conditions they are independent at every algebraic point and every place when $\log_dt_1(\log_dt_1+\sum_i\log_dt_i)<1$. The proof never pays for the degree of a relation in the additive and derivative variables, because the leading term of a transported relation is a sparse exponent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}\label{ss:results}
+
+Let $d\ge3$ be an integer and $\sigma f(z)=f(z^d)$. For $1\le i\le n$ let $2\le t_i<d$ be integers, ordered $t_1\ge\dots\ge t_n$, and let $R_i\in\Qbar(z)$ with $R_i(0)=1$. The \emph{weighted Mahler product} with multiplier $R_i$ and weight $t_i$ is
+\[
+V_i=\prod_{j\ge0}R_i(z^{d^j})^{t_i^j},\qquad V_i=R_i\,\sigma(V_i)^{t_i}.
+\]
+Put $L_i=1/R_i$ and $W_i=1/V_i=L_i\,\sigma(W_i)^{t_i}$. For each $i$ let $\Lambda_i$ be a finite set, possibly empty, of \emph{laws} $P_{i\lambda}\in\Qbar(z)$, regular at $0$ with $P_{i\lambda}(0)=0$. The nonlinear Mahler equation
+\[
+H^{i\lambda}_c=c+\big((1-c)L_i+cP_{i\lambda}\big)\,\sigma(H^{i\lambda}_c)^{t_i},\qquad H^{i\lambda}_c(0)=1,
+\]
+deforms $H^{i\lambda}_0=W_i$ in the parameter $c$. We use the \emph{logarithmic parameter coefficients} $J^{i\lambda}_m=[c^m]\log(H^{i\lambda}_c/W_i)$, $m\ge1$. The parameter derivatives $\partial_c^mH^{i\lambda}_c|_{c=0}$ are triangular in them. With $R_{i\lambda}=1-P_{i\lambda}R_i$ one has $J^{i\lambda}_1=V_i-R_{i\lambda}+t_i\,\sigma J^{i\lambda}_1$ (Subsection~\ref{ss:laws}).
+
+Let $\alpha$ be algebraic with $0<|\alpha|<1$, $x_j=\alpha^{d^j}$ and $K=\Q(\alpha)$. We use the following conditions.
+\begin{itemize}
+\item[(P)] $1/\alpha$ is an algebraic integer, and the given archimedean place is the only place of $K$ at which $|\alpha|_v<1$. Equivalently $|\tau(\alpha)|\ge1$ for every embedding $\tau$ of $K$ other than the given one and its complex conjugate. Every $R_i$ is regular and nonzero, and every $P_{i\lambda}$ is regular, at every $x_j$.
+\item[(M)] For each weight $t$ there is no nonzero $v\in\Z^{\{i:t_i=t\}}$ with $\prod_{t_i=t}V_i^{v_i}\in\C(z)$. Equivalently there is no $H\in\Qbar(z)$, $H(0)=1$, with $\prod_{t_i=t}R_i^{v_i}=H/\sigma(H)^t$.
+\item[(N)] For every $i$ with $|\Lambda_i|\ge2$ and a fixed $\lambda_0=\lambda_0(i)\in\Lambda_i$, there are no $\gamma\in\Qbar^{\Lambda_i\setminus\{\lambda_0\}}$, $\gamma\ne0$, and $G\in\Qbar(z)$ regular at $0$ with $\sum_\lambda\gamma_\lambda(P_{i\lambda}-P_{i\lambda_0})R_i=G-t_i\,\sigma G$.
+\item[(N*)] The same as (N), with the sum running over all $i$ of one weight and all $\lambda\ne\lambda_0(i)$.
+\end{itemize}
+Examples of (P) are $\alpha=1/b$ with $b\in\Z$, $|b|\ge2$, and $\alpha=\pm1/\beta$ with $\beta$ a Pisot or Salem number. For one weight, (M) is the criterion of Amou and V\"a\"an\"anen for the functional independence of the products \cite[Theorem~1]{AV18}, which for weight one is contained in Kubota's work \cite[Corollary~8]{Kubota77}. It is decided by a finite computation with the divisors of the $R_i$ (Lemma~\ref{lem:testpoints}).
+
+A \emph{system} is $Z=f+\sum_{\mu\in\fM}g_\mu V^\mu+A\,\sigma Z$, $Z(0)=0$, with $\fM\subset\Z^n\setminus\{0\}$ finite, $V^\mu=\prod_iV_i^{\mu_i}$, $A\in M_\ell(\Qbar)$, and $f,g_\mu\in\Qbar(z)^\ell$ regular at $0$ and at every $x_j$ with $f(0)+\sum_\mu g_\mu(0)=0$. It has \emph{rational inhomogeneous term} if all $g_\mu$ vanish. Values along the orbit are defined by the recursion. Let $\cA$ be the field generated over $\Qbar$ by the values at $\alpha$ of all systems with rational inhomogeneous term, and $\cE$ the field generated over $\Qbar$ by all $V_i(x_j)$ and all coordinates $Z(x_j)$ of all systems, $j\ge0$.
+
+Let $D=\operatorname{diag}(t_1,\dots,t_n)$ act on $\Z^n$. A nonzero $\nu\in\Z^n$ is \emph{primitive} if $\nu\notin D\Z^n$. Every nonzero $\mu$ is uniquely $D^e\nu$ with $\nu$ primitive and $e\ge0$. Put
+\begin{equation}\label{eq:varrho}
+\varrho_{e,\nu}=\prod_{i<e}\sigma^i\big(R^{D^i\nu}\big),\qquad R^\kappa=\prod_iR_i^{\kappa_i},\qquad\text{so that}\qquad\sigma^e\big(V^{D^e\nu}\big)=V^\nu/\varrho_{e,\nu},
+\end{equation}
+and define the \emph{reduced inhomogeneous term}
+\begin{equation}\label{eq:ghat}
+\hat g_\nu=\sum_{e\ge0,\ D^e\nu\in\fM}A^e\,\sigma^e\big(g_{D^e\nu}\big)/\varrho_{e,\nu}\qquad(\nu\ \text{primitive}).
+\end{equation}
+For $B\in\Qbar^{r\times\ell}$ let $\cK=\{b\in\Qbar^{1\times r}:bBA^j\hat g_\nu=0\ \text{for all primitive }\nu\text{ and }\ell\le j<2\ell\}$.
+
+\begin{theorem}\label{thm:main}
+Assume \textup{(P)} and \textup{(M)}. Let $Z$ be a system of size $\ell$, $B\in\Qbar^{r\times\ell}$ and $p\ge1$.
+\begin{enumerate}
+\item[(i)] If $p=1$ or \textup{(N)} holds, then
+\begin{multline*}
+\trdeg_\cA\cA\big(V_i(\alpha)\ (1\le i\le n),\ BZ(\alpha),\ J^{i\lambda}_m(\alpha)\ (\lambda\in\Lambda_i,\ 2\le m\le p)\big)\\
+=n+r-\dim\cK+(p-1)\sum_i|\Lambda_i| .
+\end{multline*}
+\item[(ii)] If \textup{(N)} fails for the product $i$, the numbers $J^{i\lambda}_2(\alpha)$, $\lambda\in\Lambda_i$, are algebraically dependent over $\cE$.
+\item[(iii)] Assume \textup{(P)} only. If \textup{(M)} fails, the numbers $V_i(\alpha)$ are algebraically dependent over $\Qbar$.
+\end{enumerate}
+\end{theorem}
+
+The first logarithmic parameter coefficients are coordinates of systems, with $f=-R_{i\lambda}$, $g_{e_i}=1$ and $A=t_i$, so they can be put in $Z$. The first differences $J^{i\lambda}_1-J^{i\lambda_0}_1$ between laws on the same product are systems with rational inhomogeneous term, so their values lie in $\cA$. For one product with one law, Theorem~\ref{thm:main}(i) applied to $Z\oplus J_1$ with the observation matrix $B\oplus1$ gives $1+p+r-\dim\cK'$, where $r$ is the number of rows of $B$ and $\cK'$ is computed for the augmented system and matrix. If $r$ already counts the row of $J_1$, the formula is $p+r-\dim\cK'$. For $p=1$ this is an exact criterion for $V(\alpha)$ and the values of a system.
+
+The number $\dim\cK$ depends neither on $p$ nor on the laws: each order $m\ge2$ of each law adds exactly one. No functional independence is assumed of $Z$, its size is not bounded, the multipliers and the linear data are over $\Qbar$, and no pole condition is imposed on the $R_i$. For $p\ge2$ the count needs (N). If (N) fails, part (ii) gives a dependence but no count is claimed. Part (iii) shows that (M) cannot be weakened. For $R=(1-z^d/y)^t/(1-z/y)$ one has $V=1/(1-z/y)$. So a polynomial multiplier, or a zero at a fixed point, is not enough. On the other hand (M) holds whenever the divisor of $R$ on $\C^*$ is supported at one point, that is $R=(1-z/\xi)^a$ with $a\ne0$ and any $\xi$. The multipliers need not have coefficients in $K$. For instance $R=(1-\sqrt2z)/(1+\sqrt2z)$ at $\alpha=1/2$, whose conjugate product is $1/V$, is covered. For distinct algebraic $\omega\notin\{0,t\}$ the sums $\sum_j\omega^j(V(x_j)-R(x_j))$ are values of systems with $A=\omega$, so by the Vandermonde determinant they are algebraically independent over $\cA$ together with $V(\alpha)$ and the parameter coefficients.
+
+\begin{example}\label{ex:naive}
+Let $n=1$, $V$ not rational, $c_0\in\Qbar^*$ and $Z=V^t-1$. Then
+\[
+Z=\Big(c_0-1-\frac{c_0}RV\Big)+V^t+c_0\,\sigma Z ,
+\]
+a system with $\fM=\{1,t\}$. The space of rows that kill each $A^jg_\mu$ separately is $0$, which would give transcendence degree $2$ for $V(\alpha)$ and $Z(\alpha)$. But $Z(\alpha)=V(\alpha)^t-1$. Here $\hat g_1=0$, $\dim\cK=1$, and Theorem~\ref{thm:main} gives $1$. Exponents in one orbit of $D$ interact through \eqref{eq:varrho}, and by Theorem~\ref{thm:main} this is the only interaction.
+\end{example}
+
+Systems forced by Laurent monomials occur naturally. Example~\ref{ex:moments} treats the Taylor coefficients at both ends of $u\mapsto\prod_j(1-u+uV(x_j))$, whose logarithms are moments forced by $V^{\pm s}$.
+
+Put $\theta=z\,d/dz$ and $\psi_i=\theta\log W_i$. Independence of an infinite family means independence of each finite subfamily.
+
+\begin{theorem}\label{thm:derivatives}
+Assume \textup{(P)} and \textup{(M)}.
+\begin{enumerate}
+\item[(a)] Under \textup{(N)}, the numbers $J^{i\lambda}_m(\alpha)$, $1\le i\le n$, $\lambda\in\Lambda_i$, $m\ge2$, are algebraically independent over $\cE$.
+\item[(b)] For $\nu\ge0$ the value $\theta^\nu\psi_i(\alpha)$ lies in $\cA$, and $\Qbar(W_i(\alpha),W_i'(\alpha),\dots,W_i^{(N)}(\alpha))=\Qbar(W_i(\alpha),\psi_i(\alpha),\dots,\theta^{N-1}\psi_i(\alpha))$.
+\item[(c)] Under \textup{(N*)}, the numbers $W_i(\alpha)$, $W_i^{(\nu)}(\alpha)$ $(\nu\ge1)$ and $\partial_c^mH^{i\lambda}_c(\alpha)|_{c=0}$ $(\lambda\in\Lambda_i,\ m\ge1)$, $1\le i\le n$, are algebraically independent over $\Qbar$.
+\end{enumerate}
+\end{theorem}
+
+For one law per product, (N) and (N*) are empty, and (c) holds under (P) and (M) alone.
+
+\begin{theorem}\label{thm:points}
+Assume \textup{(M)}, \textup{(N*)} and $\log_dt_1\big(\log_dt_1+\sum_{i=1}^n\log_dt_i\big)<1$. Let $w$ be a place of $\Qbar$ and $\alpha\in\Qbar$ with $0<|\alpha|_w<1$ such that every $L_i$ is regular and nonzero and every $P_{i\lambda}$ is regular at every $\alpha^{d^l}$, $l\ge0$. Then for all $N,p$ the values in $\C_w$ at $\alpha$ of $W_i$, $\theta^\nu W_i$ $(1\le\nu\le N)$ and $\partial_c^mH^{i\lambda}_c|_{c=0}$ $(\lambda\in\Lambda_i,\ 1\le m\le p)$, $1\le i\le n$, are algebraically independent over $\Q$. At $w=\infty$ the values are those of the meromorphic continuations.
+\end{theorem}
+
+For $n=1$ the condition is $d>t^{\sqrt2}$. No hypothesis (P) is involved. The series $z$, $W_i$, $\theta^\nu W_i$ and $\partial_c^mH^{i\lambda}_c|_{c=0}$ are algebraically independent over $\C$ under (M) and (N*) (Lemma~\ref{lem:functional}).
+
+\begin{example}\label{ex:seven}
+Let $d=7$, $t=4$, $L=1+z$, $P=z$ and $\alpha=2^{-27}$, so that $H_c=c+(1-c+z)H_c(z^7)^4$ and $W=\prod_j(1+z^{7^j})^{4^j}$. By Theorem~\ref{thm:derivatives}(c), $W(\alpha)$, all $W^{(\nu)}(\alpha)$ and all $\partial_c^mH_c(\alpha)|_{c=0}$ are algebraically independent. Here $2(\log_74)^2=1.0150\ldots>1$, so neither Theorem~\ref{thm:points} nor the triangular theorem of \cite{M2} applies.
+
+At $c=1$ one has $H_1(2^{-27})=2G(1/2)$ for $G(z)=z+G(z^7)^4$, $G(0)=0$, since $G(x)=xH_1(x^{27})$. The arithmetic nature of $G(1/2)$ is the question behind this paper. Nothing is claimed about it here.
+\end{example}
+
+No estimate is uniform in the order $p$.
+
+\subsection{Earlier work}\label{ss:earlier}
+
+\emph{Linear systems.} For linear Mahler systems over $z^d$ the values at regular algebraic points have the same transcendence degree as the functions. This is Nishioka's theorem \cite{Nishioka90} (see \cite[Theorem~1.1]{AF23}), and the relations among the values are lifted from relations among the functions \cite{Philippon15,AF23}. For systems with constant matrix, Nishioka showed that the functions are algebraically dependent only if a constant combination of them is rational \cite{Nishioka96T}. Kubota \cite{Kubota77} treated products of weight one, and his criterion is multiplicative independence modulo rational functions. T\"opfer \cite{Topfer95acta} and Zorin \cite{Zor} proved bounds for the transcendence degree of values of linear systems over more general transformations. Adamczewski and Faverjon study the algebra generated by all values of linear Mahler functions \cite{AF26}, and the field of these values appears as a ground field in recent work of Long \cite{Long26a,Long26b}. Our field $\cA$ is a subfield of the field of values of linear Mahler systems, and the theorems above prove independence of nonlinear values over it.
+
+\emph{Products of weight $t\ge2$.} The product $V$ lies in no finite linear Mahler system when it is not rational: $[\C(z,V(z^{d^k})):\C(z,V)]=t^k$ is unbounded. For one weight, Amou and V\"a\"an\"anen characterized the functional independence of such products \cite[Theorem~1]{AV18}, and Greuel treated distinct weights \cite{GreuelArch}. For values, Greuel proved a lower bound for the transcendence degree of functions satisfying $a(z)f_j(z^d)^{n_j}=\sum_{\nu<n_j}P_{\nu,j}(z,f(z))f_j(z^d)^\nu$ with a polynomial $a$, under $d>\max\{L,d_y(P)\}$ in his notation \cite[Theorem~1]{Greuel}, with full independence when $d$ is large in terms of the degrees \cite[Corollary~2]{Greuel}. For the products $\prod_j(1-\alpha^{d^j})^{n_i^j}$ with distinct $n_1,\dots,n_m$ his condition is $\log d>(2m^2-1+\sqrt{4m^4-2m^2+m})\log(n_1\cdots n_m)$ \cite[Corollary~3]{Greuel}. The parameter derivatives are outside the form of Greuel's systems, because their equations have coefficients in the lower functions at $z^d$. Ogawara announced extensions of the criterion of Amou and V\"a\"an\"anen to systems of Mahler equations, with applications to special values of power series and infinite products \cite{Ogawara19,Ogawara20}. The companion paper \cite{WP} determines, at every algebraic point of the disc, the ideal of relations among the values of finitely many products with $t_i<d$ and of systems with rational inhomogeneous term, and among their derivatives in $z$. Nothing in the present paper depends on it. Theorem~\ref{thm:main} without laws and without $Z$ is a special case of it at points with (P). What the present paper adds is the additive extensions forced by Laurent polynomials in the products, the exact count with the reduced inhomogeneous term, and the parameter derivatives jointly with the derivatives in $z$.
+
+\emph{Triangular systems and parameter derivatives.} The companion paper \cite{M2} proves full independence for triangular polynomial systems over $z^d$ at every place and every algebraic point of the disc, under $\rho(\rho+\Sigma)<1$ \cite[Theorem~2.18]{M2}. A block of own degree $t$ followed by blocks of own degree $1$ gives $2(\log_dt)^2<1$ \cite[Remark~2.19]{M2}. The system $(W,\partial_cH_c,\dots,\partial^p_cH_c)$ has this shape, so for polynomial $L$ that theorem gives Theorem~\ref{thm:points} for one product and one law. Theorem~\ref{thm:points} extends it to several products, derivatives in $z$ and rational $L_i$, $P_{i\lambda}$ (Theorem~\ref{thm:rationaltriangular}), with the functional independence supplied by Lemma~\ref{lem:functional}. The same paper treats the parameter derivatives of the root tower $W_c=U+c+(\sigma W_c)^t$ and proves their full independence over $\Q$ for $d>t^{\sqrt3}$ \cite[Theorem~10.2(d)]{M2}. There the parameter enters additively and the range is different. Polynomial denominators in nonlinear Mahler equations occur in the work of Nishioka \cite{Nishioka90}, T\"opfer \cite{Topfer95comp} and Greuel \cite{Greuel}. Theorem~\ref{thm:rationaltriangular} is new in its statement, for triangular systems whose leading coefficients involve the lower functions, with full independence at every place.
+
+\emph{Derivatives in $z$.} For linear Mahler equations the independence of the functions and their derivatives is decided by difference Galois theory \cite{DHR,ADH,ADHW}, and Brent, Coons and Zudilin proved independence of a function, its derivative and their values for the Dilcher--Stolarsky function \cite{BCZ16}. These results concern derivatives in $z$ of linear equations. For weight one, Bundschuh and V\"a\"an\"anen proved that $F(\alpha),F'(\alpha),F''(\alpha),\dots$ are algebraically independent for the products $F(z)=\prod_j\Phi_\ell(z^{d^j})$ of cyclotomic polynomials whenever $F$ is not rational, at every algebraic $0<|\alpha|<1$ \cite[Theorems~1.1 and~1.2]{BV16}. The derivatives in $z$ treated here are for weights $t_i\ge2$. No earlier result treats derivatives in a parameter of families of nonlinear Mahler functions at algebraic points, except \cite{M2} for root towers.
+
+\subsection{What is needed beyond the existing methods}\label{ss:needed}
+
+Siegel-lemma methods for values of nonlinear Mahler functions \cite{Nishioka90,Topfer95comp,Greuel,M2} balance the growth $t^k$ of the degree under transport against the gain $d^k$ in height, and need $d$ large compared with $t$. The linear theory does not apply to $V$, since $V$ lies in no finite linear system. For the special multiplier $R=1/(1-z/\xi)$ with $\xi^d=\xi$ the pole at $\xi$ protected the leading coefficient in a separation by rotations. General multipliers need a replacement. Above all, a relation among the values involves the parameter coefficients and the additive systems to an arbitrary degree, and nothing in the method can pay for that degree. The proof below never pays for it.
+
+\subsection{The new ideas}\label{ss:ideas}
+
+\begin{enumerate}
+\item \emph{Recentred coordinates and brackets.} After subtracting explicit centring constants, each level of the deformation acts by an invertible polynomial map, and the recursion is a composition of such maps. The derivations attached to different levels do not commute because of the $t$-th power: $[E_l(u),E_m(v)]=(u-v)E_{l+m}(u+v)$. Iterated brackets reach every order. For several laws a lowered weight on the differences exposes finite sums, which (N) makes independent of every other sequence (Lemmas~\ref{lem:finitesums} and~\ref{lem:oneproduct}).
+\item \emph{A sparse leading exponent.} The leading term of a transported relation is not an extremal exponent. All of its weight is emitted as single digits at widely separated late levels. Such a digit sum has a unique representation (Lemma~\ref{lem:blocks}), so the exponent is isolated, its coefficient is free of all additive and derivative variables, and no sign condition on the exponents is needed. For the norm of a relation, a product of conjugate relations whose emissions can coincide, the top coefficient survives by a multiplicativity argument (Lemma~\ref{lem:products}, Proposition~\ref{prop:leading}).
+\item \emph{The divisor of a product replaces the pole.} The potential of $\ord R$ along $z\mapsto z^d$ detects rationality of products and gives, for rotations by roots of unity of $d$-power order, a lower bound for differences of orders of vanishing (Lemma~\ref{lem:rotations}). With the Brownawell--Masser inequality this shows that the rotated top column is not cancelled (Lemma~\ref{lem:claim}). The only condition is (M), and it is necessary.
+\item \emph{Arithmetic contact with Galois descent.} Writing all conjugate products in one basis modulo their relation lattice, the contact rows and the determinant are built over $\Q(\alpha)$, and the full height of $\alpha$ is earned at one place (Proposition~\ref{prop:contact}).
+\item \emph{Separation of sparse powers by rotations.} Groups of nearby exponents are removed one at a time by substituting $\zeta z$ and taking cofactors, and a section in $z^S$ restores the degree budget. Each additive or derivative factor emits at most one new power of a product, so all groups are removed at total depth $o(k)$ and the order is $q^{1+o(1)}$ (Theorem~\ref{thm:separation}).
+\item \emph{The reduced inhomogeneous term and an exact count.} Monomials in one orbit of $D$ are merged by \eqref{eq:varrho}. After that, eventual vanishing of a row along the orbit is a finite linear identity, the rows of the test contribute algebraic elements only, and an exchange argument gives the exact transcendence degree (Lemmas~\ref{lem:reduction} and~\ref{lem:rowtest}).
+\item \emph{Rational coefficients in the triangular theorem.} A product built from the denominators turns a triangular system with coefficients rational in $z$ into a polynomial one with own degrees no larger, which is all the proof of \cite[Theorem~2.18]{M2} needs (Theorem~\ref{thm:rationaltriangular}).
+\end{enumerate}
+
+\subsection{Organization and notation}\label{ss:organization}
+
+Section~\ref{sec:products} collects the facts on products, laws and systems. Section~\ref{sec:leading} finds the leading term of a transported relation, Section~\ref{sec:contact} turns a relation into an analytic contact of high order, and Section~\ref{sec:separation} bounds the order of such a contact. Section~\ref{sec:proofs} proves Theorems~\ref{thm:main} and~\ref{thm:derivatives}, and Section~\ref{sec:points} proves Theorem~\ref{thm:points}. Section~\ref{sec:questions} contains open questions. Section~\ref{sec:leading} uses the finite sums lemma and (N) from Section~\ref{sec:products}. Section~\ref{sec:contact} uses Sections~\ref{sec:products} and~\ref{sec:leading}. Section~\ref{sec:separation} uses Lemma~\ref{lem:rotations} and the levels of Subsection~\ref{ss:systems}. Section~\ref{sec:points} uses only Theorem~\ref{thm:derivatives}(c) and \cite{M2}.
+
+Throughout, $\sigma f(z)=f(z^d)$, $x_j=\alpha^{d^j}$ and $K=\Q(\alpha)$. The parameter is $c$. Heights are absolute logarithmic Weil heights \cite{BombieriGubler}, written $h(\cdot)$. In the proofs, $k$ is the depth of a transport, $q_b=t_{[b]}^k$ for a class $b$ of products of equal weight $t_{[b]}$, $q_1=t_1^k$ and $D_k=d^k$.
+\section{Products, laws and systems}\label{sec:products}
+
+This section collects the facts about the functions that the proof uses. Subsection~\ref{ss:laws} defines the values of the products and of the logarithmic parameter coefficients along the orbit of $\alpha$. Subsection~\ref{ss:divisor} studies the divisor of a product. It gives the rationality criterion behind (M) and a lower bound for the effect of a rotation $z\mapsto\omega z$, which replaces the comparison of poles used for special multipliers. Subsections~\ref{ss:systems} and~\ref{ss:rational} treat systems: the reduction to primitive exponents, the row test, levels, and the linear facts about systems with rational inhomogeneous term. Subsection~\ref{ss:conjugates} records how conjugate data behave.
+
+A rational function is \emph{regular on the orbit} if it is regular at every $x_j$, $j\ge0$.
+
+\subsection{Laws and values along the orbit}\label{ss:laws}
+
+Let $L\in\Qbar(z)$ with $L(0)=1$, $R=1/L$, $2\le t<d$, and let $P\in\Qbar(z)$ be regular at $0$ with $P(0)=0$. The coefficient of $z^\nu c^m$ in $H_c=c+((1-c)L+cP)\,\sigma(H_c)^t$, $H_c(0)=1$, is determined by the coefficients of indices $\nu'\le\nu/d$, so there is a unique formal solution $H_c\in\Qbar[[z,c]]$. It converges. Write $H_c=1+zh$. The map
+\[
+h\longmapsto z^{-1}\Big(c-1+\big((1-c)L+cP\big)\big(1+z^dh(z^d)\big)^t\Big)
+\]
+is well defined on bounded holomorphic functions of $(z,c)$ on $\{|z|<b,\ |c|<2\}$, because the bracket vanishes at $z=0$. On the ball $\sup|h|\le M$ it is a contraction into itself once $M$ is large and $b$ is small: the dependence on $h$ carries the factor $z^{d-1}$. So $H_c$ is holomorphic near $(0,0)$, and $H_0=W$ is the product $W=\prod_{j\ge0}L(z^{d^j})^{t^j}=1/V$, $V=\prod_{j\ge0}R(z^{d^j})^{t^j}$. Since $H_c/W\to1$ as $c\to0$ uniformly near $z=0$, the germ $\log(H_c/W)$ with value $0$ at $c=0$ is holomorphic near $(0,0)$. Its coefficients $J_m=[c^m]\log(H_c/W)$ are holomorphic near $0$ and $J_m(0)=0$.
+
+Dividing the equation of $H_c$ by $W=L\,\sigma(W)^t$ gives $H_c/W=cV+(1-cR_P)\,\sigma(H_c/W)^t$ with $R_P=1-PR$. So $B=\sum_{m\ge1}J_mc^m$ satisfies
+\begin{equation}\label{eq:Brec}
+B=t\,\sigma B+\log\big(1+c\,(V\exp(-t\,\sigma B)-R_P)\big),\qquad J_m(0)=0,
+\end{equation}
+which determines the $J_m$ in turn. At order one, $J_1=V-R_P+t\,\sigma J_1$. At order two,
+\begin{equation}\label{eq:J2}
+J_2=t\,\sigma J_2-t\,V\,\sigma J_1-\tfrac12\,(V-R_P)^2 .
+\end{equation}
+In general the coefficient of $c^m$ in \eqref{eq:Brec}, besides $t\,\sigma J_m$, is a sum of terms
+\begin{equation}\label{eq:emission}
+\frac{(-1)^{l+1}}{l}\binom lb\,V^b(-R_P)^{l-b}\,[c^{m-l}]\exp(-tb\,\sigma B),\qquad 1\le l\le m,\ 0\le b\le l .
+\end{equation}
+Give $J_{m'}$ the weight $m'$. Every monomial of $[c^{m-l}]\exp(-tb\,\sigma B)$ has weight $m-l$. So $l$ factors $V$ or $R_P$ are paid for by a loss of exactly $l$ in weight.
+
+Values along the orbit are defined by the finite recursions. Let $x_j$ lie in the disc of convergence for $j\ge j_0$. If $R$ is regular and nonzero at every $x_j$, put $V(x_j)=R(x_j)V(x_{j+1})^t$ for $j<j_0$. If moreover $P$ is regular at every $x_j$, define $B(x_j,c)\in\C[[c]]$ for $j<j_0$ by \eqref{eq:Brec} read at $x_j$, and $J_m(x_j)=[c^m]B(x_j,c)$. These are the values of the analytic continuations of $V$ and of the $J_m$ along the orbit. For $j<k$,
+\begin{equation}\label{eq:Vshift}
+V(x_j)=\gamma_{j,k}\,V(x_k)^{t^{k-j}},\qquad \gamma_{j,k}=\prod_{j\le j'<k}R(x_{j'})^{t^{j'-j}}\ne0 .
+\end{equation}
+The values of a system $Z$ are defined in the same way by $Z(x_j)=f(x_j)+\sum_\mu g_\mu(x_j)V^\mu(x_j)+A\,Z(x_{j+1})$.
+
+We use two changes of the unknown that remove the terms free of products. For a law and a level $j$ put $\theta_j=t^j$, $u_j=t^{-j}$ and
+\begin{equation}\label{eq:centring}
+C_j(c)=-\sum_{j'<j}\theta_{j'}\log\big(1-cR_P(x_{j'})\big),\qquad b^{(j)}=\theta_jB(x_j,c)-C_j,\qquad a_j=\exp(-u_jC_j).
+\end{equation}
+Then $a_j\in\C[[c]]$, $a_j(0)=1$, and \eqref{eq:Brec} at $x_j$ reads
+\begin{equation}\label{eq:exactstep}
+\exp\big(u_jb^{(j)}\big)=\exp\big(u_jb^{(j+1)}\big)+c\,a_j\,V(x_j).
+\end{equation}
+Indeed $\exp(B(x_j,c))=cV(x_j)+(1-cR_P(x_j))\exp(tB(x_{j+1},c))$, and $u_jC_{j+1}=u_jC_j-\log(1-cR_P(x_j))$. So the passage from level $j+1$ to level $j$ is the map
+\begin{equation}\label{eq:step}
+\mathsf z\longmapsto\mathsf z+\theta_j\log\Big(1+c\,v\exp\big(-u_j(\mathsf z+C_j)\big)\Big),\qquad v=V(x_j),
+\end{equation}
+applied to $\mathsf z=b^{(j+1)}$. Its inverse is the same map with $-v$, by \eqref{eq:exactstep}. The constants $C_j$ depend only on earlier levels. No sum to infinity is involved.
+
+\subsection{The divisor of a product}\label{ss:divisor}
+
+Fix a weight $t\ge2$ and $R\in\C(z)$ with $R(0)=1$. Let $\phi(x)=\ord_xR$ for $x\in\C^*$, a function with finite support, and write $\sigma x=x^d$ on $\C^*$. A point $x$ is \emph{periodic} if $\sigma^\pi x=x$ for some $\pi\ge1$, and \emph{preperiodic} if some $\sigma^ex$ is periodic. These are roots of unity. For a root of unity $\omega$ whose order divides a power of $d$ put $i(\omega)=\min\{j\ge0:\omega^{d^j}=1\}$ and $\omega_j=\omega^{d^j}$.
+
+\begin{definition}\label{def:potential}
+The \emph{potential} $\nu_R\colon\C^*\to\Q$ of $R$ is defined as follows. If $x$ is not preperiodic, $\nu_R(x)=\sum_{l\ge0}t^l\phi(\sigma^lx)$, a finite sum. If $\beta$ is periodic of exact period $\pi$, $\nu_R(\beta)=-(t^\pi-1)^{-1}\sum_{l<\pi}t^l\phi(\sigma^l\beta)$. If $x$ is preperiodic and $e\ge1$ is least with $\sigma^ex$ periodic, $\nu_R(x)=\sum_{l<e}t^l\phi(\sigma^lx)+t^e\nu_R(\sigma^ex)$.
+\end{definition}
+
+\begin{lemma}\label{lem:potential}
+\textup{(a)} $\phi=\nu_R-t\,\nu_R\circ\sigma$ on $\C^*$.
+\textup{(b)} For $h\ge1$ let $g_h=\prod_{j<h}R(z^{d^j})^{t^j}$. Then $\ord_xg_h=\nu_R(x)-t^h\nu_R(\sigma^hx)$ for $x\in\C^*$, and for every $\omega$ with $i(\omega)\le h$,
+\[
+\ord_x\frac{g_h(z)}{g_h(\omega z)}=\nu_R(x)-\nu_R(\omega x),\qquad |\nu_R(x)-\nu_R(\omega x)|\le2\max|\phi|\;t^{i(\omega)} .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) is immediate off the cycles. On a cycle of period $\pi$, $\nu_R(\beta)-t\nu_R(\sigma\beta)=-(t^\pi-1)^{-1}\big(\phi(\beta)-t^\pi\phi(\sigma^\pi\beta)\big)=\phi(\beta)$. (b) Since $x\ne0$, $z\mapsto z^{d^j}$ is unramified at $x$, so $\ord_xg_h=\sum_{j<h}t^j\phi(\sigma^jx)$, which telescopes by (a). As $\sigma^h(\omega x)=\sigma^hx$, the first formula gives the second. The difference equals $\sum_{j<i(\omega)}t^j\big(\phi(\sigma^jx)-\phi(\sigma^j(\omega x))\big)$, which gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:rational}
+The product $V=\prod_{j\ge0}R(z^{d^j})^{t^j}$ is a rational function if and only if $\nu_R$ has finite support, if and only if $R=H/\sigma(H)^t$ for some $H\in\C(z)$ with $H(0)=1$. In that case $V=H$, and $H\in K(z)$ if $R\in K(z)$ for a subfield $K\subseteq\C$.
+\end{lemma}
+
+\begin{proof}
+If $V=H$ is rational, then $R=H/\sigma(H)^t$, and $\nu'=\operatorname{div}H|_{\C^*}$ is finitely supported with $\phi=\nu'-t\,\nu'\circ\sigma$. Then $\nu'=\nu_R$. Off the preperiodic points, $\nu'(x)=\sum_{l<N}t^l\phi(\sigma^lx)+t^N\nu'(\sigma^Nx)$ and the last term vanishes for large $N$. On a cycle the equations $\nu'(\beta)-t\nu'(\sigma\beta)=\phi(\beta)$ have a unique solution because $t^\pi\ne1$. The remaining values are then determined. Conversely, let $\nu_R$ be finitely supported. It is integer valued. This is clear off the cycles and their preimages. For a periodic $\beta$ there are infinitely many $x$ with $\sigma^ex=\beta$, $e\ge1$ least with $\sigma^ex$ periodic. Some such $x$ has $\nu_R(x)=0$, so $t^e\nu_R(\beta)\in\Z$. Also $(t^\pi-1)\nu_R(\beta)\in\Z$. So $\nu_R(\beta)\in\Z$. Put $H=\prod_x(1-z/x)^{\nu_R(x)}$. By Lemma~\ref{lem:potential}(a), $H/\sigma(H)^t$ and $R$ have the same divisor on $\C^*$ and the same value $1$ at $0$, so they are equal. Then $V=\lim_NH/\sigma^N(H)^{t^N}=H$ in $\C[[z]]$. The divisor of $H$ is determined by $R$, hence stable under the automorphisms of $\C$ over $K$, so $H\in K(z)$.
+\end{proof}
+
+Now let $R_1,\dots,R_m\in\C(z)$ have the same weight $t$, with $R_l(0)=1$, functions $\phi_l=\ord R_l$ and potentials $\nu_l=\nu_{R_l}$. Let $\mathsf P=\bigcup_l\operatorname{supp}\phi_l$. For $\gamma\in\C^m$ put $\nu_\gamma=\sum_l\gamma_l\nu_l$ and $\vec\nu=(\nu_1,\dots,\nu_m)$. Call $x,x'\in\C^*$ \emph{equivalent} if $\sigma^ax=\sigma^bx'$ for some $a,b\ge0$. The classes are of two types.
+
+A class $\mathcal C$ of \emph{type I} contains no preperiodic point. It carries a height $\operatorname{ht}\colon\mathcal C\to\Z$ with $\operatorname{ht}(\sigma x)=\operatorname{ht}(x)+1$. This is well defined because $\sigma^ax=\sigma^{a'}x$ forces $a=a'$ off the roots of unity. Two points of $\mathcal C$ have the same height if and only if their quotient is a root of unity whose order divides a power of $d$. If $\mathcal C$ meets $\mathsf P$, let $H_{\min}$ be the least height of a point of $\mathsf P\cap\mathcal C$, and let $\mathcal Y_{\mathcal C}$ be the set of $y\in\mathcal C$ of height $H_{\min}-1$ with $\vec\nu(y)\ne0$. It is finite: $\nu_l(y)\ne0$ forces $\sigma^ay\in\mathsf P$ for some $a$, and the height fixes $a$. If $\operatorname{ht}(y)=H_{\min}-1$ and $\sigma^ax=y$, then
+\begin{equation}\label{eq:testpoint}
+\vec\nu(x)=t^a\,\vec\nu(y),
+\end{equation}
+because the points $\sigma^jx$, $j<a$, lie below $\mathsf P$.
+
+A class $\mathcal C$ of \emph{type II} consists of roots of unity and contains one cycle $\mathcal Z_{\mathcal C}$. Let $\operatorname{dep}(x)$ be the least $e\ge0$ with $\sigma^ex\in\mathcal Z_{\mathcal C}$, let $e_0(\mathcal C)=\max\big(1,\max\operatorname{dep}(\mathsf P\cap\mathcal C)\big)$, and let $\mathcal Y_{\mathcal C}$ be the finite set of points of depth $e_0(\mathcal C)$. If $\operatorname{dep}(w)=e_0$ and $\sigma^ax=w$, then $\operatorname{dep}(\sigma^jx)=e_0+a-j>e_0$ for $j<a$, so $\sigma^jx\notin\mathsf P$ and again $\vec\nu(x)=t^a\vec\nu(w)$.
+
+Let $\mathcal Y$ be the union of the sets $\mathcal Y_{\mathcal C}$ over the finitely many classes that meet $\mathsf P$. We call its points \emph{test points}.
+
+\begin{lemma}\label{lem:testpoints}
+For $\gamma\in\C^m$, the function $\nu_\gamma$ has finite support if and only if $\gamma\cdot\vec\nu(y)=0$ for every $y\in\mathcal Y$. Consequently:
+\begin{enumerate}
+\item[(a)] the space $\Lambda_{\R}=\{\gamma\in\R^m:\nu_\gamma\text{ has finite support}\}$ is a subspace defined over $\Q$, and $\Lambda=\Lambda_{\R}\cap\Z^m$ is the lattice of $v\in\Z^m$ with $\prod_lV_l^{v_l}\in\C(z)$, where $V_l=\prod_jR_l(z^{d^j})^{t^j}$. In particular $\Z^m/\Lambda$ is free. \item[(b)] if $\Lambda=0$, the vectors $\vec\nu(y)$, $y\in\mathcal Y$, span $\C^m$, and $c_0=\min_{|\gamma|=1}\max_{y\in\mathcal Y}|\nu_\gamma(y)|>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $\gamma\cdot\vec\nu(y)\ne0$ for a test point $y$, then \eqref{eq:testpoint} gives infinitely many points in the support of $\nu_\gamma$. Conversely let $\gamma\cdot\vec\nu$ vanish on $\mathcal Y$. In a class of type I, $\nu_\gamma$ vanishes on the layer of height $H_{\min}-1$ (outside $\mathcal Y_{\mathcal C}$ already $\vec\nu=0$), and below it by \eqref{eq:testpoint}. On the finitely many layers between $H_{\min}$ and the largest height of a point of $\mathsf P$ the support is finite as above, and above them $\vec\nu=0$. In a class of type II, $\nu_\gamma$ vanishes at all depths $\ge e_0$, and there are finitely many points of smaller depth. In classes not meeting $\mathsf P$, $\vec\nu=0$. So $\Lambda_\R$ is the kernel of the rational matrix $(\nu_l(y))_{y,l}$, which is defined over $\Q$. For $v\in\Z^m$, $\nu_v$ is the potential of $\prod_lR_l^{v_l}$, the multiplier of $\prod_lV_l^{v_l}$, so (a) follows from Lemma~\ref{lem:rational}. A lattice cut out by a rational subspace is saturated. (b) If the vectors $\vec\nu(y)$ do not span, the kernel is a nonzero rational subspace, which contains a nonzero integer vector.
+\end{proof}
+
+By Lemma~\ref{lem:testpoints}, condition (M) for the products of one weight is the statement that finitely many rational vectors span. This is a finite computation with the divisors of the multipliers. Two consequences are recorded in the introduction: (M) holds when the divisor of $R$ on $\C^*$ is supported at one point $\xi$ with nonzero order $a$, and it fails for $R=(1-z^d/y)^t/(1-z/y)$. In the first case $\phi=a\delta_\xi$. If $\xi$ is not periodic, $\nu_R(y')=t^ea$ for every $y'$ with $\sigma^ey'=\xi$, $e\ge1$. If $\xi$ has period $\pi$, $\nu_R(\xi)=-a/(t^\pi-1)\ne0$ and $\nu_R(y')=t^e\nu_R(\xi)$ for the preimages $y'$ off the cycle. Either way $\nu_R$ has infinite support. In the second case $V/\sigma(V)^t=R$ for $V=1/(1-z/y)$.
+
+\begin{lemma}[separation of rotations]\label{lem:rotations}
+Assume that no nonzero integer vector $v$ makes $\prod_lV_l^{v_l}$ rational. There are $e_1\in\N$ and $c_1>0$, depending only on $d$, $t$ and $R_1,\dots,R_m$, such that for every $\gamma\in\C^m$ and every root of unity $\omega$ of order dividing a power of $d$ with $i(\omega)>e_1$ there is $x\in\C^*$ with
+\[
+|\nu_\gamma(x)-\nu_\gamma(\omega x)|\ \ge\ c_1\,|\gamma|\,t^{\,i(\omega)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $|\gamma|=1$ and $i=i(\omega)$, and choose $y\in\mathcal Y$ with $|\nu_\gamma(y)|\ge c_0$ (Lemma~\ref{lem:testpoints}(b)).
+
+\emph{Type I.} For $y$ of type I the set $\Psi_y$ of roots of unity $\kappa$ of $d$-power order with $\vec\nu(\kappa y)\ne0$ is finite, since $\kappa y$ has the height of $y$. Let $e_{\rm I}$ be the maximum of $i(\kappa)$ over the test points $y$ of type I and $\kappa\in\Psi_y$. If $i>e_{\rm I}+1$, put $a=i-e_{\rm I}-1$ and take $x$ with $\sigma^ax=y$. Then $\nu_\gamma(x)=t^a\nu_\gamma(y)$ by \eqref{eq:testpoint}. Also $\sigma^a(\omega x)=\omega_ay$ has height $H_{\min}-1$ and $i(\omega_a)=e_{\rm I}+1$, so $\vec\nu(\omega_ay)=0$ and $\nu_\gamma(\omega x)=t^a\nu_\gamma(\omega_ay)=0$. Hence $|\nu_\gamma(x)-\nu_\gamma(\omega x)|\ge c_0t^{\,i-e_{\rm I}-1}$.
+
+\emph{Type II.} Let $y=w$ have depth $e_0$ in a class with cycle $\mathcal Z$, and let $C_{\mathcal Z}=\max\{|\nu_\gamma(\beta)|:\beta\in\mathcal Z,\ |\gamma|=1\}$. Assume $i>2e_0$. For $\beta'\in\mathcal Z$ the point $w'=\omega_{i-e_0}\beta'$ has depth exactly $e_0$: $\sigma^{e_0}w'=\sigma^{e_0}\beta'\in\mathcal Z$, while $\sigma^{e_0-1}w'=\omega_{i-1}\sigma^{e_0-1}\beta'$ is a preimage of a cycle point different from its preimage in the cycle, because $\omega_{i-1}\ne1$. Put $c'=c_0t^{-e_0}/2$.
+(a) If $|\nu_\gamma(\omega_{i-e_0}\beta')|\ge c'$ for some $\beta'\in\mathcal Z$, let $x\in\mathcal Z$ with $\sigma^{i-e_0}x=\beta'$. Then $\sigma^{i-e_0}(\omega x)=w'$, so $\nu_\gamma(\omega x)=t^{i-e_0}\nu_\gamma(w')$, and $|\nu_\gamma(x)-\nu_\gamma(\omega x)|\ge c't^{\,i-e_0}-C_{\mathcal Z}$.
+(b) Otherwise take $x$ with $\sigma^{i-2e_0}x=w$. Then $\nu_\gamma(x)=t^{i-2e_0}\nu_\gamma(w)$, and $\sigma^{i-e_0}(\omega x)=\omega_{i-e_0}\sigma^{e_0}w=w'$ with $\beta'=\sigma^{e_0}w\in\mathcal Z$, so $|\nu_\gamma(\omega x)|<c't^{\,i-e_0}$. Hence $|\nu_\gamma(x)-\nu_\gamma(\omega x)|\ge t^{\,i-2e_0}(c_0-t^{e_0}c')=c_0t^{\,i-2e_0}/2$.
+In both cases the difference is at least $c_0t^{\,i-2e_0}/4$ once $t^{\,i-2e_0}\ge4C_{\mathcal Z}/c_0$. Since there are finitely many test points, $e_1$ and $c_1$ can be chosen accordingly.
+\end{proof}
+
+For $R=1/(1-z/\xi)$ with $\xi^d=\xi$ the class of $\xi$ has type II, $\nu_R(\xi)=1/(t-1)$ and $\nu_R(\omega\xi)=t^{i(\omega)}/(t-1)$. Then $\nu_R(\xi)-\nu_R(\omega\xi)$ is minus the number of poles counted along the orbit, and case (a) is a comparison of pole orders. For a polynomial $R$ all values of $\phi$ are nonnegative and no comparison of poles is available, but Lemma~\ref{lem:rotations} still holds.
+
+\subsection{Systems}\label{ss:systems}
+
+We now return to the data of Section~\ref{sec:intro}. Recall $D=\operatorname{diag}(t_1,\dots,t_n)$, the primitive exponents and the functions $\varrho_{e,\nu}$ of \eqref{eq:varrho}. The identity $\sigma^e(V^{D^e\nu})=V^\nu/\varrho_{e,\nu}$ follows by induction on $e$ from $\sigma(V^{D\kappa})=V^\kappa/R^\kappa$, where $R^\kappa=\prod_iR_i^{\kappa_i}$. Under (P), $\varrho_{e,\nu}$ is regular and nonzero on the orbit.
+
+A system is \emph{reduced} if all its exponents are primitive. The first lemma replaces every system by a reduced one with the coefficients $\hat g_\nu$ of \eqref{eq:ghat}. For $\mu\in\fM$ write $\mu=D^{e(\mu)}\nu$ with $\nu$ primitive.
+
+\begin{lemma}\label{lem:reduction}
+Let $Z$ be a system and
+\[
+E=\sum_{\mu\in\fM}\ \sum_{i<e(\mu)}A^i\big(\sigma^i(g_\mu V^\mu)-g_\mu(0)\big),\qquad Z^\flat=Z-E .
+\]
+Then $Z^\flat(0)=0$ and
+\[
+Z^\flat=f^\flat+\sum_{\nu\ \mathrm{primitive}}\hat g_\nu V^\nu+A\,\sigma Z^\flat,\qquad f^\flat=f+(1-A)\sum_{\mu}\sum_{i<e(\mu)}A^ig_\mu(0),
+\]
+so $Z^\flat$ is a reduced system. Every coordinate of $E(x_j)$ lies in $\Qbar\big(V_1(x_j),\dots,V_n(x_j)\big)$.
+\end{lemma}
+
+\begin{proof}
+$E(0)=0$ since $V^\mu(0)=1$, so $Z^\flat(0)=0$. Let $E_0=\sum_\mu\sum_{i<e(\mu)}A^i\sigma^i(g_\mu V^\mu)$, so that $E_0-E$ is a constant vector $\epsilon_0$. Then $A\,\sigma E_0=\sum_\mu\sum_{1\le i\le e(\mu)}A^i\sigma^i(g_\mu V^\mu)$ and
+\[
+E_0-A\,\sigma E_0=\sum_{e(\mu)\ge1}\Big(g_\mu V^\mu-A^{e(\mu)}\sigma^{e(\mu)}(g_\mu V^\mu)\Big).
+\]
+Subtract this from $Z-A\,\sigma Z=f+\sum_\mu g_\mu V^\mu$, and use $\sigma^e(g_{D^e\nu}V^{D^e\nu})=\sigma^e(g_{D^e\nu})V^\nu/\varrho_{e,\nu}$. This gives $(Z-E_0)-A\,\sigma(Z-E_0)=f+\sum_\nu\hat g_\nu V^\nu$. Since $Z^\flat=Z-E_0+\epsilon_0$, the equation of $Z^\flat$ follows with $f^\flat=f+(1-A)\epsilon_0$. Finally, for $i<e(\mu)$ and $\mu=D^e\nu$, $\sigma^i(V^\mu)=V^{D^{e-i}\nu}/\varrho_{i,D^{e-i}\nu}$ is a Laurent monomial in the $V_l$ times a rational function regular and nonzero on the orbit.
+\end{proof}
+
+\begin{lemma}[row test]\label{lem:rowtest}
+Let $Z$ be a reduced system of size $\ell$ with data over a number field $K'\ni\alpha$, assume \textup{(P)}, and let $\rho\in K'^{1\times\ell}$. The following are equivalent: \textup{(i)} $\rho A^j\hat g_\nu=0$ in $K'(z)$ for all $\nu$ and $\ell\le j<2\ell$, \textup{(ii)} the same for all $j\ge\ell$, \textup{(iii)} $\rho A^j\hat g_\nu(x_j)=0$ for all $\nu$ and all large $j$. If they hold, $\rho Z(\alpha)$ is algebraic over $\cA(V_1(\alpha),\dots,V_n(\alpha))$.
+\end{lemma}
+
+\begin{proof}
+Fix $\nu$ and put $s_j=\rho A^j\hat g_\nu$. Write the characteristic polynomial of $A$ as $T^{\ell_0}\chi_1(T)$ with $\chi_1(0)\ne0$. For $j\ge\ell_0$ the sequence $(s_j)$ satisfies the linear recurrence with characteristic polynomial $\chi_1$, whose constant term is nonzero, so the recurrence runs in both directions on $j\ge\ell_0$. As $\deg\chi_1\le\ell$, the $\ell$ consecutive zeros in (i) give $s_j=0$ for all $j\ge\ell_0$. So (i) implies (ii), and (ii) implies (iii). Suppose (iii). Let $q$ be a common denominator of the entries of $\hat g_\nu$, nonzero on the orbit. The numerator $N_j=\rho A^j(q\hat g_\nu)$ is a polynomial of bounded degree with coefficients in $K'$, and the projective height $h(N_j)$ of its coefficient vector is $O(j+1)$. If $N_j\ne0$ and $N_j(x_j)=0$, divide by the leading coefficient and estimate $|x_j|_v$ at each place where it exceeds $1$. This gives $h(x_j)\le h(N_j)+\log(1+\deg N_j)$. But $h(x_j)=d^jh(\alpha)$ and $h(\alpha)>0$, since $\alpha$ is not zero and not a root of unity. So $N_j=0$ for all large $j$, and the recurrence gives (ii).
+
+For the last statement split the inhomogeneous term as $\big(f+\sum_\nu\hat g_\nu\big)+\sum_\nu\hat g_\nu(V^\nu-1)$, and write $Z=Z_1+Z_2$ accordingly. Both parts vanish at $0$. The coordinates of $Z_1(\alpha)$ are values of a system with rational inhomogeneous term, hence lie in $\cA$. Since $\rho A^j\hat g_\nu=0$ for $j\ge\ell$,
+\[
+\rho Z_2(\alpha)=\sum_{j<\ell}\sum_\nu\rho A^j\hat g_\nu(x_j)\big(V^\nu(x_j)-1\big),
+\]
+and each $V_i(x_j)$ is algebraic over $\Qbar(V_i(\alpha))$ by \eqref{eq:Vshift}.
+\end{proof}
+
+\emph{Levels.} Let $\mathfrak b_1,\dots,\mathfrak b_B$ be the classes of products of equal weight, in decreasing order of the weight, and write $t_{[b]}$ for the weight of the class $\mathfrak b_b$. The \emph{leading class} of a nonzero $\nu\in\Z^n$ is the least $b$ with $\nu|_{\mathfrak b_b}\ne0$. For a reduced system put
+\[
+\mathcal N_b=\big\{\rho:\ \rho A^j\hat g_\nu=0\ \text{for all }j\ge0\text{ and all }\nu\text{ of leading class}<b\big\}.
+\]
+This is a decreasing flag of row spaces, and $\mathcal N_bA\subseteq\mathcal N_b$. Choose coordinates $Z'=MZ$ adapted to the flag: a basis of $\mathcal N_{B+1}$, extended to $\mathcal N_B$, and so on. A coordinate whose row lies in $\mathcal N_b$ has \emph{level $\ge b$}. Iterating the system $h$ times, such a coordinate with row $\rho_a$ satisfies
+\begin{equation}\label{eq:iterate}
+Z'_a(z)=\sum_{j<h}\rho_aA^j\Big(f+\sum_{\nu}\hat g_\nu V^\nu\Big)(z^{d^j})+\rho_aA^hZ(z^{d^h}),\qquad\rho_aA^h\in\mathcal N_b .
+\end{equation}
+In the sum only exponents $\nu$ of leading class $\ge b$ occur, so no $V_l$ with $l$ in a class $<b$ appears. The last term is a constant combination of coordinates of level $\ge b$.
+
+\subsection{Systems with rational inhomogeneous term}\label{ss:rational}
+
+These are the linear Mahler systems $F=u+C\,\sigma F$ with a constant matrix $C$, $u$ rational, regular at $0$ and on the orbit, and $F(0)=u(0)=0$. We need four facts about them. The first two are functional, the third transfers independence to values, and the fourth arranges a convenient basis.
+
+\begin{lemma}\label{lem:linear}
+\textup{(a)} \emph{Separation by eigenvalue.} Let $f_\kappa=v_\kappa+\kappa\,\sigma f_\kappa$ with $\kappa$ in a finite set of distinct nonzero constants, $v_\kappa$ rational and $f_\kappa\in\C[[z]]$. If $\sum_\kappa f_\kappa\in\C(z)$, then every $f_\kappa\in\C(z)$.
+
+\textup{(b)} Let $F=u+C\,\sigma F$ with $C\in M_\ell(\C)$ and $u\in\C(z)^\ell$ regular at $0$, $u(0)=0$. If no nonzero $b\in\C^{1\times\ell}$ has $bF\in\C(z)$, then $C$ is invertible and the coordinates of $F$ are algebraically independent over $\C(z)$.
+
+\textup{(c)} If moreover $C$, $u$ are defined over $\Qbar$ and $u$ is regular on the orbit of $\alpha$, $0<|\alpha|<1$, then the coordinates of $F(\alpha)$ are algebraically independent over $\Qbar$.
+
+\textup{(d)} Let $G=v+A\,\sigma G$ be a system with rational inhomogeneous term over $\Qbar$, of size $m$, and let $\mathcal R_0\subset\Qbar^{1\times m}$ be a set of rows such that no nonzero combination of the series $\rho G$, $\rho\in\mathcal R_0$, is rational. Then there are rows $c_1,\dots,c_k\in\Qbar^{1\times m}$, containing $\mathcal R_0$, such that $F=(c_aG)_a$ satisfies $F=u+C\,\sigma F$ with $C$ invertible over $\Qbar$, $u$ rational over $\Qbar$, regular at $0$ and on the orbit, $u(0)=0$, no nonzero constant combination of the coordinates of $F$ is rational, and every coordinate of $G$ is a constant combination of coordinates of $F$ plus a rational function over $\Qbar$, regular at $0$ and on the orbit, vanishing at $0$. If $A$, $v$ and $\mathcal R_0$ are defined over a subfield $K'\subset\Qbar$, the rows $c_a$ can be taken over $K'$, and then $C$, $u$ are defined over $K'$.
+\end{lemma}
+
+\begin{proof}
+(a) Fix $\kappa_1$. Then $\sum_\kappa f_\kappa-\kappa_1\sigma\big(\sum_\kappa f_\kappa\big)=\sum_\kappa v_\kappa+\sum_{\kappa\ne\kappa_1}(\kappa-\kappa_1)\sigma f_\kappa$, so $\sigma\big(\sum_{\kappa\ne\kappa_1}(\kappa-\kappa_1)f_\kappa\big)$ is rational. A power series $f$ with $f(z^d)$ rational is rational: the rational function $f(z^d)$ is invariant under $z\mapsto\eta z$, $\eta^d=1$, hence a rational function of $z^d$. Induction on the number of terms.
+
+(b) Decompose $\C^\ell$ into the generalized kernel of $C$ and a complementary $C$-stable subspace. On the first summand $F_0=u_0+C_0\,\sigma F_0$ with $C_0$ nilpotent, so $F_0=\sum_{j<\ell}C_0^j\sigma^j(u_0)$ is rational. By hypothesis this summand is zero, and $C$ is invertible. Change coordinates by a constant matrix so that $C$ is lower triangular. The hypothesis is unchanged. Order the monomials $T^\beta$ in $T=(T_1,\dots,T_\ell)$ by total degree and then lexicographically with $T_\ell>\dots>T_1$. Then the leading monomial of $(u+CT)^\beta$ is $T^\beta$, with coefficient $\lambda_\beta=\prod_iC_{ii}^{\beta_i}\ne0$. Suppose some nonzero $P\in\C(z)[T]$ vanishes at $F$. Choose one with the smallest leading monomial $T^\beta$, with leading coefficient $1$. Then $Q(z,T)=P(z,u+CT)-\lambda_\beta P(z^d,T)$ vanishes at $\sigma F$ and has a smaller leading monomial. If $Q\ne0$, write each coefficient as $\sum_{r<d}z^rq_r(z^d)$. Then $\sum_rz^rQ_r(z^d,F(z^d))=0$, and the terms have Laurent exponents in distinct classes modulo $d$, so each vanishes. Some $Q_r\ne0$ then vanishes at $F$ with a leading monomial smaller than $T^\beta$. This contradicts the choice of $P$. Hence $P(z,u+CT)=\lambda_\beta P(z^d,T)$. Differentiate in $T$ and evaluate at $T=\sigma F$: the row $g=\nabla_TP(z,F)$ of Laurent series satisfies $gC=\lambda_\beta\,\sigma g$. Comparing coefficients of $z^N$, $g_NC=0$ if $d\nmid N$ and $g_NC=\lambda_\beta g_{N/d}$ if $d\mid N$. If some $g_N\ne0$ with $N\ne0$, take one with $|N|$ least. Then $g_{N/d}=0$ or $d\nmid N$, and in both cases $g_N=0$, a contradiction. So $g$ is a constant row. Each $\partial_{T_k}P-g_k$ vanishes at $F$ and has a smaller leading monomial than $P$, so it is zero. Hence $P=gT+p_0(z)$ with $g\ne0$, and $gF=-p_0$ is rational, against the hypothesis.
+
+(c) The column $(F,1)$ satisfies $(F,1)^{\mathsf t}(z)=\begin{pmatrix}C&u(z)\\0&1\end{pmatrix}(F,1)^{\mathsf t}(z^d)$, a linear Mahler system whose matrix is defined and invertible at every $x_j$. By Nishioka's theorem \cite{Nishioka90} (see \cite[Theorem~1.1]{AF23}), the transcendence degree over $\Qbar$ of $F(\alpha)$ equals that of $F$ over $\Qbar(z)$, which is $\ell$ by (b).
+
+(d) Let $\mathcal E=\{b\in\C^{1\times m}:bG\in\C(z)\}$. If $b\in\mathcal E$, applying an automorphism $\tau$ of $\C$ over $\Qbar$ to the coefficients of the identity $bG=r$ gives $\tau(b)G=\tau(r)$. So $\mathcal E$ is stable under all such $\tau$ and is defined over $\Qbar$. If $bG\in\C(z)$ then $\sigma(bAG)=bG-bv$ is rational, so $bA\in\mathcal E$: thus $\mathcal EA\subseteq\mathcal E$. A power series over $\Qbar$ that is rational over $\C$ is rational over $\Qbar$. The rational functions $bG$, $b\in\mathcal E$, form a finite-dimensional space, so they are regular on a common disc $|z|<\varrho_0$. For $b\in\mathcal E$ and $N\ge0$, $bG=\sum_{i<N}\sigma^i(bA^iv)+\sigma^N(bA^NG)$. Choosing $N$ with $|x_N|<\varrho_0$ shows that $bG$ is regular at $\alpha$, and the same at every $x_j$. Now choose rows $c_1,\dots,c_k$ over $\Qbar$ containing $\mathcal R_0$ whose classes form a basis of $\Qbar^{1\times m}$ modulo $\mathcal E\cap\Qbar^{1\times m}$. This is possible since $\mathcal R_0$ is independent modulo $\mathcal E$. Write $c_aA=\sum_{a'}C_{aa'}c_{a'}+e_a$ with $e_a\in\mathcal E$. Then $F=(c_aG)_a$ satisfies $F=u+C\,\sigma F$ with $u=(c_av+\sigma(e_aG))_a$, rational over $\Qbar$, regular at $0$ and on the orbit, and $u(0)=0$. If $\gamma C=0$ for a row $\gamma\ne0$, then $\gamma F=\gamma u$ is rational and $\sum_a\gamma_ac_a\in\mathcal E$, which is impossible. So $C$ is invertible, and for the same reason no nonzero constant combination of $F$ is rational. Every row of $\Qbar^{1\times m}$ is a combination of the $c_a$ plus an element of $\mathcal E$, which gives the next assertion. Over a subfield $K'$ the same argument applies, since $\mathcal E$ is then stable under the automorphisms of $\C$ over $K'$ and is defined over $K'$.
+\end{proof}
+
+Parts (b) and (c) for systems with constant matrix are also due to Nishioka \cite{Nishioka96T}. By (d) and (c), the field $\cA$ is generated by the values at $\alpha$ of systems $F=u+C\,\sigma F$ with $C$ invertible whose coordinates are algebraically independent over $\C(z)$, and any prescribed finite set of systems with rational inhomogeneous term may be taken among their coordinates up to rational functions.
+
+\emph{First coefficients.} For a product $i$ with $|\Lambda_i|\ge2$ and $\lambda\ne\lambda_0=\lambda_0(i)$ put
+\begin{equation}\label{eq:Ufirst}
+h_{i\lambda}=(P_{i\lambda}-P_{i\lambda_0})R_i,\qquad U_{i\lambda}=J^{i\lambda}_1-J^{i\lambda_0}_1=h_{i\lambda}+t_i\,\sigma U_{i\lambda}.
+\end{equation}
+The second identity holds since $R_{i\lambda}-R_{i\lambda_0}=-h_{i\lambda}$. So $U_{i\lambda}$ is a system with rational inhomogeneous term, and under (P) its value at $\alpha$ lies in $\cA$: in logarithmic coordinates the first differences between laws on the same product are values of systems with rational inhomogeneous term. Put
+\begin{equation}\label{eq:finitesum}
+S_{i\lambda j}=\sum_{j'<j}t_i^{j'}h_{i\lambda}(x_{j'}),\qquad\text{so that}\qquad S_{i\lambda j}+t_i^jU_{i\lambda}(x_j)=U_{i\lambda}(\alpha).
+\end{equation}
+
+\begin{lemma}\label{lem:firstcoef}
+Assume \textup{(P)}. For a product $i$ with $|\Lambda_i|\ge2$ the following are equivalent: \textup{(N)} holds for $i$. No nonzero complex combination of the $U_{i\lambda}$, $\lambda\ne\lambda_0$, is rational. The numbers $1$ and $U_{i\lambda}(\alpha)$, $\lambda\ne\lambda_0$, are linearly independent over $\Qbar$. The same holds for \textup{(N*)} and the $U_{i\lambda}$ of all products of one weight.
+\end{lemma}
+
+\begin{proof}
+The space of complex vectors $\gamma$ with $\sum\gamma_\lambda U_{i\lambda}$ rational is defined over $\Qbar$, as in the proof of Lemma~\ref{lem:linear}(d). If $\sum\gamma_\lambda U_{i\lambda}=G$ is rational, then $G$ is regular at $0$ and $G-t_i\,\sigma G=\sum\gamma_\lambda h_{i\lambda}$, so (N) fails. Conversely, if $\sum\gamma_\lambda h_{i\lambda}=G-t_i\,\sigma G$ with $G$ rational and regular at $0$, then $X=\sum\gamma_\lambda U_{i\lambda}-(G-G(0))$ satisfies $X=t_i\,\sigma X$ and $X(0)=0$, so $X=0$. This proves the first equivalence. If no combination is rational, Lemma~\ref{lem:linear}(b),(c) make the $U_{i\lambda}(\alpha)$ algebraically independent over $\Qbar$. If $\sum\gamma_\lambda U_{i\lambda}=G-G(0)$ with algebraic $\gamma\ne0$, then $G$ is regular on the orbit: a pole at $x_j$ would propagate through $G=\sum\gamma_\lambda h_{i\lambda}+t_i\,\sigma G$ to every $x_{j'}$, $j'\ge j$, while $G$ is regular near $0$. So $\sum\gamma_\lambda U_{i\lambda}(\alpha)=G(\alpha)-G(0)\in\Qbar$. The argument for (N*) is the same.
+\end{proof}
+
+The next lemma is the arithmetic input that makes the differences between laws visible in Section~\ref{sec:leading}.
+
+\begin{lemma}[finite sums]\label{lem:finitesums}
+Assume \textup{(P)} and \textup{(N)} for the product $i$. Let $K'$ be a number field containing $\alpha$ and all coefficients in use, let $\hat B$, $\hat A$ be constant matrices over $K'$ and $\hat g$ a rational column over $K'$, regular at $0$ and on the orbit, and put $w_j=\hat B\hat A^j\hat g(x_j)$. Let $p\ge2$ and $j_0\ge0$. Then the sequences $(S_{i\lambda j}t_i^{-\kappa j})_{j\ge j_0}$, $\lambda\ne\lambda_0$, $0\le\kappa\le p-2$, are linearly independent over any field $\mathbb F$ generated over $\C$ by indeterminates, modulo the span of the coordinate sequences of $(w_j)_{j\ge j_0}$ and of finitely many sequences $(t_i^{mj})_{j\ge j_0}$, $m\in\Z$.
+\end{lemma}
+
+\begin{proof}
+All the sequences take values in $K'$. The coefficient vectors of the linear relations among finitely many such sequences form the kernel of a matrix over $K'$ with finitely many columns. Its kernel over $\mathbb F$ is the kernel over $K'$ tensored with $\mathbb F$. So a relation over $\mathbb F$ involving some $S$-sequence gives one over $K'$ with the same property. Let $\kappa_0$ be the least $\kappa$ with a nonzero coefficient at some $S_{i\lambda j}t_i^{-\kappa j}$, and multiply the relation by $t_i^{\kappa_0j}$. The part coming from the $S$-sequences tends to $\ell_0=\sum_\lambda a_\lambda U_{i\lambda}(\alpha)$ with $a\in K'^{\Lambda_i\setminus\{\lambda_0\}}$ nonzero, since $S_{i\lambda j}\to U_{i\lambda}(\alpha)$ and $t_i^{-j}\to0$. By Lemma~\ref{lem:firstcoef}, $\ell_0\notin K'$. The rest, $s_j=t_i^{\kappa_0j}\big(\sum_kb_kw_{j,k}+\sum_m\gamma_mt_i^{mj}\big)$, tends to $-\ell_0$. Replacing $\hat g(x_j)$ by $\hat g(0)$ changes $s_j$ by $O(\Delta^j|x_j|)$ for a fixed $\Delta$, which tends to $0$. The resulting sequence $s'_j$ has a generating function $G(z)=\sum_js'_jz^j$ in $K'(z)$, by the geometric series of the matrix $t_i^{\kappa_0}\hat A$. By Abel's theorem $(1-z)G(z)\to-\ell_0$ as $z\uparrow1$. A rational function with a finite limit along a real segment ending at $1$ is regular at $1$, so $-\ell_0=\big((1-z)G(z)\big)|_{z=1}\in K'$. This is a contradiction.
+\end{proof}
+
+\subsection{Conjugate data}\label{ss:conjugates}
+
+Let $K=\Q(\alpha)$ and let $K''\subset\C$ be a finite Galois extension of $K$ containing all coefficients in use, with $\Gamma=\operatorname{Gal}(K''/K)$. For $\tau\in\Gamma$ and $g\in K''[[z]]$ let $g^\tau$ be the series with coefficients $\tau([z^m]g)$. Then $V_i^\tau=\prod_jR_i^\tau(z^{d^j})^{t_i^j}$, the $(J^{i\lambda}_m)^\tau$ are the logarithmic parameter coefficients of the laws $P^\tau_{i\lambda}$ of $V^\tau_i$, and a system $Z$ has the conjugate $Z^\tau=f^\tau+\sum_\mu g^\tau_\mu(V^\tau)^\mu+A^\tau\sigma Z^\tau$. Since $x_j\in K$, the $\tau$-data satisfy the regularity conditions of (P) and $Z^\tau(x_j)=\tau(Z(x_j))$ whenever the values lie in $K''$. They satisfy (M), (N) and (N*) when the given data do: conjugate the identities, using that the rational functions in (M) have coefficients in $K''$ by Lemma~\ref{lem:rational}.
+
+A system with rational inhomogeneous term over $K''$ can be written over $K$. Let $\omega_1,\dots,\omega_e$ be a basis of $K''$ over $K$. Writing vectors of $K''^\ell$ in coordinates over $K$, multiplication by $C$ becomes a matrix $\tilde C$ over $K$, $u$ becomes a column $\tilde u$ over $K(z)$ with the same regularity, and $F=\sum_a\omega_a\tilde F_a$ with $\tilde F=\tilde u+\tilde C\,\sigma\tilde F$. So the field $\cA$ is also generated by the values at $\alpha$ of systems with rational inhomogeneous term over $K$, and a finite collection of such systems over $K''$ that is stable under $\Gamma$ has its coordinates in the $K''$-span of the coordinates of one system over $K$.
+\section{The leading term of a transported relation}\label{sec:leading}
+
+An algebraic relation among the values at $\alpha$ is transported to the point $x_k$ by the recursions of Section~\ref{ss:laws}. Each value $V_i(x_j)$ becomes a power $V_i(x_k)^{t_i^{k-j}}$ times a constant, and the recursion of the logarithmic parameter coefficients turns the relation into a polynomial in the terminal values whose exponents in the products are sums of a bounded number of such powers. This section finds, in this polynomial, one monomial in the products whose coefficient is a nonzero polynomial in the variables of the systems with rational inhomogeneous term alone, and which is isolated from all other monomials. The argument is formal. We replace the numerical exponents $t_i^{k-j}$ by digits $t_i^{-j}$ and study the transport of an arbitrary polynomial. The numerical relation is never differentiated. The constants that represent the values of the products along the orbit enter only through the formal check.
+
+Subsection~\ref{ss:digits} is a lemma on sums of digits. Subsection~\ref{ss:steps} sets up the variables and the steps for one product and proves that the derivations attached to late levels see every variable of the product. Subsection~\ref{ss:formal} introduces the general setting needed for conjugate data, and Subsection~\ref{ss:choice} chooses the leading exponent and proves Proposition~\ref{prop:leading}.
+
+\subsection{Sparse digit sums}\label{ss:digits}
+
+\begin{lemma}[blocks]\label{lem:blocks}
+Let $t\ge2$, $r\ge1$, $g_0\in\Z$, $M\ge1$, and let $g$ be an integer with $t^g>M$. Let $l_1<\dots<l_q$ be integers and $y_1,\dots,y_q\in\Z^r$ with $\sum_i|y_i|_\infty\le M$ and $\sum_iy_it^{-l_i}\in t^{-g_0}\Z^r$. If $l_i-\max(l_{i-1},g_0)\ge g$ (for $i=1$: $l_1-g_0\ge g$), then $\sum_{i'\ge i}y_{i'}t^{-l_{i'}}=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=\sum_{i'\ge i}y_{i'}t^{-l_{i'}}$ and $l^-=\max(l_{i-1},g_0)$. The complementary sum lies in $t^{-l^-}\Z^r$, and so does the total, so $\varrho\in t^{-l^-}\Z^r$. But $|\varrho|_\infty\le Mt^{-l_i}<t^{g-l_i}\le t^{-l^-}$. So $\varrho=0$.
+\end{proof}
+
+Call an index $i$ as in the lemma a \emph{cut}. The cuts divide the levels into consecutive \emph{$g$-blocks}. The block of the smallest levels is \emph{initial} if $l_1-g_0<g$. Otherwise there is no initial block. By the lemma every block that is not initial has $\sum_{i\in\text{block}}y_it^{-l_i}=0$, and the initial block carries the total sum, which is $0$ if there is no initial block.
+
+We use the lemma as follows. A \emph{digit} is a vector $\kappa t^{-j}\in t^{-j}\Z^r$ with $|\kappa|_\infty\le C$, placed at the \emph{level} $j$ (the vector $\kappa$ may be $0$). Two finite families of digits are given, ours and a competitor's, each with at most $s$ digits, and vectors $e,e'\in t^{-g_0}\Z^r$. We apply Lemma~\ref{lem:blocks} to the differences of the two families collected by level, with $M=2sC$.
+
+\begin{corollary}\label{cor:digits}
+Assume that all levels of both families are at least $g_0$, and that the levels of our digits are at least $g_0+(s+2)g$ and pairwise at least $(s+2)g$ apart. If $e+\sum(\text{our digits})=e'+\sum(\text{competitor's digits})$, then for each of our digits the competitor's digits whose levels lie in its $g$-block sum to it, and the remaining competitor's digits sum to $e-e'$, block by block to $0$ outside the initial block.
+\end{corollary}
+
+\begin{proof}
+Consecutive levels in one block differ by less than $g$. Between two of our levels, and between $g_0$ and our least level, there are at most $s$ competitor's levels. So these intervals of length at least $(s+2)g$ contain a gap of length at least $g$ between consecutive levels, that is a cut. Hence a block contains at most one of our levels, and a block containing one is not initial. Lemma~\ref{lem:blocks} gives the sums block by block.
+\end{proof}
+
+\subsection{Steps and derivations for one product}\label{ss:steps}
+
+Fix $p\ge1$ and work modulo $c^{p+1}$. For a product $i$ with a nonempty set of laws $\Lambda_i$ and base law $\lambda_0$, and a level $j$, put $\theta_{ij}=t_i^j$, $u_{ij}=t_i^{-j}$, and let $C_{i\lambda j}\in\C[[c]]$ be the constants \eqref{eq:centring} of the law $\lambda$. By \eqref{eq:finitesum},
+\begin{equation}\label{eq:Cdiff}
+[c]\big(C_{i\lambda j}-C_{i\lambda_0j}\big)=-\sum_{j'<j}\theta_{ij'}\big(R_{i\lambda}-R_{i\lambda_0}\big)(x_{j'})=S_{i\lambda j}.
+\end{equation}
+The formal variables attached to the product $i$ are:
+\begin{itemize}
+\item an observation variable $Y_{(i)}$, the first coefficient of the base law, and $b_{im}$ for $2\le m\le p$. The base series is $b_i=Y_{(i)}c+\sum_{m=2}^pb_{im}c^m$. \item for $\lambda\ne\lambda_0$, variables $\chi_{i\lambda m}$, $2\le m\le p$, with $\chi_{i\lambda}=\sum_{m=2}^p\chi_{i\lambda m}c^m$, and a passive symbol $F_{i\lambda}$. The series of the law $\lambda$ is $b_i+F_{i\lambda}c+\chi_{i\lambda}$.
+\end{itemize}
+Further observation variables $Y=(Y_1,\dots,Y_{\hat r})$ contain the $Y_{(i)}$, and vectors $w^{(i)}_j\in\C^{\hat r}$ are given with $(w^{(i)}_j)_{(i)}=\theta_{ij}$. Passive variables $F$ are given, and the $F_{i\lambda}$ are fixed affine-linear forms in them.
+
+For a scalar $v$ the \emph{step} $\Psi^{(i)}_j(v)$ sends the series $\mathsf z$ of each law $\lambda$ of the product $i$ to \eqref{eq:step} with the constants $C_{i\lambda j}$, that is to $\mathsf z+\theta_{ij}\log\big(1+cv\exp(-u_{ij}(\mathsf z+C_{i\lambda j}))\big)$, sends $Y$ to $Y+w^{(i)}_jv$, and fixes all other variables. The coefficient of $c$ of every law gains $\theta_{ij}v$, so the two prescriptions agree on $Y_{(i)}$ and the differences $F_{i\lambda}$ of first coefficients are preserved. The inverse of $\Psi^{(i)}_j(v)$ is $\Psi^{(i)}_j(-v)$. Steps of different products commute when $(w^{(i')}_j)_{(i)}=0$ for $i'\ne i$, because they act on disjoint sets of series and by translations on $Y$.
+
+\emph{Weights.} Give $b_{im}$ the weight $m$, $\chi_{i\lambda m}$ the weight $m-1$, each $Y$ the weight $1$ and $F$ the weight $0$. A term containing $v^q$, $q\ge1$, in a step or its inverse has weight lower by at least $q$. For the base series this is the computation after \eqref{eq:emission}: the coefficient of $c^m$ of the term with $v^q$ is a multiple of $v^q[c^{m-q}]\big(a^q\exp(-qu_{ij}b_i)\big)$, and the coefficients of $a=\exp(-u_{ij}C_{i\lambda_0j})$ of positive order lower the weight further. For a difference, the coefficient is, up to a scalar,
+\[
+v^q\,[c^{m-q}]\Big(\exp\big(-qu_{ij}(b_i+C_{i\lambda_0j})\big)\big(\exp(-qu_{ij}(F_{i\lambda}c+\chi_{i\lambda}+C_{i\lambda j}-C_{i\lambda_0j}))-1\big)\Big),
+\]
+and every factor taken from the second bracket costs at least one more unit of the index of $c$ than of weight. So the weight is at most $m-1-q$.
+
+\emph{Derivations.} For $Q$ homogeneous of weight $w$, the part of weight $w-1$ of the coefficient of $v$ in $Q\circ\Psi^{(i)}_j(v)$ is $\mathscr D^{(i)}_jQ$, where $\mathscr D^{(i)}_j$ is the derivation of the polynomial ring with
+\begin{equation}\label{eq:derivation}
+\mathscr D^{(i)}_jb_i=\theta_{ij}\,c\exp(-u_{ij}b_i),\quad\mathscr D^{(i)}_j\chi_{i\lambda}=-c\exp(-u_{ij}b_i)\big(\chi_{i\lambda}+(F_{i\lambda}-S_{i\lambda j})c\big),\quad\mathscr D^{(i)}_jY=w^{(i)}_j,
+\end{equation}
+read modulo $c^{p+1}$ on the coefficient variables, and zero on all other variables. The coefficient of $c$ in the first formula is $\theta_{ij}$, the $(i)$-coordinate of $w^{(i)}_j$. In the second formula the sign of $S_{i\lambda j}$ comes from \eqref{eq:Cdiff}. The derivation $\mathscr D^{(i)}_j$ lowers the weight by exactly one: $\mathscr D^{(i)}_jb_{im}$ has weight $m-1$, $\mathscr D^{(i)}_j\chi_{i\lambda m}$ has weight $m-2$ and $\mathscr D^{(i)}_jY$ is constant.
+
+For a scalar $u$ and $m\ge1$ let $E_m(u)$ be the derivation with $E_m(u)b_i=c^m\exp(-ub_i)$ (on $Y_{(i)}$ and the $b_{im}$), killing the other variables. Its coefficient at $c^m$ is $1$ and its earlier coefficients vanish. Differentiating the exponentials gives
+\begin{equation}\label{eq:bracket}
+[E_l(u),E_m(v)]=(u-v)\,E_{l+m}(u+v).
+\end{equation}
+
+\begin{lemma}\label{lem:oneproduct}
+Fix a product $i$ and $j_0$. Assume \textup{(P)}, \textup{(N)} for the product $i$, and $w^{(i)}_j=\hat B\hat A^j\hat g(x_j)$ as in Lemma~\ref{lem:finitesums}. Let $Q$ be a polynomial in all the variables, with coefficients in a field generated over $\C$ by indeterminates, homogeneous for the weights of the variables of the product $i$ and of $Y$ (all other variables counted with weight $0$). If $\mathscr D^{(i)}_jQ=0$ for all $j\ge j_0$, then $Q$ involves no $b_{im}$ and no $\chi_{i\lambda m}$, and $Q(Y+w^{(i)}_jv)=Q(Y)$ for all $j\ge j_0$ and free $v$. In particular $Q\circ\Psi^{(i)}_j(v)=Q$ for $j\ge j_0$.
+\end{lemma}
+
+\begin{proof}
+Expand $\exp(-u_{ij}b_i)=\sum_\kappa(-u_{ij}b_i)^\kappa/\kappa!$ in \eqref{eq:derivation}. Then $\mathscr D^{(i)}_jQ$ is a combination of the sequences $\theta_{ij}u_{ij}^\kappa=t_i^{(1-\kappa)j}$, $u_{ij}^\kappa$, $S_{i\lambda j}u_{ij}^\kappa$ and the coordinates of $w^{(i)}_j$, with coefficients that are polynomials in the variables and do not depend on $j$. The sequence $S_{i\lambda j}u_{ij}^\kappa$ comes only from the term $c^2S_{i\lambda j}\exp(-u_{ij}b_i)\partial_{\chi_{i\lambda}}$, and its coefficient is
+\[
+\sum_{m=2}^p[c^{m-2}]\frac{(-b_i)^\kappa}{\kappa!}\,\frac{\partial Q}{\partial\chi_{i\lambda m}} ,
+\]
+which vanishes unless $\kappa\le p-2$. By Lemma~\ref{lem:finitesums} all these coefficients vanish. For $\kappa=p-2$ the only term is $m=p$, with coefficient $(-Y_{(i)})^{p-2}/(p-2)!\ne0$, so $\partial Q/\partial\chi_{i\lambda p}=0$. Descending in $\kappa$, the term $m=\kappa+2$ has coefficient $(-Y_{(i)})^\kappa/\kappa!$, and the terms with larger $m$ already vanish. So $Q$ involves no $\chi_{i\lambda m}$.
+
+What remains of $\mathscr D^{(i)}_j$ on $Q$ is $\theta_{ij}E_1(u_{ij})+\sum_{k\ne(i)}(w^{(i)}_j)_k\partial_{Y_k}$. The translations $\partial_{Y_k}$, $k\ne(i)$, commute with every $E_m(u)$. For two distinct levels $j_1,j_2\ge j_0$, \eqref{eq:bracket} gives
+\[
+\big[\mathscr D^{(i)}_{j_1},\mathscr D^{(i)}_{j_2}\big]Q=\theta_{ij_1}\theta_{ij_2}(u_{ij_1}-u_{ij_2})\,E_2(u_{ij_1}+u_{ij_2})Q=0 .
+\]
+Bracketing again with $\mathscr D^{(i)}_{j_1}$ multiplies $E_m(v)$ by $\theta_{ij_1}(u_{ij_1}-v)$ and raises $m$ by one. So for $2\le m\le p$ a nonzero multiple of $E_m((m-1)u_{ij_1}+u_{ij_2})$ kills $Q$. The multipliers $\theta_{ij_1}\big(-(m'-2)u_{ij_1}-u_{ij_2}\big)$ are nonzero since $u_{ij}>0$. As $E_m(v)b_{im'}=0$ for $m'<m$ and $E_m(v)b_{im}=1$, descending from $m=p$ gives $\partial Q/\partial b_{im}=0$ for $m\ge2$. Then $\mathscr D^{(i)}_jQ=w^{(i)}_j\cdot\partial_YQ=0$ for $j\ge j_0$, so $Q$ is invariant under translation of $Y$ by $w^{(i)}_jv$. The step acts on the remaining variables of $Q$ by exactly this translation.
+\end{proof}
+
+The lowered weight of the differences is what makes the finite sums $S_{i\lambda j}$ appear in the part of weight $w-1$, where (N) separates them from every other sequence.
+
+\subsection{The formal setting}\label{ss:formal}
+
+The relation to be transported is a norm, a product of conjugate relations, and the exponents of the products are taken modulo their multiplicative relations. The setting below allows both. Its data are as follows.
+
+\emph{Exponents.} There are classes $b=1,\dots,B$ with integer weights $t_{[1]}>\dots>t_{[B]}\ge2$, and $\fX=\bigoplus_b\Z^{r_b}$, on whose $b$-th summand $D$ acts by multiplication by $t_{[b]}$. Put $\fX[1/D]=\bigcup_jD^{-j}\fX$. For $\beta\in\fX[1/D]$, $\beta_b$ is its part in the class $b$, and $\beta_{<b}$, $\beta_{\le b}$ are defined accordingly. Let $\mathfrak K=\C[F][T^\beta:\beta\in\fX[1/D]]$ be the group ring over $\C[F]$, where $F$ is a finite list of passive indeterminates. It is a domain. The \emph{leading class} of $\beta\ne0$ is the least $b$ with $\beta_b\ne0$.
+
+\emph{Blocks.} A finite set $\mathcal T$ of blocks is given. Each block $\tau$ carries the variables of Subsection~\ref{ss:steps} for a set $I^\tau_\Lambda$ of products with laws: coefficient variables $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$, observation variables $Y^\tau\in\C^{\hat r_\tau}$ containing the first coefficients $Y^\tau_{(i)}$, and passive forms $F^\tau_{i\lambda}$, affine-linear in $F$. We write $x_\tau$ for all the variables $b^\tau,\chi^\tau,Y^\tau$ of the block, with the weights of Subsection~\ref{ss:steps}.
+
+\emph{Emitters.} Each block has a finite set $\mathfrak E_\tau\supseteq I^\tau_\Lambda$ of emitters. An emitter $\varepsilon$ has a \emph{numerator} $\kappa_\varepsilon\in\fX\setminus\{0\}$, vectors $w^\varepsilon_j\in\C^{\hat r_\tau}$, nonzero constants $\eta_{\varepsilon j}$ ($j\ge0$), and steps $\Psi^\varepsilon_j(v)$ acting on $x_\tau$ only. For $\varepsilon=i\in I^\tau_\Lambda$ the step is $\Psi^{(i)}_j(v)$ of Subsection~\ref{ss:steps}, with $(w^i_j)_{(i)}=\theta_{ij}$, and $\kappa_i$ lies in one class. For the other emitters the step is the translation $Y^\tau\mapsto Y^\tau+w^\varepsilon_jv$, and $(w^\varepsilon_j)_{(i)}=0$ for all $i\in I^\tau_\Lambda$. Also $(w^{i'}_j)_{(i)}=0$ for $i\ne i'$ in $I^\tau_\Lambda$. The \emph{digit} of $(\varepsilon,j)$ is $\kappa_\varepsilon D^{-j}$. Steps of different emitters commute, and steps of different blocks act on different variables.
+
+\emph{Hypotheses.} (H1) For every block and every $i\in I^\tau_\Lambda$, condition (N) holds for the laws of $i$ and $w^i_j$ has the form required in Lemma~\ref{lem:finitesums}, so that Lemma~\ref{lem:oneproduct} holds for the product $i$ of the block. (H2) For every block and every $k_0$, the vectors $w^\varepsilon_j$, $\varepsilon\in\mathfrak E_\tau$, $j\ge k_0$, span $\C^{\hat r_\tau}$. (H3) Within one block, different pairs $(\varepsilon,j)$ have different digits.
+
+\emph{The transport.} For each block a nonzero $P^\tau\in\mathfrak K[x_\tau]$ is given, in which only finitely many monomials $T^\beta$ occur. For $k\ge1$ let $\mathcal P^\tau_k$ be the composition, for $j=0,\dots,k-1$ with the level $k-1$ acting first, of the maps $\prod_{\varepsilon\in\mathfrak E_\tau}\Psi^\varepsilon_j\big(\eta_{\varepsilon j}T^{\kappa_\varepsilon D^{-j}}\big)$. Put
+\begin{equation}\label{eq:transport}
+\mathfrak P_k=\prod_{\tau\in\mathcal T}P^\tau\big(T,\mathcal P^\tau_k(x_\tau),F\big)=\sum_\beta T^\beta C_{\beta,k}(x),\qquad C_{\beta,k}\in\C[F][x],\quad x=(x_\tau)_\tau .
+\end{equation}
+
+Digits of different blocks may coincide, and numerators may have either sign or satisfy any linear relation. Let $e_{\max}$ be an integer such that $|j-j'|\le e_{\max}$ whenever $(\kappa_\varepsilon)_bt_{[b]}^{-j}=(\kappa_{\varepsilon'})_bt_{[b]}^{-j'}\ne0$ for some class $b$ and emitters $\varepsilon,\varepsilon'$ of any blocks. It exists because for a given pair and class the difference $j-j'$ is determined.
+
+\needspace{20\baselineskip}
+\begin{proposition}\label{prop:leading}
+In this setting there are $\beta_*\in\fX[1/D]$, a nonzero polynomial $\mathsf p(F)$, $\epsilon_0>0$ and $k_*$ such that for all $k\ge k_*$:
+\begin{enumerate}
+\item $C_{\beta_*,k}=\mathsf p(F)$. \item if $\beta\ne\beta_*$, $C_{\beta,k}\ne0$ and $b$ is the least class with $\beta_b\ne(\beta_*)_b$, then $|\beta_b-(\beta_*)_b|_\infty\ge\epsilon_0$, and $C_{\beta,k}$ is a sum of products $\prod_\tau C^\tau$ of polynomials $C^\tau$ in $x_\tau$ and $F$ each of which lies in the subring generated by the variables of the products of the classes $\ge b$ and by linear forms in $Y^\tau$ vanishing on every $w^\varepsilon_j$ with $\varepsilon\in\mathfrak E_\tau$ of leading class $<b$ and $j$ large. \item every $\beta$ with $C_{\beta,k}\ne0$ is the sum of an element of a fixed finite set and of at most $s$ digits of levels $<k$, where $s$ bounds the weight of $\prod_\tau P^\tau$. In each such representation the number of digits plus the remaining weight of the coefficient is at most $s$.
+\end{enumerate}
+\end{proposition}
+
+The proof occupies the rest of this section. Nothing in it uses an extremal exponent: the leading exponent $\beta_*$ will be sparse, with all its weight emitted as single digits at widely separated late levels.
+
+\emph{Stable spans.} For an emitter $\varepsilon$ the derivations $\mathscr D^\varepsilon_j$ (for a translation emitter $\mathscr D^\varepsilon_j=w^\varepsilon_j\cdot\partial_{Y^\tau}$) are, as $j$ varies, combinations $\sum_\iota s_\iota(j)D_\iota$ of finitely many fixed derivations $D_\iota$ with scalar sequences $s_\iota(j)$: the sequences $t_i^{j(1-\kappa)}$, $S_{i\lambda j}t_i^{-j\kappa}$ for $0\le\kappa\le p$, and the coordinates of $w^\varepsilon_j$. So all the spans below are finite dimensional and decrease with the starting level. They are constant from some level $K_0$ on.
+
+For a block $\tau$ and a class $b$ let $S^\tau_b$ be the span of the $w^\varepsilon_j$ with $\varepsilon\in\mathfrak E_\tau$ of leading class $b$ and $j\ge K_0$, and $S^\tau_{\le b}=\sum_{b'\le b}S^\tau_{b'}$. By (H2), $S^\tau_{\le B}=\C^{\hat r_\tau}$. Choose linear coordinates $Y^\tau=(Y^{\tau,(1)},\dots,Y^{\tau,(B)})$ adapted to this flag: the coordinates in $Y^{\tau,(>b)}$ form a basis of the annihilator of $S^\tau_{\le b}$, and those in $Y^{\tau,(b)}$ lie in the annihilator of $S^\tau_{\le b-1}$ and complete a basis of it. For $i\in I^\tau_\Lambda$ of class $b$, the form $Y^\tau_{(i)}$ vanishes on every $w^\varepsilon_j$ with $\varepsilon\ne i$, hence on $S^\tau_{\le b-1}$, and $Y^\tau_{(i)}(w^i_j)=\theta_{ij}$. So the forms $Y^\tau_{(i)}$, $i$ of class $b$, are linearly independent modulo the annihilator of $S^\tau_{\le b}$, and we take them among the coordinates $Y^{\tau,(b)}$.
+
+Let $x^{(b)}_\tau$ consist of $Y^{\tau,(b)}$ and of the variables $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$ of the products $i\in I^\tau_\Lambda$ of class $b$. Put
+\[
+\mathcal I^\tau_b=\mathfrak K[x^{(>b)}_\tau]\ \ (0\le b\le B),\qquad\mathcal I_b=\bigotimes_\tau\mathcal I^\tau_b=\mathfrak K[x^{(>b)}_\tau:\tau\in\mathcal T],
+\]
+tensor products over $\mathfrak K$. These are polynomial rings over the domain $\mathfrak K$, and $\mathcal I^\tau_{b-1}=\mathcal I^\tau_b[x^{(b)}_\tau]$. Let $\omega_b$ be the grading of $\mathcal I_{b-1}$ over $\mathcal I_b$ by the weights of the variables $x^{(b)}_\tau$, all $\tau$, and $\omega^\tau_b$ the same grading on $\mathcal I^\tau_{b-1}$. For $Q\in\mathcal I_{b-1}$, $Q^{[n]}$ is its $\omega_b$-homogeneous component of degree $n$.
+
+\begin{lemma}\label{lem:graded}
+Let $\varepsilon\in\mathfrak E_\tau$ have leading class $b$ and $j\ge K_0$.
+\begin{enumerate}
+\item[(a)] $\Psi^\varepsilon_j(v)$ fixes $x^{(>b)}_\tau$, acts on $x^{(b)}_\tau$, and translates the coordinates $Y^{\tau,(b')}$, $b'<b$, by constant multiples of $v$. Hence it maps $\mathcal I^\tau_{b'}$ into $\mathcal I^\tau_{b'}[v]$ for every $b'$ and is the identity on $\mathcal I^\tau_b$. For $b'<b$ and $Q\in\mathcal I^\tau_{b'-1}$, $Q\circ\Psi^\varepsilon_j(v)$ has $\omega_{b'}$-degree at most that of $Q$, and its top component is obtained from that of $Q$ by applying $\Psi^\varepsilon_j(v)$ to the coefficients in $\mathcal I^\tau_{b'}$.
+\item[(b)] For $Q\in\mathcal I^\tau_{b-1}$, $Q\circ\Psi^\varepsilon_j(v)=\sum_{q\ge0}v^qE^\varepsilon_{j,q}Q$ with $E^\varepsilon_{j,0}Q=Q$ and $E^\varepsilon_{j,q}Q\in\mathcal I^\tau_{b-1}$ of $\omega_b$-degree at most $\deg_{\omega_b}Q-q$. For $\omega_b$-homogeneous $Q$, the component of degree $\deg Q-1$ of $E^\varepsilon_{j,1}Q$ is $\mathscr D^\varepsilon_jQ$, where $\mathscr D^\varepsilon_j$ is an $\mathcal I^\tau_b$-linear derivation of $\mathcal I^\tau_{b-1}$, homogeneous of degree $-1$.
+\item[(c)] Let $\mathfrak d^\tau_b$ be the span of the $\mathscr D^\varepsilon_j$, $\varepsilon\in\mathfrak E_\tau$ of leading class $b$, $j\ge K_0$, acting on $\mathcal I^\tau_{b-1}$. Let $\mathbf s$ be further indeterminates and $Q\in\mathcal I^\tau_{b-1}[\mathbf s]$ nonzero and $\omega_b$-homogeneous of degree $n\ge1$. Then $XQ\ne0$ for some $X\in\mathfrak d^\tau_b$. Consequently there are $X_1,\dots,X_n\in\mathfrak d^\tau_b$ with $X_n\cdots X_1Q\ne0$, an element of $\mathcal I^\tau_b[\mathbf s]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The step acts on the laws of $\varepsilon$ if $\varepsilon=i\in I^\tau_\Lambda$, whose class is $b$, and it translates $Y^\tau$ by $w^\varepsilon_jv\in S^\tau_b$, on which the coordinates $Y^{\tau,(>b)}$ vanish. The rest follows. (b) is the statement on weights and derivations of Subsection~\ref{ss:steps} for the grading $\omega_b$: the variables outside $x^{(b)}_\tau$ that occur in $\mathcal I^\tau_{b-1}$ are fixed by the step, the first coefficient $Y^\tau_{(i)}$ of the base law is one of the variables of weight $1$ in $x^{(b)}_\tau$, and the formulas \eqref{eq:derivation} apply. (c) Suppose $\mathscr D^\varepsilon_jQ=0$ for all $\varepsilon$ of leading class $b$ and all $j\ge K_0$. For $\varepsilon=i\in I^\tau_\Lambda$, the derivation $\mathscr D^{(i)}_j$ is homogeneous of degree $-1$ for the grading by the weights of the variables of the product $i$ and of the coordinates of $Y^\tau$ in $\mathcal I^\tau_{b-1}$. So it kills every homogeneous component of $Q$ for this grading. By Lemma~\ref{lem:oneproduct}, over the field generated by the other variables and $\mathbf s$, each component, hence $Q$, involves no $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$ and is invariant under $Y^\tau\mapsto Y^\tau+w^i_jv$, $j\ge K_0$. For a translation emitter, $w^\varepsilon_j\cdot\partial_{Y^\tau}Q=0$ gives the same invariance. So $Q$ involves no variable of a product of class $b$, and as a polynomial in $Y^{\tau,(\ge b)}$ it is invariant under translation by $S^\tau_b$. The coordinates $Y^{\tau,(>b)}$ vanish on $S^\tau_b$, and the coordinates $Y^{\tau,(b)}$ restricted to $S^\tau_{\le b}=S^\tau_{\le b-1}+S^\tau_b$ vanish on $S^\tau_{\le b-1}$ and are linearly independent. So translation by $S^\tau_b$ moves $Y^{\tau,(b)}$ by every vector, and $Q$ does not involve $Y^{\tau,(b)}$. Then $Q\in\mathcal I^\tau_b[\mathbf s]$ has degree $0$, a contradiction. The consequence follows by induction, $XQ$ being homogeneous of degree $n-1$.
+\end{proof}
+
+\emph{Combined derivations.} Let $\Delta_b$ be the set of digits $\delta=\kappa_\varepsilon D^{-j}$ of emitters of leading class $b$, in all blocks, all of whose representations $\delta=\kappa_{\varepsilon'}D^{-j'}$ have $j'\ge K_0$. Let $j(\delta)$ be the least such $j'$. All of them lie in $[j(\delta),j(\delta)+e_{\max}]$. For $\delta\in\Delta_b$ put
+\[
+\mathscr D_\delta=\sum_\tau\ \sum_{(\varepsilon,j):\ \varepsilon\in\mathfrak E_\tau,\ \kappa_\varepsilon D^{-j}=\delta}\eta_{\varepsilon j}\,\mathscr D^\varepsilon_j ,
+\]
+an $\mathcal I_b$-linear derivation of $\mathcal I_{b-1}$, homogeneous of degree $-1$ for $\omega_b$. By (H3) each block contributes at most one term. Let $\mathfrak d_b$ be the span of the $\mathscr D_\delta$ with $\delta\in\Delta_b$ and $j(\delta)\ge k_0$. It lies in a fixed finite-dimensional space and decreases with $k_0$, so it is independent of $k_0$ for $k_0\ge K_1$, with $K_1\ge K_0$ suitable. Every $X\in\mathfrak d_b$ is $X=\sum_\tau X^\tau$ with $X^\tau$ acting on the factor $\mathcal I^\tau_{b-1}$. The projection $X\mapsto X^\tau$ maps $\mathfrak d_b$ onto $\mathfrak d^\tau_b$: for $j\ge k_0+e_{\max}$ and $\varepsilon\in\mathfrak E_\tau$ of leading class $b$, the digit $\delta$ of $(\varepsilon,j)$ lies in $\Delta_b$ with $j(\delta)\ge k_0$, and $\mathscr D_\delta$ projects to $\eta_{\varepsilon j}\mathscr D^\varepsilon_j$. Each $X\in\mathfrak d_b$ is locally nilpotent, and $\exp(sX)=\bigotimes_\tau\exp(sX^\tau)$ is a ring automorphism of $\mathcal I_{b-1}[s]$ over $\mathcal I_b[s]$.
+
+Fix $j_*\ge K_1+e_{\max}$ and put
+\[
+\tilde P^\tau=P^\tau\big(T,\mathcal P^\tau_{j_*}(x_\tau),F\big)\in\mathfrak K[x_\tau],\qquad\mathcal Q_0=\prod_\tau\tilde P^\tau\in\mathcal I_0 ,
+\]
+nonzero because the steps are invertible. Only finitely many monomials $T^e$ occur in $\mathcal Q_0$. Let $\mathcal S_0\subset D^{-j_*}\fX$ be the finite set of their exponents.
+
+\begin{definition}
+Inductively for $b=1,\dots,B$: given a multilinear map $M_{b-1}\colon\mathfrak d_1^{n_1}\times\dots\times\mathfrak d_{b-1}^{n_{b-1}}\to\mathcal I_{b-1}$ that is not identically zero ($M_0=\mathcal Q_0$), let $n_b$ be the largest $\omega_b$-degree of a value of $M_{b-1}$, and
+\[
+M_b(\mathbf x;X_1,\dots,X_{n_b})=X_{n_b}\cdots X_1\big(M_{b-1}(\mathbf x)^{[n_b]}\big)\in\mathcal I_b .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:products}
+$M_b$ is not identically zero for every $b\le B$. In particular $M_B\colon\prod_b\mathfrak d_b^{n_b}\to\mathcal I_B=\mathfrak K$ is a nonzero multilinear map.
+\end{lemma}
+
+\begin{proof}
+For finite tuples $\mathbf X^{(c)}=(X^{(c)}_1,\dots,X^{(c)}_{N_c})$ of elements of $\mathfrak d_c$, $c\le b$, and indeterminates $s^{(c)}_a$, define $\Phi_0=\mathcal Q_0$ and
+\[
+\Phi_c=\Big[\exp\big(s^{(c)}_{N_c}X^{(c)}_{N_c}\big)\cdots\exp\big(s^{(c)}_1X^{(c)}_1\big)\,\Phi_{c-1}^{[n_c]}\Big]^{[0]}\in\mathcal I_c[s^{(1)},\dots,s^{(c)}] .
+\]
+(i) \emph{The coefficients of $\Phi_c$ are values of $M_c$.} Expanding the exponentials, the coefficient of $\prod_a(s^{(c)}_a)^{m_a}$ in $\Phi_c$ is $\prod_a(m_a!)^{-1}$ times $(X^{(c)}_{N_c})^{m_{N_c}}\cdots(X^{(c)}_1)^{m_1}$ applied to $\Phi_{c-1}^{[n_c]}$, and it is zero unless $\sum_am_a=n_c$. By induction and multilinearity, the coefficient of a monomial in all the $s$ is a nonzero rational multiple of the value of $M_c$ at the tuple in which each $X^{(c')}_a$ is repeated $m^{(c')}_a$ times, in the order of the tuples. In particular $\Phi_c$ has $\omega_{c+1}$-degree at most $n_{c+1}$.
+(ii) \emph{Factorization.} By induction, $\Phi_c=\prod_\tau\Phi^\tau_c$ with $\Phi^\tau_c\in\mathcal I^\tau_c[s]$, where $\Phi^\tau_0=\tilde P^\tau$ and $\Phi^\tau_c=\big[\prod_a\exp(s^{(c)}_aX^{(c),\tau}_a)(\Phi^\tau_{c-1})^{[n^\tau_c]}\big]^{[0]}$ with $n^\tau_c$ the $\omega^\tau_c$-degree of $\Phi^\tau_{c-1}$, provided $\sum_\tau n^\tau_{c'}=n_{c'}$ for all $c'\le c$. Otherwise $\Phi_c=0$. Indeed the $\omega_c$-degree of a product of elements of the factors is the sum of the degrees, the top component is the product of the top components, and its degree $\sum_\tau n^\tau_c$ is at most $n_c$ by (i). The automorphisms $\exp(sX)$ act factor by factor, and the component of degree $0$ of a product of elements of nonnegative degrees in different factors is the product of their components of degree $0$.
+(iii) \emph{Non-vanishing for suitable tuples.} We show by induction on $c$ that the tuples can be chosen with $\Phi_c\ne0$. Then $M_c\not\equiv0$ by (i). Suppose tuples $\mathbf X^{(c')}$, $c'<c$, are given with $\Phi_{c-1}\ne0$. Since $M_{c-1}\not\equiv0$, $n_c$ is defined. Let $\mathbf x^*$ be an argument at which $M_{c-1}$ has $\omega_c$-degree $n_c$. Append the entries of $\mathbf x^*$ to the tuples $\mathbf X^{(c')}$, $c'<c$. Setting the new indeterminates equal to $0$ gives back the old $\Phi_{c-1}$, so $\Phi_{c-1}$ stays nonzero, and the provisos of (ii) remain true. By (i) the coefficient of the product of the new indeterminates is a nonzero multiple of $M_{c-1}(\mathbf x^*)$, of $\omega_c$-degree $n_c$. So $\Phi_{c-1}$ has $\omega_c$-degree exactly $n_c=\sum_\tau n^\tau_c$, and each $(\Phi^\tau_{c-1})^{[n^\tau_c]}$ is a nonzero $\omega_c$-homogeneous element of $\mathcal I^\tau_{c-1}[s]$. By Lemma~\ref{lem:graded}(c) there are $Y^\tau_1,\dots,Y^\tau_{n^\tau_c}\in\mathfrak d^\tau_c$ with $Y^\tau_{n^\tau_c}\cdots Y^\tau_1(\Phi^\tau_{c-1})^{[n^\tau_c]}\ne0$. Choose $X^\tau_a\in\mathfrak d_c$ with $(X^\tau_a)^\tau=Y^\tau_a$, and let $\mathbf X^{(c)}$ be the concatenation over $\tau$ of the tuples $(X^\tau_1,\dots,X^\tau_{n^\tau_c})$. Then each $\Phi^\tau_c$ is nonzero, since the coefficient of the product of the indeterminates of the segment of $\tau$ is $Y^\tau_{n^\tau_c}\cdots Y^\tau_1(\Phi^\tau_{c-1})^{[n^\tau_c]}$. By (ii), $\Phi_c=\prod_\tau\Phi^\tau_c\ne0$ in the domain $\mathcal I_c[s]$.
+\end{proof}
+
+For a single block the lemma is Lemma~\ref{lem:graded}(c) applied $B$ times. For several blocks the statement that a nonzero element of $\mathcal I_{b-1}$ of positive degree is not killed by $\mathfrak d_b$ is false in general: if two blocks have emitters with the same digits and proportional vectors $w$, a difference $Y^\tau-Y^{\tau'}$ is killed. The lemma uses that $\mathcal Q_0$ is a product over the blocks.
+
+\subsection{The choice of the exponent}\label{ss:choice}
+
+Let $s$ bound the weight of $\mathcal Q_0$, counting the ordinary weights of all variables $b$, $\chi$, $Y$. Every $\omega_b$-degree is then at most $s$. More precisely, $n_1+\dots+n_B\le s$. Indeed each derivation $\mathscr D^\varepsilon_j$ lowers the ordinary weight by exactly one, by \eqref{eq:derivation}, and the $\omega_b$-components of an element have ordinary weight at most that of the element. So the values of $M_b$ have ordinary weight at most $s-\sum_{c\le b}n_c$, and $n_{b+1}$ is at most this number.
+
+Let $C=\max_\varepsilon|\kappa_\varepsilon|_\infty$, let $g$ be an integer with $2^g>2sC$ and $g>e_{\max}$, put $G=(s+2)g+e_{\max}$, and let $g'$ be an integer with $2^{g'}>4sC$.
+
+Since $M_B$ is multilinear and nonzero, and since for every $k_0$ the $\mathscr D_\delta$ with $\delta\in\Delta_b$, $j(\delta)\ge k_0$, span $\mathfrak d_b$, we can choose the arguments one after another, in the order $(b,a)=(1,1),\dots,(1,n_1),(2,1),\dots,(B,n_B)$, as
+\[
+X^{(b)}_a=\mathscr D_{\delta^{(b)}_a},\qquad\delta^{(b)}_a\in\Delta_b,
+\]
+with $j(\delta^{(1)}_1)\ge j_*+G$, each $j(\delta^{(b)}_a)$ at least $G$ larger than the preceding one, and
+\[
+\mathfrak p:=M_B\big(\mathscr D_{\delta^{(1)}_1},\dots,\mathscr D_{\delta^{(B)}_{n_B}}\big)=\sum_{e\in\mathcal S_0}T^e\,\mathsf p_e(F)\ \ne0 .
+\]
+At each choice the partial map in the remaining arguments is kept nonzero. Fix $e^*$ with $\mathsf p_{e^*}\ne0$ and put
+\[
+\beta_*=e^*+\sum_b\sum_{a\le n_b}\delta^{(b)}_a,\qquad\mathsf p=\mathsf p_{e^*},\qquad L=\max_{b,a}j(\delta^{(b)}_a)+2e_{\max},
+\]
+\[
+k_*=L+1,\qquad\epsilon_0=\tfrac14\,t_{[1]}^{-(L+(s+1)g')} .
+\]
+All representations of the digits $\delta^{(b)}_a$, and of all digits having the same class $c$ part as some $\delta^{(c)}_a$ of leading class $c$, have levels in $[j_*+G-e_{\max},L]$. The levels $j(\delta^{(b)}_a)$ belonging to different pairs $(b,a)$ differ by at least $(s+2)g$.
+
+For $e\in\mathcal S_0$ write $\mathcal Q_{0,e}$ for the coefficient of $T^e$ in $\mathcal Q_0$, and $M_b(\cdot)_e$ for the map defined as $M_b$ with $\mathcal Q_{0,e}$ in place of $\mathcal Q_0$ and the same integers $n_1,\dots,n_B$. So $M_b=\sum_eT^eM_b(\cdot)_e$, the values of $M_{b-1}(\cdot)_e$ have $\omega_b$-degree at most $n_b$, and $\mathsf p_e=M_B(\dots)_e$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:leading}]
+Let $k\ge k_*$. For a class $b$ let $\mathcal P^{(b)}$ be the composition, with the levels $j_*\le j<k$ in increasing order (the lowest level acting last on the variables), of all steps $\Psi^\varepsilon_j(\eta_{\varepsilon j}T^{\kappa_\varepsilon D^{-j}})$ with $\varepsilon$ of leading class $b$, in any block. Steps of different emitters commute, so
+\[
+\mathfrak P_k=\mathcal Q_0\circ\mathcal P^{(1)}\circ\mathcal P^{(2)}\circ\dots\circ\mathcal P^{(B)} .
+\]
+For $Q\in\mathcal I_{b-1}$, Lemma~\ref{lem:graded}(b) gives
+\begin{equation}\label{eq:expansion}
+Q\circ\mathcal P^{(b)}=\sum_{\mathbf q}\Big(\prod\eta_{\varepsilon j}^{q_{\varepsilon j}}\Big)T^{\sum q_{\varepsilon j}\kappa_\varepsilon D^{-j}}\,E_{\mathbf q}Q,\qquad\deg_{\omega_b}E_{\mathbf q}Q\le\deg_{\omega_b}Q-|\mathbf q| ,
+\end{equation}
+where $\mathbf q=(q_{\varepsilon j})$ runs over the families of nonnegative integers indexed by the steps of $\mathcal P^{(b)}$, $E_{\mathbf q}$ is the product of the $E^\varepsilon_{j,q_{\varepsilon j}}$ with the lowest level acting first, and $|\mathbf q|=\sum q_{\varepsilon j}$ is the number of digits, with multiplicity. By Lemma~\ref{lem:graded}(a), $\mathcal P^{(b')}$ with $b'>b$ maps $\mathcal I_{b-1}$ and $\mathcal I_b$ into themselves and does not change the exponents of $T$ in the classes $\le b$.
+
+\emph{Claim $(\mathrm T_b)$, $0\le b\le B$.} (1) The sum of the terms $T^\beta C_{\beta,k}$ of $\mathfrak P_k$ with $\beta_{\le b}=(\beta_*)_{\le b}$ is
+\[
+T_{\le b}^{(\beta_*)_{\le b}}\cdot\big(\mathcal Q_b\circ\mathcal P^{(b+1)}\circ\dots\circ\mathcal P^{(B)}\big),\qquad\mathcal Q_b=\sum_{e,\ \boldsymbol\delta'}T_{>b}^{(e+\sum\boldsymbol\delta')_{>b}}\,M_b\big(\mathscr D_{\boldsymbol\delta'}\big)_e\in\mathcal I_b ,
+\]
+the sum over $e\in\mathcal S_0$ with $e_{\le b}=e^*_{\le b}$ and over the finitely many families $\boldsymbol\delta'=(\delta'^{(c)}_a)_{c\le b,\ a\le n_c}$, $\delta'^{(c)}_a\in\Delta_c$, with $(\delta'^{(c)}_a)_{\le b}=(\delta^{(c)}_a)_{\le b}$ for all $c,a$. Here $\sum\boldsymbol\delta'$ is the sum of the family. (2) If $b\ge1$, $\beta_{<b}=(\beta_*)_{<b}$, $\beta_b\ne(\beta_*)_b$ and $C_{\beta,k}\ne0$, then $|\beta_b-(\beta_*)_b|_\infty\ge\epsilon_0$.
+
+$(\mathrm T_0)$ is the definition $\mathcal Q_0=\sum_eT^e\mathcal Q_{0,e}$. Assume $(\mathrm T_{b-1})$. The terms of $\mathfrak P_k$ with $\beta_{<b}=(\beta_*)_{<b}$ are those of $T_{<b}^{(\beta_*)_{<b}}(\mathcal Q_{b-1}\circ\mathcal P^{(b)})\circ\mathcal P^{(>b)}$. Expand each summand of $\mathcal Q_{b-1}\circ\mathcal P^{(b)}$ by \eqref{eq:expansion} with $Q=M_{b-1}(\mathscr D_{\boldsymbol\delta'})_e$, which has $\omega_b$-degree at most $n_b$. So $|\mathbf q|\le n_b$ in every nonzero term, and the class $b$ exponent of the term $(e,\boldsymbol\delta',\mathbf q)$ is
+\[
+\beta_b=e_b+\sum_{c<b,\,a}(\delta'^{(c)}_a)_b+\sum q_{\varepsilon j}(\kappa_\varepsilon)_bt_{[b]}^{-j},\qquad\text{while}\qquad(\beta_*)_b=e^*_b+\sum_{c<b,\,a}(\delta^{(c)}_a)_b+\sum_{a\le n_b}(\delta^{(b)}_a)_b .
+\]
+We use Corollary~\ref{cor:digits} with $t=t_{[b]}$, $r=r_b$ and $g_0=j_*$. Our digits are the vectors $(\delta^{(c)}_a)_b$, $c\le b$, at the levels $j(\delta^{(c)}_a)$. There are at most $s$ of them since $\sum_cn_c\le s$, and those with $c=b$ are nonzero. The competitor's digits are the $(\delta'^{(c)}_a)_b$, $c<b$, each at a level within $e_{\max}<g$ of the level of $\delta^{(c)}_a$ (their class $c$ parts are equal and nonzero), hence in the $g$-block of $\delta^{(c)}_a$, together with the at most $n_b$ digits of $\mathbf q$, whose class $b$ parts are nonzero. All the competitor's levels are at least $j_*$: the steps of $\mathcal P^{(b)}$ act at the levels $j_*\le j<k$, and each $\delta'^{(c)}_a$ lies within $e_{\max}$ of $j(\delta^{(c)}_a)\ge j_*+G$. The competitor has at most $\sum_{c\le b}n_c\le s$ digits. So the corollary applies.
+
+\emph{Equality.} Suppose $\beta_b=(\beta_*)_b$. By Corollary~\ref{cor:digits} the competitor's digits in the block of each $\delta^{(b)}_a$ sum to $(\delta^{(b)}_a)_b\ne0$. They are digits of $\mathbf q$, so each of these $n_b$ blocks contains a digit of $\mathbf q$. As $|\mathbf q|\le n_b$: $|\mathbf q|=n_b$, and $\mathbf q$ consists of $n_b$ single digits $\delta''_a$, one in the block of each $\delta^{(b)}_a$, with $(\delta''_a)_b=(\delta^{(b)}_a)_b$. No digit of $\mathbf q$ lies elsewhere, so in the block of $\delta^{(c)}_a$, $c<b$, we get $(\delta'^{(c)}_a)_b=(\delta^{(c)}_a)_b$. The initial block gives $e_b=e^*_b$. Since $|\mathbf q|=n_b$ and each factor $E^\varepsilon_{j,1}$ lowers the $\omega_b$-degree by at least one, only the component $Q^{[n_b]}$ contributes, and each $E^\varepsilon_{j,1}$ acts through $\mathscr D^\varepsilon_j$. The representations $\delta''_a=\kappa_\varepsilon D^{-j}$ have levels in $[j_*,k)$, since they lie within $e_{\max}$ of $j(\delta^{(b)}_a)$, and all representations of $\delta''_a$ precede those of $\delta''_{a+1}$. Summing over all $\mathbf q$ with given digit vectors $\delta''_1,\dots,\delta''_{n_b}$ therefore gives
+\[
+T^{\sum_a\delta''_a}\,\mathscr D_{\delta''_{n_b}}\cdots\mathscr D_{\delta''_1}Q^{[n_b]}=T^{\sum_a\delta''_a}\,M_b\big(\mathscr D_{\boldsymbol\delta'};\mathscr D_{\delta''_1},\dots,\mathscr D_{\delta''_{n_b}}\big)_e .
+\]
+So the terms of $\mathcal Q_{b-1}\circ\mathcal P^{(b)}$ with class $b$ exponent $(\beta_*)_b$ add up to $T_b^{(\beta_*)_b}\mathcal Q_b$, with the families extended by $\delta'^{(b)}_a=\delta''_a$. Their parts in the classes $<b$ vanish, as do those of the $\delta^{(b)}_a$. Applying $\mathcal P^{(>b)}$ gives $(\mathrm T_b)(1)$.
+
+\emph{Isolation.} Suppose $|\beta_b-(\beta_*)_b|_\infty<\epsilon_0$ for a term $(e,\boldsymbol\delta',\mathbf q)$. Among the $s+1$ intervals $(L+ig',L+(i+1)g']$, $0\le i\le s$, one contains no level of a digit of $\mathbf q$. Let $L'=L+ig'$ be its lower end. Let $\mathbf q_{\rm h}$ be the part of $\mathbf q$ at levels $\le L'$ and $\varrho$ the sum of the class $b$ parts of the other digits of $\mathbf q$, at levels $>L'+g'$. Then $|\varrho|_\infty\le sC\,t_{[b]}^{-L'-g'}<\frac14t_{[b]}^{-L'}$. The difference $\beta_b-(\beta_*)_b-\varrho$ is a sum of digits of levels $\le L'$ and of $e_b-e^*_b$, so it lies in $t_{[b]}^{-L'}\Z^{r_b}$. Its norm is less than $\epsilon_0+\frac14t_{[b]}^{-L'}\le\frac12t_{[b]}^{-L'}$, as $t_{[b]}\le t_{[1]}$ and $L'\le L+sg'$. So it is $0$, and the configuration $(e,\boldsymbol\delta',\mathbf q_{\rm h})$ is in the case of equality. The argument for equality used only that the competitor has at most $n_b$ digits of $\mathbf q$, and it gives $|\mathbf q_{\rm h}|=n_b$. Since $|\mathbf q|\le n_b$, $\mathbf q=\mathbf q_{\rm h}$, $\varrho=0$ and $\beta_b=(\beta_*)_b$. This proves $(\mathrm T_b)(2)$, because $\mathcal P^{(>b)}$ does not change class $b$ exponents.
+
+\emph{Conclusion.} In $(\mathrm T_B)$ the conditions $e=e^*$ and $\delta'^{(c)}_a=\delta^{(c)}_a$ leave one summand: the terms with $\beta=\beta_*$ add up to $T^{\beta_*}M_B(\mathscr D_{\boldsymbol\delta})_{e^*}=T^{\beta_*}\mathsf p(F)$. This is statement 1. For statement 2, let $b$ be the least class with $\beta_b\ne(\beta_*)_b$. By $(\mathrm T_{b-1})(1)$, $C_{\beta,k}$ is a coefficient of $\mathcal Q_{b-1}\circ\mathcal P^{(\ge b)}\in\mathcal I_{b-1}$, a polynomial in the variables $x^{(\ge b)}_\tau$, all $\tau$, and $F$. These are the variables of the products of the classes $\ge b$ and the coordinates $Y^{\tau,(\ge b)}$, which vanish on $S^\tau_{\le b-1}$. The inequality is $(\mathrm T_b)(2)$. Statement 3 is the weight count of Subsection~\ref{ss:steps}, applied to all levels $0\le j<k$: each factor $v^q$ of a step lowers the ordinary weight by at least $q$. The fixed finite set is the set of exponents of $T$ in $\prod_\tau P^\tau$.
+\end{proof}
+
+Two remarks explain the design. Infinite compositions of steps are not used, and they are not defined when digits have both signs: the exponent $0=t^{-j}-t^{-j}$ has infinitely many representations. Sums of emitted digits that vanish, such as the emissions of $V(x_j)$ and of $1/V(x_j)$ by two conjugate blocks, cannot reach the exponent $\beta_*$: a term that reaches it has no digit to spare.
+\section{The arithmetic contact}\label{sec:contact}
+
+This section turns an algebraic relation among the values at $\alpha$ into an analytic function of high order at $0$. The relation is transported to $y=x_k$ and written in the terminal values. Its coefficients have height $O(q_1d^k)$, where $q_1=t_1^k$. A determinant built from polynomial rows with prescribed order $m_0=\lceil q_1^{1+\delta}\rceil$ at $0$, evaluated at $y$, then produces a polynomial combination of the transported monomials of degree $O(q_1)$ that vanishes to order $m_0$ at $0$ and has a nonzero coefficient at the leading monomial of Section~\ref{sec:leading}. The saving comes from the single place where $\alpha$ is small. This is the only use of (P). Multipliers and laws need not have coefficients in $K=\Q(\alpha)$. We therefore work with the norm of the relation over $K$, write all conjugate products in one basis modulo their multiplicative relations, and descend the determinant to $K$.
+
+\subsection{The setting}\label{ss:contactsetting}
+
+Assume (P), (M) and (N). Let $K=\Q(\alpha)$, let $K''\subset\C$ be a finite Galois extension of $K$ containing all coefficients in use, and $\Gamma=\operatorname{Gal}(K''/K)$. The conjugate data are those of Subsection~\ref{ss:conjugates}. Let $I_\Lambda=\{i:\Lambda_i\ne\emptyset\}$. Let $\hat Z$ be a reduced system over $K''$ of size $\hat\ell$, with inhomogeneous term $\hat f+\sum_{\nu\in\mathfrak N}\hat g_\nu V^\nu$ for a finite set $\mathfrak N$ of primitive exponents, which contains $J^{i\lambda_0}_1$ as a coordinate for each $i\in I_\Lambda$, as a direct summand with inhomogeneous term $-R_{i\lambda_0}+V_i$ and matrix $t_i$. So $e_i\in\mathfrak N$. Let $\hat B\in K''^{\hat r\times\hat\ell}$ contain the unit rows of these coordinates, and assume
+\begin{equation}\label{eq:spanning}
+\text{for every }k_0:\quad\{\hat B\hat A^j\hat g_\nu(x_j):\ \nu\in\mathfrak N,\ j\ge k_0\}\ \text{spans }K''^{\hat r}.
+\end{equation}
+Let $F=u+C\,\sigma F$ be a system with rational inhomogeneous term over $K$, with $C$ invertible and coordinates algebraically independent over $\C(z)$, such that every $U^\tau_{i\lambda}$ is $\lambda^\tau_{i\lambda}\cdot F+\varrho^\tau_{i\lambda}$ with a constant row $\lambda^\tau_{i\lambda}$ and $\varrho^\tau_{i\lambda}\in K''(z)$ regular at $0$ and on the orbit. Such an $F$ exists by Lemma~\ref{lem:linear}(d) and Subsection~\ref{ss:conjugates}, applied to the $\Gamma$-stable collection of the $U^\tau_{i\lambda}$ together with any further finite collection of systems with rational inhomogeneous term.
+
+\subsection{A common basis of the conjugate products}\label{ss:basis}
+
+Let $\mathbb I=\{(i,\tau):1\le i\le n,\ \tau\in\Gamma\}$ and $V_{i\tau}=V_i^\tau$, of weight $t_i$. For each weight $t$ let $\mathbb I_t$ be the indices of weight $t$ and
+\[
+\mathcal L_t=\{v\in\Z^{\mathbb I_t}:\ V^v\in\C(z)\},\qquad\mathcal L=\bigoplus_t\mathcal L_t .
+\]
+By Lemma~\ref{lem:testpoints}(a), $\mathcal L_t$ is saturated in $\Z^{\mathbb I_t}$, so $\Z^{\mathbb I_t}/\mathcal L_t$ is free, of rank $r_t$ say. Let $\fX=\bigoplus_t\Z^{\mathbb I_t}/\mathcal L_t\cong\bigoplus_b\Z^{r_b}$, with the classes in decreasing order of the weight, let $\pi\colon\Z^{\mathbb I}\to\fX$ be the projection, and choose $u_m\in\Z^{\mathbb I}$, each supported in one class, whose images form the standard basis of $\fX$. Put
+\[
+U_m=V^{u_m},\qquad U^\kappa=\prod_mU_m^{\kappa_m}\ (\kappa\in\fX),
+\]
+\[
+V^a=H_a\,U^{\pi(a)}\ (a\in\Z^{\mathbb I}),\qquad H_a=V^{a-\sum_m\pi(a)_mu_m}.
+\]
+Each $U_m$ is a product of weight $t_m$ with multiplier $R^{u_m}\in K''(z)$, regular and nonzero on the orbit, and the family $(U_m)$ satisfies (M): a relation $U^\kappa\in\C(z)$ means $\sum_m\kappa_mu_m\in\mathcal L$, that is $\kappa=0$. The function $H_a=V^\lambda$ with $\lambda\in\mathcal L$ is rational over $K''$ by Lemma~\ref{lem:rational}, with $H_a(0)=1$, and it is regular and nonzero on the orbit: $H=V^\lambda$ satisfies $H=R^\lambda\sigma(H)^t$ class by class, so a zero or pole at $x_j$ would propagate to all $x_{j'}$, $j'\ge j$. Fix a basis $\lambda_1,\dots,\lambda_\rho$ of $\mathcal L$ and put $\mathsf H_\iota=V^{\lambda_\iota}$. Every $V^\lambda$ with $\lambda\in\mathcal L$ is $\prod_\iota\mathsf H_\iota^{m_\iota}$ with $|m_\iota|\le C_{\mathcal L}|\lambda|$.
+
+The group $\Gamma$ acts on $\mathbb I$ by $\gamma(i,\tau)=(i,\gamma\tau)$ and on $\Z^{\mathbb I}$, preserving $\mathcal L$, hence on $\fX$. Moreover $(V^a)^\gamma=V^{\gamma a}$. For $\kappa\in\fX$ put
+\begin{equation}\label{eq:cocycle}
+\mathsf h_{\gamma,\kappa}=\frac{(U^\kappa)^\gamma}{U^{\gamma\kappa}}\in K''(z),\qquad\text{so that}\qquad H_{\gamma a}=(H_a)^\gamma\,\mathsf h_{\gamma,\pi(a)} ;
+\end{equation}
+conjugate $V^a=H_aU^{\pi(a)}$ and compare with $V^{\gamma a}=H_{\gamma a}U^{\gamma\pi(a)}$. Here $\mathsf h_{\gamma,\kappa}=V^\lambda$ with $\lambda\in\mathcal L$ and $|\lambda|=O(|\kappa|)$. For fixed $\tau$ the map $\nu\mapsto\pi(\nu^{(\tau)})$, where $\nu^{(\tau)}\in\Z^{\mathbb I}$ is $\nu\in\Z^n$ placed on the coordinates $(i,\tau)$, is injective class by class, by (M) for the $\tau$-data. If $K''=K$, then $U=V$, $\pi$ is the identity and $H_a=1$.
+
+\subsection{The blocks}\label{ss:blocks}
+
+We apply Section~\ref{sec:leading} with the blocks $\mathcal T=\Gamma$. The block $\tau$ has the variables of the $\tau$-conjugate data: the laws $P^\tau_{i\lambda}$ of the products $V_i^\tau$, $i\in I_\Lambda$, and the observations of $\hat Z^\tau$. Its emitters are the $\nu\in\mathfrak N$, with
+\[
+\kappa^\tau_\nu=\pi(\nu^{(\tau)}),\qquad w^{\tau,\nu}_j=\tau\big(\hat B\hat A^j\hat g_\nu(x_j)\big)=\hat B^\tau(\hat A^\tau)^j\hat g^\tau_\nu(x_j),
+\]
+the emitter $e_i$, $i\in I_\Lambda$, being the product $i$ with the steps of its laws. Let $\hat Z'$ be $\hat Z$ written in coordinates adapted to the flag $\mathcal N_b$ of Subsection~\ref{ss:systems}, and $(\hat Z')^\tau$ its conjugates. The leading class of $\kappa^\tau_\nu$ is the leading class of $\nu$, for every $\tau$. The hypotheses of Subsection~\ref{ss:formal} hold. (H1) is (N) for the $\tau$-data together with the form of $w^{\tau,e_i}_j$, and Lemma~\ref{lem:finitesums} holds over $K''$. The row of $J^{i\lambda_0}_1$ gives $(w^{\tau,\nu}_j)_{(i)}=t_i^j\delta_{\nu,e_i}$. (H2) is the conjugate of \eqref{eq:spanning}. For (H3), if $\pi(\nu^{(\tau)})D^{-j}=\pi(\nu'^{(\tau)})D^{-j'}$ with $j\le j'$, then $\pi\big((D^{j'-j}\nu-\nu')^{(\tau)}\big)=0$, so $D^{j'-j}\nu=\nu'$ by injectivity, and $j=j'$, $\nu=\nu'$ because $\nu'$ is primitive.
+
+Let $\varpi\colon\fX[1/D]\to\C^*$ be a homomorphism with $\varpi(e_m)=U_m(\alpha)$. It exists since $\C^*$ is divisible. Put $\eta_{(\tau,\nu),j}=V^{\nu^{(\tau)}}(x_j)/\varpi(\kappa^\tau_\nu D^{-j})\ne0$. Let $y=x_k$, $q_m=t_m^k$, and let $\mathsf u_m$ be formal terminal variables for $U_m(y)$. The substitution
+\begin{equation}\label{eq:Tsubst}
+T^\beta\longmapsto\varpi(\beta)\,U(y)^{-\beta D^k}\,\mathsf u^{\beta D^k}\qquad(\beta\in D^{-k}\fX)
+\end{equation}
+sends $\eta_{(\tau,\nu),j}T^{\kappa D^{-j}}$, $\kappa=\kappa^\tau_\nu$, to $V^{\nu^{(\tau)}}(x_j)\,U(y)^{-\kappa D^{k-j}}\mathsf u^{\kappa D^{k-j}}$. This is $V^{\nu^{(\tau)}}(x_j)$ expressed through the terminal variables: $V^{\nu^{(\tau)}}(x_j)=H_{\nu^{(\tau)}}(x_j)U^\kappa(x_j)$, and $U^\kappa(x_j)$ is a nonzero constant times $U^\kappa(y)^{D^{k-j}}$ by \eqref{eq:Vshift}. Substitute further, as terminal coordinates at $y$ with formal variables $F_*$, $\hat Z^\tau_*$, $(J^{i\lambda}_m)^\tau_*$,
+\begin{equation}\label{eq:terminal}
+\begin{gathered}
+F=C^kF_*+\sum_{j<k}C^ju(x_j),\qquad Y^\tau=\hat B^\tau(\hat A^\tau)^k\hat Z^\tau_*+\sum_{j<k}\hat B^\tau(\hat A^\tau)^j\hat f^\tau(x_j),\\
+b^\tau_{im}=\theta_{ik}(J^{i\lambda_0}_m)^\tau_*-[c^m]C^\tau_{i\lambda_0k},\qquad\chi^\tau_{i\lambda m}=\theta_{ik}\big((J^{i\lambda}_m)^\tau_*-(J^{i\lambda_0}_m)^\tau_*\big)-[c^m]\big(C^\tau_{i\lambda k}-C^\tau_{i\lambda_0k}\big),
+\end{gathered}
+\end{equation}
+and $(J^{i\lambda}_1)^\tau_*=(J^{i\lambda_0}_1)^\tau_*+\lambda^\tau_{i\lambda}\cdot F_*+\varrho^\tau_{i\lambda}(y)$. Then the coefficient of $c$ in the difference of the series of the laws $\lambda$ and $\lambda_0$ at level $k$ is $\theta_{ik}U^\tau_{i\lambda}(y)+S^\tau_{i\lambda k}=U^\tau_{i\lambda}(\alpha)=F^\tau_{i\lambda}$, by \eqref{eq:finitesum}. By \eqref{eq:exactstep}, $\mathfrak P_k$ becomes the transport to depth $k$ of $\prod_\tau P^\tau$, for polynomials $P^\tau$ in the values at $\alpha$ of the $\tau$-data in which $V_i^\tau(\alpha)$ is represented by $T^{\pi(e_i^{(\tau)})}$ times a nonzero constant. Monomials go to monomials with nonzero constant factors and exponents multiplied by $D^k$.
+
+\begin{corollary}\label{cor:transported}
+For $k\ge k_*$ let $\mathbf N=\beta_*D^k\in\fX$. For all large $k$ the transported polynomial, written in $\mathsf u^{\pm1}$, the terminal states and $F_*$, is
+\begin{equation}\label{eq:transported}
+\mathsf u^{\mathbf N}\mathsf p_k(F_*)+\sum_{b=1}^B\Big(\prod_{m\in\text{classes}<b}\mathsf u_m^{\mathbf N_m}\Big)\Lambda^{(b)},\qquad\mathsf p_k\ne0,
+\end{equation}
+where each monomial of $\Lambda^{(b)}$ has an exponent $a$ in the classes $\ge b$ with $|a_b-\mathbf N_b|_\infty\ge\epsilon_0q_b$, and involves, besides $\mathsf u$ and $F_*$, only \emph{states of level $\ge b$}: terminal values $(J^{i\lambda}_m)^\tau_*$, $m\ge2$, of products $i$ of the classes $\ge b$, and terminal coordinates of $(\hat Z')^\tau$ of level $\ge b$, $\tau\in\Gamma$. Every exponent is $a=eD^k+\sum(\text{at most }s\text{ vectors }\kappa^\tau_\nu D^{k-j},\ 0\le j\le k)$ with $e$ in a fixed finite subset of $\fX$, and the number of these vectors plus the weight of the state monomial is at most $s$. Here $F_*$ has weight $1$, after enlarging $s$.
+\end{corollary}
+
+\begin{proof}
+This is Proposition~\ref{prop:leading} after the substitutions, which send $T^{\beta}$ to a monomial in $\mathsf u$ with exponent $\beta D^k$, so a difference $\epsilon_0$ in the class $b$ becomes $\epsilon_0q_b$. The leading coefficient becomes $\mathsf p_k(F_*)=\mathsf p\big(C^kF_*+\dots\big)\ne0$, since $C$ is invertible. A coefficient $C_{\beta,k}$ in statement 2 of the proposition involves no $b^\tau$, $\chi^\tau$ of products of the classes $<b$, and $Y^\tau$ only through linear forms $\ell$, which may be taken over $K''$, vanishing on $w^{\tau,\nu}_j$ for all $\nu$ of leading class $<b$ and all large $j$. After the substitution such a form is $\ell\hat B^\tau(\hat A^\tau)^k\hat Z^\tau_*$ plus a constant. By Lemma~\ref{lem:rowtest}, $\ell\hat B^\tau(\hat A^\tau)^j\hat g^\tau_\nu=0$ for these $\nu$ and all large $j$, so for large $k$ the row $\ell\hat B^\tau(\hat A^\tau)^k$ lies in $\mathcal N_b$ of the $\tau$-system: the form is a constant combination of coordinates of level $\ge b$. The exponent statement is Proposition~\ref{prop:leading}(3).
+\end{proof}
+
+\subsection{Contact rows}\label{ss:contactrows}
+
+The determinant argument is isolated in the next lemma. For a number field $K$ with places $v$ and weights $n_v=[K_v:\Q_v]/[K:\Q]$, the \emph{affine height} of a finite family $x$ of elements of $K$ (or of the coefficients of a family of polynomials) is $\haff(x)=\sum_vn_v\log\max(1,\max_i|x_i|_v)$, and $h(x)=\haff(x)$ for a single number.
+
+\begin{lemma}\label{lem:contactrows}
+Let $K\subset\C$ be a number field, $v_0$ the place given by the inclusion, and $\Phi=(\Phi_1,\dots,\Phi_N)^{\mathsf t}$ a column of power series in $K[[z]]$ with $\Phi_1(0)\ne0$. Let $m_0\ge1$. Assume that the Taylor coefficients of all entries through degree $m_0$ have affine height at most $c_1m_0$, and that the entries converge on $|z|\le2\varrho_1$, $\varrho_1\le\frac12$, and are bounded there by $e^{E}$.
+\begin{enumerate}
+\item[(a)] There are rows $u_1,\dots,u_N\in K[z]^{1\times N}$ with $\ord_0(u_l\Phi)\ge m_0$, of degrees $d_l$ with $\sum_ld_l=m_0$, with $\haff(u_l)\le c_2m_0^2$, whose matrix has determinant $c\,z^{m_0}$, $c\in K^*$.
+\item[(b)] Let $y\in K$ with $0<|y|\le\varrho_1$ and $h(y)=n_{v_0}\log(1/|y|)$, and let $\beta\in K^{1\times N}$ with $\beta\Phi(y)=0$. Write $\beta=\sum_la_lu_l(y)$. Then every $l$ with $a_l\ne0$ satisfies
+\[
+d_l\,h(y)\le\haff(\beta)+c_2Nm_0^2+E+c_3m_0+\log^+\frac1{|\Phi_1(y)|}+4N\log(Nm_0+2).
+\]
+\end{enumerate}
+The constants $c_2$, $c_3$ depend only on $c_1$ and $\varrho_1$.
+\end{lemma}
+
+\begin{proof}
+(a) The rows $u\in K[z]^{1\times N}$ with $\ord_0(u\Phi)\ge m_0$ form a module $\mathfrak C$. It has the basis $z^{m_0}e_1$ and $e_j-r_je_1$, $j>1$, where $r_j$ is the truncation of $\Phi_j/\Phi_1$ below degree $m_0$: these rows lie in $\mathfrak C$, and if $u\in\mathfrak C$, then $u-\sum_{j>1}u_j(e_j-r_je_1)=w\,e_1$ with $w\Phi_1=O(z^{m_0})$, so $z^{m_0}\mid w$. The determinant of this basis is $z^{m_0}$. If the vectors of leading coefficients of the rows of a basis are linearly dependent, take a dependence and subtract from its row of largest degree suitable multiples $z^{e}c\,u_{l'}$ of the other rows in it. The degree of that row drops, the transformation is unimodular, and the sum of the degrees drops. When this stops, the leading coefficient vectors are independent. Then the degree of the determinant is the sum of the row degrees $d_l$, so $\sum_ld_l=m_0$, and for polynomial multipliers $a_l$, not all zero, $\deg\sum_la_lu_l=\max_{a_l\ne0}(d_l+\deg a_l)$. Hence the rows of $\mathfrak C$ of degree at most $w$ span, over $K(z)$, a space of dimension $\#\{l:d_l\le w\}$.
+
+For each width $w$, the rows of $\mathfrak C$ of degree at most $w$ are the solutions of the $m_0$ linear equations stating that the coefficients of $z^0,\dots,z^{m_0-1}$ in $u\Phi$ vanish. Choose a maximal nonzero minor of the matrix of these equations, set the free unknowns one at a time equal to that minor and the others to $0$, and solve by Cramer's rule. This gives a spanning set of the solutions whose entries are, up to sign, minors of size at most $m_0$ of a matrix of Taylor coefficients, so their affine height is at most $m_0c_1m_0+\log(m_0!)$. Going through the distinct values of the $d_l$ in increasing order, extend a family that is independent over $K(z)$ by such solutions to $\#\{l:d_l\le w\}$ members. We obtain $N$ rows $u_l$, independent over $K(z)$, with $\deg u_l\le d_l$. Each lies in $\mathfrak C$, so replacing the first column of their matrix $U_*$ by $U_*\Phi$, which multiplies the determinant by $\Phi_1$, shows that $z^{m_0}$ divides $\det U_*$. As $\deg\det U_*\le\sum d_l=m_0$ and $\det U_*\ne0$, $\det U_*=c\,z^{m_0}$, and $\deg u_l=d_l$.
+
+(b) Since $U_*(y)$ is invertible, $a_l=\Delta_l/\det U_*(y)$, where $\Delta_l\in K$ is the determinant of $U_*(y)$ with its row $l$ replaced by $\beta$. Let $\Delta_l\ne0$. At a place $v\ne v_0$, the Leibniz expansion gives
+\[
+\log|\Delta_l|_v\le\sum_{l'\ne l}\big(d_{l'}\log^+|y|_v+\log^+|u_{l'}|_v\big)+\log^+|\beta|_v+\epsilon_v\big(\log N!+N\log(m_0+1)\big),
+\]
+with $|\cdot|_v$ the largest absolute value of a coefficient and $\epsilon_v=1$ at archimedean places, $0$ otherwise. At $v_0$ replace the first column by the combination of all columns against $\Phi(y)$. This multiplies $\Delta_l$ by $\Phi_1(y)$. The new entry in the row $\beta$ is $\beta\Phi(y)=0$. In a row $u_{l'}(y)$ it is $(u_{l'}\Phi)(y)$, where $u_{l'}\Phi=\sum_{\mu\ge m_0}a_\mu z^\mu$ is bounded on $|z|=2\varrho_1$ by $N(m_0+1)\,|u_{l'}|_{v_0}e^{E}$. Cauchy's estimate gives $|(u_{l'}\Phi)(y)|\le2N(m_0+1)|u_{l'}|_{v_0}e^E(|y|/2\varrho_1)^{m_0}$. Every term of the Leibniz expansion uses one such entry, so
+\[
+\begin{split}
+\log|\Delta_l\Phi_1(y)|\le{}&m_0\log|y|+\sum_{l'\ne l}\log^+|u_{l'}|_{v_0}+\log^+|\beta|_{v_0}\\
+&+E+m_0\log\frac1{2\varrho_1}+\log N!+2N\log(Nm_0+2).
+\end{split}
+\]
+Multiply by $n_v$, add over all places and use the product formula $\sum_vn_v\log|\Delta_l|_v=0$. Since $\sum_{v\ne v_0}n_v\log^+|y|_v=h(y)$ and $\sum_{l'\ne l}d_{l'}=m_0-d_l$, and since $\sum_vn_v\epsilon_v\le1$ and $n_{v_0}\le1$, we get $0\le(m_0-d_l)h(y)-m_0h(y)+\sum_{l'}\haff(u_{l'})+\haff(\beta)+E+m_0\log(1/2\varrho_1)+\log^+(1/|\Phi_1(y)|)+4N\log(Nm_0+2)$, which is the assertion.
+\end{proof}
+
+\subsection{The contact}\label{ss:contactprop}
+
+Let $q_1=t_1^k$ be the largest scale, $q_b=t_{[b]}^k$ for a class $b$, $D_k=d^k$, fix $\delta$ with $0<2\delta<\log_{t_1}d-1$, and put $m_0=\lceil q_1^{1+\delta}\rceil$. A \emph{state} is a $\tau$-conjugate $(J^{i\lambda}_m)^\tau$, $m\ge1$, a coordinate of $(\hat Z')^\tau$, $\tau\in\Gamma$, or a coordinate of $F$. Levels are as in Corollary~\ref{cor:transported}. Coordinates of $F$ have every level.
+
+\begin{proposition}\label{prop:contact}
+Suppose that the numbers $V_i(\alpha)$ $(1\le i\le n)$, $\hat B\hat Z(\alpha)$ and $J^{i\lambda}_m(\alpha)$ $(i\in I_\Lambda,\ \lambda\in\Lambda_i,\ 2\le m\le p)$ are algebraically dependent over $\cA$. Then there are $s$, $C_0$, $\epsilon>0$, finite sets $\mathcal C_0,\mathcal E_0\subset\fX$ and, for all large $k$, a vector $\mathbf N\in\fX$ with $|\mathbf N_m|\le C_0q_m$ and an expression in the germs $U_m^{\pm1}$, the states and $F$,
+\begin{equation}\label{eq:Phi}
+\Phi=U^{\mathbf N}\mathsf p_*(z,F)+\sum_{b=1}^B\ \sum_{(a,\mathcal M)}\Big(\prod_{m\in\text{classes}<b}U_m^{\mathbf N_m}\Big)\Big(\prod_{m\in\text{classes}\ge b}U_m^{a_m}\Big)p_{a,\mathcal M}(z)\,\mathcal M ,
+\end{equation}
+with polynomial coefficients over $K''$ of degree at most $C_0q_1$, $\mathsf p_*\ne0$ of degree at most $s$ in $F$, and $\ord_0\Phi\ge m_0$, such that in the $b$-th sum: $|a_b-\mathbf N_b|_\infty\ge\epsilon q_b$, $a=eD^k+\sum_{\iota\in I}\kappa_\iota D^{k-j_\iota}$ with $e\in\mathcal E_0$, $\kappa_\iota\in\mathcal C_0$, $0\le j_\iota\le k$ and $|I|+\operatorname{wt}(\mathcal M)\le s$, and $\mathcal M$ is a monomial in states of level $\ge b$.
+\end{proposition}
+
+\begin{proof}
+\emph{1. The norm relation.} The field $\cA$ is generated by values of systems with rational inhomogeneous term, and a dependence involves finitely many of them. By Subsection~\ref{ss:contactsetting} we may take $F$ so that these values are polynomials in $F(\alpha)$ over $\Qbar$, and we enlarge $K''$ to contain all coefficients. At level $0$ the series \eqref{eq:centring} are $b^{(0)}_{i\lambda}=B^{i\lambda}(\alpha,c)$, since $C_{i\lambda0}=0$. Writing $J^{i\lambda}_m=J^{i\lambda_0}_m+(J^{i\lambda}_m-J^{i\lambda_0}_m)$, we obtain a nonzero polynomial $P$ over $K''$ in variables for $V_i(\alpha)$, for $J^{i\lambda_0}_m(\alpha)$ and $J^{i\lambda}_m(\alpha)-J^{i\lambda_0}_m(\alpha)$ ($2\le m\le p$) and for $\hat B\hat Z(\alpha)$, with coefficients polynomial in $F$, which vanishes at the values. Since the coordinates of $F(\alpha)$ are algebraically independent over $\Qbar$ (Lemma~\ref{lem:linear}(c)), $P$ is not a polynomial in $F$ alone. For $\tau\in\Gamma$ let $P^\tau$ be its conjugate, regarded as a polynomial in the variables of the $\tau$-data and the common $F$. The product $\Pi=\prod_\tau P^\tau$ is nonzero and vanishes at the values at $\alpha$ of all conjugate data, because its factor $\tau=1$ does. It is invariant under the semilinear action of $\Gamma$, which applies $\gamma$ to the coefficients and renames $\tau$-variables as $\gamma\tau$-variables.
+
+\emph{2. Transport and heights.} Transport each $P^\tau$ to depth $k$ by the recursions of Subsection~\ref{ss:laws}, with one formal terminal variable $\mathsf t_{i\tau}$ for each $V_i^\tau(y)$. By \eqref{eq:Vshift} a monomial of the system is $V^{\nu,\tau}(x_j)=\prod_i\big(\gamma^\tau_{i,j,k}\mathsf t_{i\tau}^{\,t_i^{k-j}}\big)^{\nu_i}$, with exponents of either sign. The laws are transported by \eqref{eq:Brec} at the points $x_j$, the system $\hat Z^\tau$ by its equation and $F$ by $F(x_j)=u(x_j)+C\,F(x_{j+1})$, from level $k-1$ down to level $0$. The terminal first coefficients of the laws $\lambda\ne\lambda_0$ are replaced as in \eqref{eq:terminal}. Give a value $J_m$ the weight $m$, each coordinate of $\hat Z$ and of $F$ the weight $1$, and each emitted copy of $V$ the weight $1$. By \eqref{eq:emission} the recursion never increases the weight. So each monomial $\mathfrak n=\mathsf t^a\mathcal MF_*^\mu$ of the product $\mathfrak P^\Gamma$ of the transports has $a=\sum_{j\le k}D^{k-j}(\text{at most }s\text{ exponents of the forcing, or of }P)$, $|a|=O(q_1)$, and there are $O((k+1)^s)$ monomials. At each level we substitute into the list of all monomials of weight at most $s$ in the terminal states. This is a matrix of fixed size whose entries are sums of boundedly many monomials in $\mathsf t$ and in the numbers $\gamma^\tau_{i,j,k}$, $R^\tau_i(x_j)^{\pm1}$, $R^\tau_{i\lambda}(x_j)$, $\hat f^\tau(x_j)$, $\hat g^\tau_\nu(x_j)$, $u(x_j)$, with degrees in these numbers bounded independently of $k$ and $j$. These numbers lie in $K''$, and apart from the $\gamma^\tau_{i,j,k}$ they are values at $x_j$ of fixed rational functions regular there, of height $O(1+d^j)$. By \eqref{eq:Vshift} and $t_i\le t_1$,
+\[
+\sum_{i,\tau}\sum_{j<k}h(\gamma^\tau_{i,j,k})\le\sum_{i,\tau}\sum_{j'<k}h\big(R_i^\tau(x_{j'})\big)\sum_{j\le j'}t_i^{j'-j}=O\Big(\sum_{j'<k}(1+d^{j'})t_1^{j'}\Big)=O(q_1D_k).
+\]
+Norms of polynomials, the sum of absolute values of the coefficients at archimedean places and their maximum at finite places, are submultiplicative. Hence the coefficient row $(\beta_{\mathfrak n})$ of $\mathfrak P^\Gamma$ has affine height $O(q_1D_k)$. It is equivariant, $\beta_{\gamma\mathfrak n}=\gamma(\beta_{\mathfrak n})$, because the recipe is and $x_j\in K$.
+
+Now substitute $\mathsf t^a=H_a(y)\,\mathsf u^{\pi(a)}$. We get
+\[
+\mathfrak P_U=\sum_{\mathfrak m}B_{\mathfrak m}\,\mathfrak m,\qquad\mathfrak m=\mathsf u^\kappa\mathcal MF_*^\mu,\qquad B_{(\kappa,\mathcal M,\mu)}=\sum_{a:\ \pi(a)=\kappa}\beta_{(a,\mathcal M,\mu)}H_a(y)\in K'',
+\]
+which vanishes at $\mathsf u=U(y)$ and the terminal values. As $H_a(y)=\prod_\iota\mathsf H_\iota(y)^{m_\iota}$ with $|m_\iota|=O(q_1)$ and $h(\mathsf H_\iota(y))=O(D_k)$, the row $B$ has affine height $O(q_1D_k)$. The polynomial $\mathfrak P_U$ is the polynomial of Corollary~\ref{cor:transported}. Indeed both are obtained by the same steps and substitutions, and both represent each $V^{\nu^{(\tau)}}(x_j)$, and each initial value $V^\tau_i(\alpha)$, by a constant times $\mathsf u^{\pi(D^{k-j}\nu^{(\tau)})}$ whose value at $\mathsf u=U(y)$ is the number represented. Such constants are equal. So $\mathfrak P_U$ has the form \eqref{eq:transported} with $\mathbf N=\beta_*D^k$, $\epsilon=\epsilon_0$, and exponents as stated, with $\mathcal C_0$ the set of the $\kappa^\tau_\nu$ and $\mathcal E_0$ the finite set of Proposition~\ref{prop:leading}(3). Let $\mathcal L$ be the set of monomials of $\mathfrak P_U$ together with the monomials $\mathsf u^{\gamma\mathbf N}$, $\gamma\in\Gamma$, which have no state and no $F$. Then $|\mathcal L|=O((k+1)^s)$.
+
+\emph{3. The action of $\Gamma$.} The group $\Gamma$ acts on monomials by $\gamma(\kappa,\mathcal M,\mu)=(\gamma\kappa,\mathcal M^\gamma,\mu)$, where $\tau$-states are renamed as $\gamma\tau$-states. For the germ $\Phi_{\mathfrak m}=U^\kappa\mathcal MF^\mu$ of $\mathfrak m=(\kappa,\mathcal M,\mu)$,
+\begin{equation}\label{eq:Gammaaction}
+(\Phi_{\mathfrak m})^\gamma=\mathsf h_{\gamma,\mathfrak m}\,\Phi_{\gamma\mathfrak m},\qquad\mathsf h_{\gamma,\mathfrak m}:=\mathsf h_{\gamma,\kappa},\qquad B_{\gamma\mathfrak m}=\mathsf h_{\gamma,\mathfrak m}(y)\,\gamma(B_{\mathfrak m}).
+\end{equation}
+The first identity is the definition \eqref{eq:cocycle}, since $F^\gamma=F$. For the second,
+\[
+B_{\gamma\mathfrak m}=\sum_{\pi(a)=\kappa}\beta_{\gamma(a,\mathcal M,\mu)}H_{\gamma a}(y)=\sum_{\pi(a)=\kappa}\gamma(\beta_{(a,\mathcal M,\mu)})(H_a)^\gamma(y)\,\mathsf h_{\gamma,\kappa}(y)
+\]
+by \eqref{eq:cocycle}, and $(H_a)^\gamma(y)=\gamma(H_a(y))$ as $y\in K$. So the support of $\mathfrak P_U$ is $\Gamma$-stable, and so is $\mathcal L$. Every monomial $\mathsf u^{\gamma\mathbf N}$ is admissible in \eqref{eq:Phi}: for some $\mu$ the monomial $\mathsf u^{\mathbf N}F_*^\mu$ occurs in $\mathfrak P_U$, hence so does $\mathsf u^{\gamma\mathbf N}F_*^\mu$, and by \eqref{eq:transported} either $\gamma\mathbf N=\mathbf N$ or its first difference from $\mathbf N$ lies in a class $b$ with $|(\gamma\mathbf N)_b-\mathbf N_b|_\infty\ge\epsilon q_b$. A monomial without states has every level.
+
+\emph{4. Descent.} Fix a basis $\omega_1,\dots,\omega_e$ of $K''$ over $K$. For $\mathfrak m\in\mathcal L$ and $1\le\iota\le e$ put
+\[
+\Phi^K_{\mathfrak m,\iota}=\sum_{\gamma\in\Gamma}(\omega_\iota\Phi_{\mathfrak m})^\gamma=\sum_\gamma\gamma(\omega_\iota)\,\mathsf h_{\gamma,\mathfrak m}\,\Phi_{\gamma\mathfrak m}\in K[[z]],
+\]
+and write $B_{\mathfrak m}=\sum_\iota\beta_{\mathfrak m,\iota}\omega_\iota$ with $\beta_{\mathfrak m,\iota}\in K$, and $\beta^K_{\mathfrak m,\iota}=|\Gamma|^{-1}\beta_{\mathfrak m,\iota}$. For a row $u=(u_{\mathfrak m,\iota})$ of polynomials over $K$ define
+\[
+c_{\mathfrak m'}(u)=\sum_{\gamma\in\Gamma}\sum_\iota\gamma(\omega_\iota)\,\mathsf h_{\gamma,\gamma^{-1}\mathfrak m'}\,u_{\gamma^{-1}\mathfrak m',\iota}\in K''(z)\qquad(\mathfrak m'\in\mathcal L).
+\]
+Then identically $u\,\Phi^K=\sum_{\mathfrak m'\in\mathcal L}c_{\mathfrak m'}(u)\,\Phi_{\mathfrak m'}$, and by \eqref{eq:Gammaaction} with $\mathfrak m=\gamma^{-1}\mathfrak m'$,
+\[
+c_{\mathfrak m'}(\beta^K)(y)=\frac1{|\Gamma|}\sum_\gamma\mathsf h_{\gamma,\gamma^{-1}\mathfrak m'}(y)\,\gamma\big(B_{\gamma^{-1}\mathfrak m'}\big)=B_{\mathfrak m'} .
+\]
+So $\beta^K\Phi^K(y)=\sum_{\mathfrak m'}B_{\mathfrak m'}\Phi_{\mathfrak m'}(y)=0$, and $\haff(\beta^K)\le\haff(B)+O(1)$. No representatives of orbits are chosen, and the entries of the column $\Phi^K$ may be linearly dependent. Lemma~\ref{lem:contactrows} does not need their independence.
+
+\emph{5. Taylor coefficients.} Every $(\Phi_{\mathfrak m})^\gamma$ is a monomial in the germs $V_\iota^{\pm1}$, $\iota\in\mathbb I$, with exponents $O(q_1)$, in conjugate states and in $F$. There is a positive integer $M_1$ such that $M_1^\nu$ clears the coefficient of $z^\nu$ of every $R_\iota^{\pm1}$, of the laws and of the inhomogeneous terms, and clears the constant matrices. Then $M_1^\nu$ clears the coefficient of $z^\nu$ of every monomial in the $V_\iota^{\pm1}$, whatever the exponents, because indices add in products and substitution of $z^{d^j}$ multiplies them. In a system the contribution of degree $\nu'\ge1$ of the inhomogeneous term at step $j$ occurs at the index $d^j\nu'\ge\nu'+j$, so $M_1^\nu$ also clears the matrix powers. The coefficients of $H^{i\lambda}_c$ are cleared in the same way, and $\log(H^{i\lambda}_c/W_i)$ adds the factor $\operatorname{lcm}(1,\dots,p)$ at order $m\le p$, since $H^{i\lambda}_cV_i-1$ is divisible by $cz$. So $\operatorname{lcm}(1,\dots,p)^sM_1^\nu$ clears the coefficient of $z^\nu$ of every entry of $\Phi^K$. All these germs and their conjugates over $\Q$ are analytic on a common circle $|z|=2\varrho_1$, on which $|V^{\pm1}_\iota|$ and the states are bounded. So an entry of exponents $O(q_1)$ is bounded there by $e^{O(q_1)}$, and its Taylor coefficients are at most $e^{O(q_1)}(2\varrho_1)^{-\nu}$. As $q_1\le m_0$, the Taylor coefficients of all entries of $\Phi^K$ through degree $m_0$ have affine height $O(m_0)$.
+
+\emph{6. The determinant.} Apply Lemma~\ref{lem:contactrows} over $K$, at the place $v_0$ given by $K\subset\C$, to the column $\Phi^K$, with first entry $\Phi^K_1=\Phi^K_{\mathsf u^{\mathbf N},\iota_1}$ for an index $\iota_1$ with $\operatorname{Tr}_{K''/K}\omega_{\iota_1}\ne0$, to $y=x_k$ and to the row $\beta^K$. Every $(U^{\mathbf N})^\gamma$ has value $1$ at $0$, so $\Phi^K_1(0)=\operatorname{Tr}\omega_{\iota_1}\ne0$, and $|(U^{\mathbf N})^\gamma(y)-1|\le Cq_1|y|$, so $|\Phi^K_1(y)|\ge\frac12|\operatorname{Tr}\omega_{\iota_1}|$ for large $k$. By (P), $1/\alpha$ is an algebraic integer and $v_0$ is the only place of $K$ with $|\alpha|_v<1$, so $h(y)=D_kh(\alpha)=n_{v_0}\log(1/|y|)$. The lemma applies with $N=e|\mathcal L|=O((k+1)^s)$, $E=O(q_1)$ and $\haff(\beta^K)=O(q_1D_k)$. Every row $u$ that participates in the expansion of $\beta^K$ has degree $d_l$ with
+\[
+d_lD_kh(\alpha)\le O\big(q_1D_k+Nm_0^2\big),\qquad\frac{Nm_0^2}{q_1D_k}=O\big((k+1)^s(t_1^{1+2\delta}/d)^k\big)\to0,
+\]
+so $d_l=O(q_1)$. Choose $\mu$ with $B_{\mathfrak m_{\rm top}}\ne0$ for $\mathfrak m_{\rm top}=\mathsf u^{\mathbf N}F_*^\mu$. It exists by \eqref{eq:transported}, since $\mathsf p_k\ne0$. The map $x\mapsto\sum_{\gamma,\iota}\gamma(\omega_\iota)\mathsf h_{\gamma,\gamma^{-1}\mathfrak m_{\rm top}}(y)\,x_{\gamma^{-1}\mathfrak m_{\rm top},\iota}$ is $K$-linear on $K^{N}$, sends each $u(y)$ to $c_{\mathfrak m_{\rm top}}(u)(y)$, and takes the value $B_{\mathfrak m_{\rm top}}\ne0$ at $\beta^K=\sum_la_lu_l(y)$. So some participating row $u$ has $c_{\mathfrak m_{\rm top}}(u)(y)\ne0$. For this row, $u\Phi^K=\sum_{\mathfrak m'\in\mathcal L}c_{\mathfrak m'}(u)\Phi_{\mathfrak m'}$ has order at least $m_0$ at $0$, and $c_{\mathfrak m_{\rm top}}(u)\ne0$. Its coefficients are polynomials of degree $O(q_1)$ times functions $\mathsf h_{\gamma,\kappa}$ with $|\kappa|=O(q_1)$, which are products $\prod_\iota\mathsf H_\iota^{m_\iota}$ with $|m_\iota|\le C_1q_1$. Write $\mathsf H_\iota=\mathsf A_\iota/\mathsf B_\iota$ with coprime polynomials of constant term $1$ and put $\Theta=\prod_\iota(\mathsf A_\iota\mathsf B_\iota)^{\lceil C_1q_1\rceil}$, a polynomial of degree $O(q_1)$ with $\Theta(0)=1$. Then
+\[
+\Phi:=\Theta\cdot u\,\Phi^K=\sum_{\mathfrak m'\in\mathcal L}\Theta\,c_{\mathfrak m'}(u)\,\Phi_{\mathfrak m'}
+\]
+has polynomial coefficients over $K''$ of degree $O(q_1)$ and $\ord_0\Phi\ge m_0$. Its support lies in $\mathcal L$, described in steps 2 and 3. By \eqref{eq:transported} the only monomials of $\mathcal L$ with exponent $\mathbf N$ are the $\mathsf u^{\mathbf N}F_*^\mu$, so the corresponding terms add up to $U^{\mathbf N}\mathsf p_*(z,F)$ with $\mathsf p_*=\Theta\sum_\mu c_{\mathsf u^{\mathbf N}F^\mu}(u)F^\mu\ne0$.
+\end{proof}
+
+The columns are monomials in the basis $U$, not in the products $V_i^\tau$ themselves. With one formal variable for each $V_i^\tau$, monomials with the same image under $\pi$ are different columns representing proportional functions, and the structure \eqref{eq:transported} is only known for the sums $B_{\mathfrak m}$. A contact row could then be supported where these sums cancel. In the variables $\mathsf u$ formal and functional monomials agree, because the $U_m$ satisfy (M). The price is the factor $\mathsf h_{\gamma,\kappa}$ in the action of $\Gamma$.
+\section{Separation of sparse powers}\label{sec:separation}
+
+This section proves the analytic upper bound: a function of the form produced by Proposition~\ref{prop:contact} cannot vanish to order much larger than $q_1$. The terms other than the leading one are removed group by group. A group of nearby exponents is eliminated by substituting $z\mapsto\zeta z$ for roots of unity $\zeta$ of $d$-power order and taking cofactors of a maximal minor. The leading coefficient survives because the divisor of a product separates rotations (Lemma~\ref{lem:rotations}). The Brownawell--Masser inequality bounds the cancellation that could occur among the rows. A section in $z^{S}$ then restores the degree budget. Each additive or derivative factor emits at most one new power of a product, which is why all groups are removed at total depth $o(k)$. No inequality between $d$ and the weights is used, and no sign condition on the exponents.
+
+\subsection{Statement}\label{ss:sepstatement}
+
+The data are over $\C$. Let $d\ge2$, and let $U_1,\dots,U_{r'}$ be products of weights $2\le t_m$ with rational multipliers $R_{U_m}$, $R_{U_m}(0)=1$, satisfying (M). Group them into classes of equal weight in decreasing order of the weight, let $t_{[b]}$ be the weight of the class $b$, and put $q_b=t_{[b]}^k$ and $\fX=\Z^{r'}$ with $D$ acting by the weights. There are finitely many \emph{derived products} $V_\iota=H_\iota U^{\kappa_\iota}$, with $H_\iota\in\C(z)$, $H_\iota(0)=1$ and $\kappa_\iota$ supported in one class, each with finitely many laws and their logarithmic parameter coefficients. A derived product is a product with multiplier $H_\iota R_U^{\kappa_\iota}/\sigma(H_\iota)^{t}$, where $R_U^{\kappa}=\prod_mR_{U_m}^{\kappa_m}$ and $t$ is the weight of its class. There are finitely many systems $Z=f+\sum_\kappa g_\kappa U^\kappa+A\,\sigma Z$, with $f$, $g_\kappa$ rational and regular at $0$, in coordinates adapted to the flags of Subsection~\ref{ss:systems} for the leading classes of the exponents $\kappa$. Finally $F=u+C\,\sigma F$ with $C$ invertible and coordinates algebraically independent over $\C(z)$. A \emph{state of level $\ge b$} is a logarithmic parameter coefficient of a derived product of a class $\ge b$, a coordinate of level $\ge b$ of one of the systems, or a coordinate of $F$. A parameter coefficient of order $m$ has weight $m$, the other states have weight $1$. Let $\mathcal C_0\subset\fX$ be a finite set containing the $\kappa_\iota$ and the exponents of the systems, and $C=\max_{\kappa\in\mathcal C_0}|\kappa|_\infty$.
+
+\begin{theorem}\label{thm:separation}
+Let $\Phi$ be of the form \eqref{eq:Phi}, with polynomial coefficients of degree at most $C_0q_1$, $|\mathbf N_m|\le C_0q_m$, and $\mathsf p_*\ne0$ of degree at most $s$ in $F$. Assume that in the $b$-th sum $|a_b-\mathbf N_b|_\infty\ge\epsilon q_b$, that $a=eD^k+\sum_{\iota\in I}\kappa_\iota D^{k-j_\iota}$ with $e$ in a fixed finite set, $\kappa_\iota\in\mathcal C_0$, $0\le j_\iota\le k$ and $|I|+\operatorname{wt}(\mathcal M)\le s$, and that $\mathcal M$ is a monomial in states of level $\ge b$. Then, uniformly for all large $k$,
+\[
+\ord_0\Phi\le q_1\exp\big(O((\log k)^{s+1})\big).
+\]
+\end{theorem}
+
+The classes are treated one at a time. Products of different weights are never assumed to be multiplicatively independent modulo rational functions. The classes after the current one only contribute $o(Q_b)$ in the estimates below.
+
+\subsection{Two tools}\label{ss:tools}
+
+For a nonzero $f\in\C(X)$ let $H(f)=\deg f$, the number of zeros, equally of poles, on $\mathbb P^1$ with multiplicity. Then $|\ord_xf|\le H(f)$ for every $x\in\C$. For $u_1,\dots,u_{n'}\in\C(X)^*$ let $h[u_1:\dots:u_{n'}]=-\sum_v\min_j\ord_vu_j$, the sum over the places of $\C(X)$. Projecting to two coordinates gives $H(u_j/u_i)=h[u_i:u_j]\le h[u_1:\dots:u_{n'}]$.
+
+\begin{theorem}[Brownawell--Masser {\cite[Theorem~A and its corollary]{BM86}}]\label{thm:BM}
+Let $\mathcal F$ be a function field of genus $g$ over a field $k_0$ of characteristic $0$. Let $u_1+\dots+u_{n'}=0$ in $\mathcal F$, with every nonempty proper subfamily of $(u_1,\dots,u_{n'})$ linearly independent over $k_0$, and all $u_j$ units outside a finite set $\mathsf S$ of places. Then $h[u_1:\dots:u_{n'}]\le(n'-1)(n'-2)\big(|\mathsf S|+2g-2\big)$.
+\end{theorem}
+
+We use it for $\C(X)$, where $g=0$ and the bound is at most $(n'-1)(n'-2)|\mathsf S|$.
+
+\begin{lemma}\label{lem:affineorder}
+There is $C_s$ such that every nonzero polynomial $\mathsf p(z,F)$ of degree at most $s$ in $F$ and at most $E$ in $z$ satisfies $\ord_0\mathsf p(z,F(z))\le C_s(E+1)$.
+\end{lemma}
+
+\begin{proof}
+Let $M_F$ be the column of monomials of degree at most $s$ in the coordinates of $F$, of length $D'$. Since $F(z^d)=C^{-1}(F(z)-u(z))$, it satisfies $M_F(z)=J_F(z)M_F(z^d)$ with $J_F$ an invertible matrix of rational functions. Write $\mathsf p(z,F(z))=p(z)M_F(z)$ with a row $p$ of polynomials of degree at most $E$. For $0\le i\le D'$ the iterates $g_i(z)=\mathsf p(z^{d^i},F(z^{d^i}))$ are rows of rational functions of degrees $O_s(E+1)$ times $M_F(z)$. These $D'+1$ rows are dependent over $\C(z)$, and minors give polynomials $c_i$, not all zero, of degrees at most $C_s(E+1)$, with $\sum_ic_ig_i=0$. The germ $g_0$ is nonzero because the coordinates of $F$ are algebraically independent over $\C(z)$. Let $v=\ord_0g_0$, so $\ord_0g_i=d^iv$. Let $i_0$ be the least index with $c_{i_0}\ne0$. If $d^{i_0}(d-1)v>C_s(E+1)$, then $c_{i_0}g_{i_0}$ has smaller order than every later summand, which is impossible. So $v\le C_s(E+1)$.
+\end{proof}
+
+\subsection{Emissions}\label{ss:emissions}
+
+Under $z\mapsto z^d$ iterated $h$ times, a parameter coefficient of order $m$ of a derived product $\iota$ becomes, by \eqref{eq:Brec} and \eqref{eq:emission}, a sum of terms each consisting of rational factors, copies of $V_\iota(z^{d^j})=H_\iota(z^{d^j})U^{\kappa_\iota}(z^{d^j})$ and of $R_{\iota\lambda}(z^{d^j})$, $j<h$, and parameter coefficients of the same product, with
+\[
+(\text{number of emitted copies})+(\text{remaining weight})\le m .
+\]
+A first coefficient of a law $\lambda\ne\lambda_0$ may be kept as a state. A coordinate of level $\ge b$ of a system persists as a combination of coordinates of level $\ge b$, or pays its weight to emit a rational function or a rational function times $U^\kappa(z^{d^j})$ with $\kappa\in\mathcal C_0$ and $\kappa_{<b}=0$, by \eqref{eq:iterate}. A coordinate of $F$ persists or emits a rational function. For $j<h$,
+\begin{equation}\label{eq:Uemission}
+U^\kappa(z^{d^j})=U(z^{d^h})^{\kappa D^{h-j}}\prod_{j\le b'<h}\big(R_U^{\,\kappa D^{b'-j}}\big)(z^{d^{b'}}) .
+\end{equation}
+So each emission adds a vector $\kappa D^{h-j}$, $\kappa\in\mathcal C_0$, to the exponent of $U$ and a rational factor. For a monomial in states of level $\ge b$, the number of emitted copies plus the number of conversions plus the final weight is at most the original weight. Only vectors with zero parts in the classes $<b$ are emitted, and the final states have level $\ge b$.
+
+\subsection{Parameters and invariants}\label{ss:invariants}
+
+Put
+\[
+b_0=\big\lceil(12s+16)\log_2(k+2)\big\rceil,\qquad S=d^{2b_0},\qquad\mathsf J=\big\lceil2b_0(1+\log_2d)\big\rceil+C_{\mathsf J},\qquad\mathcal W=k^{2s+3},
+\]
+with a constant $C_{\mathsf J}$ fixed below. The rotations act through $2b_0$ levels. Let $\mathcal R\subset\mu_S$ be a set of representatives of $\mu_S/\mu_{d^{b_0}}$. Then $|\mathcal R|=d^{b_0}$, and $b_0<i(\zeta/\zeta')\le2b_0$ for distinct $\zeta,\zeta'\in\mathcal R$. Write $R_{U_m}=A^0_m/B^0_m$ with coprime polynomials of constant term $1$. Let $\Pi_0$ be a polynomial, nonzero at $0$, divisible by all $A^0_mB^0_m$, by the numerators and denominators of the $H_\iota$, and by the denominators of the inhomogeneous terms of the systems, of $u$ and of the laws.
+
+Let $m_*\le\ord_0\Phi$ be a nonnegative integer. We transform $\Phi$ by steps of two kinds. After steps of total depth $H$ the variable is $z^{d^H}$, renamed $z$, and we write $Q_b=t_{[b]}^{k+H}$ and $\mathbf N^H=\mathbf ND^H$. We maintain a \emph{current stage} $b\in\{1,\dots,B+1\}$ and a \emph{current scale} $b_{\rm s}\le b$, and the following invariants.
+\begin{enumerate}
+\item[(I1)] The order at $0$ is at least $\lfloor m_*/d^H\rfloor$.
+\item[(I2)] All polynomial coefficients have degree at most $\mathfrak D:=\mathcal WQ_{b_{\rm s}}$.
+\item[(I3)] The top term is $U^{\mathbf N^H}\mathsf p(z,F)$ with $\mathsf p\ne0$ of degree at most $s$ in $F$.
+\item[(I4)] Every other term descends from a term $(a,\mathcal M)$ of a stage $b'\ge b$ of \eqref{eq:Phi}, carries its label $a$, contains exactly $\prod_{m\in\text{classes}<b'}U_m^{\mathbf N^H_m}$, has states of level $\ge b'$, and has the exponent
+\[
+u=aD^H+\sum_{\iota\in I'}\kappa_\iota D^{H-j_\iota}\qquad(\kappa_\iota\in\mathcal C_0,\ 0\le j_\iota<H)
+\]
+in the classes $\ge b'$, where $|I'|+v\le s-|I|$ for the weight $v$ of its state monomial.
+\item[(I5)] $d^H\mathfrak D\le\mathcal Wq_1(dt_1)^{H_{\rm e}}(\mathcal Wdt_1)^{n_{\rm s}}$, where $H_{\rm e}$ is the total depth of the elimination steps and $n_{\rm s}\le B$ the number of section steps so far.
+\end{enumerate}
+Initially $H=0$ and $b=b_{\rm s}=1$, and (I2) holds since $C_0q_1\le\mathcal Wq_1$. By (I4), for large $k$,
+\begin{equation}\label{eq:isolation}
+|u_{b'}-\mathbf N^H_{b'}|_\infty\ge\epsilon Q_{b'}-sC\,t_{[b']}^H\ge\tfrac\epsilon2Q_{b'} .
+\end{equation}
+So no term other than the top has the exponent of the top in $U$, at any depth.
+
+If no term of stage $b$ remains, increase $b$. At stage $b$ all terms contain exactly $\prod_{m\in\text{classes}<b}U_m^{\mathbf N^H_m}$ and no state that emits a $U_m$ of a class $<b$. We divide by this unit and ignore the products of the classes $<b$ from then on. If terms of stage $b$ remain and $t_{[b]}<t_{[b_{\rm s}]}$, we first make a section step (Subsection~\ref{ss:section}), which sets $b_{\rm s}=b$. Then $\mathfrak D=\mathcal WQ_b$, and we make elimination steps (Subsection~\ref{ss:elimination}) until no term of stage $b$ remains. The number $k+H$ stays $O(k)$: a section step has depth at most $k+H+O(\log k)$, there are at most $B$ of them, and the elimination steps have total depth $O((\log k)^{s+1})$.
+
+\subsection{The elimination step}\label{ss:elimination}
+
+Let the stage be $b$ with $t_{[b_{\rm s}]}=t_{[b]}$. For $m$ in the classes $\ge b$ let $\Delta_m=t_m^{k-\mathsf J}$, and group the remaining terms of stage $b$ by the vector $a_0=(\Delta_m\lfloor a_m/\Delta_m\rfloor)_m$ of their labels. Each $a_m/\Delta_m$ is the sum of an integer determined by $e$ and by the pairs $(\kappa_\iota,j_\iota)$ with $j_\iota\le\mathsf J$, and of a rest of absolute value at most $sC$. So there are $O_s((\mathsf J+2)^s)$ groups. For a term of the chosen group, $0\le a_m-a_{0m}<\Delta_m$ and (I4) give
+\begin{equation}\label{eq:groupexp}
+-sC\,t_m^H\le u_m-a_{0m}t_m^H\le(\Delta_m+sC)\,t_m^H .
+\end{equation}
+
+\emph{Rotation.} For $\zeta\in\mathcal R$ put $X_j=(\zeta X)^{d^j}$, $Y=X^S=X_{2b_0}$, and
+\[
+\mathsf A_{m,\zeta}=\prod_{j<2b_0}A^0_m(X_j)^{t_m^j},\quad\mathsf B_{m,\zeta}=\prod_{j<2b_0}B^0_m(X_j)^{t_m^j},
+\]
+\[
+g_{m,\zeta}=\mathsf A_{m,\zeta}/\mathsf B_{m,\zeta},\qquad\Pi_\zeta=\prod_{0\le j\le2b_0}\Pi_0(X_j).
+\]
+These are polynomials with nonzero value at $0$, of degrees $O((dt_m)^{2b_0})$ and $O(d^{2b_0})$, and $U_m(\zeta X)=g_{m,\zeta}\,U_m(Y)^{t_m^{2b_0}}$. By Subsection~\ref{ss:emissions} and \eqref{eq:Uemission}, a term $U^up(X)\mathcal M'$ of weight $v$ becomes in the row $\zeta$ a combination of terminal columns $U(Y)^{u'}\mathcal M''(Y)$, with coefficients $p(\zeta X)\prod_mg_{m,\zeta}^{u_m}$ times a product of at most $s$ emitted rational factors. Each factor of \eqref{eq:Uemission} has exponents $\kappa_mt_m^{b'-j}$ of absolute value at most $Ct_m^{b'}$ at $X_{b'}$, so $(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{C}$ makes it a polynomial, whatever the signs. The other emitted factors are cleared by $\Pi_\zeta$. The multiplier of a derived product at $X_j$ involves $H_\iota(X_{j+1})$, which is why $\Pi_\zeta$ includes the level $2b_0$. Multiply the row $\zeta$ by
+\[
+\mathfrak M_\zeta=\Pi_\zeta^s\prod_{m\in\text{classes}\ge b}(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC}\,g_{m,\zeta}^{-a_{0m}t_m^H},
+\]
+a unit at $0$. By \eqref{eq:groupexp}, $g^{u_m-a_{0m}t_m^H}_{m,\zeta}(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H}$ is a polynomial, and the remaining factor $\Pi_\zeta^s\prod_m(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{sC}$ clears the emitted factors. So the coefficients of the terms of the chosen group become polynomials, of degree at most
+\[
+\mathsf P:=\mathfrak D+\sum_m\big((\Delta_m+2sC)t_m^H+sC\big)\,O\big((dt_m)^{2b_0}\big)+O_s(d^{2b_0})\le\mathfrak D+3Q_b\le(\mathcal W+3)Q_b .
+\]
+Here $\Delta_mt_m^H(dt_m)^{2b_0}=Q_mt_m^{2b_0-\mathsf J}d^{2b_0}\le Q_m2^{-C_{\mathsf J}}$, because $t_m^{\mathsf J-2b_0}\ge2^{\mathsf J-2b_0}\ge d^{2b_0}2^{C_{\mathsf J}}$. This fixes $C_{\mathsf J}$. Also $Q_m\le Q_b$, and $(dt_1)^{2b_0}$ is a power of $k$.
+
+After another $2b_0$ levels each exponent is $eD^{k+H+2b_0}$ plus at most $s$ vectors $\kappa D^{k+H+2b_0-j}$ with $0\le j\le k+H+2b_0=O(k)$, and there are boundedly many state monomials of weight at most $s$. So the group has at most $k^{2s+1}$ distinct terminal columns for large $k$.
+
+\emph{Cofactors.} Let $\mathbb G$ be the matrix of the group: rows $\zeta\in\mathcal R$, columns its terminal columns, entries the polynomials just obtained, of degree at most $\mathsf P$. Only terms of the group enter $\mathbb G$, even when terms of different groups share a terminal column. Let $\rho\le k^{2s+1}<|\mathcal R|$ be its rank over $\C(X)$. Choose a nonzero $\rho\times\rho$ minor with row set $E_0$, a row $\zeta_0\in\mathcal R\setminus E_0$, and let $\varsigma_\zeta$, $\zeta\in\mathcal R_1:=E_0\cup\{\zeta_0\}$, be the signed minors of the $(\rho+1)\times\rho$ matrix on the pivot columns. Then $\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta\mathbb G_{\zeta,\cdot}=0$ on every column, because the pivot columns span the column space. Moreover $\varsigma_{\zeta_0}\ne0$ and $\deg\varsigma_\zeta\le\rho\mathsf P$. If $\rho=0$, take $\mathcal R_1=\{\zeta_0\}$ and $\varsigma_{\zeta_0}=1$.
+
+\emph{The top coefficient.} Let $\mathsf p^{[w]}$ be the part of largest degree $w$ in $F$ of the current top coefficient, and choose a monomial $F^\mu$, $|\mu|=w$, with nonzero coefficient $p_0(X)$ in $\mathsf p^{[w]}(X,C^{2b_0}F)$. It exists since $C$ is invertible. Since $F(\zeta X)=C^{2b_0}F(Y)+\sum_{j<2b_0}C^ju(X_j)$, the coefficient of the terminal column $U(Y)^{\mathbf N^{H+2b_0}}F(Y)^\mu$ in the row $\zeta$, after multiplication by $\mathfrak M_\zeta$, is
+\[
+\vartheta_\zeta=\Pi_\zeta^s\,p_0(\zeta X)\prod_{m\in\text{classes}\ge b}g_{m,\zeta}^{\gamma_m}\,(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC},\qquad\gamma_m=\mathbf N^H_m-a_{0m}t_m^H .
+\]
+No other term contributes to this column, by \eqref{eq:isolation} at depth $H+2b_0$. By the hypothesis on the stage and $0\le a_m-a_{0m}<\Delta_m$, the vector $\gamma=(\gamma_m)_{m\in\text{class }b}$ satisfies $|\gamma|_\infty\ge(\epsilon q_b-\Delta_b)t_{[b]}^H\ge\frac\epsilon2Q_b$ for large $k$. Also $|\gamma_m|\le(C_0+1)Q_m$ for all $m$.
+
+\begin{lemma}[the top survives]\label{lem:claim}
+$\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta\vartheta_\zeta\ne0$.
+\end{lemma}
+
+\begin{proof}
+For $\rho=0$ the sum is $\vartheta_{\zeta_0}\ne0$. Let $\rho\ge1$ and suppose that the sum vanishes. Then the nonzero functions $f_\zeta=\varsigma_\zeta\vartheta_\zeta$, $\zeta\in\mathcal R_1$, $\varsigma_\zeta\ne0$, are linearly dependent over $\C$. Choose a minimal linearly dependent subfamily $(f_\zeta)_{\zeta\in\mathcal R'}$. Then $n'=|\mathcal R'|\ge2$, there is a relation $\sum_{\mathcal R'}c'_\zeta f_\zeta=0$ with all $c'_\zeta\ne0$, and every proper nonempty subfamily is linearly independent. All $c'_\zeta f_\zeta$ are units outside the set $\mathsf S$ consisting of $\infty$ and the zeros of the $\varsigma_\zeta$, $p_0(\zeta X)$, $\Pi_\zeta$ and $\mathsf A_{m,\zeta}\mathsf B_{m,\zeta}$, $\zeta\in\mathcal R'$. So $|\mathsf S|\le1+(\rho+1)\big(\rho\mathsf P+\mathfrak D+k^{O(1)}\big)\le5\rho^2\mathsf P$, and Theorem~\ref{thm:BM} gives, for any two distinct $\zeta,\zeta'\in\mathcal R'$,
+\[
+H(f_\zeta/f_{\zeta'})\le(n'-1)(n'-2)|\mathsf S|\le5\rho^4\mathsf P .
+\]
+On the other hand $\omega=\zeta/\zeta'$ satisfies $b_0<i(\omega)\le2b_0$, and $b_0>e_1$ for large $k$. By Lemma~\ref{lem:rotations} for the multipliers $(R_{U_m})_{m\in\text{class }b}$, which satisfy (M), there is $x'\in\C^*$ with
+\[
+\Big|\sum_{m\in\text{class }b}\gamma_m\big(\nu_m(x')-\nu_m(\omega x')\big)\Big|\ge c_1\tfrac\epsilon2Q_bt_{[b]}^{\,b_0},
+\]
+where $\nu_m$ is the potential of $R_{U_m}$. Put $X_0=x'/\zeta'$. Since $g_{m,\zeta}(X)=\prod_{j<2b_0}R_{U_m}((\zeta X)^{d^j})^{t_m^j}$, Lemma~\ref{lem:potential}(b) gives $\ord_{X_0}(g_{m,\zeta}/g_{m,\zeta'})=\nu_m(\omega x')-\nu_m(x')$. For $m$ in a class after $b$ its absolute value is $O(t_m^{2b_0})$, so these $m$ contribute $O(Q_mt_m^{2b_0})=O\big(Q_b(t_m/t_{[b]})^{k+H}t_m^{2b_0}\big)=o(Q_b)$. Also $|\ord_{X_0}\mathsf A_{m,\zeta}\mathsf B_{m,\zeta}|=O(t_m^{2b_0})$, so the factors $(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{(\Delta_m+2sC)t_m^H+sC}$ contribute $O(Q_mt_m^{2b_0-\mathsf J}+st_m^{H+2b_0})=O(Q_b)$. The factors $\Pi_\zeta^sp_0(\zeta X)$ and their counterparts contribute at most $2\mathfrak D+O(d^{2b_0})$, and $\varsigma_\zeta/\varsigma_{\zeta'}$ at most $\rho\mathsf P$. Therefore
+\[
+H(f_\zeta/f_{\zeta'})\ge|\ord_{X_0}(f_\zeta/f_{\zeta'})|\ge c_1\tfrac\epsilon2Q_bt_{[b]}^{\,b_0}-\rho\mathsf P-2\mathfrak D-O(Q_b).
+\]
+Since $\mathsf P\le(\mathcal W+3)Q_b$, $\rho\le k^{2s+1}$ and $t_{[b]}^{b_0}\ge2^{b_0}\ge(k+2)^{12s+16}$, this contradicts the upper bound $5\rho^4\mathsf P\le6k^{10s+7}Q_b$ for large $k$.
+\end{proof}
+
+\emph{Clearing and section.} The combination $\sum_{\zeta\in\mathcal R_1}\varsigma_\zeta(X)\mathfrak M_\zeta(X)\Phi(\zeta X)$ has order at least the current order, contains no contribution of the chosen group, and has the coefficient $\sum\varsigma_\zeta\vartheta_\zeta\ne0$ at the column $U(Y)^{\mathbf N^{H+2b_0}}F(Y)^\mu$. Multiply it by the unit $\prod_{\zeta\in\mathcal R_1}\prod_m(\mathsf A_{m,\zeta}\mathsf B_{m,\zeta})^{\upsilon_m}$ with $\upsilon_m=\lceil2(C_0+s+sC)Q_m\rceil$. Every exponent $u_m-a_{0m}t_m^H$ that occurs, and every $\gamma_m$, has absolute value at most $\upsilon_m$ (enlarging $C_0$ to bound the labels), so the coefficients of all terminal columns become polynomials, of degree at most
+\[
+\rho\mathsf P+\mathfrak D+(\rho+2)\,O\big(Q_b(dt_{[b]})^{2b_0}\big).
+\]
+Every terminal column is a germ in $Y=X^S$. Split each coefficient as $\sum_{r<S}X^rp_r(Y)$. The terms with different $r$ have orders in different classes modulo $S$, so each of the $S$ resulting expressions in $Y$ has order at least $\lfloor(\text{order})/S\rfloor$. Choose one whose coefficient at $U^{\mathbf N^{H+2b_0}}F^\mu$ is nonzero, and rename $Y$ as $z$. The new top coefficient is a nonzero polynomial in $z$ and $F$ of degree at most $w$ in $F$. Lower terms cannot reach the exponent $\mathbf N^{H+2b_0}$, by \eqref{eq:isolation}. Relative to $Q_bt_{[b]}^{2b_0}$, the new degree bound is
+\[
+\frac{\rho(\mathcal W+3)+\mathcal W}{(dt_{[b]})^{2b_0}}+O(\rho)\le\mathcal W
+\]
+for large $k$. So (I1)--(I4) hold at depth $H+2b_0$ with one group fewer. Subsection~\ref{ss:emissions} gives (I4). (I5) holds because $d^{H+2b_0}\mathcal WQ_bt_{[b]}^{2b_0}=(dt_{[b]})^{2b_0}d^H\mathfrak D$.
+
+\subsection{The section step}\label{ss:section}
+
+This step is made before a stage $b$ with $t_{[b]}<t_{[b_{\rm s}]}$. Then $\mathfrak D=\mathcal WQ_{b_{\rm s}}>\mathcal WQ_b$. Let $h_*\ge1$ be least with $\mathfrak D/d^{h_*}\le Q_bt_{[b]}^{h_*}$. Then
+\[
+h_*\le\log_{dt_{[b]}}\big(\mathcal W(t_{[b_{\rm s}]}/t_{[b]})^{k+H}\big)+1\le k+H+O(\log k).
+\]
+ Define $\mathsf A_{m,*}$, $\mathsf B_{m,*}$, $\Pi_*$ as in Subsection~\ref{ss:elimination} with $h_*$ in place of $2b_0$ and $\zeta=1$, put $Y=X^{d^{h_*}}$, multiply the current expression by the unit $\Pi_*^s\prod_{m\in\text{classes}\ge b}(\mathsf A_{m,*}\mathsf B_{m,*})^{\upsilon_m}$, and expand every term to the terminal level by Subsection~\ref{ss:emissions}. All coefficients become polynomials of degree at most $\mathfrak D+\sum_mO\big(Q_m(dt_m)^{h_*}\big)+O_s(d^{h_*})$. Split them by residues modulo $d^{h_*}$ as before and keep a residue with nonzero top coefficient. The top coefficient is the nonzero polynomial $\Pi_*^s\prod_m\mathsf A_{m,*}^{\upsilon_m+\mathbf N^H_m}\mathsf B_{m,*}^{\upsilon_m-\mathbf N^H_m}\,p_0(X)$ at a monomial $F^\mu$ chosen as before. As in the elimination step, $(\mathsf A_{m,*}\mathsf B_{m,*})^{sC}$ clears the factors \eqref{eq:Uemission} of at most $s$ emissions, whatever their level, since $\mathsf A_{m,*}$ contains $A^0_m(X_{b'})$ with the exponent $t_m^{b'}$. So $\upsilon_m$ suffices for all terms. The new degree is at most
+\[
+\mathfrak D/d^{h_*}+O(Q_bt_{[b]}^{h_*})+O_s(1)\le\mathcal W\,Q_bt_{[b]}^{h_*},
+\]
+since $t_m\le t_{[b]}$ for $m$ in the classes $\ge b$. So (I2) holds with $b_{\rm s}=b$ at depth $H+h_*$, and (I1), (I3), (I4) hold as before. By minimality of $h_*$, $Q_bt_{[b]}^{h_*-1}<\mathfrak D/d^{h_*-1}$, hence $d^{H+h_*}\mathcal WQ_bt_{[b]}^{h_*}<\mathcal Wdt_{[b]}\cdot d^H\mathfrak D$, which is (I5).
+
+\subsection{End of the proof}\label{ss:sepend}
+
+After the last stage only the top term $U^{\mathbf N^H}\mathsf p(z,F)$ remains, with $\mathsf p\ne0$ of degree at most $s$ in $F$ and at most $\mathfrak D$ in $z$. By Lemma~\ref{lem:affineorder}, $\ord_0\mathsf p(z,F)\le C_s(\mathfrak D+1)$, and $U(0)=1$. With (I1), $\lfloor m_*/d^H\rfloor\le C_s(\mathfrak D+1)$, so by (I5)
+\[
+m_*\le d^H(C_s\mathfrak D+C_s+1)\le3C_s\,d^H\mathfrak D\le3C_s\,\mathcal Wq_1(dt_1)^{H_{\rm e}}(\mathcal Wdt_1)^{B}.
+\]
+There are at most $B\cdot O_s((\mathsf J+2)^s)$ elimination steps, each of depth $2b_0=O(\log k)$, and $\mathsf J=O(\log k)$. So $H_{\rm e}=O((\log k)^{s+1})$ and $m_*\le q_1\exp(O((\log k)^{s+1}))$. This holds for every $m_*\le\ord_0\Phi$, which proves Theorem~\ref{thm:separation}. In particular $\Phi$ is not the zero germ.
+\section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:derivatives}}\label{sec:proofs}
+
+The arithmetic contact of Section~\ref{sec:contact} and the separation of Section~\ref{sec:separation} combine into one independence statement for a reduced system whose observations span in every tail. The exact count follows from it by linear algebra, and the statements on derivatives follow by a shift of the point along the orbit and by a functional lemma for logarithmic derivatives.
+
+\subsection{The core independence}\label{ss:core}
+
+\begin{proposition}\label{prop:core}
+Assume \textup{(P)}, \textup{(M)} and \textup{(N)}. Let $\hat Z$ and $\hat B$ be as in Subsection~\ref{ss:contactsetting}, with \eqref{eq:spanning}. Then for every $p\ge1$ the numbers $V_i(\alpha)$ $(1\le i\le n)$, the coordinates of $\hat B\hat Z(\alpha)$, and $J^{i\lambda}_m(\alpha)$ $(i\in I_\Lambda,\ \lambda\in\Lambda_i,\ 2\le m\le p)$ are algebraically independent over $\cA$.
+\end{proposition}
+
+\begin{proof}
+Otherwise Proposition~\ref{prop:contact} gives, for all large $k$, a function $\Phi$ of the form \eqref{eq:Phi} with $\ord_0\Phi\ge q_1^{1+\delta}$. Its data satisfy the hypotheses of Theorem~\ref{thm:separation}: the products are the $U_m$ of Subsection~\ref{ss:basis}, which satisfy (M). The derived products are the $V_i^\tau=H_{e_i^{(\tau)}}U^{\pi(e_i^{(\tau)})}$ with their laws. The systems are the $(\hat Z')^\tau$, whose inhomogeneous terms are $\hat f^\tau+\sum_\nu\hat g^\tau_\nu H_{\nu^{(\tau)}}U^{\kappa^\tau_\nu}$, in coordinates adapted to the flags of the $\tau$-data. Since $\kappa^\tau_\nu$ has the leading class of $\nu$, states of level $\ge b$ in the sense of Corollary~\ref{cor:transported} are states of level $\ge b$ in the sense of Theorem~\ref{thm:separation}. That theorem gives $\ord_0\Phi\le q_1\exp(O((\log k)^{s+1}))$, which is less than $q_1^{1+\delta}$ for large $k$, since $q_1=t_1^k$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}(i)}\label{ss:proofmain}
+
+Let $Z$, $B$ and $p$ be as in Theorem~\ref{thm:main}, and let $K''$ contain all coefficients. By Lemma~\ref{lem:reduction}, $Z=Z^\flat+E$ with $Z^\flat$ reduced with the coefficients $\hat g_\nu$ of \eqref{eq:ghat}, and $E(\alpha)\in\Qbar(V_1(\alpha),\dots,V_n(\alpha))^\ell$. Put $\hat Z=Z^\flat\oplus(J^{i\lambda_0}_1)_{i\in I_\Lambda}$, a reduced system of size $\hat\ell=\ell+|I_\Lambda|$, and $\hat B=B\oplus\mathrm{id}$, with $\hat r=r+|I_\Lambda|$ rows. For $p=1$ take $\hat Z=Z^\flat$ and no laws. Then (N) is not used. Let
+\[
+\hat\cK=\{\varphi\in K''^{1\times\hat r}:\ \varphi\hat B\hat A^j\hat g^{\hat Z}_\nu=0\ \text{for all primitive }\nu\text{ and all }j\ge\hat\ell\}.
+\]
+For $\varphi=(b,\beta)$ we have $\varphi\hat B\hat A^j\hat g^{\hat Z}_\nu=bBA^j\hat g_\nu+\beta_it_i^j$ if $\nu=e_i$ with $i\in I_\Lambda$, and $bBA^j\hat g_\nu$ otherwise.
+
+\emph{Step 1: a basis of independent values.} The unit rows $e_{(i)}$ of the coordinates $J^{i\lambda_0}_1$ are linearly independent modulo $\hat\cK$: for $\varphi=\sum_i\beta_ie_{(i)}$, $\varphi\hat B\hat A^j\hat g^{\hat Z}_{e_i}=\beta_it_i^j$. Choose a complement $\mathcal X$ of $\hat\cK$ in $K''^{1\times\hat r}$ containing the $e_{(i)}$, and a basis $\varphi_1,\dots,\varphi_{N_0}$ of $\mathcal X$ containing them, so $N_0=\hat r-\dim\hat\cK$. Let $\hat B''$ be the matrix with the rows $\varphi_a\hat B$. Then \eqref{eq:spanning} holds for $(\hat Z,\hat B'')$. Indeed, if for some $k_0$ the vectors $\hat B''\hat A^j\hat g^{\hat Z}_\nu(x_j)$, $j\ge k_0$, lie in a hyperplane, there is a nonzero row $\gamma$ over $K''$ with $\gamma\hat B''\hat A^j\hat g^{\hat Z}_\nu(x_j)=0$ for all $\nu$ and $j\ge k_0$. By Lemma~\ref{lem:rowtest}, $\sum_a\gamma_a\varphi_a\in\hat\cK\cap\mathcal X=0$, a contradiction. By Proposition~\ref{prop:core} the numbers
+\begin{equation}\label{eq:basisvalues}
+V_i(\alpha),\qquad y_a:=\varphi_a\hat B\hat Z(\alpha)\ (1\le a\le N_0),\qquad J^{i\lambda}_m(\alpha)\ (2\le m\le p)
+\end{equation}
+are algebraically independent over $\cA$.
+
+\emph{Step 2: kernel rows.} For $\varphi\in\hat\cK$ the number $\varphi\hat B\hat Z(\alpha)$ is algebraic over $\cA(V_1(\alpha),\dots,V_n(\alpha))$, by Lemma~\ref{lem:rowtest}.
+
+\emph{Step 3: exchange.} Let $\Omega$ be the algebraic closure of $\cA(V_i(\alpha),J^{i\lambda}_m(\alpha):2\le m\le p)$. By \eqref{eq:basisvalues} the $y_a$ are algebraically independent over $\Omega$. Every row is $\varphi=\sum_a\kappa_a(\varphi)\varphi_a+\varphi'$ with $\varphi'\in\hat\cK$, so $\varphi\hat B\hat Z(\alpha)\equiv\sum_a\kappa_a(\varphi)y_a$ modulo $\Omega$. The map $\kappa\colon K''^{1\times\hat r}\to K''^{N_0}$ is linear with kernel $\hat\cK$. Its restriction to the rows $\mathcal X_B=K''^{1\times r}\oplus0$ of $B$ has image of dimension $r-\dim(\mathcal X_B\cap\hat\cK)$. By Lemma~\ref{lem:rowtest} for $Z^\flat$, the space $\mathcal X_B\cap\hat\cK$ is the space $\cK$ of Theorem~\ref{thm:main} over $K''$, and its dimension is the same over $\Qbar$. Now let $\mathcal L_0$ be a space of dimension $\rho$ of $K''$-linear forms in $y_1,\dots,y_{N_0}$, which are algebraically independent over the algebraically closed field $\Omega\supseteq K''$. A basis of $\mathcal L_0$ extends to a basis of all linear forms, which generates $\Omega(y_1,\dots,y_{N_0})$ of transcendence degree $N_0$. So no element of the basis is algebraic over the field generated by the others, and $\Omega(\mathcal L_0)$ has transcendence degree $\rho$ over $\Omega$. Hence
+\[
+\trdeg_\Omega\Omega\big(BZ^\flat(\alpha)\big)=r-\dim\cK .
+\]
+Since $BZ(\alpha)-BZ^\flat(\alpha)=BE(\alpha)$ has coordinates in $\Omega$, the same holds for $BZ(\alpha)$. The field $\Omega$ has transcendence degree $n+(p-1)\sum_i|\Lambda_i|$ over $\cA$ by \eqref{eq:basisvalues}, and it is algebraic over the field generated by the $V_i(\alpha)$ and the $J^{i\lambda}_m(\alpha)$. This gives the transcendence degree $n+r-\dim\cK+(p-1)\sum_i|\Lambda_i|$ of Theorem~\ref{thm:main}(i). \qed
+
+\subsection{Proof of Theorem~\ref{thm:main}(ii) and (iii)}\label{ss:proofmain23}
+
+(ii) Let $\gamma\ne0$ and $G\in\Qbar(z)$, regular at $0$, with $\sum_\lambda\gamma_\lambda(P_{i\lambda}-P_{i\lambda_0})R_i=G-t_i\,\sigma G$. As in the proof of Lemma~\ref{lem:firstcoef}, $\sum_\lambda\gamma_\lambda U_{i\lambda}=G-G(0)$, and $G$ is regular on the orbit. Using $t_i\,\sigma J^{i\lambda}_1=J^{i\lambda}_1-V_i+R_{i\lambda}$, \eqref{eq:J2} becomes $J^{i\lambda}_2=t_i\,\sigma J^{i\lambda}_2-V_iJ^{i\lambda}_1+\frac12(V_i^2-R_{i\lambda}^2)$. Subtracting the equation for $\lambda_0$, the difference $D_\lambda=J^{i\lambda}_2-J^{i\lambda_0}_2$ satisfies
+\[
+D_\lambda=t_i\,\sigma D_\lambda-V_iU_{i\lambda}-\tfrac12\big(R_{i\lambda}^2-R_{i\lambda_0}^2\big).
+\]
+So $D=\sum_\lambda\gamma_\lambda D_\lambda$ satisfies $D=t_i\,\sigma D-(G-G(0))V_i-\frac12\sum_\lambda\gamma_\lambda(R_{i\lambda}^2-R_{i\lambda_0}^2)$, a system in the sense of Section~\ref{sec:intro}. Its inhomogeneous term vanishes at $0$ because $R_{i\lambda}(0)=1$. Hence $\sum_\lambda\gamma_\lambda\big(J^{i\lambda}_2(\alpha)-J^{i\lambda_0}_2(\alpha)\big)=D(\alpha)\in\cE$, a nontrivial linear relation over $\cE$ among the $J^{i\lambda}_2(\alpha)$.
+
+(iii) Here only (P) is assumed. If (M) fails, $\prod_{t_i=t}V_i^{v_i}=H$ for some nonzero $v$ and some $H\in\Qbar(z)$ (Lemma~\ref{lem:rational}). Then $H=\prod_iR_i^{v_i}\,\sigma(H)^t$. A zero or pole of $H$ at $x_j$ would give one at $x_{j+1}$, since the $R_i$ are regular and nonzero there, and so at every $x_{j'}$, $j'\ge j$, while $H(0)=1$. So $H$ is regular and nonzero on the orbit, and $\prod_iV_i(\alpha)^{v_i}=H(\alpha)\in\Qbar^*$ by the recursion. \qed
+
+In the dependent case of (N), Theorem~\ref{thm:main}(ii) concerns the second coefficients only. We make no claim about the full ideal of relations in that case.
+
+\subsection{Proof of Theorem~\ref{thm:derivatives}}\label{ss:proofder}
+
+\emph{(a)} Let $\cE_0$ be a finitely generated subfield of $\cE$. It involves finitely many systems, which we combine into one system $Z$ over some $K''$, and finitely many levels $j\le j_1$. The point $\alpha'=x_{j_1}$ satisfies (P) with respect to $\Q(\alpha')\subseteq\Q(\alpha)$: $1/\alpha'$ is an algebraic integer, and a place $w$ of $\Q(\alpha')$ with $|\alpha'|_w<1$ lies below a place $v$ of $\Q(\alpha)$ with $|\alpha|_v<1$, so $w$ is the given place. For $j\le j_1$, $V_i(x_j)=\gamma_{i,j,j_1}V_i(\alpha')^{t_i^{j_1-j}}$ by \eqref{eq:Vshift}, and
+\[
+Z(x_j)=\sum_{j'<j_1-j}A^{j'}\Big(f+\sum_\mu g_\mu V^\mu\Big)(x_{j+j'})+A^{j_1-j}Z(\alpha'),
+\]
+where each $V^\mu(x_{j+j'})$ is an algebraic multiple of a Laurent monomial in the $V_i(\alpha')$. So $\cE_0\subseteq\Qbar(V_i(\alpha'),Z(\alpha'))$. Iterating \eqref{eq:Brec} $j_1$ times and comparing coefficients of $c^m$, $m\ge2$, gives
+\[
+J^{i\lambda}_m(\alpha)=t_i^{j_1}J^{i\lambda}_m(\alpha')+\Pi^{i\lambda}_m,
+\]
+where $\Pi^{i\lambda}_m$ is a polynomial over $K''$ in the $V_i(x_j)$, $j<j_1$, and the $J^{i\lambda}_{m'}(\alpha')$, $m'<m$: the logarithm in \eqref{eq:Brec} carries a factor $c$, so the only term of order $m$ containing a coefficient of order $m$ is $t_i^{j_1}J^{i\lambda}_m(\alpha')$. The first coefficients $J^{i\lambda}_1(\alpha')$ are values of systems. Therefore, with $\cE'=\Qbar(V_i(\alpha'),Z(\alpha'),J^{i\lambda}_1(\alpha'))\supseteq\cE_0$, generated by the values at $\alpha'$ of the system $Z'=Z\oplus(J^{i\lambda}_1)_{i,\lambda}$,
+\[
+\cE'\big(J^{i\lambda}_m(\alpha):2\le m\le p\big)=\cE'\big(J^{i\lambda}_m(\alpha'):2\le m\le p\big).
+\]
+Apply Theorem~\ref{thm:main}(i) at the point $\alpha'$ to $Z'$ with $B=\mathrm{id}$, once with the given $p$ and once with $p=1$. The transcendence degrees differ by $(p-1)\sum_i|\Lambda_i|$, so the $J^{i\lambda}_m(\alpha')$, $2\le m\le p$, are algebraically independent over the field generated over $\cA(\alpha')$ by $V_i(\alpha')$ and $Z'(\alpha')$, which contains $\cE'$. Here $\cA(\alpha')$ is the field $\cA$ for the point $\alpha'$. Hence the $J^{i\lambda}_m(\alpha)$, $m\ge2$, are algebraically independent over every $\cE_0$, that is over $\cE$. The same triangular relations at the points $x_j$ show that $\cE(J^{i'\lambda'}_{m'}(x_j):m'<m,\ j\ge0)=\cE(J^{i'\lambda'}_{m'}(\alpha):2\le m'<m)$. So each $J^{i\lambda}_m(\alpha)$, $m\ge2$, is transcendental over the field generated over $\cE$ by all coefficients of lower order at all points of the orbit, which contains every partial sum of its series.
+
+\emph{(b)} The function $W_i$ is analytic and nonzero near $\alpha$, since $W_i=\prod_{j'<j}L_i(z^{d^{j'}})^{t_i^{j'}}\cdot W_i(z^{d^j})^{t_i^j}$ with $L_i$ regular and nonzero at the $x_{j'}$. From $\log W_i=\log L_i+t_i\,\sigma\log W_i$ near $0$ and $\theta\sigma=d\,\sigma\theta$,
+\begin{equation}\label{eq:psi}
+\theta^\nu\psi_i=\theta^\nu\Big(\frac{\theta L_i}{L_i}\Big)+t_id^{\nu+1}\,\sigma(\theta^\nu\psi_i),\qquad\nu\ge0 .
+\end{equation}
+The inhomogeneous term is rational, regular at $0$ and on the orbit, and vanishes at $0$. So $\theta^\nu\psi_i$ is a system of size one with rational inhomogeneous term, and its value at $\alpha$ lies in $\cA$. Finally $\theta^NW_i=W_i\,B_N(\psi_i,\theta\psi_i,\dots,\theta^{N-1}\psi_i)$, where $B_N=\theta^{N-1}\psi_i$ plus a polynomial in the lower derivatives, and $z^NW_i^{(N)}=\sum_{j\le N}s(N,j)\theta^jW_i$ with the Stirling numbers $s(N,j)$ of the first kind, $s(N,N)=1$. Both changes are triangular and invertible over $\Qbar$ at $z=\alpha\ne0$.
+
+\begin{lemma}\label{lem:logder}
+Assume \textup{(M)} and \textup{(N*)}, with data over $\Qbar$. No nonzero complex combination of the series $\theta^\nu\psi_i$ $(1\le i\le n,\ \nu\ge0)$ and $U_{i\lambda}$ $(i\in I_\Lambda,\ \lambda\ne\lambda_0(i))$ is a rational function.
+\end{lemma}
+
+\begin{proof}
+Each series satisfies $f=v+\kappa\,\sigma f$ with $v$ rational and $\kappa=t_id^{\nu+1}$, respectively $\kappa=t_i$. By Lemma~\ref{lem:linear}(a), for every $\kappa$ the part of the combination with this multiplier is rational. Since $2\le t_i<d$, we have $t_id^{\nu+1}\ge2d>t_{i'}$, and $t_id^{\nu+1}=t_{i'}d^{\nu'+1}$ forces $\nu=\nu'$ and $t_i=t_{i'}$. So for each weight $t$: (1) $\sum_{t_i=t}\sum_\lambda\gamma_{i\lambda}U_{i\lambda}$ is rational, and (2) for each $\nu$, $\Xi=\sum_{t_i=t}a_i\theta^\nu\psi_i$ is rational.
+In case (1), the rational function $G$ is regular at $0$ and $G-t\,\sigma G=\sum\gamma_{i\lambda}(P_{i\lambda}-P_{i\lambda_0})R_i$, so all $\gamma_{i\lambda}=0$ by (N*).
+In case (2), \eqref{eq:psi} gives $\Xi-td^{\nu+1}\sigma\Xi=\theta^\nu\varrho$ with
+\[
+\varrho=\sum_ia_i\frac{\theta L_i}{L_i}=\sum_{x\in\C^*}c(x)\frac z{z-x},\qquad c(x)=-\sum_{t_i=t}a_i\phi_i(x),
+\]
+because $L_i=\prod_x(1-z/x)^{-\phi_i(x)}$ and $\theta\log(1-z/x)=z/(z-x)$. The rational functions regular at $0$ have the basis $z^{\kappa'}$ ($\kappa'\ge0$) and $e_{m,y}=\theta^m\big(z/(z-y)\big)$ ($m\ge0$, $y\in\C^*$). Here $e_{m,y}$ has a pole of exact order $m+1$ at $y$, no other pole, and is bounded at $\infty$. From $\frac{z^d}{z^d-y}=\frac1d\sum_{y'^d=y}\frac z{z-y'}$ and $\sigma\theta^m=d^{-m}\theta^m\sigma$ we get $\sigma e_{m,y}=d^{-m-1}\sum_{y'^d=y}e_{m,y'}$, so $\sigma$ preserves the grading by $m$. Write $\Xi=\mathrm{pol}+\sum_m\sum_y\Xi_m(y)e_{m,y}$ with finitely supported $\Xi_m$. The component of grade $\nu$ of $\Xi-td^{\nu+1}\sigma\Xi=\sum_xc(x)e_{\nu,x}$ reads $\Xi_\nu(y)-t\,\Xi_\nu(\sigma y)=c(y)$ for $y\in\C^*$. So $c=g-t\,g\circ\sigma$ with $g=\Xi_\nu$ finitely supported. The uniqueness argument in the proof of Lemma~\ref{lem:rational} applies to complex-valued functions and gives $g=\nu_\gamma$ with $\gamma=(-a_i)_{t_i=t}$. By Lemma~\ref{lem:testpoints} and (M), $\gamma=0$.
+\end{proof}
+
+\emph{(c)} Condition (N*) implies (N). By Lemma~\ref{lem:logder} and Lemma~\ref{lem:linear}(b),(c), for every $N$ the numbers $\theta^\nu\psi_i(\alpha)$, $\nu<N$, and $U_{i\lambda}(\alpha)$ are algebraically independent over $\Qbar$, and they lie in $\cA$. By Proposition~\ref{prop:core} with $\hat Z=(J^{i\lambda_0}_1)_{i\in I_\Lambda}$ and $\hat B=\mathrm{id}$, for which \eqref{eq:spanning} holds because the vectors are $t_i^je_{(i)}$, the numbers $V_i(\alpha)$, $J^{i\lambda_0}_1(\alpha)$ and $J^{i\lambda}_m(\alpha)$, $m\ge2$, are algebraically independent over $\cA$. Together,
+\[
+V_i(\alpha),\quad\theta^\nu\psi_i(\alpha)\ (\nu\ge0),\quad J^{i\lambda_0}_1(\alpha),\quad U_{i\lambda}(\alpha)\ (\lambda\ne\lambda_0),\quad J^{i\lambda}_m(\alpha)\ (m\ge2)
+\]
+are algebraically independent over $\Qbar$. The passage to the numbers in (c) is triangular and invertible. We use $W_i=1/V_i$, part (b) for the derivatives in $z$, and $J^{i\lambda}_1=J^{i\lambda_0}_1+U_{i\lambda}$. Finally $H^{i\lambda}_c/W_i=\exp\big(\sum_mJ^{i\lambda}_mc^m\big)$ gives $\frac1{m!}\partial_c^mH^{i\lambda}_c|_{c=0}=W_i\big(J^{i\lambda}_m+\text{a polynomial in the }J^{i\lambda}_{m'},\ m'<m\big)$. \qed
+
+\subsection{The examples}\label{ss:examples}
+
+\emph{Example~\ref{ex:naive}.} Since $\sigma Z=V/R-1$, the right side of the displayed equation is $c_0-1-\frac{c_0}RV+V^t+c_0\frac VR-c_0=V^t-1$. Here $\fM=\{1,t\}=\{\nu,D\nu\}$ with $\nu=1$, $\varrho_{1,1}=R$, and $\hat g_1=g_1+c_0\,\sigma(g_t)/R=-c_0/R+c_0/R=0$. So $\cK=\Qbar$, and Theorem~\ref{thm:main}(i) gives $1+1-1=1$. A row killing $A^jg_\mu$ for each $\mu$ separately must kill $g_1=-c_0/R$, so it is zero.
+
+\emph{Example~\ref{ex:seven}.} Here $K=\Q$, $1/\alpha=2^{27}$, and only the archimedean place contracts $\alpha$, so (P) holds. The multiplier $R=1/(1+z)$ is regular and nonzero at the $x_j>0$, and $P=z$ is regular. The divisor of $R$ on $\C^*$ is supported at the fixed point $-1$, so (M) holds by the remark after Lemma~\ref{lem:testpoints}. Condition (N*) is empty for one law. In Proposition~\ref{prop:contact} one may take $\delta=0.15$, since $4^{1.3}<7$. Finally $H_1=1+z\,\sigma(H_1)^4$, and $G(x)=xH_1(x^{27})$ satisfies $x+G(x^7)^4=x+x^{28}H_1(x^{189})^4=G(x)$, so $H_1(2^{-27})=2G(1/2)$.
+
+The following example shows why systems forced by Laurent monomials are needed. It concerns the product $Z(u)=\prod_{j\ge0}(1-u+uv_j)$ built from the values of $V$ along the orbit, and its expansions at both ends of the segment $[0,1]$.
+
+\begin{example}\label{ex:moments}
+Let $d=7$, $t=4$, $R=1/(1+z)$, $V=R\,\sigma(V)^4$, $W=1/V$, $\alpha=2^{-27}$, $v_j=V(x_j)$, and
+\[
+Z(u)=\prod_{j\ge0}\big(1-u+uv_j\big).
+\]
+For every $N$ the $2N$ numbers $[u^m]Z(u)$ and $[u^m]\big(Z(1-u)/Z(1)\big)$, $1\le m\le N$, are algebraically independent over $\cA(V(\alpha))$. With $H_c=c+(1-c+z)\,\sigma(H_c)^4$, for all $N,q,p$ the numbers $W(\alpha)$, $W^{(\nu)}(\alpha)$ $(1\le\nu\le q)$, $\partial^m_cH_c(\alpha)|_{c=0}$ $(1\le m\le p)$ and these $2N$ coefficients are algebraically independent over $\Qbar$. Nothing is claimed about the value $Z(1/2)$, nor about $G(1/2)$.
+\end{example}
+
+\begin{proof}
+The $v_j$ are positive, and $v_j^{\pm1}-1=O(x_j)$. So $Z(1)=\prod_jv_j\ne0$, and $Z(1-u)/Z(1)=\prod_j\big(1+u(v_j^{-1}-1)\big)$. For $\epsilon=\pm1$ put $Z_\epsilon(u)=\prod_j(1+u(v_j^\epsilon-1))$. Near $u=0$,
+\[
+[u^m]\log Z_\epsilon(u)=\frac{(-1)^{m+1}}m\sum_{j\ge0}(v_j^\epsilon-1)^m=\frac{(-1)^{m+1}}m\sum_{s=1}^m(-1)^{m-s}\binom ms\,M_{\epsilon s}(\alpha),
+\]
+where $M_s=\sum_{j\ge0}\big(V(z^{7^j})^s-1\big)$ for $s\in\Z\setminus\{0\}$. This is the system $M_s=V^s-1+\sigma M_s$, $M_s(0)=0$, forced by the Laurent monomial $V^s$. The change from the $M_{\epsilon s}(\alpha)$, $s\le m$, to the coefficients of $\log Z_\epsilon$ is triangular with nonzero diagonal, and exponentiation adds polynomials in lower coefficients. So it suffices to treat the $2N$ numbers $M_s(\alpha)$, $1\le|s|\le N$.
+
+Take the law $P=z$, so $R_P=1-PR=R$ and $J_1=V-R+4\,\sigma J_1$, and apply Theorem~\ref{thm:main}(i) to the system $(M_s)_{1\le|s|\le N}\oplus J_1$, with $A=\operatorname{diag}(I_{2N},4)$ and $B=I_{2N+1}$. Its exponents are the $s$ with $1\le|s|\le N$. For a primitive $\nu$, that is $\nu\ne0$ with $4\nmid\nu$, and a row $(b,\beta)$,
+\[
+(b,\beta)BA^j\hat g_\nu=\sum_{e\ge0,\ |4^e\nu|\le N}b_{4^e\nu}\prod_{i<e}(1+z^{7^i})^{4^i\nu}+\mathbf 1_{\nu=1}\,4^j\beta .
+\]
+For $\nu=1$, the vanishing at $j=\ell$ and $j=\ell+1$ gives $\beta=0$. For each $\nu$ the products have the distinct orders $-\nu(28^e-1)/27$ at infinity, also for $\nu<0$, so a vanishing combination with constant coefficients has all coefficients zero. Every $s\ne0$ is $4^e\nu$ for exactly one primitive $\nu$. So $\cK=0$, and Theorem~\ref{thm:main}(i) gives the transcendence degree $1+(2N+1)+(p-1)$ over $\cA$ for $V(\alpha)$, the $M_s(\alpha)$ and $J_1(\alpha),\dots,J_p(\alpha)$. Here (P) and (M) hold as in Example~\ref{ex:seven}, and one law needs no condition (N). So these numbers are algebraically independent over $\cA$, which gives the first statement.
+
+The numbers $\theta^\nu\psi(\alpha)$, $\nu<q$, lie in $\cA$ and are algebraically independent over $\Qbar$ by Lemma~\ref{lem:logder} and Lemma~\ref{lem:linear}(c). Hence $V(\alpha)$, the $M_s(\alpha)$, the $J_m(\alpha)$, $m\le p$, and the $\theta^\nu\psi(\alpha)$, $\nu<q$, are algebraically independent over $\Qbar$. The changes to $W(\alpha)$, to the $W^{(\nu)}(\alpha)$ by Theorem~\ref{thm:derivatives}(b), to the parameter derivatives, and to the Taylor coefficients of $Z_{\pm1}$ are triangular and invertible.
+\end{proof}
+
+The forcing of $M_s$ by $V^s$ with $|s|\ge2$, and by $V^{-1}$ for the expansion at $u=1$, lies outside systems that are linear in the products. This is where the reduced inhomogeneous term is used. The statement concerns finitely many Taylor coefficients at a time. It does not adjoin $Z(1)$, and the value $Z(1/2)$ is an infinite sum of such coefficients.
+\section{Every algebraic point}\label{sec:points}
+
+Theorem~\ref{thm:derivatives}(c) holds at the points of (P). At the other algebraic points of the disc, and at finite places, we use instead the full independence theorem for triangular systems of the companion paper \cite[Theorem~2.18]{M2}. Two things are needed. The functional independence of the series is deduced from Theorem~\ref{thm:derivatives}(c) at suitable points given by Minkowski's theorem (Lemma~\ref{lem:functional}). The triangular theorem is extended to systems whose coefficients are rational in $z$ (Theorem~\ref{thm:rationaltriangular}), since the multipliers and the laws may have poles. A product built from the denominators turns such a system into a polynomial one with own degrees no larger, which is all the proof of \cite[Theorem~2.18]{M2} needs. No hypothesis (P) is involved in this section.
+
+\subsection{Functional independence}\label{ss:functional}
+
+\begin{lemma}\label{lem:functional}
+Assume \textup{(M)} and \textup{(N*)}, with all coefficients in a number field $K_0$. Then the series $z$, $W_i$, $\theta^\nu W_i$ $(\nu\ge1)$ and $\partial_c^mH^{i\lambda}_c|_{c=0}$ $(\lambda\in\Lambda_i,\ m\ge1)$, $1\le i\le n$, are algebraically independent over $\C$.
+\end{lemma}
+
+\begin{proof}
+Fix an archimedean place $v$ of $K_0$ and embed $K_0\subset\C$ by it. By Minkowski's lattice point theorem applied to the ring of integers of $K_0$ \cite[Chapter~I, \S5]{Neukirch}, there is a nonzero algebraic integer $\beta\in K_0$ with $|\beta|_{v'}<1$ at every archimedean place $v'\ne v$. Then $|\beta|_v>1$, because the norm of $\beta$ is a nonzero integer. For $M\ge1$ the point $\alpha=\beta^{-M}$ satisfies (P): $1/\alpha$ is an algebraic integer, $|\alpha|_{v'}\ge1$ at the finite places and $|\alpha|_{v'}>1$ at the archimedean places $v'\ne v$ of $K_0$, so the place below $v$ is the only place of $\Q(\alpha)$ at which $\alpha$ is small. The regularity conditions along the orbit fail for finitely many $M$ only: the zeros and poles of the $R_i$ and the poles of the $P_{i\lambda}$ form a finite set, $\beta$ is not a root of unity, and each point of the set is $\beta^{-Md^j}$ for at most one value of $Md^j$. Choose $M$ so large moreover that $\alpha$ lies in the common disc of convergence of the series. By Theorem~\ref{thm:derivatives}(c) and (b), the values at $\alpha$ of finitely many of the listed series are algebraically independent over $\Qbar$. Let $Q\in\Qbar[z,Y]$ be nonzero with $Q(z,f(z))=0$ for a finite list $f$ of the series. Write $Q=(z-\alpha)^eQ_1$ with $Q_1(\alpha,Y)\ne0$. Then $Q_1(z,f(z))=0$, and evaluating the convergent series at $\alpha$ gives a nontrivial relation among the values, a contradiction. So the series are algebraically independent over $\Qbar(z)$, and, having coefficients in $\Qbar$, over $\C(z)$: a linear dependence over $\C(z)$ of finitely many monomials in the series, with coefficients of bounded degree, is a linear system over $\Qbar$ for these coefficients.
+\end{proof}
+
+\subsection{Triangular systems with coefficients rational in $z$}\label{ss:rationaltriangular}
+
+We use the notation of \cite[Definition~2.17]{M2}, with $n'$ for the number of coordinates. Let $K_0$ be a number field, $d\ge2$, and $\mathsf b\in K_0[z]$ with $\mathsf b(0)\ne0$. A \emph{triangular system over $z^d$ with denominator $\mathsf b$} is a pair $(P,f)$ with $P=(P^{(1)},\dots,P^{(s)})$, $P^{(i)}\in K_0[z,1/\mathsf b][Y^{(1)},\dots,Y^{(i)}]^{r_i}$, $f\in K_0[[z]]^{n'}$, $n'=r_1+\dots+r_s$, and $f=P(z,f(z^d))$. The own degrees $e_i$, the exponents $\rho_i$, $\rho=\rho_1$ and $\Sigma=\sum_ir_i\rho_i$, and the maps $P_x$ for $\mathsf b(x)\ne0$, are defined as in \cite[Definition~2.17]{M2}. Write $P=\tilde P/\mathsf b^{a_0}$ with $\tilde P$ polynomial. A \emph{denominator datum} for $(P,f)$ consists of a polynomial triangular system $(\hat P,\hat f)$ over $z^d$ over $K_0$ in the sense of \cite[Definition~2.17]{M2}, on which no independence is imposed and all of whose own degrees are at most $d^\rho$, together with a series $\mathfrak d\in K_0[[z]]$ with $\mathfrak d(0)=1$ and an integer $c_{\mathfrak d}\ge1$, such that $\mathfrak d$ and all $\mathfrak d^{c_{\mathfrak d}}f_j$ are polynomials over $K_0$ in $z$ and the coordinates of $\hat f$.
+
+\begin{theorem}\label{thm:rationaltriangular}
+Let $w$ be a place, $K_0\subset\Qbar\subset\C_w$, and let $(P,f)$ be a triangular system over $z^d$ with denominator $\mathsf b$ such that $z,f_1,\dots,f_{n'}$ are algebraically independent over $\C$, with a denominator datum, and with $\rho(\rho+\Sigma)<1$. Then $\hat f$ converges on the open unit disc of $\C_w$. Let $\alpha\in\Qbar$ with $0<|\alpha|_w<1$, and assume that $\mathsf b(\alpha^{d^l})\ne0$, $\mathfrak d(\alpha^{d^l})\ne0$ and $P_{\alpha^{d^l}}$ is dominant for all $l\ge0$. Put $f(x)=\mathfrak d(x)^{-c_{\mathfrak d}}(\mathfrak d^{c_{\mathfrak d}}f)(x)$ for $x=\alpha^{d^l}$. Then $f(x)=P(x,f(x^d))$, and the $n'$ coordinates of $f(\alpha)\in\C_w^{n'}$ are algebraically independent over $\Q$.
+\end{theorem}
+
+For $\mathsf b=1$, $\hat f=f$ and $\mathfrak d=1$ this is \cite[Theorem~2.18]{M2}. Polynomial denominators in Mahler equations are not new: they occur in the theorems of Nishioka \cite{Nishioka90}, T\"opfer \cite{Topfer95comp} and Greuel \cite{Greuel}. What is new in Theorem~\ref{thm:rationaltriangular} is the statement for triangular systems whose leading coefficients involve the lower functions, with full independence at every place.
+
+\begin{proof}
+We follow the proof of \cite[Theorem~2.18]{M2} in \cite[Section~7]{M2}, with the following four changes. Everything not mentioned is unchanged.
+
+\emph{(E1) Growth and convergence} (replacing the use of \cite[Lemmas~7.2 and~7.3]{M2} for $f$). Apply \cite[Lemma~7.2]{M2} to the polynomial system $(\hat P,\hat f)$. Its proof does not use the algebraic independence of the series. Part (a) is an induction on the coefficients, which gives $|[z^k]\hat f_j|_v\le KB^k$ at every place, followed by \cite[Proposition~5.10]{M2}. Part (b) uses \cite[Lemma~7.1(c)]{M2}, \cite[Proposition~5.11(b)]{M2} and \cite[Proposition~5.13(b)]{M2}. The proof of \cite[Proposition~5.13(b)]{M2} uses the independence only through \cite[Lemma~5.12]{M2}, to know that the series converge on some $v$-adic disc, and this is the coefficient bound just mentioned. The own degrees of $(\hat P,\hat f)$ are at most $d^\rho$, so \cite[Lemma~7.1(c)]{M2} gives the growth exponent $\rho+\varepsilon$ in \cite[Lemma~7.2(b)]{M2}. Hence every conjugate of $\hat f$ is holomorphic on the unit disc. There is a finite set $S_f$ of finite places outside which $\hat f$ and the coefficients of the polynomials expressing $\mathfrak d$ and the $\mathfrak d^{c_{\mathfrak d}}f_j$ are integral. For every $\varepsilon>0$ there are $\sigma_0$ and $\Gamma_0$ with $\log^+|\hat f_j|_{v,e^{-\sigma}}\le\Gamma_0\sigma^{-\rho-\varepsilon}$ for $0<\sigma\le\sigma_0$ and $v$ archimedean or in $S_f$. And, by the proof of \cite[Lemma~7.3]{M2}, $\hat f$ converges on the open unit disc of $\C_w$, where evaluation is a ring homomorphism on the ring $\mathcal R$ of series convergent there. Consequently there is $c'$ such that for all $n_1\ge1$, all exponents $\nu$ with $|\nu|\le n_1$ and all $k\ge0$ the series
+\begin{equation}\label{eq:gknu}
+g_{k,\nu}=\mathfrak d^{\,c_{\mathfrak d}n_1}z^kf^\nu=z^k\,\mathfrak d^{\,c_{\mathfrak d}(n_1-|\nu|)}\prod_j(\mathfrak d^{c_{\mathfrak d}}f_j)^{\nu_j}\in\mathcal R
+\end{equation}
+is $z^k$ times a product of $n_1$ polynomials of degree at most $c'$ in $(z,\hat f)$. So for $v$ archimedean or in $S_f$ and $0<\sigma\le\sigma_0$,
+\begin{equation}\label{eq:ggrowth}
+\log|g_{k,\nu}|_{v,e^{-\sigma}}\le c'n_1\Gamma_0\sigma^{-\rho-\varepsilon}+O(n_1),
+\end{equation}
+and $g_{k,\nu}\in\mathcal O_v[[z]]$ for finite $v\notin S_f$. Let $T_P$ be the total degree of $\tilde P$ in $Y$. The identity $\mathsf b^{a_0}f=\tilde P(z,f(z^d))$, multiplied by $\mathfrak d(z)^{c_{\mathfrak d}}\mathfrak d(z^d)^{c_{\mathfrak d}T_P}$, is an identity in $\mathcal R$ between polynomials in $z$, $\hat f(z)$ and $\hat f(z^d)$. Evaluating at $x=\alpha^{d^l}$, where $\mathsf b(x)\mathfrak d(x)\mathfrak d(x^d)\ne0$, gives $f(x)=P(x,f(x^d))$, and by induction $f(\alpha)=P^{[N]}(\alpha,f(x_N))$ with $P^{[N]}(\alpha,\cdot)=P_\alpha\circ\dots\circ P_{x_{N-1}}$, $x_N=\alpha^{d^N}$.
+
+\emph{(E2) Iterates and transport} (\cite[Lemmas~7.1 and~7.4]{M2}). \cite[Lemma~7.1]{M2} holds, with $f(z)=P^{[N]}(z,f(z^{d^N}))$ in $K_0[[z]]$, since $1/\mathsf b(z^{d^j})\in K_0[[z]]$. Part (c) concerns degrees in $Y$ only. In \cite[Lemma~7.4]{M2}, $Q_N=Q\circ P_\alpha\circ\dots\circ P_{x_{N-1}}$ is nonzero by dominance, $Q_N(f(x_N))=0$ by (E1), and the degree bounds hold. For the height, $P_x=\tilde P(x,\cdot)/\mathsf b(x)^{a_0}$ gives $h_1^+(P_x)\le h_1^+(\tilde P)+\deg_z(\tilde P)h(x)+a_0h(\mathsf b(x))=O(1+h(x))$, since $h(1/\mathsf b(x))=h(\mathsf b(x))$. So $h_1(Q_N)\le c_3(N+1)^{s-1}d^{N(1+\rho)}$ as there.
+
+\emph{(E3) The zero estimate} (\cite[Theorem~7.5, Lemma~7.6, Proposition~7.7]{M2}). The embedding in boxes and the facts from \cite[Section~4]{M2} used there concern the germ $(z,f(z))$ only, through its algebraic independence and the fact that its derivative at $0$ is nonzero. The system enters in three places.
+(i) \cite[Lemma~7.6]{M2}: the map $\Phi(z,Y)=(z,P(z,Y))$ is a morphism on $D(\mathsf b)=\{\mathsf b\ne0\}$. As there, $\Phi$ sends $(z,f(z^d))$ to $(z,f(z))$, $\Phi^*$ is injective on $K_0[z,Y]$, and $K_0(z,Y)$ is finite over $\Phi^*K_0(z,Y)$. Each of $z,Y_1,\dots,Y_{n'},1/\mathsf b$ is integral over $\Phi^*K_0[z,Y][1/\Phi^*B_0]$ for a suitable nonzero $B_0\in K_0[z,Y]$, so $\Phi\colon D(\mathsf b)\cap\Phi^{-1}(D(B_0))\to D(B_0)$ is finite. Let $\mathfrak B(z,Y)=\mathsf b(z)^{\kappa_0}B_0(z,P(z,Y))$, a nonzero polynomial for $\kappa_0$ large, and $G_0(z^d,Y)=\prod_{\zeta^d=1}\mathfrak B(\zeta z,Y)$. Then $e_0=\ord G_0(z,f(z))<\infty$ by the independence of the germ.
+(ii) Step~4 of the proof of \cite[Proposition~7.7]{M2}: for $H\in\mathcal P(uh)$ put $E_u=\sum_{i\ge1}\lfloor uh_i\rfloor$ and $\tilde H=\mathsf b(z)^{a_0E_u}H(z,P(z,Y))=\sum_{l<d}z^lH_l(z^d,Y)$, in place of \cite[(7.6)]{M2}. A monomial $z^kY^\nu$ of $H$ becomes $z^k\tilde P^\nu\mathsf b^{a_0(E_u-|\nu|)}$, with $|\nu|\le E_u$. Its degree in $z$ is at most $\lfloor uh_0\rfloor+c_PE_u\le(1+sc_P)\lfloor uh_0\rfloor$, where $c_P$ bounds the total degrees of the coordinates of $\tilde P$ and of $\mathsf b^{a_0}$, and its degree in $Y^{(j)}$ is at most $sc_P\lfloor uh_j\rfloor$, by triangularity and the order of the widths as there. So $H_l\in\mathcal P(\lfloor Tuh\rfloor)$ with the same $T=1+sc_P$. Substituting $Y=f(z^d)$ gives $\tilde H(z,f(z^d))=\mathsf b(z)^{a_0E_u}H(z,f(z))$, of the same order as $H(z,f(z))$ since $\mathsf b(0)\ne0$. The rest of the step is unchanged.
+(iii) Step~6 of that proof: $G_0$ does not vanish on the component chosen there, so $G_0(z^d,Y)$ and its factor $\mathfrak B$ do not vanish identically on a component of its preimage under $(z,Y)\mapsto(z^d,Y)$. Hence the intersection of that component with $D(\mathsf b)\cap\Phi^{-1}(D(B_0))$ is a nonempty open subset, its image is closed in $D(B_0)$ of the same dimension, and the closure of the image under $\Phi$ of the part in $D(\mathsf b)$ is irreducible of that dimension. It lies in the zero set considered there: for $H\in\mathcal P(uh)$ vanishing on the given variety, the $H_l$ of (ii) vanish on the chosen component, so $\tilde H$ vanishes on its preimage and $H\circ\Phi$ on the part in $D(\mathsf b)$. The point $(x,Y(z^d))$ of the proof has $\ord x>0$, so $\mathsf b(x)$ is a unit of the valuation ring and the point lies in $D(\mathsf b)$. As $\mathsf b(x)$ and $\mathsf b(z)$ are units, the closeness of $(x,P(x,Y(z^d)))$ to $(z,P(z,f(z^d)))$ is at least $\min\big(\ord(x-z),\ord(Y(z^d)-f(z^d))\big)\ge dl-d+1$ as there.
+With these changes \cite[Proposition~7.7]{M2} and \cite[Theorem~7.5]{M2} hold for $(z,f)$, and \cite[Proposition~7.8]{M2} follows, since its proof uses only the zero estimate and linear algebra.
+
+\emph{(E4) The determinant} (\cite[Section~7.4]{M2}). Take the parameters, the columns $z^kY^\nu$, the spaces of polynomials and the rows $E_\lambda$ as there. Put $n_1=n'b_1$, so that $|\nu|\le n_1$ for all columns, $\mathfrak D=\mathfrak d^{\,c_{\mathfrak d}n_1}$, and
+\[
+T_\mu(H)=[z^\mu]\big(\mathfrak D\cdot H(z,f(z))\big),\qquad E_*(H)=\mathfrak D(x)\,H(x,f(x)) .
+\]
+The entries of $T_\mu$ are Taylor coefficients of the $g_{k,\nu}$ of \eqref{eq:gknu}, in $K_0$, and $E_*=\sum_{\mu\ge0}x^\mu T_\mu$ entrywise in $\C_w$, by (E1). The row $E_*$ is $\mathfrak D(x)\ne0$ times $H\mapsto H(x,f(x))$, so it lies in the span of the $E_\lambda$, because $Q_N(f(x))=0$. The rows $T_0,\dots,T_{m-1}$ and a basis of the $E_\lambda$ are linearly independent: if $\sum_{\mu<m}c_\mu T_\mu+E_\lambda=0$, apply it to $(z-x)H$ for $H\in\mathcal P(2b_1,b_1,\dots,b_s)$. By \cite[Proposition~7.8]{M2} the series $H(z,f(z))$ fill $\C_w[[z]]/(z^m)$, and multiplication by $(z-x)\mathfrak D$ is bijective there, since $\mathfrak D(0)=1$ and $x\ne0$. So all $c_\mu$ vanish, and then $\lambda=0$. By \eqref{eq:ggrowth} the Taylor coefficients satisfy \cite[(7.8)]{M2} in the form $\log|[z^\mu]g_{k,\nu}|_v\le\mu\sigma+c''H_0$, since $b_1=O(H_0)$, and they are integral at the other finite places. The bound for the row $E_*-\sum_{\mu<m}x^\mu T_\mu$ at the place of $w$ holds as there, with $(1+c'')H_0$. The entry of $E_*$ at the monomial $1$ is $\mathfrak d(x)^{c_{\mathfrak d}n_1}$. Since $\mathfrak d(0)=1$, $|\mathfrak d(x)-1|_w\le C|x|_w$ for small $x$, so the norm of $E_*$ at that place has logarithm at least $-2Cc_{\mathfrak d}n_1|\alpha|_w^{L}\ge-1$ for large $N$, as $n_1=O(L^g)$ and $L=d^N$. At a finite place $|\mathfrak d(x)|_w=1$. So \cite[Lemma~7.9]{M2} gives \cite[(7.9)]{M2} with one more additive constant. The product formula, the bound for the height of the span of the $E_\lambda$, and the conclusion are unchanged, with one more additive constant on the right of \cite[(7.10)]{M2}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:points}}\label{ss:proofpoints}
+
+Let $K_0$ contain all coefficients. Write $L_i=A_i/B_i$ and $P_{i\lambda}=A_{i\lambda}/B_{i\lambda}$ in lowest terms with $B_i(0)=B_{i\lambda}(0)=1$, and put $\mathsf b_i=B_i\prod_{\lambda\in\Lambda_i}B_{i\lambda}$ and $\mathsf b=\prod_i\mathsf b_i$. Fix $N$ and $p$, and write $H^{i\lambda}_{(m)}=\frac1{m!}\partial_c^mH^{i\lambda}_c|_{c=0}$.
+
+\emph{The system.} Let $f$ consist of the following blocks of size one, in this order: $W_1,\dots,W_n$ (recall $t_1\ge\dots\ge t_n$). Then $\theta^\nu W_i$, $1\le\nu\le N$, ordered by $\nu$. Then $H^{i\lambda}_{(m)}$, $1\le m\le p$, ordered by $m$. Their equations are as follows.
+\begin{itemize}
+\item $W_i=L_i\,\sigma(W_i)^{t_i}$, of own degree $t_i$.
+\item Applying $\theta^\nu$ with the Leibniz rule and $\theta\sigma=d\,\sigma\theta$: $\theta^\nu W_i=t_id^\nu L_i\,\sigma(W_i)^{t_i-1}\sigma(\theta^\nu W_i)+\Pi_\nu$, with $\Pi_\nu$ a polynomial in $z$-coefficients $\theta^aL_i$ and in the $\sigma(\theta^{\nu'}W_i)$, $\nu'<\nu$. Own degree $1$.
+\item The coefficient of $c^m$ in the law:
+\[
+H^{i\lambda}_{(m)}=\delta_{m1}+L_i[c^m]\sigma(H^{i\lambda}_c)^{t_i}+(P_{i\lambda}-L_i)[c^{m-1}]\sigma(H^{i\lambda}_c)^{t_i}=t_iL_i\,\sigma(W_i)^{t_i-1}\sigma(H^{i\lambda}_{(m)})+\Pi'_m,
+\]
+with $\Pi'_m$ a polynomial in $z$-coefficients, $\sigma(W_i)$ and the $\sigma(H^{i\lambda}_{(m')})$, $m'<m$. Own degree $1$.
+\end{itemize}
+The coefficients $L_i$, $\theta^aL_i$, $P_{i\lambda}$ lie in $K_0[z,1/\mathsf b]$. So $(P,f)$ is a triangular system with denominator $\mathsf b$, with own degrees $t_i$ for the first $n$ blocks and $1$ for the others, and $\rho=\log_dt_1$, $\Sigma=\sum_i\log_dt_i$. The condition $\rho(\rho+\Sigma)<1$ is the inequality of Theorem~\ref{thm:points}. The series $z$ and $f$ are algebraically independent over $\C$ by Lemma~\ref{lem:functional}. The Jacobian matrix of $P_x$ is triangular, with diagonal entries $t_iL_i(x)Y_{W_i}^{t_i-1}$ times $1$, $d^\nu$ or $1$, so $P_x$ is dominant when $L_i(x)\ne0,\infty$ for all $i$.
+
+\emph{The denominator datum.} For each $i$ let
+\[
+\mathfrak w_i=\prod_{j\ge0}\mathsf b_i(z^{d^j})^{t_i^j},\qquad\hat W_i=W_i\mathfrak w_i,\qquad\hat H^{i\lambda}_c=H^{i\lambda}_c\mathfrak w_i .
+\]
+Then $\mathfrak w_i=\mathsf b_i\,\sigma(\mathfrak w_i)^{t_i}$ and $\hat W_i=(L_i\mathsf b_i)\,\sigma(\hat W_i)^{t_i}$, and multiplying the law by $\mathfrak w_i=\mathsf b_i\,\sigma(\mathfrak w_i)^{t_i}$ gives
+\[
+\hat H^{i\lambda}_c=c\,\mathsf b_i\,\sigma(\mathfrak w_i)^{t_i}+\big((1-c)L_i\mathsf b_i+cP_{i\lambda}\mathsf b_i\big)\,\sigma(\hat H^{i\lambda}_c)^{t_i},
+\]
+with the polynomial coefficients $\mathsf b_i$, $L_i\mathsf b_i$, $P_{i\lambda}\mathsf b_i$. Let $\hat f$ consist of the blocks $\mathfrak w_1,\dots,\mathfrak w_n$ and $\hat W_1,\dots,\hat W_n$, of own degrees $t_i$. Then $\theta^a\mathfrak w_i$ and $\theta^a\hat W_i$, $1\le a\le N$, ordered by $a$. Finally $\hat H^{i\lambda}_{(m)}=H^{i\lambda}_{(m)}\mathfrak w_i$, $1\le m\le p$, ordered by $m$. These have own degree $1$. Indeed, by the Leibniz rule $\theta^a\mathfrak w_i=t_id^a\mathsf b_i\,\sigma(\mathfrak w_i)^{t_i-1}\sigma(\theta^a\mathfrak w_i)$ plus a polynomial in $z$ and the $\sigma(\theta^{a'}\mathfrak w_i)$, $a'<a$, similarly for $\hat W_i$, and the coefficient of $c^m$ above is $\hat H^{i\lambda}_{(m)}=t_iL_i\mathsf b_i\,\sigma(\hat W_i)^{t_i-1}\sigma(\hat H^{i\lambda}_{(m)})$ plus a polynomial in $z$, $\sigma(\mathfrak w_i)$, $\sigma(\hat W_i)$ and the $\sigma(\hat H^{i\lambda}_{(m')})$, $m'<m$. This is a polynomial triangular system over $K_0$ with all own degrees at most $t_1=d^\rho$. Put $\mathfrak d=\prod_i\mathfrak w_i$ and $c_{\mathfrak d}=N+1$. Then
+\[
+\mathfrak dW_i=\hat W_i\prod_{l\ne i}\mathfrak w_l,\qquad\mathfrak dH^{i\lambda}_{(m)}=\hat H^{i\lambda}_{(m)}\prod_{l\ne i}\mathfrak w_l,\qquad\mathfrak w_i^{\nu+1}\theta^\nu W_i\in\Z[\theta^a\hat W_i,\theta^a\mathfrak w_i:a\le\nu],
+\]
+the last by $\theta^\nu(\hat W_i/\mathfrak w_i)=\sum_a\binom\nu a\theta^a\hat W_i\,\theta^{\nu-a}(\mathfrak w_i^{-1})$ and $\mathfrak w_i^{a+1}\theta^a(\mathfrak w_i^{-1})\in\Z[\theta^{a'}\mathfrak w_i:a'\le a]$, by induction on $a$. So $\mathfrak d$ and all $\mathfrak d^{N+1}f_j$ are polynomials in $\hat f$: this is a denominator datum.
+
+\emph{The point.} Let $w$ and $\alpha$ be as in Theorem~\ref{thm:points} and $x=\alpha^{d^l}$. Since $L_i$ is regular and nonzero and $P_{i\lambda}$ is regular at $x$, and the fractions are in lowest terms, $A_i(x)\ne0$ and $\mathsf b(x)\ne0$, so $P_x$ is dominant. From the identity of convergent series $\mathfrak w_i(x)=\prod_{j<J}\mathsf b_i(x^{d^j})^{t_i^j}\cdot\mathfrak w_i(x^{d^J})^{t_i^J}$ and $\mathfrak w_i(y)\ne0$ for small $|y|_w$, since $\mathfrak w_i(0)=1$, we get $\mathfrak d(x)\ne0$. Theorem~\ref{thm:rationaltriangular} applies. The values are $W_i(\alpha)=\hat W_i(\alpha)/\mathfrak w_i(\alpha)$ and so on. At $w=\infty$ these are the values of the meromorphic continuations of the series to the unit disc. \qed
+\section{Remarks and open questions}\label{sec:questions}
+
+\begin{remark}\label{rem:controls}
+Let $L=1+z$, $P_0=z$ and $P_*=z(1-z^d)^t/(1-z)$, a polynomial. The law $P_*$ has $H^{P_*}_1=1/(1-z)$, since $1+P_*\,\sigma(1/(1-z))^t=1/(1-z)$. Condition (N*) holds for the two laws, because $(P_*-P_0)R$ has a pole of order $dt-1$ at infinity, while $G-t\,\sigma G$ has a pole of order divisible by $d$ or none. So, at every point satisfying (P), Theorem~\ref{thm:derivatives}(c) makes all parameter derivatives of both laws at $c=0$ jointly independent, although one of the two laws has a rational value at $c=1$. Independence at $c=0$ therefore cannot by itself decide the value at $c=1$.
+\end{remark}
+
+We list the questions that the methods of this paper leave open.
+
+(a) \emph{The value at $c=1$.} The theorems concern the parameter derivatives at $c=0$, to every finite order, and no estimate is uniform in the order. Nothing is claimed about $H_1(\alpha)$, in particular about $G(1/2)$ for $G(z)=z+G(z^7)^4$, $G(0)=0$. Remark~\ref{rem:controls} shows that more than independence at $c=0$ is needed.
+
+(b) \emph{General algebraic points for $t<d\le t^{\sqrt2}$.} Theorem~\ref{thm:main} needs (P), and Theorem~\ref{thm:points} needs $\log_dt_1(\log_dt_1+\sum_i\log_dt_i)<1$, which for one product is $d>t^{\sqrt2}$. For $(d,t)=(7,4)$ and $\alpha=2/3$ neither applies. The $2$-adic place also contracts $\alpha$ and $3/2$ is not an algebraic integer, so (P) fails. Also $7<4^{\sqrt2}=7.10\ldots$. Are $W(2/3)$, the $\theta^\nu W(2/3)$ and the $\partial^m_cH_c(2/3)|_{c=0}$ algebraically independent in this case? Only the arithmetic part of (P), the integrality of $1/\alpha$ and the single contracting place, is used beyond the regularity along the orbit, and only in the contact step of Section~\ref{sec:contact}. At a general point the saving at the given place covers only the fraction $n_{v_0}\log(1/|\alpha|_{v_0})/h(\alpha)$ of the height of $\alpha$. In a determinant built on monomial columns at the level $k$, the multiples of one transported relation leave about $q=t^k$ column classes uncovered, each costing about $q\,d^kh(\alpha)$ in height. Such a determinant needs contact order about $q^2$, which exceeds $d^k$ when $d<t^2$. We know no nonvanishing statement at $x_k$ for contact functions of that order.
+
+(c) \emph{The range $d\le t$.} The sparse leading exponent and the separation of Section~\ref{sec:separation} do not use $t<d$, but the arithmetic contact does: the choice $0<2\delta<\log_{t_1}d-1$ requires $t_1<d$.
+
+(d) \emph{Uniformity in the order.} The constants of Sections~\ref{sec:leading}--\ref{sec:separation} depend on the order $p$ through the weight bound $s$. An estimate uniform in $p$ would be a first step towards (a).
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol and GPT-6.3 Astra from OpenAI in Codex.
+
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ADH}
+Boris Adamczewski, Thomas Dreyfus, and Charlotte Hardouin,
+  \emph{{Hypertranscendence and linear difference equations}}, J. Amer. Math.
+  Soc. \textbf{34} (2021), no.~2, 475--503.
+
+\bibitem{ADHW}
+Boris Adamczewski, Thomas Dreyfus, Charlotte Hardouin, and Michael Wibmer,
+  \emph{{Algebraic independence and linear difference equations}}, J. Eur.
+  Math. Soc. \textbf{26} (2024), no.~5, 1899--1932.
+
+\bibitem{AF23}
+Boris Adamczewski and Colin Faverjon, \emph{{A new proof of {Nishioka}'s
+  theorem in {Mahler}'s method}}, C. R. Math. Acad. Sci. Paris \textbf{361}
+  (2023), 1011--1028,
+  \href{https://arxiv.org/abs/2210.14528}{arXiv:2210.14528}.
+
+\bibitem{AF26}
+\bysame, \emph{{Linear disjointness and values of {Mahler} {$M$}-functions}},
+  \href{https://arxiv.org/abs/2611.12396}{arXiv:2611.12396}, 2026.
+
+\bibitem{AV18}
+Masaaki Amou and Keijo V{\"a}{\"a}n{\"a}nen, \emph{{Algebraic independence of
+  certain {Mahler} functions}}, Arch. Math. (Basel) \textbf{111} (2018), no.~2,
+  145--155.
+
+\bibitem{BombieriGubler}
+Enrico Bombieri and Walter Gubler, \emph{{Heights in {D}iophantine Geometry}},
+  New Mathematical Monographs, vol.~4, Cambridge University Press, Cambridge,
+  2006.
+
+\bibitem{BCZ16}
+Richard~P. Brent, Michael Coons, and Wadim Zudilin, \emph{{Algebraic
+  independence of {M}ahler functions via radial asymptotics}}, Int. Math. Res.
+  Not. IMRN (2016), no.~2, 571--603.
+
+\bibitem{BM86}
+W.~D. Brownawell and D.~W. Masser, \emph{{Vanishing sums in function fields}},
+  Math. Proc. Cambridge Philos. Soc. \textbf{100} (1986), 427--434.
+
+\bibitem{BV16}
+Peter Bundschuh and Keijo V{\"a}{\"a}n{\"a}nen, \emph{{Arithmetic properties of
+  infinite products of cyclotomic polynomials}}, Bull. Aust. Math. Soc.
+  \textbf{93} (2016), 375--387.
+
+\bibitem{DHR}
+T.~Dreyfus, C.~Hardouin, and J.~Roques, \emph{{Hypertranscendence of solutions
+  of {M}ahler equations}}, J. Eur. Math. Soc. \textbf{20} (2018), no.~9,
+  2209--2238.
+
+\bibitem{GreuelArch}
+Bernd Greuel, \emph{{Algebraic independence of {Mahler} functions}}, Arch.
+  Math. (Basel) \textbf{75} (2000), no.~2, 121--124.
+
+\bibitem{Greuel}
+\bysame, \emph{{Algebraic independence of the values of {Mahler} functions
+  satisfying implicit functional equations}}, Acta Arith. \textbf{93} (2000),
+  no.~1, 1--20.
+
+\bibitem{Kubota77}
+K.~K. Kubota, \emph{{On the algebraic independence of holomorphic solutions of
+  certain functional equations and their values}}, Math. Ann. \textbf{227}
+  (1977), 9--50.
+
+\bibitem{M2}
+Sean Litsey, \emph{{Algebraic independence of values of nonlinear {Mahler}
+  towers at every place}},
+  \href{https://hexagonmath.org/abs/2612.07039}{Hexagon 2612.07039}, 2026.
+
+\bibitem{WP}
+\bysame, \emph{{Algebraic independence of values of weighted {Mahler}
+  products}}, \href{https://hexagonmath.org/abs/2612.12613}{Hexagon
+  2612.12613}, 2026.
+
+\bibitem{Long26a}
+Christopher~D. Long, \emph{{Linear disjointness of {$E$}-values and {Mahler}
+  values}}, \href{https://hexagonmath.org/abs/2612.05973}{Hexagon 2612.05973},
+  2026.
+
+\bibitem{Long26b}
+\bysame, \emph{{Mahler's classification in the algebraic closure of the field
+  of {$E$}-values and {Mahler} values}},
+  \href{https://hexagonmath.org/abs/2612.06250}{Hexagon 2612.06250}, 2026.
+
+\bibitem{Neukirch}
+J.~Neukirch, \emph{{Algebraic Number Theory}}, Grundlehren der mathematischen
+  Wissenschaften, vol. 322, Springer, Berlin, 1999, translated by N.
+  Schappacher.
+
+\bibitem{Nishioka90}
+Kumiko Nishioka, \emph{{New approach in {Mahler}'s method}}, J. Reine Angew.
+  Math. \textbf{407} (1990), 202--219.
+
+\bibitem{Nishioka96T}
+\bysame, \emph{{Algebraic independence of {Mahler} functions and their
+  values}}, Tohoku Math. J. (2) \textbf{48} (1996), no.~1, 51--70.
+
+\bibitem{Ogawara19}
+Hiroshi Ogawara, \emph{{On algebraic independence of solutions for systems of
+  algebraic {Mahler} functional equations}}, Talk 01.06 (abstract),
+  International Symposium on Orthogonal Polynomials, Special Functions and
+  Applications (OPSFA 2019), 2019.
+
+\bibitem{Ogawara20}
+\bysame, \emph{{On algebraic independence of solutions for systems of algebraic
+  {Mahler} functional equations}}, Abstract, Algebra session, talk 64,
+  Mathematical Society of Japan Spring Meeting, 2020.
+
+\bibitem{Philippon15}
+Patrice Philippon, \emph{{Groupes de Galois et nombres automatiques}}, J.
+  London Math. Soc. \textbf{92} (2015), no.~3, 596--614.
+
+\bibitem{Topfer95acta}
+Thomas T{\"o}pfer, \emph{{Algebraic independence of the values of generalized
+  {Mahler} functions}}, Acta Arith. \textbf{70} (1995), 161--181.
+
+\bibitem{Topfer95comp}
+\bysame, \emph{{An axiomatization of {Nesterenko}'s method and applications on
+  {Mahler} functions. {II}}}, Compos. Math. \textbf{95} (1995), no.~3,
+  323--342.
+
+\bibitem{Zor}
+Evgeniy Zorin, \emph{{Algebraic independence and {Mahler}'s method}},
+  \href{https://arxiv.org/abs/1103.3984}{arXiv:1103.3984}, 2011.
+
+\end{thebibliography}
+\end{document}

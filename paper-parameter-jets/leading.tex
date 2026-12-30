@@ -1,0 +1,226 @@
+\section{The leading term of a transported relation}\label{sec:leading}
+
+An algebraic relation among the values at $\alpha$ is transported to the point $x_k$ by the recursions of Section~\ref{ss:laws}. Each value $V_i(x_j)$ becomes a power $V_i(x_k)^{t_i^{k-j}}$ times a constant, and the recursion of the logarithmic parameter coefficients turns the relation into a polynomial in the terminal values whose exponents in the products are sums of a bounded number of such powers. This section finds, in this polynomial, one monomial in the products whose coefficient is a nonzero polynomial in the variables of the systems with rational inhomogeneous term alone, and which is isolated from all other monomials. The argument is formal. We replace the numerical exponents $t_i^{k-j}$ by digits $t_i^{-j}$ and study the transport of an arbitrary polynomial. The numerical relation is never differentiated. The constants that represent the values of the products along the orbit enter only through the formal check.
+
+Subsection~\ref{ss:digits} is a lemma on sums of digits. Subsection~\ref{ss:steps} sets up the variables and the steps for one product and proves that the derivations attached to late levels see every variable of the product. Subsection~\ref{ss:formal} introduces the general setting needed for conjugate data, and Subsection~\ref{ss:choice} chooses the leading exponent and proves Proposition~\ref{prop:leading}.
+
+\subsection{Sparse digit sums}\label{ss:digits}
+
+\begin{lemma}[blocks]\label{lem:blocks}
+Let $t\ge2$, $r\ge1$, $g_0\in\Z$, $M\ge1$, and let $g$ be an integer with $t^g>M$. Let $l_1<\dots<l_q$ be integers and $y_1,\dots,y_q\in\Z^r$ with $\sum_i|y_i|_\infty\le M$ and $\sum_iy_it^{-l_i}\in t^{-g_0}\Z^r$. If $l_i-\max(l_{i-1},g_0)\ge g$ (for $i=1$: $l_1-g_0\ge g$), then $\sum_{i'\ge i}y_{i'}t^{-l_{i'}}=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=\sum_{i'\ge i}y_{i'}t^{-l_{i'}}$ and $l^-=\max(l_{i-1},g_0)$. The complementary sum lies in $t^{-l^-}\Z^r$, and so does the total, so $\varrho\in t^{-l^-}\Z^r$. But $|\varrho|_\infty\le Mt^{-l_i}<t^{g-l_i}\le t^{-l^-}$. So $\varrho=0$.
+\end{proof}
+
+Call an index $i$ as in the lemma a \emph{cut}. The cuts divide the levels into consecutive \emph{$g$-blocks}. The block of the smallest levels is \emph{initial} if $l_1-g_0<g$. Otherwise there is no initial block. By the lemma every block that is not initial has $\sum_{i\in\text{block}}y_it^{-l_i}=0$, and the initial block carries the total sum, which is $0$ if there is no initial block.
+
+We use the lemma as follows. A \emph{digit} is a vector $\kappa t^{-j}\in t^{-j}\Z^r$ with $|\kappa|_\infty\le C$, placed at the \emph{level} $j$ (the vector $\kappa$ may be $0$). Two finite families of digits are given, ours and a competitor's, each with at most $s$ digits, and vectors $e,e'\in t^{-g_0}\Z^r$. We apply Lemma~\ref{lem:blocks} to the differences of the two families collected by level, with $M=2sC$.
+
+\begin{corollary}\label{cor:digits}
+Assume that all levels of both families are at least $g_0$, and that the levels of our digits are at least $g_0+(s+2)g$ and pairwise at least $(s+2)g$ apart. If $e+\sum(\text{our digits})=e'+\sum(\text{competitor's digits})$, then for each of our digits the competitor's digits whose levels lie in its $g$-block sum to it, and the remaining competitor's digits sum to $e-e'$, block by block to $0$ outside the initial block.
+\end{corollary}
+
+\begin{proof}
+Consecutive levels in one block differ by less than $g$. Between two of our levels, and between $g_0$ and our least level, there are at most $s$ competitor's levels. So these intervals of length at least $(s+2)g$ contain a gap of length at least $g$ between consecutive levels, that is a cut. Hence a block contains at most one of our levels, and a block containing one is not initial. Lemma~\ref{lem:blocks} gives the sums block by block.
+\end{proof}
+
+\subsection{Steps and derivations for one product}\label{ss:steps}
+
+Fix $p\ge1$ and work modulo $c^{p+1}$. For a product $i$ with a nonempty set of laws $\Lambda_i$ and base law $\lambda_0$, and a level $j$, put $\theta_{ij}=t_i^j$, $u_{ij}=t_i^{-j}$, and let $C_{i\lambda j}\in\C[[c]]$ be the constants \eqref{eq:centring} of the law $\lambda$. By \eqref{eq:finitesum},
+\begin{equation}\label{eq:Cdiff}
+[c]\big(C_{i\lambda j}-C_{i\lambda_0j}\big)=-\sum_{j'<j}\theta_{ij'}\big(R_{i\lambda}-R_{i\lambda_0}\big)(x_{j'})=S_{i\lambda j}.
+\end{equation}
+The formal variables attached to the product $i$ are:
+\begin{itemize}
+\item an observation variable $Y_{(i)}$, the first coefficient of the base law, and $b_{im}$ for $2\le m\le p$. The base series is $b_i=Y_{(i)}c+\sum_{m=2}^pb_{im}c^m$. \item for $\lambda\ne\lambda_0$, variables $\chi_{i\lambda m}$, $2\le m\le p$, with $\chi_{i\lambda}=\sum_{m=2}^p\chi_{i\lambda m}c^m$, and a passive symbol $F_{i\lambda}$. The series of the law $\lambda$ is $b_i+F_{i\lambda}c+\chi_{i\lambda}$.
+\end{itemize}
+Further observation variables $Y=(Y_1,\dots,Y_{\hat r})$ contain the $Y_{(i)}$, and vectors $w^{(i)}_j\in\C^{\hat r}$ are given with $(w^{(i)}_j)_{(i)}=\theta_{ij}$. Passive variables $F$ are given, and the $F_{i\lambda}$ are fixed affine-linear forms in them.
+
+For a scalar $v$ the \emph{step} $\Psi^{(i)}_j(v)$ sends the series $\mathsf z$ of each law $\lambda$ of the product $i$ to \eqref{eq:step} with the constants $C_{i\lambda j}$, that is to $\mathsf z+\theta_{ij}\log\big(1+cv\exp(-u_{ij}(\mathsf z+C_{i\lambda j}))\big)$, sends $Y$ to $Y+w^{(i)}_jv$, and fixes all other variables. The coefficient of $c$ of every law gains $\theta_{ij}v$, so the two prescriptions agree on $Y_{(i)}$ and the differences $F_{i\lambda}$ of first coefficients are preserved. The inverse of $\Psi^{(i)}_j(v)$ is $\Psi^{(i)}_j(-v)$. Steps of different products commute when $(w^{(i')}_j)_{(i)}=0$ for $i'\ne i$, because they act on disjoint sets of series and by translations on $Y$.
+
+\emph{Weights.} Give $b_{im}$ the weight $m$, $\chi_{i\lambda m}$ the weight $m-1$, each $Y$ the weight $1$ and $F$ the weight $0$. A term containing $v^q$, $q\ge1$, in a step or its inverse has weight lower by at least $q$. For the base series this is the computation after \eqref{eq:emission}: the coefficient of $c^m$ of the term with $v^q$ is a multiple of $v^q[c^{m-q}]\big(a^q\exp(-qu_{ij}b_i)\big)$, and the coefficients of $a=\exp(-u_{ij}C_{i\lambda_0j})$ of positive order lower the weight further. For a difference, the coefficient is, up to a scalar,
+\[
+v^q\,[c^{m-q}]\Big(\exp\big(-qu_{ij}(b_i+C_{i\lambda_0j})\big)\big(\exp(-qu_{ij}(F_{i\lambda}c+\chi_{i\lambda}+C_{i\lambda j}-C_{i\lambda_0j}))-1\big)\Big),
+\]
+and every factor taken from the second bracket costs at least one more unit of the index of $c$ than of weight. So the weight is at most $m-1-q$.
+
+\emph{Derivations.} For $Q$ homogeneous of weight $w$, the part of weight $w-1$ of the coefficient of $v$ in $Q\circ\Psi^{(i)}_j(v)$ is $\mathscr D^{(i)}_jQ$, where $\mathscr D^{(i)}_j$ is the derivation of the polynomial ring with
+\begin{equation}\label{eq:derivation}
+\mathscr D^{(i)}_jb_i=\theta_{ij}\,c\exp(-u_{ij}b_i),\quad\mathscr D^{(i)}_j\chi_{i\lambda}=-c\exp(-u_{ij}b_i)\big(\chi_{i\lambda}+(F_{i\lambda}-S_{i\lambda j})c\big),\quad\mathscr D^{(i)}_jY=w^{(i)}_j,
+\end{equation}
+read modulo $c^{p+1}$ on the coefficient variables, and zero on all other variables. The coefficient of $c$ in the first formula is $\theta_{ij}$, the $(i)$-coordinate of $w^{(i)}_j$. In the second formula the sign of $S_{i\lambda j}$ comes from \eqref{eq:Cdiff}. The derivation $\mathscr D^{(i)}_j$ lowers the weight by exactly one: $\mathscr D^{(i)}_jb_{im}$ has weight $m-1$, $\mathscr D^{(i)}_j\chi_{i\lambda m}$ has weight $m-2$ and $\mathscr D^{(i)}_jY$ is constant.
+
+For a scalar $u$ and $m\ge1$ let $E_m(u)$ be the derivation with $E_m(u)b_i=c^m\exp(-ub_i)$ (on $Y_{(i)}$ and the $b_{im}$), killing the other variables. Its coefficient at $c^m$ is $1$ and its earlier coefficients vanish. Differentiating the exponentials gives
+\begin{equation}\label{eq:bracket}
+[E_l(u),E_m(v)]=(u-v)\,E_{l+m}(u+v).
+\end{equation}
+
+\begin{lemma}\label{lem:oneproduct}
+Fix a product $i$ and $j_0$. Assume \textup{(P)}, \textup{(N)} for the product $i$, and $w^{(i)}_j=\hat B\hat A^j\hat g(x_j)$ as in Lemma~\ref{lem:finitesums}. Let $Q$ be a polynomial in all the variables, with coefficients in a field generated over $\C$ by indeterminates, homogeneous for the weights of the variables of the product $i$ and of $Y$ (all other variables counted with weight $0$). If $\mathscr D^{(i)}_jQ=0$ for all $j\ge j_0$, then $Q$ involves no $b_{im}$ and no $\chi_{i\lambda m}$, and $Q(Y+w^{(i)}_jv)=Q(Y)$ for all $j\ge j_0$ and free $v$. In particular $Q\circ\Psi^{(i)}_j(v)=Q$ for $j\ge j_0$.
+\end{lemma}
+
+\begin{proof}
+Expand $\exp(-u_{ij}b_i)=\sum_\kappa(-u_{ij}b_i)^\kappa/\kappa!$ in \eqref{eq:derivation}. Then $\mathscr D^{(i)}_jQ$ is a combination of the sequences $\theta_{ij}u_{ij}^\kappa=t_i^{(1-\kappa)j}$, $u_{ij}^\kappa$, $S_{i\lambda j}u_{ij}^\kappa$ and the coordinates of $w^{(i)}_j$, with coefficients that are polynomials in the variables and do not depend on $j$. The sequence $S_{i\lambda j}u_{ij}^\kappa$ comes only from the term $c^2S_{i\lambda j}\exp(-u_{ij}b_i)\partial_{\chi_{i\lambda}}$, and its coefficient is
+\[
+\sum_{m=2}^p[c^{m-2}]\frac{(-b_i)^\kappa}{\kappa!}\,\frac{\partial Q}{\partial\chi_{i\lambda m}} ,
+\]
+which vanishes unless $\kappa\le p-2$. By Lemma~\ref{lem:finitesums} all these coefficients vanish. For $\kappa=p-2$ the only term is $m=p$, with coefficient $(-Y_{(i)})^{p-2}/(p-2)!\ne0$, so $\partial Q/\partial\chi_{i\lambda p}=0$. Descending in $\kappa$, the term $m=\kappa+2$ has coefficient $(-Y_{(i)})^\kappa/\kappa!$, and the terms with larger $m$ already vanish. So $Q$ involves no $\chi_{i\lambda m}$.
+
+What remains of $\mathscr D^{(i)}_j$ on $Q$ is $\theta_{ij}E_1(u_{ij})+\sum_{k\ne(i)}(w^{(i)}_j)_k\partial_{Y_k}$. The translations $\partial_{Y_k}$, $k\ne(i)$, commute with every $E_m(u)$. For two distinct levels $j_1,j_2\ge j_0$, \eqref{eq:bracket} gives
+\[
+\big[\mathscr D^{(i)}_{j_1},\mathscr D^{(i)}_{j_2}\big]Q=\theta_{ij_1}\theta_{ij_2}(u_{ij_1}-u_{ij_2})\,E_2(u_{ij_1}+u_{ij_2})Q=0 .
+\]
+Bracketing again with $\mathscr D^{(i)}_{j_1}$ multiplies $E_m(v)$ by $\theta_{ij_1}(u_{ij_1}-v)$ and raises $m$ by one. So for $2\le m\le p$ a nonzero multiple of $E_m((m-1)u_{ij_1}+u_{ij_2})$ kills $Q$. The multipliers $\theta_{ij_1}\big(-(m'-2)u_{ij_1}-u_{ij_2}\big)$ are nonzero since $u_{ij}>0$. As $E_m(v)b_{im'}=0$ for $m'<m$ and $E_m(v)b_{im}=1$, descending from $m=p$ gives $\partial Q/\partial b_{im}=0$ for $m\ge2$. Then $\mathscr D^{(i)}_jQ=w^{(i)}_j\cdot\partial_YQ=0$ for $j\ge j_0$, so $Q$ is invariant under translation of $Y$ by $w^{(i)}_jv$. The step acts on the remaining variables of $Q$ by exactly this translation.
+\end{proof}
+
+The lowered weight of the differences is what makes the finite sums $S_{i\lambda j}$ appear in the part of weight $w-1$, where (N) separates them from every other sequence.
+
+\subsection{The formal setting}\label{ss:formal}
+
+The relation to be transported is a norm, a product of conjugate relations, and the exponents of the products are taken modulo their multiplicative relations. The setting below allows both. Its data are as follows.
+
+\emph{Exponents.} There are classes $b=1,\dots,B$ with integer weights $t_{[1]}>\dots>t_{[B]}\ge2$, and $\fX=\bigoplus_b\Z^{r_b}$, on whose $b$-th summand $D$ acts by multiplication by $t_{[b]}$. Put $\fX[1/D]=\bigcup_jD^{-j}\fX$. For $\beta\in\fX[1/D]$, $\beta_b$ is its part in the class $b$, and $\beta_{<b}$, $\beta_{\le b}$ are defined accordingly. Let $\mathfrak K=\C[F][T^\beta:\beta\in\fX[1/D]]$ be the group ring over $\C[F]$, where $F$ is a finite list of passive indeterminates. It is a domain. The \emph{leading class} of $\beta\ne0$ is the least $b$ with $\beta_b\ne0$.
+
+\emph{Blocks.} A finite set $\mathcal T$ of blocks is given. Each block $\tau$ carries the variables of Subsection~\ref{ss:steps} for a set $I^\tau_\Lambda$ of products with laws: coefficient variables $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$, observation variables $Y^\tau\in\C^{\hat r_\tau}$ containing the first coefficients $Y^\tau_{(i)}$, and passive forms $F^\tau_{i\lambda}$, affine-linear in $F$. We write $x_\tau$ for all the variables $b^\tau,\chi^\tau,Y^\tau$ of the block, with the weights of Subsection~\ref{ss:steps}.
+
+\emph{Emitters.} Each block has a finite set $\mathfrak E_\tau\supseteq I^\tau_\Lambda$ of emitters. An emitter $\varepsilon$ has a \emph{numerator} $\kappa_\varepsilon\in\fX\setminus\{0\}$, vectors $w^\varepsilon_j\in\C^{\hat r_\tau}$, nonzero constants $\eta_{\varepsilon j}$ ($j\ge0$), and steps $\Psi^\varepsilon_j(v)$ acting on $x_\tau$ only. For $\varepsilon=i\in I^\tau_\Lambda$ the step is $\Psi^{(i)}_j(v)$ of Subsection~\ref{ss:steps}, with $(w^i_j)_{(i)}=\theta_{ij}$, and $\kappa_i$ lies in one class. For the other emitters the step is the translation $Y^\tau\mapsto Y^\tau+w^\varepsilon_jv$, and $(w^\varepsilon_j)_{(i)}=0$ for all $i\in I^\tau_\Lambda$. Also $(w^{i'}_j)_{(i)}=0$ for $i\ne i'$ in $I^\tau_\Lambda$. The \emph{digit} of $(\varepsilon,j)$ is $\kappa_\varepsilon D^{-j}$. Steps of different emitters commute, and steps of different blocks act on different variables.
+
+\emph{Hypotheses.} (H1) For every block and every $i\in I^\tau_\Lambda$, condition (N) holds for the laws of $i$ and $w^i_j$ has the form required in Lemma~\ref{lem:finitesums}, so that Lemma~\ref{lem:oneproduct} holds for the product $i$ of the block. (H2) For every block and every $k_0$, the vectors $w^\varepsilon_j$, $\varepsilon\in\mathfrak E_\tau$, $j\ge k_0$, span $\C^{\hat r_\tau}$. (H3) Within one block, different pairs $(\varepsilon,j)$ have different digits.
+
+\emph{The transport.} For each block a nonzero $P^\tau\in\mathfrak K[x_\tau]$ is given, in which only finitely many monomials $T^\beta$ occur. For $k\ge1$ let $\mathcal P^\tau_k$ be the composition, for $j=0,\dots,k-1$ with the level $k-1$ acting first, of the maps $\prod_{\varepsilon\in\mathfrak E_\tau}\Psi^\varepsilon_j\big(\eta_{\varepsilon j}T^{\kappa_\varepsilon D^{-j}}\big)$. Put
+\begin{equation}\label{eq:transport}
+\mathfrak P_k=\prod_{\tau\in\mathcal T}P^\tau\big(T,\mathcal P^\tau_k(x_\tau),F\big)=\sum_\beta T^\beta C_{\beta,k}(x),\qquad C_{\beta,k}\in\C[F][x],\quad x=(x_\tau)_\tau .
+\end{equation}
+
+Digits of different blocks may coincide, and numerators may have either sign or satisfy any linear relation. Let $e_{\max}$ be an integer such that $|j-j'|\le e_{\max}$ whenever $(\kappa_\varepsilon)_bt_{[b]}^{-j}=(\kappa_{\varepsilon'})_bt_{[b]}^{-j'}\ne0$ for some class $b$ and emitters $\varepsilon,\varepsilon'$ of any blocks. It exists because for a given pair and class the difference $j-j'$ is determined.
+
+\needspace{20\baselineskip}
+\begin{proposition}\label{prop:leading}
+In this setting there are $\beta_*\in\fX[1/D]$, a nonzero polynomial $\mathsf p(F)$, $\epsilon_0>0$ and $k_*$ such that for all $k\ge k_*$:
+\begin{enumerate}
+\item $C_{\beta_*,k}=\mathsf p(F)$. \item if $\beta\ne\beta_*$, $C_{\beta,k}\ne0$ and $b$ is the least class with $\beta_b\ne(\beta_*)_b$, then $|\beta_b-(\beta_*)_b|_\infty\ge\epsilon_0$, and $C_{\beta,k}$ is a sum of products $\prod_\tau C^\tau$ of polynomials $C^\tau$ in $x_\tau$ and $F$ each of which lies in the subring generated by the variables of the products of the classes $\ge b$ and by linear forms in $Y^\tau$ vanishing on every $w^\varepsilon_j$ with $\varepsilon\in\mathfrak E_\tau$ of leading class $<b$ and $j$ large. \item every $\beta$ with $C_{\beta,k}\ne0$ is the sum of an element of a fixed finite set and of at most $s$ digits of levels $<k$, where $s$ bounds the weight of $\prod_\tau P^\tau$. In each such representation the number of digits plus the remaining weight of the coefficient is at most $s$.
+\end{enumerate}
+\end{proposition}
+
+The proof occupies the rest of this section. Nothing in it uses an extremal exponent: the leading exponent $\beta_*$ will be sparse, with all its weight emitted as single digits at widely separated late levels.
+
+\emph{Stable spans.} For an emitter $\varepsilon$ the derivations $\mathscr D^\varepsilon_j$ (for a translation emitter $\mathscr D^\varepsilon_j=w^\varepsilon_j\cdot\partial_{Y^\tau}$) are, as $j$ varies, combinations $\sum_\iota s_\iota(j)D_\iota$ of finitely many fixed derivations $D_\iota$ with scalar sequences $s_\iota(j)$: the sequences $t_i^{j(1-\kappa)}$, $S_{i\lambda j}t_i^{-j\kappa}$ for $0\le\kappa\le p$, and the coordinates of $w^\varepsilon_j$. So all the spans below are finite dimensional and decrease with the starting level. They are constant from some level $K_0$ on.
+
+For a block $\tau$ and a class $b$ let $S^\tau_b$ be the span of the $w^\varepsilon_j$ with $\varepsilon\in\mathfrak E_\tau$ of leading class $b$ and $j\ge K_0$, and $S^\tau_{\le b}=\sum_{b'\le b}S^\tau_{b'}$. By (H2), $S^\tau_{\le B}=\C^{\hat r_\tau}$. Choose linear coordinates $Y^\tau=(Y^{\tau,(1)},\dots,Y^{\tau,(B)})$ adapted to this flag: the coordinates in $Y^{\tau,(>b)}$ form a basis of the annihilator of $S^\tau_{\le b}$, and those in $Y^{\tau,(b)}$ lie in the annihilator of $S^\tau_{\le b-1}$ and complete a basis of it. For $i\in I^\tau_\Lambda$ of class $b$, the form $Y^\tau_{(i)}$ vanishes on every $w^\varepsilon_j$ with $\varepsilon\ne i$, hence on $S^\tau_{\le b-1}$, and $Y^\tau_{(i)}(w^i_j)=\theta_{ij}$. So the forms $Y^\tau_{(i)}$, $i$ of class $b$, are linearly independent modulo the annihilator of $S^\tau_{\le b}$, and we take them among the coordinates $Y^{\tau,(b)}$.
+
+Let $x^{(b)}_\tau$ consist of $Y^{\tau,(b)}$ and of the variables $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$ of the products $i\in I^\tau_\Lambda$ of class $b$. Put
+\[
+\mathcal I^\tau_b=\mathfrak K[x^{(>b)}_\tau]\ \ (0\le b\le B),\qquad\mathcal I_b=\bigotimes_\tau\mathcal I^\tau_b=\mathfrak K[x^{(>b)}_\tau:\tau\in\mathcal T],
+\]
+tensor products over $\mathfrak K$. These are polynomial rings over the domain $\mathfrak K$, and $\mathcal I^\tau_{b-1}=\mathcal I^\tau_b[x^{(b)}_\tau]$. Let $\omega_b$ be the grading of $\mathcal I_{b-1}$ over $\mathcal I_b$ by the weights of the variables $x^{(b)}_\tau$, all $\tau$, and $\omega^\tau_b$ the same grading on $\mathcal I^\tau_{b-1}$. For $Q\in\mathcal I_{b-1}$, $Q^{[n]}$ is its $\omega_b$-homogeneous component of degree $n$.
+
+\begin{lemma}\label{lem:graded}
+Let $\varepsilon\in\mathfrak E_\tau$ have leading class $b$ and $j\ge K_0$.
+\begin{enumerate}
+\item[(a)] $\Psi^\varepsilon_j(v)$ fixes $x^{(>b)}_\tau$, acts on $x^{(b)}_\tau$, and translates the coordinates $Y^{\tau,(b')}$, $b'<b$, by constant multiples of $v$. Hence it maps $\mathcal I^\tau_{b'}$ into $\mathcal I^\tau_{b'}[v]$ for every $b'$ and is the identity on $\mathcal I^\tau_b$. For $b'<b$ and $Q\in\mathcal I^\tau_{b'-1}$, $Q\circ\Psi^\varepsilon_j(v)$ has $\omega_{b'}$-degree at most that of $Q$, and its top component is obtained from that of $Q$ by applying $\Psi^\varepsilon_j(v)$ to the coefficients in $\mathcal I^\tau_{b'}$.
+\item[(b)] For $Q\in\mathcal I^\tau_{b-1}$, $Q\circ\Psi^\varepsilon_j(v)=\sum_{q\ge0}v^qE^\varepsilon_{j,q}Q$ with $E^\varepsilon_{j,0}Q=Q$ and $E^\varepsilon_{j,q}Q\in\mathcal I^\tau_{b-1}$ of $\omega_b$-degree at most $\deg_{\omega_b}Q-q$. For $\omega_b$-homogeneous $Q$, the component of degree $\deg Q-1$ of $E^\varepsilon_{j,1}Q$ is $\mathscr D^\varepsilon_jQ$, where $\mathscr D^\varepsilon_j$ is an $\mathcal I^\tau_b$-linear derivation of $\mathcal I^\tau_{b-1}$, homogeneous of degree $-1$.
+\item[(c)] Let $\mathfrak d^\tau_b$ be the span of the $\mathscr D^\varepsilon_j$, $\varepsilon\in\mathfrak E_\tau$ of leading class $b$, $j\ge K_0$, acting on $\mathcal I^\tau_{b-1}$. Let $\mathbf s$ be further indeterminates and $Q\in\mathcal I^\tau_{b-1}[\mathbf s]$ nonzero and $\omega_b$-homogeneous of degree $n\ge1$. Then $XQ\ne0$ for some $X\in\mathfrak d^\tau_b$. Consequently there are $X_1,\dots,X_n\in\mathfrak d^\tau_b$ with $X_n\cdots X_1Q\ne0$, an element of $\mathcal I^\tau_b[\mathbf s]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The step acts on the laws of $\varepsilon$ if $\varepsilon=i\in I^\tau_\Lambda$, whose class is $b$, and it translates $Y^\tau$ by $w^\varepsilon_jv\in S^\tau_b$, on which the coordinates $Y^{\tau,(>b)}$ vanish. The rest follows. (b) is the statement on weights and derivations of Subsection~\ref{ss:steps} for the grading $\omega_b$: the variables outside $x^{(b)}_\tau$ that occur in $\mathcal I^\tau_{b-1}$ are fixed by the step, the first coefficient $Y^\tau_{(i)}$ of the base law is one of the variables of weight $1$ in $x^{(b)}_\tau$, and the formulas \eqref{eq:derivation} apply. (c) Suppose $\mathscr D^\varepsilon_jQ=0$ for all $\varepsilon$ of leading class $b$ and all $j\ge K_0$. For $\varepsilon=i\in I^\tau_\Lambda$, the derivation $\mathscr D^{(i)}_j$ is homogeneous of degree $-1$ for the grading by the weights of the variables of the product $i$ and of the coordinates of $Y^\tau$ in $\mathcal I^\tau_{b-1}$. So it kills every homogeneous component of $Q$ for this grading. By Lemma~\ref{lem:oneproduct}, over the field generated by the other variables and $\mathbf s$, each component, hence $Q$, involves no $b^\tau_{im}$, $\chi^\tau_{i\lambda m}$ and is invariant under $Y^\tau\mapsto Y^\tau+w^i_jv$, $j\ge K_0$. For a translation emitter, $w^\varepsilon_j\cdot\partial_{Y^\tau}Q=0$ gives the same invariance. So $Q$ involves no variable of a product of class $b$, and as a polynomial in $Y^{\tau,(\ge b)}$ it is invariant under translation by $S^\tau_b$. The coordinates $Y^{\tau,(>b)}$ vanish on $S^\tau_b$, and the coordinates $Y^{\tau,(b)}$ restricted to $S^\tau_{\le b}=S^\tau_{\le b-1}+S^\tau_b$ vanish on $S^\tau_{\le b-1}$ and are linearly independent. So translation by $S^\tau_b$ moves $Y^{\tau,(b)}$ by every vector, and $Q$ does not involve $Y^{\tau,(b)}$. Then $Q\in\mathcal I^\tau_b[\mathbf s]$ has degree $0$, a contradiction. The consequence follows by induction, $XQ$ being homogeneous of degree $n-1$.
+\end{proof}
+
+\emph{Combined derivations.} Let $\Delta_b$ be the set of digits $\delta=\kappa_\varepsilon D^{-j}$ of emitters of leading class $b$, in all blocks, all of whose representations $\delta=\kappa_{\varepsilon'}D^{-j'}$ have $j'\ge K_0$. Let $j(\delta)$ be the least such $j'$. All of them lie in $[j(\delta),j(\delta)+e_{\max}]$. For $\delta\in\Delta_b$ put
+\[
+\mathscr D_\delta=\sum_\tau\ \sum_{(\varepsilon,j):\ \varepsilon\in\mathfrak E_\tau,\ \kappa_\varepsilon D^{-j}=\delta}\eta_{\varepsilon j}\,\mathscr D^\varepsilon_j ,
+\]
+an $\mathcal I_b$-linear derivation of $\mathcal I_{b-1}$, homogeneous of degree $-1$ for $\omega_b$. By (H3) each block contributes at most one term. Let $\mathfrak d_b$ be the span of the $\mathscr D_\delta$ with $\delta\in\Delta_b$ and $j(\delta)\ge k_0$. It lies in a fixed finite-dimensional space and decreases with $k_0$, so it is independent of $k_0$ for $k_0\ge K_1$, with $K_1\ge K_0$ suitable. Every $X\in\mathfrak d_b$ is $X=\sum_\tau X^\tau$ with $X^\tau$ acting on the factor $\mathcal I^\tau_{b-1}$. The projection $X\mapsto X^\tau$ maps $\mathfrak d_b$ onto $\mathfrak d^\tau_b$: for $j\ge k_0+e_{\max}$ and $\varepsilon\in\mathfrak E_\tau$ of leading class $b$, the digit $\delta$ of $(\varepsilon,j)$ lies in $\Delta_b$ with $j(\delta)\ge k_0$, and $\mathscr D_\delta$ projects to $\eta_{\varepsilon j}\mathscr D^\varepsilon_j$. Each $X\in\mathfrak d_b$ is locally nilpotent, and $\exp(sX)=\bigotimes_\tau\exp(sX^\tau)$ is a ring automorphism of $\mathcal I_{b-1}[s]$ over $\mathcal I_b[s]$.
+
+Fix $j_*\ge K_1+e_{\max}$ and put
+\[
+\tilde P^\tau=P^\tau\big(T,\mathcal P^\tau_{j_*}(x_\tau),F\big)\in\mathfrak K[x_\tau],\qquad\mathcal Q_0=\prod_\tau\tilde P^\tau\in\mathcal I_0 ,
+\]
+nonzero because the steps are invertible. Only finitely many monomials $T^e$ occur in $\mathcal Q_0$. Let $\mathcal S_0\subset D^{-j_*}\fX$ be the finite set of their exponents.
+
+\begin{definition}
+Inductively for $b=1,\dots,B$: given a multilinear map $M_{b-1}\colon\mathfrak d_1^{n_1}\times\dots\times\mathfrak d_{b-1}^{n_{b-1}}\to\mathcal I_{b-1}$ that is not identically zero ($M_0=\mathcal Q_0$), let $n_b$ be the largest $\omega_b$-degree of a value of $M_{b-1}$, and
+\[
+M_b(\mathbf x;X_1,\dots,X_{n_b})=X_{n_b}\cdots X_1\big(M_{b-1}(\mathbf x)^{[n_b]}\big)\in\mathcal I_b .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:products}
+$M_b$ is not identically zero for every $b\le B$. In particular $M_B\colon\prod_b\mathfrak d_b^{n_b}\to\mathcal I_B=\mathfrak K$ is a nonzero multilinear map.
+\end{lemma}
+
+\begin{proof}
+For finite tuples $\mathbf X^{(c)}=(X^{(c)}_1,\dots,X^{(c)}_{N_c})$ of elements of $\mathfrak d_c$, $c\le b$, and indeterminates $s^{(c)}_a$, define $\Phi_0=\mathcal Q_0$ and
+\[
+\Phi_c=\Big[\exp\big(s^{(c)}_{N_c}X^{(c)}_{N_c}\big)\cdots\exp\big(s^{(c)}_1X^{(c)}_1\big)\,\Phi_{c-1}^{[n_c]}\Big]^{[0]}\in\mathcal I_c[s^{(1)},\dots,s^{(c)}] .
+\]
+(i) \emph{The coefficients of $\Phi_c$ are values of $M_c$.} Expanding the exponentials, the coefficient of $\prod_a(s^{(c)}_a)^{m_a}$ in $\Phi_c$ is $\prod_a(m_a!)^{-1}$ times $(X^{(c)}_{N_c})^{m_{N_c}}\cdots(X^{(c)}_1)^{m_1}$ applied to $\Phi_{c-1}^{[n_c]}$, and it is zero unless $\sum_am_a=n_c$. By induction and multilinearity, the coefficient of a monomial in all the $s$ is a nonzero rational multiple of the value of $M_c$ at the tuple in which each $X^{(c')}_a$ is repeated $m^{(c')}_a$ times, in the order of the tuples. In particular $\Phi_c$ has $\omega_{c+1}$-degree at most $n_{c+1}$.
+(ii) \emph{Factorization.} By induction, $\Phi_c=\prod_\tau\Phi^\tau_c$ with $\Phi^\tau_c\in\mathcal I^\tau_c[s]$, where $\Phi^\tau_0=\tilde P^\tau$ and $\Phi^\tau_c=\big[\prod_a\exp(s^{(c)}_aX^{(c),\tau}_a)(\Phi^\tau_{c-1})^{[n^\tau_c]}\big]^{[0]}$ with $n^\tau_c$ the $\omega^\tau_c$-degree of $\Phi^\tau_{c-1}$, provided $\sum_\tau n^\tau_{c'}=n_{c'}$ for all $c'\le c$. Otherwise $\Phi_c=0$. Indeed the $\omega_c$-degree of a product of elements of the factors is the sum of the degrees, the top component is the product of the top components, and its degree $\sum_\tau n^\tau_c$ is at most $n_c$ by (i). The automorphisms $\exp(sX)$ act factor by factor, and the component of degree $0$ of a product of elements of nonnegative degrees in different factors is the product of their components of degree $0$.
+(iii) \emph{Non-vanishing for suitable tuples.} We show by induction on $c$ that the tuples can be chosen with $\Phi_c\ne0$. Then $M_c\not\equiv0$ by (i). Suppose tuples $\mathbf X^{(c')}$, $c'<c$, are given with $\Phi_{c-1}\ne0$. Since $M_{c-1}\not\equiv0$, $n_c$ is defined. Let $\mathbf x^*$ be an argument at which $M_{c-1}$ has $\omega_c$-degree $n_c$. Append the entries of $\mathbf x^*$ to the tuples $\mathbf X^{(c')}$, $c'<c$. Setting the new indeterminates equal to $0$ gives back the old $\Phi_{c-1}$, so $\Phi_{c-1}$ stays nonzero, and the provisos of (ii) remain true. By (i) the coefficient of the product of the new indeterminates is a nonzero multiple of $M_{c-1}(\mathbf x^*)$, of $\omega_c$-degree $n_c$. So $\Phi_{c-1}$ has $\omega_c$-degree exactly $n_c=\sum_\tau n^\tau_c$, and each $(\Phi^\tau_{c-1})^{[n^\tau_c]}$ is a nonzero $\omega_c$-homogeneous element of $\mathcal I^\tau_{c-1}[s]$. By Lemma~\ref{lem:graded}(c) there are $Y^\tau_1,\dots,Y^\tau_{n^\tau_c}\in\mathfrak d^\tau_c$ with $Y^\tau_{n^\tau_c}\cdots Y^\tau_1(\Phi^\tau_{c-1})^{[n^\tau_c]}\ne0$. Choose $X^\tau_a\in\mathfrak d_c$ with $(X^\tau_a)^\tau=Y^\tau_a$, and let $\mathbf X^{(c)}$ be the concatenation over $\tau$ of the tuples $(X^\tau_1,\dots,X^\tau_{n^\tau_c})$. Then each $\Phi^\tau_c$ is nonzero, since the coefficient of the product of the indeterminates of the segment of $\tau$ is $Y^\tau_{n^\tau_c}\cdots Y^\tau_1(\Phi^\tau_{c-1})^{[n^\tau_c]}$. By (ii), $\Phi_c=\prod_\tau\Phi^\tau_c\ne0$ in the domain $\mathcal I_c[s]$.
+\end{proof}
+
+For a single block the lemma is Lemma~\ref{lem:graded}(c) applied $B$ times. For several blocks the statement that a nonzero element of $\mathcal I_{b-1}$ of positive degree is not killed by $\mathfrak d_b$ is false in general: if two blocks have emitters with the same digits and proportional vectors $w$, a difference $Y^\tau-Y^{\tau'}$ is killed. The lemma uses that $\mathcal Q_0$ is a product over the blocks.
+
+\subsection{The choice of the exponent}\label{ss:choice}
+
+Let $s$ bound the weight of $\mathcal Q_0$, counting the ordinary weights of all variables $b$, $\chi$, $Y$. Every $\omega_b$-degree is then at most $s$. More precisely, $n_1+\dots+n_B\le s$. Indeed each derivation $\mathscr D^\varepsilon_j$ lowers the ordinary weight by exactly one, by \eqref{eq:derivation}, and the $\omega_b$-components of an element have ordinary weight at most that of the element. So the values of $M_b$ have ordinary weight at most $s-\sum_{c\le b}n_c$, and $n_{b+1}$ is at most this number.
+
+Let $C=\max_\varepsilon|\kappa_\varepsilon|_\infty$, let $g$ be an integer with $2^g>2sC$ and $g>e_{\max}$, put $G=(s+2)g+e_{\max}$, and let $g'$ be an integer with $2^{g'}>4sC$.
+
+Since $M_B$ is multilinear and nonzero, and since for every $k_0$ the $\mathscr D_\delta$ with $\delta\in\Delta_b$, $j(\delta)\ge k_0$, span $\mathfrak d_b$, we can choose the arguments one after another, in the order $(b,a)=(1,1),\dots,(1,n_1),(2,1),\dots,(B,n_B)$, as
+\[
+X^{(b)}_a=\mathscr D_{\delta^{(b)}_a},\qquad\delta^{(b)}_a\in\Delta_b,
+\]
+with $j(\delta^{(1)}_1)\ge j_*+G$, each $j(\delta^{(b)}_a)$ at least $G$ larger than the preceding one, and
+\[
+\mathfrak p:=M_B\big(\mathscr D_{\delta^{(1)}_1},\dots,\mathscr D_{\delta^{(B)}_{n_B}}\big)=\sum_{e\in\mathcal S_0}T^e\,\mathsf p_e(F)\ \ne0 .
+\]
+At each choice the partial map in the remaining arguments is kept nonzero. Fix $e^*$ with $\mathsf p_{e^*}\ne0$ and put
+\[
+\beta_*=e^*+\sum_b\sum_{a\le n_b}\delta^{(b)}_a,\qquad\mathsf p=\mathsf p_{e^*},\qquad L=\max_{b,a}j(\delta^{(b)}_a)+2e_{\max},
+\]
+\[
+k_*=L+1,\qquad\epsilon_0=\tfrac14\,t_{[1]}^{-(L+(s+1)g')} .
+\]
+All representations of the digits $\delta^{(b)}_a$, and of all digits having the same class $c$ part as some $\delta^{(c)}_a$ of leading class $c$, have levels in $[j_*+G-e_{\max},L]$. The levels $j(\delta^{(b)}_a)$ belonging to different pairs $(b,a)$ differ by at least $(s+2)g$.
+
+For $e\in\mathcal S_0$ write $\mathcal Q_{0,e}$ for the coefficient of $T^e$ in $\mathcal Q_0$, and $M_b(\cdot)_e$ for the map defined as $M_b$ with $\mathcal Q_{0,e}$ in place of $\mathcal Q_0$ and the same integers $n_1,\dots,n_B$. So $M_b=\sum_eT^eM_b(\cdot)_e$, the values of $M_{b-1}(\cdot)_e$ have $\omega_b$-degree at most $n_b$, and $\mathsf p_e=M_B(\dots)_e$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:leading}]
+Let $k\ge k_*$. For a class $b$ let $\mathcal P^{(b)}$ be the composition, with the levels $j_*\le j<k$ in increasing order (the lowest level acting last on the variables), of all steps $\Psi^\varepsilon_j(\eta_{\varepsilon j}T^{\kappa_\varepsilon D^{-j}})$ with $\varepsilon$ of leading class $b$, in any block. Steps of different emitters commute, so
+\[
+\mathfrak P_k=\mathcal Q_0\circ\mathcal P^{(1)}\circ\mathcal P^{(2)}\circ\dots\circ\mathcal P^{(B)} .
+\]
+For $Q\in\mathcal I_{b-1}$, Lemma~\ref{lem:graded}(b) gives
+\begin{equation}\label{eq:expansion}
+Q\circ\mathcal P^{(b)}=\sum_{\mathbf q}\Big(\prod\eta_{\varepsilon j}^{q_{\varepsilon j}}\Big)T^{\sum q_{\varepsilon j}\kappa_\varepsilon D^{-j}}\,E_{\mathbf q}Q,\qquad\deg_{\omega_b}E_{\mathbf q}Q\le\deg_{\omega_b}Q-|\mathbf q| ,
+\end{equation}
+where $\mathbf q=(q_{\varepsilon j})$ runs over the families of nonnegative integers indexed by the steps of $\mathcal P^{(b)}$, $E_{\mathbf q}$ is the product of the $E^\varepsilon_{j,q_{\varepsilon j}}$ with the lowest level acting first, and $|\mathbf q|=\sum q_{\varepsilon j}$ is the number of digits, with multiplicity. By Lemma~\ref{lem:graded}(a), $\mathcal P^{(b')}$ with $b'>b$ maps $\mathcal I_{b-1}$ and $\mathcal I_b$ into themselves and does not change the exponents of $T$ in the classes $\le b$.
+
+\emph{Claim $(\mathrm T_b)$, $0\le b\le B$.} (1) The sum of the terms $T^\beta C_{\beta,k}$ of $\mathfrak P_k$ with $\beta_{\le b}=(\beta_*)_{\le b}$ is
+\[
+T_{\le b}^{(\beta_*)_{\le b}}\cdot\big(\mathcal Q_b\circ\mathcal P^{(b+1)}\circ\dots\circ\mathcal P^{(B)}\big),\qquad\mathcal Q_b=\sum_{e,\ \boldsymbol\delta'}T_{>b}^{(e+\sum\boldsymbol\delta')_{>b}}\,M_b\big(\mathscr D_{\boldsymbol\delta'}\big)_e\in\mathcal I_b ,
+\]
+the sum over $e\in\mathcal S_0$ with $e_{\le b}=e^*_{\le b}$ and over the finitely many families $\boldsymbol\delta'=(\delta'^{(c)}_a)_{c\le b,\ a\le n_c}$, $\delta'^{(c)}_a\in\Delta_c$, with $(\delta'^{(c)}_a)_{\le b}=(\delta^{(c)}_a)_{\le b}$ for all $c,a$. Here $\sum\boldsymbol\delta'$ is the sum of the family. (2) If $b\ge1$, $\beta_{<b}=(\beta_*)_{<b}$, $\beta_b\ne(\beta_*)_b$ and $C_{\beta,k}\ne0$, then $|\beta_b-(\beta_*)_b|_\infty\ge\epsilon_0$.
+
+$(\mathrm T_0)$ is the definition $\mathcal Q_0=\sum_eT^e\mathcal Q_{0,e}$. Assume $(\mathrm T_{b-1})$. The terms of $\mathfrak P_k$ with $\beta_{<b}=(\beta_*)_{<b}$ are those of $T_{<b}^{(\beta_*)_{<b}}(\mathcal Q_{b-1}\circ\mathcal P^{(b)})\circ\mathcal P^{(>b)}$. Expand each summand of $\mathcal Q_{b-1}\circ\mathcal P^{(b)}$ by \eqref{eq:expansion} with $Q=M_{b-1}(\mathscr D_{\boldsymbol\delta'})_e$, which has $\omega_b$-degree at most $n_b$. So $|\mathbf q|\le n_b$ in every nonzero term, and the class $b$ exponent of the term $(e,\boldsymbol\delta',\mathbf q)$ is
+\[
+\beta_b=e_b+\sum_{c<b,\,a}(\delta'^{(c)}_a)_b+\sum q_{\varepsilon j}(\kappa_\varepsilon)_bt_{[b]}^{-j},\qquad\text{while}\qquad(\beta_*)_b=e^*_b+\sum_{c<b,\,a}(\delta^{(c)}_a)_b+\sum_{a\le n_b}(\delta^{(b)}_a)_b .
+\]
+We use Corollary~\ref{cor:digits} with $t=t_{[b]}$, $r=r_b$ and $g_0=j_*$. Our digits are the vectors $(\delta^{(c)}_a)_b$, $c\le b$, at the levels $j(\delta^{(c)}_a)$. There are at most $s$ of them since $\sum_cn_c\le s$, and those with $c=b$ are nonzero. The competitor's digits are the $(\delta'^{(c)}_a)_b$, $c<b$, each at a level within $e_{\max}<g$ of the level of $\delta^{(c)}_a$ (their class $c$ parts are equal and nonzero), hence in the $g$-block of $\delta^{(c)}_a$, together with the at most $n_b$ digits of $\mathbf q$, whose class $b$ parts are nonzero. All the competitor's levels are at least $j_*$: the steps of $\mathcal P^{(b)}$ act at the levels $j_*\le j<k$, and each $\delta'^{(c)}_a$ lies within $e_{\max}$ of $j(\delta^{(c)}_a)\ge j_*+G$. The competitor has at most $\sum_{c\le b}n_c\le s$ digits. So the corollary applies.
+
+\emph{Equality.} Suppose $\beta_b=(\beta_*)_b$. By Corollary~\ref{cor:digits} the competitor's digits in the block of each $\delta^{(b)}_a$ sum to $(\delta^{(b)}_a)_b\ne0$. They are digits of $\mathbf q$, so each of these $n_b$ blocks contains a digit of $\mathbf q$. As $|\mathbf q|\le n_b$: $|\mathbf q|=n_b$, and $\mathbf q$ consists of $n_b$ single digits $\delta''_a$, one in the block of each $\delta^{(b)}_a$, with $(\delta''_a)_b=(\delta^{(b)}_a)_b$. No digit of $\mathbf q$ lies elsewhere, so in the block of $\delta^{(c)}_a$, $c<b$, we get $(\delta'^{(c)}_a)_b=(\delta^{(c)}_a)_b$. The initial block gives $e_b=e^*_b$. Since $|\mathbf q|=n_b$ and each factor $E^\varepsilon_{j,1}$ lowers the $\omega_b$-degree by at least one, only the component $Q^{[n_b]}$ contributes, and each $E^\varepsilon_{j,1}$ acts through $\mathscr D^\varepsilon_j$. The representations $\delta''_a=\kappa_\varepsilon D^{-j}$ have levels in $[j_*,k)$, since they lie within $e_{\max}$ of $j(\delta^{(b)}_a)$, and all representations of $\delta''_a$ precede those of $\delta''_{a+1}$. Summing over all $\mathbf q$ with given digit vectors $\delta''_1,\dots,\delta''_{n_b}$ therefore gives
+\[
+T^{\sum_a\delta''_a}\,\mathscr D_{\delta''_{n_b}}\cdots\mathscr D_{\delta''_1}Q^{[n_b]}=T^{\sum_a\delta''_a}\,M_b\big(\mathscr D_{\boldsymbol\delta'};\mathscr D_{\delta''_1},\dots,\mathscr D_{\delta''_{n_b}}\big)_e .
+\]
+So the terms of $\mathcal Q_{b-1}\circ\mathcal P^{(b)}$ with class $b$ exponent $(\beta_*)_b$ add up to $T_b^{(\beta_*)_b}\mathcal Q_b$, with the families extended by $\delta'^{(b)}_a=\delta''_a$. Their parts in the classes $<b$ vanish, as do those of the $\delta^{(b)}_a$. Applying $\mathcal P^{(>b)}$ gives $(\mathrm T_b)(1)$.
+
+\emph{Isolation.} Suppose $|\beta_b-(\beta_*)_b|_\infty<\epsilon_0$ for a term $(e,\boldsymbol\delta',\mathbf q)$. Among the $s+1$ intervals $(L+ig',L+(i+1)g']$, $0\le i\le s$, one contains no level of a digit of $\mathbf q$. Let $L'=L+ig'$ be its lower end. Let $\mathbf q_{\rm h}$ be the part of $\mathbf q$ at levels $\le L'$ and $\varrho$ the sum of the class $b$ parts of the other digits of $\mathbf q$, at levels $>L'+g'$. Then $|\varrho|_\infty\le sC\,t_{[b]}^{-L'-g'}<\frac14t_{[b]}^{-L'}$. The difference $\beta_b-(\beta_*)_b-\varrho$ is a sum of digits of levels $\le L'$ and of $e_b-e^*_b$, so it lies in $t_{[b]}^{-L'}\Z^{r_b}$. Its norm is less than $\epsilon_0+\frac14t_{[b]}^{-L'}\le\frac12t_{[b]}^{-L'}$, as $t_{[b]}\le t_{[1]}$ and $L'\le L+sg'$. So it is $0$, and the configuration $(e,\boldsymbol\delta',\mathbf q_{\rm h})$ is in the case of equality. The argument for equality used only that the competitor has at most $n_b$ digits of $\mathbf q$, and it gives $|\mathbf q_{\rm h}|=n_b$. Since $|\mathbf q|\le n_b$, $\mathbf q=\mathbf q_{\rm h}$, $\varrho=0$ and $\beta_b=(\beta_*)_b$. This proves $(\mathrm T_b)(2)$, because $\mathcal P^{(>b)}$ does not change class $b$ exponents.
+
+\emph{Conclusion.} In $(\mathrm T_B)$ the conditions $e=e^*$ and $\delta'^{(c)}_a=\delta^{(c)}_a$ leave one summand: the terms with $\beta=\beta_*$ add up to $T^{\beta_*}M_B(\mathscr D_{\boldsymbol\delta})_{e^*}=T^{\beta_*}\mathsf p(F)$. This is statement 1. For statement 2, let $b$ be the least class with $\beta_b\ne(\beta_*)_b$. By $(\mathrm T_{b-1})(1)$, $C_{\beta,k}$ is a coefficient of $\mathcal Q_{b-1}\circ\mathcal P^{(\ge b)}\in\mathcal I_{b-1}$, a polynomial in the variables $x^{(\ge b)}_\tau$, all $\tau$, and $F$. These are the variables of the products of the classes $\ge b$ and the coordinates $Y^{\tau,(\ge b)}$, which vanish on $S^\tau_{\le b-1}$. The inequality is $(\mathrm T_b)(2)$. Statement 3 is the weight count of Subsection~\ref{ss:steps}, applied to all levels $0\le j<k$: each factor $v^q$ of a step lowers the ordinary weight by at least $q$. The fixed finite set is the set of exponents of $T$ in $\prod_\tau P^\tau$.
+\end{proof}
+
+Two remarks explain the design. Infinite compositions of steps are not used, and they are not defined when digits have both signs: the exponent $0=t^{-j}-t^{-j}$ has infinitely many representations. Sums of emitted digits that vanish, such as the emissions of $V(x_j)$ and of $1/V(x_j)$ by two conjugate blocks, cannot reach the exponent $\beta_*$: a term that reaches it has no digit to spare.

@@ -1,0 +1,117 @@
+\section{Derivatives of all orders}\label{sec:derivatives}
+
+This section proves Theorem~\ref{thm:derivatives}. The logarithmic derivatives of the products and their iterated derivatives $\delta^n$ satisfy linear Mahler equations, so Theorem~\ref{thm:main}(i)--(iv) applies to the products together with them. Two further steps are needed. The first determines which constant rows on these new linear functions are rational. It is a functional statement, and its proof separates the rows by the order of their poles in the coordinate $\log(z/z_0)$. The second passes from the constant terms of the logarithmic derivatives to the Laurent coefficients of the products by a triangular change of variables.
+
+\subsection{The derivative column}\label{sec:derivcolumn}
+
+\begin{lemma}\label{lem:derivcolumn}
+We have $\delta\sigma=d\,\sigma\delta$. For $n\ge0$ the function $D_{i,n}=\delta^n(\delta W_i/W_i)$ is the solution in $z\Qbar[[z]]$ of
+\[
+D_{i,n}=\delta^n\Bigl(\frac{\delta R_i}{R_i}\Bigr)+t_id^{n+1}\,\sigma D_{i,n},
+\]
+and $\delta^n(\delta R_i/R_i)$ is rational and vanishes at $0$. The weight $t_id^{n+1}$ determines the pair $(t_i,n)$. So the products $W_i$ and the column $(D,F)$, $D=(D_{i,n})_{i\le p,\,n\le N}$, form a system as in Setting~\ref{set:functions} with the constant matrix $A'=\operatorname{diag}(t_id^{n+1})\oplus A$.
+\end{lemma}
+
+\begin{proof}
+For a series $g$, $\delta(g(z^d))=z\cdot dz^{d-1}g'(z^d)=d\,(\delta g)(z^d)$. Taking the logarithmic derivative of $W_i=R_i(\sigma W_i)^{t_i}$ gives $\delta W_i/W_i=\delta R_i/R_i+t_id\,\sigma(\delta W_i/W_i)$, and applying $\delta^n$ with $\delta^n\sigma=d^n\sigma\delta^n$ gives the equation. Since $R_i(0)=1$, $\delta R_i/R_i=zR_i'/R_i$ is rational and vanishes at $0$, and $\delta$ preserves both properties. The same holds for $\delta W_i/W_i$, since $W_i$ is a unit at $0$. If $td^{n+1}=t'd^{n'+1}$ with $n<n'$, then $t=t'd^{n'-n}\ge d$, which is impossible.
+\end{proof}
+
+The weights $t_id^{n+1}$ are at least $d$, so they are distinct from the weights $t_i$ of the products. Theorem~\ref{thm:main} allows arbitrary weights in the linear column, so this causes no difficulty.
+
+\subsection{Rational rows of the derivative column}\label{sec:rationalrows}
+
+Let $E(D)$ be the space of constant rows $b=(b_{i,n})$ with $b\cdot D\in\Qbar(z)$, and write $\Qbar\Lambda_t$ for the $\Qbar$-span of $\Lambda_t$ in $\Qbar^{I_t}$.
+
+\begin{proposition}\label{prop:rationalrows}
+A constant row $b$ lies in $E(D)$ if and only if, for every $n\le N$ and every weight $t$, the subrow $(b_{i,n})_{i\in I_t}$ lies in $\Qbar\Lambda_t$. For $v\in\Lambda_t$ we have $v\cdot D_{\cdot,n}=\delta^n(\delta H_v/H_v)$. So
+\[
+E(D)=\bigoplus_{n\le N}\bigoplus_t\Qbar\Lambda_t,
+\]
+the copy at level $n$ acting on $(D_{i,n})_{i\in I_t}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Sufficiency.} For $v\in\Lambda_t$, $W^v=H_v$ by Corollary~\ref{cor:saturation}, so $\sum_{i\in I_t}v_i\,\delta W_i/W_i=\delta H_v/H_v$. Apply $\delta^n$ and take $\Qbar$-linear combinations.
+
+\emph{Necessity.} By Lemma~\ref{lem:linearrows}(a), applied to the diagonal matrix $\operatorname{diag}(t_id^{n+1})$, $E(D)$ is the direct sum of its intersections with the eigenspaces. So we may assume that $b$ is supported on the coordinates of one eigenvalue $c$. By Lemma~\ref{lem:derivcolumn} these are the $(i,n)$ with $t_i=t$ for one pair $(t,n)$, $c=td^{n+1}$. The argument below does not use that only one $n$ occurs. Let $G=b\cdot D\in\Qbar(z)$. Then $G(0)=0$ and
+\begin{equation}\label{eq:Grow}
+G=\sum_{(i,n):\,t_id^{n+1}=c}b_{i,n}\,\delta^n\Bigl(\frac{\delta R_i}{R_i}\Bigr)+c\,\sigma G.
+\end{equation}
+
+Let $z_0\in\Qbar^\times$ and let $u_{z_0}=\log(z/z_0)$, the branch vanishing at $z_0$. It is a local coordinate at $z_0$, and $\delta=d/du_{z_0}$. For $g$ meromorphic at $z_0^d$ we have $(\sigma g)(z)=g(z^d)$ and $u_{z_0^d}(z^d)=d\,u_{z_0}(z)$ near $z_0$. For $g$ meromorphic at $z_0$ let $q_{z_0,k}(g)$, $k\ge1$, be the coefficient of $u_{z_0}^{-k}$ in its Laurent expansion in $u_{z_0}$. Then
+\[
+q_{z_0,k}(\sigma g)=d^{-k}q_{z_0^d,k}(g).
+\]
+If $R\in\Qbar(z)^\times$ has order $\mu$ at $z_0$, then $R=u_{z_0}^\mu$ times a unit, so $\delta R/R=\mu/u_{z_0}+(\text{holomorphic})$ and
+\[
+\delta^n\Bigl(\frac{\delta R}{R}\Bigr)=(-1)^nn!\,\mu\,u_{z_0}^{-(n+1)}+(\text{holomorphic}).
+\]
+The principal part is one term, of order exactly $n+1$. Taking the coefficient of $u_{z_0}^{-k}$ in \eqref{eq:Grow} gives, for all $z_0\in\Qbar^\times$ and $k\ge1$,
+\[
+q_{z_0,k}(G)-c\,d^{-k}q_{z_0^d,k}(G)=(-1)^{k-1}(k-1)!\sum_{i:\,t_id^k=c}b_{i,k-1}\ord_{z_0}R_i.
+\]
+So the pole order $k$ isolates the level $n=k-1$. Fix $n$ with $c=td^{n+1}$, put $k=n+1$ and $x_{z_0}=(-1)^nq_{z_0,n+1}(G)/n!$. Then
+\begin{equation}\label{eq:residue-divisor}
+x_{z_0}-t\,x_{z_0^d}=\sum_{i\in I_t}b_{i,n}\ord_{z_0}R_i\qquad(z_0\in\Qbar^\times).
+\end{equation}
+The function $z_0\mapsto x_{z_0}$ has finite support $X_0$, contained in the poles of $G$. Consider the finite homogeneous linear system with integer coefficients, in unknowns $(\tilde x_{z_0})_{z_0\in X_0}$ and $(\tilde v_i)_{i\in I_t}$, consisting of the equations $\tilde x_{z_0}-t\tilde x_{z_0^d}=\sum_i\tilde v_i\ord_{z_0}R_i$, with $\tilde x=0$ outside $X_0$, for all $z_0$ in $X_0$, in its full first inverse image $\{z_0:z_0^d\in X_0\}$ and in the set $S$ of zeros and poles of the $R_i$, $i\in I_t$. At every other $z_0\in\Qbar^\times$ the equation reads $0=0$. The pair $(x,(b_{i,n})_i)$ is a solution over $\Qbar$. The system is defined over $\Q$, so its solutions over $\Qbar$ are $\Qbar$-linear combinations of integer solutions. For an integer solution $(\tilde x,\tilde v)$ put $H(z)=\prod_{z_0\in X_0}(1-z/z_0)^{\tilde x_{z_0}}$. Then $R^{\tilde v}$ and $H/(\sigma H)^t$ have the same divisor on $\Qbar^\times$ and the value $1$ at $0$, so they are equal and $\tilde v\in\Lambda_t$. Hence $(b_{i,n})_{i\in I_t}\in\Qbar\Lambda_t$.
+\end{proof}
+
+For the levels $k$ that do not occur on the right side, the same computation gives $q_{z_0,k}=c\,d^{-k}q_{z_0^d,k}$. A nonzero value at $z_0^d$ would then give nonzero values at all $d^j$-th roots of it, against the finiteness of the poles of $G$. So those coefficients vanish, and $G$ has poles of order exactly $n+1$ in $u_{z_0}$, as $\delta^n(\delta H_v/H_v)$ does. This is not needed for the proof.
+
+\subsection{Laurent coefficients and the proof of Theorem~\ref{thm:derivatives}}\label{sec:changevar}
+
+Let $\alpha\in\Qbar^\times$, $\varepsilon=z-\alpha$, and let $\stirling nj$ denote the Stirling numbers of the second kind, so that $\delta^n=\sum_{j=0}^n\stirling njz^j\frac{d^j}{dz^j}$. The braces notation avoids a clash with the variables $S_{i,n}$ below.
+
+\begin{lemma}\label{lem:changevar}
+Let $W$ be meromorphic at $\alpha$ with order $m$ and Laurent expansion $W=\varepsilon^m\sum_{k\ge0}w_k\varepsilon^k$, $w_0\ne0$, and put $s_n=\ct_\alpha\delta^n(\delta W/W)$. There are polynomials $\Psi_n\in\Q(\alpha)[X_1,\dots,X_{n+1}]$, depending only on $\alpha$ and $m$, with
+\[
+s_n=\Psi_n(w_1/w_0,\dots,w_{n+1}/w_0),\qquad\Psi_n=(n+1)!\,\alpha^{n+1}X_{n+1}+(\text{a polynomial in }X_1,\dots,X_n).
+\]
+Consequently, for each $i$ the $\Qbar$-algebra map
+\begin{gather*}
+\Psi_i\colon\Qbar[Y_i^{\pm1},S_{i,0},\dots,S_{i,N}]\to\Qbar[Y_{i,0}^{\pm1},Y_{i,1},\dots,Y_{i,N+1}],\\
+Y_i\mapsto Y_{i,0},\qquad S_{i,n}\mapsto\Psi_n(Y_{i,1}/Y_{i,0},\dots,Y_{i,n+1}/Y_{i,0}),
+\end{gather*}
+built with $m=m_i$, is an isomorphism. Evaluation at the Laurent coefficients $(w_{i,k})_{k\le N+1}$ composed with $\Psi_i$ is evaluation at $(w_{i,0},s_{i,0},\dots,s_{i,N})$. This holds at zeros and poles of $W_i$ and at singular factors $R_i(z^{d^j})$, and uses only $\alpha\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write $W=\varepsilon^mw_0U$ with $U=1+\sum_{k\ge1}\gamma_k\varepsilon^k$, $\gamma_k=w_k/w_0$. With $'=d/dz=d/d\varepsilon$ we have $W'/W=m/\varepsilon+U'/U$. Write $U'/U=\sum_{j\ge0}u_j\varepsilon^j$. From $U'=U\cdot(U'/U)$, $(j+1)\gamma_{j+1}=\sum_{a=0}^j\gamma_au_{j-a}$ with $\gamma_0=1$, so by induction $u_j=(j+1)\gamma_{j+1}+Q_j(\gamma_1,\dots,\gamma_j)$ with $Q_j\in\Z[\gamma_1,\dots,\gamma_j]$. Since $z=\alpha+\varepsilon$,
+\[
+\frac{\delta W}W=\frac{\alpha m}\varepsilon+\sum_{j\ge0}\ell_j\varepsilon^j,\qquad\ell_j=m\,\mathbf 1_{j=0}+\alpha u_j+u_{j-1},\quad u_{-1}=0.
+\]
+Apply $\delta^n=\sum_j\stirling njz^j\frac{d^j}{dz^j}$. The polar part contributes
+\[
+z^j\frac{d^j}{dz^j}\bigl(\alpha m\varepsilon^{-1}\bigr)=(\alpha+\varepsilon)^j\alpha m(-1)^jj!\,\varepsilon^{-j-1},
+\]
+whose exponents lie between $-j-1$ and $-1$. So it contributes no constant term. The holomorphic part contributes the constant term $\alpha^jj!\,\ell_j$. Hence
+\[
+s_n=\sum_{j=0}^n\stirling njj!\,\alpha^j\ell_j.
+\]
+The term $j=n$ is $n!\,\alpha^n(\alpha u_n+u_{n-1})=(n+1)!\,\alpha^{n+1}\gamma_{n+1}+(\text{terms in }\gamma_1,\dots,\gamma_n)$, and the terms $j<n$ involve only $\gamma_1,\dots,\gamma_n$. This gives $\Psi_n$. Since $\alpha\ne0$, the map $(\gamma_1,\dots,\gamma_{N+1})\mapsto(s_0,\dots,s_N)$ is a triangular polynomial automorphism of affine space over $\Qbar$, with nonzero diagonal coefficients $(n+1)!\,\alpha^{n+1}$. Its inverse is triangular too, so $\Psi_i$ is an isomorphism, with inverse $Y_{i,0}\mapsto Y_i$ and $Y_{i,k}\mapsto Y_i\cdot(\text{a polynomial in }S_{i,0},\dots,S_{i,k-1})$. The compatibility with evaluation holds by construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:derivatives}}]
+By Lemma~\ref{lem:derivcolumn}, the products $W_i$ and the column $(D,F)$ satisfy Setting~\ref{set:functions} with the constant matrix $A'$. The lattice is the same $\Lambda$, and the space of rational rows is $E(D,F)$. Their leading coefficients and constant terms at $\alpha$ are $w_{i,0}$, $s_{i,n}=\ct_\alpha D_{i,n}$ and $u$. Theorem~\ref{thm:main}(ii) gives the first assertion of (i). Let $\Psi=\bigotimes_i\Psi_i\otimes\mathrm{id}_T$. By Lemma~\ref{lem:changevar}, $\Psi$ is an isomorphism, and evaluation at $(w_{i,k},u)$ composed with $\Psi$ is evaluation at $(w_{\cdot,0},s,u)$. So the ideal of the Laurent coefficients is the image under $\Psi$ of the ideal of $(w_{\cdot,0},s,u)$.
+
+\emph{The space $E(D,F)$.} It contains $E(D)\oplus E$, and $E(D)=(\Qbar\otimes\Lambda)^{N+1}$ by Proposition~\ref{prop:rationalrows}. By Lemma~\ref{lem:linearrows}(a), $E(D,F)A'\subseteq E(D,F)$, so $E(D,F)$ is the direct sum of its intersections with the generalized eigenspaces of $A'$ on rows. The eigenvalues of $A'$ on the $D$-rows are the $t_id^{n+1}$, and on the $F$-rows those of $A$. If no eigenvalue of $A$ equals some $t_id^{n+1}$ with $n\le N$, every generalized eigenspace lies in the $D$-rows or in the $F$-rows, and $E(D,F)=E(D)\oplus E$. In general Proposition~\ref{prop:finite}(a), applied to $(D,F)$, computes $E(D,F)$. Mixing does occur. For example, if $H\in\Qbar(z)$ with $H(0)=0$ and $F=f+t_1d\,\sigma F$ with $f=\delta R_1/R_1+H-t_1d\,\sigma H$, then $F=D_{1,0}+H$, and the row with $-1$ at $D_{1,0}$ and $1$ at $F$ lies in $E(D,F)$. If $W_1$ is transcendental, $D_{1,0}$ is not rational by Proposition~\ref{prop:rationalrows} and Corollary~\ref{cor:saturation}, and this row does not lie in $E(D)\oplus E$.
+
+(ii) Let $F$ be absent. By (i) and Proposition~\ref{prop:rationalrows}, the ideal of $(w_{\cdot,0},s)$ is generated, for $v$ in an integer basis of $\Lambda$ and $n\le N$, by $Y^v-\lc_\alpha H_v$ and $v\cdot S_{\cdot,n}-\ct_\alpha\delta^n(\delta H_v/H_v)$. A basis suffices because $H_{v+v'}=H_vH_{v'}$. Fix such a $v$, put $m_v=v\cdot m=\ord_\alpha H_v$, and let $\Psi_v$ be the isomorphism of Lemma~\ref{lem:changevar} for the order $m_v$, in variables $X_0^{\pm1},X_1,\dots,X_{N+1}$. Let
+\[
+\mathcal P_v=\prod_i\Bigl(\sum_{k\le N+1}Y_{i,k}\varepsilon^k\Bigr)^{v_i}=\sum_{k\ge0}\mathcal P_{v,k}\varepsilon^k\in\Qbar[Y_{i,0}^{\pm1},Y_{i,k}][[\varepsilon]],
+\]
+so that $\mathcal P_{v,0}=\prod_iY_{i,0}^{v_i}$. The logarithmic derivative of a product of formal Laurent series in $\varepsilon$ is the sum of the logarithmic derivatives, and the formulas of Lemma~\ref{lem:changevar} are affine in the pair (order, $U'/U$), with linear part independent of the order. Hence, applying them to the jet $\varepsilon^{m_v}\mathcal P_v$,
+\[
+\Psi\bigl(v\cdot S_{\cdot,n}\bigr)=\Psi_v(S_n)\big|_{X_k=\mathcal P_{v,k}},\qquad\Psi(Y^v)=\mathcal P_{v,0}.
+\]
+Applied to the true jet of $H_v$ at $\alpha$, with Laurent coefficients $h_{v,0},\dots,h_{v,N+1}$, the same formulas give $\lc_\alpha H_v$ and $\ct_\alpha\delta^n(\delta H_v/H_v)$. Since $\Psi_v$ is an isomorphism, it carries the ideal of the point $(\lc_\alpha H_v,\ct_\alpha\delta^n(\delta H_v/H_v))_{n\le N}$ onto the ideal of the point $(h_{v,k})_{k\le N+1}$. Substituting $X_k=\mathcal P_{v,k}$, the elements $\Psi(Y^v-\lc_\alpha H_v)$ and $\Psi(v\cdot S_{\cdot,n}-\ct_\alpha\delta^n(\delta H_v/H_v))$, $n\le N$, generate the same ideal as the elements $\mathcal P_{v,k}-h_{v,k}$, $0\le k\le N+1$. These are the coefficients of $\varepsilon^0,\dots,\varepsilon^{N+1}$ in $\mathcal P_v-\varepsilon^{-m_v}H_v(\alpha+\varepsilon)$. Under the spectral condition, $E(D,F)=E(D)\oplus E$, and the ideal with $F$ is obtained by adding the generators $c\cdot T-\ct_\alpha G_c$ for $c$ in a basis of $E$. Otherwise the mixed rows of $E(D,F)$ give further generators $\Psi(b\cdot S+c\cdot T-\ct_\alpha G_{b,c})$, which are among the generators of (i).
+
+(iii) Theorem~\ref{thm:main}(iv) for $p$ products and $(N+1)p+l$ linear functions gives $(N+2)p+l-\rank\Lambda-\dim E(D,F)$ for the numbers $w_{\cdot,0},s,u$, and $\Psi$ preserves the generated field. With $F$ absent, $\dim E(D)=(N+1)\rank\Lambda$. The functional statement is Theorem~\ref{thm:main}(iv) over $\C(z)$.
+
+(iv) If $W_1,\dots,W_p$ are algebraically independent over $\C(z)$, then $\Lambda=0$ by Theorem~\ref{thm:main}(iv), so $E(D)=0$ and the ideal in (ii) is zero for every $N$. Every finite set of Laurent coefficients is contained in the set for some $N$. At a point where all $W_i$ are regular and nonzero, $w_{i,k}=W_i^{(k)}(\alpha)/k!$.
+\end{proof}
+
+\begin{remark}\label{rem:literal}
+At a zero or a pole of $W_i$ one may also ask for the leading coefficients $\lc_\alpha W_i^{(n)}$ of the derivatives themselves. Assume that $W_i^{(n)}$ is not identically zero. This can fail: for the rational product $H=1-2z$, at $\alpha=1/2$ and $n=2$, the second derivative vanishes identically. Since $W_i^{(n)}=\sum_k(m_i+k)^{\underline n}w_{i,k}\varepsilon^{m_i+k-n}$ with the falling factorial $x^{\underline n}=x(x-1)\cdots(x-n+1)$, we get $\lc_\alpha W_i^{(n)}=(m_i+k_0)^{\underline n}w_{i,k_0}$, where $k_0$ is the least $k$ with $(m_i+k)^{\underline n}w_{i,k}\ne0$. If $m_i<0$ or $m_i\ge n$, then $k_0=0$. If $0\le m_i<n$, then $k_0$ is the least $k\ge n-m_i$ with $w_{i,k}\ne0$. Whether $w_{i,k}=0$ is decided by the ideal of Theorem~\ref{thm:derivatives} once $N+1\ge k_0$, since $w_{i,k}=0$ exactly when $Y_{i,k}$ lies in it. So every literal leading coefficient is an explicit nonzero rational multiple of one Laurent coefficient, and its relations follow from Theorem~\ref{thm:derivatives} by substitution. For $m_i<0$ all of them are rational multiples of $w_{i,0}$. For the same reason the independence of ordinary derivatives in Theorem~\ref{thm:derivatives}(iv) is stated at regular units only. Multiplying a nonrational product by $(1-2z)^2$ gives another nonrational weighted product whose first derivative vanishes at $1/2$.
+\end{remark}

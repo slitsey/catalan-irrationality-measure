@@ -1,0 +1,78 @@
+\section{Powers of one point and cyclotomic products}\label{sec:applications}
+
+This section proves Corollaries~\ref{cor:powers} and~\ref{cor:cyclo}. In both, the rational identities of Definition~\ref{def:lattice} are excluded by following zeros and poles along chains of $d$-th roots, as in Proposition~\ref{prop:finite}. The section ends with remarks on the two signs, on linear functions as parameter derivatives, and on the choice of leading coefficients and constant terms.
+
+\subsection{Chains of roots and the proofs of the corollaries}\label{sec:chains}
+
+\begin{lemma}\label{lem:chains}
+\begin{enumerate}
+\item[(a)] Let $\zeta\in\Qbar^\times$. There are pairwise distinct $\zeta_0=\zeta,\zeta_1,\zeta_2,\dots$ with $\zeta_{j+1}^d=\zeta_j$ such that every $\zeta_j$ has infinite order if $\zeta$ has, and $\zeta_j$ has order $d^jM$ if $\zeta$ has finite order $M$.
+\item[(b)] Let $R\in\Qbar(z)$ with $R(0)=1$, whose finite nonzero zeros and poles are roots of unity of orders not divisible by $d$, and let $s\ge1$. If $R=H/(\sigma H)^s$ with $H\in\Qbar(z)$ and $H(0)=1$, then $H=R=1$.
+\item[(c)] Let $f_0\in\Qbar(z)$, whose finite nonzero poles are roots of unity of orders not divisible by $d$, and $c\in\Qbar^\times$. If $f_0=G-c\,\sigma G$ with $G\in\Qbar(z)$ and $G(0)=0$, then $G$ is a polynomial.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\zeta$ has infinite order, every $d$-th root of an element of infinite order has infinite order. Choose any chain. A repetition $\zeta_j=\zeta_{j'}$ with $j<j'$ would give $\zeta_{j'}^{d^{j'-j}-1}=1$. Let $\zeta=e^{2\pi ia/M}$ with $\gcd(a,M)=1$. By the Chinese remainder theorem there is $b\equiv a\pmod M$ with $b\equiv1\pmod p$ for every prime $p$ dividing $d$ but not $M$. Then $\gcd(b,dM)=1$, so $\zeta_1=e^{2\pi ib/(dM)}$ has order $dM$ and $\zeta_1^d=\zeta$. Iterating gives orders $d^jM$, which are distinct.
+
+(b) Suppose $H$ has a zero or pole at $\zeta\in\Qbar^\times$, and take the chain of (a). For $j\ge1$ the point $\zeta_j$ is not a zero or pole of $R$: it is not a root of unity, or its order is divisible by $d$. Since $z\mapsto z^d$ is unramified at $\zeta_j$, $\ord_{\zeta_j}R=\ord_{\zeta_j}H-s\ord_{\zeta_{j-1}}H$, so $\ord_{\zeta_j}H=s^j\ord_\zeta H\ne0$ for all $j$. This gives infinitely many zeros or poles. So $H$ has none in $\C^\times$, and none at $0$. Hence $H=1$ and $R=1$.
+
+(c) Suppose $G$ has a pole at $\zeta\in\Qbar^\times$, and take the chain of (a). For $j\ge1$, $f_0$ is regular at $\zeta_j$, and $\sigma G$ has a pole at $\zeta_j$ if and only if $G$ has a pole at $\zeta_{j-1}$. From $G=f_0+c\,\sigma G$ we get poles at all $\zeta_j$, which is impossible. So $G$ has no pole in $\C^\times$, nor at $0$, and it is a polynomial.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:powers}}]
+Fix the sign $\eta$. Recall $f_\eta(z)=-\eta z/(1-\eta z)$ and $\delta(1-\eta z)/(1-\eta z)=f_\eta$, so $L_{s,\eta}=\delta U_{s,\eta}/U_{s,\eta}$ satisfies $L_{s,\eta}=f_\eta+ds\,\sigma L_{s,\eta}$ by Lemma~\ref{lem:derivcolumn}.
+
+(i) It suffices to treat a finite set of pairs $(s,m)$ with $d\nmid m$. As functions of $z$,
+\begin{gather*}
+U_{s,\eta}(z^m)=(1-\eta z^m)\,\sigma\bigl(U_{s,\eta}(z^m)\bigr)^s,\\
+P_{s,\eta}(z^m)=f_\eta(z^m)+s\,\sigma P_{s,\eta}(z^m),\qquad L_{s,\eta}(z^m)=f_\eta(z^m)+ds\,\sigma L_{s,\eta}(z^m).
+\end{gather*}
+So the products $U_{s,\eta}(z^m)$, of weight $s$ and multiplier $1-\eta z^m$, and the column of the $P_{s,\eta}(z^m)$ and $L_{s,\eta}(z^m)$, with the diagonal matrix of entries $s$ and $ds$, form a system as in Setting~\ref{set:functions}. At $\alpha$ all these functions are regular and the products are nonzero, so the numbers of (i) are their values. By Theorem~\ref{thm:main}(iv) it suffices to show $\Lambda=0$ and $E=0$.
+
+The finite nonzero zeros of $1-\eta z^m$, which are the poles of $f_\eta(z^m)$, are roots of unity of orders dividing $m$ if $\eta=1$ and dividing $2m$ if $\eta=-1$. None of these orders is divisible by $d$, since $d\nmid m$ and $d$ is odd when $\eta=-1$. For each $m$ let $\omega_m$ be a primitive $m$-th root of unity if $\eta=1$, and a primitive $2m$-th root of unity if $\eta=-1$. Then $\omega_m$ is a simple zero of $1-\eta z^m$ and is not a zero of $1-\eta z^{m'}$ for $m'<m$. Indeed $\omega_m^{m'}=\eta$ would give $m\mid m'$.
+
+Let $v\in\Lambda_s$, so that $R=\prod_m(1-\eta z^m)^{v_m}=H/(\sigma H)^s$ with $H$ rational and $H(0)=1$. By Lemma~\ref{lem:chains}(b), $R=1$. If $v\ne0$, let $m$ be largest with $v_m\ne0$. Then $\ord_{\omega_m}R=v_m\ne0$, a contradiction. So $\Lambda=0$. The eigenvalues $s$ and $ds'$ of the matrix are pairwise distinct for distinct pairs, since $s<d\le ds'$. By Lemma~\ref{lem:linearrows}(a),(b) a rational row may be taken supported on one eigenvalue $c$, on the coordinates with forcings $f_\eta(z^m)$, $m$ in our set, and then $\sum_mb_mf_\eta(z^m)=G-c\,\sigma G$ with $G$ rational and $G(0)=0$. By Lemma~\ref{lem:chains}(c), $G$ is a polynomial, so $\sum_mb_mf_\eta(z^m)$ is a polynomial. If $b\ne0$, the largest $m$ with $b_m\ne0$ gives a pole at $\omega_m$. So $E=0$.
+
+(ii) The three identities hold at $\alpha^m$ for every $m\ge1$. Conversely, let $Q$ be a polynomial vanishing at the values. It involves finitely many variables. Write each index as $m=d^jm_0$ with $d\nmid m_0$, and group the variables by their type $Y$, $T$ or $S$, by $s$ and by $m_0$. In each group let $J$ be the largest level $j$ that occurs. Modulo the generators, each variable of the group is congruent to a polynomial in the terminal variable of level $J$ with algebraic coefficients:
+\[
+Y_{s,d^jm_0}\equiv\prod_{j\le i<J}(1-\eta\alpha^{d^im_0})^{s^{i-j}}\,Y_{s,d^Jm_0}^{s^{J-j}},
+\]
+and $T_{s,d^jm_0}$, $S_{s,d^jm_0}$ are congruent to an algebraic constant plus $s^{J-j}T_{s,d^Jm_0}$, respectively $(ds)^{J-j}S_{s,d^Jm_0}$. This uses only the recurrences, inserting intermediate levels where needed, and no division. So $Q$ is congruent to a polynomial $\widetilde Q$ in the terminal variables, one for each group, and $\widetilde Q$ vanishes at their values. These values generate a field that contains the values at the levels $j=0$ of the same groups, by forward substitution. By (i) those are algebraically independent, and there are as many of them as terminal values. So the terminal values are algebraically independent, $\widetilde Q=0$, and $Q$ lies in the ideal generated by the recurrences.
+
+(iii) For $d=7$, $\eta=1$, $\alpha=1/2$ and $m=1$, part (i) gives the six numbers $U_s(1/2)$. The argument of (ii), restricted to the variables of type $Y$, gives the ideal of the numbers $U_s(2^{-m})$. For $\eta=-1$ and $s=4$ we have $U_{4,-1}=W$, $P_{4,-1}=P$ since $f_{-1}(z)=z/(1+z)$, and $L_{4,-1}(\alpha)=\alpha W'(\alpha)/W(\alpha)$. Part (i) gives the last assertion.
+
+(iv) Take a finite set of pairs $(s,m)$ with $d\nmid m$, and apply Theorem~\ref{thm:derivatives} to the products $U_{s,\eta}(z^m)$ with the column of the $P_{s,\eta}(z^m)$. By the proof of (i), $\Lambda=0$ and this column has no rational row. The eigenvalues $s$ of the column differ from all $s'd^{n+1}\ge d$, so the spectral condition of Theorem~\ref{thm:derivatives}(i) holds and $E(D,F)=E(D)\oplus E=0$. So all derivatives in $z$ of the functions $U_{s,\eta}(z^m)$ at $\alpha$, together with the $P_{s,\eta}(\alpha^m)$, are algebraically independent. By the chain rule the $k$-th derivative of $U_{s,\eta}(z^m)$ at $\alpha$ is $(m\alpha^{m-1})^kU_{s,\eta}^{(k)}(\alpha^m)$ plus a combination of the $U_{s,\eta}^{(j)}(\alpha^m)$, $j<k$, with coefficients in $\Q(\alpha)$. This triangular change has nonzero diagonal since $\alpha\ne0$, so the two families generate the same field and have the same number of elements in each degree.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:cyclo}}]
+It suffices to treat a finite collection. For a triple $(s,m,\ell)$ the function $V(z)=\prod_{j\ge0}\Phi_\ell(z^{md^j})^{s^j}$ satisfies $V=\Phi_\ell(z^m)\,(\sigma V)^s$ with $\Phi_\ell(0)=1$. It is a product of weight $s$ with multiplier $\Phi_\ell(z^m)$, regular and nonzero at $\alpha$, since the zeros of $\Phi_\ell$ lie on the unit circle. By Theorem~\ref{thm:main}(iv) it suffices to show that each lattice $\Lambda_s$ is zero. The zeros of $\Phi_\ell(z^m)$ are roots of unity of orders dividing $m\ell$, hence not divisible by $d$. A primitive $(m\ell)$-th root of unity $\omega$ is a simple zero of $\Phi_\ell(z^m)$: $\omega^m$ is a primitive $\ell$-th root of unity, and the derivative $mz^{m-1}\Phi_\ell'(z^m)$ does not vanish at $\omega$. It is not a zero of $\Phi_{\ell'}(z^{m'})$ when $m'\ell'<m\ell$. Let $v\in\Lambda_s$. By Lemma~\ref{lem:chains}(b) the multiplier $\prod\Phi_\ell(z^m)^{v_{m,\ell}}$ equals $1$. If $v\ne0$, the triple with $v_{m,\ell}\ne0$ and largest product $m\ell$, which is unique in its block by hypothesis, gives a zero or pole at $\omega$. So $\Lambda_s=0$.
+\end{proof}
+
+Both restrictions in Corollary~\ref{cor:cyclo} are needed. Write $V_{m,\ell}$ for the function above with a fixed $s$. A repeated product is excluded by $\Phi_1(z)\Phi_2(z)=\Phi_1(z^2)$, which gives $V_{1,1}V_{1,2}=V_{2,1}$ for $d>2$. A product divisible by $d$ is excluded by $\prod_{\ell\mid d}\Phi_\ell(z)=1-z^d$, which gives $\prod_{\ell\mid d}V_{1,\ell}=V_{d,1}$ and hence $V_{1,1}=(1-z)\bigl(\prod_{\ell\mid d}V_{1,\ell}\bigr)^s$.
+
+\subsection{Remarks}\label{sec:app-remarks}
+
+\begin{remark}\label{rem:bothsigns}
+For every $d\ge2$ both signs can be treated together at all powers, by substitution. From $1+z=(1-z^2)/(1-z)$,
+\[
+U_{s,-1}(z)=\frac{U_{s,1}(z^2)}{U_{s,1}(z)}.
+\]
+A direct computation gives $2f_1(z^2)-f_1(z)=z/(1+z)=f_{-1}(z)$. If $C$ is $P_{s,1}$ or $L_{s,1}$, of weight $c$, then $2C(z^2)-C(z)$ satisfies the equation of the same weight with forcing $f_{-1}$, so by uniqueness
+\[
+P_{s,-1}(z)=2P_{s,1}(z^2)-P_{s,1}(z),\qquad L_{s,-1}(z)=2L_{s,1}(z^2)-L_{s,1}(z).
+\]
+At $z=\alpha^m$ these express the values for $\eta=-1$ through the values for $\eta=1$ at $\alpha^m$ and $\alpha^{2m}$. Eliminating the variables of the second sign by these substitutions shows that the ideal of all values for both signs and all $m\ge1$, in the Laurent ring in the product variables, is generated by the generators of Corollary~\ref{cor:powers}(ii) for $\eta=1$, localized at the product variables, and the substitutions $Y^-_{s,m}Y_{s,m}-Y_{s,2m}$, $T^-_{s,m}-2T_{s,2m}+T_{s,m}$, $S^-_{s,m}-2S_{s,2m}+S_{s,m}$. The ideal in the polynomial ring is its contraction. Part (i) of Corollary~\ref{cor:powers} fails if both signs are allowed: $U_{s,1}(z)U_{s,-1}(z)=U_{s,1}(z^2)$ gives a relation at $\alpha^m$ and $\alpha^{2m}$ for odd $d$, and $U_{1,-1}(z)=\prod_j(1+z^{2^j})=1/(1-z)$ at $d=2$.
+\end{remark}
+
+\begin{remark}\label{rem:parameter}
+The linear functions of Setting~\ref{set:functions} with weights below $d$ arise as derivatives of products with respect to a parameter. Let $R_i(z,\epsilon)$ be rational, regular near $(0,0)$, with algebraic coefficients, $R_i(0,\epsilon)=1$ and $R_i(z,0)=R_i(z)$. The product $W_i(z,\epsilon)=\prod_jR_i(z^{d^j},\epsilon)^{t_i^j}$ converges coefficientwise in $\Qbar[[\epsilon]][[z]]$ and satisfies $W_i(z,\epsilon)=R_i(z,\epsilon)W_i(z^d,\epsilon)^{t_i}$. Differentiating the logarithm at $\epsilon=0$ gives
+\[
+P_i=\frac{\partial_\epsilon W_i(z,0)}{W_i(z)}=\frac{\partial_\epsilon R_i(z,0)}{R_i(z)}+t_i\,\sigma P_i,\qquad P_i(0)=0.
+\]
+Every rational forcing $f_i$ with $f_i(0)=0$ arises in this way, from $R_i(z,\epsilon)=R_i(z)(1+\epsilon f_i(z))$. A nonzero forcing need not give an independent function: for $R_i(z,\epsilon)=R_i(z)(1+\epsilon H)/(1+\epsilon\,\sigma H)^{t_i}$ with $H$ rational and $H(0)=0$, the forcing is $H-t_i\sigma H$, and $P_i=H$ is rational. Equation \eqref{eq:defE} detects this.
+\end{remark}
+
+\begin{remark}\label{rem:whylc}
+Theorem~\ref{thm:main} uses leading coefficients for the products and constant terms for the linear functions, and both choices are forced. Let $W_1$ be a product that is regular and nonzero at $\alpha$, and let $W_2=(1-z/\alpha)W_1$. Then $W_2$ is a product of the same weight with multiplier $R_1H/(\sigma H)^t$, $H=1-z/\alpha$. The value $W_2(\alpha)=0$ carries no information, while Theorem~\ref{thm:main} gives the relation $\lc_\alpha W_2=-\alpha^{-1}\lc_\alpha W_1$. In the same way $W_2=\sigma W_1$ is a product of weight $t$ with multiplier $\sigma R_1$, and the lattice contains $(1,-t)$, since $W_1/(\sigma W_1)^t=R_1$. On the linear side, let $F_1$ be regular at $\alpha$, of weight $c$, and $F_2=F_1+z/(z-\alpha)$. This is the normalized solution for the forcing $f_1+H-c\,\sigma H$ with $H=z/(z-\alpha)$. Since $z/(z-\alpha)=1+\alpha/(z-\alpha)$, the leading coefficient of $F_2$ at $\alpha$ is the algebraic number $\alpha$, while $\ct_\alpha F_2=F_1(\alpha)+1$ keeps the information. At a zero of order $n$ of a product, $W_i=(z-\alpha)^nw_i(1+\gamma(z-\alpha)+\cdots)$, the constant term of $\delta W_i/W_i$ is $n+\alpha\gamma$.
+\end{remark}
