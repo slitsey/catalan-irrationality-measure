@@ -320,13 +320,18 @@ in the unit disk for which no finite list of diagonal subsequences converges at 
 open-disk form of Baker's patchwork conjecture (Lubinsky's Conjecture 3.9). It disproves Conjecture 6.12 of Aptekarev,
 Buslaev, Martínez-Finkelshtein and Suetin, which goes back to Stahl, by a power series holomorphic past the closed disk
 whose diagonal Padé approximants keep at least `n/8192` poles in a fixed compact set, and it proves Lubinsky's Conjecture
-3.10: every germ has a diagonal subsequence converging in planar measure on a fixed disk about the origin. Whether some
+3.10: every germ has a diagonal subsequence converging in planar measure on a disk about the origin whose radius depends
+on the function. For every function meromorphic in the disk and every `r < r_* = ((√17 − 1)/8)^(1/2) ≈ 0.6248`, the best
+chordal error among the approximants of indices `m, …, L` is at most `e^(−c_r L)` uniformly on `|z| ≤ r`, so every point of
+the disk of radius `r_*` has its own geometrically convergent subsequence, and on the disk of radius `1/8` one pair of
+consecutive approximants serves all points at once. An appendix shows that the Hankel determinant inequalities behind
+these results are not stable under multiplication by analytic functions. Whether some
 subsequence converges in capacity is equivalent to an asymptotic condition on finite Taylor jets that no bounded jet
 decides, and for computable coefficients it is a `Π⁰₂`-complete question. For the Rogers–Ramanujan continued fraction at an
 irrational angle `θ`, no diagonal subsequence converges uniformly on compact subsets of the disk, and the centered disks
-that admit such a subsequence are those of radius at most an explicit `s_*(θ) < 1`. The results of version 1 on
-geometrically receding poles, Padé heights and slowly receding grids are now papers 22, 23 and 21. Two certified
-inequalities are reproduced by the scripts in [`paper-pade/anc/`](paper-pade/anc/).
+that admit such a subsequence are those of radius at most an explicit `s_*(θ) < 1`. Papers 21, 22 and 23 treat slowly
+receding grids, geometrically receding poles and Padé heights. The certified inequalities are reproduced by the scripts in
+[`paper-pade/anc/`](paper-pade/anc/).
 
 ### 17. How many renormalization levels determine the Feigenbaum fixed point
 

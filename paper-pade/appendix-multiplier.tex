@@ -1,0 +1,199 @@
+\appendix
+
+\section{Hankel determinants under analytic multiplication}\label{se:appmult}
+
+This appendix proves the proposition quoted in Remark~\ref{k:re-multiplier}.
+For a sequence with $|s_j|\le Mr^j$, $0<r<1$, let $\Lambda(X^j)=s_j$, extended by Taylor series to functions analytic on a disk of radius greater than $r$.
+For such a function $w$ put
+\[
+\Delta_m[w]=\det\bigl(\Lambda(wX^{a+b})\bigr)_{0\le a,b<m},\qquad\Delta_0[w]=1,
+\]
+as in Subsection~\ref{su:padeprelim}.
+We write $\|w\|_R=\max_{|z|\le R}|w(z)|$, and use Euclidean operator norms and singular values of matrices.
+
+\begin{proposition}\label{pr:mult}
+There are $0<r<1<R$ and one complex sequence $(s_j)$ with $s_0=1$, $|s_j|\le r^j$ and $\Delta_m[1]\ne0$ for every $m$, with the following property.
+For every $\epsilon>0$ there is a function $W$ analytic on a neighborhood of $|z|\le R$ with $\|W-1\|_R<\min(\epsilon,1/2)$ such that, with $h=10^6$,
+\begin{align*}
+-100h\le\liminf_{m\to\infty}\frac{\log|\Delta_m[1]|}{m^2}\le\limsup_{m\to\infty}\frac{\log|\Delta_m[1]|}{m^2}&\le-0.74h,\\
+\liminf_{m\to\infty}\frac{\log|\Delta_m[W]|}{m^2}&\ge-0.60h .
+\end{align*}
+\end{proposition}
+
+The functional reads very sparse Taylor coefficients at four centers close to the unit circle.
+Without a multiplier, a coefficient of order $N-1$ at a center contributes a matrix of rank at most $N$ and size about $e^{-hN}$, so the leading determinants are small.
+At a given size $m$, a bounded analytic multiplier can make the functional read coefficients of order close to $m/2$ at two centers.
+These give two complementary blocks and a much larger determinant.
+A random choice then makes one multiplier work at all large sizes.
+
+\medskip
+\emph{The functional.}
+Put
+\[
+b=e^{-h},\qquad d=b^{1023/1024},\qquad A=1-3d,\qquad R_0=1+d,\qquad R=1+d/2,\qquad r=1-d .
+\]
+For $\ell\ge0$ let $N_\ell=8^\ell$ and $a_\ell=A\,\mathrm i^\ell$, and let $\mathcal A=\{A,\mathrm iA,-A,-\mathrm iA\}$ be the set of centers.
+For complex numbers $\xi_j$ with $|\xi_j|\le1$, fixed below, define
+\begin{equation}\label{a:eq-defS}
+\Lambda(g)=\sum_{\ell\ge0}b^{N_\ell-1}\,[x^{N_\ell-1}]\,g(a_\ell+x)+\sum_{j\ge1}\xi_jb^{100j}\,[z^j]\,g(z),
+\end{equation}
+where $[x^k]$ denotes a Taylor coefficient.
+For $g=1$ only $\ell=0$ contributes, so $s_0=1$.
+For $k\ge1$ the first sum contributes $\sum_\ell b^{N_\ell-1}\binom k{N_\ell-1}a_\ell^{k-N_\ell+1}$ to $s_k$, of modulus at most $\sum_t\binom ktb^tA^{k-t}=(A+b)^k$, since the orders $N_\ell-1$ are distinct.
+As $b\le d$,
+\[
+r^k-(A+b)^k\ge(r-A-b)r^{k-1}\ge dr^{k-1}\ge b^{100k},
+\]
+so $|s_k|\le(A+b)^k+b^{100k}\le r^k$.
+The same absolute bounds show that~\eqref{a:eq-defS} may be applied term by term to every function analytic on a disk of radius greater than $r$, and that the extension of $\Lambda$ agrees with~\eqref{a:eq-defS}.
+
+\medskip
+\emph{The unweighted determinants.}
+For $|a|\le1$ let $V_a$ be the $m\times m$ matrix that takes the coefficients of a polynomial $p$ of degree less than $m$ to those of $p(a+x)$.
+Its entries are $\binom kja^{k-j}$, of modulus at most $2^m$.
+The term of~\eqref{a:eq-defS} with $N=N_\ell$ contributes $b^{N-1}V_{a_\ell}^{\mathsf T}J_NV_{a_\ell}$ to the matrix of $\Delta_m[1]$, where $(J_N)_{ij}=1$ if $i+j=N-1$ and $0$ otherwise, $0\le i,j<m$.
+This matrix has rank at most $N$, and $\|V_{a_\ell}^{\mathsf T}J_NV_{a_\ell}\|\le m^24^m$.
+In the second sum the terms with $j\le k$ together have rank at most $k+1$, since only their first $k+1$ rows can be nonzero.
+
+Let $\lambda_1\le\lambda_2\le\cdots$ list, in nondecreasing order, the elements of the multiset in which $8^\ell$ occurs $8^\ell$ times for each $\ell\ge0$, together with the numbers $0,100,200,\dots$.
+For $1\le j\le m$ keep the terms with $N_\ell<\lambda_j$ in the first sum and those with $100k<\lambda_j$ in the second.
+By the rank bounds their sum has rank at most the number of list elements smaller than $\lambda_j$, which is less than $j$.
+The element $0$ of the list pays for the first row of the second sum.
+By geometric summation the remaining terms have norm at most $2(m^24^m+1)b^{\lambda_j-1}\le e^{4m}b^{\lambda_j-1}$.
+So the $j$-th largest singular value of the matrix of $\Delta_m[1]$ is at most $e^{4m}b^{\lambda_j-1}$.
+
+For $t\ge0$ let $X$ be the largest power of $8$ not exceeding $t$, or $X=0$ if $t<1$.
+Keeping only the largest square in the first group and comparing the second with an integral,
+\[
+\sum_j(t-\lambda_j)_+\le\tfrac87tX-X^2+t+\tfrac{t^2}{200}\le t+\Bigl(\tfrac{16}{49}+\tfrac1{200}\Bigr)t^2\le t+\tfrac{t^2}3 .
+\]
+Hence $\sum_{j=1}^m\lambda_j\ge(m-1)t-t^2/3$, and $t=3(m-1)/2$ gives $\sum_{j\le m}\lambda_j\ge3(m-1)^2/4$.
+Multiplying the bounds for the singular values,
+\begin{equation}\label{a:eq-rank}
+\log|\Delta_m[1]|\le4m^2+hm-\tfrac34h(m-1)^2 .
+\end{equation}
+This gives the upper bound $4-3h/4<-0.74h$ for the upper limit.
+
+\medskip
+\emph{Nonzero determinants.}
+We use twice the following fact.
+Let $p$ be a polynomial of degree $m\ge2$ with leading coefficient $c\ne0$, and let $\xi$ be a uniform random point of the unit disk.
+Then
+\begin{equation}\label{a:eq-random}
+\Pr\bigl\{|p(\xi)|<|c|m^{-2m}\bigr\}\le m^{-3}.
+\end{equation}
+Indeed, outside the disks of radius $m^{-2}$ about the $m$ roots of $p$ each factor of $p/c$ has modulus at least $m^{-2}$, and these disks have total normalized area at most $m^{-3}$.
+The bound holds conditionally when the coefficients of $p$ depend only on random data independent of $\xi$.
+
+Take the $\xi_j$ in~\eqref{a:eq-defS} independent and uniform in the unit disk.
+Let $m\ge2$ and condition on all $\xi_j$ except $\xi_{m-1}$.
+The variable $\xi_{m-1}$ enters only the $m$ entries with $a+b=m-1$, so $\Delta_m[1]$ is a polynomial of degree $m$ in it.
+Its leading coefficient comes from the anti-diagonal permutation alone and has modulus $b^{100m(m-1)}$.
+Since $\sum_{m\ge2}m^{-3}\le1/8+\int_2^\infty t^{-3}\,dt=1/4$, \eqref{a:eq-random} and the union bound give, with probability at least $3/4$,
+\[
+|\Delta_m[1]|\ge b^{100m(m-1)}m^{-2m}\qquad\text{for every }m\ge2 .
+\]
+As $\Delta_1[1]=s_0=1$, we fix once and for all a choice of the $\xi_j$ with this property.
+This gives $\Delta_m[1]\ne0$ for every $m$ and the lower bound $-100h$.
+
+\medskip
+\emph{A multiplier for one size.}
+Fix $m\ge2$, put $n_1=\lfloor m/2\rfloor$, $n_2=\lceil m/2\rceil=n$ and $D=4096n$.
+Let $N_1'$ be the least power of $8$ with $N_1'\ge2n$, let $N_2'=8N_1'$, and let $u_1,u_2$ be the corresponding centers.
+They are adjacent points of $\mathcal A$, so $|u_1-u_2|=\sqrt2A>1$, and $2n\le N_1'<16n$, $N_2'<128n$.
+At a given center the values of $N_\ell$ grow by the factor $8^4=4096$.
+So for $i=1,2$ the earlier values of $N_\ell$ at $u_i$ are at most $N_i'/4096\le N_i'-n_i$, and the later ones exceed $D$.
+
+\begin{lemma}\label{a:le-interpolate}
+There is a rational function $w_m$, analytic on a neighborhood of $|z|\le R_0$ with $\|w_m\|_{R_0}\le1$, that vanishes to order at least $D$ at zero and at the two centers other than $u_1,u_2$, such that
+\begin{equation}\label{a:eq-jets}
+w_m(u_i+x)=e^{-21000n}\Bigl(\frac x{4d}\Bigr)^{N_i'-n_i}+O\bigl(x^{N_i'}\bigr)\qquad(i=1,2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $u=u_i=A\omega$ with $|\omega|=1$ use the coordinate and the polynomial
+\[
+v=\frac{z-u}{8d-\bar\omega(z-u)},\qquad z=u+\frac{8dv}{1+\bar\omega v},\qquad B_u(z)=\Bigl(z\prod_{a\in\mathcal A\setminus\{u\}}(z-a)\Bigr)^D.
+\]
+On $|z|\le R_0$ we have $\operatorname{Re}(\bar\omega(z-u))\le R_0-A=4d$, so $|v|\le1$ and the pole of $v$ lies outside.
+Also $|B_u|\le54^D$ there.
+On $|v|\le1/4$ the inverse map gives $|z-u|\le8d/3$, so $|z|\ge1/2$ and the distance from $z$ to each other center exceeds one, and $|1/B_u(z)|\le2^D$.
+Let $P_i(v)$ be the Taylor polynomial through degree $N_i'-1$ of
+\[
+\frac1{B_u(z(v))}\Bigl(\frac{z(v)-u}{4d}\Bigr)^{N_i'-n_i}.
+\]
+On $|v|\le1/4$ this function has modulus at most $2^D$, since $|z(v)-u|/(4d)\le2/3$.
+By Cauchy's estimate the coefficient of $v^k$ in $P_i$ has modulus at most $2^D4^k$, so $|B_u(z)P_i(v(z))|\le108^D4^{N_i'}$ on $|z|\le R_0$.
+Put $w_m=e^{-21000n}\bigl(B_{u_1}P_1(v_1)+B_{u_2}P_2(v_2)\bigr)$, with the coordinates $v_i$ for $u_i$.
+Since $\log108<5$ and $\log4<2$, we have $2\cdot108^{4096n}4^{128n}\le e^{(1+20480+256)n}\le e^{21000n}$, which gives the norm bound.
+Each $B_{u_i}$ vanishes to order $D$ at zero and at the other three centers, and $D>N_1',N_2'$.
+So at $u_i$ the other summand vanishes through degree $N_i'-1$.
+As $v_i$ has a simple zero at $u_i$, the summand of $u_i$ equals $((z-u_i)/(4d))^{N_i'-n_i}+O((z-u_i)^{N_i'})$, which proves~\eqref{a:eq-jets}.
+\end{proof}
+
+For a polynomial $p$, the part of $\Lambda(w_mp)$ that comes from the terms with $N_\ell\le D$ and $j<D$ in~\eqref{a:eq-defS} is exactly
+\begin{equation}\label{a:eq-blocks}
+\sum_{i=1}^2c_i\,[x^{n_i-1}]\,p(u_i+x),\qquad c_i=e^{-21000n}\,b^{N_i'-1}(4d)^{-(N_i'-n_i)} .
+\end{equation}
+Indeed, the earlier orders at $u_i$ are killed by the zero of order $N_i'-n_i$ in~\eqref{a:eq-jets}, and the terms at the other two centers and at zero vanish by Lemma~\ref{a:le-interpolate}.
+Since $d=b^{1-1/1024}$,
+\[
+\log|c_i|=-21000n-h(n_i-1)-\Bigl(\frac h{1024}+\log4\Bigr)(N_i'-n_i)\ge-\Bigl(\frac98h+22000\Bigr)n .
+\]
+Let $V$ be the $m\times m$ matrix that takes the coefficient vector of a polynomial of degree less than $m$ to its first $n_1$ Taylor coefficients at $u_1$ followed by its first $n_2$ Taylor coefficients at $u_2$.
+The bilinear form~\eqref{a:eq-blocks}, evaluated on products of monomials, has the matrix
+\[
+H_*=V^{\mathsf T}\operatorname{diag}(c_1J_{n_1}',c_2J_{n_2}')V,
+\]
+where $J_k'$ is the reversal matrix of size $k$.
+The matrix $V$ is invertible by Hermite interpolation.
+For unit data in the coordinate $k<n_i$ at $u_i$, and $j\ne i$, put $x=z-u_i$.
+The interpolating polynomial is
+\[
+(z-u_j)^{n_j}\Bigl[\frac{x^k}{(u_i-u_j+x)^{n_j}}\Bigr]_{<n_i},
+\]
+where the bracket truncates the Taylor series in $x$ below degree $n_i$.
+It has degree less than $m$, vanishes to order $n_j$ at $u_j$, and equals $x^k+O(x^{n_i})$ at $u_i$.
+On $|x|=1/2$ the function inside the bracket has modulus at most $2^n$, since $|u_i-u_j+x|\ge\sqrt2A-1/2>1/2$.
+So its Taylor coefficients through degree $n_i-1$ have moduli at most $4^n$, and the polynomial is bounded by $2^n\cdot4^n\cdot2^n=16^n$ on $|z|\le1$, where $|x|\le2$.
+Its coefficients are therefore at most $16^n$, and $\|V^{-1}\|\le m\,16^n\le e^{20n}$.
+As the reversal matrices are orthogonal,
+\begin{equation}\label{a:eq-inverse}
+\sigma_{\min}(H_*)\ge\min_i|c_i|\,\|V^{-1}\|^{-2}\ge e^{-(9h/8+22040)n}.
+\end{equation}
+
+The remaining terms are small.
+For $p(z)=z^k$ with $0\le k\le2m-2<4n$, Cauchy's estimate on $|x|=4d$, where $|a_\ell+x|\le R_0$, bounds the omitted part of the first sum in~\eqref{a:eq-defS} by
+\[
+R_0^{4n}\sum_{N>D}\Bigl(\frac b{4d}\Bigr)^{N-1}\le2e^{4n}b^{D/1024}=2e^{4n-4hn},
+\]
+where we enlarged the sum to all integers $N>D$ and used $b/(4d)\le b^{1/1024}$.
+For the second sum Cauchy's estimate on $|z|=1$ gives at most $2b^{100D}$.
+So the matrix of $\Delta_m[w_m]$ differs from $H_*$ by a matrix of norm at most $m(2e^{4n-4hn}+2b^{100D})\le e^{-3hn}$.
+By~\eqref{a:eq-inverse} and the perturbation inequality for singular values, since $9h/8+22040<1.2h$,
+\begin{equation}\label{a:eq-wm}
+\sigma_{\min}\bigl(\text{matrix of }\Delta_m[w_m]\bigr)\ge e^{-1.2hn},\qquad|\Delta_m[w_m]|\ge e^{-1.2hnm}.
+\end{equation}
+
+\medskip
+\emph{One multiplier for all large sizes.}
+Let $0<\gamma<\min(\epsilon,1/2)$, let $\eta_m$, $m\ge2$, be independent uniform points of the unit disk, and put
+\[
+W=1+\gamma\sum_{m\ge2}m^{-2}\eta_mw_m .
+\]
+The series converges uniformly on $|z|\le R_0$, so $W$ is analytic on a neighborhood of $|z|\le R$, and $\|W-1\|_R\le\gamma(\pi^2/6-1)<\gamma$.
+Fix $m\ge2$ and condition on all $\eta_k$ with $k\ne m$.
+Every entry of the matrix of $\Delta_m[W]$ is an affine function of $\eta_m$, so $\Delta_m[W]$ is a polynomial of degree at most $m$ in $\eta_m$, with coefficient $(\gamma m^{-2})^m\Delta_m[w_m]\ne0$ in degree $m$.
+By~\eqref{a:eq-random} and the union bound as above, with probability at least $3/4$,
+\[
+|\Delta_m[W]|\ge(\gamma m^{-4})^m|\Delta_m[w_m]|\ge(\gamma m^{-4})^me^{-1.2hm\lceil m/2\rceil}\qquad\text{for every }m\ge2 .
+\]
+The first factor contributes $o(m^2)$ to the logarithm.
+Fixing one such $W$ completes the proof of Proposition~\ref{pr:mult}.
+
+\medskip
+\emph{The inequalities of Lemma~\ref{k:le-boundary}.}
+The functional of Proposition~\ref{pr:mult} violates~\eqref{k:eq-boundary} at the index one.
+Indeed, $s_1=A+\xi_1b^{100}$ and $s_2=A^2+\xi_2b^{200}$, since only $\ell=0$ contributes to the first sum in~\eqref{a:eq-defS} for $g=z$ and $g=z^2$.
+So $|\Delta_2[1]|=|s_2-s_1^2|\le4b^{100}$, while $|\Delta_1[(1-X)^2]|=|1-2s_1+s_2|\ge9d^2-3b^{100}>4b^{100}$, because $1-A=3d$.
