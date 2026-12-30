@@ -1,0 +1,365 @@
+\section{Arithmetic of the critical positions}\label{sec:positions}
+
+We prove Theorem~\ref{thm:F}. In this section $P=T^t+R(z)$ is additive, so the
+normalized solution satisfies $F(z)=R(z)+F(z^d)^t$, $F(0)=0$, and $\alpha$ is
+real with $0<\alpha<1$ and $R(x_i)>0$ for all $i$. As in
+Section~\ref{sec:monodromy}, $P_i(T)=R(x_i)+T^t$, and the critical values of the
+logarithmic leaves are the \emph{positions}
+\[
+  C_{0,n}=Q_{0,n}(0),\qquad\text{more generally}\quad C_{i,n}=Q_{i,n}(0),
+\]
+with $C_{i,i}=0$ and $C_{i,n}=R(x_i)+C_{i+1,n}^t$. They increase strictly to
+$F_i=F(x_i)$ as $n\to\infty$, and they are algebraic numbers when $\alpha$ is
+algebraic. Every number constructed below is a limit of explicit expressions in
+these positions. The positions at the mark $\alpha$ alone recover the whole
+array, since
+\[
+  R(x_i)=C_{i,i+1},\qquad C_{i+1,n}=\bigl(C_{i,n}-C_{i,i+1}\bigr)^{1/t}
+\]
+with nonnegative roots. This uses the depths of the positions and $t$.
+
+\subsection{Two numbers from the gaps}
+Assume now that $R(z)=zg(z)$ with $g\in\Qbar[z]$ and $g=1+O(z^{dt-1})$, and that
+$g(x_j)>0$ for all $j$. Put $U=F/z$, so that $U=g+z^{dt-1}U(z^d)^t$, and write
+$U_j=U(x_j)$. Let
+\[
+  c_{i,n}=C_{i,n}/x_i,\qquad c_n=c_{0,n},\qquad
+  l_j=t^j\alpha^{(dt-1)(d^j-1)/(d-1)},\qquad c=\frac{t-1}2,
+\]
+and
+\[
+  K(z)=\prod_{j\ge1}U(z^{d^j})^{t-1},\qquad
+  A(z)=\sum_{j\ge1}\frac{K(z^{d^j})/U(z^{d^j})-1}{l_j(z)},\qquad
+  l_j(z)=t^jz^{(dt-1)(d^j-1)/(d-1)}.
+\]
+Note that $l_j=l_j(\alpha)=\prod_{i<j}tx_i^{dt-1}$.
+
+\begin{proposition}\label{pos:prop:gaps}
+With $K_j=K(x_j)$, we have $K(\alpha)>0$ and
+\begin{equation}\label{pos:eq:gaps}
+  K(\alpha)=\lim_{n\to\infty}\frac{t(c_{n+1}-c_n)}{l_n},\qquad
+  cA(\alpha)=\lim_{n\to\infty}\Bigl(\frac{K(\alpha)}{c_{n+1}-c_n}-\frac t{l_n}
+  -c\sum_{j=1}^{n-1}\frac1{l_j}\Bigr).
+\end{equation}
+\end{proposition}
+
+The second formula subtracts an increasing number of divergent terms from the
+reciprocal gaps and keeps the finite remainder. The subtraction uses only
+$\alpha$, $d$, $t$ and the first limit.
+
+\begin{proof}
+Put $V_i=K_i/U_i$, $w_i=(U_i-c_{i,n})/K_i$ and $\phi(v)=(1-(1-v)^t)/(tv)$, with
+$\phi(0)=1$. Since $c_{i,n}=g(x_i)+x_i^{dt-1}c_{i+1,n}^t$ and
+$K_i=U_{i+1}^{t-1}K_{i+1}$,
+\[
+  w_i=tx_i^{dt-1}w_{i+1}\,\phi(V_{i+1}w_{i+1}),
+\]
+because $U^t-(U-\epsilon)^t=tU^{t-1}\epsilon\,\phi(\epsilon/U)$ and
+$\epsilon/U_{i+1}=V_{i+1}w_{i+1}$. All $V_iw_i$ lie in $[0,1]$, and $V_nw_n=1$
+since $c_{n,n}=0$. On $[0,1]$ we have $1/\phi(v)=1+cv+O(v^2)$, and the $V_i$ are
+positive and bounded. Dividing the recursion by $l_{i+1}=l_itx_i^{dt-1}$ and
+taking reciprocals gives
+\[
+  \frac1{l_iw_i}=\frac1{l_{i+1}w_{i+1}}+\frac{cV_{i+1}}{l_{i+1}}
+  +O\Bigl(\frac{w_{i+1}}{l_{i+1}}\Bigr),\qquad
+  \frac1{l_{n-1}w_{n-1}}=\frac{tV_n}{l_n},
+\]
+the last because $\phi(1)=1/t$. Telescoping from $i=0$, where $l_0=1$ and
+$1/w_0=K_0/(U_0-c_n)$,
+\[
+  \frac{K_0}{U_0-c_n}=\frac{tV_n}{l_n}+c\sum_{j=1}^{n-1}\frac{V_j}{l_j}
+  +O\Bigl(\sum_{j=1}^{n-1}\frac{w_j}{l_j}\Bigr).
+\]
+For $j<n$ we have $c_{j,n}\ge g(x_j)$ and $U_j-g(x_j)=x_j^{dt-1}U_{j+1}^t$, so
+$w_j=O(x_j^{dt-1})$ uniformly, and each fixed $w_j$ tends to $0$. Also
+$V_j-1=O(x_j^{dt-1})$, and
+\[
+  \frac{x_j^{dt-1}}{l_j}=t^{-j}\alpha^{(dt-1)((d-2)d^j+1)/(d-1)}\le t^{-j}.
+\]
+Dominated convergence, also for $d=2$, shows that the error term tends to $0$,
+that $t(V_n-1)/l_n\to0$, and that $c\sum_{j<n}(V_j-1)/l_j\to cA(\alpha)$. This is
+the second formula with $U_0-c_n$ in place of the gap. Since the ratios
+$l_{j+1}/l_j$ tend to $0$, the sum of the $1/l_j$ for $j<n$ is $o(1/l_n)$, so
+$U_0-c_n\sim K_0l_n/t$. Replacing $U_0-c_n$ by the gap $c_{n+1}-c_n$ changes the
+reciprocal by $O(l_{n+1}/l_n^2)=O(x_n^{dt-1}/l_n)=o(1)$. This proves both
+formulas.
+\end{proof}
+
+For the control $g=1-z^{dt-1}$ we have $F=z$, so $U=1$, $K=1$ and $A=0$.
+
+\subsection{Periodic products}
+Return to a general $R\in\Qbar[z]$ with lowest term $r_0z^\ell$, $\ell\ge1$. Let
+$B\in\Qbar[z]$ have the same lowest term, with $B(x_i)\ne0$ for all $i$, and put
+$U=F/B$. The choice $B=r_0z^\ell$ is always possible. Define
+\begin{equation}\label{pos:eq:M}
+  M_i[B]=\lim_{n\to\infty}\frac{C_{i,n+1}-C_{i,n}}
+  {B(x_n)^t\prod_{j=i+1}^{n-1}tB(x_j)^{t-1}}.
+\end{equation}
+
+\begin{lemma}\label{pos:lem:M}
+The limit \eqref{pos:eq:M} exists and equals $\prod_{j>i}U(x_j)^{t-1}$. For a
+periodic sequence $w=(w_j)_{j\ge1}$ of nonnegative integers put
+$D_w(z)=\prod_{j\ge1}U(z^{d^j})^{w_j}$. Then
+\[
+  \prod_{j\ge1}\bigl(M_{j-1}[B]/M_j[B]\bigr)^{w_j}=D_w(\alpha)^{t-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $C_{j,n}=R(x_j)+C_{j+1,n}^t$ and $C_{n,n+1}-C_{n,n}=R(x_n)$,
+\[
+  C_{i,n+1}-C_{i,n}=R(x_n)^t\prod_{j=i+1}^{n-1}\delta_j,
+\]
+where $\delta_j=\sum_{k<t}a^kb^{t-1-k}$ is the divided difference of $T^t$ at
+$a=C_{j,n+1}$ and $b=C_{j,n}$. Both lie between $R(x_j)$ and $F_j$, and
+$R/B$ and $F/B$ are $1+O(z)$. So $\delta_j/(tB(x_j)^{t-1})=1+O(x_j)$ uniformly in
+$n$, and it tends to $U(x_j)^{t-1}\ne0$ for each fixed $j$. Also
+$R(x_n)/B(x_n)\to1$. Dominated convergence gives the first claim, and the
+second follows from $M_{j-1}/M_j=U(x_j)^{t-1}$.
+\end{proof}
+
+So the numbers $D_w(\alpha)^{t-1}$ are products, over infinitely many levels, of
+ratios measured from the positions at the one mark $\alpha$. At an algebraic mark
+each finite position is algebraic, but an infinite product need not lie in the
+field of its factors.
+
+\begin{lemma}\label{pos:lem:free}
+If $F$ is not a polynomial and $w_1,\dots,w_k$ are periodic weights that are
+linearly independent over $\Q$, then $F,D_{w_1},\dots,D_{w_k}$ are
+algebraically independent over $\C(z)$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:A}, applied to the zero history, $F$ is transcendental. A
+monomial in the $D_{w_i}$ is $D_w$ with $w=\sum e_iw_i$, and distinct exponent
+vectors give distinct weights. Suppose there is a relation
+$\sum_{e\in E}c_e(z,F)D_{w_e}=0$ with coefficients in $\C(z,F)$, and take one
+with the least number of terms. It has at least two terms. Let $H$ be a multiple
+of a common period of the $w_i$, put $V=F(z^{d^H})$ and
+$Q_{j,H}(z,T)=P^{[H-j]}(z^{d^j},T)$, so that $F(z^{d^j})=Q_{j,H}(z,V)$. Then
+\[
+  D_w(z)=\prod_{j=1}^H\Bigl(\frac{Q_{j,H}(z,V)}{B(z^{d^j})}\Bigr)^{w_j}D_w(z^{d^H}).
+\]
+The shifted relation $\sum c_e(z^{d^H},V)D_{w_e}(z^{d^H})=0$ is still a shortest
+relation over $\C(z,V)$. Indeed, the shifted functions are series in
+$z^{d^H}$, and $\C(z,V)=\bigoplus_{l<d^H}z^l\C(z^{d^H},V)$ because $V$ is
+transcendental over $\C(z)$, so a shorter relation would split according to
+the exponents modulo $d^H$. Substituting $F=Q_{0,H}(z,V)$ and the displayed
+product into the original relation gives a second relation with the same
+support. Two shortest relations with the same support are proportional.
+Comparing two of their terms gives a nonzero $S\in\C(z,T)$, a nonzero periodic
+integer weight $m$ independent of $H$, and a nonzero $c_H\in\C(z)$ with
+\begin{equation}\label{pos:eq:div}
+  S(z^{d^H},V)=S\bigl(z,Q_{0,H}(z,V)\bigr)\,c_H(z)\prod_{j=1}^HQ_{j,H}(z,V)^{m_j},
+\end{equation}
+an identity in the transcendental $V$.
+
+The polynomials $Q_{j,H}(z,\cdot)$ for distinct $j$ have no common zero over an
+algebraic closure of $\C(z)$: for $j<j'$ a common zero would make the nonempty
+truncation $Q_{j,j'}(z,0)$ vanish, while its value at $\alpha$ is $C_{j,j'}>0$.
+The critical positions $C_{0,j}(z)=Q_{0,j}(z,0)$ are distinct, since they
+increase strictly at $\alpha$. Fix $j$ with $m_j\ne0$ such that $C_{0,j}(z)$ is
+neither a zero nor a pole of $S(z,\cdot)$. At every zero $V^*$ of
+$Q_{j,H}(z,\cdot)$ we have $Q_{0,H}(z,V^*)=Q_{0,j}(z,0)=C_{0,j}(z)$. So the right
+side of \eqref{pos:eq:div} has zeros or poles of total multiplicity at least
+$|m_j|t^{H-j}$, while the left side has bounded degree in $V$. Letting $H\to\infty$
+gives a contradiction.
+\end{proof}
+
+The moving critical positions enter here: each new position contributes a
+divisor that no fixed rational function can absorb.
+
+\subsection{Functional freedom of the gap function}
+\begin{proposition}\label{pos:prop:UKA}
+In the setting of Proposition~\ref{pos:prop:gaps}, if $F$ is not a polynomial,
+then $U$, $K$ and $A$ are algebraically independent over $\C(z)$.
+\end{proposition}
+
+\begin{proof}
+The sum defining $A$ converges near $0$, and $A=O(z^{(d-1)(dt-1)})$. Write
+$\sigma H(z)=H(z^d)$, $T=\sigma U$ and $J=\sigma K$. Then
+\begin{equation}\label{pos:eq:rec}
+  U=g+z^{dt-1}T^t,\qquad K=T^{t-1}J,\qquad \sigma A=tz^{dt-1}A+1-J/T,
+\end{equation}
+the last because $l_{j+1}(z)=tz^{dt-1}l_j(z^d)$. With $B=z$ we have
+$K=D_w^{t-1}$ for the constant weight $w=(1,1,\dots)$, so $U$ and $K$ are
+algebraically independent over $\C(z)$ by Lemma~\ref{pos:lem:free}.
+
+Suppose $A$ is algebraic over $M=\C(z,U,K)$, of degree $\delta$, and let
+$R_A(z,U,K)$ be its trace divided by $\delta$. Applying $\sigma$, the
+element $\sigma A$ has degree $\delta$ over $\sigma M=\C(z^d,T,J)$, and also over
+$\C(z,T,J)$, because the series $T$, $J$, $\sigma A$ lie in $\C[[z^d]]$ and a
+shorter relation over $\C(z,T,J)$ would split according to the exponents modulo
+$d$. Its normalized trace there is $R_A(z^d,T,J)$. By \eqref{pos:eq:rec}, $M$ is a
+subfield of $\C(z,T,J)$, and $A$ is an affine function of $\sigma A$ over
+$\C(z,T,J)$. So $A$ also has degree $\delta$ over $\C(z,T,J)$, its normalized
+trace there is $R_A(z,U,K)$, and
+\[
+  R_A(z^d,T,J)=tz^{dt-1}R_A\bigl(z,g+z^{dt-1}T^t,T^{t-1}J\bigr)+1-J/T.
+\]
+Here $T$ and $J$ are independent variables over $\C(z)$. Take the constant term
+of the Laurent expansion in $J$ at $J=0$. It is a rational function
+$r\in\C(z,U)$, and
+\[
+  r(z^d,T)=tz^{dt-1}r\bigl(z,g+z^{dt-1}T^t\bigr)+1.
+\]
+Comparing rational degrees in $T$ gives $\deg r=t\deg r$, so $r=r(z)$. Comparing
+orders at $z=0$ excludes a pole, and then $r(0)=1$. The coefficient of
+$z^{dt-1}$ is $0$ on the left, since $d\nmid dt-1$, and $tr(0)=t$ on the right.
+This contradiction proves that $A$ is transcendental over $\C(z,U,K)$.
+\end{proof}
+
+The constant $1$ in the recursion for $A$, which comes from the subtraction in
+\eqref{pos:eq:gaps}, is what prevents a rational trace.
+
+\subsection{Values at one algebraic mark}
+\begin{proof}[Proof of Theorem~\ref{thm:F}(F1)]
+The formulas are Proposition~\ref{pos:prop:gaps}, and part (a) is
+Proposition~\ref{pos:prop:UKA}. For part (b), consider the state
+\[
+  Y_1=\frac{U-1}{z^{dt-1}},\qquad Y_2=\frac{K-1}{z^{dt-1}},\qquad
+  Y_3=\frac{KA}{z^{dt-1}}.
+\]
+With $T=1+z^{d(dt-1)}\sigma Y_1$ and $J=1+z^{d(dt-1)}\sigma Y_2$, the relations
+\eqref{pos:eq:rec} become
+\begin{equation}\label{pos:eq:state}
+\begin{aligned}
+  Y_1&=\frac{g-1}{z^{dt-1}}+T^t,\qquad
+  Y_2=\frac{T^{t-1}J-1}{z^{dt-1}},\\
+  Y_3&=\frac{z^{(d-2)(dt-1)}}t\Bigl(T^{t-1}\sigma Y_3+T^{t-2}J(\sigma Y_2-\sigma Y_1)\Bigr).
+\end{aligned}
+\end{equation}
+The quotients are polynomials in $z$ and $\sigma Y$, because $g-1$ is divisible
+by $z^{dt-1}$ and $T^{t-1}J-1$ by $z^{d(dt-1)}$. So \eqref{pos:eq:state} is a
+triangular system over $z^d$ with polynomial coefficients over a number field and
+own degrees $t,1,1$. Its Jacobian is triangular with diagonal entries
+$tz^{d(dt-1)}T^{t-1}$, $z^{(d-1)(dt-1)}T^{t-1}$ and $z^{(d-2)(dt-1)}T^{t-1}/t$,
+which are nonzero polynomials in the state for every $z\ne0$. The functions $U$,
+$K$ and $KA$ are holomorphic on the unit disc. For $KA$ this holds because
+$K(z)/U(z^{d^j})$ is a product of powers $U(z^{d^i})^{t-1}$ and
+$U(z^{d^j})^{t-2}$, and the series converges locally uniformly. So $Y_1,Y_2,Y_3$
+are holomorphic on the disc, agree there with the continuation given by
+\eqref{pos:eq:state}, and their values at $\alpha$ are given by the products and
+the sum in \eqref{pos:eq:gaps}. Since $K(0)=1$, the functions $z,Y_1,Y_2,Y_3$
+are algebraically independent over $\C$ exactly when $U,K,A$ are algebraically
+independent over $\C(z)$, which is part (a). Since $\alpha$ is algebraic and
+$K(\alpha)>0$, the values $Y(\alpha)$ generate the same field over $\Qbar$ as
+$F(\alpha),K(\alpha),A(\alpha)$.
+
+We verify the hypotheses of Theorem~\ref{rk:thm:rank} for $f=(Y_1,Y_2,Y_3)$ with
+period $m=1$ and $q=1$. (R1) is \eqref{pos:eq:state}. For (R2) take $D_b=1$. The Taylor
+coefficients lie in a fixed number field and are integral outside a finite set of
+places, by the polynomial recursion. At the remaining places, with Gauss norms or
+maxima on $|z|=e^{-u}$, the first equation gives
+$\log^+|Y_1|_{e^{-u}}\le t\log^+|Y_1|_{e^{-du}}+O(1)$, and iterating down to a
+fixed radius gives $O(u^{-\rho})$. The second and third equations are linear in
+$\sigma Y_2$ and $\sigma Y_3$, so the corresponding bounds add $O((d^ju)^{-\rho})$
+at each step, and the geometric sums are again $O(u^{-\rho})$. For (R3) we apply
+Proposition~\ref{rk:prop:rows} with the degree one function
+$U_0=1+\alpha^{dt-1}Y_1$ and the terminal scalar $V=U_n$. The steps are
+$U_j=g(x_j)+x_j^{dt-1}U_{j+1}^t$, of the form required, and with
+$A_j=A(x_j)$
+\[
+  K_j=K_0\Big/\prod_{h=1}^jU_h^{t-1},\qquad
+  A_{j+1}=tx_j^{dt-1}A_j+1-K_{j+1}/U_{j+1}.
+\]
+These express the state at $x_n$ rationally in $V$ and the state at $\alpha$, with
+a common denominator dividing a power of $K_0\prod_{h=1}^nU_h$, of degree
+$O(t^n)$ in $V$ and $O(1)$ in the initial state. The condition $U_0\ne c_{0,j}$
+holds because the positions increase strictly, and the denominators are positive
+at the actual point. For algebraic lifts over initial points of bounded height,
+$th(U_{j+1})\le h(U_j)+O(d^j)$, so $h(U_j)=O(d^j)$. The products for $K_j$ cost
+$O(d^j)$ in height and the affine step for $A_{j+1}$ costs $O(d^{j+1})$, so the
+state at $x_n$ has height $O(d^n)$. Theorem~\ref{rk:thm:rank} gives
+\[
+  3-s\le\rho\Bigl(1+\frac{3\rho}{1+\rho}\Bigr).
+\]
+If $s\le1$, this says $4\rho^2-\rho-2\ge0$. So $s\ge2$ when $4\rho^2-\rho-2<0$,
+for instance for $(d,t)=(7,4)$, where $\rho=\log4/\log7$. For $d=t=2$ the bound
+gives $s\ge1$.
+
+If $2\rho^2<1$, apply the full independence theorem for triangular systems
+\cite[Theorem~2.18]{MT} to \eqref{pos:eq:state}, with the definition of
+triangular systems in \cite[Definition~2.17]{MT}. Its condition \cite[(2.4)]{MT}
+reads $\rho(\rho+\rho)<1$, that is $2\rho^2<1$, because only the first block has
+own degree greater than $1$. Its other hypotheses were verified above: holomorphy on the disc,
+algebraic independence of $z,Y_1,Y_2,Y_3$, and dominance at every nonzero input.
+So $s=3$.
+\end{proof}
+
+For the pure forcing $g=1$ the law is not a polynomial section, since the
+degree bound of Theorem~\ref{thm:A} is $C=0$. Table~\ref{pos:tab:F1} records what
+the theorem gives at an algebraic mark.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llp{6.2cm}}
+law & $\trdeg_{\Qbar}\Qbar(F(\alpha),K(\alpha),A(\alpha))$ & consequence\\
+\hline
+$g=1$, $(d,t)=(8,4)$ & $3$ & full independence\\
+$g=1$, $(d,t)=(7,4)$ & at least $2$ & if $F(\alpha)\in\Qbar$, then $K(\alpha)$ and $A(\alpha)$ are algebraically independent\\
+$g=1$, $d=t=2$ & at least $1$ & if $F(\alpha)\in\Qbar$, one of $K(\alpha),A(\alpha)$ is transcendental\\
+$g=1-z^{dt-1}$ & $0$ & $F(\alpha)=\alpha$, $K(\alpha)=1$, $A(\alpha)=0$
+\end{tabular}
+\caption{What Theorem~\ref{thm:F}(F1) gives at an algebraic mark $\alpha\in(0,1)$.}\label{pos:tab:F1}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}(F2)]
+The recovery of the array was shown at the beginning of this section, and the
+limits are Lemma~\ref{pos:lem:M}. Part (a) is Lemma~\ref{pos:lem:free}.
+
+(b) Let $m$ be a common period of the weights, put $Y=F/(r_0z^\ell)$ and
+$B_*=B/(r_0z^\ell)$, a polynomial with $B_*(0)=1$. Then
+$Y=R/(r_0z^\ell)+r_0^{t-1}z^{\ell(dt-1)}Y(z^d)^t$ is a polynomial transition, and
+\[
+  D_w(z)=\prod_{j=1}^m\Bigl(\frac{Y(z^{d^j})}{B_*(z^{d^j})}\Bigr)^{w_j}
+  D_w(z^{d^m}).
+\]
+Expressing $Y(z^{d^j})$ through $Y(z^{d^m})$, the tuple $f=(Y,D_{w_1},\dots,D_{w_k})$
+satisfies (R1) with period $m$ and $q=\prod_{j=1}^mB_*(z^{d^j})$, and it is
+algebraically independent by part (a). For (R2), write $D_w=N_w/E_w$ with
+$N_w=\prod_jY(z^{d^j})^{w_j}$ and $E_w=\prod_jB_*(z^{d^j})^{w_j}$. Both are
+holomorphic on the disc with constant term $1$, and we take
+$D_b=(\prod_iE_{w_i})^b$. Then $D_b(x_n)=1+O(bx_{n+1})$, which is bounded below
+for $b\le L$. The Taylor coefficients lie in a fixed number field and are
+integral outside a fixed finite set of places. At the other places,
+$\log^+|Y|_{e^{-u}}=O(u^{-\rho})$ by the recursion, and summing over $d^ju$, with
+$\log^+|Y|_{e^{-d^ju}}=O(e^{-d^ju})$ for large $d^ju$, gives
+$O(u^{-\rho})$ for $N_w$ and $E_w$. So the columns cost $O(bu^{-\rho})$. For (R3)
+apply Proposition~\ref{rk:prop:rows} with the degree one function
+$F(\alpha)=r_0\alpha^\ell Y(\alpha)$, the steps $F_j=R(x_j)+F_{j+1}^t$ and the
+terminal scalar $V=F_n$, for $n$ a multiple of $m$. Then
+\[
+  D_{w_i}(x_n)=D_{w_i}(\alpha)\prod_{j=1}^n\Bigl(\frac{B(x_j)}{Q_{j,n}(V)}\Bigr)^{w_{i,j}},
+\]
+with denominators that are nonzero on the open set of
+Proposition~\ref{rk:prop:rows} and of degree $\sum_jt^{n-j}w_{i,j}=O(t^n)$. For
+lifts of bounded-height points, $th(F_{j+1})\le h(F_j)+O(d^j)$ gives
+$h(F_j)=O(d^j)$, and the products cost $O(d^n)$. Theorem~\ref{rk:thm:rank} gives
+(b).
+
+(c) Take the indicators $w_i$ of the residue classes $i$ modulo $k$. Dropping
+$F(\alpha)$ from (b) loses at most one, which gives
+$(k+1)(1-\rho^2/(1+\rho))-\rho-1$. For $d=t=2$ this is $(k-3)/2$.
+
+(d) If $F$ is a polynomial, then $B=F$ is admissible, $U=1$, and all products are
+$1$. If $F$ is not a polynomial, then for every admissible $B$ the bound in (c)
+tends to infinity with $k$ when $\rho^2/(1+\rho)<1$, that is, when
+$\rho<(1+\sqrt5)/2$.
+
+(e) Let $F$ be nonpolynomial and $F(\alpha)$ algebraic. For $\rho<1$ and one
+nonzero weight $w$, (b) with $r=2$ gives a transcendence degree at least
+$2-\rho-2\rho^2/(1+\rho)>0$, so $D_w(\alpha)$ is transcendental. For $\rho=1$ and
+the indicators of the even and odd indices, (b) with $r=3$ gives at least
+$1/2$, so one of the two products is transcendental.
+\end{proof}
+
+\begin{remark}\label{pos:rem:scope}
+The products use infinitely many limits at one mark. No step commutes a Galois
+action with a limit, and no estimate says that an algebraic $F(\alpha)$ makes
+$K(\alpha)$, $A(\alpha)$ or a product algebraic. The full independence for
+$2\rho^2<1$ rests on \cite[Theorem~2.18]{MT}. Nothing is claimed for
+laws with several critical points. The threshold $(1+\sqrt5)/2$ in (d) comes from
+the quadratic $\rho^2-\rho-1$, which also gives the golden-ratio threshold for
+arithmetic interpolation in \cite[Theorems~A and~B]{G1}. Neither result depends on the other.
+\end{remark}

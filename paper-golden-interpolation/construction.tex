@@ -1,0 +1,166 @@
+\section{A continuum of series above the threshold}\label{sec:construction}
+
+In this section $\rho\ge\varphi$, so that $1/\rho\le\gamma$. We prove Theorem~\ref{thm:A}. The point is $\alpha=1/2$, so $x_k=2^{-d^k}$, and $K_k=\Q(\theta_k)$ with $\theta_k=3^{1/t^k}>0$. By Eisenstein's criterion at $3$ the polynomial $X^{t^k}-3$ is irreducible, so $[K_k:\Q]=t^k$. Since $\theta_{k+1}^t=\theta_k$, the fields are nested with $[K_{k+1}:K_k]=t$.
+
+The series is built as a sum of corrections, one for each grid $z^{d^m}=x_k$. Each correction vanishes on all earlier grids and makes the interpolant on the new grid equal to a prescribed arithmetic polynomial. Throughout the section we use, for a pair $(k,m)$, the abbreviations
+\[
+N=t^k,\qquad D=d^m,\qquad H=d^kt^m,\qquad n=t^k(dt)^m .
+\]
+Then $nd^k/D=NH$, and $d^k=N^{1/\rho}\le n^{1/\rho}$.
+
+\subsection{Arithmetic approximation at one embedding}
+
+The first lemma approximates a real number by an element of $\Z[\theta_k,1/2]$ with controlled conjugates and a fixed denominator.
+
+\begin{lemma}\label{lem:approx}
+Let $N=t^k$, $\theta=\theta_k$ and $L\ge1$. For every real $u$ there is $v\in2^{-L}\Z[\theta]$ with $v-\theta\in3\cdot2^{-L}\Z[\theta]$ and
+\[
+|v-u|\le14N^22^{-LN},\qquad |\tau v|\le|u|+3+14N^2
+\]
+for every embedding $\tau\colon K_k\to\C$. If $N>1$, then every such $v$ generates $K_k$.
+\end{lemma}
+
+\begin{proof}
+The $(2^L+1)^N$ numbers $2^{-L}\sum_{i<N}b_i\theta^i$ with integers $0\le b_i\le2^L$ are distinct, since $1,\theta,\dots,\theta^{N-1}$ are linearly independent over $\Q$. They lie in $[0,3N]$, since $\theta^i\le3$. Two of them differ by at most $3N2^{-LN}$. Their difference $\beta$ is a nonzero element of $2^{-L}\Z[\theta]$ with $|\beta|\le3N2^{-LN}$ and $|\tau\beta|\le\sum_{i<N}|\tau\theta|^i\le3N$ for every embedding $\tau$.
+
+The conjugates of $\theta$ are the numbers $\theta\zeta$ with $\zeta^N=1$. Let $P$ be the polynomial of degree less than $N$ with $P(\theta)=(u-\theta)/(3\beta)$ and $P(\theta\zeta)=0$ for $\zeta\ne1$. These conditions are invariant under complex conjugation, so $P$ has real coefficients. Let $P_0\in\Z[X]$ be obtained by rounding each coefficient of $P$ to a nearest integer, and put $v=\theta+3\beta P_0(\theta)$. Then $v\in2^{-L}\Z[\theta]$ and $v-\theta\in3\cdot2^{-L}\Z[\theta]$. Every coefficient of $P_0-P$ has modulus at most $1/2$, so $|(P_0-P)(\tau\theta)|\le3N/2$ for every $\tau$. At the given embedding $v-u=3\beta(P_0-P)(\theta)$, so $|v-u|\le\frac92N^2\cdot3\cdot2^{-LN}\le14N^22^{-LN}$, and $|v|\le|u|+14N^2$. At every other embedding $P(\tau\theta)=0$, so $\tau v=\tau\theta+3\tau\beta(P_0-P)(\tau\theta)$ and $|\tau v|\le3+14N^2$.
+
+Let $N>1$. The prime $3$ is totally ramified in $K_k$. Let $w$ be the valuation at the prime above $3$ with $w(3)=1$. Then $w(\theta)=1/N$, and $w(v-\theta)\ge1$, so $w(v)=1/N$. The value group of the restriction of $w$ to $\Q(v)$ contains $1/N$. So the ramification index of $\Q(v)$ at $3$ is at least $N$, and $[\Q(v):\Q]\ge N=[K_k:\Q]$.
+\end{proof}
+
+\subsection{The schedule and the coefficient bound}
+
+Order the pairs $(k,m)$ of nonnegative integers by increasing $n=t^k(dt)^m$, breaking ties in a fixed way. Each $n$ has only finitely many pairs below it, so this enumerates all pairs as $\pi_1,\pi_2,\dots$, and $\pi_1=(0,0)$. A pair $(k',m')$ is \emph{earlier} than $(k,m)$ if it comes before it in this order.
+
+The grid of $(k,m)$ is the set of roots of $z^D=x_k$. It lies on the circle $|z|=2^{-d^{k-m}}$. So two grids meet only if they have the same difference $k-m$. If $k'-m'=k-m$ and $m'<m$, then every root of $z^{d^{m'}}=x_{k'}$ is a root of $z^D=x_k$, and $(k',m')$ is earlier than $(k,m)$. If moreover $k,m\ge1$, all such roots are roots of
+\[
+J(z)=z^{D/d}-x_{k-1},
+\]
+the polynomial of the grid of $(k-1,m-1)$. Hence the points of the grid of $(k,m)$ that lie on earlier grids are exactly the roots of $J$ when $k,m\ge1$, and there are none when $k=0$ or $m=0$. We call the other points of the grid \emph{new}.
+
+Fix $B_0>0$, to be chosen in Lemma~\ref{lem:sum}, and the \emph{seed}
+\[
+F_0(z)=z+\sum_{i\ge2}\bigl\lceil\exp(B_0i^{1/\rho})\bigr\rceil z^i.
+\]
+The construction defines series $F_s=F_{s-1}+E_s$ for $s\ge1$. If $\pi_s=(k,m)$, the correction has the form
+\begin{equation}\label{eq:addition}
+E_s(z)=z^{n+1}W_s(z)U_s(z),\qquad W_s(z)=\prod_{(j,l)\text{ earlier than }(k,m)}\bigl(1-x_j^{-1}z^{d^l}\bigr),
+\end{equation}
+with $U_s\in\Z[[z]]$ whose coefficients have modulus at most $2^{d^k}$. The polynomial $W_s$ has integer coefficients, since $x_j^{-1}=2^{d^j}$, and vanishes on every earlier grid. Write $\|\cdot\|_1$ for the sum of the absolute values of the coefficients of a polynomial.
+
+\begin{lemma}\label{lem:sum}
+There are $c_1$ and $C_0$, depending only on $d$ and $t$, such that $\log\|W_s\|_1\le c_1n^{1/\rho}$, and for every choice of the $U_s$ as above the sum of the moduli of the coefficients of $z^i$ in all the corrections $E_s$ is at most $\exp(C_0i^{1/\rho})$ for $i\ge2$. With $B_0=C_0+1$, every $F_s$ and the limit $F=\lim F_s$ lie in $z+z^2\Z[[z]]$, have positive coefficients from index $2$ on, and satisfy $\log(1+|c_j|)\le C(1+j^{1/\rho})$ with $C$ depending only on $d$ and $t$. The series $\sum_sE_s(z)$ converges absolutely at every $z$ in the unit disc.
+\end{lemma}
+
+\begin{proof}
+An earlier pair $(j,l)$ satisfies $t^j(dt)^l\le n$. For fixed $l$, the sum of $d^j=(t^j)^{1/\rho}$ over $t^j\le X$ is at most $\frac{d}{d-1}X^{1/\rho}$. So
+\[
+\log\|W_s\|_1\le\sum_{(j,l)}\log(1+2^{d^j})\le\log2\sum_{l\ge0}\sum_{t^j\le n/(dt)^l}(d^j+1)\ll\sum_{l\ge0}\Bigl(\frac{n}{(dt)^l}\Bigr)^{1/\rho}+(1+\log n)^2\ll n^{1/\rho}.
+\]
+The coefficients of $E_s$ vanish below index $n+1$ and are bounded by $\|W_s\|_1\,2^{d^k}\le\exp((c_1+1)n^{1/\rho})$. At most $(1+\log_ti)(1+\log_{dt}i)$ corrections have $n+1\le i$. This gives the bound $\exp(C_0i^{1/\rho})$ for $i\ge2$. Each coefficient is affected by finitely many corrections, so $F$ is well defined. Since $c_0=0$ and $c_1=1$ for the seed and every correction starts at index at least $2$, all the series lie in $z+z^2\Z[[z]]$. For $i\ge2$, $c_i\ge\exp(B_0i^{1/\rho})-\exp(C_0i^{1/\rho})>0$, and $c_i\le\exp(B_0i^{1/\rho})+1+\exp(C_0i^{1/\rho})$. Absolute convergence holds because $\sum_i\exp(C_0i^{1/\rho})|z|^i<\infty$ for $|z|<1$, as $1/\rho<1$.
+\end{proof}
+
+By the last statement, if $z$ lies on the grid of $\pi_s$, then $F(z)=F_s(z)$, because every later correction vanishes at $z$. So the interpolant of $F$ on that grid equals the interpolant of $F_s$.
+
+\subsection{One step}
+
+Let $s\ge1$, $\pi_s=(k,m)$, and let $G=F_{s-1}$. By Lemma~\ref{lem:sum} and $1/\rho\le\gamma$, $G$ satisfies \ref{I1} with a constant depending only on $d$ and $t$. Let $T$ be the interpolant of $G$ on the grid of $(k,m)$, a polynomial of degree less than $D$ with real coefficients. Write $\|\cdot\|_\infty$ for the largest modulus of a coefficient.
+
+\begin{lemma}\label{lem:T}
+There is $C_4$, depending only on $d$ and $t$, with $\log(1+\|T\|_\infty)\le C_4H$.
+\end{lemma}
+
+\begin{proof}
+Let $s_0=(\log2)d^k/D$, so that the grid lies on $|z|=e^{-s_0}$. By Lemma~\ref{lem:analytic}(a), $\log(1+M_G(s))\le C'(1+s^{-\rho})$ for all $s>0$. Here $s_0^{-\rho}=(\log 2)^{-\rho}t^{m-k}\le(\log2)^{-\rho}t^m$. By \eqref{eq:fourier}, each coefficient of $T$ has modulus at most $e^{s_0D}M_G(s_0)=2^{d^k}M_G(s_0)$. Since $d^k\le H$ and $t^m\le H$, the lemma follows.
+\end{proof}
+
+We now choose the new interpolant. If $k,m\ge1$, let $R_*$ be the interpolant of $G$ on the grid of $(k-1,m-1)$. Since $T-R_*$ vanishes at the roots of $J$, and $\deg R_*<D/d$, the polynomial $R_*$ is the remainder and
+\[
+T=R_*+JQ
+\]
+for a real polynomial $Q$ of degree less than $D-D/d$. If $k=0$ or $m=0$, put $J=1$, $R_*=0$ and $Q=T$. In the division by $z^{D/d}-x_{k-1}$ each coefficient of $Q$ is a sum $\sum_{i\ge1}x_{k-1}^{i-1}\tau_i$ of coefficients $\tau_i$ of $T$. Since $x_{k-1}\le1/2$, we get $\|Q\|_\infty\le2\|T\|_\infty$.
+
+Let $A\ge1$, to be fixed in Lemma~\ref{lem:digits}, and let $L$ be the least integer with $14N^22^{-LN}\le e^{-ANH}$. Since $\log(14N^2)\ll k+1\ll H$, we have $L\le C_5H$ with $C_5$ depending on $A,d,t$. Let $\epsilon\in\{0,1,-1\}$. Apply Lemma~\ref{lem:approx} with this $L$ to each coefficient $q$ of $Q$, using the target $u=q$ for all coefficients except the constant one, for which we use $u=q_0+2\epsilon e^{-ANH}$. This gives a polynomial $Q'$ with coefficients in $2^{-L}\Z[\theta_k]$ and
+\[
+|q'-q|\le3e^{-ANH}
+\]
+for every pair of corresponding coefficients. When $m=0$ the polynomial $Q'$ is a constant, and we use the congruence of Lemma~\ref{lem:approx}. Put
+\[
+R=R_*+JQ'.
+\]
+Since $J$ has two coefficients of modulus at most one, $\|R-T\|_\infty\le6e^{-ANH}$.
+
+\begin{lemma}\label{lem:R}
+The polynomial $R$ agrees with $T$ at the points of the grid of $(k,m)$ that lie on earlier grids, has coefficients in $\Z[\theta_k,1/2]\subseteq\cO_{K_k}[1/2]$, and satisfies $h(R)\le C_6H$ with $C_6$ depending on $A,d,t$. If $m=0$ and $k\ge1$, then $R$ generates $K_k$.
+\end{lemma}
+
+\begin{proof}
+At the roots of $J$ both $R$ and $T$ equal $R_*$. By induction on $s$, $R_*$ is the arithmetic polynomial chosen at the step of $(k-1,m-1)$, because the later corrections vanish on that grid, so its coefficients lie in $\Z[\theta_{k-1},1/2]\subseteq\Z[\theta_k,1/2]$. The polynomial $J$ has coefficients in $\Z[1/2]$. This proves the first two claims. The last one is Lemma~\ref{lem:approx}, since $R=Q'$ when $m=0$.
+
+For the height, consider the coefficient vector of $JQ'$. Each coefficient is $q'_{a-D/d}-x_{k-1}q'_a$ for coefficients $q'$ of $Q'$. At an archimedean place, Lemma~\ref{lem:approx} and Lemma~\ref{lem:T} bound its modulus by $2(2\|T\|_\infty+5+14N^2)\le e^{C_7H}$. At a place above $2$ its absolute value is at most $|2|_v^{-L-d^{k-1}}$, and at the other finite places at most one. Hence the coefficient vector of $JQ'$ has height at most $C_7H+(L+d^{k-1})\log2\le C_8H$. Adding vectors costs at most $\log2$ beyond the sum of the heights. So $h(R)\le h(R_*)+C_8H+\log2$. Along the chain $(k,m),(k-1,m-1),\dots$ the quantity $H$ decreases by the factor $dt$ at each step, and the chain has at most $1+\log_2H$ terms. Summing gives $h(R)\le2C_8H+(1+\log_2H)\log2\le C_6H$.
+\end{proof}
+
+It remains to realize $R$ exactly as the interpolant of $G+E_s$ on the new grid.
+
+\begin{lemma}\label{lem:digits}
+If $A$ is large enough, depending only on $d$ and $t$, there is $U_s\in\Z[[z]]$ with coefficients of modulus at most $2^{d^k}$ such that $G+E_s$, with $E_s$ as in \eqref{eq:addition}, has interpolant $R$ on the grid of $(k,m)$.
+\end{lemma}
+
+\begin{proof}
+First we bound $W_s$ from below at a new point $z$. Let $(j,l)$ be earlier. If $j-l\ne k-m$, then $|x_j^{-1}z^{d^l}|=2^{e'}$ with $e'=d^j-d^{k-m+l}$. The two exponents of $d$ are distinct integers and the first is nonnegative, so $|e'|\ge1-1/d\ge1/2$ and $|1-x_j^{-1}z^{d^l}|\ge1-2^{-1/2}>1/4$. If $j-l=k-m$, then $l<m$ and $\omega=x_j^{-1}z^{d^l}$ satisfies $\omega^{d^{m-l}}=x_j^{-d^{m-l}}x_k=1$. Since $z$ is new, $\omega\ne1$, and $\omega$ is a root of unity of order dividing $D$. So $|1-\omega|\ge2\sin(\pi/D)\ge1/D$. There are at most $2(1+\log n)^2$ earlier pairs, and at most $m$ of the second kind. Since $D^m=d^{m^2}$ and $m\le\log n$, we get
+\[
+|W_s(z)|^{-1}\le4^{2(1+\log n)^2}D^m\le\exp\bigl(C_9(1+\log n)^2\bigr).
+\]
+Also $|z|^{-n-1}=2^{(n+1)d^k/D}\le2^{2NH}$.
+
+Define $V$ on the grid by $V(z)=0$ at the points on earlier grids and
+\[
+V(z)=\frac{R(z)-T(z)}{z^{n+1}W_s(z)}
+\]
+at the new points. Since $|R(z)-T(z)|\le D\|R-T\|_\infty\le6De^{-ANH}$, we have $|V(z)|\le6D\exp(C_9(1+\log n)^2+2NH\log2-ANH)$. The grid, the set of new points, and the values of $V$ are invariant under complex conjugation, since $x_k$ is real and $R$, $T$, $J$, $W_s$ have real coefficients. So the interpolant $\sum_{r<D}v_rz^r$ of $V$ has real coefficients. By \eqref{eq:fourier} applied to this interpolant, $|v_r|\le2^{d^k}\max|V|$. Since $D$, $d^k$ and $(1+\log n)^2$ are all $O(NH)$ with constants depending only on $d,t$, we can fix $A$, depending only on $d$ and $t$, with $|v_r|\le1$ for all $r$.
+
+Expand each $v_r\in[-1,1]$ in base $2^{d^k}$, with its sign and a units digit: $v_r=\sum_{i\ge0}b_{r,i}x_k^i$ with integers $|b_{r,i}|\le2^{d^k}$. Put
+\[
+U_s(z)=\sum_{r<D}\sum_{i\ge0}b_{r,i}z^{r+Di}.
+\]
+The exponents $r+Di$ are distinct, so the coefficients of $U_s$ are the digits. At a point of the grid $z^D=x_k$, so $U_s(z)=\sum_rv_rz^r=V(z)$. At the new points $G+E_s=T+z^{n+1}W_sV=R$. At the other points of the grid $E_s=0$ and $G=T=R$ by Lemma~\ref{lem:R}. So $G+E_s$ agrees with $R$ on the whole grid, and $R$ is its interpolant by Lemma~\ref{lem:interp}.
+\end{proof}
+
+The constant $A$ is now fixed. It depends only on $d$ and $t$, and so do $C_5,\dots,C_8$.
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+For every sequence $\epsilon=(\epsilon_s)_{s\ge2}$ in $\{1,-1\}$ run the construction with $\epsilon=0$ at step $1$ and $\epsilon=\epsilon_s$ at step $s\ge2$. Fix once and for all the choices made in Lemma~\ref{lem:approx} at each step, as functions of the data before that step. Let $F_\epsilon$ be the limit and $\cF$ the set of all $F_\epsilon$.
+
+By Lemma~\ref{lem:sum}, every $F_\epsilon$ lies in $z+z^2\Z[[z]]$, has positive coefficients from index $2$ on, and satisfies (i). By the remark after Lemma~\ref{lem:sum} and Lemmas~\ref{lem:R} and~\ref{lem:digits}, the interpolant of $F_\epsilon$ on the grid of $(k,m)$ is the polynomial $R$ chosen at that step. So $R_{k,m}\in\cO_{K_k}[1/2][z]$ and $h(R_{k,m})\le C_6d^kt^m$, which is (ii) with $B=C_6$. At step $1$ the data are the same for every $\epsilon$: the series is the seed, $N=1$, and $\theta_0=3$. So $F_\epsilon(1/2)=R_{0,0}\in2^{-L}\Z$ is the same dyadic rational for all $\epsilon$, which is (iii). For $k\ge1$, $F_\epsilon(2^{-d^k})=R_{k,0}$ generates $K_k$ by Lemma~\ref{lem:R}, and $K_0=\Q$. This is (iv). Since $[K_k:\Q]=t^k$ is unbounded, Lemma~\ref{lem:degrees} shows that $F_\epsilon$ is transcendental over $\C(z)$, which is (v).
+
+Let $\epsilon\ne\epsilon'$, and let $s$ be the first index with $\epsilon_s\ne\epsilon'_s$, say $\epsilon_s=1$. The two constructions agree before step $s$, so they produce the same $G$, $T$, $R_*$, $J$ and $Q$ at step $s$. Their constant coefficients of $Q'$ satisfy $q'\ge q_0+e^{-ANH}$ and $q''\le q_0-e^{-ANH}$. So the two polynomials $R=R_*+JQ'$ differ, since $J\ne0$. These are the interpolants of $F_\epsilon$ and $F_{\epsilon'}$ on the grid of $\pi_s$, so $F_\epsilon\ne F_{\epsilon'}$. Hence $\cF$ has the cardinality of the continuum.
+
+Finally let $\mathcal I\subseteq\cF$ be a maximal subset that is algebraically independent over $\Q(z)$. Every member of $\cF$ is algebraic over $\Q(z)(\mathcal I)$. The algebraic closure of a field generated over a countable field by an infinite set has the cardinality of that set, and is countable if the set is finite. Since $\cF$ is uncountable, $\mathcal I$ has the cardinality of the continuum. By Lemma~\ref{lem:descent}(b), every finite subset of $\mathcal I$ is algebraically independent over $\C(z)$. This completes the proof of Theorem~\ref{thm:A}. \qed
+
+\subsection{The cost of a correction}
+
+The exponent $1/\rho$ in Theorem~\ref{thm:A}(i) cannot be improved by a cleverer correction, and this is why $\varphi$ is the threshold on this side. The following proposition holds for every algebraic $\alpha$ with $0<|\alpha|<1$.
+
+\begin{proposition}\label{prop:cost}
+Let $L\ge1$ and let $k$ be the largest integer with $t^k\le L$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every polynomial $W=z^L+\sum_{i>L}w_iz^i$ with $W(x_k)=0$ satisfies $\log\|W\|_1\ge d^k\log(1/|\alpha|)\ge d^{-1}\log(1/|\alpha|)L^{1/\rho}$. In particular this holds if $W$ vanishes on every grid $z^{d^m}=x_{k'}$ with $t^{k'}(dt)^m\le L$.
+\item The polynomial $z^L\prod(1-x_{k'}^{-1}z^{d^m})$, the product over all pairs with $t^{k'}(dt)^m\le L$, vanishes on all these grids, and the logarithm of its norm $\|\cdot\|_1$ is $O(L^{1/\rho})$.
+\item Let $C'>0$. If $1/\rho>\gamma$, then for all large $L$ no power series $W=z^L+\sum_{i>L}w_iz^i$ with $\log(1+|w_i|)\le C'(1+i^\gamma)$ satisfies $W(x_k)=0$. If $1/\rho\le\gamma$, the polynomial in \textup{(b)} satisfies this coefficient bound for some $C'$ independent of $L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) From $W(x_k)=0$ we get $1=|\sum_{i>L}w_ix_k^{i-L}|\le|x_k|\,\|W\|_1$. So $\log\|W\|_1\ge\log(1/|x_k|)=d^k\log(1/|\alpha|)$. By the choice of $k$, $d^k=(t^k)^{1/\rho}>(L/t)^{1/\rho}=L^{1/\rho}/d$. The pair $(k,0)$ is among the frozen grids, since $t^k\le L$.
+
+(b) The logarithm of the norm is at most $\sum(d^{k'}\log(1/|\alpha|)+\log2)$ over the pairs. The estimate in the proof of Lemma~\ref{lem:sum} bounds this by $O(L^{1/\rho})$.
+
+(c) Using $(L+u)^\gamma\le L^\gamma+u^\gamma$ and $u^\gamma\le u$,
+\[
+\Bigl|\sum_{i>L}w_ix_k^{i-L}\Bigr|\le e^{C'(1+L^\gamma)}\sum_{u\ge1}e^{-u(d^k\log(1/|\alpha|)-C')}\le2e^{C'(2+L^\gamma)-d^k\log(1/|\alpha|)}
+\]
+once $d^k\log(1/|\alpha|)-C'\ge1$. Since $d^k>L^{1/\rho}/d$ and $1/\rho>\gamma$, the right side is less than one for large $L$, so $W(x_k)\ne0$. If $1/\rho\le\gamma$, the coefficients of the polynomial in (b) vanish below $L$ and are bounded by $\exp(O(L^{1/\rho}))\le\exp(O(i^\gamma))$ at every index $i\ge L$.
+\end{proof}
+
+So at index $L$, a correction that changes the coefficient of $z^L$ by one and preserves the value at $x_k$ costs $\gg L^{1/\rho}$ in logarithmic size, and Lemma~\ref{lem:sum} attains this order while preserving all the earlier grids at once. The coefficient bound \ref{I1} allows $L^\gamma$. The two exponents are compatible exactly when $\rho\ge\varphi$.

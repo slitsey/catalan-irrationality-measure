@@ -1,0 +1,159 @@
+\title[A golden-ratio threshold for arithmetic interpolation]{A golden-ratio threshold for arithmetic interpolation}
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+\date{December 29, 2026}
+
+\begin{abstract}
+Let $d,t\ge2$ be integers and $\rho=\log_dt$. An algebraic value of a solution of $F(z)=P(z,F(z^d))$, with $P\in\mathbb Z[z,Y]$ monic of degree $t$, forces the interpolating polynomials of $F$ on the circles $z^{d^m}=\alpha^{d^k}$ into one tower of number fields with controlled degrees, heights and denominators. We ask what such arithmetic interpolation data force on an integer power series when no functional equation is assumed. The answer changes at the golden ratio $\varphi$. If $\rho\ge\varphi$, one tower carries a continuum of algebraically independent series. If $\rho<\varphi$, the series carried by any tower and their coefficient subsequences have transcendence degree at most $\lfloor\rho/(1-\rho\gamma)\rfloor$ over $\mathbb C(z)$, with $\gamma=\rho/(1+\rho)$. They are countable, and rational when $2\rho^2<1$. Near the top of this range the data force a rational Mahler-type equation. As a corollary, for monic laws over $\mathbb Z$ and $d>t^{\sqrt2}$, the value $F(\alpha)$ is transcendental at every algebraic $\alpha$ in the punctured unit disc unless $F$ is rational.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}
+
+Let $d,t\ge2$ be integers. Throughout the paper we put
+\[
+\rho=\log_dt=\frac{\log t}{\log d},\qquad \gamma=\frac{\rho}{1+\rho},\qquad \lambda=1-\rho\gamma=\frac{1+\rho-\rho^2}{1+\rho},\qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+Let $F=\sum_{j\ge0}c_jz^j\in\Z[[z]]$, and let $\alpha$ be an algebraic number with $0<|\alpha|<1$. Put $x_k=\alpha^{d^k}$ for $k\ge0$. For $m\ge0$ and $0\le i<d^m$ let
+\[
+G_{m,i}(z)=\sum_{n\ge0}c_{i+d^mn}z^n,
+\qquad\text{so that}\qquad
+F(z)=\sum_{0\le i<d^m}z^iG_{m,i}(z^{d^m}).
+\]
+These are the generating series of the $d$-kernel of the sequence $(c_j)$ in the sense of Allouche and Shallit \cite{AlloucheShallit}. We call them the \emph{kernel series} of $F$. A \emph{tower} is a sequence of number fields $K_0\subseteq K_1\subseteq\cdots\subset\C$ with $\alpha\in K_0$ and $[K_{k+1}:K_k]\le t$ for all $k$. We write $h$ for the absolute logarithmic Weil height. For a vector $\beta=(\beta_1,\dots,\beta_n)$ of algebraic numbers, $h(\beta)$ is the height of the point $(1:\beta_1:\dots:\beta_n)$, and for a polynomial $R$ with algebraic coefficients, $h(R)$ is the height of its coefficient vector.
+
+\begin{definition}\label{def:data}
+The series $F$ has \emph{interpolation data at $\alpha$ in the tower $(K_k)$} if there are $C,B>0$ and a finite set $S$ of rational primes such that for all $j,k,m\ge0$:
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item\label{I1} $\log(1+|c_j|)\le C(1+j^\gamma)$;
+\item\label{I2} the polynomial $R_{k,m}(z)=\sum_{0\le i<d^m}G_{m,i}(x_k)z^i$ lies in $K_k[z]$, and its coefficients are integral at every prime of $K_k$ not above $S$;
+\item\label{I3} $h(R_{k,m})\le Bd^kt^m$.
+\end{enumerate}
+\end{definition}
+
+Condition \ref{I1} makes $F$ and all its kernel series converge on the open unit disc. By Lemma~\ref{lem:interp}, $R_{k,m}$ is the polynomial of degree less than $d^m$ that interpolates $F$ at all the roots of $z^{d^m}=x_k$. So the data concern whole circles of roots at once. For $m=0$ the polynomial $R_{k,0}$ is the number $F(x_k)$. Several of our results need only these numbers.
+
+\begin{definition}\label{def:depthzero}
+Let $(K_k)_{k\ge0}$ be number fields in $\C$. The series $F$ has \emph{data at depth zero at $\alpha$ in $(K_k)$ with constants $C,B$} if \ref{I1} holds and $F(x_k)\in K_k$ and $h(F(x_k))\le Bd^k$ for all $k\ge0$.
+\end{definition}
+
+Interpolation data in a tower give data at depth zero in the same tower. The motivating example is a solution of a monic polynomial law.
+
+\begin{proposition}\label{prop:laws}
+Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$, and let $F\in z\Z[[z]]$ be the solution of $F(z)=P(z,F(z^d))$. Then $F$ converges on the open unit disc and satisfies \ref{I1}. If $\alpha$ is algebraic with $0<|\alpha|<1$ and $F(\alpha)$ is algebraic, then the fields $K_k=\Q(\alpha,F(x_k))$ form a tower and $F$ has interpolation data at $\alpha$ in $(K_k)$.
+\end{proposition}
+
+So an algebraic value of such an $F$ produces interpolation data, and the question is what these data force. The exponents $\gamma$ and $d^kt^m$ in Definition~\ref{def:data} are those of Proposition~\ref{prop:laws}. Our first result says that above the golden ratio they force nothing.
+
+\begin{mainthm}\label{thm:A}
+Let $\rho\ge\varphi$, let $\alpha=1/2$, and let $K_k=\Q(3^{1/t^k})$, with the positive real root. There are $C,B>0$ depending only on $d$ and $t$, and a family $\cF\subset z+z^2\Z[[z]]$ of the cardinality of the continuum, such that every $F\in\cF$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $c_j>0$ for $j\ge2$, and $\log(1+|c_j|)\le C(1+j^{1/\rho})$ for all $j$.
+\item $R_{k,m}\in\cO_{K_k}[1/2][z]$ and $h(R_{k,m})\le Bd^kt^m$ for all $k,m\ge0$.
+\item The value $F(1/2)$ is a dyadic rational, the same for all $F\in\cF$.
+\item $F(2^{-d^k})$ generates $K_k$ for every $k\ge0$.
+\item $F$ is transcendental over $\C(z)$.
+\end{enumerate}
+Moreover $\cF$ contains a subfamily of the cardinality of the continuum that is algebraically independent over $\C(z)$.
+\end{mainthm}
+
+Since $1/\rho\le\gamma$ when $\rho\ge\varphi$, every member of $\cF$ has interpolation data at $1/2$ in the tower $(K_k)$, with $S=\{2\}$ and constants depending only on $d$ and $t$. The smallest pair is $(d,t)=(2,4)$. Theorem~\ref{thm:A} makes no assertion about series that satisfy a prescribed functional equation.
+
+Below the golden ratio the picture changes. Put
+\[
+r_*=\Bigl\lfloor\frac{\rho}{\lambda}\Bigr\rfloor=\Bigl\lfloor\frac{\rho}{1-\rho\gamma}\Bigr\rfloor .
+\]
+The number $\lambda$ is positive exactly when $\rho^2<\rho+1$, that is, when $\rho<\varphi$.
+
+\begin{mainthm}\label{thm:B}
+Let $\rho<\varphi$. Fix $\alpha$ and a tower $(K_k)$, and let $\cF$ be the set of all $F\in\Z[[z]]$ that have interpolation data at $\alpha$ in $(K_k)$, with constants and prime sets depending on $F$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The field generated over $\C(z)$ by all the series $G_{m,i}(z^{d^j})$, where $G_{m,i}$ runs over the kernel series of the members of $\cF$ and $j\ge0$, has transcendence degree at most $r_*$. The field generated over $\C(z)$ by the series $F(z^{d^j})$, $j\ge0$, where $F$ runs over all series with data at depth zero at $\alpha$ in $(K_k)$, has transcendence degree at most $r_*$.
+\item For every $F$ with data at depth zero at $\alpha$ in $(K_k)$ there is a nonzero $P\in\Q[z,Y_0,\dots,Y_{r_*}]$ with
+\[
+P\bigl(z,F(z),F(z^d),\dots,F(z^{d^{r_*}})\bigr)=0.
+\]
+\item Let $g_1,\dots,g_r$ be kernel series of members of $\cF$, or series $g(z^{d^j})$ with $g$ such a kernel series, and assume that they are algebraically independent over $\C(z)$. Then there is $\kappa>0$, depending on the list, with
+\[
+[\Q(\alpha,g_1(x_k),\dots,g_r(x_k)):\Q]\ge\kappa\,d^{kr\lambda}
+\]
+for all sufficiently large $k$.
+\item If $2\rho^2<1$, that is, if $d>t^{\sqrt2}$, then $r_*=0$, and every $F$ with data at depth zero at $\alpha$ in $(K_k)$ is a rational function.
+\end{enumerate}
+\end{mainthm}
+
+Part (iv) uses one classical step beyond (ii). A series in $\Z[[z]]$ that converges on the unit disc and is algebraic over $\C(z)$ is rational, by the theorem of P\'olya and Carlson \cite{Carlson1921}. With Proposition~\ref{prop:laws} it gives the following corollary.
+
+\begin{corBprime}
+Let $d,t\ge2$ be integers with $d>t^{\sqrt2}$. Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$, and let $F\in z\Z[[z]]$ be the solution of $F(z)=P(z,F(z^d))$. Then either $F$ is rational, or $F(\alpha)$ is transcendental for every algebraic $\alpha$ with $0<|\alpha|<1$.
+\end{corBprime}
+
+For monic laws over $\Z$ with $F(0)=0$, Corollary~B$'$ gives, at the archimedean place, the conclusion of the scalar transcendence theorem \cite[Theorem~1.2]{MT} at every algebraic $\alpha$ in the punctured unit disc, without its two non-vanishing conditions on the orbit of $\alpha$. That theorem holds at every place of $\Q$ and covers non-monic laws with coefficients in a number field, which Corollary~B$'$ does not.
+
+The next theorem shows that the arithmetic data leave only countably many series below the threshold, and finitely many once the constants are fixed.
+
+\begin{mainthm}\label{thm:C}
+Fix $\alpha$ and $C,B,D_0>0$. Consider the series $F\in\Z[[z]]$ with data at depth zero at $\alpha$ with constants $C,B$ in some fields $(K_k)$ with $[K_k:\Q]\le D_0t^k$ for all $k$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\rho<\varphi$, then for each such sequence $(K_k)$ only finitely many $F$ qualify. More precisely, there is $J=J(d,t,|\alpha|,C,B,D_0)$ such that two qualifying series for the same $(K_k)$ that agree through $c_J$ are equal.
+\item If $t<d$, then only finitely many $F$ qualify for all sequences $(K_k)$ together, and the same holds with a prefix bound $J$ depending on the same quantities.
+\item If $t=d$, then only finitely many $F$ qualify for all nested sequences $K_0\subseteq K_1\subseteq\cdots$ together.
+\item If $\rho<\varphi$, then the set of $F\in\Z[[z]]$ that have data at depth zero at some algebraic $\alpha$, in some tower and with some constants, is countable.
+\end{enumerate}
+\end{mainthm}
+
+Theorem~\ref{thm:B} bounds the number of algebraically independent kernel series. The last theorem shows that when this number is close to the bound, the data force a functional equation of Mahler type. For one series $F$ let $V_m$ be the field generated over $\C(z)$ by the kernel series $G_{s,i}$ with $s\le m$. Let $U=\bigcup_mV_m$, let $r=\trdeg_{\C(z)}U$, and put
+\[
+p=\frac{\rho}{\lambda}-r,\qquad U_j=\C\bigl(z,\{u(z^{d^j}):u\in U\}\bigr).
+\]
+
+\begin{mainthm}\label{thm:D}
+Let $\rho<\varphi$, and let $F$ have interpolation data at $\alpha$ in a tower $(K_k)$, with $r\ge1$. Then $p\ge0$, and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is $m_0$ with $[V_m:V_{m_0}]\ll((m+1)t^m)^p$ for all $m\ge m_0$.
+\item Assume $t^p<2$. Then $V_m=U$ for all large $m$, and there are a finite tuple $S$ of kernel series of $F$, containing $F$, and a tuple $R$ of rational functions over $\Q$ with
+\[
+S(z)=R\bigl(z,S(z^d)\bigr),
+\]
+where no denominator of $R$ vanishes identically at $(z,S(z^d))$. Put $\delta=[U_1:U]$. Then $\delta$ is finite and $[U_j:U]=\delta^j$ for all $j$. The fields $L_k=\Q(\alpha,S(x_k))$ satisfy $L_k\subseteq K_k$, and for large $k$ they are nested with $[L_{k+1}:L_k]\le\delta$. Moreover $\delta\ge d^{r\lambda}$ and $[K_k:L_k]\ll d^{k\lambda p}$. If $\delta=d^{r\lambda}$, then $[L_{k+1}:L_k]=\delta$ for all large $k$. If $p=0$, then also $\delta\le d^r$ and $[K_{k+1}:K_k]=t$ for all large $k$.
+\item Assume $t^p=2$. Then either $V_m=U$ for all large $m$, or $[V_m:V_{m-1}]=2$ for all large $m$.
+\end{enumerate}
+\end{mainthm}
+
+The degrees $[V_m:V_{m-1}]$, $\delta$ and $[U_j:U]$ are degrees of fields of functions. They are distinct from the degrees of the number fields $L_k$ and $K_k$. For $d>t$ a transcendental $F$ has $r=1$, and then $p=(2\rho^2-1)/(1+\rho-\rho^2)$. At $(d,t)=(7,4)$ this gives $p=0.0125\ldots$, so part (ii) applies. At $(d,t)=(2,2)$ we have $\rho/\lambda=2$, so part (ii) applies when $r=2$ and part (iii) when $r=1$. For a monic polynomial law, every kernel series of $F$ lies in $\C[z,F]$, so $V_0=U$ from the start (Remark~\ref{rem:examples}). The conclusion of (ii) then holds trivially, and Theorem~\ref{thm:D} says nothing new about the value $F(\alpha)$. Theorem~\ref{thm:D} does not lower any transcendence threshold.
+
+\emph{Why the golden ratio.} Both sides of the threshold come from the equation $\rho^2=\rho+1$. Take two series that agree through index $L-1$. On the circle $|z|=|x_k|$ with $t^k\approx L$, the product formula separates distinct algebraic values of height $O(d^k)$ in a field of degree $O(t^k)$. So a change of one unit at index $L$ must be compensated by a correction of logarithmic size about $d^k=L^{1/\rho}$ (Proposition~\ref{prop:cost}). Such a correction fits the coefficient bound \ref{I1} at index $L$ exactly when $1/\rho\le\gamma$, that is, when $\rho^2\ge\rho+1$. Theorem~\ref{thm:A} shows that it can be done while preserving every earlier grid. On the other side, the proof of Theorem~\ref{thm:B} builds an auxiliary combination whose order of vanishing $n$ is not known in advance. It is evaluated at the first row $d^k$ beyond $\ell^{1-\gamma}n^\gamma$, where $\ell$ is the degree. The comparison with the product formula then gives $n^{1-\rho\gamma}\ll\ell^{1+\gamma}$. This closes exactly when $\lambda=1-\rho\gamma>0$.
+
+\subsection{Earlier work}
+
+\emph{Rationality criteria.} Borel proved in 1894 that a power series with integer coefficients that defines a meromorphic function on a disc of radius larger than one is rational \cite{Borel1894}. P\'olya replaced the disc by a neighborhood of a compact set of transfinite diameter one \cite{Polya1928}. Dwork combined a complex and a $p$-adic disc whose radii have product larger than one \cite{Dwork1960}, and Bertrandias gave a common generalization of the theorems of P\'olya and Dwork \cite{Bertrandias1964}. Robinson \cite{Robinson1968} and Cantor \cite{Cantor1980} extended these results to several series based at distinct points of the projective line. Bost and Chambert-Loir extended the Borel--Dwork--P\'olya--Bertrandias theorem to algebraic curves of arbitrary genus \cite{BostCL2009}, and Chambert-Loir and No\^us extended Cantor's theorem to curves of arbitrary genus \cite{CLNous}. The theorem of P\'olya and Carlson \cite{Carlson1921} says that a series with integer coefficients and radius of convergence one is rational or has the unit circle as its natural boundary. All these criteria assume a continuation of the series beyond the unit disc, at one or several places. The series in this paper have radius exactly one and no continuation is assumed. The interpolation data in a growing tower take the place of the continuation. Theorem~\ref{thm:B}(iv) is the case where the conclusion is the classical one.
+
+\emph{Algebraicity criteria.} The theory of $G$-functions contains arithmetic algebraicity criteria \cite{Bombieri1981,Andre1989}. Calegari, Dimitrov and Tang proved an arithmetic holonomy bound, a quantitative refinement of Andr\'e's algebraicity criterion \cite[Theorem~2.0.1]{CDT2025}, and developed it into effective Diophantine approximation \cite{CDT2510}. Their data are a holomorphic map of the disc and integrality of coefficients, not interpolation on circles of roots. Xie proved that a local analytic subvariety defined over a number field $K$ is $K$-algebraic at a point $o$ if it contains $K$-points that converge to $o$ fast compared with their heights \cite[Theorem~1.3]{Xie}. His field is fixed. Theorem~\ref{thm:B} works in fields of degree up to $t^k$ at the $k$-th point and uses interpolation on whole circles.
+
+\emph{Algebraic values alone.} Algebraic values force nothing by themselves. St\"ackel constructed a transcendental entire function that takes algebraic values at all algebraic points \cite{Stackel1895}. Marques and Moreira constructed transcendental series in $\Z[[z]]$, analytic in the unit disc, whose nonzero coefficients have the form $\pm2^a3^b$ and which take rational values at all rational points of the disc \cite{MarquesMoreira}. Marques proved that for every real algebraic number larger than one there are continuum many transcendental series whose nonzero coefficients are algebraic with moduli in the powers of that number, and whose derivatives of all orders take algebraic values at all algebraic points of the disc \cite[Theorem~1.1]{Marques2026}. Mahler's Problem A, which asks for such a series with bounded integer coefficients and rational values at rational points, is open \cite{Marques2026}. Theorem~\ref{thm:A} is of a different kind. Its series share one tower with degree, height and integrality control on every grid, and contain a continuum of algebraically independent members.
+
+\emph{Mahler's method.} The transcendence theory of solutions of Mahler equations assumes the functional equation \cite{Nishioka96,AF17,AF,Philippon15,Zorin1309,BCZ16}. For the nonlinear equation $G(z)=z+G(z^d)^t$ with $d>t^{\sqrt2}$, the companion paper proves that $G(\alpha),G'(\alpha),G''(\alpha),\dots$ are algebraically independent at every algebraic $\alpha$ with $0<|\alpha|_w<1$, at every place $w$ of $\Q$ \cite[Theorem~1.1]{MT}. Theorem~\ref{thm:D} goes the other way. From arithmetic data it deduces a functional equation.
+
+\subsection{What is needed beyond the existing methods}
+
+The data of Definition~\ref{def:data} are weaker than continuation. At the $k$-th point the field has degree up to $t^k$, and a Liouville inequality pays this degree. A first difference between two series at index $L$ produces a number of size about $|x_k|^L$. The two quantities balance at $t^k\approx L^{\gamma\rho}$, and $\gamma\rho<1$ exactly when $\rho<\varphi$. So a uniqueness argument can only work below $\varphi$, and the first task is to show that above $\varphi$ there is genuinely no uniqueness. This needs a construction that preserves every grid exactly while remaining inside the coefficient budget. Approximation at one point is easy. The difficulty is to keep all earlier interpolants exact and the new ones arithmetic.
+
+Below $\varphi$ a single series can be handled by an auxiliary polynomial, but the order of vanishing of that polynomial is not under control. A row chosen in advance may be too early, where the tail swamps the first term, or too late, where the degree of the field is too large. The second task is to choose the row after the order is known, with constants that do not depend on the auxiliary basis. The third task is to turn a bound on transcendence degree into structure. This needs a way to measure the growth of the fields $V_m$ with the depth $m$, and here the full interpolation data at growing depth enter.
+
+\subsection{The new ideas}
+
+\begin{enumerate}
+\item \emph{Integer digit corrections on every grid.} The grids $z^{d^m}=x_k$ are visited in increasing order of $n=t^k(dt)^m$. At each step we add $z^nW(z)U(z)$, where $W$ is the product of $1-x_j^{-1}z^{d^l}$ over the earlier grids and $U$ has integer coefficients at most $|x_k|^{-1}$ in modulus. Every earlier interpolant stays exact. The new target interpolant is chosen in $\Z[3^{1/t^k},1/2][z]$ by a pigeonhole construction that controls all conjugates. The difference is then realized exactly by expanding the coefficients of a small real polynomial in base $|x_k|^{-1}$. The total cost of the vanishing products is $O(n^{1/\rho})$, which fits the budget $n^\gamma$ exactly when $\rho\ge\varphi$.
+\item \emph{An auxiliary combination priced at a row chosen after its order is known.} Lemma~\ref{lem:aux} constructs, by Siegel's lemma, an integral combination of monomials in a list of kernel series and a list of basis monomials. The combination is evaluated at the first row $d^k\ge A\ell^{1-\gamma}n^\gamma$, where $n$ is its order. The constants are uniform in the basis list. The resulting bound $n\ll\ell^{1+\rho/\lambda}$ gives the rank bound, and, with $\ell\asymp d^{k\lambda}$, a lower bound for the degrees of values at every late row.
+\item \emph{Growth of the kernel fields.} Adjoining $z^{1/d^m}$ turns the kernel series into the values $F(\zeta z^{1/d^j})$ at roots of unity $\zeta$. A shortest relation among the shifts of $F$ bounds the degree of each new value, which gives a basis of $V_m$ over $V_{m_0}$ by kernel monomials of degree $O(\log[V_m:V_{m_0}])$. Lemma~\ref{lem:aux} with these bases gives $[V_m:V_{m_0}]\ll((m+1)t^m)^p$. When $t^p<2$ this forces a stable depth. Reconstruction of a series from its kernel series then gives the rational Mahler equation.
+\item \emph{The degree cost of a first difference.} If two series with data at depth zero first differ at index $L$, then the field generated by their values at the first $x_k$ with $d^k\ge AL^\gamma$ has degree at least $\kappa L$ (Lemma~\ref{lem:firstdiff}). This one estimate gives all the finiteness statements of Theorem~\ref{thm:C}. Countability comes from a shortest relation among shifts with a nonzero partial derivative, which determines the series from a finite prefix.
+\end{enumerate}
+
+\subsection{Organization and notation}
+
+Section~\ref{sec:setting} collects the interpolation formula, analytic estimates for kernel series, the reconstruction identities and the descent of algebraic relations to $\Q(z)$, and proves Proposition~\ref{prop:laws}. Section~\ref{sec:construction} proves Theorem~\ref{thm:A} and explains the cost of a correction. Section~\ref{sec:rank} proves the auxiliary Lemma~\ref{lem:aux}, Theorem~\ref{thm:B} and Corollary~B$'$. Section~\ref{sec:finite} proves Theorem~\ref{thm:C}, and Section~\ref{sec:recovery} proves Theorem~\ref{thm:D}. Section~\ref{sec:questions} states open questions. Section~\ref{sec:construction} uses only Section~\ref{sec:setting}. Section~\ref{sec:rank} uses Section~\ref{sec:setting}. Section~\ref{sec:finite} uses Section~\ref{sec:setting} and, for part (iv), Theorem~\ref{thm:B}(ii). Section~\ref{sec:recovery} uses Lemma~\ref{lem:aux} and Theorem~\ref{thm:B}.
+
+We write $\sigma$ for the operator $\sigma f(z)=f(z^d)$ on $\C((z))$. It is an injective homomorphism of fields. The rank of a set of series is its transcendence degree over $\C(z)$. For a power series $f$ convergent on the unit disc and $s>0$ we write $M_f(s)=\max_{|z|=e^{-s}}|f(z)|$. The notation $A\ll B$ means $A\le cB$ for a constant $c$ that does not depend on the indices $k$, $m$, $n$, $\ell$ in question.

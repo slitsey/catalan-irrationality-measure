@@ -1,0 +1,443 @@
+% Section 8: orders of the finite images.
+\section{Orders}\label{sec:orders}
+
+This section computes the orders of two families of finite groups: the images
+of the global group at each finite length, and the Galois groups of the normal
+closures of the branches at $y=0$. When the group in question is the full group
+$P(C)$ or $\cA^+\cap\cA(C)$ of a coefficient ring, its elements are fractional
+linear maps, and the M\"obius form of Lemma~\ref{grp:lem:5.1} writes the group
+as a product of two subgroups with simple actions. A linearization lemma
+(Section~\ref{grp:sec:5.2}) reduces the order of the image on a finite quotient
+to the index of a module of functions. For the global group the index is
+computed with Stirling numbers. For the branches it is computed by a weighted
+form of Bhargava's $p$-orderings.
+
+Throughout the section $n\ge2$, $p\nmid n$ and the hypotheses at $y=0$ hold.
+The letter $N$ denotes a length in the tower. \emph{In this section $e_j$
+denotes the exponent $E_j$ of the coefficient ring in use.} For the usual ring
+this is the $e_j$ of Section~\ref{grp:sec:groups}. With this convention the
+statements below hold uniformly for the three rings.
+
+\subsection{A linearization lemma}\label{grp:sec:5.2}
+
+The orders of the finite images are indices of modules of functions. The
+reduction rests on the following lemma, applied once to the whole space
+$p\Zp$ and once to the ball of a branch.
+
+\begin{lemma}\label{grp:lem:5.2}
+Let $\cE$ be a set, $\Int$ the ring of functions $\cE\to\Zp$,
+$\nu:\cE\to\Q_p$ a function, $\cC\subseteq\Int$ a subring, and $X,X',X''$
+ideals of $\cC$ with
+\[
+ X''X\subseteq X',\qquad X'\subseteq p\Int,\qquad \nu X''\subseteq p\Int,\qquad \nu^2X''\subseteq\Int .
+\]
+For $N\ge0$ let $\mathsf A$ be the set of classes modulo $p^N\Int$ of the
+functions $\nu+x+\nu x'$ with $x\in X$, $x'\in X'$, and $\mathsf U$ the set of
+classes of the functions $\nu/(1+\nu\Gamma)$ with $\Gamma\in X''$. Then
+\[
+ \frac{|\mathsf A|\cdot|\mathsf U|}{|\mathsf A\cap\mathsf U|}=\big[X+\nu X'+\nu^2X''+p^N\Int:p^N\Int\big].
+\]
+\end{lemma}
+
+In this lemma $\Gamma$ denotes a function, not the local group.
+
+\begin{proof}
+Put $V=X+\nu X'+p^N\Int$, a $\cC$-module. Then $|\mathsf A|=[V:p^N\Int]$.
+Since $\nu/(1+\nu\Gamma)-\nu/(1+\nu\Gamma')=\nu^2(\Gamma'-\Gamma)$ times a unit,
+$|\mathsf U|=|X''/\mathfrak b|$ with $\mathfrak b=\{\Gamma:\nu^2\Gamma\in p^N\Int\}$,
+and $|\mathsf A\cap\mathsf U|=|\mathfrak s/\mathfrak b|$ with
+$\mathfrak s=\{\Gamma\in X'':\mathsf e(\Gamma)\in V\}$ and
+$\mathsf e(\Gamma)=\nu/(1+\nu\Gamma)-\nu=-\nu^2\Gamma/(1+\nu\Gamma)$. Let
+$\mathfrak a_m=\{\Gamma\in X'':\nu^2\Gamma\in X+\nu X'+p^m\Int\}$, an ideal of
+$\cC$ with $\mathfrak a_0=X''$, and $\mathfrak a=\mathfrak a_N$. We claim
+$\mathfrak s=\mathfrak a$. Then
+$|\mathsf A||\mathsf U|/|\mathsf A\cap\mathsf U|=[V:p^N\Int]\cdot|X''/\mathfrak a|$,
+and $X''/\mathfrak a\cong(\nu^2X''+V)/V$, which is the assertion.
+
+($\mathfrak a\subseteq\mathfrak s$.) Let $\Gamma\in\mathfrak a$ and
+$M_k=(\nu\Gamma)^k\nu^2\Gamma$. Then $M_0\in V$. If
+$M_{k-1}\equiv x+\nu x'\bmod p^N\Int$, then
+$M_k\equiv\nu(\Gamma x)+\nu^2(\Gamma x')$. Here $\Gamma x\in X'$ and
+$\Gamma x'\in\mathfrak a$, since $\mathfrak a$ is an ideal, so $M_k\in V$, using
+that $\nu\Gamma\in\Int$ preserves $p^N\Int$. Now
+$\mathsf e(\Gamma)=\sum_k(-1)^{k+1}M_k$ with $M_k\in p^k\Int$.
+
+($\mathfrak s\subseteq\mathfrak a$.) Let $\Gamma\in\mathfrak s$ with
+$\mathsf e(\Gamma)\equiv x+\nu x'\bmod p^N$. Then
+$-\nu^2\Gamma=\mathsf e(\Gamma)(1+\nu\Gamma)\equiv\mathsf e(\Gamma)+\nu(\Gamma x)+(\nu^2\Gamma)x'$.
+If $\Gamma\in\mathfrak a_m$ with $m<N$, write $\nu^2\Gamma=x_1+\nu x_1'+p^m\iota$.
+Then $(\nu^2\Gamma)x'=x_1x'+\nu x_1'x'+p^m\iota x'\in X+\nu X'+p^{m+1}\Int$,
+because $x'\in p\Int$. So $\Gamma\in\mathfrak a_{m+1}$, and induction from
+$\mathfrak a_0$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{grp:cor:5.2}
+Let a group $\cG$ of bijections of a set $\cE$ with coordinate $\nu$ be a
+product $\cG=\mathcal B\cdot\mathcal U$ of two subgroups acting by
+$\nu\mapsto\nu+x+\nu x'$ and $\nu\mapsto\nu/(1+\nu\Gamma)$, with all
+$(x,x')\in X\times X'$ and all $\Gamma\in X''$ occurring. Then the image of
+$\cG$ on $\cE$ modulo $p^N$ has order
+$[X+\nu X'+\nu^2X''+p^N\Int:p^N\Int]$.
+\end{corollary}
+
+\begin{proof}
+For subgroups $\mathsf A,\mathsf U$ of a finite group,
+$|\mathsf A\mathsf U|=|\mathsf A||\mathsf U|/|\mathsf A\cap\mathsf U|$. Apply
+Lemma~\ref{grp:lem:5.2}.
+\end{proof}
+
+\subsection{The order of the global group}\label{grp:sec:5.3}
+
+Let $C$ be the usual ring or $C_Q$. Apply Corollary~\ref{grp:cor:5.2} with
+$\cE=\Zp\ni w$, $\nu=pw$, $\cC=\{F(pw):F\in C\}$,
+$X=\{b(pw):b\in C,\ b(0),b'(0)\in p\Zp\}$, $X'=\{a(pw):a\in C,\ a(0)\in p\Zp\}$
+and $X''=\cC$. By Lemma~\ref{grp:lem:5.1}(c),
+$\cA^+\cap\cA(C)=B^+_{\rm adm}U^-$, and $B^+_{\rm adm}$ acts by
+$\nu\mapsto\nu+b+(a-1)\nu$ while $U^-$ acts by $\nu\mapsto\nu/(1+c\nu)$. The
+hypotheses of Lemma~\ref{grp:lem:5.2} hold, since $X\subseteq X'\subseteq p\Int$.
+So the image of $\cA^+\cap\cA(C)$ on $p\Zp/p^N$ has the order of $\mathfrak T$
+modulo $p^N$, where $\mathfrak T=X+pwX'+p^2w^2\cC$ is the closed span of
+\[
+ p,\qquad p^2w,\qquad p^{\,j+e_{j-1}}w^j\quad(j\ge2),
+\]
+because $\min(\epsilon_j,\epsilon_{j-1},\epsilon_{j-2})=e_{j-1}$ for $j\ge2$,
+with $\epsilon_0=0$.
+
+\begin{lemma}\label{grp:lem:5.3}
+$\mathfrak T=\widehat\bigoplus_{j\ge0}p^{T(j)}\Zp\binom wj$ with $T(0)=1$,
+$T(1)=2$ and $T(j)=j+v_p(j!)+e_{j-1}$ for $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+We have $w^j=\sum_{i\le j}S(j,i)\,i!\binom wi$, with $S$ the Stirling numbers of
+the second kind. The claim is unitriangularity: for $2\le i<j$,
+$j-i+v_p(S(j,i))\ge e_{i-1}-e_{j-1}$. The components at $i=1$ have valuation at
+least $j\ge2$, $S(j,0)=0$, and the entries tend to $0$ away from the diagonal.
+For $C_Q$ this is immediate, since all exponents are $0$ or $1$. For the usual
+ring let $a=v_p(j(j-1)(j-2))=v_p(j_0)$ with $j_0\in\{j,j-1,j-2\}$, and $m=j-i$.
+The right side is at most $\min(\kappa',a)$. If $m\ge\min(\kappa',a)$ we are
+done. If $m\le2$ and $j_0\in\{i,i-1,i-2\}$, then $e_{i-1}\le e_{j-1}$. The
+remaining cases with $m\le2$ are $m=1$, $j_0=j$, where $S(j,j-1)=\binom j2$ has
+valuation $a$, and $m=2$, $j_0\in\{j,j-1\}$, where
+$S(j,j-2)=\binom j3+3\binom j4$ has valuation at least $a-1$. For $3\le m<a$
+write $S(j,j-m)=\sum_{r=1}^mS_2(m+r,r)\binom j{m+r}$, with $S_2$ the associated
+Stirling numbers, and $\binom js=\sum_{i'\le2}\binom{j-j_0}{i'}\binom{j_0}{s-i'}$
+with $s-i'\ge2$. Then
+$v_p\binom{j_0}{s'}\ge a-v_p(s')\ge a-\lfloor\log_p(2m)\rfloor\ge a-m$.
+\end{proof}
+
+We now prove part (1) of Theorem~\ref{grp:thm:5.3}.
+
+\begin{proof}[Proof of Theorem~\ref{grp:thm:5.3}\textup{(1)}]
+By (F3) the multiplier is determined on $p\Zp/p^N$ for $N\ge2$, so
+$|G^\geo_N|=|T_g|\cdot|(\cA^+\cap\cA(C))_N|$. By Lemma~\ref{grp:lem:5.3} the
+second factor is $p^{\sum_j\max(0,N-T(j))}$, which is the displayed sum. Since
+$j+v_p(j!)=jp/(p-1)+O(\log j)$, the terms are nonzero only for
+$j\le N(p-1)/p+O(\log N)$, the exponents $e_j$ are bounded, and the sum is
+$(p-1)N^2/(2p)+O(N\log N)$. The arithmetic group is (F3) with (F2). Since
+$0\le e_j\le\kappa$ for the usual ring and $x\mapsto\max(0,x)$ is $1$-Lipschitz,
+at most $N$ terms change, each by at most $\kappa$.
+\end{proof}
+
+For $p=3$ and $\Phi=[2]T^2$, condition (H0) holds, since $\varepsilon=0$, and
+$d=2$. So Theorem~\ref{grp:thm:5.3}(1) gives $|G^\geo_3|=2\cdot3^4=162$.
+
+For the iterated wreath product of $N-1$ copies of $C_p$, the Sylow
+$p$-subgroup of $\Sym(p^{N-1})$, the exponent is $(p^{N-1}-1)/(p-1)$. For the
+pair of Proposition~\ref{grp:prop:3.7D}(5) at $p=5$ and $N=7$ the wild
+exponents are $21$ for $\Phi_1$, with $e_1,\dots,e_5=0,1,1,1,1$ for $C_{25}$,
+and $22$ for $\Phi_2$, with $e_1,\dots,e_5=0,1,1,0,0$ for the usual ring with
+$\kappa=1$. The terms are $6,5,5,3,2,0$ and $6,5,5,3,2,1$.
+
+\begin{proposition}\label{grp:prop:5.5}
+In the situation of Theorem~\ref{grp:thm:5.3}\textup{(1)}, length one is
+trivial and length two has group $\Fp\rtimes T_g$. The wild part of
+$G^\geo_N$ is a Sylow $p$-subgroup of the symmetric group on $\Sol_N$ exactly
+for $N\le2$, and for $N=3$ when $p=3$. For every $\Phi$ satisfying the
+hypotheses at $y=0$, the derived lengths of the finite images of $\Gamma$ are
+unbounded.
+\end{proposition}
+
+\begin{proof}
+Write $W_N$ for the wild exponent of Theorem~\ref{grp:thm:5.3}(1). Then
+$W_1=0$, $W_2=1$, and $W_3=2+1+1=4$ since $e_1=0$. This equals
+$(p^2-1)/(p-1)=p+1$ if and only if $p=3$. In general
+$W_N\le(N-1)+(N-2)+\sum_{j=2}^{N-1}(N-j)$, so $W_{N+1}-W_N\le N+1$, while the
+Sylow exponent grows by $p^{N-1}\ge N+1$. Since $W_3=4<p+1$ for $p\ge5$ and
+$W_4\le8<13$ for $p=3$, the wild order is strictly smaller than the Sylow
+order from $N=3$ for $p\ge5$ and from $N=4$ for $p=3$, even for the ambient
+group $\cA^+\cap\cA(C)$.
+
+If a closed subgroup of $\Nott(\Zp)$ has nonzero graded pieces at all weights
+$\ge a$, its derived group has nonzero graded pieces at all weights
+$j\ge2a+1$, by bracketing the weights $a$ and $j-a$: the leading coefficient
+$\pm(j-2a)xy$ of Section~\ref{grp:sec:groups} is nonzero in $\Zp$. By
+Proposition~\ref{grp:prop:lie} every $\gr_j\Gamma$ is nonzero, so every derived
+subgroup of $\Gamma$ is nontrivial. As $\Gamma$ acts faithfully on the inverse
+limit of the finite balls, the derived lengths of its finite images are
+unbounded.
+\end{proof}
+
+\subsection{The groups of the branches}\label{grp:sec:5.4}
+
+Fix a departure $\ell$ and a branch $z_0$ with $v_p(z_0)=\ell$ in a $C$-chart
+at $g_*$. By Theorem~\ref{set:thm:B} and Proposition~\ref{grp:prop:2}, the
+$\Gamma$-orbit of $z_0$ is the ball $z_0+p^{2\ell}\Zp$, with labels $n_0+\Zp$.
+It is the set of embeddings of the branch. So the Galois group of the normal
+closure of $M_r/K$ is the image of $\Gamma$ on this ball modulo
+$p^{2\ell+r}$, and over $F$ it is the image of $\Gamma\rtimes\mu_d$ on the $d$
+balls $sz_0+p^{2\ell}\Zp$, of order $d$ times the order of the image of
+$\Gamma$ on their union.
+
+Let $C$ be the usual ring, the ring $C^1$ in the situation of
+Proposition~\ref{grp:prop:3.7D}(3), or $C_Q$. Apply
+Corollary~\ref{grp:cor:5.2} with $\cE$ the ball, or the $d$ balls, in the
+label coordinate $\nu=n=1/z$, with $N=r$, $\cC=X=\{F(1/n):F\in C\}$,
+$X'=\{F(1/n):F\in C_0\}$, $X''=\{F(1/n):F\in C_{00}\}$, and
+$\cG=P(C)=B^-_1U^+_0$ (Lemma~\ref{grp:lem:5.1}(d)). Here $B^-_1$ acts by
+$n\mapsto\gamma+an=n+\gamma+n(a-1)$ and $U^+_0$ by $n\mapsto n/(1+n\beta)$. The
+hypotheses of Lemma~\ref{grp:lem:5.2} hold: since $z\in p^\ell\Zp$,
+$C_0\subseteq p\Int$ on the ball, $n\beta=\beta(z)/z\in p\Int$,
+$n^2\beta=\beta(z)/z^2\in\Int$, and $C_{00}C\subseteq C_0$. So the image of
+$P(C)$ has the order of $X+nX'+n^2X''=\{\gamma(z)+a(z)/z+\beta(z)/z^2\}$ modulo
+$p^r$. In this module the coefficient of $z^k$ ranges over
+$p^{\min(\epsilon_k,\epsilon_{k+1},\epsilon_{k+2})}\Zp=p^{e_{k+1}}\Zp$. In the
+label coordinate, it is the set
+\[
+ \fL=\Big\{\,n\mapsto\sum_{k\ge0}t_kn^{-k}\ :\ t_k\in p^{e_{k+1}}\Zp\Big\},
+\]
+the set of first-order displacements of $P(C)$. So, if $\Gamma=P(C)$,
+\begin{equation}\label{grp:eq:5.3}
+\begin{gathered}
+ |G_K(M_r)|=\big[\fL+p^r\Int:p^r\Int\big]\ \text{on the ball},\\
+ |G_F(M_r)|=d\cdot\big[\fL+p^r\Int:p^r\Int\big]\ \text{on the $d$ balls},
+\end{gathered}
+\end{equation}
+where $G_K(M_r)$ and $G_F(M_r)$ are the Galois groups of the normal closures of
+$M_r$ over $K$ and over $F$. Without this hypothesis these are upper bounds,
+since $\Gamma\subseteq P(C)$.
+
+\emph{Elementary divisors.} On the ball write $z=z_0Y$ with
+$Y=(1+z_0x)^{-1}$, where $n=n_0+x$. Then $Y$ ranges over
+$1+p^\ell\Zp=\gamma^{\Zp}$ with $\gamma=1+p^\ell$. Write $Y=\gamma^\xi$, which
+identifies the ball with $\Zp$. So $\fL$ on the ball is the closed span of the
+functions $p^{E_k}\gamma^{k\xi}$ times units, with $E_k=k\ell+e_{k+1}$,
+$k\ge0$. Over $F$, the functions on the $d$ balls decompose into the
+eigenspaces of $\mu_d$, for the characters $s\mapsto s^c$, $c\in\Z/d$, since
+$p\nmid d$. The eigenspace $c$ of $\fL$ is spanned by the $p^{e_{k+1}}z^k$ with
+$k=c+dj$. On the ball $s=1$ factor out the unit $Y^c$ and write
+$Y^d=\gamma^\xi$. This gives the span of $p^{E^{(c)}_j}\gamma^{j\xi}$ with
+$E^{(c)}_j=(c+dj)\ell+e_{c+dj+1}$, $j\ge0$. In this subsection $\gamma=1+p^\ell$
+and $E_k$ denotes these weights.
+
+\begin{lemma}[Weighted orderings]\label{grp:lem:5.4}
+Let $\ell\ge1$, $\gamma=1+p^\ell$, and $E:\Z_{\ge0}\to\Z_{\ge0}$ with
+$E_k\to\infty$. Choose $k'_0,k'_1,\dots$ successively so that
+$k'_i\notin\{k'_t:t<i\}$ minimizes $E_k+\sum_{t<i}v_p(k-k'_t)$, and let
+$\sw_i$ be this minimum. Then $\sw_0\le\sw_1\le\cdots$, and the closed
+$\Zp$-span $\fL_E$ of the functions $p^{E_k}\gamma^{k\xi}$, $k\ge0$, in
+$\Int=C(\Zp,\Zp)$ is $\widehat\bigoplus_ip^{i\ell+\sw_i}\Zp\,b_i$ for a suitable
+orthonormal basis $(b_i)$ of $\Int$. So the numbers $\sw_i$ do not depend on
+the choices, and
+$\log_p[\fL_E+p^r\Int:p^r\Int]=\sum_i\max(0,r-i\ell-\sw_i)$.
+\end{lemma}
+
+\begin{proof}
+$\sw_{i+1}\ge\sw_i$, as the minimum of a larger function over a smaller set.
+Put $\gamma^k-1=p^\ell t_k$. Then $t_k\in\Zp$ and $v_p(t_k-t_{k'})=v_p(k-k')$,
+since $\gamma^k-\gamma^{k'}=\gamma^{k'}(\gamma^{k-k'}-1)$. In the Mahler basis,
+$p^{E_k}\gamma^{k\xi}=\sum_ip^{E_k+i\ell}t_k^i\binom\xi i$, so the matrix of
+$\fL_E$ is $\mathsf A_{k,i}=p^{E_k}t_k^ip^{i\ell}$. Let
+$Q_i(T)=\prod_{t<i}(T-t_{k'_t})=\sum_{j\le i}u_{ji}T^j$, with $u_{ji}\in\Zp$ and
+$u_{ii}=1$. The matrix $\mathsf U=\big(u_{ji}p^{(i-j)\ell}\big)_{j\le i}$ is
+integral and upper unitriangular, and so is $\mathsf U^{-1}$, with
+$(\mathsf U^{-1})_{ij}\in p^{(j-i)\ell}\Zp$. So
+$b_i'=\sum_{j\ge i}(\mathsf U^{-1})_{ij}\binom\xi j$ converges, and $(b_i')$ is
+again an orthonormal basis of $\Int$. In it the matrix is
+$\mathsf A'=\mathsf A\mathsf U$ with $\mathsf A'_{k,i}=p^{E_k+i\ell}Q_i(t_k)$. By
+the choice of the $k'_i$,
+$v_p(\mathsf A'_{k,i})=i\ell+E_k+\sum_{t<i}v_p(k-k'_t)\ge i\ell+\sw_i$ for
+$k\notin\{k'_t:t<i\}$, with equality for $k=k'_i$, and $\mathsf A'_{k'_t,i}=0$
+for $t<i$. So $\mathsf A'=\mathsf B\cdot\mathrm{diag}(p^{i\ell+\sw_i})$ with
+$\mathsf B$ integral, and the rows $k'_0,k'_1,\dots$ of $\mathsf B$ form a lower
+triangular matrix with unit diagonal. Hence the span of the rows of $\mathsf B$
+is dense in $\Int$, since modulo $p^r$ only the columns with $i\ell<r$ matter,
+and $\fL_E=\widehat\bigoplus p^{i\ell+\sw_i}\Zp b_i'$. The exponents
+$i\ell+\sw_i$ increase strictly, so they are determined by $\fL_E$.
+\end{proof}
+
+For $E=0$ and $\ell=0$ this is the description of integer-valued polynomials
+by $p$-orderings due to Bhargava \cite{Bhargava1997,Bhargava2009}. The
+independence of the greedy values from the choices in the weighted case is
+also proved by Grinberg and Petrov \cite[Corollary~5.1]{GrinbergPetrov2021}.
+
+We now prove part (2) of Theorem~\ref{grp:thm:5.3}.
+
+\begin{proof}[Proof of Theorem~\ref{grp:thm:5.3}\textup{(2)}]
+By Section~\ref{grp:sec:3.8} the group over $F$ is $\Gamma\rtimes\mu_d$, so the
+index formula \eqref{grp:eq:5.3} applies, and Lemma~\ref{grp:lem:5.4} computes
+the indices on each eigenspace. If $\sup_je_j\le\ell$, then for $k>i$
+\[
+ E_k+\sum_{t<i}v_p(k-t)=k\ell+e_{k+1}+v_p\Big(\binom kii!\Big)\ge i\ell+\ell+v_p(i!)\ge i\ell+e_{i+1}+v_p(i!),
+\]
+the value at $k=i$. So $k'_i=i$ is a valid choice. The same argument applies
+with $(c+dk)\ell\ge(c+di)\ell+\ell$. For the usual ring $e_j\le\kappa$, so
+$\kappa\le\ell$ suffices. Without the hypothesis $\Gamma=P(C)$, the same
+computation bounds the orders from above, by \eqref{grp:eq:5.3}.
+\end{proof}
+
+For $\kappa>\ell$ the diagonal formulas can fail. For $p=5$, $\kappa=2$ and
+$\ell=1$, the diagonal exponents at $a=22,23$ are $50,50$, with $e_{23}=2$ and
+$e_{24}=0$. In Lemma~\ref{grp:lem:5.4} the index $k=23$, with $e_{24}=0$, is
+chosen at step $22$ before $k=22$, and the elementary divisors there are
+$49,51$. So the order at $r=50$ exceeds the diagonal count by a factor $p$.
+For the pair of Proposition~\ref{grp:prop:3.7D}(5) at $\ell=1$ and $r=7$ the
+exponents of Theorem~\ref{grp:thm:5.3}(2) are $13$ for $\Phi_1$ and $14$ for
+$\Phi_2$.
+
+\emph{Consistency with the thresholds.} Assume (I). On the ball write
+$Y=1+p^\ell x''$ with $x''\in\Zp$. The rows $k\ge1$ are congruent to
+$p^{e_{k+1}+k\ell}$ times constants plus $kp^{e_{k+1}+(k+1)\ell}x''$ modulo
+$p^{e_{k+1}+(k+2)\ell}$, and $e_{k+1}+(k+1)\ell+v_p(k)\ge2\ell+\kappa$ with
+equality for $k=1$, since $e_2=\kappa$. The quadratic terms have exponent at
+least $4\ell+\kappa$. So the image is cyclic of order $p^r$ exactly for
+$r\le2\ell+\kappa$, and it has order $p^{r+1}$ at $r=2\ell+\kappa+1$. This
+agrees with \cite[Theorem~4.2(1)]{W1}, where $M_r/K$ is cyclic exactly for
+$r\le2\ell+\kappa$ and its first normal closure has degree $p^{2\ell+\kappa+2}$.
+Over $F$ the eigenspace $c=1$ starts at exponent $\ell+e_2=\ell+\kappa$, which
+agrees with the threshold $m=\ell+\kappa$ of \cite[Theorem~4.2(2)]{W1}.
+
+\emph{The dependent tie of Proposition~\ref{grp:prop:3.7D}(4).} Here
+$\Gamma=M_2$ is a proper subgroup of $P_1$, and the ball matters even at fixed
+departure.
+
+\begin{proposition}\label{grp:prop:5.5tie}
+Let $p=5$ and $\Phi=[4]T^{49}+T^{110}+T^{174}$, with $\zeta=1$ in
+Proposition~\ref{grp:prop:3.7D}(4). Let $u_0=z_0/5^\ell\bmod5$ and let $P(r)$
+be the first sum of Theorem~\ref{grp:thm:5.3}(2) with $p=5$ and $\kappa=1$.
+Here $d=1$. The exponent of $|G_K(M_r)|=|G_F(M_r)|$ is
+\begin{equation}\label{grp:eq:5.5}
+ P(r)-[r>2\ell+1]-
+ \begin{cases}
+ [r>4\ell+1]&\ell\ge2,\\
+ [r>6]+[r=6][u_0=3]&\ell=1.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction to two characters.} Let $J$ be the pointwise stabilizer in
+$P_1$ of the ball modulo $5^{2\ell+r}$. The image of $\Gamma=M_2$ on the ball has
+order $|P_1/J|/[P_1:M_2J]$, and $\log_5|P_1/J|=P(r)$ by
+Theorem~\ref{grp:thm:5.3}(2) for the usual ring. For the inclusions
+$M_2\subset M\subset P_1$, each of index $5$, $[P_1:MJ]=5$ if and only if the
+character $\chi_{n^3}-\chi_1$ cutting out $M$ vanishes on $J$, and
+$[MJ:M_2J]=5$ if and only if the character $\psi=c'+2\chi_{\rm new}+c\chi_1$
+cutting out $M_2$ in $M$ vanishes on $M\cap J$. So the exponent is $P(r)$ minus
+the number of these two characters that vanish. Since $J$ decreases as $r$
+grows, a character that is nonzero on $J$ (respectively $M\cap J$) at some $r$
+is nonzero at every smaller $r$.
+
+\emph{Coordinates.} For $h\in P_1$ write
+$f(z)=1/h(z)-1/z=\sum_{i\ge0}C_iz^i$. For $h=z+b_1z^2+b_2z^3+b_3z^4+\cdots$,
+\[
+ C_0=-b_1,\qquad C_1=b_1^2-b_2=-\Schw(h)(0),\qquad C_2=-(b_3-2b_1b_2+b_1^3)=-\tfrac14\Schw_1(h),
+\]
+by the formulas in the proof of Proposition~\ref{grp:prop:3.7D}(4). As
+$\Schw(h)\equiv0\bmod5$, $5\mid C_1$ and $5\mid C_2$. In these coordinates, with
+$[\zeta]=1$,
+\[
+ \chi_1=-C_0,\qquad \chi_{n^3}-\chi_1=C_0-\frac{C_1}5,\qquad
+ c'=\frac{C_0}5-\frac{C_1}{25},\qquad \chi_{\rm new}=\frac{C_2}5-2C_0^2
+\]
+modulo $5$, using $s_1=\Schw_1/5=-4C_2/5\equiv C_2/5$, and $M$ is defined by
+$C_1\equiv5C_0\bmod25$.
+
+\emph{The condition for $J$.} Write $z_0=5^\ell u$ with $u\in\Z_5^\times$, so
+$u\equiv u_0\bmod5$. On the ball $z=z_0+5^{2\ell}x$, $x\in\Z_5$, and
+$h(z)\equiv z\bmod5^{2\ell+r}$ is equivalent to $f(z)\equiv0\bmod5^r$, since
+$v_5(zh(z))=2\ell$. Expand $f(z_0+5^{2\ell}x)=\sum_{k\ge0}a_kx^k$ with
+\begin{gather*}
+ a_0=f(z_0),\qquad a_1=5^{2\ell}\big(C_1+2C_2z_0+3C_3z_0^2+\textstyle\sum_{i\ge4}iC_iz_0^{i-1}\big),\\
+ a_2=5^{4\ell}\big(C_2+3C_3z_0+\textstyle\sum_{i\ge4}\binom i2C_iz_0^{i-2}\big),\qquad
+ a_3=5^{6\ell}\big(C_3+\textstyle\sum_{i\ge4}\binom i3C_iz_0^{i-3}\big),
+\end{gather*}
+and $v_5(a_k)\ge2\ell k\ge8\ell$ for $k\ge4$. We use only $r\le4\ell+2$ for
+$\ell\ge2$ and $r\le7$ for $\ell=1$, so $r<8\ell$ in all cases. The Mahler
+coefficients of $\sum_ka_kx^k$ are $\Delta^j(0)=j!\sum_{k\ge j}S(k,j)a_k$. For
+$j\le3$, $j!$ is a unit and the terms $k\ge4$ vanish modulo $5^r$. So $h\in J$
+if and only if $a_0\equiv a_1\equiv a_2\equiv a_3\equiv0\bmod5^r$.
+
+In $a_1/5^{2\ell}$ the terms with $i\ge4$ have valuation at least $3\ell$, in
+$a_2/5^{4\ell}$ at least $2\ell$, and in $a_3/5^{6\ell}$ at least $\ell$. On $J$
+the condition on $a_0$ gives $C_0\equiv-(C_1z_0+C_2z_0^2+\cdots)\equiv0\bmod5$.
+So $\chi_1$ vanishes on $J$. If moreover $h\in M$, then $25\mid C_1$, and for
+$r\ge2$ the same condition gives $25\mid C_0$, because $C_1z_0$, $C_2z_0^2$ and
+$C_iz_0^i$, $i\ge3$, have valuation at least $3$. Hence, for $r\ge2$,
+\[
+ \chi_{n^3}-\chi_1\equiv-\frac{C_1}5\ \text{on }J,\qquad
+ \psi\equiv-\frac{C_1}{25}+2\,\frac{C_2}5\ \text{on }M\cap J .
+\]
+
+\emph{Explicit elements.} For $C_0\in\Z_5$, $C_1,C_2\in5\Z_5$ and $\beta\in\Z_5$ put
+$g=z/(1+(C_0+C_1z+C_2z^2)z)$ and $h=g\circ\epsilon_4(-\beta)$. The element $g$ is
+fractional linear with entries in the usual ring for $\kappa=1$, so
+$g\in P_1$ by Lemma~\ref{grp:lem:5.1}(a), and $\epsilon_4(-\beta)\in P_1$ because
+$e_4=0$. Since $1/h-1/z=(1/g-1/z)\circ\epsilon_4(-\beta)+(1/\epsilon_4(-\beta)-1/z)$,
+\[
+ f_h(z)=C_0+C_1B+C_2B^2+\beta z^3/(1-\beta z^4),\qquad B=z-\beta z^5 .
+\]
+On the ball $v_5(z)\ge\ell$, so $f_h(z)\equiv C_0+C_1z+C_2z^2+\beta z^3$
+modulo $5^{1+5\ell}$. We use these elements only for $r\le4\ell+1$ when
+$\ell\ge2$ and for $r\le6$ when $\ell=1$, so $r\le1+5\ell$. The element $\epsilon_4(-\beta)$ lies in
+$\Nott_{(4)}$, so $\chi_1$, $c'$ and $\chi_{\rm new}$ vanish on it. So $h\in M$
+if and only if $C_1\equiv5C_0\bmod25$, and the two characters of $h$ are those
+of $g$, given by the formulas above in $C_0,C_1,C_2$. For such $h$ the
+$J$-condition for $h$ is that of the cubic $C_0+C_1z+C_2z^2+\beta z^3$, since
+$f_h$ is congruent to it modulo $5^{1+5\ell}$ on the ball. Below, $a_k$
+denotes the Taylor coefficients of this cubic. Given $C_2$ and $\beta$, we choose $C_1$ with $a_1=0$ when needed and then
+$C_0$ with $a_0=0$.
+
+\emph{The first character.} For $r\le2\ell+1$ take $\beta=C_2=0$, $C_1=5$ and
+$C_0=-5z_0$. Then $a_0=a_2=a_3=0$ and $a_1=5^{2\ell+1}$, so $h\in J$ and
+$\chi_{n^3}-\chi_1=-1$. For $r\ge2\ell+2$ the condition on $a_1$ gives
+$C_1+2C_2z_0+3C_3z_0^2+\cdots\equiv0\bmod25$. All terms but $C_1$ have
+valuation at least $2$, so $25\mid C_1$ and the character vanishes on $J$.
+This gives the term $[r>2\ell+1]$.
+
+\emph{The second character for $\ell\ge2$.} For $r\le2\ell+2$ take $\beta=C_2=0$,
+$C_1=25$ and $C_0=-25z_0$. Then $h\in M\cap J$ and $\psi=-1$. For
+$2\ell+3\le r\le4\ell+1$ take $\beta=0$, $C_2=5$, $C_1=-10z_0$ and $C_0=5z_0^2$.
+Then $a_0=a_1=a_3=0$ and $a_2=5^{4\ell+1}$, so $h\in J$. Also $125\mid C_1$, so
+$h\in M$ and $\psi=-C_1/25+2\equiv2$. Conversely, for $r\ge2\ell+3$ the
+condition on $a_1$ modulo $125$ gives $125\mid C_1$, since $2C_2z_0$ has
+valuation at least $1+\ell\ge3$ and the other terms at least $2\ell$. So
+$\psi=2C_2/5$ on $M\cap J$. For $r\ge4\ell+2$ the condition on $a_2$ gives
+$C_2+3C_3z_0+\cdots\equiv0\bmod25$, all terms but $C_2$ having valuation at
+least $\ell\ge2$. So $25\mid C_2$, and $\psi$ vanishes on $M\cap J$. This gives
+the term $[r>4\ell+1]$.
+
+\emph{The second character for $\ell=1$.} Here $z_0=5u$. Write $C_1=25D_1$ and
+$C_2=5D_2$ on $M\cap J$, so that $\psi=-D_1+2D_2$. For $r\le4$ the element
+used for $\ell\ge2$ with $C_1=25$ still works. For $r\ge5$ the condition on
+$a_1$ modulo $125$ reads $25D_1+50uD_2+75u^2C_3\equiv0$, because
+$4C_4z_0^3$ and the terms with $i\ge5$ are divisible by $125$. So
+\[
+ D_1\equiv-2uD_2-3u^2C_3,\qquad \psi\equiv2(u+1)D_2+3u^2C_3\pmod5 .
+\]
+At $r=5$ take $\beta=1$, $C_2=0$, $C_1=-3z_0^2=-75u^2$ and
+$C_0=-(C_1z_0+z_0^3)=250u^3$. Then $a_0=a_1=0$, $a_2=5^4\cdot15u$ and
+$a_3=5^6$, so $h\in J$. Also $h\in M$, and $\psi=3u^2\ne0$. For $r\ge6$ the
+condition on $a_2$ modulo $5^6$ reads $5D_2+15uC_3\equiv0\bmod25$, the terms
+with $i\ge4$ having valuation at least $2$. So $D_2\equiv-3uC_3$ and
+\[
+ \psi\equiv-6u(u+1)C_3+3u^2C_3=-3u(u+2)C_3\pmod5 .
+\]
+At $r=6$ take $\beta=1$, $C_2=-15u$, $C_1=-2C_2z_0-3z_0^2=75u^2$ and
+$C_0=-(C_1z_0+C_2z_0^2+z_0^3)=-125u^3$. Then $a_0=a_1=a_2=0$ and $a_3=5^6$, so
+$h\in J$. Also $h\in M$, and $\psi=-3u(u+2)$. So at $r=6$ the character $\psi$
+vanishes on $M\cap J$ if and only if $u_0\equiv-2$, that is, $u_0=3$. For
+$r=7$ the condition on $a_3$ gives $C_3\equiv0\bmod5$, so $\psi$ vanishes on
+$M\cap J$. This gives the terms $[r>6]+[r=6][u_0=3]$ and proves
+\eqref{grp:eq:5.5}.
+\end{proof}

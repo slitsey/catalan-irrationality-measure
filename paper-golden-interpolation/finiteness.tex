@@ -1,0 +1,87 @@
+\section{Finiteness and countability}\label{sec:finite}
+
+We prove Theorem~\ref{thm:C}. Fix $\alpha$ and $C,B,D_0>0$. Call a series $H\in\Z[[z]]$ \emph{admissible for $(K_k)$} if it has data at depth zero at $\alpha$ in $(K_k)$ with constants $C,B$, where $(K_k)$ are number fields with $[K_k:\Q]\le D_0t^k$. Parts (i)--(iii) rest on one estimate. If two admissible series first differ at index $L$, their values at a suitable $x_k$ are distinct and very close, and the product formula forces the field they generate to have large degree.
+
+\subsection{The degree cost of a first difference}
+
+\begin{lemma}\label{lem:firstdiff}
+Fix $A>0$ with $A\log(1/|\alpha|)>2C+1$. There are $L_0$ and $\kappa>0$, depending only on $d,t,|\alpha|,C,B,A$, with the following property. Let $H$ and $G$ be admissible, for possibly different sequences of fields, and assume that they first differ at index $L\ge L_0$. Let $k$ be the least integer with $d^k\ge AL^\gamma$. Then
+\[
+0<|H(x_k)-G(x_k)|\le\exp\bigl(-Ld^k\log(1/|\alpha|)/2\bigr)\quad\text{and}\quad[\Q(H(x_k),G(x_k)):\Q]\ge\kappa L.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $H-G=\sum_{i\ge L}\delta_iz^i$. Then $\delta_L$ is a nonzero integer and $|\delta_i|\le2\exp(C(1+i^\gamma))$. Using $(L+u)^\gamma\le L^\gamma+u^\gamma$ and $u^\gamma\le u$,
+\[
+\Bigl|\sum_{u\ge1}\delta_{L+u}x_k^u\Bigr|\le2e^{C(1+L^\gamma)}\sum_{u\ge1}e^{u(C-d^k\log(1/|\alpha|))}\le4e^{C(2+L^\gamma)-AL^\gamma\log(1/|\alpha|)}
+\]
+when $d^k\log(1/|\alpha|)-C\ge1$. Since $A\log(1/|\alpha|)>2C+1$, the right side tends to zero as $L\to\infty$, and is at most $1/2$ for $L\ge L_0$. Hence $|H(x_k)-G(x_k)|\ge|x_k|^L/2>0$ and
+\[
+|H(x_k)-G(x_k)|\le|x_k|^L\bigl(2e^{C(1+L^\gamma)}+1\bigr)\le\exp\bigl(-Ld^k\log(1/|\alpha|)+CL^\gamma+C+2\bigr).
+\]
+Since $Ld^k\log(1/|\alpha|)\ge A\log(1/|\alpha|) L^{1+\gamma}$, enlarging $L_0$ gives the upper bound of the lemma.
+
+The difference $\xi=H(x_k)-G(x_k)$ is a nonzero algebraic number with $h(\xi)\le h(H(x_k))+h(G(x_k))+\log2\le(2B+\log2)d^k$. By the Liouville inequality \eqref{eq:liouville} in $\Q(H(x_k),G(x_k))$,
+\[
+Ld^k\log(1/|\alpha|)/2\le[\Q(H(x_k),G(x_k)):\Q]\,(2B+\log2)\,d^k.
+\]
+This is the second claim with $\kappa=\log(1/|\alpha|)/(2(2B+\log2))$.
+\end{proof}
+
+The least $k$ with $d^k\ge AL^\gamma$ satisfies $d^k\le\max\{1,dAL^\gamma\}$, so for large $L$
+\begin{equation}\label{eq:tk}
+t^k=(d^k)^\rho\le(dA)^\rho L^{\gamma\rho}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+We have $\gamma\rho=\rho^2/(1+\rho)<1$ if and only if $\rho<\varphi$, and $2\gamma\rho<1$ if and only if $(2\rho+1)(\rho-1)<0$, that is, $t<d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Fix $A$ as in Lemma~\ref{lem:firstdiff}.
+
+(i) Let $H\ne G$ be admissible for the same $(K_k)$, first differing at $L\ge L_0$. Both values at $x_k$ lie in $K_k$, so by Lemma~\ref{lem:firstdiff} and \eqref{eq:tk}
+\[
+\kappa L\le D_0t^k\le D_0(dA)^\rho L^{\gamma\rho}.
+\]
+Since $\gamma\rho<1$, this bounds $L$ by a constant depending only on $d,t,|\alpha|,C,B,D_0$. Let $J$ be the larger of this constant and $L_0$. Two admissible series for $(K_k)$ that agree through $c_J$ are equal. By \ref{I1} there are finitely many integer prefixes $(c_0,\dots,c_J)$, so finitely many series are admissible for $(K_k)$.
+
+(ii) Let $t<d$, and let $H\ne G$ be admissible for sequences $(K_k)$ and $(K'_k)$. Their values at $x_k$ lie in the compositum $K_kK'_k$, of degree at most $D_0^2t^{2k}\le D_0^2(dA)^{2\rho}L^{2\gamma\rho}$. Since $2\gamma\rho<1$, the argument of (i) applies to all admissible series together.
+
+(iii) Let $t=d$, so $\rho=1$ and $\gamma=1/2$. Suppose that infinitely many distinct series are admissible for nested sequences. Each coefficient takes finitely many values by \ref{I1}. By a diagonal argument there are distinct admissible series $G_1,G_2,\dots$ converging coefficientwise to a series $H\in\Z[[z]]$, and we may assume $G_n\ne H$ for all $n$. Let $(K_{n,k})_k$ be the nested sequence of fields for $G_n$. The uniform bound \ref{I1} gives locally uniform convergence on the unit disc, so $G_n(x_j)\to H(x_j)$ for each $j$. For fixed $j$ the numbers $G_n(x_j)$ have degree at most $D_0t^j$ and height at most $Bd^j$, so they take finitely many values by Northcott's theorem. Hence $G_n(x_j)=H(x_j)$ for all $n\ge n_j$. Put
+\[
+E_k=\Q(H(x_0),\dots,H(x_k)).
+\]
+For $n\ge\max_{j\le k}n_j$, nesting gives $E_k\subseteq K_{n,k}$, so $[E_k:\Q]\le D_0d^k$. In particular $H$ is admissible with the nested fields $E_j$ and the same constants $C$, $B$, $D_0$.
+
+Let $L_n$ be the index at which $G_n$ first differs from $H$. Coefficientwise convergence gives $L_n\to\infty$. Let $k_n$ be the least integer with $d^{k_n}\ge AL_n^{1/2}$, so $d^{k_n}\le dAL_n^{1/2}$ for large $n$. Fix $j$. For all large $n$ we have $k_n\ge j$, and both $E_{k_n}$ and $K_{n,k_n}$ contain $E_j$. Since $[E_{k_n}K_{n,k_n}:E_j]\le[E_{k_n}:E_j][K_{n,k_n}:E_j]$, Lemma~\ref{lem:firstdiff} gives
+\[
+\kappa L_n\le[E_{k_n}K_{n,k_n}:\Q]\le\frac{D_0^2d^{2k_n}}{[E_j:\Q]}\le\frac{D_0^2(dA)^2L_n}{[E_j:\Q]}.
+\]
+So $[E_j:\Q]\le D_0^2(dA)^2/\kappa$ for every $j$. Applying this bound with $j=k_n$,
+\[
+\kappa L_n\le[E_{k_n}:\Q]\,[K_{n,k_n}:\Q]\le\frac{D_0^2(dA)^2}{\kappa}\,D_0\,dA\,L_n^{1/2},
+\]
+which fails for large $n$. So only finitely many series are admissible for nested sequences.
+
+(iv) Let $\rho<\varphi$, and let $F$ have data at depth zero at some algebraic $\alpha$, in some tower, with some constants. By Theorem~\ref{thm:B}(ii) there is a least $b\ge0$ such that $F,F(z^d),\dots,F(z^{d^b})$ are algebraically dependent over $\Q(z)$.
+
+The series $F(z^d),\dots,F(z^{d^b})$ are algebraically independent over $\Q(z)$. Indeed, suppose $\Phi(z,F(z^d),\dots,F(z^{d^b}))=0$ with $\Phi\ne0$. Write $\Phi=\sum_{i<d}z^i\Phi_i(z^d,Y)$. The summands $z^i\Phi_i(z^d,F(z^d),\dots)$ have disjoint sets of exponents modulo $d$, so each vanishes. For some $i$ we have $\Phi_i\ne0$ and $\Phi_i(w,F(w),\dots,F(w^{d^{b-1}}))=0$ with $w=z^d$, which contradicts the minimality of $b$.
+
+So $F$ is algebraic over $\Omega=\Q(z,F(z^d),\dots,F(z^{d^b}))$. Clearing the denominators of its minimal polynomial gives $P\in\Q[z,Y_0,\dots,Y_b]$ with $P(z,F(z),\dots,F(z^{d^b}))=0$ and
+\[
+P_0:=\frac{\partial P}{\partial Y_0}\bigl(z,F(z),\dots,F(z^{d^b})\bigr)\ne0,
+\]
+because a minimal polynomial in characteristic zero is separable. Let $s=\ord_0P_0$.
+
+We claim that $F$ is the only series $G\in\Q[[z]]$ with $P(z,G(z),\dots,G(z^{d^b}))=0$ and $G\equiv F\pmod{z^{s+1}}$. Suppose $G\ne F$ is another one, and let $\Delta=G-F$, of order $l>s$. Expanding the polynomial $P$ in Taylor series around $(z,F(z),\dots,F(z^{d^b}))$,
+\[
+0=P_0\Delta(z)+\sum_{j=1}^b\frac{\partial P}{\partial Y_j}\bigl(z,F(z),\dots\bigr)\Delta(z^{d^j})+\Sigma,
+\]
+where $\Sigma$ is a finite sum of terms of degree at least two in $\Delta(z),\dots,\Delta(z^{d^b})$, with coefficients in $\Q[[z]]$. The first term has order exactly $s+l$. The others have order at least $\min\{dl,2l\}=2l>s+l$. This is a contradiction.
+
+So $F$ is determined by $b$, the polynomial $P$ and the prefix $(c_0,\dots,c_s)$. There are countably many such data. This proves (iv).
+\end{proof}
+
+Part (iv) does not use the point $\alpha$ beyond Theorem~\ref{thm:B}(ii). Finiteness concerns series and makes no assertion of algebraicity. When $2\rho^2<1$ every admissible series is rational by Theorem~\ref{thm:B}(iv).

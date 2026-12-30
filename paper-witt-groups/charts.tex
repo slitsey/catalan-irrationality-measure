@@ -1,0 +1,312 @@
+% Section 4: Lang trivialization, charts, stabilizers, C-charts.
+\section{Charts}\label{sec:charts}
+
+This section constructs coordinates on the set of solutions. The solutions
+form a space isometric to $p\Zp$, and the Galois group acts on it by power
+series over $\Zp$ (Proposition~\ref{grp:prop:2}). The coordinates come from a
+Lang trivialization of the departure equation. If the trivialization is chosen
+inside one of the groups $H_C$ of Section~\ref{sec:groups}, every Galois
+element acts through the corresponding group $\cA(C)$
+(Proposition~\ref{grp:prop:Cchart}). For the usual ring this is the group
+$\cA^\kappa$ cut out by the Schwarzian congruence. The section ends with the
+proof of parts (1) and (2) of Theorem~\ref{grp:thm:main}.
+
+Throughout the section we assume $p\nmid n$ and the hypotheses at $y=0$, and
+$\kappa$ is the invariant of Section~\ref{set:sec:schwarzian}.
+
+\subsection{The Lang trivialization}\label{grp:sec:1}
+
+Let $E$ be a field over $\Fq(y)$ with algebraic closure $\Omega_E$, and let
+$g_0\in\Sol$ have coordinates in $E$. Choose $\lambda\in\Omega_E$ as in
+\eqref{grp:eq:lambda} and $A\in W(\Omega_E)^\times$ with
+$c_1\sigma([\lambda]A)=[\lambda]A$, where $c_1=\Phi'(\sigma g_0)$. Here
+$c_1=[\Phibar'(y^p)]E'$ with $E'\equiv1\bmod p$. The equation $A=E'\sigma A$ is
+solvable coordinate by coordinate since $\Omega_E$ is algebraically closed,
+and $A$ is unique up to $\Zp^\times$. Put $L=[\lambda]A/g_0$. When $E=K$ and
+$g_0=g_*$, with $\Omega_E$ a completed algebraic closure of $F$, we use the
+data of Section~\ref{set:sec:data}.
+
+For $g\in\Sol$ put $u=(g-g_0)/g_0\in pW(\Omega_E)$, so that
+$v_p(u)=\dep(g,g_0)$. Let $\phi(z)=\Phit(g_0z)$ and
+\[
+ \psi(X)=\frac{\phi(1+X)-\phi(1)}{\phi'(1)}=X+\sum_{k\ge2}\gamma_kX^k .
+\]
+The $\gamma_k$ lie in $W$ because $\phi'(1)=g_0\Phit'(g_0)$ has zeroth
+coordinate $y\,\Phibar'(y^p)^{1/p}\ne0$. At $g_0=g_*$ they are the $\gamma_k$
+of \eqref{set:eq:gamma}. The equation $g-g_0=\sigma(\Phit(g)-\Phit(g_0))$ reads
+\[
+ u=c\,\sigma\psi(u),\qquad c=\frac{\sigma(g_0\Phit'(g_0))}{g_0}=\frac L{\sigma L}.
+\]
+Put $R=L/u$ and $X/\psi(X)=1-\sum_{j\ge1}f_jX^j$. At $g_0=g_*$ these are the
+$f_j$ of Section~\ref{set:sec:data}. One has
+\begin{equation}\label{grp:eq:1.1}
+ \sigma^{-1}R=G(R):=R-\sum_{j\ge1}f_jL^jR^{1-j},\qquad G\in\Nhat(W(\Omega_E)),
+\end{equation}
+where $\Nhat(B)$ is the group of formal maps
+$R\mapsto R+c_0+c_1R^{-1}+c_2R^{-2}+\cdots$ with $c_i\in B$. In the coordinate
+$x=1/R=u/L$, \eqref{grp:eq:1.1} reads $\sigma^{-1}x=\psi_L(x)$ with
+$\psi_L(x)=\psi(Lx)/L\in\Nott(W(\Omega_E))$.
+
+\begin{lemma}[Lang]\label{grp:lem:1.1}
+There is $\Lambda(R)=R+h_0+h_1R^{-1}+\cdots\in\Nhat(W(\Omega_E))$ with
+$\Lambda^{\sigma^{-1}}\circ G=\Lambda$. All such maps are $\eta\circ\Lambda$
+with $\eta\in\Nhat(\Zp)$. The coefficients satisfy $h_k-\sigma^{-1}h_k=\Sigma_k$
+with
+\[
+ \Sigma_0=-f_1L,\qquad \Sigma_1=-f_2L^2,\qquad
+ \Sigma_k=-f_{k+1}L^{k+1}+\sum_{1\le i<k}\sigma^{-1}(h_i)\,P_{k,i},
+\]
+where $P_{k,i}$ is a polynomial in the $f_jL^j$, homogeneous of $L$-degree
+$k-i$. The coefficient $h_0$ never enters $\Sigma_k$ for $k\ge1$.
+\end{lemma}
+
+\begin{proof}
+Compare the coefficients of $R^{-k}$ in
+\[
+ \Lambda^{\sigma^{-1}}(G(R))=G(R)+\sigma^{-1}h_0+\sum_{i\ge1}\sigma^{-1}(h_i)G(R)^{-i}.
+\]
+The coefficient is $\sigma^{-1}h_k$ plus terms in $\sigma^{-1}h_i$, $i<k$, and
+in the coefficients of $G$. Each equation $h-\sigma^{-1}h=\Sigma$ is solvable in
+$W(\Omega_E)$ by coordinatewise Artin--Schreier equations. Two solutions differ
+by a $\sigma$-fixed element of $\Nhat(W(\Omega_E))$, that is, by an element of
+$\Nhat(\Zp)$.
+\end{proof}
+
+\begin{lemma}\label{grp:lem:1.2}
+The map $R\mapsto n=\Lambda(R)$ is a bijection from the solutions of
+\eqref{grp:eq:1.1} with $v_p(R)\le-1$ onto $\Q_p\setminus\Zp$, and
+$v_p(n)=v_p(R)$.
+\end{lemma}
+
+\begin{proof}
+For $v_p(R)\le-1$ the series converge and $v_p(\Lambda(R)-R)\ge0$. If $R$
+solves \eqref{grp:eq:1.1}, then
+$\sigma^{-1}(\Lambda(R))=\Lambda^{\sigma^{-1}}(G(R))=\Lambda(R)$, so $n\in\Q_p$.
+Conversely, $\Lambda(R)\in\Q_p$ gives
+$\Lambda^{\sigma^{-1}}(\sigma^{-1}R)=\Lambda^{\sigma^{-1}}(G(R))$, hence
+\eqref{grp:eq:1.1}, because $\Lambda^{\sigma^{-1}}$ is injective on
+$\{v_p\le-1\}$: its difference quotient is $1+O(p^2)$.
+\end{proof}
+
+\subsection{Charts}\label{grp:sec:2}
+
+Define $z_{g_0}(g)=1/\Lambda(L/u)$ and $z_{g_0}(g_0)=0$. Equivalently
+$z=\Theta(u/L)$ with
+$\Theta(x)=1/\Lambda(1/x)=x/(1+h_0x+h_1x^2+\cdots)\in\Nott(W(\Omega_E))$, and
+the Lang equation reads
+\begin{equation}\label{grp:eq:2.1}
+ \Theta^{\sigma^{-1}}\circ\psi_L=\Theta .
+\end{equation}
+We call $z_{g_0}$ the \emph{chart} at $g_0$ defined by $(\lambda,A,\Theta)$.
+
+\begin{proposition}\label{grp:prop:2}
+The map $z_{g_0}:\Sol\to p\Zp$ is a bijection with
+$v_p(z_{g_0}(g)-z_{g_0}(g'))=\dep(g,g')$. Hence $\Sol_N\cong p\Zp/p^N$. Two
+such charts differ by an element of $\cA$, and every element of
+$\Gal(\Omega/\Fq(y))$ acts on $p\Zp$ through $\cA$.
+\end{proposition}
+
+\begin{proof}
+\emph{Isometry.} Suppose $\dep(g,g_0)=\dep(g',g_0)=\ell<\dep(g,g')=N$. Then
+$v_p(u-u')=N$, $v_p(R-R')=N-2\ell$, and $v_p(n-n')=N-2\ell$, because the
+difference quotient of $\Lambda$ is a unit. So $v_p(z-z')=N$. The other cases
+are immediate. Surjectivity onto $p\Zp$ is Lemma~\ref{grp:lem:1.2}.
+
+\emph{Transitions.} Take two charts, with data $g_0,\lambda,A,\Lambda$ and
+$g_1,\lambda',A',\Lambda'$, and put $a=u_0(g_1)\in pW$. Then
+$u_0=(1+a)(1+u_1)-1$, hence
+\begin{equation}\label{grp:eq:2.2}
+ z_0=\Theta_0\Big(\frac a{L_0}+\frac{(1+a)L_1}{L_0}\,\Theta_1^{-1}(z_1)\Big)=\sum_kb_kz_1^k,
+ \qquad b_k\in W(\Omega),\ b_0\in pW,\ b_1\in W^\times .
+\end{equation}
+Here the indices $0,1$ refer to the two charts. For $z_1\in p\Zp$ the value lies
+in $p\Zp$, so $\sum_k(\sigma b_k-b_k)z^k$ vanishes on $p\Zp$. By Strassmann's
+theorem, applied to $w\mapsto\sum_k(\sigma b_k-b_k)p^kw^k$ over the complete
+ring $W(\Omega)$, this series is $0$, so $b_k\in\Zp$. So transitions lie in
+$\cA$.
+
+\emph{Galois.} An element $\gamma\in\Gal(\Omega/\Fq(y))$ carries the chart
+data at $g_0$ to chart data at $\gamma g_0$, and
+$z^\gamma(\gamma g)=\gamma(z_{g_0}(g))=z_{g_0}(g)$, where $z^\gamma$ is the
+chart defined by the transported data. Hence $z_{g_0}(\gamma g)=T(z_{g_0}(g))$,
+where $T\in\cA$ is the transition from the transported chart to the chart at
+$g_0$. This needs nothing at the critical places: the chart is built at a
+point of $\Omega$ where $\Phibar'(y^p)\ne0$ as an element of $\Omega$.
+\end{proof}
+
+\subsection{Stabilizers}\label{grp:sec:3.1}
+
+If $\gamma g_0=g_0$ and $\gamma\lambda=\lambda$, then $\gamma A=\chi(\gamma)A$
+with $\chi(\gamma)\in\Zp^\times$, and $\gamma L=\chi L$. By \eqref{grp:eq:2.2}
+the action on labels has derivative $\chi$ at $0$. If moreover
+$\chi(\gamma)=1$, then $\gamma\Lambda=\eta_\gamma\circ\Lambda$ with
+$\eta_\gamma\in\Nhat(\Zp)$, and $\gamma$ acts on the labels $n=1/z$ by
+$n\mapsto\eta_\gamma^{-1}(n)$. In $z$ this is an element of $\Nott(\Zp)$. Write
+$\eta_\gamma(n)=n+c_0+c_1/n+\cdots$. Comparing the coefficients of $R^0$ and
+$R^{-1}$ in $\gamma\Lambda=\eta_\gamma\circ\Lambda$ gives $c_0=\gamma h_0-h_0$
+and $c_1=\gamma h_1-h_1$ for every such $\gamma$. By Lemma~\ref{grp:lem:1.1}
+and Witt's theory these are the Artin--Schreier--Witt characters of $-f_1L$ and
+$-f_2L^2$ (see the paragraph on Witt duality in Section~\ref{sec:jets}). In $z$
+the map $\eta_\gamma$ is $z\mapsto z-c_0z^2+(c_0^2-c_1)z^3+\cdots$, and the
+action on labels is its inverse. In terms of $\Theta$:
+$\gamma\Theta=\vartheta_\gamma\circ\Theta$ with $\vartheta_\gamma\in\Nott(\Zp)$,
+and $\gamma$ acts on $z$ by $\vartheta_\gamma^{-1}$.
+
+\subsection{$C$-charts}\label{grp:sec:3.4}
+
+We now choose the trivialization inside the groups $H_C$ of
+Section~\ref{grp:sec:5.1}. Two rings are used: the usual ring for every
+$\Phi$, and the ring $C_Q$ in the following situation:
+\begin{equation}\label{grp:eq:3.4}
+ Q=p^h,\quad h\ge2,\qquad
+ \overline{\Phit}(y)\ \text{is fractional linear in }y\text{ over }\Fpbar(y^Q).
+\end{equation}
+In the rest of the paper, $C_Q$ always refers to a $Q$ for which
+\eqref{grp:eq:3.4} holds.
+
+\begin{lemma}\label{grp:lem:psiC}
+At every base point, $\psi_L\in H_C(\Omega_E)$ for the usual ring, and for
+$C_Q$ in the situation \eqref{grp:eq:3.4}. For the usual ring, moreover,
+\begin{equation}\label{grp:eq:3.1}
+ \frac{\Schw(\psi_L)}{p^\kappa}\equiv L_0^2\,\bar Q\big(y(1+L_0x)\big)(1+L_0x)^{-2}=w(x)\pmod p,
+\end{equation}
+where $L_0$ is the zeroth coordinate of $L$ and $w$ is as in
+Definition~\ref{grp:def:classes}.
+\end{lemma}
+
+\begin{proof}
+For the usual ring, in the coordinate $x=u/L$ one has
+$\Schw(\psi_L)(x)=L^2\Schw(\psi)(Lx)$ and
+$\Schw(\psi)(x)=F_2(g_0(1+x))(1+x)^{-2}$, with $F_2$ as in
+Section~\ref{set:sec:schwarzian}, read as a rational function. By
+\cite[Lemma~2.11(2)]{W1}, $F_2=M_\Phi/u_\Phi^2$ with $u_\Phi\in W(\Fq)[T]$,
+$u_\Phi(0)$ a unit, and $M_\Phi\in W(\Fq)[T]$. Since $F_2\in p^\kappa W(\Fq)[[T]]$
+and $u_\Phi$ is a unit of $W(\Fq)[[T]]$, $M_\Phi\in p^\kappa W(\Fq)[T]$. At $g_0$
+the zeroth coordinate of $u_\Phi(g_0(1+x))$ is $\bar u_\Phi(y(1+x))$, whose
+constant term $\bar u_\Phi(y)$ is nonzero because $y$ is transcendental. So
+$F_2(g_0(1+x))$ means $M_\Phi/u_\Phi^2$ evaluated there, a series in
+$W(\Omega_E)[[x]]$ divisible by $p^\kappa$, with reduction of its quotient by
+$p^\kappa$ equal to $\bar Q(y(1+x))$ in the sense of
+Section~\ref{grp:sec:0}. This gives $\psi_L\in H_C(\Omega_E)$ and
+\eqref{grp:eq:3.1}.
+
+For $C_Q$ write $\overline{\Phit}=(\alpha T+\beta)/(\gamma T+\delta)$ with
+$\alpha,\dots,\delta\in\Fpbar[T^Q]$. Then
+$\alpha\big((y(1+X))^Q\big)=\alpha(y^Q(1+X^Q))\in R_{\Omega_E}$, and similarly
+for the other entries. So $\bar\phi(1+X)=\overline{\Phit}(y(1+X))$ is
+fractional linear in $X$ over $F_{\Omega_E}$, and the denominator is nonzero at
+$X=0$ since $y$ is transcendental. Subtracting the constant, dividing by
+$\bar\phi'(1)$ and substituting $X=L_0x$ preserve this. So
+$\bar\psi_L\in\bar\cA_{\Omega_E}$.
+\end{proof}
+
+The next lemma is Lang's theorem inside a group with the graded structure of
+Lemma~\ref{grp:lem:3.3}. We state it with the four properties it uses.
+
+\begin{lemma}[Lang's theorem in $H$]\label{grp:lem:3.4}
+Let $k$ be an algebraically closed field of characteristic $p$, $A=W(k)$,
+$H\subseteq\Nott(A)$ a subgroup, $P\subseteq\Nott(\Zp)$ a subgroup, and
+$(a_K)_{K\ge1}$ integers with $a_K\ge0$ and $a_1=0$, such that:
+\begin{itemize}
+\item[(G1)] every element of $H\cap\Nott_{(K)}$ has leading coefficient in
+$p^{a_K}A$;
+\item[(G2)] $\epsilon_K(c)\in H$ for every $c\in p^{a_K}A$;
+\item[(G3)] $H$ is closed for coefficientwise convergence and stable under the
+coefficientwise $\sigma^{-1}$;
+\item[(G4)] $H\cap\Nott(\Zp)=P$.
+\end{itemize}
+Let $\psi\in H$. Then the equation $\Theta^{\sigma^{-1}}\circ\psi=\Theta$ has a
+solution $\Theta\in H$. Its solutions in $H$ are the $\vartheta\circ\Theta$
+with $\vartheta\in P$. If $b_1(\psi)\in pA$, then $\Theta$ can be chosen with
+$b_1(\Theta)\in pA$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\Theta_K\in H$ and
+$\delta_K:=\Theta_K^{\sigma^{-1}}\circ\psi\circ\Theta_K^{-1}\in H\cap\Nott_{(K)}$,
+starting with $\Theta_1=z$ and $\delta_1=\psi$. By (G3), $\delta_K\in H$. Its
+leading coefficient $\beta$ lies in $p^{a_K}A$ by (G1). Choose
+$c\in p^{a_K}A$ with $c-\sigma^{-1}c=\beta$. This is solvable after division by
+$p^{a_K}$, by coordinatewise Artin--Schreier equations, since $k$ is
+algebraically closed. Then $\Theta_{K+1}=\epsilon_K(c)\circ\Theta_K$ lies in $H$
+by (G2), and
+$\delta_{K+1}=\epsilon_K(\sigma^{-1}c)\circ\delta_K\circ\epsilon_K(c)^{-1}$ lies
+in $\Nott_{(K+1)}$, since leading coefficients add on $\Nott_{(K)}$. The
+$\Theta_K$ converge coefficientwise, since $\epsilon_K(c)\in\Nott_{(K)}$, and
+the limit $\Theta$ lies in $H$ by (G3) and solves the equation. Two solutions
+$\Theta,\Theta'$ in $H$ give $\Theta'\circ\Theta^{-1}\in H$, fixed by
+$\sigma^{-1}$, hence with coefficients in $W(k)^\sigma=\Zp$, so in $P$ by
+(G4). Conversely $\vartheta\circ\Theta$ is a solution for $\vartheta\in P$. For
+$K=1$, $\beta=b_1(\psi)$ and $a_1=0$, and $c\in pA$ can be chosen if
+$\beta\in pA$. The maps $\epsilon_K(c)$ with $K\ge2$ do not change $b_1$.
+\end{proof}
+
+Let $C$ be the usual ring, or $C_Q$ in the situation \eqref{grp:eq:3.4}. By
+Lemma~\ref{grp:lem:3.3} and \eqref{grp:eq:Zppoints}, the group
+$H=H_C(\Omega_E)$ satisfies (G1)--(G4) with $a_K=E_K$ and $P=P(C)$. By
+Lemma~\ref{grp:lem:psiC}, $\psi_L\in H$. So \eqref{grp:eq:2.1} has a solution
+$\Theta\in H_C(\Omega_E)$, unique up to left composition with $P(C)$. A chart
+built from such a solution is called a \emph{$C$-chart}. For the usual ring we
+also call it \emph{normalized}. By Lemma~\ref{grp:lem:1.1} it is one of the
+charts of Section~\ref{grp:sec:2}.
+
+\Needspace{14\baselineskip}
+\begin{proposition}\label{grp:prop:Cchart}
+Let $C$ be the usual ring, or $C_Q$ in the situation \eqref{grp:eq:3.4}.
+\begin{enumerate}
+\item The transition between two $C$-charts lies in $\cA(C)$. Every element of
+$\Gal(\Omega/\Fq(y))$ acts on $p\Zp$ through $\cA(C)$ in every $C$-chart.
+\item Let $E=K$, $g_0=g_*$, with the data of Section~\ref{set:sec:data}, and
+fix a $C$-chart at $g_*$. Every $\gamma\in\Gal(\bar K/K)$ satisfies
+$\gamma\Theta=\vartheta_\gamma\circ\Theta$ with $\vartheta_\gamma\in P(C)$, and
+acts on $p\Zp$ by $\vartheta_\gamma^{-1}$. The image $\Gamma$ of
+$\Gal(\bar K/K)$ satisfies $\Gamma\subseteq P(C)$ and
+$\gr_k(\Gamma)\subseteq p^{E_k}\Zp$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The transition \eqref{grp:eq:2.2} between two $C$-charts is
+$\Theta_0\circ\mathrm{Aff}\circ\Theta_1^{-1}$, where
+$\mathrm{Aff}(x)=a/L_0+((1+a)L_1/L_0)x$ is affine with constant term in $pW$
+and unit slope. All three factors lie in the group $\cA_C(\Omega)$. The
+transition has coefficients in $\Zp$ by Proposition~\ref{grp:prop:2}, so it
+lies in $\cA(C)$ by \eqref{grp:eq:Zppoints}. An element
+$\gamma\in\Gal(\Omega/\Fq(y))$ carries the data of a $C$-chart at $g_0$ to
+data at $\gamma g_0$. The transported solution $\gamma\Theta$ lies in
+$H_C(\Omega)$, which is stable under automorphisms of $\Omega$ acting on
+coefficients, and it solves the Lang equation of the transported data. So the
+transported chart is a $C$-chart, and the transition $T$ of the proof of
+Proposition~\ref{grp:prop:2} lies in $\cA(C)$.
+
+(2) The element $\gamma$ fixes $g_*$, $\lambda\in K$ and $A\in W(O)$, hence
+all chart data but $\Theta$. So $\gamma\Theta$ is another solution of
+\eqref{grp:eq:2.1} in $H_C(\Omega)$, and $\gamma\Theta=\vartheta_\gamma\circ\Theta$
+with $\vartheta_\gamma\in P(C)$ by Lemma~\ref{grp:lem:3.4}. Applying $\gamma$ to
+$z_{g_*}(g)=\Theta(u/L)\in\Zp$ gives
+$z_{g_*}(g)=\vartheta_\gamma(z_{g_*}(\gamma g))$. The graded pieces follow from
+Lemma~\ref{grp:lem:3.3}(3) and \eqref{grp:eq:Zppoints}.
+\end{proof}
+
+The group $\Gamma$ of Proposition~\ref{grp:prop:Cchart}(2) is the Galois
+group over $K$ of the compositum of all branches, at all departures and all
+lengths, since $\Gal(\bar K/K)$ acts on the branches through their charts. A
+different $C$-chart at $g_*$ conjugates $\Gamma$ by an element of $P(C)$.
+
+\begin{proof}[Proof of Theorem~\ref{grp:thm:main}\textup{(1)} and \textup{(2)}]
+By Proposition~\ref{grp:prop:2} and by
+Proposition~\ref{grp:prop:Cchart}(1) for the usual ring, part (1) holds,
+since $\cA(C)=\cA^\kappa$ by Lemma~\ref{grp:lem:5.1}(a). For part (2) let $\gamma$
+fix $g_0$. The element $U=[\lambda]A$ is a unit root of $c_1\sigma$, and so is
+$\gamma U$, so $\chi(\gamma)=\gamma U/U\in\Zp^\times$. In \eqref{grp:eq:2.2}
+for the transported chart we have $g_1=\gamma g_0=g_0$, $a=0$ and
+$L_1=\gamma L=\chi(\gamma)L$. So the action has derivative $\chi(\gamma)$ at
+$0$. On the kernel of $\chi$ the transported data have the same $L$, hence the
+same $G$, and $\gamma\Lambda=\eta_\gamma\circ\Lambda$ as in
+Section~\ref{grp:sec:3.1}. The map $\gamma\mapsto\eta_\gamma$ is the Galois
+action on the torsor of solutions of Lemma~\ref{grp:lem:1.1}, a torsor under
+$\Nhat(\Zp)$. The
+characters of $-f_1L$ and $-f_2L^2$ are $c_0$ and $c_1$, and in $z$ the action
+on labels $\eta_\gamma^{-1}$ has $b_1=c_0$ and $b_2=c_0^2+c_1$. So $-b_1=-c_0$
+and $b_1^2-b_2=-c_1$ are the characters of $f_1L$ and $f_2L^2$.
+\end{proof}

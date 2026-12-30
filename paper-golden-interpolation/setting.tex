@@ -1,0 +1,177 @@
+\section{Preliminaries}\label{sec:setting}
+
+This section collects the tools used throughout. They are elementary, but we state them with the uniformity that the later sections need. At the end we prove Proposition~\ref{prop:laws}.
+
+\subsection{Heights}
+
+We use the conventions of Bombieri and Gubler \cite{BombieriGubler}. Let $E$ be a number field and $M_E$ its set of places. For $v\in M_E$ let $|\cdot|_v$ be the absolute value extending the usual one on $\Q$, and $n_v=[E_v:\Q_v]/[E:\Q]$. For $\beta\in E^n$,
+\[
+h(\beta)=\sum_{v\in M_E}n_v\log\max\{1,|\beta_1|_v,\dots,|\beta_n|_v\}.
+\]
+This does not depend on $E$. We use four standard facts. First, $h(\beta,\beta')\le h(\beta)+h(\beta')$, since $\max\{1,|\beta|_v,|\beta'|_v\}\le\max\{1,|\beta|_v\}\max\{1,|\beta'|_v\}$. Second, if $\xi=\sum_{\mu}a_\mu\beta^\mu$ is a polynomial in $\beta$ with rational integer coefficients, monomials $\beta^\mu$ of total degree at most $e$, and $\sum_\mu|a_\mu|\le L$, then
+\[
+h(\xi)\le\log L+e\,h(\beta),
+\]
+by the triangle inequality at the archimedean places and the ultrametric inequality at the others. More generally, the logarithm of the local maximum of the monomials can be bounded at each place separately, and we use this form for monomials of different degrees in different groups of variables. Third, $h(\xi^{-1})=h(\xi)$ for $\xi\ne0$. Fourth, the product formula gives the Liouville inequality: if $\xi\in E$ is nonzero, then for every embedding $E\subset\C$
+\begin{equation}\label{eq:liouville}
+\log|\xi|\ge-[E:\Q]\,h(\xi).
+\end{equation}
+Northcott's theorem says that there are only finitely many algebraic numbers of bounded degree and bounded height \cite{BombieriGubler}.
+
+\subsection{Interpolation on circles of roots}
+
+\begin{lemma}\label{lem:interp}
+Let $F=\sum c_jz^j$ converge on the open unit disc, let $0<|x|<1$ and $D=d^m$. The polynomial
+\[
+R(z)=\sum_{0\le i<D}G_{m,i}(x)z^i
+\]
+is the unique polynomial of degree less than $D$ with $R(z)=F(z)$ at all roots of $z^D=x$. If $z_0$ is one such root and $\zeta=e^{2\pi\sqrt{-1}/D}$, then
+\begin{equation}\label{eq:fourier}
+G_{m,i}(x)=\frac{z_0^{-i}}{D}\sum_{0\le l<D}\zeta^{-il}F(z_0\zeta^l)\qquad(0\le i<D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a root $z$ of $z^D=x$ the absolutely convergent series $F(z)=\sum_iz^iG_{m,i}(z^D)$ equals $R(z)$. The $D$ roots are distinct, so $R$ is unique. Formula \eqref{eq:fourier} is the inverse of the discrete Fourier transform of the values $R(z_0\zeta^l)=\sum_i(z_0\zeta^l)^iG_{m,i}(x)$.
+\end{proof}
+
+So $R_{k,m}$ of Definition~\ref{def:data} is the interpolant of $F$ on the roots of $z^{d^m}=x_k$. Its coefficients are the values of the kernel series at $x_k$.
+
+\subsection{Analytic estimates}
+
+The next lemma converts the coefficient bound \ref{I1} into bounds for the maximum modulus near the unit circle, and back.
+
+\begin{lemma}\label{lem:analytic}
+Let $C>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is $C'$ depending on $C,d,t$ such that every series $f=\sum a_jz^j$ with $\log(1+|a_j|)\le C(1+j^\gamma)$ satisfies $\log(1+M_f(s))\le C's^{-\rho}$ for $0<s\le1$.
+\item If $F$ satisfies \ref{I1} with constant $C$, then with $C'$ depending only on $C,d,t$ every kernel series satisfies $\log(1+M_{G_{m,i}}(s))\le C't^ms^{-\rho}$ for $0<s\le1$.
+\item Let $f$ be a power series, $\ell\ge1$ and $a>0$, and assume $\log(1+M_f(s))\le a\ell s^{-\rho}$ for $0<s\le1$. Then the coefficient of $z^q$ in $f$ satisfies
+\[
+\log(1+|[z^q]f|)\le(a+1)\,\ell^{1-\gamma}(\ell+q)^\gamma\qquad(q\ge0).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that $\gamma/(1-\gamma)=\rho$. For $b,s>0$ the maximum of $bu^\gamma-su/2$ over $u\ge0$ is $c_\gamma b^{1/(1-\gamma)}s^{-\rho}$ with $c_\gamma$ depending only on $\gamma$.
+
+(a) We have $|a_j|e^{-sj}\le e^{C}\exp(Cj^\gamma-sj/2)e^{-sj/2}\le e^{C}\exp(c_\gamma C^{1/(1-\gamma)}s^{-\rho})e^{-sj/2}$. Summing over $j$ gives $M_f(s)\le e^C\exp(c_\gamma C^{1/(1-\gamma)}s^{-\rho})\cdot3/s$. Since $\log(3/s)\ll s^{-\rho}$ for $0<s\le1$, the claim follows.
+
+(b) The coefficient of $z^n$ in $G_{m,i}$ is $c_{i+d^mn}$, and $i+d^mn<d^m(n+1)$. Since $(n+1)^\gamma\le1+n^\gamma$, we get $\log(1+|c_{i+d^mn}|)\le C(1+d^{m\gamma})+Cd^{m\gamma}n^\gamma$. As in (a), $M_{G_{m,i}}(s)\le e^{C(1+d^{m\gamma})}\exp(c_\gamma(Cd^{m\gamma})^{1/(1-\gamma)}s^{-\rho})\cdot3/s$. Now $d^{m\gamma/(1-\gamma)}=d^{m\rho}=t^m$, and $d^{m\gamma}\le d^{m\rho}=t^m$. This gives (b).
+
+(c) By Cauchy's inequality, $|[z^q]f|\le M_f(s)e^{qs}$ for every $s>0$. Take $s=(\ell/(\ell+q))^{1-\gamma}\le1$. Since $(1-\gamma)\rho=\gamma$, we have $\ell s^{-\rho}=\ell^{1-\gamma}(\ell+q)^\gamma$, and $qs\le\ell^{1-\gamma}(\ell+q)^\gamma$. Hence $\log(1+|[z^q]f|)\le\log(1+M_f(s))+qs\le(a+1)\ell^{1-\gamma}(\ell+q)^\gamma$.
+\end{proof}
+
+Part (a) applies to every shift $f(z^{d^j})$ of a series $f$ with the coefficient bound, with the same constant, since the coefficients of $f(z^{d^j})$ are those of $f$ at smaller indices. If $\log(1+M_{f_i}(s))\le a_is^{-\rho}$ for several series, then $\log(1+M_{f_1\cdots f_q}(s))\le(a_1+\dots+a_q)s^{-\rho}$, because $1+M_{f_1\cdots f_q}\le\prod(1+M_{f_i})$.
+
+\subsection{Reconstruction}
+
+The kernel series of depth $m$ determine those of depth $m+1$ and conversely. Indeed, splitting $n=u+dn'$ with $0\le u<d$ gives
+\begin{equation}\label{eq:reconstruction}
+G_{m,i}(z)=\sum_{0\le u<d}z^u\,G_{m+1,i+d^mu}(z^d).
+\end{equation}
+For a subfield $A\subseteq\C((z))$ containing $\C(z)$ and $j\ge0$, write $\sigma^jA=\{f(z^{d^j}):f\in A\}$ and $A_j=\C(z,\sigma^jA)$.
+
+\begin{lemma}\label{lem:reconstruction}
+Let $D=d^j$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every subfield $A\subseteq\C((z))$ containing $\C(z)$, the field $A_j$ is the direct sum $\bigoplus_{0\le i<D}z^i\,\sigma^jA$ of $\sigma^jA$-vector spaces, and $\trdeg_{\C(z)}A_j=\trdeg_{\C(z)}A$.
+\item If $B\subseteq A$ are such fields, then $[A_j:B_j]=[A:B]$.
+\item If $V$ is the field generated over $\C(z)$ by the kernel series of $F$ of depth at most $m$, then $V\subseteq\C(z,\sigma V')$, where $V'$ is generated by those of depth at most $m+1$. In particular $U\subseteq U_1\subseteq U_2\subseteq\cdots$ for the field $U$ of Theorem~\ref{thm:D}, and $U_{j+1}=(U_1)_j$.
+\item Let $w$ be a root of $w^D=z$, and view $\C((z))\subset\C((w))$. For every subfield $A\subseteq\C((z))$ containing $\C(z)$ we have $[A(w):A]=D$. If $B\subseteq A$, then $[A(w):B(w)]=[A:B]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The field $\sigma^jA$ contains $z^D$, so $z$ is algebraic over it and $A_j=\sigma^jA[z]=\sum_{i<D}z^i\sigma^jA$. Every element of $\sigma^jA$ is a Laurent series in $z^D$. So in a relation $\sum_{i<D}z^ia_i=0$ with $a_i\in\sigma^jA$ the summands have disjoint sets of exponents modulo $D$, and each vanishes. This proves the direct sum. The field $\sigma^jA$ is isomorphic to $A$ through $\sigma^j$, which maps $\C(z)$ onto $\C(z^D)$, and $A_j$ is algebraic over $\sigma^jA$. Hence the transcendence degrees agree.
+
+(b) By (a), $[A_j:\sigma^jA]=[B_j:\sigma^jB]=D$. Since $\sigma^j$ is an isomorphism, $[\sigma^jA:\sigma^jB]=[A:B]$. The tower law for $\sigma^jB\subseteq B_j\subseteq A_j$ and $\sigma^jB\subseteq\sigma^jA\subseteq A_j$ gives $D[A_j:B_j]=D[A:B]$.
+
+(c) The first claim is \eqref{eq:reconstruction}. Taking the union over $m$ gives $U\subseteq\C(z,\sigma U)=U_1$. Next, $(U_1)_j=\C(z,\sigma^j\C(z),\sigma^{j+1}U)=\C(z,\sigma^{j+1}U)=U_{j+1}$. Applying $A\mapsto A_j$ to $U\subseteq U_1$ gives $U_j\subseteq U_{j+1}$.
+
+(d) Since $\C((w))=\bigoplus_{i<D}w^i\C((z))$, the powers $1,w,\dots,w^{D-1}$ are linearly independent over $\C((z))\supseteq A$, and $w^D=z\in A$. So $[A(w):A]=D$. The second claim follows from the tower law.
+\end{proof}
+
+\subsection{Descent to the rationals}
+
+All our series have rational coefficients, and relations over $\C$ can be replaced by relations over $\Q$.
+
+\begin{lemma}\label{lem:descent}
+Let $f_1,\dots,f_q\in\Q[[z]]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\Sigma$ be a finite set of monomials in $z,Y_1,\dots,Y_q$, and let $\mathcal V\subseteq\C^\Sigma$ be the space of coefficient vectors of polynomials $\Phi$ supported on $\Sigma$ with $\Phi(z,f)=0$. Then $\mathcal V$ has a basis in $\Q^\Sigma$. If $\Lambda\colon\C^\Sigma\to\C((z))$ is a linear map of the form $\Phi\mapsto\Phi'(z,f)$, where $\Phi'$ is a polynomial whose coefficients are fixed linear forms over $\Q$ in those of $\Phi$, and $\Lambda$ does not vanish on $\mathcal V$, then $\Lambda$ does not vanish on some element of $\mathcal V\cap\Q^\Sigma$.
+\item If $f_1,\dots,f_q$ are algebraically dependent over $\C(z)$, they are algebraically dependent over $\Q(z)$.
+\item If $f_0\in\Q[[z]]$ lies in $\C(z,f_1,\dots,f_q)$, then $f_0=A(z,f)/B(z,f)$ with $A,B\in\Q[z,Y_1,\dots,Y_q]$ and $B(z,f)\ne0$.
+\item Let $f_0\in\Q[[z]]$ be algebraic of degree $e$ over $\C(z,f_1,\dots,f_q)$. Then there is a polynomial $\Psi\in\Q[z,Y_1,\dots,Y_q,Y]$ of degree $e$ in $Y$ with $\Psi(z,f,f_0)=0$, whose leading coefficient in $Y$ does not vanish at $(z,f)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The condition $\Phi(z,f)=0$ says that every Taylor coefficient of $\Phi(z,f)$ vanishes. Each is a linear form with rational coefficients in the coefficients of $\Phi$. So $\mathcal V$ is the kernel of a rational matrix with finitely many columns, and has a rational basis. A linear map that vanishes on a basis vanishes on $\mathcal V$. The map $\Lambda$ is defined over $\Q$ in the same sense, so it is nonzero on some rational basis vector.
+
+(b) Apply (a) with $\Sigma$ the support of a nonzero relation and $\Lambda$ the identity.
+
+(c) Write $f_0=A_1(z,f)/B_1(z,f)$ over $\C$. Apply (a) to the series $f_0,f_1,\dots,f_q$, the support of $B_1Y_0-A_1$, and $\Lambda(\Phi)=\partial\Phi/\partial Y_0(z,f)$, the coefficient of $Y_0$.
+
+(d) Clear the denominators of the minimal polynomial of $f_0$ and apply (a) with $\Lambda$ the leading coefficient in $Y$. A rational solution with nonzero leading coefficient has degree exactly $e$ in $Y$.
+\end{proof}
+
+\begin{lemma}\label{lem:degrees}
+Let $g_1,\dots,g_r\in\Q[[z]]$ converge on the unit disc, and let $\alpha$ be algebraic with $0<|\alpha|<1$. If some $g_h$ is algebraic over $\C(z)$, then $[\Q(\alpha,g_h(x_k)):\Q(\alpha)]$ is bounded for $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:descent}(b) there is an irreducible $\Phi\in\Q[z,Y]$ of degree $e\ge1$ in $Y$ with $\Phi(z,g_h)=0$. Its leading coefficient is a nonzero polynomial in $z$, which vanishes at only finitely many $x_k$. At the other $x_k$ the number $g_h(x_k)$ is a root of a nonzero polynomial of degree $e$ over $\Q(\alpha)$. The finitely many exceptional $x_k$ do not affect boundedness.
+\end{proof}
+
+\subsection{Rationality}
+
+\begin{lemma}\label{lem:polyacarlson}
+Let $F\in\Z[[z]]$ satisfy \ref{I1}. If $F$ is algebraic over $\C(z)$, then $F\in\Q(z)$.
+\end{lemma}
+
+\begin{proof}
+By \ref{I1} the radius of convergence of $F$ is at least one. If it is larger than one, the integer coefficients tend to zero and $F$ is a polynomial. Otherwise it is one. Let $\Phi\in\C[z,Y]$ be irreducible with $\Phi(z,F)=0$, and let $\Sigma$ be the finite set of zeros of its leading coefficient and its discriminant in $Y$. Near a point $\zeta$ of the unit circle not in $\Sigma$, the roots of $\Phi(z,\cdot)$ are given by distinct holomorphic functions on a disc around $\zeta$. On the intersection of that disc with the unit disc, which is connected, $F$ agrees with one of them. So $F$ continues analytically across all but finitely many points of the unit circle, and the circle is not a natural boundary. By the theorem of P\'olya and Carlson \cite{Carlson1921}, $F$ is rational. Its coefficients are rational, so $F\in\Q(z)$ by Lemma~\ref{lem:descent}(c).
+\end{proof}
+
+\subsection{Monic laws}
+
+We now prove Proposition~\ref{prop:laws}. Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$. Comparing coefficients, the equation $F(z)=P(z,F(z^d))$ determines $c_j$ from $c_i$ with $i\le j/d$, so it has exactly one solution $F\in z\Z[[z]]$. Let $\|P\|$ be the sum of the absolute values of the coefficients of $P$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:laws}]
+\emph{Convergence.} For $0<r\le1$ let $X_r$ be the space of holomorphic functions $f$ on $|z|<r$ with $f(0)=0$ and $\|f\|_r=\sup_{|z|<r}|f(z)/z|$ finite. Write $P(z,Y)=P(0,Y)+zP_1(z,Y)$. For $|z|<r$ and $|y|\le1$ we have $|zP_1(z,y)|\le\|P\||z|$ and $|P(0,y)|\le\|P\||y|$, since $P(0,0)=0$. Put $c=2\|P\|+1$ and consider the ball $\|f\|_r\le c$. For such $f$ and $|z|<r$ we have $|f(z^d)|\le c|z|^d\le cr^{d-1}|z|$, which is at most $1$ for small $r$. If $r$ is small, then $|P(z,f(z^d))|\le\|P\||z|(1+cr^{d-1})\le c|z|$, and $|P(z,y)-P(z,y')|\le t\|P\||y-y'|$ for $|y|,|y'|\le1$ gives $\|P(z,f(z^d))-P(z,g(z^d))\|_r\le t\|P\|r^{d-1}\|f-g\|_r$. So $f\mapsto P(z,f(z^d))$ is a contraction of the ball for small $r$, and its fixed point is a holomorphic solution. Its Taylor series is the unique formal solution $F$. So $F$ converges on some disc $|z|<r$. If $F$ is holomorphic on $|z|<r'$, then $P(z,F(z^d))$ is holomorphic on $|z|<r'^{1/d}$ and continues $F$. Iterating, $F$ is holomorphic on the unit disc.
+
+\emph{Coefficients.} For $|z|\le1$ and $y\in\C$ we have $1+|P(z,y)|\le(1+\|P\|)(1+|y|)^t$. Since $M_F(s)$ is nonincreasing in $s$, the equation gives
+\[
+\log(1+M_F(s))\le t\log(1+M_F(ds))+\log(1+\|P\|).
+\]
+Let $0<s\le1$ and let $n\ge0$ be least with $d^ns\ge1$. Iterating $n$ times,
+\[
+\log(1+M_F(s))\le t^n\Bigl(\log(1+M_F(1))+\frac{\log(1+\|P\|)}{t-1}\Bigr).
+\]
+Since $d^{n-1}s<1$ when $n\ge1$, we have $t^n=d^{n\rho}\le(d/s)^\rho$. So $\log(1+M_F(s))\le C_1s^{-\rho}$. For $j\ge1$ take $s=j^{-1/(1+\rho)}$ in Cauchy's inequality $|c_j|\le M_F(s)e^{js}$. Then $s^{-\rho}=js=j^\gamma$, which gives \ref{I1}.
+
+\emph{The tower.} Let $\alpha$ be algebraic with $0<|\alpha|<1$, assume $y_0=F(\alpha)$ is algebraic, and put $y_k=F(x_k)$. Evaluating the equation at $x_k$ gives
+\begin{equation}\label{eq:lawstep}
+y_k=P(x_k,y_{k+1}).
+\end{equation}
+So $y_{k+1}$ is a root of the monic polynomial $P(x_k,Y)-y_k$ of degree $t$. By induction every $y_k$ is algebraic. With $K_k=\Q(\alpha,y_k)$, \eqref{eq:lawstep} shows $y_k\in K_{k+1}$, so $K_k\subseteq K_{k+1}=K_k(y_{k+1})$ and $[K_{k+1}:K_k]\le t$. No non-vanishing condition is needed, since only upper bounds for degrees are used.
+
+\emph{Heights.} Write $P(x_k,Y)-y_k=Y^t+\sum_{b<t}a_bY^b$. Every root $\eta$ satisfies
+\[
+|\eta|_v\le2\max_b|a_b|_v^{1/(t-b)}\quad(v\text{ archimedean}),\qquad |\eta|_v\le\max\Bigl\{1,\max_b|a_b|_v^{1/(t-b)}\Bigr\}\quad(v\text{ finite}).
+\] For $b\ge1$, $a_b=p_b(x_k)$ with $p_b\in\Z[z]$, and $a_0=p_0(x_k)-y_k$. Hence, at every place,
+\[
+\log^+|y_{k+1}|_v\le\frac1t\log^+|y_k|_v+C_2\log^+|x_k|_v+\epsilon_v,
+\]
+where $C_2$ depends only on $P$, and $\epsilon_v$ is a constant depending only on $P$ at archimedean places and $0$ at the others. Summing with the weights $n_v$ gives $h(y_{k+1})\le h(y_k)/t+C_2d^kh(\alpha)+C_3$. If $h(y_k)\le B_0d^k$ with $B_0\ge(C_2h(\alpha)+C_3)/(d-1/t)$, then $h(y_{k+1})\le B_0d^{k+1}$. So $h(y_k)\le B_0d^k$ for all $k$ when $B_0$ is also at least $h(y_0)$.
+
+\emph{Integrality.} Let $S$ be the set of rational primes below the finite places at which $\alpha$ or $y_0$ is not integral. If $\alpha$ and $y_k$ are integral at a place $v$ not above $S$, then $y_{k+1}$ is a root of a monic polynomial with $v$-integral coefficients, and is $v$-integral. By induction all $y_k$ are integral at all places not above $S$.
+
+\emph{Interpolants.} Put $Q_0(z,Y)=Y$ and $Q_{m+1}(z,Y)=P(z,Q_m(z^d,Y))$. By induction $F(z)=Q_m(z,F(z^{d^m}))$, since $Q_{m+1}(z,F(z^{d^{m+1}}))=P(z,Q_m(z^d,F(z^{d^{m+1}})))=P(z,F(z^d))$. At a root of $z^{d^m}=x_k$ this reads $F(z)=Q_m(z,y_k)$. By Lemma~\ref{lem:interp}, $R_{k,m}$ is the remainder of $Q_m(z,y_k)$ modulo $z^{d^m}-x_k$, and so lies in $K_k[z]$. By induction, $Q_m$ has integer coefficients, degree $t^m$ in $Y$, degree $O((dt)^m)$ in $z$, and $\log\|Q_m\|\le(1+t+\dots+t^{m-1})\log\|P\|=O(t^m)$, because $\|Q_{m+1}\|\le\|P\|\max\{1,\|Q_m\|\}^t$. Reduction modulo $z^{d^m}-x_k$ replaces $z^{qd^m+i}$ by $x_k^qz^i$ with $q=O(t^m)$. So each coefficient of $R_{k,m}$ is an integer polynomial in $x_k,y_k$ of degree $O(t^m)$ in $x_k$ and at most $t^m$ in $y_k$, with coefficient sum at most $\|Q_m\|$. Bounding the local maxima as in the second height fact,
+\[
+h(R_{k,m})\le\log\|Q_m\|+O(t^m)h(x_k)+t^mh(y_k)=O(d^kt^m).
+\]
+The coefficients are integral at all places not above $S$. This proves \ref{I2} and \ref{I3}.
+\end{proof}

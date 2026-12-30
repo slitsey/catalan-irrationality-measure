@@ -1,16 +1,18 @@
-% Section 2 (writer W1): the towers, notation, the invariants, preliminaries.
+% Section 2: the towers, notation, the invariants, preliminaries.
 \section{The towers and their invariants}\label{sec:setting}
 
 This section fixes the setting used in the whole paper. It defines the tower
 of fields $k_N$, the solution sets on which the Galois groups act, and the
 numerical invariants $c,d,D$ that govern the ramification. It then recalls the
 Herbrand functions of nonnormal extensions, in the form needed for towers that
-are not Galois. It proves four preliminary lemmas valid for every $\Phi$: the
-coordinate equation, the ghost differential, unramifiedness away from the
-critical places, and a detection criterion for Artin--Schreier steps. The last
-subsection defines the Schwarzian invariants $\kappa,\varepsilon,k_i$, the
-Artin--Schreier classes and the independence criteria (I) and (I$_g$) that
-govern the Galois groups in Sections~\ref{sec:critical}--\ref{sec:curves}.
+are not Galois. It proves a lemma on the digits of Witt vectors and four
+preliminary lemmas valid for every $\Phi$: the coordinate equation, the ghost
+differential, unramifiedness away from the critical places, and a detection
+criterion for Artin--Schreier steps. It then defines the Schwarzian invariants
+$\kappa,\varepsilon,k_i$ that govern the thresholds of
+Section~\ref{sec:thresholds}. The last subsection recalls the charts of the
+solution set, which Section~\ref{sec:critical} and
+Appendix~\ref{sec:coefficients} use.
 
 \subsection{Witt vectors and the tower}\label{gen:sec:0}
 
@@ -197,17 +199,49 @@ $\Gal(P/K)$: for $x>0$ one has $\Gal(P/F)^x=\Gal(P/K)^{dx}$.
 
 \subsection{Preliminaries valid for every $\Phi$}\label{gen:sec:1}
 
-The four lemmas of this subsection hold without any hypothesis on $\Phi$.
-The first shows that each step of the tower is an Artin--Schreier type
-equation. The second computes the differential of the new coordinate and
-explains why the ramification sees only $X$ and the poles of the digits.
+We begin with a bound for the digits of sums and products of Witt vectors.
+The four lemmas that follow it hold without any hypothesis on $\Phi$. The
+first shows that each step of the tower is an Artin--Schreier type equation.
+The second computes the differential of the new coordinate and explains why
+the ramification sees only $X$ and the poles of the digits.
 
-\emph{Digit bounds.} Let $E$ be a perfect field with a valuation $v$. Say that
-$x\in W(E)$ has digit bound $\beta$ if $v(x_k)\ge-\beta$ for all $k$. Sums
-have digit bound the maximum of the bounds, and products the sum of the
-bounds. Indeed, choose $\pi$ in an algebraic closure with $v(\pi)=\beta$.
-Then $[\pi]x$ has integral digits, integral Witt vectors form a ring, and
-dividing by $[\pi]$ multiplies each digit by $\pi^{-1}$.
+\emph{Digit bounds.} Let $E$ be a perfect field with a valuation $v$, and let
+$b\colon\Z_{\ge0}\to\mathbb R$ be nondecreasing. Say that $x\in W(E)$ has
+\emph{digit bound} $b$ if $v(x_k)\ge-b(k)$ for all $k$. A constant $\beta$ is
+read as the constant function. The digit $x_i$ depends only on the class of
+$x$ modulo $p^{i+1}$. A Teichm\"uller monomial $p^K[c]$ has the single digit
+$c$, in position $K$.
+
+\begin{lemma}[Digit bounds]\label{set:lem:digits}
+Let $E$, $v$ and $b$ be as above.
+\begin{enumerate}
+\item Let $z^{(1)},z^{(2)},\dots$ have digit bound $b$, and suppose that for
+every $i$ only finitely many of them are nonzero modulo $p^{i+1}$. Then
+$\sum_lz^{(l)}$ has digit bound $b$.
+\item If $x$ has digit bound $k\mapsto\alpha k+\beta$ and $x'$ has digit bound
+$k\mapsto\alpha k+\beta'$, with $\alpha\ge0$, then $xx'$ has digit bound
+$k\mapsto\alpha k+\beta+\beta'$.
+\end{enumerate}
+In particular, for constant bounds, sums have the maximum of the bounds and
+products the sum of the bounds.
+\end{lemma}
+
+\begin{proof}
+(1) Modulo $p^{i+1}$ the sum is finite. The ordinary coordinates are
+$w_k(x)=x_k^{p^k}$, so $v(w_k(z^{(l)}))\ge-p^kb(k)$. The ordinary coordinate
+$i$ of a finite sum is an integral polynomial in the coordinates $w_k$,
+$k\le i$, of the summands. It is homogeneous of degree $p^i$ when $w_k$ is
+given degree $p^k$. This follows by induction from the ghost identities,
+since the ghost polynomial $\sum_kp^kw_k^{p^{i-k}}$ is homogeneous of degree
+$p^i$. A monomial $\prod_\mu w_{k_\mu}(z^{(l_\mu)})$ with $\sum_\mu p^{k_\mu}=p^i$
+has valuation at least $-\sum_\mu p^{k_\mu}b(k_\mu)\ge-p^ib(i)$, because $b$ is
+nondecreasing and $k_\mu\le i$. So coordinate $i$ of the sum has valuation at
+least $-p^ib(i)$, and its digit $i$ has valuation at least $-b(i)$.
+
+(2) We have $xx'=\sum_{k,k'}p^{k+k'}[x_kx'_{k'}]$, and the term with
+$k+k'=K$ has digit bound $K\mapsto\alpha K+\beta+\beta'$ in position $K$.
+Apply (1).
+\end{proof}
 
 \begin{lemma}[Coordinate equation]\label{gen:lem:1.1}
 For $g\in\Sol$ and $i\ge1$,
@@ -316,12 +350,12 @@ of $\theta$ is prime to $p$. When positive, it is the break of the
 Artin--Schreier extension $M(z)/M$, $z^p-z=\theta$. When it is $0$ this
 extension is unramified, hence trivial when $k$ is algebraically closed.
 
-\subsection{The Schwarzian invariants and the Artin--Schreier classes}\label{grp:sec:0}
+\subsection{The Schwarzian invariants}\label{grp:sec:0}
 
-The Galois groups of the tower are cut out by a congruence on the Schwarzian
-derivative. This subsection defines the invariants that measure it and the
-Artin--Schreier classes that decide when the congruence is the only
-constraint. In this subsection we assume the hypotheses of
+The first normal closures of the branches at $y=0$ are governed by the
+Schwarzian derivative of $\Phit$ (Section~\ref{sec:thresholds}). This
+subsection defines the invariants that measure it. In this subsection we
+assume the hypotheses of
 Theorem~\ref{gen:thm:B}: $0,1\notin S$, $p\nmid t$ and $t\not\equiv1\bmod p$.
 
 Write $\Phit=\Phi^{\sigma^{-1}}=\sum_{j\in S}[a_j^{1/p}]T^j$, obtained by
@@ -410,57 +444,82 @@ that is, the largest $\kappa$ allowed in condition (C1) of
 Theorem~\ref{gen:thm:C}, and that $\bar Q(y)$ is the zeroth coordinate of
 $f_2/p^\kappa$.
 
-Let $E$ be a field over $\Fq(y)$ containing an element $\lambda$ with
+\subsection{Solutions and charts}\label{set:sec:charts}
+
+Section~\ref{sec:critical} and Appendix~\ref{sec:coefficients} use the
+parametrization of the solutions by $p$-adic charts, on which the Galois
+group acts by power series over $\Zp$. We recall the statements we need from
+\cite[Sections~3.1 and~4]{W2}, where they are proved.
+
+\emph{Groups of power series.} Let $\cA$ be the set of power series
+$h(z)=\sum_{k\ge0}a_kz^k$ with $a_0\in p\Zp$, $a_1\in\Zp^\times$ and
+$a_k\in\Zp$. They are isometric bijections of $p\Zp$ and form a group under
+composition \cite[Section~3.1]{W2}. For a ring $B$ the Nottingham group $\Nott(B)=z+z^2B[[z]]$ is
+filtered by the subgroups $\Nott_{(k)}(B)=z+z^{k+1}B[[z]]$. For a closed
+subgroup $H$ of $\Nott(\Zp)$ we write $\gr_kH$ for the image of
+$H\cap\Nott_{(k)}(\Zp)$ under the coefficient of $z^{k+1}$, a closed subgroup
+of $\Zp$. Let $\widehat{\mathrm N}(B)$ be the group under composition of the
+formal maps $R\mapsto R+c_0+c_1R^{-1}+c_2R^{-2}+\cdots$ with $c_i$ in a ring
+$B$.
+
+\emph{The Lang trivialization.} Let $E$ be a field over $\Fq(y)$ with
+algebraic closure $\Omega_E$, and let $g_0\in\Sol$ have coordinates in $E$.
+Choose $\lambda\in\Omega_E$ with
 \begin{equation}\label{grp:eq:lambda}
  \lambda^{p-1}=\frac1{\Phibar'(y^p)} ,
 \end{equation}
-and put $L_0=\lambda/y$. We use two such fields: the local field $E=K$, and
-the function field $E_g=\Fpbar(y,\lambda)\subset\Omega$, generated over
-$\Fpbar(y)$ by one root $\lambda$ of \eqref{grp:eq:lambda}. For $E=K$ the
-element $\lambda$ is chosen so that $L_0$ is the zeroth coordinate of the
-Witt vector $L$ of Section~\ref{gen:sec:3.1}. Then
-$L_0=\alpha u^{-D}(1+O(y))$, with $\alpha$ as in Section~\ref{gen:sec:3.1}
-(see the remark after \eqref{gen:eq:3.2}).
-
-\begin{definition}\label{grp:def:classes}
-Let $\bar\varrho$ be the reduction of $\varrho$ modulo $p$ and
-$\bar f_1=\frac12(\bar\varrho(y)-1)$. Define the following elements of $E$:
-\begin{gather*}
- a=\bar f_1L_0,\qquad
- w(x)=L_0^2\,\bar Q\big(y(1+L_0x)\big)(1+L_0x)^{-2}=\sum_{j\ge0}w_jx^j,\\
- w_j=L_0^{j+2}\,\omega_j,\qquad \omega_j=\sum_kq_k\binom{k-2}{j}y^k ,
-\end{gather*}
-with $w_j=0$ for $j<0$. Put
+and $A\in W(\Omega_E)^\times$ with $c_1\sigma([\lambda]A)=[\lambda]A$, where
+$c_1=\Phi'(\sigma g_0)$. Such an $A$ exists and is unique up to $\Zp^\times$.
+Put $L=[\lambda]A/g_0$. For $g\in\Sol$ put $u=(g-g_0)/g_0\in pW(\Omega_E)$, so
+that $v_p(u)=\dep(g,g_0)$. Let $\phi(z)=\Phit(g_0z)$ and
 \[
- m_{\max}=\begin{cases}p^{\kappa'-1}&\kappa\ge1,\\ 1&\kappa=0,\ p=3,\\ 0&\kappa=0,\ p\ge5,\end{cases}
+ \psi(T)=\frac{\phi(1+T)-\phi(1)}{\phi'(1)}=T+\sum_{k\ge2}\gamma_kT^k,\qquad
+ \frac T{\psi(T)}=1-\sum_{j\ge1}f_jT^j,
 \]
-and, for $1\le m\le m_{\max}$,
-\[
- c_m=\sum_{i=1}^m\binom mi(-a^p)^{m-i}\sum_{l=0}^i(-1)^{i-l}\binom il\,w_{(p-1)l+i-3}.
-\]
-The \emph{classes} are $a$, $w_0$ and $c_1,\dots,c_{m_{\max}}$ when $p\ge5$,
-and $a,c_1,\dots,c_{m_{\max}}$ when $p=3$. Let $P_1\in\Fq[y]$ be the
-polynomial of Lemma~\ref{gen:lem:1.1} for $i=1$, the coordinate $1$ of
-$[X]+\Phi([y^p])$, and put $\pi=P_1/\lambda^p\in E_g$, the \emph{level-two
-class}. Write $\wpAS(x)=x^p-x$.
-\end{definition}
+so that $f_1=\gamma_2$ and $f_2=\gamma_3-\gamma_2^2$. The equation
+\eqref{gen:eq:0.1} for $g$ becomes, for $R=L/u$,
+\begin{equation}\label{set:eq:lang}
+ \sigma^{-1}R=R-\sum_{j\ge1}f_jL^jR^{1-j}.
+\end{equation}
 
-The elements $\omega_j$ lie in $\Fq(y)$. Indeed $\omega_j=y^{j+2}R^{[j]}(y)$,
-where $R=\bar Q/T^2$ is rational by Lemma~\ref{grp:lem:F2}(2) and $R^{[j]}$ is
-its $j$-th Hasse derivative. The binomial expansion
-$(1+L_0x)^{k-2}=\sum_j\binom{k-2}jL_0^jx^j$ gives the stated coefficients
-$w_j$. One has $c_1=w_{p-3}$ for $p\ge5$ and $c_1=w_0$ for $p=3$. The number
-of classes is $2+p^{\kappa'-1}$ for $\kappa\ge1$ and $p\ge5$,
-$1+3^{\kappa'-1}$ for $\kappa\ge1$ and $p=3$, and $2$ for $\kappa=0$.
+\begin{lemma}[Lang {\cite[Lemma~4.1]{W2}}]\label{set:lem:lang}
+There is $\Lambda(R)=R+h_0+h_1R^{-1}+\cdots\in\widehat{\mathrm N}(W(\Omega_E))$
+such that $\Lambda^{\sigma^{-1}}\big(R-\sum_jf_jL^jR^{1-j}\big)=\Lambda(R)$, where
+$\Lambda^{\sigma^{-1}}$ is obtained by applying $\sigma^{-1}$ to the
+coefficients. All such maps are $\eta\circ\Lambda$ with
+$\eta\in\widehat{\mathrm N}(\Zp)$. The coefficients satisfy
+$h_k-\sigma^{-1}h_k=\Sigma_k$ with $\Sigma_0=-f_1L$, $\Sigma_1=-f_2L^2$, and
+$\Sigma_k$ for $k\ge2$ a polynomial in the $f_jL^j$ and the $\sigma^{-1}h_i$,
+$1\le i<k$. The coefficient $h_0$ never enters $\Sigma_k$ for $k\ge1$.
+\end{lemma}
 
-\begin{definition}\label{grp:def:criteria}
-The criteria (I) and (I$_g$) are the following conditions.
-\begin{itemize}
-\item[(I)] The classes, computed with $E=K$, are $\Fp$-linearly independent
-in $K/\wpAS K$.
-\item[(I$_g$)] The classes and the level-two class $\pi$, computed with
-$E=E_g$, are $\Fp$-linearly independent in $E_g/\wpAS E_g$.
-\end{itemize}
-\end{definition}
+The \emph{chart} at $g_0$ is $z_{g_0}(g)=1/\Lambda(L/u)$ for $g\ne g_0$, and
+$z_{g_0}(g_0)=0$. The following is \cite[Proposition~4.3]{W2}, together with
+its proof, which applies to every automorphism of $\Omega_E$ over $\Fq(y)$.
 
-Condition (I) implies (I$_g$) (Theorem~\ref{grp:thm:4.1}).
+\begin{proposition}\label{set:prop:charts}
+The map $z_{g_0}\colon\Sol\to p\Zp$ is a bijection with
+$v_p\big(z_{g_0}(g)-z_{g_0}(g')\big)=\dep(g,g')$. Hence
+$\Sol_N\cong p\Zp/p^N$. Two charts differ by an element of $\cA$, and every
+automorphism of $\Omega_E$ over $\Fq(y)$ acts on $p\Zp$, through the chart,
+by an element of $\cA$.
+\end{proposition}
+
+\emph{Stabilizers} \cite[Section~4.3]{W2}. Let $\gamma$ be an automorphism of
+$\Omega_E$ over $\Fq(y)$ with $\gamma g_0=g_0$ and $\gamma\lambda=\lambda$. Then
+$\gamma A=\chi(\gamma)A$ with $\chi(\gamma)\in\Zp^\times$, $\gamma L=\chi(\gamma)L$,
+and the action of $\gamma$ on the chart has derivative $\chi(\gamma)$ at $0$.
+If moreover $\chi(\gamma)=1$, then $\gamma\Lambda=\eta_\gamma\circ\Lambda$ with
+$\eta_\gamma(n)=n+c_0+c_1/n+\cdots\in\widehat{\mathrm N}(\Zp)$, where
+$c_0=\gamma h_0-h_0$ and $c_1=\gamma h_1-h_1$. In the coordinate $z=1/n$ the map
+$\eta_\gamma$ is $z\mapsto z-c_0z^2+(c_0^2-c_1)z^3+\cdots$, and $\gamma$ acts on
+the chart by its inverse, an element of $\Nott(\Zp)$. By
+Lemma~\ref{set:lem:lang}, $c_0$ and $c_1$ are the values at $\gamma$ of the
+Artin--Schreier--Witt characters of $-f_1L$ and $-f_2L^2$.
+
+\emph{Commutators} \cite[Section~3.1]{W2}. For $g=z+xz^{i+1}+O(z^{i+2})$ and
+$h=z+yz^{j+1}+O(z^{j+2})$ one has
+$[g,h]=z\pm(i-j)xyz^{i+j+1}+O(z^{i+j+2})$. Hence a closed subgroup of
+$\Nott(\Zp)$ with $\gr_k=p^{a_k}\Zp$ satisfies
+$a_{i+j}\le a_i+a_j+v_p(i-j)$. A closed subgroup $H\subseteq P\subseteq\Nott(\Zp)$
+with $\gr_kH=\gr_kP$ for all $k$ equals $P$.

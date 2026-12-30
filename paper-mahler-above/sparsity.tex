@@ -1,0 +1,154 @@
+\section{Proof of Theorem~\ref{abv:thm:sparse}}\label{abv:sec:sparsity}
+
+We now prove Theorem~\ref{abv:thm:sparse}. The proof has three steps. An approximate relation $Q$ at $\alpha$ is pulled back to the parameter line, where it produces an algebraic number $\zeta$ close to $u(x)$ for $x=\alpha^{d^j}$ (Section~\ref{abv:sec:param}). This number is followed down the tower to a pair $(y,\omega)$ with $y=x^{d^n}$ and $\omega$ close to $f(y)$. Its degree grows by the factor $t$ at each step while its height is divided by $t$ (Section~\ref{abv:sec:transport}). Finally one interpolation determinant collects Taylor rows at $0$ and the conjugate evaluation rows at all the pairs $(y,\omega)$ at once (Sections~\ref{abv:sec:rectangle} and~\ref{abv:sec:det}). The product formula charges each input its own analytic gain, and the Taylor rows are paid once for all inputs.
+
+Constants $c_1,c_2,\dots$ in this section are new. They depend only on the system, on $D$ and on $r_0$, and not on $w$. Put $\ell_0=\log(1/r_0)$, so that $L_w(\alpha)\ge\ell_0$ for every $\alpha$ satisfying \eqref{abv:eq:inputs}, and fix an integer $j\ge0$ with $d^j\ell_0\ge L_0$. The constants $J$, $J'$ and $C$ are fixed in this order in Section~\ref{abv:sec:end}. Fix a place $w$ and $A,B,R,T,\lambda$, and let $\alpha$ satisfy \eqref{abv:eq:inputs}--\eqref{abv:eq:small} with a polynomial $Q$. Write $L=L_w(\alpha)$, $|\cdot|=|\cdot|_w$ and $x=\alpha^{d^j}$, so that $L_w(x)=d^jL\ge L_0$. Note that $1+h(\alpha)\le(1+1/\ell_0)AL$.
+
+\subsection{From the relation to a parameter}\label{abv:sec:param}
+
+Put
+\[
+\Phi^*_\alpha(Z):=P\Bigl(\alpha,P\bigl(\alpha^d,\dots P\bigl(\alpha^{d^{j-1}},\Phi(x,Z)\bigr)\dots\bigr)\Bigr)\in K(\alpha)[Z]^\ell .
+\]
+By Lemma~\ref{abv:lem:dense} the image of $\Phi(x,\cdot)$ is dense in $V_x$. By Proposition~\ref{abv:prop:fibers}(a) the maps $P(\alpha^{d^i},\cdot)\colon V_{\alpha^{d^{i+1}}}\to V_{\alpha^{d^i}}$ are continuous and surjective. So the image of $\Phi^*_\alpha$ is dense in $V_\alpha$. The degree of $\Phi^*_\alpha$ is at most a constant $c_1$. Each of its coefficients is a fixed rational function of $\alpha$ over $K$, independent of $\alpha$ as a function and defined at $\alpha$. By Lemma~\ref{abv:lem:liouville}(c), applied to each of these finitely many rational functions, the affine height of its coefficient vector is at most $c_2(1+h(\alpha))\le c_3AL$. By \eqref{abv:eq:evaluated} and Lemma~\ref{abv:lem:conv}, $\Phi^*_\alpha(u(x))=\F(\alpha)$ in $\C_w$.
+
+Let $\tilde Q$ be $Q$ divided by a coefficient of largest $|\cdot|_w$. Then $\tilde Q$ has a coefficient $1$, so $\haff(\tilde Q)=h([Q])\le TL$. Its coefficients lie in $\Q([Q])$, and $|\tilde Q(\F(\alpha))|=|Q(\F(\alpha))|/\|Q\|_w$. Put
+\[
+Q_\alpha(Z):=\tilde Q\bigl(\Phi^*_\alpha(Z)\bigr).
+\]
+Since $Q\notin I(V_\alpha)$ and the image of $\Phi^*_\alpha$ is dense in $V_\alpha$, we have $Q_\alpha\ne0$. Also $\deg Q_\alpha\le c_1B$. Each coefficient of $Q_\alpha$ is a sum of products of one coefficient of $\tilde Q$ and at most $B$ coefficients of $\Phi^*_\alpha$. The number of terms is at most $(B+1)^\ell(c_1+1)^{\ell B}$. Bounding each place separately and summing,
+\[
+\haff(Q_\alpha)\le TL+B\,c_3AL+c_4B\le c_5\,AL\,S ,
+\]
+since $T/A\le S$, $B\le S$ and $1\le AL/\ell_0$. The coefficients of $Q_\alpha$ lie in $K(\alpha,[Q])$, of degree at most $[K:\Q]DR$ over $\Q$. By Lemma~\ref{abv:lem:liouville}(a) at $w$, the leading coefficient satisfies
+\begin{equation}\label{abv:eq:lclower}
+\log|\lc Q_\alpha|\ge-c_6\,R\,AL\,S\ge-c_6\,\Pi_\lambda L ,
+\end{equation}
+because $RA\le N$ and $NS\le\Pi_\lambda$. By \eqref{abv:eq:small}, $|Q_\alpha(u(x))|=|\tilde Q(\F(\alpha))|\le\exp(-CB\Pi_\lambda L)$. Take $C\ge2c_6$. Then $Q_\alpha$ is not constant, since a constant $Q_\alpha$ would equal $\lc Q_\alpha$ and contradict~\eqref{abv:eq:lclower}. Write $Q_\alpha=\lc Q_\alpha\prod_e(Z-\zeta_e)$ with $\zeta_e\in\Qbar\subset\C_w$. The root $\zeta$ nearest to $u(x)$ at $w$ satisfies
+\[
+|\zeta-u(x)|^{\deg Q_\alpha}\le\prod_e|u(x)-\zeta_e|=\frac{|Q_\alpha(u(x))|}{|\lc Q_\alpha|}\le\exp\bigl(-\tfrac12CB\Pi_\lambda L\bigr).
+\]
+With Lemma~\ref{abv:lem:liouville}(b),
+\begin{equation}\label{abv:eq:zeta}
+|\zeta-u(x)|\le\exp\Bigl(-\frac{C}{2c_1}\,\Pi_\lambda L\Bigr),\qquad[K(\alpha,[Q],\zeta):K]\le c_1\,DRB,\qquad h(\zeta)\le c_7\,AL\,S .
+\end{equation}
+The argument includes exact relations $Q(\F(\alpha))=0$, for which $\zeta=u(x)$, and multiple roots.
+
+\subsection{Transport}\label{abv:sec:transport}
+
+Put
+\[
+n:=\bigl\lfloor\lambda\log_{dt}S\bigr\rfloor,\qquad y:=x^{d^n}=\alpha^{d^{j+n}},\qquad\text{so}\qquad\frac{S^\lambda}{dt}<(dt)^n\le S^\lambda\le S .
+\]
+Since $d^nL_w(x)\le d^jSL\le d^j\Pi_\lambda L$, the hypothesis of Lemma~\ref{abv:lem:lift} follows from \eqref{abv:eq:zeta} once $C\ge2c_1c_Ld^j$. Let $\zeta_0=\zeta,\dots,\zeta_n$ and $\omega=\Phi_{i_0}(y,\zeta_n)$ be as in Lemma~\ref{abv:lem:lift}. We sum the height recursion of that lemma, using $h(x^{d^i})=d^{i+j}h(\alpha)\le d^{i+j}AL$, $\sum_{i<n}t^{-(n-i)}\le1$ and $\sum_{i<n}t^{-(n-i)}d^i\le d^n/(dt-1)$. This gives $h(\zeta_n)\le t^{-n}h(\zeta)+c_8d^nAL$. Since $d^n\le St^{-n}$, \eqref{abv:eq:zeta} and Lemma~\ref{abv:lem:lift} give
+\begin{equation}\label{abv:eq:transport}
+\Delta_\alpha:=[K(y,\omega):K]\le c_9\,DRB\,t^n,\qquad h(y)\le d^{n+j}AL,\qquad h(\omega)\le c_{10}\,AL\,S\,t^{-n},
+\end{equation}
+\begin{equation}\label{abv:eq:transportclose}
+|\omega-f(y)|_w\le\exp\Bigl(c_Ld^{n+j}L-\frac{C}{2c_1}\Pi_\lambda L\Bigr).
+\end{equation}
+The degree bound holds because $\omega\in K(\alpha,[Q],\zeta_0,\dots,\zeta_n)$, and each $\zeta_{i+1}$ has degree at most $t$ over the field generated by $\zeta_i$ and $\alpha$. The coordinate $f$ and the depth $n$ do not depend on $\alpha$, $Q$ or $w$.
+
+\subsection{The rectangle}\label{abv:sec:rectangle}
+
+This subsection does not involve the place. With constants $J,J'\ge1$ put
+\[
+K_0:=\bigl\lceil JNt^n\bigr\rceil,\qquad b:=\lceil C_1K_0\rceil,\qquad M:=\Bigl\lceil J'\max\Bigl\{\frac{NS}{d^n},\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}\Bigr\}\Bigr\rceil,
+\]
+\[
+m:=K_0M,\qquad H_0:=b^{1-\theta}m^\theta .
+\]
+Here $C_0,C_1$ are the constants of Lemma~\ref{abv:lem:span}. Since $JNt^n\ge1$ and $J'NS/d^n\ge1$, we have $K_0\le2JNt^n$, $b\le2C_1K_0$, and $M$ is at most twice the quantity in the ceiling. We record five inequalities.
+\begin{enumerate}
+\item[(R1)] If $J'\ge\max(2C_0J,4D,2C_1)$, then $M\ge C_0K_0$, $M\ge4D$ and $b\le m$. Indeed $NS/d^n\ge Nt^n$ because $S\ge(dt)^n$, so $M\ge J'Nt^n\ge2C_0JNt^n\ge C_0K_0$. Also $M\ge J'\ge2C_1$, so $b\le2C_1K_0\le K_0M=m$.
+\item[(R2)] If $J\ge c_9D$, then $b\ge\Delta_\alpha$ for every $\alpha$, because $N\ge RB$.
+\item[(R3)] If $J\ge4c_9D[K:\Q]$ and $J'\ge8c_9c_{10}C_1D[K:\Q]$, then
+\[
+\Delta_\alpha\bigl(M\,h(y)+b\,h(\omega)\bigr)\le\frac{m\,d^{n+j}L}{2[K:\Q]} .
+\]
+Indeed, by \eqref{abv:eq:transport}, $\Delta_\alpha Mh(y)\le c_9DNt^nMd^{n+j}L\le(c_9D/J)\,m\,d^{n+j}L$. Also, because $Md^n\ge J'NS$,
+\[
+\Delta_\alpha b\,h(\omega)\le2c_9c_{10}C_1D\,NS\,K_0L\le(2c_9c_{10}C_1D/J')\,m\,d^nL .
+\]
+\item[(R4)] $m\,d^n\le4JJ'\,\Pi_\lambda$. Indeed $Nt^n\cdot NS=N^2St^n$ and $t^n=(dt)^{n\theta}\le S^{\lambda\theta}$. Also
+\[
+Nt^n\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}d^n=N^{2+\rho}t^{n(2+\rho)}d^{-n\rho}=N^{2+\rho}(dt)^{n\rho}\le N^{2+\rho}S^{\lambda\rho},
+\]
+because $\theta(2+\rho)-(1-\theta)\rho=\rho$.
+\item[(R5)] $K_0M^\theta d^{-n}\le c_{11}J(J')^\theta\,\Gamma_\lambda$. Indeed $Nt^n(NS/d^n)^\theta d^{-n}=N^{1+\theta}S^\theta(t/d^{1+\theta})^n$, and $t/d^{1+\theta}=(dt)^{(\rho-1-\theta)/(1+\rho)}$. So this is at most $(dt)^{|e_1-\theta|}N^{1+\theta}S^{e_\lambda}$. Also
+\[
+Nt^n\Bigl(\frac{Nt^n}{d^n}\Bigr)^{\rho}d^{-n}=\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}=N^{1+\rho}(dt)^{n(\rho-1)}\le(dt)^{|\rho-1|}N^{1+\rho}S^{\lambda(\rho-1)}.
+\]
+\end{enumerate}
+
+\subsection{The determinant}\label{abv:sec:det}
+
+Let $\Xcal$ be a finite set of inputs satisfying \eqref{abv:eq:inputs}--\eqref{abv:eq:small} at $w$, with the pairs $(y_\alpha,\omega_\alpha)$ of Section~\ref{abv:sec:transport}, such that
+\begin{enumerate}
+\item[(i)] the numbers $y_\alpha$, $\alpha\in\Xcal$, lie in pairwise different conjugacy classes over $K$;
+\item[(ii)] $\sum_{\alpha\in\Xcal}[K(y_\alpha):K]\le M/2$.
+\end{enumerate}
+Let $O_\alpha$ be the set of conjugates $(y',\omega')$ of the pair $(y_\alpha,\omega_\alpha)$ over $K$, so $|O_\alpha|=\Delta_\alpha$, and let $\Ocal=\bigcup_\alpha O_\alpha$. Consider the matrix whose columns are indexed by the pairs $(i,l)$ with $0\le i\le M$ and $0\le l\le b$, with the following rows:
+\begin{itemize}
+\item the Taylor rows $\tau_\nu$, $0\le\nu<m$, with entries $[z^\nu](z^if^l)\in K$;
+\item the evaluation rows $\epsilon_{(y',\omega')}$, $(y',\omega')\in\Ocal$, with entries $y'^i\omega'^l$.
+\end{itemize}
+
+\emph{The rows are independent.} No place is involved here. By (i) and (ii) the distinct first coordinates $y'$ are at most $M/2$ in number. They are nonzero, and their set is stable under conjugation over $K$. Over each $y'$ there are at most $\Delta_\alpha\le b$ values $\omega'$, by (R2). Lagrange interpolation in $W$ at each $y'$, and then in $z$, gives a polynomial of degree less than $M/2$ in $z$ and at most $b$ in $W$ with any prescribed values at the points of $\Ocal$. The product of $z-y'$ over the distinct $y'$ lies in $K[z]$, has degree at most $M/2$, and is a unit of $K[[z]]$. Multiplying it by the polynomials of Lemma~\ref{abv:lem:span}, which applies by (R1) and has $\deg_W\le C_1K_0\le b$, we obtain any prescribed Taylor rows without changing the evaluation rows. Lemma~\ref{abv:lem:span} is stated over $K$, and its surjectivity persists over any field containing $K$ by tensoring. So the row space is everything.
+
+Hence there is a square submatrix on all $n_r:=m+|\Ocal|$ rows with determinant $\Xi\ne0$. Let $\Fsf\subset\Qbar$ be a number field, Galois over $\Q$, containing $K$ and all entries. The product formula gives $\sum_{v'}n_{v'}\log|\Xi|_{v'}=0$ over the places $v'$ of $\Fsf$. We bound each term.
+
+\emph{Size.} By (ii) and (R2), $|\Ocal|\le(M/2)b\le C_1m$. So $n_r\le(1+C_1)m$ and $\log n_r\le c_{12}m^\theta\le c_{12}H_0$.
+
+\emph{Taylor rows.} By \eqref{abv:eq:taylorH}, which applies because $m\ge b$ by (R1), at every place $v'$ the entries of $\tau_\nu$ have $\log|\cdot|_{v'}\le c'_vH_0$, where $v$ is the place of $K$ below $v'$. The places of $\Fsf$ above $v$ have total weight at most $1$.
+
+\emph{Evaluation rows, ordinary bound.} At every place the entries of $\epsilon_{(y',\omega')}$ have $\log|\cdot|_{v'}\le M\log^+|y'|_{v'}+b\log^+|\omega'|_{v'}$, which is nonnegative. Summed over the places with the weights $n_{v'}/[\Fsf:\Q]$, this is $M\,h(y_\alpha)+b\,h(\omega_\alpha)$ for each of the $\Delta_\alpha$ rows of $O_\alpha$.
+
+\emph{Evaluation rows, the gain at the places above $w$.} Let $v_0=w|_K$, and let $v'$ be a place of $\Fsf$ above $v_0$. These places have total weight $[K_{v_0}:\Q_{v_0}]/[K:\Q]\ge1/[K:\Q]$. The group $\Gal(\Fsf/K)$ permutes the places above $v_0$ transitively. So there is $\sigma'\in\Gal(\Fsf/K)$ with $|\xi|_{v'}=|\sigma'(\xi)|_w$ for all $\xi\in\Fsf$. Then $|\Xi|_{v'}=|\sigma'(\Xi)|_w$, and $\sigma'(\Xi)$ is the determinant of the matrix obtained by applying $\sigma'$ to all entries. The Taylor rows are fixed by $\sigma'$. As $\psi$ runs over the embeddings of $K(y_\alpha,\omega_\alpha)$ into $\Fsf$ over $K$, so does $\sigma'\psi$, and exactly one of them is the inclusion. So for each $\alpha\in\Xcal$ exactly one row of $O_\alpha$ has as its $\sigma'$-image the row $(y_\alpha^i\omega_\alpha^l)_{i,l}$. Subtract from that row the combination $\sum_{\nu<m}y_\alpha^\nu\tau_\nu$. This does not change $\sigma'(\Xi)$. By Lemma~\ref{abv:lem:conv}, $y_\alpha^if(y_\alpha)^l=\sum_{\nu\ge0}[z^\nu](z^if^l)\,y_\alpha^\nu$ in $\C_w$, so the new entry is
+\[
+y_\alpha^i\bigl(\omega_\alpha^l-f(y_\alpha)^l\bigr)+\sum_{\nu\ge m}[z^\nu](z^if^l)\,y_\alpha^\nu .
+\]
+By \eqref{abv:eq:taylor} at $v_0$ with $s=s_0$, $|[z^\nu](z^if^l)|_{w}\le\exp(\nu s_0+c_{\max}bs_0^{-\rho})$ for all $\nu$. Since $L_w(y_\alpha)\ge L_0\ge4\ge s_0+3$, the tail is at most $2\exp(-m(L_w(y_\alpha)-s_0)+c_{\max}bs_0^{-\rho})$. At an archimedean place this is a geometric sum, and at a finite place the tail is bounded by its largest term. Recall $ms_0=bs_0^{-\rho}=H_0$. Put $C_f:=1+e^{c_{\max}}$. By \eqref{abv:eq:growth} with $s=1$ and the maximum principle, respectively the ultrametric inequality, $|f(y_\alpha)|_w\le e^{c_{\max}}$. If
+\begin{equation}\label{abv:eq:precision}
+|\omega_\alpha-f(y_\alpha)|_w\le\exp\bigl(-m\,L_w(y_\alpha)-b\log(2C_f)\bigr),
+\end{equation}
+then $|\omega_\alpha|_w\le C_f$ and $|\omega_\alpha^l-f(y_\alpha)^l|_w\le bC_f^b|\omega_\alpha-f(y_\alpha)|_w\le e^{-mL_w(y_\alpha)}$. So the new row has entries of logarithmic absolute value at most $-m\,L_w(y_\alpha)+c_{13}H_0$, with $c_{13}=3+c_{\max}$. We use this bound at $v'$ in place of the ordinary one, which was nonnegative.
+
+\emph{Conclusion.} At a finite place $|\Xi|_{v'}$ is at most the product of the row maxima, and at an archimedean place at most $n_r!$ times this product. This holds also at the places above $v_0$ for the matrix with the modified rows. Put $W_0:=[K_{v_0}:\Q_{v_0}]/[K:\Q]\in[1/[K:\Q],1]$. Summing over all places,
+\[
+0\le\Bigl(\sum_vc'_v\Bigr)mH_0+n_r\log n_r+\sum_{\alpha\in\Xcal}\Delta_\alpha\bigl(Mh(y_\alpha)+bh(\omega_\alpha)\bigr)-W_0\sum_{\alpha\in\Xcal}\bigl(m\,L_w(y_\alpha)-c_{13}H_0\bigr).
+\]
+Here $L_w(y_\alpha)=d^{n+j}L_w(\alpha)$ and $|\Xcal|\le M\le m$. By (R3) and $W_0\ge1/[K:\Q]$,
+\begin{equation}\label{abv:eq:detsum}
+\frac{m\,d^{n+j}}{2[K:\Q]}\sum_{\alpha\in\Xcal}L_w(\alpha)\le c_{14}\,m\,H_0,\qquad\text{so}\qquad\sum_{\alpha\in\Xcal}L_w(\alpha)\le C_*\frac{H_0}{d^n}\le2C_1C_*\frac{K_0M^\theta}{d^n},
+\end{equation}
+with $c_{14}=\sum_vc'_v+(1+C_1)c_{12}+c_{13}$ and $C_*:=2[K:\Q]c_{14}$. The last step uses $b\le2C_1K_0$ and $(2C_1)^{1-\theta}\le2C_1$. The constant $C_*$ does not depend on $J$, $J'$, $C$, on $A,B,R,T,\lambda$, or on $w$.
+
+\subsection{Choice of constants and the end of the proof}\label{abv:sec:end}
+
+Fix $J$ satisfying (R2) and (R3). Fix $J'$ satisfying (R1), (R3) and
+\begin{equation}\label{abv:eq:Jprime}
+J'>\bigl(16\,D\,C_1C_*J/\ell_0\bigr)^{1+\rho}.
+\end{equation}
+Fix $C\ge\max(2c_6,2c_1c_Ld^j)$ so large that \eqref{abv:eq:transportclose} implies \eqref{abv:eq:precision}. This is possible: $c_Ld^{n+j}L\le c_Ld^j\Pi_\lambda L$, then $mL_w(y_\alpha)=m\,d^{n+j}L\le4JJ'd^j\Pi_\lambda L$ by (R4), and $b\log(2C_f)\le m\log(2C_f)\le c_{15}JJ'\Pi_\lambda L$ by (R1), (R4) and $L\ge\ell_0$. None of these choices depends on $w$.
+
+Let $E'$ be any finite subset of $E^w_C(A,B,R,T,\lambda)$. Call $\alpha,\alpha'\in E'$ equivalent if $y_\alpha$ and $y_{\alpha'}$ are conjugate over $K$. A conjugacy class contains at most $D$ numbers. If $\alpha^{d^{j+n}}=\alpha'^{d^{j+n}}$, then $\alpha/\alpha'$ is a root of unity in a field of degree at most $D^2$, and there are at most $c(D)$ such roots of unity. So every equivalence class has at most $Dc(D)$ elements. Let $\Rcal\subset E'$ contain one element of largest $L_w(\alpha)$ from each class. Then $\Rcal$ satisfies condition (i) of Section~\ref{abv:sec:det}, and
+\[
+\sum_{\alpha\in E'}L_w(\alpha)\le Dc(D)\sum_{\alpha\in\Rcal}L_w(\alpha).
+\]
+
+We claim that $|\Rcal|<s_*:=\lfloor M/(2D)\rfloor$. Note $s_*\ge M/(4D)$ by (R1). Otherwise choose $\Xcal\subset\Rcal$ with exactly $s_*$ elements. It satisfies condition (ii), because $[K(y_\alpha):K]\le D$. Every $L_w(\alpha)\ge\ell_0$, so \eqref{abv:eq:detsum} gives
+\[
+\frac{M\ell_0}{4D}\le2C_1C_*\frac{K_0M^\theta}{d^n}\le4C_1C_*J\,\frac{Nt^n}{d^n}M^\theta .
+\]
+Since $1/(1-\theta)=1+\rho$, this gives $M\le\bigl(16DC_1C_*J\,Nt^n/(\ell_0d^n)\bigr)^{1+\rho}$. This contradicts $M\ge J'(Nt^n/d^n)^{1+\rho}$ and \eqref{abv:eq:Jprime}.
+
+So $\Rcal$ itself satisfies conditions (i) and (ii), and \eqref{abv:eq:detsum} with (R5) gives
+\[
+\sum_{\alpha\in E'}L_w(\alpha)\le Dc(D)\,2C_1C_*\,c_{11}J(J')^\theta\ \Gamma_\lambda .
+\]
+The right side depends neither on $E'$ nor on $w$. Enlarging $C$ beyond the constant on the right proves Theorem~\ref{abv:thm:sparse}, since $E^w_C$ decreases when $C$ increases. \qed
+
+\begin{remark}\label{abv:rem:places}
+The exponents do not depend on the place. The parameters $n,K_0,b,M,m$ and the inequalities (R1)--(R5) contain no place. The place enters through four local facts, and each holds at every place with a constant that is bounded over all places: the Liouville bound (Lemma~\ref{abv:lem:liouville}(a)), the nearby lift with loss $\exp(c_Ld^nL_w(x))$ (Lemma~\ref{abv:lem:lift}), the size $c'_vH_0$ of the Taylor coefficients (Proposition~\ref{abv:prop:growth}), and the tail $-mL_w(y_\alpha)+c_{13}H_0$ of the Taylor series at $y_\alpha$. At a finite place the last two are slightly better: there is no factor $n_r!$, a supremum replaces a sum, and outside a finite set of places there is no growth term. But the sum over all places of the Taylor cost is the same global quantity $\sum_vc'_v\,mH_0$, whatever $w$ is. The constants depend on $r_0$ only through $\ell_0=\log(1/r_0)$.
+\end{remark}

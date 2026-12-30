@@ -1,11 +1,12 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Twenty-five papers. Papers 8 to 25 are the current work, listed first and newest first. Papers 9 to 23 concern
-polynomial dynamics and Padé approximation: reciprocal sums along integer quadratic orbits, the Feigenbaum fixed
-point and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions
-and Padé approximants. Paper 24 is about Mahler's method and paper 25 about ramification in towers of function
-fields. Paper 8 derives irrationality exponents of Gamma values at rational points from OpenAI's December 2026
-theorem on curve periods. None of papers 8 to 25 has a Lean proof of its own.
+Thirty-one papers. Papers 8 to 31 are the current work, listed first and newest first. Papers 9 to 23 concern
+polynomial dynamics and Padé approximation: reciprocal sums along integer quadratic orbits, the Feigenbaum fixed point
+and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions and Padé
+approximants. Papers 24, 26, 28, 29 and 30 concern Mahler's method for nonlinear Mahler equations. Papers 25, 27 and
+31 concern ramification and Galois groups in towers of function fields defined by Witt vectors. Paper 8 derives
+irrationality exponents of Gamma values at rational points from OpenAI's December 2026 theorem on curve periods. None
+of papers 8 to 31 has a Lean proof of its own.
 The irrationality exponent `μ(ξ)` of a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for
 all integers `p` and all sufficiently large integers `q`.
 
@@ -13,60 +14,177 @@ Papers 1 to 7 concern irrationality exponents of explicit constants, with a Lean
 These measures are superseded by OpenAI's theorem, and the papers are kept below as an
 [archive](#archive-irrationality-exponents-papers-1-to-7).
 
-## Papers 8 to 25
+## Papers 8 to 31
 
-### 25. Ramification and Galois groups of nonlinear Witt towers
+### 31. The upper ramification filtration of nonlinear Witt towers
 
-S. Litsey, *Ramification and Galois groups of nonlinear Witt towers* (2026), Hexagon preprint
+S. Litsey, *The upper ramification filtration of nonlinear Witt towers* (2026), Hexagon preprint
+[`hexagon:2612.11844`](https://hexagonmath.org/2612.11844): LaTeX source and PDF in
+[`paper-witt-filtration/`](paper-witt-filtration/) (`witt-filtration-hexagon.tex` is the single-file version). This
+paper has no Lean proof. Let `p` be an odd prime and `Φ` a polynomial with Teichmüller coefficients. The inertia group
+at `y = 0` of the Witt tower `g = [X] + Φ(σg)` of paper 25 acts on the solutions through a closed subgroup of the
+Nottingham group over `Z_p`. The paper determines its upper ramification filtration on jets of every weight `w`.
+Through weight `p` the logarithms of the upper groups are sums of Frobenius columns of Witt residues, with no Lie
+closure. This specializes Abrashkin's nilpotent Artin–Schreier theory to the tower. Above weight `p` the logarithm of
+an upper group need not be closed under addition, already at the bottom of the filtration. Above the index `wD·p^c′`,
+with an explicit defect `c′` between `⌈log_p w⌉` and an explicit constant, it is the column span of one canonical
+residue series, and it is multiplied by `p` when the index is. At every weight the filtration, its orders at every
+precision and all its jumps are determined by finitely many monodromy groups of constant Frobenius equations, computed
+from the unit root of the tower. Below weight `p` every jump is given in data of `Φ`, by a recursion over cyclic pairs
+and Witt vector conductors, with a closed form at depth zero and a Newton bound by the Schwarzian of `Φ`. The paper
+applies these results to composites of branches and to normal closures.
+
+### 30. Inverse histories and critical values of nonlinear Mahler equations
+
+S. Litsey, *Inverse histories and critical values of nonlinear Mahler equations* (2026), Hexagon preprint
+[`hexagon:2612.11816`](https://hexagonmath.org/2612.11816): LaTeX source and PDF in
+[`paper-mahler-histories/`](paper-mahler-histories/) (`mahler-histories-hexagon.tex` is the single-file version). This
+paper has no Lean proof. Let `P(z, T)` be a polynomial with algebraic coefficients, monic of degree `t ≥ 2` in `T`,
+and let `d ≥ 2`. A solution of `H(z) = P(z, H(z^d))` is determined by a backward orbit of `p = P(0, T)`, its center
+history. Its values at the points `α^(d^i)` form a marked history. The paper classifies the solutions algebraic over
+`C(z)` for all `d` and `t`. Outside a global polynomial translation there are at most `t − 1` of them, all periodic
+and polynomial, and the bound is attained for `p = T^t`. For `d > t^6`, a history with an algebraic center and an
+algebraic marked value at one algebraic point `α` with `0 < |α| < 1` is on this list. For `p = T^t` the set of
+endpoints `(x, H_0(0), H_0(x))` contains no other algebraic curves, and it meets every other algebraic curve in a set
+of Hausdorff dimension zero. At the zero history the marked value becomes an entire function of `log u_0`, where `u_0`
+is the center. Its critical values are explicit algebraic numbers that accumulate only at the normalized value `F(α)`.
+For laws `T^t + R(z)` the local inverse monodromy at `F(α)` acts through iterated wreath products of cyclic groups and
+selects the normalized history. The positions of the critical values determine two further numbers `K(α)` and `A(α)`.
+For `F(z) = z + F(z^d)^t` and algebraic `α` in `(0, 1)`, at least two of `F(α), K(α), A(α)` are algebraically
+independent when `4ρ² − ρ − 2 < 0`, with `ρ = log_d t`. This covers `(d, t) = (7, 4)`, which lies above the threshold
+of paper 24. All three are algebraically independent when `d > t^√2`.
+
+### 29. A golden-ratio threshold for arithmetic interpolation
+
+S. Litsey, *A golden-ratio threshold for arithmetic interpolation* (2026), Hexagon preprint
+[`hexagon:2612.11813`](https://hexagonmath.org/2612.11813): LaTeX source and PDF in
+[`paper-golden-interpolation/`](paper-golden-interpolation/) (`golden-interpolation-hexagon.tex` is the single-file
+version). This paper has no Lean proof. Let `d, t ≥ 2` and `ρ = log_d t`. An algebraic value of a solution of
+`F(z) = P(z, F(z^d))`, with `P` in `Z[z, Y]` monic of degree `t` in `Y`, forces the polynomials that interpolate `F`
+on the circles `z^(d^m) = α^(d^k)` into one tower of number fields with controlled degrees, heights and denominators.
+The paper asks what such interpolation data force on an integer power series when no functional equation is assumed.
+The answer changes at the golden ratio `φ = (1 + √5)/2`. If `ρ ≥ φ`, one tower carries a continuum of algebraically
+independent series, all with the same dyadic value at `1/2`. If `ρ < φ`, the series carried by any tower, together
+with their `d`-kernel series, have transcendence degree at most `⌊ρ/(1 − ργ)⌋` over `C(z)`, with `γ = ρ/(1 + ρ)`.
+These series are countable, finitely many once the fields and the constants are fixed, and rational when `d > t^√2`.
+Near the top of this range the data force a rational functional equation of Mahler type. As a corollary, for monic
+laws over `Z` with `F(0) = 0` and `d > t^√2`, the value `F(α)` is transcendental at every algebraic `α` with
+`0 < |α| < 1` unless `F` is rational. For these laws this gives the scalar theorem of paper 24 at the complex place
+without its two conditions on the orbit of `α`.
+
+### 28. Algebraic approximation above the degree threshold
+
+S. Litsey, *Algebraic approximation of values of nonlinear Mahler functions above the degree threshold* (2026),
+Hexagon preprint [`hexagon:2612.11801`](https://hexagonmath.org/2612.11801): LaTeX source and PDF in
+[`paper-mahler-above/`](paper-mahler-above/) (`mahler-above-hexagon.tex` is the single-file version). This paper has
+no Lean proof. Let `G(z) = z + G(z^d)^t` with `G(0) = 0` and `ρ = log_d t`. Paper 24 proves that the values of `G` at
+algebraic points of the punctured unit disc are transcendental at every place when `2ρ² < 1`, that is `d > t^√2`. When
+`2ρ² > 1`, for instance for `(d, t) = (2, 2)` and `(7, 4)`, no single value is known to be irrational. The paper shows
+that good algebraic approximations to these values are rare, at every place, with constants independent of the place.
+At the complex place, consider the integers `b ≥ 2` for which `G(1/b)` has an approximation `ξ` of degree at most `r`,
+height at most `T log b` and distance at most `b^(−C·T^a)`, with `a = (1 + 2ρ)/(1 + ρ)`. The sum of `log b` over them
+is at most `K·T^η`, where `C` and `K` depend only on `d`, `t` and `r`, and `η = η(d, t) < 1`. The same bound holds at
+every `q`-adic place. Above the threshold, if `G(1/b)` is algebraic of degree at most `r`, its height is at least
+`c_r (log b)^(1 + 1/η)`. These results follow from one theorem for polynomial Mahler systems `F(z) = P(z, F(z^d))` of
+rank one and degree `t > 1`. The algebraic inputs at which a polynomial relation of bounded complexity nearly
+vanishes, without vanishing on the fiber of the graph, have a weighted count bounded by a power of the complexity with
+exponent below one. Further consequences are a transcendence measure uniform in the point and the place when
+`2ρ² < 1`, and a genericity theorem. Outside an exponentially small proportion of the algebraic inputs of bounded
+degree and height, the values satisfy no polynomial relation of bounded complexity beyond those forced by the fiber.
+
+### 27. Galois groups of nonlinear Witt towers
+
+S. Litsey, *Galois groups of nonlinear Witt towers* (2026), Hexagon preprint
+[`hexagon:2612.11673`](https://hexagonmath.org/2612.11673): LaTeX source and PDF in
+[`paper-witt-groups/`](paper-witt-groups/) (`witt-groups-hexagon.tex` is the single-file version). This paper has no
+Lean proof. Let `p` be an odd prime. The Witt vector equation `g = [X] + Φ(σg)` of paper 25 defines a tower of
+function fields over `F_q(y)` that is not Galois. The paper determines its Galois groups. The solutions form a space
+isometric to `pZ_p`, and the Galois group acts on it by power series over `Z_p` whose normalized Schwarzian derivative
+vanishes modulo `p^κ`, where `p^κ` is the content of `T² S(Φ̃)(T)`. The local group at `y = 0` is the full group `P_κ`
+of such series in the Nottingham group exactly when an explicit finite set of Artin–Schreier classes is linearly
+independent. It is then the group of fractional linear series whose entries have derivatives in
+`p^(κ + v_p(6)) Z_p[[z]]`. The global geometric group obeys an analogous criterion on the Kummer curve
+`λ^(p−1) Φ̄′(y^p) = 1`. Both criteria can fail. For `p = 5` and `Φ = [4]T^49 + T^110 + T^174` the local group has
+index 25 in `P_1`. Adding the term `T^115` gives the full group, with the same `κ`, the same Newton data of the
+Schwarzian and the same derivative `Φ̄′`. So no finite list of these invariants determines the group. The paper
+computes the orders of the Galois groups of the normal closures of all branches through weighted `p`-orderings. When
+the global criterion holds, the global geometric group at length `N` has order `p^((p−1)N²/(2p) + O(N log N))`. Its
+wild part is a Sylow subgroup of the symmetric group only for `N ≤ 2`, and for `N = 3` when `p = 3`.
+
+### 26. Functions satisfying nonlinear Mahler equations
+
+S. Litsey, *On the algebraic independence of functions satisfying nonlinear Mahler equations* (2026), Hexagon preprint
+[`hexagon:2612.11662`](https://hexagonmath.org/2612.11662): LaTeX source and PDF in
+[`paper-mahler-functional/`](paper-mahler-functional/) (`mahler-functional-hexagon.tex` is the single-file version).
+This paper has no Lean proof. Let `τ` be the substitution `z ↦ z^d` or its inverse, acting on Puiseux series. The
+paper gives a criterion for the algebraic independence of solutions of towers of nonlinear Mahler equations
+`τf = ψ(f)`, with `ψ` rational over a difference field. The coefficients of `ψ` may themselves be transcendental
+Mahler functions. A base is a field with no proper finite `τ`-stable extension. Over a base a solution is algebraic
+only if it lies in the base. If it does not, adjoining it gives a base again, outside explicit ramification structures
+with nine signatures in degree at least 2 and a two-point invariant set in degree 1. A tower is independent if and
+only if no step lies in the closure of the earlier ones. Derivatives are independent unless the fiber carries an
+invariant affine connection or a first-order equation has a solution. For `G_(d,t)(z) = z + G_(d,t)(z^d)^t` the paper
+determines all algebraic relations among all derivatives at all arguments `ξz^q`, with `ξ` a root of unity and `q > 0`
+rational, for any finite set of pairs `(d, t)`. In particular `z, G, δG, δ²G, …` are algebraically independent over
+`C`, where `δ = z d/dz`. Two values `G_(d,t)(x)` and `G_(d′,t′)(y)` are algebraically dependent over
+`C(z^(1/n): n ≥ 1)` exactly when `(d, t) = (d′, t′)` and `x^(d^u) = ω y^(d^v)` for some `u, v ≥ 0` and `ω^(dt−1) = 1`.
+The paper also proves independence for further towers. They include the derivatives of `U = Σ z^(d^k)` together with
+the parameter derivatives of nonlinear fibers over `U`, a coupled quadratic system, and two towers over `z^k + z^d`,
+where no base exists. These results supply the independence of the functions that the value theorems of paper 24
+assume.
+
+### 25. Ramification and curves of nonlinear Witt towers
+
+S. Litsey, *Ramification, normal closures and the curves of nonlinear Witt towers* (2026), Hexagon preprint
 [`hexagon:2612.10974`](https://hexagonmath.org/2612.10974): LaTeX source and PDF in
-[`paper-witt-towers/`](paper-witt-towers/) (`witt-towers-hexagon.tex` is the single-file version). This paper has
-no Lean proof. Let `p` be an odd prime and `Φ(T) = Σ_{j∈S} [a_j] T^j` a polynomial with Teichmüller coefficients
-over `W(F_q)`. Over `F_q(y)` the Witt vector equation `g = [X] + Φ(σg)`, with `X = y − Φ̄(y^p)`, defines a tower of
+[`paper-witt-towers/`](paper-witt-towers/) (`witt-towers-hexagon.tex` is the single-file version). This paper has no
+Lean proof. Let `p` be an odd prime and `Φ(T) = Σ_{j∈S} [a_j] T^j` a polynomial with Teichmüller coefficients over
+`W(F_q)`. Over `F_q(y)` the Witt vector equation `g = [X] + Φ(σg)`, with `X = y − Φ̄(y^p)`, defines a tower of
 function fields `k_N`, separable of degree `p^(N−1)` and not Galois. The paper determines its ramification at every
-place. At infinity the breaks are those of a cyclic Artin–Schreier–Witt extension. At `y = 0` every branch follows a
-cyclic filtration after a tame step, and under explicit conditions on `Φ` a branch of departure `ℓ` is Galois over
-the `y`-line exactly through length `3ℓ + κ`, where `p^κ` is the exact power of `p` dividing an explicit Schwarzian.
-At the critical places the local towers are governed by a unit-root character and a universal formula for
-generators of the upper ramification groups. The Galois group acts on the solutions through power series over
-`Z_p`. The local group at `y = 0` is the subgroup of the Nottingham group cut out by `S(h) ≡ 0 mod p^κ` exactly when
-an explicit finite set of Artin–Schreier classes is linearly independent, and the global geometric group is
-described by an analogous criterion; both criteria can fail, and there are pairs of polynomials with the same
-invariants and different groups. As consequences the paper gives the orders of the Galois groups of all branches
-through weighted `p`-orderings, the order `p^((p−1)N²/(2p) + O(N log N))` of the geometric group when the global
-criterion holds, the upper ramification filtration at `y = 0` through weight `p` with an eventual depth-scaling law
-at every weight, and the genus and `p`-rank of the curves of the tower for every `Φ`, with bounds for their
-`a`-numbers. The open problems state which cases of the filtration have no closed form; each is determined by a
-finite computation.
+place and shows that each of its hypotheses at infinity and at `y = 0` is necessary. At infinity the breaks are those
+of a cyclic Artin–Schreier–Witt extension. At `y = 0` every branch follows a cyclic filtration after a tame step.
+Under explicit conditions on `Φ` a branch of departure `ℓ` is Galois over the `y`-line exactly through length
+`3ℓ + κ`, where `p^κ` is the exact power of `p` dividing an explicit Schwarzian. The paper determines the normal
+closure at the first nonnormal length. At the critical places the local towers are governed by a unit-root character,
+and a universal formula indexed by trees gives generators of every upper ramification group. The paper gives the genus
+and the `p`-rank of the curve `C_N` with function field `k_N` for every `Φ`, with bounds for its `a`-number. The break
+at infinity then shows that `C_N` has gonality `p^(N−1)` and that `C_N` determines the whole flag
+`C_N → C_(N−1) → … → C_1 = P^1` below it. For monomials `[a]T^t` with `(p − 1) ∤ (t − 1)` the automorphism group of
+`C_N` is cyclic of order `pt − 1`. Finally, for `q = p` and `p ∤ t`, the tower and bounds on the poles of the digits
+determine the integral solution of `G(X) = X + G(X^p)^t` among integral series with the same linear coefficient and
+coefficients at most `exp(C_* √m)`, for an explicit `C_* > 0`. The Galois groups of the tower are determined in paper
+27, and its upper ramification filtration at `y = 0` in paper 31.
 
-### 24. Values of functions satisfying nonlinear Mahler equations
+### 24. Values of nonlinear Mahler towers at every place
 
-S. Litsey, *On the algebraic independence of values of functions satisfying nonlinear Mahler equations* (2026),
-Hexagon preprint [`hexagon:2612.07039`](https://hexagonmath.org/2612.07039): LaTeX source and PDF in
+S. Litsey, *Algebraic independence of values of nonlinear Mahler towers at every place* (2026), Hexagon preprint
+[`hexagon:2612.07039`](https://hexagonmath.org/2612.07039): LaTeX source and PDF in
 [`paper-mahler-towers/`](paper-mahler-towers/) (`mahler-towers-hexagon.tex` is the single-file version). This paper
-has no Lean proof. Its first theorem: for `G(z) = z + G(z^d)^t` with `G(0) = 0` and `d > t^√2`, the numbers
-`G(α), G′(α), G″(α), …` are algebraically independent for every algebraic `α` with `0 < |α| < 1` (for instance
-`(d, t) = (8, 4)` at `α = 1/2`). It follows from a full-independence theorem for triangular polynomial systems over
+has no Lean proof. Let `d, t ≥ 2` and `G(z) = z + G(z^d)^t` with `G(0) = 0`. If `d > t^√2`, the numbers
+`G(α), G′(α), G″(α), …` are algebraically independent for every algebraic `α` with `0 < |α|_w < 1`, at the complex
+place and at every finite place `w`. For instance this holds for `(d, t) = (8, 4)` at `α = 1/2`, and for the 2-adic
+numbers `G(2), G′(2), G″(2), …`. It follows from a full independence theorem for triangular polynomial systems over
 `z^d`, proved by an interpolation determinant and a zero estimate in boxes of unequal widths, in which each new
-derivative costs nothing. Let `p` be a rational map over a number field with a superattracting fixed point at 0, of local
-degree `k` and degree `d`, and let `f_1, …, f_n` be power series, algebraically independent over `C(z)`, linked by
-an algebraic correspondence between `f(z)` and `f(p(z))`. The paper proves an inequality between the root degree of
-the correspondence, a size factor, `k`, `d` and the exponent `a` of a Siegel lemma which implies that the values
-`f_1(α), …, f_n(α)` at an algebraic point `α` of the basin with nondegenerate orbit have transcendence degree at
-least `r`. The same inequality holds at every finite place. For one function with `G(z) = φ(z, G(z^d))`, `φ` a
-polynomial of degree `t` in the second variable, it gives the transcendence of `G(α)` for `d > t^√2`; for
-`G(z) = z + G(z^d)^t` the conditions of Nishioka and Becker read `d > t²`. For triangular towers over `z^d` whose
-fibers have degrees multiplying to `t`, at least `r` of the `n` values are algebraically independent when
-`(n+1)ρ² − (n−r)ρ − (n+1−r) < 0` with `ρ = log_d t`, and all `n` are when `d > t^√(n+1)` (for the jets of `G` the triangular theorem replaces this by `d > t^√2` for every `n`). The proof uses an
-interface theorem proved by a Jensen formula on analytic cycles, a zero estimate with exponent `n + 1` deduced from
-algebraic independence alone, and a Siegel exponent `a = (1 + (n+1)ρ)/(1 + ρ)` computed from conformal and
-arithmetic radii. A criterion for the algebraic independence of solutions of nonlinear Mahler equations supplies
-the hypothesis for jets, Hénon-type towers and Möbius fibers. Above the threshold, for `G(z) = z + G(z^d)^t`, the
-integers `b` at which `G(1/b)` has an algebraic approximation of bounded degree and small height are sparse: the sum
-of `log b` over them is at most `K·T^η` with `η < 1`. This gives a transcendence measure uniform in `b` for
-`d > t^√2`, and a lower bound for the height of algebraic values above it. Over `z^d` the constant of the zero
-estimate is made explicit; for `G` the constant `dt` is the least one valid for every degree, and it is attained in
-degree 1. For linear systems the published theorems of Zorin and others are stronger, and the paper does not solve
-Mahler's third problem.
+derivative costs nothing. The analytic saving of the determinant can be earned at several places in one product
+formula. This gives a joint inequality: a polynomial cannot be very small at the values of the system on a set of
+places of large total weight, with constants that depend only on the system. A measure of algebraic independence
+summed over places follows. Its dependence on the degree of the field cannot be removed, already for one function at
+one real place. Let `p` be a rational map over a number field with a superattracting fixed point at 0, of local degree
+`k` and degree `d`, and let `f_1, …, f_n` be power series, algebraically independent over `C(z)`, linked by an
+algebraic correspondence between `f(z)` and `f(p(z))`. At every place the paper proves an inequality between the root
+degree of the correspondence, a size factor, `k`, `d`, the exponent `a` of a Siegel lemma and an integer `r`. It
+implies that the values `f_1(α), …, f_n(α)` at an algebraic point `α` of the basin with nondegenerate orbit have
+transcendence degree at least `r`. For one function with `G(z) = φ(z, G(z^d))`, `φ` a polynomial of degree `t` in the
+second variable, it gives the transcendence of `G(α)` for `d > t^√2`. For `G(z) = z + G(z^d)^t` the conditions of
+Nishioka and Becker read `d > t²`. For triangular towers over `z^d` whose fibers have degrees multiplying to `t`, at
+least `r` of the `n` values are algebraically independent when `(n+1)ρ² − (n−r)ρ − (n+1−r) < 0` with `ρ = log_d t`,
+and all `n` are when `d > t^√(n+1)`. The proof uses an interface theorem proved by a Jensen formula on analytic
+cycles, a zero estimate with exponent `n + 1` deduced from algebraic independence alone, and a Siegel exponent
+`a = (1 + (n+1)ρ)/(1 + ρ)` computed from conformal and arithmetic radii. Over `z^d` the constant of the zero estimate
+is made explicit. For `G` the constant `dt` is the least one valid for every degree, and it is attained in degree 1.
+For linear systems the published theorems of Zorin and others are stronger, and the paper does not solve Mahler's
+third problem. The algebraic independence of the functions, which every value theorem assumes, is proved in paper 26.
+The values of `G` above the threshold `d > t^√2` are studied in paper 28.
 
 ### 23. Hankel pivots and Padé heights
 

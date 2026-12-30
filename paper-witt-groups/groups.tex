@@ -1,0 +1,788 @@
+% Section 3: groups of power series. No towers in this section.
+\section{Groups of power series}\label{sec:groups}
+
+This section studies the groups that will contain the Galois groups of the
+tower. No tower appears in it. The groups are the group $\cA$ of power series
+acting isometrically on $p\Zp$, its subgroup $\cA^\kappa$ cut out by a
+congruence on the Schwarzian derivative, and groups of fractional linear maps
+whose entries lie in a ring of power series. We determine their graded
+pieces, we introduce two families of crossed homomorphisms that linearize
+them to first order, and we compute all their continuous homomorphisms to
+$\Fp$. The last computation is the input of the Frattini arguments of
+Sections~\ref{sec:local} and~\ref{sec:global}.
+
+Throughout this section $\kappa\ge0$ is an integer and $\kappa'=\kappa+v_p(6)$.
+From Section~\ref{sec:charts} on, $\kappa$ is the invariant of
+Section~\ref{set:sec:schwarzian}. We put $N_\kappa=p^{\kappa'}$ if $\kappa\ge1$
+and $N_\kappa=1$ if $\kappa=0$.
+
+\subsection{The groups}\label{grp:sec:groups}
+
+Let $\cA$ be the set of power series $h(z)=\sum_{k\ge0}a_kz^k$ with
+$a_0\in p\Zp$, $a_1\in\Zp^\times$ and $a_k\in\Zp$. They are isometric
+bijections of $p\Zp$ and form a group under composition. The map
+$h\mapsto h'(0)\bmod p\in\Fp^\times$ is a homomorphism. For
+$T\subseteq\Fp^\times$ put $\cA_T=\{h\in\cA:h'(0)\bmod p\in T\}$ and
+$\cA^+=\cA_{\{1\}}$. The Nottingham group $\Nott(\Zp)=z+z^2\Zp[[z]]$ is a
+subgroup of $\cA$, filtered by $\Nott_{(k)}=z+z^{k+1}\Zp[[z]]$, with
+$\gr_k\cong\Zp$ given by the coefficient of $z^{k+1}$. The same notation
+$\Nott(A)$ is used over any ring $A$. For $h\in\Nott(A)$ we write $b_k(h)$ for
+the coefficient of $z^{k+1}$, and for $h\in\Nott_{(K)}$ we call $b_K(h)$ its
+leading coefficient. For a closed subgroup $H\subseteq\Nott(\Zp)$ we write
+$\gr_kH$ for the closed subgroup of $\Zp$ formed by the leading coefficients of
+the elements of $H\cap\Nott_{(k)}$.
+
+For $h\in\cA$ the normalized Schwarzian $\Schw(h)$ lies in $\Zp[[z]]$. Indeed
+$h'$ is a unit, the coefficients of $h'''$ are divisible by $6$, and
+$h''\in2\Zp[[z]]$, so $\frac32(h''/h')^2\in6\Zp[[z]]$. Put
+\[
+ \cA^\kappa=\{h\in\cA:\ \Schw(h)\equiv0\bmod p^\kappa\},\qquad
+ P_\kappa=\Nott(\Zp)\cap\cA^\kappa .
+\]
+These are groups by the cocycle rule \eqref{set:eq:cocycle}, and $\cA^0=\cA$.
+Put
+\[
+ e_k=\max\Big(0,\ \kappa-v_p\tbinom{k+1}3\Big)=\max\big(0,\ \kappa'-v_p((k-1)k(k+1))\big)\quad(k\ge2),\qquad e_1=0 .
+\]
+For $p=3$ exactly one of $k-1,k,k+1$ is divisible by $3$, which gives the
+second form. All $e_k$ vanish if and only if $\kappa=0$. For $\kappa\ge1$ one
+has $e_k\ge1$ for $2\le k\le p^{\kappa'}-2$, and
+$e_{p^{\kappa'}-1}=e_{p^{\kappa'}}=e_{p^{\kappa'}+1}=0$.
+
+\emph{Commutators.}\label{grp:sec:3.2} For $g=z+xz^{i+1}+O(z^{i+2})$ and
+$h=z+yz^{j+1}+O(z^{j+2})$ one has
+$[g,h]=z\pm(i-j)xyz^{i+j+1}+O(z^{i+j+2})$, by comparing $g\circ h$ and
+$h\circ g$. Hence for a closed subgroup with $\gr_kH=p^{a_k}\Zp$ one has
+$a_{i+j}\le a_i+a_j+v_p(i-j)$. A closed subgroup $H\subseteq P\subseteq\Nott(\Zp)$
+with $\gr_kH=\gr_kP$ for all $k$ equals $P$, by successive approximation,
+since the partial products converge coefficientwise. The group $\Nott(\Zp)$ is
+pro-$p$, because its images on $w$-jets modulo $p^m$ are finite $p$-groups.
+
+\subsection{Coefficient rings}\label{grp:sec:5.1}
+
+Let $C$ be a ring of power series of the form
+$C=\{\sum_{j\ge0}c_jz^j:\ c_j\in p^{\epsilon_j}\Zp\}$ for integers
+$\epsilon_j\ge0$ with $\epsilon_0=0$. Let $\cA(C)$ be the set of elements of
+$\cA$ that can be written as $(\alpha z+\beta)/(\gamma z+\delta)$ with
+$\alpha,\beta,\gamma,\delta\in C$ and $\delta(0)\in\Zp^\times$, and put
+$P(C)=\cA(C)\cap\Nott(\Zp)$. We write $C_0$ and $C_{00}$ for the ideals of
+series in $C$ that vanish through degree $0$ and through degree $1$,
+respectively, and
+\[
+ E_j=\min(\epsilon_{j-1},\epsilon_j,\epsilon_{j+1})\qquad(j\ge1).
+\]
+Three rings occur.
+\begin{enumerate}
+\item The \emph{usual ring}, with $\epsilon_j=\max(0,\kappa'-v_p(j))$ for
+$j\ge1$. It consists of the series $F$ with $F'\in p^{\kappa'}\Zp[[z]]$. Here
+$E_j=e_j$ for all $j\ge1$, because at most one of three consecutive integers
+is divisible by $p$.
+\item For $Q=p^h$ with $h\ge2$, the ring $C_Q=\Zp[[z^Q]]+p\Zp[[z]]$, with
+$\epsilon_j=[Q\nmid j]$ for all $j\ge0$. Here $E_j=0$ for $j\equiv0,\pm1\bmod Q$
+and $E_j=1$ otherwise.
+\item For $p\ge5$ and $\kappa\ge1$, the ring $C^1$ of series in the usual ring
+whose coefficients of $z$, $z^2$ and $z^3$ lie in $p^{\kappa+1}\Zp$. Here
+$\epsilon_1=\epsilon_2=\epsilon_3=\kappa+1$, and $E_j=e_j$ for $j\ne2$ while
+$E_2=\kappa+1$, because $\epsilon_4=\kappa$ for $p\ge5$.
+\end{enumerate}
+Each of these rings is stable under inversion of units. The first two are
+stable under substitution of elements of $\cA$, and $C^1$ is stable under
+substitution of elements of $\cA$ that fix $0$. For the usual ring this holds
+because $(F\circ h)'=(F'\circ h)\,h'$ and $(1/F)'=-F'/F^2$. For $C^1$ the
+coefficients of degree at most $3$ of $F\circ h$ and of $1/F$ are polynomials
+over $\Zp$ in $F_1,F_2,F_3$ without constant term when $h(0)=0$. For $C_Q$ the
+reduction modulo $p$ lies in $\Fp[[z^Q]]$, which is stable under both
+operations.
+
+In each ring, if $\delta$ is a unit of $C$, then
+\begin{equation}\label{grp:eq:5.1}
+ \frac{\alpha z+\beta}{\gamma z+\delta}=b+a\,\frac{z}{1+cz},\qquad b=\frac\beta\delta,\quad c=\frac\gamma\delta,\quad a=\frac{\alpha\delta-\beta\gamma}{\delta^2}\in C .
+\end{equation}
+\Needspace{6\baselineskip}
+Consider the sets
+\begin{gather*}
+ B^+=\{b+az\},\qquad U^-=\Big\{\frac z{1+cz}\Big\},\\
+ U^+_0=\{z+\beta:\ \beta\in C_{00}\},\qquad B^-_1=\Big\{\frac z{a+\gamma z}:\ a(0)=1\Big\},
+\end{gather*}
+with $a,b,c,\gamma\in C$, and
+$B^+_{\rm adm}=\{b+az\in B^+:\ b(0),b'(0)\in p\Zp,\ a(0)\in1+p\Zp\}$. The
+coefficients $a,b,c,\beta,\gamma$ are themselves series in $z$. Under
+composition they are composed with the inner map, and they stay in $C$ by the
+stability just noted. So $B^+$, $U^-$ and $B^+_{\rm adm}$ are groups for the
+usual ring and $C_Q$, and $U^+_0$ and $B^-_1$ are groups for all three rings.
+
+\emph{The reduction of $C_Q$.} Fix $Q=p^h$, $h\ge2$. For a perfect field $k$
+put $R_k=k[[x^Q]]=\{f^Q:f\in k[[x]]\}$ and $F_k=k((x^Q))$. The monomials
+$1,x,\dots,x^{Q-1}$ form a basis of $k((x))$ over $F_k$ and of $k[[x]]$ over
+$R_k$, since their exponents lie in distinct classes modulo $Q$. The ring
+$R_k$ is stable under substitution $x\mapsto\bar m(x)$ for $\bar m\in xk[[x]]$,
+because $f^Q\circ\bar m=(f\circ\bar m)^Q$. Let $\bar\cA_k$ be the set of
+$\bar m\in xk[[x]]$ with $\bar m'(0)\ne0$ that are fractional linear over
+$F_k$, that is, $\bar m=M\cdot x$ for some $M\in\mathrm{GL}_2(F_k)$ acting by
+M\"obius transformations.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{grp:lem:ring}
+\leavevmode
+\begin{enumerate}
+\item $\bar\cA_k$ is a group under composition.
+\item Each $\bar m\in\bar\cA_k$ has a unique normal form $\bar m=b+a\,x/(1+cx)$
+with $a,b,c\in R_k$, $b(0)=0$ and $a(0)=\bar m'(0)$. If $\bar m$ has
+coefficients in $\Fp$, then $a,b,c\in\Fp[[x^Q]]$.
+\item $\bar\cA_k$ is closed for coefficientwise convergence.
+\item $\cA(C_Q)=\{h\in\cA:\bar h\in\bar\cA_{\Fp}\}$, and $\cA(C_Q)$ and
+$P(C_Q)$ are closed subgroups of $\cA$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $(M\cdot x)\circ\bar m=M^{\bar m}\cdot\bar m$, where $M^{\bar m}$ has the
+entries of $M$ composed with $\bar m$, and these may be taken in $R_k$. From
+$x=\bar m\circ\bar m^{-1}=M^{\bar m^{-1}}\cdot\bar m^{-1}$ we get
+$\bar m^{-1}=(M^{\bar m^{-1}})^{-1}\cdot x$.
+
+(2) $M$ is unique up to a scalar. Otherwise $x$ satisfies a nonzero polynomial
+of degree at most $2$ over $F_k$, while $[F_k(x):F_k]=Q\ge9$. Take the entries
+$\alpha,\beta,\gamma,\delta$ of $M$ in $R_k$, not all in $x^QR_k$. Then
+$\delta(0)\ne0$. Indeed, if $\delta\in x^QR_k$ and $\gamma(0)\ne0$, the
+denominator has order $1$, so the numerator $\alpha x+\beta$ has order $2$, but
+its order is $\equiv0$ or $1\bmod Q$. If $\gamma,\delta\in x^QR_k$, the
+numerator has order at most $1$ and the denominator order at least $Q$. Hence
+$\bar m=b+ax/(1+cx)$ with $b=\beta/\delta$, $c=\gamma/\delta$ and
+$a=(\alpha\delta-\beta\gamma)/\delta^2$, unique, with $b(0)=0$ and
+$a(0)=\bar m'(0)$. If the coefficients of $\bar m$ lie in $\Fp$, the Frobenius
+of $k$ carries the normal form to a normal form of $\bar m$, and uniqueness
+applies.
+
+(3) Write $\bar m=\sum_{i<Q}\mu_ix^i$ with $\mu_i\in R_k$. Comparing the
+components of $\bar m(1+cx)=b(1+cx)+ax$ on the basis $1,\dots,x^{Q-1}$ gives
+$\mu_0+c\mu_{Q-1}x^Q=b$, $\mu_1+c\mu_0=bc+a$ and $\mu_i+c\mu_{i-1}=0$ for
+$2\le i\le Q-1$. As $\mu_1(0)=\bar m'(0)\ne0$, $\bar m\in\bar\cA_k$ if and only
+if $\mu_i\mu_1^{i-2}=\mu_2^{i-1}$ for $3\le i\le Q-1$. Then $c=-\mu_2/\mu_1$,
+and $b,a$ are given by the first two equations. These conditions are closed.
+
+(4) If $\bar h=(\bar\alpha z+\bar\beta)/(\bar\gamma z+\bar\delta)$ over
+$\Fp[[z^Q]]$, lift the four entries to $\Zp[[z^Q]]\subseteq C_Q$. Then
+$\beta'=h(\gamma z+\delta)-\alpha z$ lies in $C_Q$, since
+$\beta'-\beta\in p\Zp[[z]]$, and $h=(\alpha z+\beta')/(\gamma z+\delta)$. The
+converse is reduction. By (1) and (3), $\cA(C_Q)$ and $P(C_Q)$ are closed
+subgroups.
+\end{proof}
+
+\emph{The groups over Witt vectors.} Let $k$ be a perfect field of
+characteristic $p$ and $A=W(k)$. For the usual ring and for $C_Q$ we define
+$\cA_C(A)$ as the set of $h\in A[[z]]$ with $h(0)\in pA$, $h'(0)\in A^\times$
+and
+\begin{itemize}
+\item $\Schw(h)\in p^\kappa A[[z]]$, for the usual ring;
+\item $\bar h\in\bar\cA_k$, for $C_Q$, where $\bar h$ is the reduction of $h$
+modulo $p$.
+\end{itemize}
+Put $H_C(A)=\cA_C(A)\cap\Nott(A)$. For the ring $C^1$ put
+$H_{C^1}(A)=\{m\in H_{C}(A):\ \Schw(m)(0)\in p^{\kappa+1}A\}$, with $C$ the
+usual ring. For $k=\Fp$ we write $\cA_C(\Zp)$ and $H_C(\Zp)$. A composition
+$f\circ g$ with $g(0)\in pA$ converges in $A[[z]]$, and its reduction modulo
+$p$ is $\bar f\circ\bar g$. So $\cA_C(A)$ is a group, by the cocycle rule
+\eqref{set:eq:cocycle} for the usual ring and by Lemma~\ref{grp:lem:ring}(1)
+for $C_Q$. It is closed for coefficientwise convergence, by
+Lemma~\ref{grp:lem:ring}(3) for $C_Q$. It is stable under every automorphism
+of $W(k)$ induced by an automorphism of $k$, acting on coefficients, since
+$\Schw$ commutes with such automorphisms and $F_k$ is stable under them. In
+particular it is stable under the coefficientwise Frobenius $\sigma$ and its
+inverse. It contains the affine maps $z\mapsto\alpha+\epsilon z$ with
+$\alpha\in pA$ and $\epsilon\in A^\times$, and the M\"obius maps $z/(1-cz)$
+with $c\in A$. The group $H_{C^1}(A)$ is closed and stable under these
+automorphisms as well, because $\Schw(f\circ g)(0)=\Schw(f)(0)+\Schw(g)(0)$
+for $g\in\Nott(A)$. Lemma~\ref{grp:lem:5.1} below shows $\cA_C(\Zp)=\cA(C)$ and
+$H_C(\Zp)=P(C)$ for the three rings. We write $\cA_C(\Omega)$ and
+$H_C(\Omega)$ for $\cA_C(W(\Omega))$ and $H_C(W(\Omega))$.
+
+\subsection{Graded pieces and elementary elements}\label{grp:sec:3.3}
+
+For $c\in A$ we put $\epsilon_1(c)=z/(1-cz)$ and, for $K\ge2$,
+\[
+ \epsilon_K(c)=\begin{cases}z+cz^{K+1}&p\nmid K-1,\\ z/(1-cz^K)&p\mid K-1.\end{cases}
+\]
+We call these the \emph{elementary elements}. Each lies in $\Nott_{(K)}(A)$
+and has leading coefficient $c$. For $m=z+\beta z^{K+1}+O(z^{K+2})$ a direct
+computation gives
+\begin{equation}\label{grp:eq:schwlead}
+ \Schw(m)=\tbinom{K+1}3\beta z^{K-2}+O(z^{K-1}).
+\end{equation}
+
+\begin{lemma}\label{grp:lem:3.3}
+Let $C$ be one of the three rings, $k$ a perfect field and $A=W(k)$.
+\begin{enumerate}
+\item Every $m\in H_C(A)\cap\Nott_{(K)}$ has leading coefficient in
+$p^{E_K}A$.
+\item For $c\in p^{E_K}A$, $\epsilon_K(c)\in H_C(A)$.
+\item $H_C(A)$ is a closed subgroup of $\Nott(A)$, stable under the
+automorphisms of $k$ acting on coefficients. Every $m\in H_C(A)$ is a convergent ordered product
+$m=\epsilon_1(c_1)\circ\epsilon_2(c_2)\circ\cdots$ with $c_K\in p^{E_K}A$, and
+$\gr_K(H_C(A))=p^{E_K}A$.
+\item For the usual ring with $\kappa\ge1$, every $m\in H_C(A)$ satisfies
+$m\equiv z/(1-b_1(m)z)\bmod(p,z^{p^{\kappa'}})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For the usual ring this is \eqref{grp:eq:schwlead}, since
+$\kappa-v_p\binom{K+1}3\le e_K=E_K$. For $C^1$ and $K\ne2$ it is the same
+statement. For $C^1$ and $K=2$, $m$ has $b_1=0$ and leading coefficient
+$b_2=\Schw(m)(0)\in p^{\kappa+1}A$. For $C_Q$ let $m\in H_C(A)\cap\Nott_{(K)}$,
+$K\ge2$, with normal form $\bar m=b+ax/(1+cx)$ (Lemma~\ref{grp:lem:ring}(2)).
+The coefficient of $x^2$ in $\bar m$ is $-c(0)$, since $b\in x^QR_k$ and
+$a\in1+x^QR_k$. It vanishes, so $c\in x^QR_k$. Now
+$\bar m-x=b+(a-1)x-acx^2/(1+cx)$ is a sum of three terms whose orders, when
+finite, are $\equiv0,1,2\bmod Q$. So the leading coefficient of $m$ is
+divisible by $p$ unless $K+1\equiv0,1,2\bmod Q$, that is, unless $E_K=0$.
+
+(2) The map $\epsilon_1(c)$ is M\"obius, so it lies in all three groups. Let
+$K\ge2$. For the usual ring with $p\nmid K-1$ and $h=z+cz^{K+1}$,
+$h'''=(K+1)K(K-1)cz^{K-2}\in p^{\kappa'}A[[z]]$ by the definition of $e_K$, and
+$\frac32h''^2=\frac32(K+1)^2K^2c^2z^{2K-2}$ has valuation at least
+$2(v(c)+v(K(K+1)))+v_p(3)\ge\kappa'$, because
+$v(c)+v(K(K+1))\ge e_K+v((K-1)K(K+1))\ge\kappa'$ when $p\nmid K-1$. For the
+usual ring with $p\mid K-1$, $\Schw(\epsilon_K(c))=\Schw(g)$ for
+$g=1/\epsilon_K(c)=z^{-1}-cz^{K-1}$, by M\"obius invariance. Now
+$g'=-z^{-2}(1+\epsilon z^K)$ with $\epsilon=(K-1)c\in p^{\kappa'}A$, so
+$g''/g'=-2/z+\delta$ with
+$\delta=K\epsilon z^{K-1}/(1+\epsilon z^K)\in p^{\kappa'}z^{K-1}A[[z]]$, and
+$6\Schw(g)=(g''/g')'-\frac12(g''/g')^2=\delta'+2\delta/z-\frac12\delta^2\in
+p^{\kappa'}A[[z]]$. For $C^1$ and $K\ge3$, $\epsilon_K(c)$ lies in the usual
+group and has $b_1=b_2=0$, so $\Schw(\epsilon_K(c))(0)=b_2-b_1^2=0$. For $C^1$
+and $K=2$, $\epsilon_2(c)=z+cz^3$ with $c\in p^{\kappa+1}A$, and
+$\Schw(\epsilon_2(c))(0)=c$. For $C_Q$, if $E_K=1$ then $c\in pA$ and
+$\epsilon_K(c)\equiv z\bmod p$. If $E_K=0$ and $K\equiv0\bmod Q$, then
+$p\nmid K-1$ and the reduction is $(1+\bar cx^K)x$. If $K\equiv-1\bmod Q$, then
+$p\nmid K-1$ and the reduction is $x+\bar cx^{K+1}$. If $K\equiv1\bmod Q$,
+then $p\mid K-1$ and the reduction is $x/(1-\bar cx^{K-1}\cdot x)$. In each
+case the reduction is fractional linear over $F_k$.
+
+(3) The group property, closedness and the stability were noted at the
+end of Section~\ref{grp:sec:5.1}. Given $m$, put $c_1=b_1(m)$ and
+$m_2=\epsilon_1(c_1)^{-1}\circ m\in H_C(A)\cap\Nott_{(2)}$. Its leading
+coefficient $c_2$ lies in $p^{E_2}A$ by (1). Continue with
+$m_3=\epsilon_2(c_2)^{-1}\circ m_2$, and so on. Then
+$m=\epsilon_1(c_1)\circ\cdots\circ\epsilon_K(c_K)\circ m_{K+1}$ with
+$m_{K+1}\in\Nott_{(K+1)}$, and the partial products converge to $m$. The graded
+pieces follow from (1) and (2).
+
+(4) Write $m$ as in (3). For $2\le K\le p^{\kappa'}-2$ we have $e_K\ge1$, so
+$\epsilon_K(c_K)\equiv z\bmod p$. For $K\ge p^{\kappa'}-1$,
+$\epsilon_K(c_K)\equiv z\bmod z^{p^{\kappa'}}$. So $m\equiv\epsilon_1(c_1)\bmod
+(p,z^{p^{\kappa'}})$, with $c_1=b_1(m)$.
+\end{proof}
+
+\subsection{The M\"obius form}\label{grp:sec:mobius}
+
+The next lemma identifies the groups $P(C)$ with groups defined by congruences,
+and writes them as products of two simple subgroups. The products are used in
+Section~\ref{sec:orders} to count orbits.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{grp:lem:5.1}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For the usual ring, $\cA^\kappa=\cA(C)$. In particular
+$P(C)=P_\kappa$.
+\item[(b)] For $p\ge5$ and $\kappa\ge1$, $P(C^1)=P^1$, where
+$P^1=\{h\in P_\kappa:\ \Schw(h)(0)\equiv0\bmod p^{\kappa+1}\}$.
+\item[(c)] For the usual ring and $C_Q$, $\cA^+\cap\cA(C)=B^+_{\rm adm}\cdot U^-$.
+\item[(d)] For each of the three rings, $P(C)=B^-_1\cdot U^+_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $h=(\alpha z+\beta)/(\gamma z+\delta)$ with entries in the usual ring
+and $\delta(0)$ a unit. The derivatives of the four entries lie in
+$p^{\kappa'}\Zp[[z]]$, and so do all their higher derivatives. So, modulo
+$p^{\kappa'}$, the entries behave as constants under $d/dz$. Put
+$\Delta=\alpha\delta-\beta\gamma$. Then, modulo $p^{\kappa'}$,
+\[
+ h'\equiv\frac{\Delta}{(\gamma z+\delta)^2},\qquad \frac{h''}{h'}\equiv\frac{-2\gamma}{\gamma z+\delta},\qquad \Big(\frac{h''}{h'}\Big)'\equiv\frac{2\gamma^2}{(\gamma z+\delta)^2}.
+\]
+Since $h'$ is a unit of $\Zp[[z]]$, these congruences can be combined, and
+$6\Schw(h)=(h''/h')'-\tfrac12(h''/h')^2\equiv0\bmod p^{\kappa'}$. As
+$\kappa'=\kappa+v_p(6)$, this says $\Schw(h)\equiv0\bmod p^\kappa$, so
+$h\in\cA^\kappa$.
+
+Conversely, let $h\in\cA$ with $6\Schw(h)\equiv0\bmod p^{\kappa'}$. Put
+$y_1=(h'/h'(0))^{-1/2}$, a unit of $\Zp[[z]]$ because $p$ is odd, and
+$y_2=hy_1$. By the classical linearization of the Schwarzian,
+$y_1''=-3\Schw(h)\,y_1$ and $y_2''=-3\Schw(h)\,y_2$. Hence
+$y_1''\equiv y_2''\equiv0\bmod p^{\kappa'}$. A series $y$ with
+$y''\in p^{\kappa'}\Zp[[z]]$ can be written $y=\gamma z+\delta$ with
+$\gamma=y'$ and $\delta=y-y'z$. Both lie in the usual ring, because
+$\gamma'=y''$ and $\delta'=-y''z$. Writing $y_2=\alpha z+\beta$ and
+$y_1=\gamma z+\delta$ in this way gives
+$h=y_2/y_1=(\alpha z+\beta)/(\gamma z+\delta)$ with $\delta(0)=y_1(0)=1$.
+
+(b) First, $P(C^1)\subseteq P^1$. The usual ring contains $C^1$, so
+$P(C^1)\subseteq P_\kappa$ by~(a). Let
+$h=(\alpha z+\beta)/(\gamma z+\delta)\in P(C^1)$. Modulo $p^{\kappa+1}$ the four
+entries are constant through degree $3$. So $h$ agrees modulo
+$(p^{\kappa+1},z^4)$ with the M\"obius map whose entries are the constant terms
+of $\alpha,\beta,\gamma,\delta$. For $h\in\Nott(\Zp)$, the value $\Schw(h)(0)$ is
+a polynomial over $\Zp$ in the coefficients of $z^2$ and $z^3$, because $6$ is
+a unit for $p\ge5$. A M\"obius map has vanishing Schwarzian. Hence
+$\Schw(h)(0)\equiv0\bmod p^{\kappa+1}$ and $h\in P^1$.
+
+Conversely, let $h\in P^1$. We remove the leading terms of $h$ one weight at a
+time by fractional linear factors that lie in $P(C^1)$. At weight $1$ we use
+the M\"obius factor $\epsilon_1(b_1(h))$. Let $j\ge2$ and let $\beta$ be the
+leading coefficient at weight $j$ of the current element of
+$P^1\cap\Nott_{(j)}$. Since $P^1=H_{C^1}(\Zp)$, $\beta\in p^{E_j}\Zp$ by
+Lemma~\ref{grp:lem:3.3}(1). Choose a slot of degree $j-1$, $j$ or $j+1$ at
+which $\epsilon$ attains the minimum $E_j$. For the slot $j+1$ use
+$z+\beta z^{j+1}$, with $\beta$ in the numerator constant. For the slot $j$
+use $(1+\beta z^j)z$, with $\beta$ in the numerator coefficient of $z$. For the
+slot $j-1$ use the reciprocal factor $z/(1-\beta z^{j-1}\cdot z)$, with $\beta$
+in the denominator coefficient of $z$. In each case the factor lies in
+$P(C^1)$ and has leading coefficient $\beta$ at weight $j$. By the first
+inclusion it lies in $P^1$, so the elimination continues inside $P^1$. The
+ordered product of the factors converges to $h$ coefficientwise. The
+corresponding products of matrices also converge coefficientwise, since the
+factor at weight $j$ differs from the identity matrix by a term of order at
+least $j-1$. Their entries stay in $C^1$, and the limit has $\delta(0)=1$.
+Hence $h\in P(C^1)$.
+
+(c) Let $h\in\cA^+\cap\cA(C)$ and write $h=b+a\,z/(1+cz)$ as in
+\eqref{grp:eq:5.1}. The map $u=z/(1+cz)$ lies in $U^-$. Let $\varphi$ be its
+inverse, again in $U^-$. Then $h=F\circ u$ with
+$F=b\circ\varphi+(a\circ\varphi)\,z\in B^+$. For the usual ring with
+$\kappa'\ge1$ and for $C_Q$, $b'(0)\in p\Zp$ holds automatically and
+$a(0)\equiv h'(0)\bmod p$, so $F\in B^+_{\rm adm}$. For $\kappa'=0$ the usual
+ring is $\Zp[[z]]$, and we take $c=0$ and $b=h(0)$, so that
+$a(0)=h'(0)\in1+p\Zp$.
+
+(d) Let $h\in P(C)$ and write $h=(\alpha z+\beta)/(\gamma z+\delta)$. Since
+$h(0)=0$, $\beta(0)=0$. We may assume $\beta'(0)=0$ by moving $\beta'(0)z$ into
+$\alpha z$. This keeps $\alpha$ in $C$, because $\beta'(0)\in p^{\epsilon_1}\Zp$
+and $\epsilon_0=0$. Then $\alpha(0)=\delta(0)$ is a unit, because $h'(0)=1$.
+Put $\tau=z+\beta/\alpha\in U^+_0$. Since $U^+_0$ is a group,
+$\tau^{-1}(z)-z\in C_{00}$. Then
+\[
+ h\circ\tau^{-1}=\frac{z}{\big((\gamma/\alpha)\circ\tau^{-1}\big)\cdot\tau^{-1}(z)+(\delta/\alpha)\circ\tau^{-1}},
+\]
+and the denominator has the form $a+\gamma_1z$ with $a,\gamma_1\in C$ and
+$a(0)=1$. So $h\circ\tau^{-1}\in B^-_1$.
+\end{proof}
+
+By (a) and Lemma~\ref{grp:lem:ring}(4), $\cA_C(\Zp)=\cA(C)$ for the usual ring
+and for $C_Q$, so $H_C(\Zp)=P(C)$. By (b), $H_{C^1}(\Zp)=P(C^1)$. Let $k$ be a
+perfect field. An element of $\cA_C(W(k))$ with coefficients in $\Zp$ lies in
+$\cA(C)$. For the usual ring this is the definition. For $C_Q$ its reduction
+has coefficients in $\Fp$, so its normal form has entries in $\Fp[[x^Q]]$ by
+Lemma~\ref{grp:lem:ring}(2), and Lemma~\ref{grp:lem:ring}(4) applies. Hence
+\begin{equation}\label{grp:eq:Zppoints}
+ \cA_C(W(k))\cap\Zp[[z]]=\cA(C),\qquad H_C(W(k))\cap\Nott(\Zp)=P(C).
+\end{equation}
+
+\subsection{Two crossed homomorphisms}\label{grp:sec:3.5}
+
+The groups $H_C(A)$ are linearized to first order by a crossed homomorphism
+to a finite-dimensional vector space. For the usual ring it is the reduction
+of the Schwarzian. For $C_Q$ it is read off from the action on the reciprocal
+coordinate $n=1/z$, which we call the \emph{label}. We treat the two in turn
+and then state their common properties.
+
+\emph{The usual ring.} Let $C$ be the usual ring and $A=W(k)$. For
+$m\in H_C(A)$ put
+\[
+ s(m)=\big(\Schw(m)/p^\kappa\big)\bmod p\in(A/p)[[z]].
+\]
+By the cocycle rule $s(f\circ g)=(s(f)\circ\bar g)\,\bar g'^2+s(g)$, where
+$\bar g=g\bmod p$. Put
+\[
+ \cQ(A)=(A/p)[[z]]/(z^{N_\kappa}),\qquad H'_C(A)=\{m\in H_C(A):b_1(m)\in pA\},\qquad P'=H'_C(\Zp).
+\]
+
+\begin{lemma}\label{grp:lem:3.5}
+\leavevmode
+\begin{enumerate}
+\item $s:H'_C(A)\to\cQ(A)$ is a homomorphism.
+\item For $m\in H_C(A)\cap\Nott_{(K)}$, $2\le K\le N_\kappa+1$, with leading
+coefficient $\beta$:
+$s(m)\equiv\upsilon_K(\beta/p^{e_K})z^{K-2}\bmod z^{K-1}$, where
+$\upsilon_K=\binom{K+1}3p^{e_K-\kappa}\in\Zp^\times$.
+\item For $c\in A/p$ let $\rho_c(f)=f\big(\frac z{1+cz}\big)(1+cz)^{-4}$ on
+$\cQ(A)$, so $\rho_c\rho_{c'}=\rho_{c+c'}$, and put $\rho=\rho_1$. For
+$f,g\in H_C(A)$,
+\begin{equation}\label{grp:eq:3.2}
+ s(f\circ g)\equiv\rho_{-\bar b_1(g)}\big(s(f)\big)+s(g)\pmod{z^{N_\kappa}}.
+\end{equation}
+For $\delta\in H_C(A)$ with $b_1(\delta)\equiv1\bmod p$ and $m\in H'_C(A)$,
+$s(\delta m\delta^{-1})\equiv\rho(s(m))$. On monomials
+$(\rho-1)z^j=-(j+4)z^{j+1}+O(z^{j+2})$.
+\item For a polynomial $h=\sum_kh_kn^k\in\Fp[n]$ of degree at most
+$N_\kappa+2$ let
+$\lambda_h(f)=\sum_{j<N_\kappa}f_jh_{j+3}=\operatorname{Res}_{z=0}f(z)h(1/z)z^2dz$.
+These forms, for $h$ modulo polynomials of degree at most $2$, are all the
+$A/p$-linear forms on $\cQ(A)$ with coefficients in $\Fp$, and
+\begin{equation}\label{grp:eq:3.3}
+ \lambda_h\big(\rho_c(f)\big)=\lambda_{h(n-c)}(f)\qquad(c\in A/p).
+\end{equation}
+Put $\sn=n^p-n$. The $\rho$-invariant forms on $\cQ$ have the basis
+$\lambda_{n^3}$ (for $p\ge5$) and $\lambda_{\sn^m}$, $1\le m\le m_{\max}$, with
+\[
+ \lambda_{n^3}(f)=f_0,\qquad \lambda_{\sn^m}(f)=\sum_{l=0}^m(-1)^{m-l}\tbinom ml f_{(p-1)l+m-3}.
+\]
+For $p=3$, $n^3\equiv\sn$ modulo degree $\le2$ and $\lambda_{\sn}(f)=f_0$. We
+call these polynomials $h$ \emph{basic}.
+\item $\chi_1=b_1\bmod p$ is a homomorphism $H_C(A)\to A/p$. If $A/p$ is
+reduced and $b_1(g)\bmod p\in\Fp$ for all $g$ in a subgroup
+$H^\flat\subseteq H_C(A)$, for instance $H^\flat=P_\kappa$, then
+$\chi_h:=\lambda_h\circ s$ is a homomorphism $H^\flat\to A/p$ for every basic
+$h$.
+\end{enumerate}
+\end{lemma}
+
+Here $m_{\max}$ is the number of Definition~\ref{grp:def:classes}, computed
+for the present $\kappa$.
+
+\begin{proof}
+(1) For $\kappa\ge1$, $g\in H'_C(A)$ has $\bar g\equiv z\bmod z^{p^{\kappa'}}$
+by Lemma~\ref{grp:lem:3.3}(4), so $\bar g'\equiv1\bmod z^{p^{\kappa'}}$ and
+$s(f\circ g)\equiv s(f)+s(g)$. For $\kappa=0$ only constant terms enter, and
+$\bar g(0)=0$, $\bar g'(0)=1$.
+
+(2) follows from \eqref{grp:eq:schwlead}, since $v_p\binom{K+1}3\le\kappa$ for
+$K\le p^{\kappa'}+1$.
+
+(3) By Lemma~\ref{grp:lem:3.3}(4), $\bar g\equiv z/(1-\bar b_1(g)z)$ and
+$\bar g'\equiv(1-\bar b_1(g)z)^{-2}$ modulo $z^{N_\kappa}$, which gives
+\eqref{grp:eq:3.2}. For $\kappa=0$ both sides are constants and the rule is
+that of (1). Applying \eqref{grp:eq:3.2} twice to $\delta m\delta^{-1}$, the
+terms in $s(\delta)$ add up to $s(\delta\delta^{-1})=0$.
+
+(4) In the residue substitute $z=w/(1-cw)$. Then $z/(1+cz)=w$,
+$1/z=1/w-c$ and $dz=dw/(1-cw)^2$, and the factor $(1+cz)^{-4}z^2$ becomes
+$w^2(1-cw)^{-2}$, which cancels against $dz$. This gives \eqref{grp:eq:3.3}.
+So $\lambda_h\circ\rho=\lambda_h$ if and only if $h(n)-h(n-1)$ has degree at
+most $2$. Now $\Fp[n]=\bigoplus_{i<p}\Fp[\sn]n^i$, the map
+$\Delta:h\mapsto h(n)-h(n-1)$ is $\Fp[\sn]$-linear with kernel $\Fp[\sn]$, and
+$\Delta(n^i)$ has degree exactly $i-1$ for $1\le i\le p-1$. Hence the invariant
+forms are as stated: $\sn^m$ has degree $pm\le N_\kappa+2$ exactly when
+$m\le m_{\max}$. For every basic $h$ and $c\in\Fp$, $h(n-c)\equiv h$ modulo
+degree $\le2$. For $c$ in $A/p$, $(n-c)^3\equiv n^3$ and
+$\sn(n-c)=\sn-(c^p-c)$.
+
+(5) follows from \eqref{grp:eq:3.2} and \eqref{grp:eq:3.3}.
+\end{proof}
+
+For $\epsilon\in\{0,1\}$, with $\epsilon=1$ only if $p\ge5$ and $\kappa\ge1$,
+put $P^0=P_\kappa$ and let $P^1$ be the group of Lemma~\ref{grp:lem:5.1}(b), so
+$P^\epsilon=H_{C^\epsilon}(\Zp)$ with $C^0$ the usual ring. Let
+$e^\epsilon_K=e_K+\epsilon[K=2]$ be the exponents $E_K$ of $C^\epsilon$, and
+\[
+ s^\epsilon(h)=s(h)+\epsilon\Big(\frac{\Schw(h)(0)}{p^{\kappa+1}}\bmod p\Big)z^0 .
+\]
+So $s^0=s$, and $P^1=\ker\chi_{n^3}$, since $\chi_{n^3}=s_0$. The map $s^1$ is
+$s$ with the constant coefficient, which vanishes on $P^1$, replaced by the
+next $p$-adic digit of $\Schw(h)(0)$. The same definitions are used over $A$.
+The map $s^\epsilon$ is a homomorphism $H_{C^\epsilon}(A)\cap H'_C(A)\to\cQ(A)$,
+by Lemma~\ref{grp:lem:3.5}(1) and because the constant term of the cocycle rule
+is exactly additive on $\Nott(A)$. For $m\in H_{C^\epsilon}(A)\cap\Nott_{(K)}$,
+$2\le K\le N_\kappa+1$, with leading coefficient $\beta$:
+$\beta\in p^{e^\epsilon_K}A$ and
+$s^\epsilon(m)\equiv\upsilon_K(\beta/p^{e^\epsilon_K})z^{K-2}\bmod z^{K-1}$, by
+Lemma~\ref{grp:lem:3.5}(2) and $\Schw(m)(0)=\beta$ for $K=2$. By
+Lemma~\ref{grp:lem:3.3}, $\gr_K(P^\epsilon)=p^{e^\epsilon_K}\Zp$. Hence
+$(s^\epsilon,\ b_1/p\bmod p):P^\epsilon\cap P'\to\cQ(\Fp)\times\Fp$ is onto,
+since $\epsilon_1(p)$ has $s^\epsilon=0$ and $b_1/p=1$.
+
+\emph{The ring $C_Q$.} Let $C=C_Q$ and $A=W(k)$. Write the action of
+$h\in H_C(A)$ on labels $n=1/z$ as
+\[
+ n\mapsto n+c(h)+\sum_{i\ge1}\varphi_i(h)\,n^{-i},
+\]
+so that $c=-b_1$.
+
+\begin{lemma}\label{grp:lem:label}
+\leavevmode
+\begin{enumerate}
+\item $\varphi_i(h)\in pA$ for $1\le i\le Q-3$ and all $h\in H_C(A)$.
+\item Put
+\[
+ \cW(k)=\bigoplus_{i=1}^{Q-3}k\,n^{-i},\qquad
+ V(h)=\sum_{i=1}^{Q-3}\Big(\frac{\varphi_i(h)}p\bmod p\Big)\,n^{-i},\qquad
+ b_*(h)=\varphi_{Q-2}(h)\bmod p .
+\]
+Then for $f,g\in H_C(A)$
+\begin{gather*}
+ c(f\circ g)=c(f)+c(g),\qquad b_*(f\circ g)=b_*(f)+b_*(g),\\
+ V(f\circ g)=V(g)+V(f)(n+\bar c(g)),
+\end{gather*}
+with $V(f)(n+\bar c)$ expanded in $n^{-1}$ and truncated at $n^{-(Q-3)}$.
+\item For $h\in k[n]$ of degree at most $Q-4$ the forms
+$\lambda_h(V)=[n^{-1}]\,V(n)h(n)$ give a perfect pairing with $\cW(k)$, and
+$\lambda_h(V(n+c))=\lambda_{h(n-c)}(V)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) With the normal form of Lemma~\ref{grp:lem:ring}(2) write
+$\bar h=b+ax/(1+cx)$, $c=c(0)+c'$ with $c'\in x^QR_k$, and
+$\mu_0=x/(1+c(0)x)$. Then
+$\bar h=b+a\mu_0/(1+c'\mu_0)=\mu_0+O(x^Q)=\mu_0\circ(x+O(x^Q))$, whose label
+action is $n\mapsto n+c(0)+O(n^{2-Q})$. This proves (1).
+
+(2) For $f,g\in H_C(A)$,
+$f(g(n))=g(n)+c(f)+\sum_i\varphi_i(f)g(n)^{-i}$, and
+\[
+ g(n)^{-i}=(n+c(g))^{-i}(1+\epsilon)^{-i}
+\]
+with
+$\epsilon\in pn^{-2}A[[n^{-1}]]+n^{1-Q}A[[n^{-1}]]$, by (1). For $i\le Q-3$,
+where $p\mid\varphi_i(f)$, the correction is $0\bmod p^2$ in degrees $\ge2-Q$,
+and $\varphi_i(f)(n+c(g))^{-i}\bmod p^2$ depends only on $\bar c(g)$. For
+$i\ge Q-2$ the term contributes only in degrees $\le2-Q$, and in degree $2-Q$
+only through $\varphi_{Q-2}(f)$. The terms with $i\le Q-3$ contribute to degree
+$2-Q$ only multiples of $p$. This gives the composition rules.
+
+(3) The pairing is perfect, and the shift rule is the translation invariance
+of the residue at $\infty$. The truncation does not matter, because $h$ has
+degree at most $Q-4$.
+\end{proof}
+
+\emph{Common properties.} Let $C$ be the usual ring or $C_Q$. We define a
+finite-dimensional $\Fp$-vector space $\cV_C$, a map
+$\sigma_C:H_C(A)\to\cV_C\otimes k$ and automorphisms $\rho_c$ of
+$\cV_C\otimes k$, $c\in k$, as follows.
+\begin{itemize}
+\item For the usual ring, $\cV_C=\cQ(\Fp)$, so that $\cV_C\otimes k=\cQ(A)$,
+$\sigma_C=s$, and $\rho_c$ is the map of Lemma~\ref{grp:lem:3.5}(3).
+\item For $C_Q$, $\cV_C=\cW(\Fp)\times\Fp$, $\sigma_C=(V,b_*)$ and
+$\rho_c(V,b)=(V(n+c),b)$.
+\end{itemize}
+The following properties hold in both cases, by Lemma~\ref{grp:lem:3.5} and
+Lemma~\ref{grp:lem:label}. Here $\bar b_1(g)=b_1(g)\bmod p$.
+\begin{enumerate}
+\item[(P1)] $\rho_c\rho_{c'}=\rho_{c+c'}$, and $\sigma_C(f\circ g)=\rho_{-\bar b_1(g)}\big(\sigma_C(f)\big)+\sigma_C(g)$ for $f,g\in H_C(A)$.
+\item[(P2)] $\sigma_C$ vanishes on the M\"obius maps $z/(1-cz)$, $c\in A$.
+\item[(P3)] $\sigma_C$ and $\rho$ commute with every automorphism of $k$ acting
+on coefficients, and $\sigma_C$ takes values in $\cV_C$ on $H_C(\Zp)=P(C)$.
+\item[(P4)] For $h\in\Fp[n]$ in the range of Lemma~\ref{grp:lem:3.5}(4),
+respectively Lemma~\ref{grp:lem:label}(3), the form $\lambda_h$ on the first
+factor satisfies $\lambda_h\circ\rho_c=\lambda_{h(n-c)}$.
+\end{enumerate}
+A linear form $\lambda$ on $\cV_C$ is \emph{$\rho$-invariant} if
+$\lambda\circ\rho_1=\lambda$. Then $\lambda\circ\rho_c=\lambda$ for every
+$c\in\Fp$, and by (P1) and (P3) the map $\lambda\circ\sigma_C$ is a
+homomorphism $P(C)\to\Fp$. For the usual ring the $\rho$-invariant forms are
+spanned by the $\lambda_h$, $h$ basic (Lemma~\ref{grp:lem:3.5}(4)). For $C_Q$
+they are spanned by the forms $\lambda_{\sn^m}$, $0\le m\le\lfloor(Q-4)/p\rfloor$,
+on the first factor and the projection to the second factor. Indeed, by the
+perfect pairing, $\lambda_h$ is invariant if and only if $h(n-1)=h(n)$, that
+is, $h\in\Fp[\sn]$. We write $\chi_{\sn^m}=\lambda_{\sn^m}\circ V$ on
+$P(C_Q)$.
+
+\subsection{The filling lemma}\label{grp:sec:3.7}
+
+A closed subgroup of $P(C)$ that is large to first order is all of $P(C)$.
+The following lemma makes this precise for any closed subgroup of
+$\Nott(\Zp)$ with a linearization of the kind just constructed.
+
+\begin{lemma}[Filling]\label{grp:lem:3.7}
+Let $P\subseteq\Nott(\Zp)$ be a closed subgroup with $\gr_K(P)=p^{a_K}\Zp$ for
+all $K\ge1$ and $a_1=0$, and put $P'=\{h\in P:b_1(h)\in p\Zp\}$. Let $N'\ge0$
+and let $\sigma:P'\to\mathcal V$ be a continuous homomorphism to a finite
+$\Fp$-space with a basis $(v_K)_{2\le K\le N'+1}$, such that:
+\begin{itemize}
+\item[(T)] for $2\le K\le N'+1$ and $m\in P\cap\Nott_{(K)}$ with leading
+coefficient $\beta$, $\sigma(m)\in u_K(\beta/p^{a_K})v_K+\langle
+v_{K'}:K'>K\rangle$ with $u_K\in\Fp^\times$;
+\item[(S)] for every $K\ge N'+2$ there are $i\ne j$ with $i+j=K$ and
+$a_i+a_j+v_p(i-j)\le a_K$.
+\end{itemize}
+If $M\subseteq P$ is a closed subgroup with $b_1(M)=\Zp$ such that
+$(\sigma,\ b_1/p\bmod p):M\cap P'\to\mathcal V\times\Fp$ is onto, then $M=P$.
+\end{lemma}
+
+The lemma is used for two kinds of $P$.
+\begin{itemize}
+\item[($\alpha$)] $P=P^\epsilon$, $a_K=e^\epsilon_K$, $N'=N_\kappa$,
+$\sigma=s^\epsilon$, $\mathcal V=\cQ(\Fp)$, $v_K=z^{K-2}$, $u_K=\upsilon_K$.
+Here (T) is the triangularity of Section~\ref{grp:sec:3.5}, and (S) is checked
+at the end of the proof.
+\item[($\beta$)] $P=P(C_Q)$, $a_K=E_K$, $N'=Q-2$, $\sigma=(V,b_*)$,
+$\mathcal V=\cW(\Fp)\times\Fp$. Here (T) and (S) are checked after the proof.
+\end{itemize}
+
+\begin{proof}
+We show $\gr_K(M)=p^{a_K}\Zp$ for all $K$. Then $M=P$ by
+Section~\ref{grp:sec:groups}. For $K=1$ this is $b_1(M)=\Zp$.
+
+\emph{$2\le K\le N'+1$, by induction on $K$.} There is $m\in M\cap P'$ with
+$\sigma(m)=v_K$ and $b_1(m)/p\equiv0$, that is, $b_1(m)\in p^2\Zp$. Let
+$\delta_1\in M$ with $b_1(\delta_1)=1$. Then $\delta_1^p\in M\cap P'$, and
+$m_2=(\delta_1^{p})^{-b_1(m)/p}\circ m\in M\cap\Nott_{(2)}$ has
+$\sigma(m_2)=\sigma(m)-\frac{b_1(m)}p\sigma(\delta_1^p)=\sigma(m)$, since $p$
+divides $b_1(m)/p$. Suppose $m_j\in M\cap\Nott_{(j)}$, $2\le j<K$, has
+$\sigma(m_j)=v_K$ and leading coefficient $\beta$. By (T) the
+$v_j$-coordinate $u_j\beta/p^{a_j}$ of $\sigma(m_j)$ is $0$, since $j<K$, so
+$\beta\in p^{a_j+1}\Zp$. By induction, and taking a $\Zp$-power, there is
+$\delta_j\in M\cap\Nott_{(j)}\subseteq P'$ with leading coefficient $p^{a_j}$.
+Then $m_{j+1}=\delta_j^{-\beta/p^{a_j}}\circ m_j\in M\cap\Nott_{(j+1)}$ and
+$\sigma(m_{j+1})=\sigma(m_j)$, since $p$ divides the exponent. Finally
+$m_K\in M\cap\Nott_{(K)}$ has $\sigma(m_K)=v_K$, so by (T) its leading
+coefficient is $p^{a_K}$ times a unit.
+
+\emph{$K\ge N'+2$, by induction on $K$.} Take $i,j$ as in (S), so
+$1\le i,j<K$, and $g\in M\cap\Nott_{(i)}$, $h\in M\cap\Nott_{(j)}$ with
+leading coefficients $p^{a_i}$, $p^{a_j}$. The commutator $[g,h]\in
+M\cap\Nott_{(K)}$ has leading coefficient of valuation
+$a_i+a_j+v_p(i-j)\le a_K$. Since $\gr_K(M)\subseteq\gr_K(P)=p^{a_K}\Zp$, we get
+$\gr_K(M)=p^{a_K}\Zp$.
+
+\emph{(S) for ($\alpha$).} For $K\ge N_\kappa+2$ we give $i+j=K$, $i\ne j$,
+with $e^\epsilon_i+e^\epsilon_j+v_p(i-j)=e_K$. Note $e^\epsilon_K=e_K$ for
+$K\ge3$. If $\kappa=0$, all $e$ vanish and $K\ge3$: take $(1,K-1)$ if $p\nmid
+K-2$, and $(2,K-2)$ otherwise, since then $K-4\equiv-2$. If $\kappa\ge1$, then
+$K\ge p^{\kappa'}+2$, and no index used below equals $2$. If $p\nmid K-2$ and
+$p\nmid K+1$, take $(1,K-1)$: then
+$v((K-2)(K-1)K)=v((K-1)K(K+1))$, so $e_{K-1}=e_K$. If $p\mid K+1$, take
+$(p^{\kappa'}-1,K-p^{\kappa'}+1)$: here $e_{p^{\kappa'}-1}=0$, $i-j\equiv-1\bmod
+p$, and for $j=K+1-p^{\kappa'}$, with $j\pm1$ units,
+$e_j=\max(0,\kappa'-v(K+1-p^{\kappa'}))=e_K$. Indeed if $v(K+1)<\kappa'$ the
+valuations agree, and otherwise both are $0$. If $p\mid K-2$ and $p\nmid K+1$,
+which happens only for $p\ge5$, then $e_K=\kappa$ and
+$e_{K-1}=\max(0,\kappa-v(K-2))$. Take $(1,K-1)$ if $v(K-2)\le\kappa$, and
+$(p^{\kappa'}-1,K-p^{\kappa'}+1)$ otherwise. In the latter case
+$e_{p^{\kappa'}-1}=0$, $j=K-p^{\kappa'}+1\equiv3-p^{\kappa'}\bmod p^{\kappa+1}$,
+so $j-1,j,j+1$ are units and $e_j=\kappa$, and $i-j\equiv2p^{\kappa'}-4$ is a
+unit.
+\end{proof}
+
+\emph{(T) and (S) for ($\beta$).} An element $m\in P(C_Q)\cap\Nott_{(K)}$ with
+leading coefficient $\beta$ acts on labels by
+$n\mapsto n-\beta n^{1-K}+O(n^{-K})$. For $2\le K\le Q-2$ we have $E_K=1$, and
+$\sigma(m)=-(\beta/p)n^{1-K}$ plus lower powers of $n$ and the
+$b_*$-coordinate. For $K=Q-1$, $\sigma(m)=(0,-\bar\beta)$. This is (T) with
+$v_K=n^{1-K}$ for $K\le Q-2$, $v_{Q-1}=(0,1)$ and $u_K=-1$. For (S) let
+$K\ge Q$. Take $(1,K-1)$ when $K\not\equiv2\bmod p$ and $K\not\equiv-1\bmod Q$.
+Then $K-2$ is a unit and $E_{K-1}\le E_K$, since $E_{K-1}>E_K$ only for
+$K\equiv-1\bmod Q$. Otherwise take $(Q-1,K-Q+1)$. Here $K\ne2Q-2$, since
+$2Q-2\equiv-2$ falls in the first case. Then $E_{Q-1}=0$, the difference
+$2Q-2-K$ is $\equiv-4$ or $-1\bmod p$, a unit, and if $E_K=0$ then
+$K\equiv-1\bmod Q$, because $K\equiv0,1\bmod Q$ are not $\equiv2\bmod p$. So
+$K-Q+1\equiv0\bmod Q$ and $E_{K-Q+1}=0$. Finally $(\sigma,b_1/p)$ is onto on
+$P(C_Q)'$: $\sigma(z+pz^{K+1})=(-n^{1-K},0)$ for $2\le K\le Q-2$,
+$\sigma(z+z^Q)=(0,-1)$, and $\epsilon_1(p)=z/(1-pz)$ has $\sigma=0$ and
+$b_1/p=1$.
+
+\subsection{Homomorphisms to $\Fp$}\label{grp:sec:homs}
+
+\begin{proposition}\label{grp:prop:3.7A}
+\leavevmode
+\begin{enumerate}
+\item The continuous homomorphisms $P_\kappa\to\Fp$ are the combinations of
+$\chi_1$ and the $\chi_h$, $h$ basic, and these are linearly independent. So
+the Frattini quotient of $P_\kappa$ has dimension equal to the number of
+classes.
+\item For $Q=p^h$, $h\ge2$, the continuous homomorphisms $P(C_Q)\to\Fp$ are
+the combinations of $\chi_1$, $\chi_{\sn^m}$ for
+$0\le m\le\lfloor(Q-4)/p\rfloor$, and $b_*$, and these are linearly
+independent.
+\end{enumerate}
+In both cases these are the maps $\beta\chi_1+\lambda\circ\sigma_C$ with
+$\beta\in\Fp$ and $\lambda$ a $\rho$-invariant form on $\cV_C$.
+\end{proposition}
+
+\begin{proof}
+Let $(P,\sigma,\mathcal V)$ be the instance ($\alpha$) of
+Lemma~\ref{grp:lem:3.7} with $\epsilon=0$, respectively the instance ($\beta$),
+and let $\rho_P=\rho_1$ on $\mathcal V=\cV_C$. We use the following facts,
+from Section~\ref{grp:sec:3.5} and the proof of the filling lemma. The listed
+maps are homomorphisms of $P$. We have $\sigma(P')=\mathcal V$. For
+$\delta=z/(1-z)\in P$ and $m\in P'$, $\sigma(\delta m\delta^{-1})=\rho_P(\sigma(m))$,
+by (P1) and (P2): two applications of the cocycle rule, with $\sigma(\delta)=0$.
+The element $\delta^p=z/(1-pz)$ has $\sigma(\delta^p)=0$ and
+$b_1(\delta^p)/p=1$. The $\rho_P$-invariant linear forms on $\mathcal V$ are
+spanned by the listed forms.
+
+Independence: on $P'$ the listed homomorphisms other than $\chi_1$ are
+independent linear forms composed with the surjection $\sigma$, and $\chi_1$
+vanishes on $P'$ but not on $P$. Let $\chi\ne0$ be a homomorphism and
+$M=\ker\chi$. Then $b_1(M)$ is a closed subgroup of $\Zp$ of index at most
+$p$. If $b_1(M)=p\Zp$, then $M=P'$, since both have index $p$, and
+$\chi\in\Fp\chi_1$. Otherwise $b_1(M)=\Zp$ and $M\ne P$. By
+Lemma~\ref{grp:lem:3.7} the pair $(\sigma,b_1/p)$ is not onto on $M\cap P'$.
+So some nonzero $\mu=\lambda\circ\sigma+c\,b_1/p$, with $\lambda$ a linear form
+on $\mathcal V$ and $c\in\Fp$, vanishes on $M\cap P'=\ker(\chi|_{P'})$. Since
+$\mu$ is a nonzero homomorphism of $P'$ and $\chi|_{P'}\ne0$, because
+$MP'=P$, $\chi|_{P'}$ is a multiple of $\mu$. Write
+$\chi|_{P'}=\lambda\circ\sigma+c\,b_1/p$. For $m\in P'$,
+$\chi(\delta m\delta^{-1})=\chi(m)$, $b_1(\delta m\delta^{-1})=b_1(m)$ and
+$\sigma(\delta m\delta^{-1})=\rho_P(\sigma(m))$. As $\sigma(P')=\mathcal V$,
+$\lambda\circ\rho_P=\lambda$, so $\lambda$ is a combination of the invariant
+forms. Also $\chi(\delta^p)=p\chi(\delta)=0$ gives $c=0$. So $\chi$ minus the
+corresponding combination of the listed homomorphisms other than $\chi_1$
+vanishes on $P'$, hence lies in $\Fp\chi_1$.
+\end{proof}
+
+By Proposition~\ref{grp:prop:3.7A} the Frattini quotient of $P_\kappa$ has a
+basis dual to $\chi_1$, $\chi_{n^3}$ (for $p\ge5$) and the $\chi_{\sn^m}$. By
+the triangularity of Lemma~\ref{grp:lem:3.5}(2), the form $\chi_{\sn^m}$ first
+sees the weight $pm-1$. So minimal topological generators of $P_\kappa$ can be
+chosen in the weights $1$, $2$ and $pm-1$, $1\le m\le m_{\max}$ (for $p=3$: $1$
+and $3m-1$). Since $P_\kappa$ and $P(C_Q)$ are pro-$p$ groups with finite
+Frattini quotients, they are topologically finitely generated.
+
+\subsection{The affine part}\label{grp:sec:affine}
+
+The global Galois groups do not fix a point, and they contain elements of
+$\cA$ outside $\Nott(\Zp)$. The next lemma controls the homomorphisms of the
+relevant groups beyond $P(C)$. Let $\tau_b(z)=z+b$ and $\mu_c(z)=cz$, and
+define
+\[
+ \tau(h)=\frac{h(0)}p\bmod p\in\Fp\qquad(h\in\cA).
+\]
+
+\begin{lemma}\label{grp:lem:4.0}
+Let $C$ be the usual ring or $C_Q$, and put $\cG_C=\cA^+\cap\cA(C)$.
+\begin{enumerate}
+\item[(i)] $\cG_C$ is a closed pro-$p$ subgroup of $\cA$. Its image on
+$p\Zp/p^N$ lies in the iterated wreath product of $N-1$ copies of $C_p$.
+\item[(ii)] $\tau$ is a continuous homomorphism $\cG_C\to\Fp$, and it vanishes
+on $P(C)$.
+\item[(iii)] Every $h\in\cG_C$ equals $\tau_{h(0)}\circ\mu_{h'(0)}\circ g$ with
+$g\in P(C)$.
+\item[(iv)] Every continuous homomorphism $\cG_C\to\Fp$ that vanishes on $P(C)$
+is a multiple of $\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The group $\cA(C)=\cA_C(\Zp)$ is closed by Section~\ref{grp:sec:5.1}. Let
+$h\in\cA^+$. For $z\in p\Zp$ we have $h'(z)\equiv h'(0)\equiv1\bmod p$. So on
+every ball $x+p^j\Zp$ the map $h$ acts on the next $p$-adic digit by a
+translation. Hence the images of $\cA^+$ on $p\Zp/p^N$ lie in the iterated
+wreath product of copies of $C_p$, a $p$-group, and $\cG_C$ is pro-$p$.
+
+(ii) For $f,g\in\cG_C$, $(f\circ g)(0)=f(g(0))\equiv f(0)+g(0)\bmod p^2$,
+because $g(0)\in p\Zp$ and $f'(0)\equiv1\bmod p$. Elements of $P(C)$ fix $0$.
+
+(iii) Translations and scalings are M\"obius maps with constant entries, so
+they lie in $\cA(C)$. Put $g=\mu_{h'(0)}^{-1}\circ\tau_{-h(0)}\circ h$. Then
+$g\in\cA(C)$, $g(0)=0$ and $g'(0)=1$, so $g\in P(C)$.
+
+(iv) Let $\chi$ be such a homomorphism and put $\chi'=\chi-\chi(\tau_p)\tau$.
+Then $\chi'$ vanishes on $P(C)$, by~(ii), and on $\tau_p$. By continuity it
+vanishes on every $\tau_b$, $b\in p\Zp$, and hence on the conjugates of
+elements of $P(C)$ by the $\tau_b$. In particular it vanishes on the M\"obius
+parabolics
+\[
+ \mu_{x,c}=\tau_x\circ\epsilon_1(c)\circ\tau_x^{-1},\qquad \mu_{x,c}(z)=x+\frac{z-x}{1-c(z-x)}\qquad(x\in p\Zp,\ c\in\Zp),
+\]
+since $\epsilon_1(c)=z/(1-cz)$ is a M\"obius map in $P(C)$. Put $f_1=\mu_{p,1}$
+and $f_2=\mu_{-p,c'}$ with $c'=-1/(1+2p)$. Then $f_1(0)=y_0:=p^2/(1+p)$ and
+$f_2(y_0)=0$. Since $\mu_{x,c}'(z)=(1-c(z-x))^{-2}$, we get
+$f_1'(0)=(1+p)^{-2}$ and $f_2'(y_0)=\big((1+p)/(1+2p)\big)^2$. So
+$f_2\circ f_1$ fixes $0$ with derivative $c_0=(1+2p)^{-2}$. As $p$ is odd,
+$c_0\equiv1-4p\bmod p^2$ is a topological generator of $1+p\Zp$. Now
+$f_2\circ f_1=\mu_{c_0}\circ g$, where $g=\mu_{c_0}^{-1}\circ f_2\circ f_1$ is a
+M\"obius map in $\Nott(\Zp)$, hence in $P(C)$. So $\chi'(\mu_{c_0})=0$, and
+$\chi'$ vanishes on all scalings $\mu_c$, $c\in1+p\Zp$. By~(iii), $\chi'=0$.
+\end{proof}

@@ -1,0 +1,77 @@
+\section{An order estimate and a spanning lemma}\label{abv:sec:order}
+
+The determinant of Section~\ref{abv:sec:sparsity} needs Taylor rows that can be completed to a basis by polynomials of small degree. This section supplies them. The first lemma bounds the order at $0$ of $E(z,f)$ for a polynomial $E$ of degree at most $p$ in $z$ and $b$ in $W$ by a constant times $pb$. It holds for any power series related to its shift by an algebraic equation, with no condition relating $d$ to the degrees of the equation. The second lemma multiplies polynomials of small degree to reach every order below $m$. Section~\ref{abv:sec:earlier} compares Lemma~\ref{abv:lem:order} with the known zero estimates.
+
+\begin{lemma}\label{abv:lem:order}
+Let $f\in\Qbar[[z]]$ be transcendental over $\kk$, and suppose that $R_0(z,f(z),f(z^d))=0$ for some nonzero $R_0\in\Qbar[z,U_0,U_1]$. There is $C\ge1$ such that every nonzero $E\in\Qbar[z,W]$ of degree at most $p$ in $z$ and at most $b$ in $W$, with $1\le b\le p$, satisfies
+\[
+\ord_0E(z,f)\le C\,p\,b .
+\]
+\end{lemma}
+
+\begin{proof}
+The series $f(z^d)$ is transcendental over $\kk$. Otherwise it would be algebraic over $\Qbar(z^d)$, and $f$ would be algebraic over $\kk$. The relation $R_0$ shows that $\kk(f,\sigma f)$ has transcendence degree one over $\kk$, so $f$ is algebraic over $\kk(\sigma f)$. Let $R\in\Qbar[z,U_1][U_0]$ be its minimal polynomial over $\kk(\sigma f)$, with the denominators cleared. In characteristic zero $R$ is separable, so $R_{U_0}(z,f,\sigma f)\ne0$, where $R_{U_0}=\partial R/\partial U_0$. Put $s=\ord R_{U_0}(z,f,\sigma f)\ge0$, and let $r_0,r_1,r_z$ be the degrees of $R$ in $U_0$, $U_1$ and $z$.
+
+Let $E$ be as in the statement, and let $b'\le b$ be its degree in $W$. If $b'=0$, then $\ord E(z,f)\le p$. Let $b'\ge1$. Over the Puiseux field $\Puis$ write $E=e(z)\prod_{i=1}^{b'}(W-\beta_i)$ with $e\in\Qbar[z]\smallsetminus\{0\}$ and $\beta_i\in\Puis$. Then
+\[
+\ord E(z,f)=\ord e+\sum_i\ord(f-\beta_i),\qquad\ord e\le p,
+\]
+and each $\ell_i:=\ord(f-\beta_i)$ is finite, since $\beta_i$ is algebraic over $\kk$ and $f$ is not. Call $\beta_i$ \emph{close} if $\ell_i>s$. The roots that are not close contribute at most $sb'$.
+
+\emph{A close root moves its error by the factor $d$.} Let $\beta=\beta_i$ be close and $\ell=\ell_i$. Expand $R(z,\beta,\sigma\beta)$ at $(f,\sigma f)$. The constant term $R(z,f,\sigma f)$ vanishes. The term $R_{U_0}(z,f,\sigma f)(\beta-f)$ has order $s+\ell$. The term $R_{U_1}(z,f,\sigma f)\,\sigma(\beta-f)$ has order at least $d\ell\ge2\ell$, and the terms of higher degree have order at least $2\ell$. All the coefficients are power series. Since $2\ell>s+\ell$,
+\begin{equation}\label{abv:eq:closeorder}
+\ord R(z,\beta,\sigma\beta)=s+\ell .
+\end{equation}
+
+\emph{Elimination.} The roots of $E(z^d,U_1)$ in $U_1$ are the $\sigma\beta_j$, and its leading coefficient is $e(z^d)$. So
+\[
+R_1(z,U_0,Z):=\Res_{U_1}\bigl(E(z^d,U_1),\,Z-R(z,U_0,U_1)\bigr)=\pm e(z^d)^{r_1}\prod_{j=1}^{b'}\bigl(Z-R(z,U_0,\sigma\beta_j)\bigr),
+\]
+with the resultant taken in formal degree $r_1$ for the second polynomial. It lies in $\Qbar[z,U_0,Z]$. From its Sylvester matrix, $\deg_zR_1\le r_1dp+b'r_z$ and $\deg_{U_0}R_1\le b'r_0$. In the same way
+\[
+\Theta(z,Z):=\Res_{U_0}\bigl(E(z,U_0),R_1(z,U_0,Z)\bigr)=c(z)\prod_{i,j=1}^{b'}\bigl(Z-\gamma_{ij}\bigr),\qquad\gamma_{ij}=R(z,\beta_i,\sigma\beta_j),
+\]
+with $c(z)=\pm e(z)^{N_0}e(z^d)^{r_1b'}\ne0$, where $N_0\le b'r_0$ is the formal degree of $R_1$ in $U_0$. So $\Theta\in\Qbar[z,Z]$ is nonzero, and
+\[
+\deg_z\Theta\le N_0p+b'(r_1dp+b'r_z)\le(r_0+r_1d+r_z)\,p\,b ,
+\]
+using $b'\le b\le p$.
+
+\emph{Valuations.} Write $\Theta=\sum_k\theta_k(z)Z^k$. Let $\kappa$ be the number of pairs $(i,j)$ with $\gamma_{ij}=0$. Then $\theta_\kappa=\pm c\prod_{\gamma_{ij}\ne0}\gamma_{ij}$ is a nonzero polynomial, so $\ord\theta_\kappa\le\deg_z\Theta$. The Gauss valuation $\min_k\ord\theta_k$ of $\Theta$ is multiplicative, so it equals $\ord c+\sum_{\gamma_{ij}\ne0}\min(0,\ord\gamma_{ij})$. It is nonnegative, because the $\theta_k$ are polynomials. Subtracting,
+\[
+\sum_{\gamma_{ij}\ne0}\max(0,\ord\gamma_{ij})=\ord\theta_\kappa-\min_k\ord\theta_k\le\deg_z\Theta .
+\]
+For a close root $\beta_i$ the diagonal term $\gamma_{ii}$ is nonzero, of order $s+\ell_i>0$, by \eqref{abv:eq:closeorder}. Distinct indices $i$ give distinct pairs $(i,i)$, even when roots repeat. So $\sum_{\text{close}}\ell_i\le\deg_z\Theta$, and
+\[
+\ord E(z,f)\le p+(r_0+r_1d+r_z)\,p\,b+s\,b\le C\,p\,b
+\]
+with $C=1+r_0+r_1d+r_z+s$.
+\end{proof}
+
+For the coordinate $f=F_{i_0}$ of Theorem~\ref{abv:thm:structure} the hypothesis holds, since $f$ is transcendental and $\trdeg_\kk\kk(f,\sigma f)=1$. Let $C$ be the constant of Lemma~\ref{abv:lem:order} for this $f$.
+
+\begin{lemma}\label{abv:lem:span}
+There are $C_0,C_1\ge1$ with the following property. Let $K_0\ge1$ and $M\ge C_0K_0$ be integers and $m=K_0M$. Then the map $E\mapsto E(z,f)\bmod z^m$, on the polynomials $E\in K[z,W]$ with $\deg_zE\le M/2$ and $\deg_WE\le C_1K_0$, is onto $K[[z]]/(z^m)$.
+\end{lemma}
+
+In this lemma and in Section~\ref{abv:sec:sparsity} the integer $K_0$ is a size parameter. The field $K_0$ of the system does not occur in these places.
+
+\begin{proof}
+It suffices to construct, for each $v_0\in\{0,\dots,m-1\}$, a polynomial $E$ in the stated box with $\ord E(z,f)=v_0$. The images of these polynomials form a triangular basis of $K[[z]]/(z^m)$.
+
+Start with $E=1$ and the residual order $v=v_0$. While $v>M/4$, put
+\[
+b_v=\Bigl\lceil32K_0\sqrt{v/m}\Bigr\rceil,\qquad p_v=\Bigl\lfloor\frac v{Cb_v}\Bigr\rfloor .
+\]
+Since $v>M/4$, we have $32K_0\sqrt{v/m}>16\sqrt{K_0}\ge1$, so $b_v\le64K_0\sqrt{v/m}$ and $b_v^2\le4096K_0v/M$. Take $C_0=8192\,C$. Then $M\ge C_0K_0$ gives $v\ge2Cb_v^2$, hence $p_v\ge v/(Cb_v)-1\ge b_v\ge1$ and $b_v\le v/(2C)$. The polynomials over $K$ of degree at most $p_v$ in $z$ and $b_v$ in $W$ form a space of dimension $(p_v+1)(b_v+1)>p_vb_v$. So some nonzero $E_v$ in it has $\ord E_v(z,f)\ge p_vb_v$, and by Lemma~\ref{abv:lem:order} its order $u_v$ satisfies $p_vb_v\le u_v\le Cp_vb_v\le v$. Replace $E$ by $EE_v$ and $v$ by $v-u_v$. When $v\le M/4$, replace $E$ by $z^vE$. Orders add under multiplication, so the final $E$ has order exactly $v_0$.
+
+Its degree in $z$ is at most $M/4+\sum p_v$. Since $p_v\le u_v/b_v\le u_v\sqrt m/(32K_0\sqrt v)$ and $u_v/\sqrt v\le\int_{v-u_v}^vy^{-1/2}\,dy$,
+\[
+\sum p_v\le\frac{\sqrt m}{32K_0}\int_0^my^{-1/2}\,dy=\frac{m}{16K_0}=\frac M{16} .
+\]
+So $\deg_zE\le M/2$. For the degree in $W$, note $u_v\ge p_vb_v\ge v/C-b_v\ge v/(2C)$. So the residual orders $v_0>v_1>\dots$ of the successive steps satisfy $v_k\le q^km$ with $q=1-1/(2C)$, and they stay above $M/4=m/(4K_0)$. The number of steps is therefore at most $1+\log(4K_0)/\log(1/q)$, and
+\[
+\sum b_v\le\#\{\text{steps}\}+32K_0\sum_{k\ge0}q^{k/2}\le C_1K_0
+\]
+for a suitable $C_1$ depending only on $C$.
+\end{proof}

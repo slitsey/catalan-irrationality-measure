@@ -1,0 +1,172 @@
+\section{Histories and their interpolation}\label{sec:histories}
+
+This section fixes the setting and proves that the center histories and the
+marked histories of a monic law are paired by one analytic family. Everything
+here holds for an arbitrary complex mark in the punctured unit disc.
+
+\subsection{Laws and histories}
+Throughout, $d\ge 2$ and $t\ge2$ are integers and
+\[
+  P(z,T)=T^t+\sum_{j<t}p_j(z)T^j\in\Qbar[z,T]
+\]
+is monic of degree $t$ in $T$. We call $P$ a \emph{law} and put $p(T)=P(0,T)$.
+For a complex number $\alpha$ with $0<|\alpha|<1$ we write $x_j=\alpha^{d^j}$,
+\[
+  P_j(T)=P(x_j,T),\qquad Q_{i,n}=P_i\circ P_{i+1}\circ\cdots\circ P_{n-1}
+  \quad(i\le n),\qquad Q_n=Q_{0,n},
+\]
+with $Q_{i,i}$ the identity. A \emph{center history} is a sequence
+$u=(u_i)_{i\ge0}$ of complex numbers with $u_i=p(u_{i+1})$ for all $i$, and a
+\emph{marked history} at $\alpha$ is a sequence $y=(y_i)_{i\ge0}$ with
+$y_i=P(x_i,y_{i+1})=P_i(y_{i+1})$. We write $\cP_0$ and
+$\cP_\alpha$ for the two sets of histories, with the topology induced from the
+product topology of $\C^{\mathbb N}$. When $\alpha$ is algebraic, $\cA_0$ and
+$\cA_\alpha$ denote the histories whose first entry $u_0$, respectively $y_0$, is
+algebraic.
+
+If $y_0$ is algebraic, then so is every $y_i$, because $y_{i+1}$ is a root of the
+monic polynomial $P(x_i,T)-y_i$ with algebraic coefficients. Conversely $y_0$ is
+a polynomial in $y_i$. The same holds for center histories. No single number
+field need contain all the entries.
+
+All statements of this paper concern monic scalar laws over $\Qbar$ on the base
+$z\mapsto z^d$, and compare a history at a nonzero mark with a history at the
+input $0$. Nothing is asserted for two arbitrary nonzero inputs.
+
+\subsection{Bounded inverse choices}
+\begin{lemma}\label{his:lem:bound}
+There is $R_0\ge1$ such that $|P(z,T)|\ge 2|T|$ for $|z|\le1$ and $|T|\ge R_0$.
+Let $(b_j)_{j\ge0}$ be complex numbers with $|b_j|\le1$ and let $(w_j)$ satisfy
+$w_j=P(b_j,w_{j+1})$ for all $j$. If $|w_0|\le R$, then $|w_j|\le\max(R,R_0)$ for
+all $j$. In particular the histories in $\cP_0$ or $\cP_\alpha$ with
+$|u_0|\le R$, respectively $|y_0|\le R$, form a compact set.
+\end{lemma}
+
+\begin{proof}
+The first assertion holds because $P$ is monic in $T$ and its other coefficients
+are bounded on $|z|\le1$. Put $M=\max(R,R_0)$. If $|w_j|\le M$ and
+$|w_{j+1}|>M$, then $|w_j|\ge2|w_{j+1}|>M$, a contradiction. Induction on $j$
+gives the bound. The set of histories with $|w_0|\le R$ is closed in the product
+of the discs of radius $M$, which is compact.
+\end{proof}
+
+\subsection{Interpolation}
+For a polynomial $P$ define $P^{[m]}$ by $P^{[0]}(z,T)=T$ and
+\[
+  P^{[m+1]}(z,T)=P\bigl(z,P^{[m]}(z^d,T)\bigr).
+\]
+Then
+\[
+  P^{[m]}(z,T)=P\bigl(z,P(z^d,\ldots,P(z^{d^{m-1}},T))\bigr),\qquad
+  P^{[m]}(x_j,T)=Q_{j,j+m}(T).
+\]
+
+\begin{proposition}\label{his:prop:interp}
+Let $0<|\alpha|<1$. For every $u\in\cP_0$ there is a unique sequence of
+functions $H_i$ holomorphic on the unit disc $\mathbb D$ with
+\begin{equation}\label{his:eq:family}
+  H_i(0)=u_i,\qquad H_i(z)=P\bigl(z,H_{i+1}(z^d)\bigr)\qquad(i\ge0).
+\end{equation}
+The functions $H_i$ are bounded on a disc $|z|\le r_0$ uniformly in $i$, and
+uniformly over histories with $|u_0|$ bounded. The map
+\[
+  \Phi_\alpha:\cP_0\to\cP_\alpha,\qquad u\mapsto\bigl(H_i(x_i)\bigr)_{i\ge0},
+\]
+is a homeomorphism. The $H_i$ depend continuously on $u$, uniformly on compact
+subsets of $\mathbb D$. If $y=\Phi_\alpha(u)$, then
+\begin{equation}\label{his:eq:limit}
+  u_i=\lim_{n\to\infty}p^{\circ(n-i)}(y_n)\qquad(i\ge0).
+\end{equation}
+Moreover a sequence of holomorphic functions on $\mathbb D$ satisfying the
+functional equation in \eqref{his:eq:family} is determined by its centers
+$H_i(0)$, and also by its marks $H_i(x_i)$.
+\end{proposition}
+
+We call $(H_i)$ the \emph{family} of the history $u$, or of $y=\Phi_\alpha(u)$.
+The value $y_0=H_0(\alpha)$ is the \emph{marked value}.
+
+\begin{proof}
+\emph{Construction.} Let $b_j$ be either $x_j$ for all $j$ or $0$ for all $j$,
+and let $w$ satisfy $w_j=P(b_j,w_{j+1})$ with $|w_0|\le R$. By
+Lemma~\ref{his:lem:bound} all $|w_j|\le M=\max(R,R_0)$. Choose $L\ge1$ with
+\[
+  |P(z,T)-P(z',T')|\le L\bigl(|z-z'|+|T-T'|\bigr)
+  \qquad(|z|,|z'|\le1,\ |T|,|T'|\le M+1).
+\]
+Since $|b_{j+h}|\le|\alpha|^{d^{j+h}}$, there are $r\in(0,1)$ and $j_0$,
+depending only on $M$, $L$ and $|\alpha|$, with
+\begin{equation}\label{his:eq:lip}
+  \sigma_j:=\sum_{h\ge0}L^{h+1}\bigl(r^{d^h}+|b_{j+h}|\bigr)<1\qquad(j\ge j_0).
+\end{equation}
+For $n\ge j$ define polynomials $H_{j,n}$ by $H_{n,n}=w_n$ and
+$H_{j,n}(z)=P(z,H_{j+1,n}(z^d))$. We claim that for $j_0\le j\le n$ and
+$|z|\le r$,
+\[
+  |H_{j,n}(z)-w_j|\le\sum_{h=0}^{n-j-1}L^{h+1}\bigl(r^{d^h}+|b_{j+h}|\bigr).
+\]
+This holds for $j=n$. If it holds for $j+1$, then $|H_{j+1,n}(z^d)-w_{j+1}|<1$
+for $|z|\le r$, because $|z^d|\le r^d$ and the bound for $j+1$ at radius $r^d$ is at most
+$\sigma_{j+1}$. So the Lipschitz bound applies to
+$H_{j,n}(z)-w_j=P(z,H_{j+1,n}(z^d))-P(b_j,w_{j+1})$ and gives
+$|H_{j,n}(z)-w_j|\le L(r+|b_j|)+L|H_{j+1,n}(z^d)-w_{j+1}|$. Inserting the bound
+for $j+1$ at radius $r^d$ proves the claim. In the same way
+$|H_{n,n+1}(z)-H_{n,n}(z)|=|P(z,w_{n+1})-P(b_n,w_{n+1})|\le L(|z|+|b_n|)$, and
+propagation through $n-j$ steps gives
+\[
+  |H_{j,n+1}(z)-H_{j,n}(z)|\le L^{n-j+1}\bigl(r^{d^{n-j}}+|b_n|\bigr)
+  \qquad(|z|\le r,\ j_0\le j\le n).
+\]
+The right side is summable in $n$. So $H_{j,n}$ converges uniformly on
+$|z|\le r$ to a holomorphic $H_j$ with $|H_j-w_j|<1$, for every $j\ge j_0$, and
+$H_j(z)=P(z,H_{j+1}(z^d))$ there. The convergence is uniform over all $w$ with
+$|w_0|\le R$, and each $H_{j,n}$ depends continuously on finitely many entries
+of $w$. Hence $H_j$ depends continuously on $w$, uniformly on $|z|\le r$.
+
+For arbitrary $j$ and $k$ with $j+k\ge j_0$ put
+$H_j(z)=P^{[k]}(z,H_{j+k}(z^{d^k}))$ for $|z|<r^{1/d^k}$. These definitions are
+compatible, and letting $k\to\infty$ defines every $H_j$ on $\mathbb D$, with the
+functional equation and continuity in $w$ on compact subsets. Since
+$b_j^d=b_{j+1}$, induction from $H_{n,n}=w_n$ gives $H_{j,n}(b_j)=w_j$ whenever
+$|b_j|\le r$. So $H_j(b_j)=w_j$ for large $j$, and then for all $j$ by the
+functional equation.
+
+\emph{Uniqueness from the centers.} Let $(H_i)$ and $(J_i)$ satisfy the
+functional equation with $H_i(0)=J_i(0)$ for all $i$. If
+$H_{i}\equiv J_{i}\bmod z^{d^m}$ for all $i$, then
+$H_{i+1}(z^d)\equiv J_{i+1}(z^d)\bmod z^{d^{m+1}}$, and hence
+$H_i\equiv J_i\bmod z^{d^{m+1}}$. Induction on $m$ gives $H_i=J_i$.
+
+\emph{Uniqueness from the marks.} Let $H_i(x_i)=J_i(x_i)$ for all $i$. For
+$m\ge0$ and $\zeta^{d^m}=1$ we have $(x_i\zeta)^{d^m}=x_{i+m}$, so
+\[
+  H_i(x_i\zeta)=P^{[m]}\bigl(x_i\zeta,H_{i+m}(x_{i+m})\bigr)
+  =P^{[m]}\bigl(x_i\zeta,J_{i+m}(x_{i+m})\bigr)=J_i(x_i\zeta).
+\]
+These points accumulate on the circle $|z|=|x_i|$, so $H_i=J_i$ by the identity
+theorem.
+
+\emph{The homeomorphism.} Apply the construction with $b_j=0$ to $u\in\cP_0$.
+It gives the family of \eqref{his:eq:family}, bounded on $|z|\le r$ uniformly in
+$i$ and in $u$ with $|u_0|\le R$, and $\Phi_\alpha(u)\in\cP_\alpha$ because
+$H_i(x_i)=P(x_i,H_{i+1}(x_{i+1}))$. Apply it with $b_j=x_j$ to $y\in\cP_\alpha$.
+It gives a family with marks $y$, whose centers $H_i(0)=P(0,H_{i+1}(0))$ form a
+center history $\Psi_\alpha(y)$. By the two uniqueness statements $\Psi_\alpha$
+and $\Phi_\alpha$ are inverse to each other. Both are continuous by the
+continuity of the construction. Finally, in the construction from $y$ we have
+$H_{i,n}(0)=p^{\circ(n-i)}(y_n)$, which converges to $H_i(0)=u_i$. This is
+\eqref{his:eq:limit}.
+\end{proof}
+
+The proof of uniqueness from the centers gives a formula that we use
+repeatedly. Put
+\begin{equation}\label{his:eq:D}
+  D_0(z,U)=U,\qquad D_{r+1}(z,U)=P\bigl(z,D_r(z^d,U)\bigr).
+\end{equation}
+Then $D_r(z,U)=P^{[r]}(z,U)$ and, for every family,
+\begin{equation}\label{his:eq:trunc}
+  H_n(z)\equiv D_r(z,u_{n+r})\bmod z^{d^r}\qquad(n,r\ge0).
+\end{equation}
+Indeed $D_r(z,u_{n+r})$ is the value at $z$ of the family truncated at level
+$n+r$ by the constant $u_{n+r}$, and the induction above compares it with $H_n$.
+So the Taylor coefficients of every $H_i$ are polynomials in the centers with
+coefficients in the field generated by the coefficients of $P$.

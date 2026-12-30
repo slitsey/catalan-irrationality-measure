@@ -1,0 +1,198 @@
+\section{Analysis at a place}\label{abv:sec:local}
+
+This section collects the analytic facts used in the proof of Theorem~\ref{abv:thm:sparse}. Each holds at every place, with constants that are bounded over all places and trivial outside a finite set. There are four of them: the convergence of $\F$ and of the parameter $u$ (Lemmas~\ref{abv:lem:conv} and~\ref{abv:lem:germs}), the growth of $f$ (Proposition~\ref{abv:prop:growth}), the Liouville inequality (Lemma~\ref{abv:lem:liouville}), and a nearby algebraic lift along the tower (Lemma~\ref{abv:lem:lift}). Throughout, the setting of Theorem~\ref{abv:thm:structure} is fixed, with $K$, $U$, $u$, $\Phi$, $\Psi$ and the coordinate $f=F_{i_0}$. Constants depend only on the system unless said otherwise.
+
+\subsection{Convergence}
+
+\begin{lemma}\label{abv:lem:conv}
+Let $v$ be a place of $K_0$. There are $C_F\ge1$ and $\varrho_1\ge1$ with $|[z^\nu]F_i|_v\le C_F\varrho_1^{\,\nu}$ for all $i$ and $\nu\ge0$. If $v$ is finite and the coefficients of $P$ and $c$ are $v$-integral, which holds for all but finitely many $v$, one may take $C_F=\varrho_1=1$. For every place $w$ the coordinates of $\F$ converge on the open unit disc of $\C_w$, and $\F(x)=P(x,\F(x^d))$ for $|x|_w<1$.
+\end{lemma}
+
+\begin{proof}
+Let $t_P$ be the total degree of $P$ in $\Y$, $n_P$ the largest number of monomials of a coordinate of $P$, $C_P\ge1$ a bound for the $|\cdot|_v$ of the coefficients of $P$, and $C_F=\max(1,\max_i|c_i|_v)$. Put $\kappa=C_PC_F^{t_P-1}$ if $v$ is finite and $\kappa=n_PC_PC_F^{t_P-1}2^{t_P}$ if $v$ is archimedean, and $\varrho_1=\kappa^2$. We show $|[z^\nu]F_i|_v\le C_F\varrho_1^{\,\nu}$ by induction on $\nu$. It holds for $\nu=0$. Let $\nu\ge1$. The coefficient $[z^\nu]F_i$ is a sum over the monomials $pz^e\Y^\beta$ of $P_i$, with $s=|\beta|\le t_P$, and over the tuples $(\mu_1,\dots,\mu_s)$ with $d(\mu_1+\dots+\mu_s)=\nu-e$, of $p$ times a product of the coefficients $[z^{\mu_j}]F_{i_j}$. There are at most $(\nu+1)^{t_P}\le2^{\nu t_P}$ tuples, and every $\mu_j\le\nu/d<\nu$. By induction each term has absolute value at most $C_PC_F^{t_P}\varrho_1^{\,\nu/d}$. At a finite place the ultrametric inequality gives $|[z^\nu]F_i|_v\le C_F\kappa\varrho_1^{\,\nu/d}$, and at an archimedean place the number of terms gives $|[z^\nu]F_i|_v\le C_F\kappa2^{(\nu-1)t_P}\varrho_1^{\,\nu/d}$. In both cases the bound is at most $C_F\varrho_1^{\,\nu}$, because $\varrho_1^{\,\nu(1-1/d)}\ge\kappa^{\nu}\ge\kappa2^{(\nu-1)t_P}$ at archimedean places and $\varrho_1^{\,\nu(1-1/d)}\ge\kappa$ at finite places. If $v$ is finite and $P$, $c$ are $v$-integral, then $C_P=C_F=\kappa=1$.
+
+Let $w$ be a place and $v=w|_{K_0}$. The coordinates of $\F$ converge on $|x|_w<\varrho_1^{-1}$. Suppose that they converge on $|x|_w<r$ for some $r<1$. If $w$ is archimedean, the function $P(x,\F(x^d))$ is holomorphic on $|x|<r^{1/d}$, and it agrees with $\F$ near $0$ by the formal identity. So the Taylor series of $\F$ converges on $|x|<r^{1/d}$. If $w$ is finite, the Gauss norm of $\F$ at every radius below $r$ is finite. It is multiplicative, and $|g(z^d)|_{v,\varrho^{1/d}}=|g|_{v,\varrho}$, so $|\F|_{v,\varrho^{1/d}}=|P(z,\F(z^d))|_{v,\varrho^{1/d}}\le C_P\max(1,|\F|_{v,\varrho})^{t_P}$ for $\varrho<r$. Iterating, $\F$ converges on the open unit disc. Evaluation at $x$ is a ring homomorphism on the series that converge there, and $g(z^d)$ has the value $g(x^d)$. So the formal identity \eqref{abv:eq:system} evaluates at $x$.
+\end{proof}
+
+\subsection{Germs with constants trivial at almost all places}
+
+Let $\Kg\subset K((z))$ be the set consisting of $0$ and of the series
+\[
+g=\gamma z^{o}(1+z\,k_g),\qquad\gamma\in K^\times,\ o=o(g)\in\Z,\ k_g\in K[[z]],
+\]
+such that (i) at every place $v$ of $K$ the series $k_g$ has a positive radius of convergence, that is $|[z^\nu]k_g|_v\le C_v\varrho_v^{-\nu}$ for some $C_v,\varrho_v>0$, and (ii) for all but finitely many $v$ we have $|\gamma|_v=1$ and $k_g\in\Ocal_v[[z]]$, where $\Ocal_v$ is the valuation ring of $v$.
+
+\begin{lemma}\label{abv:lem:germs}\leavevmode
+\begin{enumerate}
+\item[(a)] $\Kg$ is a subfield of $K((z))$. It contains $K(z)$ and $F_1,\dots,F_\ell$, and it is stable under $g\mapsto g(z^d)$. In particular it contains $u$, $u(z^d)$ and $g_1:=\partial_Z\Psi(z,u(z^d))$, and $u\ne0$, $g_1\ne0$.
+\item[(b)] Let $\Gl\subset\Kg\smallsetminus\{0\}$ be finite. For each place $v$ of $K$ there are $0<r_v\le1$ and $\kappa_v\ge1$, with $r_v=\kappa_v=1$ for all but finitely many $v$, such that the following holds for every place $w$ with $w|_K=v$, every $x\in\C_w$ with $0<|x|_w<r_v$ and every $g\in\Gl$. The series $k_g$ converges at $x$, $|x\,k_g(x)|_w<1$, and $g(x):=\gamma x^{o(g)}(1+x\,k_g(x))$ satisfies
+\[
+\kappa_v^{-1}|x|_w^{o(g)}\le|g(x)|_w\le\kappa_v|x|_w^{o(g)} .
+\]
+The series $g$, $1/g$ and $g(z^d)$ converge at $x$, the last with value $g(x^d)$. Every identity in $K((z))$ between polynomials in $z$, $z^{-1}$, the coordinates of $\F$, and the series $g$, $1/g$, $g(z^d)$ for $g\in\Gl$, holds after evaluation at $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) First, every nonzero $s\in K[[z]]$ that has a positive radius of convergence at every $v$ and is $v$-integral for all but finitely many $v$ lies in $\Kg$. Indeed, write $s=\gamma z^o(1+zk)$ with $\gamma$ its first nonzero coefficient. Then $zk$ is $s/(\gamma z^o)-1$, so $k$ converges at every $v$, and it is $v$-integral whenever $s$ is and $|\gamma|_v=1$. This gives $K[z]\smallsetminus\{0\}\subset\Kg$, and $F_i\in\Kg$ for $F_i\ne0$, by Lemma~\ref{abv:lem:conv}. Products of elements of $\Kg$ lie in $\Kg$. So do inverses: $(1+zk)^{-1}=1+zk'$ with $k'=-k\sum_{n\ge0}(-zk)^n$. This series has a positive radius of convergence at every $v$, because a convergent power series with nonzero constant term is a unit in the ring of convergent power series, and it is $v$-integral when $k$ is. So do sums: $g_1+g_2=z^{o}s$ with $o=\min(o(g_1),o(g_2))$ and $s\in K[[z]]$ convergent at every $v$ and $v$-integral for almost all $v$. So $g_1+g_2$ is $0$ or lies in $\Kg$ by the first remark. Stability under $z\mapsto z^d$ is clear. So $\Kg$ is a field containing $K(z,\F)$, hence $u=U(z,\F)$, $u(z^d)$ and $g_1$. The series $u$ is transcendental over $\kk$, so $u\ne0$. If $u(z^d)$ were algebraic over $\kk$ it would be algebraic over $\Qbar(z^d)$, and $u$ would be algebraic over $\kk$. So $u(z^d)$ is transcendental, and $g_1\ne0$ because $\partial_Z\Psi$ is a nonzero polynomial in $Z$ of degree $t-1$.
+
+(b) Let $v$ be finite with $|\gamma|_v=1$ and $k_g\in\Ocal_v[[z]]$ for all $g\in\Gl$. This excludes finitely many $v$. For $|x|_w<1$ the series $k_g$ converges at $x$ and $|x\,k_g(x)|_w\le|x|_w<1$, so $|1+x\,k_g(x)|_w=1$ and $|g(x)|_w=|x|_w^{o(g)}$. Take $r_v=\kappa_v=1$. For each remaining $v$ choose $C_v,\varrho_v$ valid for all $g\in\Gl$, and put $r_v=\min(1,\varrho_v/2,1/(4C_v))$. For $|x|_w<r_v$,
+\[
+\sum_{\nu\ge0}|[z^\nu]k_g|_v\,|x|_w^{\nu+1}\le|x|_w\sum_\nu C_v\bigl(|x|_w/\varrho_v\bigr)^\nu\le2C_v|x|_w\le\tfrac12 ,
+\]
+so $1/2\le|1+x\,k_g(x)|_w\le3/2$. Take $\kappa_v=2\max_{g\in\Gl}\max(|\gamma|_v,|\gamma|_v^{-1})$. In both cases the series $\sum_n(-x\,k_g(x))^n$ converges: at the remaining places because its terms are bounded by the powers of the majorant sum above, which is at most $1/2$, and at the other places because $|x\,k_g(x)|_w\le|x|_w<1$. So $1/g$ converges at $x$. The Laurent series with finitely many negative terms whose power series part converges on $|x|_w<r_v$ form a ring, evaluation at $x$ is a ring homomorphism on it, and it contains $\F$ by Lemma~\ref{abv:lem:conv}. Since $|x^d|_w<r_v$, the series $g(z^d)$ lies in this ring and has the value $g(x^d)$.
+\end{proof}
+
+\emph{The list $\Gl$ and the uniform constants.} Write the coefficients in $Z$ of $\Phi_1,\dots,\Phi_\ell$ and of $\Psi$ as quotients of polynomials in $K[z]$. Let $\Gl$ consist of $u$, $g_1$, and all the nonzero numerators and all the denominators of these coefficients. Let $r_v,\kappa_v$ be as in Lemma~\ref{abv:lem:germs}(b), and put
+\[
+L_0:=\max\Bigl(4,\ 1+\max_v\log\frac1{r_v}\Bigr),\qquad c_0:=1+\max_{g\in\Gl}|o(g)|+\max_v\log\kappa_v .
+\]
+These depend only on the system. Let $w$ be a place and $x\in\C_w$ with $\lambda:=L_w(x)\ge L_0$. Then $|x^{d^i}|_w<r_v$ for all $i\ge0$, and since $\lambda\ge1$,
+\begin{equation}\label{abv:eq:germbound}
+e^{-c_0\lambda}\le|g(x)|_w\le e^{c_0\lambda}\qquad(g\in\Gl).
+\end{equation}
+In particular all coefficients of $\Phi(x,Z)$ and $\Psi(x,Z)$ are defined, each is zero or has absolute value at most $e^{2c_0\lambda}$, the leading coefficients of $\Psi(x,Z)$ and $\Phi_{i_0}(x,Z)$ are nonzero, $u$ converges at $x$ and at $x^d$, and by Lemma~\ref{abv:lem:germs}(b)
+\begin{equation}\label{abv:eq:evaluated}
+\F(x)=\Phi\bigl(x,u(x)\bigr),\qquad u(x)=\Psi\bigl(x,u(x^d)\bigr),\qquad g_1(x)=\partial_Z\Psi\bigl(x,u(x^d)\bigr)\ne0 .
+\end{equation}
+
+\begin{lemma}\label{abv:lem:dense}
+Let $x\in\Qbar$ with $L_w(x)\ge L_0$ at some place $w$. Then $Z\mapsto\Phi(x,Z)$ is a nonconstant polynomial map from $\A^1$ into $V_x$, and its image is dense in $V_x$.
+\end{lemma}
+
+\begin{proof}
+For $g\in I(V)$ the element $g(z,\Phi(z,Z))\in K(z)[Z]$ vanishes at $Z=u$, and $u$ is transcendental over $\kk$, so it is zero. Its coefficients are defined at $x$ by \eqref{abv:eq:germbound}. So $\Phi(x,\zeta)\in V_x$ for every $\zeta\in\Qbar$. The coordinate $\Phi_{i_0}(x,Z)$ has positive degree. By Proposition~\ref{abv:prop:fibers}(c), $V_x$ is an irreducible curve. The image is irreducible and infinite, so its closure is all of $V_x$.
+\end{proof}
+
+\subsection{Growth}
+
+\begin{proposition}\label{abv:prop:growth}
+For each place $v$ of $K$ there is $c_v\ge0$ with
+\begin{equation}\label{abv:eq:growth}
+\log^+|f|_{v,e^{-s}}\le c_v\,s^{-\rho}\qquad(0<s\le1),
+\end{equation}
+and $c_v=0$ for every finite $v$ at which the coefficients of $f$ are $v$-integral. Consequently, for $v$ a place of $K$, $b\ge1$, $i\ge0$, $0\le l\le b$ and $0<s\le1$,
+\begin{equation}\label{abv:eq:taylor}
+\log\bigl|[z^\nu](z^if^l)\bigr|_v\le\nu s+c_v\,b\,s^{-\rho}\qquad(\nu\ge0).
+\end{equation}
+For integers $m\ge b\ge1$ put $s_0=(b/m)^{1/(1+\rho)}\le1$ and $H_0=b^{1-\theta}m^\theta$, with $\theta=\rho/(1+\rho)$. Then $ms_0=bs_0^{-\rho}=H_0$, and for $\nu<m$
+\begin{equation}\label{abv:eq:taylorH}
+\log\bigl|[z^\nu](z^if^l)\bigr|_v\le c'_vH_0,\qquad c'_v:=\begin{cases}0,&v\text{ finite, coefficients of }f\ v\text{-integral},\\1+c_v,&\text{otherwise.}\end{cases}
+\end{equation}
+\end{proposition}
+
+The numbers $c'_v$ vanish outside a finite set of places, by Lemma~\ref{abv:lem:conv}. We put $c_{\max}=\max_vc_v$. The proof runs the recursion for the parameter $u$, which has the exact degree $t$, rather than the recursion for $\F$, whose degree $\deg_\Y P$ may be larger.
+
+\begin{proof}
+If $v$ is finite and $f$ is $v$-integral, then $|f|_{v,r}\le1$ for $r<1$, and $c_v=0$ works. Let $v$ be another place. Write
+\[
+f=\sum_{j=0}^{e_f}\varphi_j(z)\,u^j,\qquad u=\sum_{j=0}^{t}\psi_j(z)\,\sigma(u)^j,\qquad\varphi_j,\psi_j\in K(z),\ \varphi_{e_f}\psi_t\ne0,
+\]
+with $e_f=\deg_Z\Phi_{i_0}\ge1$, and $u=U_1(z,\F)/U_2(z,\F)$ with $U_1,U_2\in K[z,\Y]$. By Lemma~\ref{abv:lem:conv} both $U_1(z,\F)$ and $U_2(z,\F)\ne0$ converge on the open unit disc at $v$.
+
+\emph{The norm of $u$.} If $v$ is finite, the Gauss norm $|\cdot|_{v,r}$, $0<r<1$, is multiplicative on the ring of series over the completion $K_v$ that converge on the open unit disc. So it extends to the fraction field of this ring by $|U_1(z,\F)/U_2(z,\F)|_{v,r}:=|U_1(z,\F)|_{v,r}/|U_2(z,\F)|_{v,r}$, and the extension is multiplicative. The recursion $u=\Psi(z,\sigma u)$ holds in this field, and $|\sigma g|_{v,r^{1/d}}=|g|_{v,r}$ there. The Gauss norm of a convergent series is a continuous positive function of $r$, so $|u|_{v,r}$ is bounded on compact subintervals of $(0,1)$. Put $s_2=1/d$. If $v$ is archimedean, $u$ is meromorphic on the unit disc in the embedding of $v$. At a point $z_0$ where all $\varphi_j$ are holomorphic and $\varphi_{e_f}(z_0)\ne0$, a pole of $u$ of order $k$ would give $f$ a pole of order $ke_f$. Since $f$ is holomorphic, the poles of $u$ lie in the finite set of zeros of $\varphi_{e_f}$ and poles of the $\varphi_j$. Choose $s_2\in(0,1/d]$ so that every zero or pole of a nonzero $\varphi_j$ or $\psi_j$ in the open disc has modulus less than $e^{-2s_2}$. Then $u$ is holomorphic on $e^{-s_2}\le|z|<1$, and it is bounded on $e^{-s_2}\le|z|\le e^{-s_2/d}$. In both cases put $x(s)=\log^+|u|_{v,e^{-s}}$ for $0<s\le s_2$, and $X_2=\max\{x(s):s_2/d\le s\le s_2\}$.
+
+\emph{The coefficients.} There is $C\ge1$ with $\log|\varphi|_{v,e^{-s}}\le C(1+|\log s|)$ for $0<s\le s_2$ and every nonzero $\varphi$ among the $\varphi_j$, $\psi_j$. At a finite place, a nonzero polynomial has Gauss norm bounded above and below by positive constants for $e^{-1}\le r<1$, and $|a/b|_{v,r}=|a|_{v,r}/|b|_{v,r}$. At an archimedean place write $\varphi=a/b$ with polynomials $a,b$. Then $|a|$ is bounded on the disc, and $|b(z)|\ge|\lc b|\prod_\beta|z-\beta|$ over the roots $\beta$ of $b$. On $|z|=e^{-s}$ a root with $|\beta|>1$ gives $|z-\beta|\ge|\beta|-1$, a root with $|\beta|<1$ gives $|z-\beta|\ge e^{-s_2}-e^{-2s_2}$, and a root with $|\beta|=1$ gives $|z-\beta|\ge1-e^{-s}\ge s/2$.
+
+\emph{The recursion.} Let $0<s\le s_2/d$. Then $s$ and $ds$ lie in $(0,s_2]$. On $|z|=e^{-s}$ we have $u(z)=\sum_j\psi_j(z)u(z^d)^j$ with $|z^d|=e^{-ds}$, respectively $|\sigma u|_{v,e^{-s}}=|u|_{v,e^{-ds}}$ at a finite place. So
+\[
+x(s)\le t\,x(ds)+\log(t+1)+C(1+|\log s|)\le t\,x(ds)+C_2(1+|\log s|).
+\]
+Given $s\le s_2/d$, let $n\ge1$ be least with $d^ns>s_2/d$, so that $d^ns\in(s_2/d,s_2]$ and $d^is\le s_2/d$ for $i<n$. Iterating,
+\[
+x(s)\le t^nX_2+C_2\sum_{i<n}t^i\bigl(1+|\log(d^is)|\bigr).
+\]
+Since $d^is\ge d^{i-n}s_2/d$, we have $|\log(d^is)|\le|\log(s_2/d)|+(n-i)\log d$. So the sum is at most $t^n\sum_{k\ge1}t^{-k}\bigl(1+|\log(s_2/d)|+k\log d\bigr)\le C_3t^n$. As $t^n=(d^n)^\rho\le(s_2/s)^\rho$, we get $x(s)\le C_4s^{-\rho}$ for $0<s\le s_2/d$.
+
+\emph{The coordinate $f$.} For $0<s\le s_2/d$, the expansion of $f$ in $u$ gives $\log^+|f|_{v,e^{-s}}\le e_fx(s)+\log(e_f+1)+C(1+|\log s|)\le C_5s^{-\rho}$. The function $r\mapsto|f|_{v,r}$ is nondecreasing, by the maximum principle at an archimedean place. So for $s_2/d\le s\le1$ we have $\log^+|f|_{v,e^{-s}}\le C_5(s_2/d)^{-\rho}\le C_5(s_2/d)^{-\rho}s^{-\rho}$. This proves \eqref{abv:eq:growth}.
+
+For \eqref{abv:eq:taylor}, Cauchy's inequality on $|z|=e^{-s}$ at an archimedean place, or the definition of the Gauss norm at a finite place, gives $|[z^\nu]g|_v\le e^{\nu s}|g|_{v,e^{-s}}$. For $g=z^if^l$ we have $|g|_{v,e^{-s}}\le|f|_{v,e^{-s}}^l$, and $l\le b$. The identities $ms_0=bs_0^{-\rho}=H_0$ follow from $1/(1+\rho)=1-\theta$. Then \eqref{abv:eq:taylorH} follows from \eqref{abv:eq:taylor} with $s=s_0$, and at a finite place where $f$ is $v$-integral the coefficients of $z^if^l$ are $v$-integral.
+\end{proof}
+
+\subsection{Two facts about heights}
+
+\begin{lemma}\label{abv:lem:liouville}
+Let $w$ be a place.
+\begin{enumerate}
+\item[(a)] A nonzero algebraic number $\xi$ of degree at most $\Delta$ satisfies $\log|\xi|_w\ge-\Delta h(\xi)$.
+\item[(b)] A root $\zeta$ of a nonzero polynomial $W$ in one variable with algebraic coefficients satisfies $h(\zeta)\le h([W])+\log2$.
+\item[(c)] For $\varphi\in K(z)$ there is $c_\varphi\ge1$ with $h(\varphi(x))\le c_\varphi(1+h(x))$ for every $x\in\Qbar$ at which $\varphi$ is defined.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $v$ be the place of $\Fsf=\Q(\xi)$ below $w$. Its weight $n_v/[\Fsf:\Q]$ is at least $1/\Delta$. The product formula gives $n_v\log|\xi|_v=-\sum_{v'\ne v}n_{v'}\log|\xi|_{v'}\ge-[\Fsf:\Q]h(\xi)$.
+
+(b) Write $W=\sum_{j\le n}a_jZ^j$ with $a_n\ne0$, in a number field $\Fsf$ containing $\zeta$. At a finite place, $|\zeta|_v\le\max_j|a_j/a_n|_v$, since otherwise $|a_n\zeta^n|_v>|a_j\zeta^j|_v$ for all $j<n$. At an archimedean place, $|\zeta|_v\le1+\max_{j<n}|a_j/a_n|_v\le2\max_j|a_j/a_n|_v$. The right sides are at least $1$. Summing $\log^+$ over the places with weights $n_v/[\Fsf:\Q]$, and using the product formula for $a_n$, gives the claim.
+
+(c) Write $\varphi=a/b$ with coprime $a,b\in K[z]$. Then $h(\varphi(x))\le h(a(x))+h(b(x))$. At each place $|a(x)|_v\le\epsilon_v\max_j|a_j|_v\max(1,|x|_v)^{\deg a}$, with $\epsilon_v=\deg a+1$ at archimedean places and $\epsilon_v=1$ otherwise. Summing gives $h(a(x))\le\deg a\cdot h(x)+\haff(a)+\log(\deg a+1)$, and likewise for $b$.
+\end{proof}
+
+\subsection{A nearby root}
+
+\begin{lemma}\label{abv:lem:contraction}
+Let $\mathbb E$ be a field complete for an absolute value $|\cdot|$, archimedean or not. Let $t'\ge1$, $\Lambda\ge1$, and $Q(Y)=\sum_{i=1}^{t'}q_iY^i\in\mathbb E[Y]$ with $|q_1|\ge\Lambda^{-1}$ and $|q_i|\le\Lambda$ for $i\ge2$. Let $\varepsilon\in\mathbb E$ with $|\varepsilon|\le\Lambda^{-3}/(4t'^2)$. Then there is $Y\in\mathbb E$ with $Q(Y)=\varepsilon$ and $|Y|\le2\Lambda|\varepsilon|$.
+\end{lemma}
+
+\begin{proof}
+Put $r=2|\varepsilon|/|q_1|$, so $r\le2\Lambda|\varepsilon|\le\Lambda^{-2}/(2t'^2)\le1/2$, and $\Xi(Y)=q_1^{-1}\bigl(\varepsilon-\sum_{i\ge2}q_iY^i\bigr)$. For $|Y|\le r$,
+\[
+\Bigl|\sum_{i\ge2}q_iY^i\Bigr|\le t'\Lambda r^2\le2t'\Lambda^2r\,|\varepsilon|\le|\varepsilon| ,
+\]
+so $|\Xi(Y)|\le2|\varepsilon|/|q_1|=r$. For $|Y|,|Y'|\le r$ and $i\ge2$ we have $|Y^i-Y'^i|\le ir^{i-1}|Y-Y'|\le t'r|Y-Y'|$, so $|\Xi(Y)-\Xi(Y')|\le\Lambda\cdot t'\Lambda\cdot t'r|Y-Y'|\le\frac12|Y-Y'|$. Thus $\Xi$ is a contraction of the closed ball of radius $r$, which is complete. Its fixed point $Y$ satisfies $Q(Y)=\varepsilon$, by the Banach fixed point theorem.
+\end{proof}
+
+\subsection{Heights along a lift}
+
+\begin{lemma}\label{abv:lem:liftheight}
+There is $c_h\ge1$ with the following property. Let $x\in\Qbar$ be a point at which all coefficients of $\Psi(x,Z)$ and $\Phi_{i_0}(x,Z)$ are defined and the leading coefficient of $\Psi(x,Z)$ is nonzero. If $\zeta,\zeta'\in\Qbar$ and $\Psi(x,\zeta')=\zeta$, then
+\[
+t\,h(\zeta')\le h(\zeta)+c_h\bigl(1+h(x)\bigr),\qquad h\bigl(\Phi_{i_0}(x,\zeta)\bigr)\le c_h\bigl(1+h(\zeta)+h(x)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Psi(x,Z)=\sum_{j\le t}p_jZ^j$ with $p_j=\psi_j(x)$ and $p_t\ne0$. Work in a number field containing $x,\zeta,\zeta'$, and let $v$ be a place of it. Put $B_v=\max(1,\max_{j<t}|p_j/p_t|_v)$, and $\epsilon_v=2t$ at archimedean places, $\epsilon_v=1$ at finite places. If $|\zeta'|_v>\epsilon_vB_v$, then $|\sum_{j<t}(p_j/p_t)\zeta'^j|_v$ is at most $\frac12|\zeta'|_v^t$ at an archimedean place and less than $|\zeta'|_v^t$ at a finite place. So $|\zeta'|_v^t\le2|\zeta/p_t|_v$, respectively $=|\zeta/p_t|_v$. Otherwise $t\log^+|\zeta'|_v\le t\log(\epsilon_vB_v)$. In all cases
+\[
+t\log^+|\zeta'|_v\le\log^+|\zeta|_v+\log^+|1/p_t|_v+t\log^+B_v+t\log\epsilon_v+\log2\cdot[v\text{ archimedean}] .
+\]
+Summing over the places, $t\,h(\zeta')\le h(\zeta)+h(p_t)+t\sum_{j<t}\bigl(h(p_j)+h(p_t)\bigr)+t\log(2t)+\log2$. By Lemma~\ref{abv:lem:liouville}(c) each $h(p_j)$ is $O(1+h(x))$. The second bound follows in the same way from $h(\sum_ja_j\zeta^j)\le\sum_j(h(a_j)+jh(\zeta))+\log(e_f+1)$ for the coefficients $a_j=\varphi_j(x)$ of $\Phi_{i_0}(x,Z)$.
+\end{proof}
+
+\subsection{A nearby lift at a place}
+
+\begin{lemma}\label{abv:lem:lift}
+There is $c_L\ge1$, depending only on the system, with the following property. Let $w$ be a place, $x\in\Qbar$ with $L_w(x)\ge L_0$, $n\ge0$, and $\zeta\in\Qbar$ with $|\zeta-u(x)|_w\le\exp(-c_Ld^nL_w(x))$. Then there are $\zeta_0=\zeta,\zeta_1,\dots,\zeta_n\in\Qbar$ with $\Psi(x^{d^i},\zeta_{i+1})=\zeta_i$, such that $\omega:=\Phi_{i_0}(x^{d^n},\zeta_n)$ satisfies
+\[
+|\omega-f(x^{d^n})|_w\le\exp\bigl(c_Ld^nL_w(x)\bigr)\,|\zeta-u(x)|_w,
+\]
+\[
+t\,h(\zeta_{i+1})\le h(\zeta_i)+c_L\bigl(1+h(x^{d^i})\bigr),\qquad h(\omega)\le c_L\bigl(1+h(\zeta_n)+h(x^{d^n})\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=L_w(x)$, $x_i=x^{d^i}$ and $\lambda_i=d^i\lambda\ge L_0$. All absolute values are $|\cdot|_w$. For $i\ge0$ expand
+\[
+\Psi\bigl(x_i,u(x_{i+1})+Y\bigr)-u(x_i)=\sum_{e=1}^{t}q_e^{(i)}Y^e,\qquad q_e^{(i)}=\sum_{j\ge e}\binom je\psi_j(x_i)\,u(x_{i+1})^{j-e}.
+\]
+The constant term vanishes and $q_1^{(i)}=g_1(x_i)$, by \eqref{abv:eq:evaluated} at $x_i$. By \eqref{abv:eq:germbound} at $x_i$ and at $x_{i+1}$, $|q_1^{(i)}|\ge e^{-c_0\lambda_i}$, $|\psi_j(x_i)|\le e^{2c_0\lambda_i}$ and $|u(x_{i+1})|\le e^{c_0d\lambda_i}$. Using $\lambda_i\ge1$,
+\[
+|q_e^{(i)}|\le(t+1)2^te^{2c_0\lambda_i}e^{tc_0d\lambda_i}\le e^{c_{\Lambda}\lambda_i},\qquad c_{\Lambda}:=(2+td)c_0+\log\bigl((t+1)2^t\bigr).
+\]
+Put $\Lambda_i=e^{c_{\Lambda}\lambda_i}$ and $\varepsilon_0=|\zeta-u(x)|$.
+
+Suppose that $\zeta_i\in\Qbar$ is given with $|\zeta_i-u(x_i)|\le\varepsilon_i\le\Lambda_i^{-3}/(4t^2)$. Lemma~\ref{abv:lem:contraction} in $\C_w$, with $\varepsilon=\zeta_i-u(x_i)$, gives $Y$ with $|Y|\le2\Lambda_i\varepsilon_i$ and $\Psi(x_i,u(x_{i+1})+Y)=\zeta_i$. Put $\zeta_{i+1}=u(x_{i+1})+Y$. It is a root of the polynomial $\Psi(x_i,Z)-\zeta_i$ of degree $t$ with algebraic coefficients, so $\zeta_{i+1}\in\Qbar$, and $|\zeta_{i+1}-u(x_{i+1})|\le\varepsilon_{i+1}:=2\Lambda_i\varepsilon_i$. Since $\log2\le\lambda_e$ and $\sum_{e<i}d^e\le d^i$,
+\[
+\varepsilon_i\le\varepsilon_0\prod_{e<i}2e^{c_{\Lambda}\lambda_e}\le\varepsilon_0\exp\bigl((c_{\Lambda}+1)d^i\lambda\bigr).
+\]
+Since $4t^2\le e^{2t}\le e^{2t\lambda_i}$, the condition $\varepsilon_i\le\Lambda_i^{-3}/(4t^2)$ holds for all $i<n$ as soon as $\varepsilon_0\le\exp(-(4c_{\Lambda}+1+2t)d^n\lambda)$. So the chain exists through level $n$.
+
+Write $\Phi_{i_0}(x_n,Z)=\sum_ja_jZ^j$. By \eqref{abv:eq:evaluated}, $f(x_n)=\Phi_{i_0}(x_n,u(x_n))$. By \eqref{abv:eq:germbound}, $|a_j|\le e^{2c_0\lambda_n}$ and $|u(x_n)|\le e^{c_0\lambda_n}$, and $|\zeta_n|\le|u(x_n)|+1\le2e^{c_0\lambda_n}$ since $\varepsilon_n\le1$. So
+\[
+|\omega-f(x_n)|\le\sum_j|a_j|\,j\,(2e^{c_0\lambda_n})^{j-1}\varepsilon_n\le e^{c_{\omega}\lambda_n}\varepsilon_n\le\exp\bigl((c_{\Lambda}+c_{\omega}+1)d^n\lambda\bigr)\varepsilon_0,
+\]
+with $c_{\omega}:=(2+e_f)c_0+\log(e_f^22^{e_f})$. The height bounds are Lemma~\ref{abv:lem:liftheight}, which applies at every $x_i$ by the remarks after \eqref{abv:eq:germbound}. Take $c_L=\max(4c_{\Lambda}+1+2t,\ c_{\Lambda}+c_{\omega}+1,\ c_h)$.
+\end{proof}
+
+The constants $L_0$, $c_0$ and $c_L$ do not depend on $w$.

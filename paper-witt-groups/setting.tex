@@ -1,0 +1,234 @@
+% Section 2: the tower, what is used from the companion paper, the classes and the criteria.
+\section{The tower and its invariants}\label{sec:setting}
+
+This section fixes the setting and recalls, with references, the results of
+the companion paper \cite{W1} that we use. They are the coordinate equation,
+the irreducibility of the tower, the description of the branches at $y=0$,
+the departure data along the formal branch and the Schwarzian invariants. The
+last subsection defines the Artin--Schreier classes and the two criteria (I)
+and (I$_g$) that govern the Galois groups. Nothing in this section is new
+except these definitions.
+
+\subsection{Witt vectors and the tower}\label{set:sec:tower}
+
+Let $p$ be an odd prime and $q=p^f$. For a perfect $\Fq$-algebra $A$ let
+$W(A)$ be the ring of $p$-typical Witt vectors, $\sigma$ its Frobenius, $\cV$
+its Verschiebung, and $[x]$ the Teichm\"uller lift of $x\in A$. We write
+$w_0,w_1,\dots$ for the ordinary Witt coordinates. For a ring of
+characteristic $p$ that is not perfect, $W(A)$ is a subring of $W$ of its
+perfection. Fix a finite set $S\subset\Z_{\ge0}$ and coefficients
+$a_j\in\Fq^\times$, and put
+\[
+ \Phi(T)=\sum_{j\in S}[a_j]\,T^j\in W(\Fq)[T],\qquad
+ \Phibar(T)=\sum_{j\in S}a_jT^j,\qquad
+ \Phit(T)=\sum_{j\in S}[a_j^{1/p}]\,T^j,
+\]
+with $n=\max S$ and $t=\min S$. So $\Phit=\Phi^{\sigma^{-1}}$ is obtained by
+applying $\sigma^{-1}$ to the coefficients. Let $y$ be an indeterminate, put
+$X=y-\Phibar(y^p)\in\Fq[y]$, and let $\Omega$ be an algebraic closure of
+$\Fq(y)$.
+
+\begin{definition}\label{set:def:tower}
+Let $\Sol$ be the set of $g\in W(\Omega)$ with $w_0(g)=y$ and
+\begin{equation}\label{set:eq:tower}
+ g=[X]+\Phi(\sigma g).
+\end{equation}
+For $N\ge1$ let $\Sol_N$ be the set of classes of elements of $\Sol$ modulo
+$p^N$. For $g\in\Sol$ put $k_N=\Fq(y,w_1(g),\dots,w_{N-1}(g))$. For
+$g,g'\in\Sol$ let $\dep(g,g')$ be the largest $N$ with $g\equiv g'\bmod p^N$,
+and $\dep(g,g)=\infty$.
+\end{definition}
+
+For $g\in\Sol$ and $i\ge1$ the coordinate equation \cite[Lemma~2.5]{W1} reads
+\begin{equation}\label{set:eq:coord}
+ w_i=\Phibar'(y^p)^{p^i}\,w_i^p+P_i,\qquad P_i\in\Fq[y,w_1,\dots,w_{i-1}],
+\end{equation}
+where $w_k=w_k(g)$ and $P_i$ is the coordinate of index $i$ of
+$[X]+\Phi(\sigma g')$ with $g'=(w_0,\dots,w_{i-1},0,0,\dots)$. The polynomial
+$w-\Phibar'(y^p)^{p^i}w^p-P_i$ has derivative $1$ in $w$. So each step of the
+tower is separable of degree at most $p$, solutions exist coordinate by
+coordinate, and $|\Sol_N|=p^{N-1}$.
+
+Assume $p\nmid n$. Then $[k_{i+1}:k_i]=p$ for all $i\ge1$, and $y=\infty$ is
+totally ramified in $k_N$, with a unique place, of degree one
+\cite[Theorem~3.1]{W1}. A place of degree one shows that $\Fq$ is
+algebraically closed in $k_N$. Hence $k_N\otimes_{\Fq}\overline{\F}_q$ is a
+field of degree $p^{N-1}$ over $\overline{\F}_q(y)$, and the elements of
+$\Sol_N$ correspond to the $\Fq(y)$-embeddings of $k_N$ into $\Omega$.
+
+\subsection{The branches at zero}\label{set:sec:zero}
+
+For an integer $m\ge1$ prime to $p$ put $c(m)=\gcd(p-1,m-1)$,
+$d(m)=(p-1)/c(m)$ and $D(m)=(pm-1)/c(m)$. We write $c=c(t)$, $d=d(t)$ and
+$D=D(t)$. Then $p\nmid dD$ and $D\equiv d\bmod p$. Let $F=\Fpbar((y))$ and
+$K=F(u)$ with $u^d=y$, a tame extension of degree $d$. A \emph{branch} at
+$y=0$ is an element of $\Sol$, viewed over an algebraic closure of $F$. When
+$0,1\notin S$ there is a distinguished solution $g_*\in\Sol$ with coordinates
+in $\Fq[[y]]$ \cite[Section~2.1]{W1}. It is the only solution with
+coordinates in $\Fpbar[[y]]$ \cite[Section~3.3]{W1}.
+
+\begin{theorem}[{\cite[Theorem~3.3]{W1}}]\label{set:thm:B}
+Assume $0,1\notin S$, $p\nmid t$ and $t\not\equiv1\bmod p$. At $y=0$ the
+solution $g_*$ is a branch that is unramified at every length. Every other
+branch $g$ has a departure $\ell=\dep(g,g_*)\ge1$, and then:
+\begin{enumerate}
+\item coordinate $\ell$ of $g$ generates $K/F$, and coordinates
+$\ell+1,\dots,2\ell-1$ lie in $K$;
+\item for $j\ge0$, adjoining coordinate $2\ell+j$ is a totally ramified
+cyclic step of degree $p$ with break $D(p^{2j+1}+1)/(p+1)$;
+\item for $N>\ell$ there are $c\,p^{\min(\ell,N-\ell)-1}$ geometric places of
+$k_N$ over $y=0$ with departure $\ell$, each of ramification index
+$d\,p^{\max(0,N-2\ell)}$ over the $y$-line.
+\end{enumerate}
+\end{theorem}
+
+The \emph{hypotheses at $y=0$} are the three conditions $0,1\notin S$,
+$p\nmid t$ and $t\not\equiv1\bmod p$ of Theorem~\ref{set:thm:B}. For a branch
+of departure $\ell$ we write $M_r$ for its completion at length $2\ell+r$,
+$r\ge0$. It contains $K$ and has degree $p^r$ over $K$. We call $g_*$ the
+\emph{formal branch}.
+
+For a perfect field $k$ and $M=k((\pi))$, the \emph{reduced pole} of
+$\theta\in M$ is the leading pole order left after all pole terms with
+exponent divisible by $p$ have been removed by coboundaries $\delta^p-\delta$
+\cite[Definition~2.9]{W1}. It is $0$ if no pole is left, and it is prime to
+$p$ when positive. When positive it is the break of the Artin--Schreier
+extension $z^p-z=\theta$. When it is $0$ and $k$ is algebraically closed, this
+extension is trivial. We also use the detection lemma
+\cite[Lemma~2.8]{W1}: if $v(A)\ge-P$ and $dA=\pi^{-b-1}\cdot(\text{unit})\,d\pi$
+with $b>P/p$, then $b$ is prime to $p$ and $z-z^p=A$ defines a totally
+ramified cyclic extension of degree $p$ with break $b$. We write
+$\wpAS(x)=x^p-x$.
+
+\subsection{The departure data}\label{set:sec:data}
+
+Assume the hypotheses at $y=0$. Let $O=\Fpbar[[y]]$. Choose
+$\alpha\in\Fpbar$ with $\alpha^{p-1}=1/(ta_t)$. Along the formal branch the
+companion paper constructs the following data \cite[Section~3.3]{W1}. The
+linear coefficient of the departure equation is
+$c_1=\Phi'(\sigma g_*)\in W(O)$. There are $\lambda\in K$ and
+$A\in W(O)^\times$ with $c_1\,\sigma([\lambda]A)=[\lambda]A$, and the Witt
+vector $L=[\lambda]A/g_*$ has zeroth coordinate $L_0=\alpha u^{-D}(1+O(y))$.
+For $k\ge1$,
+\begin{equation}\label{set:eq:gamma}
+ \gamma_k=\frac{\phi^{(k)}(1)}{k!\,\phi'(1)}\in W(O),\qquad \phi(z)=\Phit(g_*z),
+ \qquad \gamma_1=1,\quad \gamma_k(0)=\frac1t\binom tk ,
+\end{equation}
+by \cite[(3.2) and Lemma~4.1]{W1}. Put
+$X/\big(\sum_{k\ge1}\gamma_kX^k\big)=1-\sum_{j\ge1}f_jX^j$. The $f_j$ are
+polynomials in the $\gamma_k$, with $f_1=\gamma_2$ and
+$f_2=\gamma_3-\gamma_2^2$, and at $y=0$
+\[
+ f_1(0)=\frac{t-1}2,\qquad f_2(0)=\frac{1-t^2}{12}
+\]
+\cite[Section~4.1]{W1}. The element $A$ is unique up to a factor in
+$\Zp^\times$. Its zeroth coordinate is a $1$-unit of $O$, so after replacing
+$\lambda$ by $\lambda w_0(A)$ and $A$ by $A/[w_0(A)]$ we may and do assume
+$A\equiv1\bmod p$. This does not change $L$.
+
+\subsection{The Schwarzian invariants}\label{set:sec:schwarzian}
+
+For a power series $h$ with $h'$ invertible, the \emph{normalized Schwarzian
+derivative} is
+\[
+ \Schw(h)=\frac16\Big(\frac{h'''}{h'}-\frac32\Big(\frac{h''}{h'}\Big)^2\Big).
+\]
+It satisfies the cocycle rule
+\begin{equation}\label{set:eq:cocycle}
+ \Schw(f\circ g)=(\Schw f\circ g)\,g'^2+\Schw g ,
+\end{equation}
+and it vanishes on M\"obius transformations. Let $\vartheta=T\,d/dT$. The
+following invariants are those of \cite[Definition~2.10]{W1}. Put
+\[
+ \varrho(T)=1+\frac{T\Phit''(T)}{\Phit'(T)},\qquad
+ F_2(T)=T^2\,\Schw(\Phit)(T)=\sum_{k\ge0}F_{2,k}T^k,
+\]
+and define
+\[
+ \kappa=\min_kv_p(F_{2,k}),\qquad \varepsilon=v_p\Big(\frac{t^2-1}{12}\Big),\qquad
+ \bar Q=\frac{F_2}{p^\kappa}\bmod p=\sum_kq_kT^k\in\Fq[[T]],
+\]
+$k_0=\ord_{T=0}\bar Q$, $\varpi=q_{k_0}\ne0$, and $\kappa'=\kappa+v_p(6)$. For
+$i\ge\kappa$ let $k_i=\min\{k:\ v_p(F_{2,k})\le i\}$. So $\kappa'=\kappa$ for
+$p\ge5$ and $\kappa'=\kappa+1$ for $p=3$, and $k_\kappa=k_0$.
+
+By \cite[Lemma~2.11]{W1}, $F_2\in W(\Fq)[[T]]$,
+$12F_2=1+2\vartheta\varrho-\varrho^2$ and $F_{2,0}=(1-t^2)/12$. So
+$\varepsilon=v_p(F_{2,0})\ge\kappa$. The series $\bar Q$ is the expansion of a
+rational function of $T$, regular at $T=\infty$ when $p\nmid n$. Moreover
+$k_0=0$ if and only if $\kappa=\varepsilon$, and
+$k_\kappa\ge k_{\kappa+1}\ge\cdots\ge k_\varepsilon=0$. By
+\cite[Lemma~4.1]{W1},
+\begin{equation}\label{set:eq:f2}
+ f_1=\tfrac12\big(\varrho(g_*)-1\big),\qquad f_2=g_*^2\,\Schw(\Phit)(g_*)=F_2(g_*),
+\end{equation}
+and $\kappa$ is the largest integer with $f_2\in p^\kappa W(O)$. The zeroth
+coordinate of $f_2/p^\kappa$ is $\bar Q(y)$, and that of $f_1$ is
+$\bar f_1=\frac12(\bar\varrho(y)-1)$, where $\bar\varrho$ is the reduction of
+$\varrho$ modulo $p$.
+
+We use one condition from the companion paper. Condition (C2) of
+\cite[Theorem~4.2]{W1}, for the invariant $\kappa$, says that the reduced pole
+$b$ of $\bar Q(y)L_0^2\in K$ satisfies $b>0$ and $b\ne D$.
+
+\subsection{The Artin--Schreier classes and the criteria}\label{grp:sec:0}
+
+In this subsection we assume the hypotheses at $y=0$. Let $E$ be a field over
+$\Fq(y)$ containing an element $\lambda$ with
+\begin{equation}\label{grp:eq:lambda}
+ \lambda^{p-1}=\frac1{\Phibar'(y^p)} ,
+\end{equation}
+and put $L_0=\lambda/y$. We use two such fields: the local field $E=K$, and
+the function field $E_g=\Fpbar(y,\lambda)\subset\Omega$ generated over
+$\Fpbar(y)$ by one root $\lambda$ of \eqref{grp:eq:lambda}. For $E=K$ we take
+the element $\lambda$ of Section~\ref{set:sec:data}. It satisfies
+\eqref{grp:eq:lambda}, because $[\lambda]A$ solves $c_1\sigma Y=Y$ with
+$A\equiv1$ and the zeroth coordinate of $c_1$ is $\Phibar'(y^p)$. Then $L_0$
+is the zeroth coordinate of $L$, and $L_0=\alpha u^{-D}(1+O(y))$.
+
+\begin{definition}\label{grp:def:classes}
+Define the following elements of $E$:
+\begin{gather*}
+ a=\bar f_1L_0,\qquad
+ w(x)=L_0^2\,\bar Q\big(y(1+L_0x)\big)(1+L_0x)^{-2}=\sum_{j\ge0}w_jx^j,\\
+ w_j=L_0^{j+2}\,\omega_j,\qquad \omega_j=\sum_kq_k\binom{k-2}{j}y^k ,
+\end{gather*}
+with $w_j=0$ for $j<0$. Put
+\[
+ m_{\max}=\begin{cases}p^{\kappa'-1}&\kappa\ge1,\\ 1&\kappa=0,\ p=3,\\ 0&\kappa=0,\ p\ge5,\end{cases}
+\]
+and, for $1\le m\le m_{\max}$,
+\[
+ c_m=\sum_{i=1}^m\binom mi(-a^p)^{m-i}\sum_{l=0}^i(-1)^{i-l}\binom il\,w_{(p-1)l+i-3}.
+\]
+The \emph{classes} are $a$, $w_0$ and $c_1,\dots,c_{m_{\max}}$ when $p\ge5$,
+and $a,c_1,\dots,c_{m_{\max}}$ when $p=3$. Let $P_1\in\Fq[y]$ be the
+polynomial of \eqref{set:eq:coord} for $i=1$, the coordinate of index $1$ of
+$[X]+\Phi([y^p])$, and put $\pi=P_1/\lambda^p\in E_g$. We call $\pi$ the
+\emph{level-two class}.
+\end{definition}
+
+Here $\bar Q$ is read as a rational function. By \cite[Lemma~2.11(2)]{W1},
+$F_2=M_\Phi/u_\Phi^2$ with $M_\Phi\in p^\kappa W(\Fq)[T]$ and $u_\Phi$ a
+polynomial with $u_\Phi(0)$ a unit, so $\bar Q=\bar M/\bar u^2$ with
+$\bar M=(M_\Phi/p^\kappa)\bmod p$ and $\bar u=u_\Phi\bmod p$. Since $y$ is
+transcendental, $\bar u(y)\ne0$, and $\bar Q(y(1+L_0x))$ is a power series in
+$x$ over $E$. The elements $\omega_j$ lie in $\Fq(y)$. Indeed $\omega_j=y^{j+2}R^{[j]}(y)$,
+where $R=\bar Q/T^2$ is a rational function and $R^{[j]}$ is its $j$-th Hasse
+derivative. The binomial expansion
+$(1+L_0x)^{k-2}=\sum_j\binom{k-2}jL_0^jx^j$ gives the stated coefficients
+$w_j$. One has $c_1=w_{p-3}$ for $p\ge5$ and $c_1=w_0$ for $p=3$. The number
+of classes is $2+p^{\kappa'-1}$ for $\kappa\ge1$ and $p\ge5$,
+$1+3^{\kappa'-1}$ for $\kappa\ge1$ and $p=3$, and $2$ for $\kappa=0$.
+
+\begin{definition}\label{grp:def:criteria}
+The criteria (I) and (I$_g$) are the following conditions.
+\begin{itemize}
+\item[(I)] The classes, computed with $E=K$, are $\Fp$-linearly independent
+in $K/\wpAS K$.
+\item[(I$_g$)] The classes and the level-two class $\pi$, computed with
+$E=E_g$, are $\Fp$-linearly independent in $E_g/\wpAS E_g$.
+\end{itemize}
+\end{definition}
+
+Condition (I) implies (I$_g$) (Theorem~\ref{grp:thm:4.1}(2)).

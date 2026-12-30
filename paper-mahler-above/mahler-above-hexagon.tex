@@ -1,0 +1,1187 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{needspace}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareFontFamily{U}{euf}{}
+\DeclareFontShape{U}{euf}{m}{n}{<-> eufm10}{}
+\DeclareFontShape{U}{euf}{b}{n}{<-> eufb10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Algebraic approximation of values of nonlinear Mahler functions above the degree threshold}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+% Shared macros.
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\Puis}{\mathfrak P}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Y}{\mathbf Y}
+\newcommand{\Fsf}{\mathsf F}
+\newcommand{\Kg}{\mathcal K}
+\newcommand{\Gl}{\mathcal G}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Lw}{L_w}
+\newcommand{\haff}{h_{\mathrm{aff}}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\divv}{div}
+
+% title, author, date, abstract and \maketitle are in introduction.tex
+\title[Algebraic approximation above the degree threshold]{Algebraic approximation of values of nonlinear Mahler functions above the degree threshold}
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+\date{December 29, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $d,t\ge2$, let $G(z)=z+G(z^d)^t$ with $G(0)=0$, and put $\rho=\log_dt$. When $2\rho^2<1$ the values of $G$ at algebraic points of the punctured unit disc are transcendental at every place. When $2\rho^2>1$ no single value is known to be irrational. We show that good algebraic approximations to these values are rare, at every place, with constants independent of the place. This follows from one theorem for polynomial Mahler systems $\mathbf F(z)=P(z,\mathbf F(z^d))$ of rank one and degree $t>1$. The algebraic inputs at which a polynomial relation of bounded complexity nearly vanishes, without vanishing on the fiber of the graph, have a weighted count bounded by a power of the complexity with exponent below one. The consequences are a heights theorem for $G$, a transcendence measure uniform in the point and the place when $2\rho^2<1$, and a genericity theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}\label{abv:sec:results}
+
+Mahler proved in 1929 that $U(\alpha)$ is transcendental for $U(z)=\sum_{i\ge0}z^{d^i}$ and every algebraic $\alpha$ with $0<|\alpha|<1$. His method compares the values along the orbit $\alpha,\alpha^d,\alpha^{d^2},\dots$ with the functional equation $U(z)=z+U(z^d)$. For an equation in which $f(z)$ is a polynomial in $f(z^d)$ of degree $t\ge2$, the method meets a threshold. The basic example is
+\[
+G(z)=z+G(z^d)^t,\qquad G(0)=0,\qquad\rho=\log_dt .
+\]
+Let $w$ be a place of $\Q$, that is, the ordinary absolute value or a $q$-adic one, extended to $\Qbar$, with completion $\C_w$. If $2\rho^2<1$, that is $d>t^{\sqrt2}$, then $G(\alpha),G'(\alpha),G''(\alpha),\dots$ are algebraically independent for every algebraic $\alpha$ with $0<|\alpha|_w<1$ \cite[Theorem~1.1]{M2}. If $2\rho^2>1$, no single value $G(\alpha)$ is known to be irrational. For instance $(d,t)=(2,2)$ and $(7,4)$ lie above the threshold.
+
+This paper shows that above the threshold good algebraic approximations to the values are rare, at every place. For $x\in\C_w$ with $0<|x|_w<1$ write $L_w(x)=\log(1/|x|_w)$. Heights are absolute logarithmic Weil heights. Put
+\[
+\theta=\frac{\rho}{1+\rho},\qquad a=1+\theta=\frac{1+2\rho}{1+\rho},\qquad\eta_1=\frac{2\rho^2-1}{(1+\rho)^2}.
+\]
+For $A\ge1$ let $\Acal_w(A)$ be the set of rational $\alpha$ with $0<|\alpha|_w\le1/2$ and $h(\alpha)\le A\,L_w(\alpha)$. For $r,T\ge1$ and $C',e>0$ let $E^w_{r,A}(T;C',e)$ be the set of $\alpha\in\Acal_w(A)$ for which some algebraic $\xi\in\Qbar\subset\C_w$ satisfies
+\[
+[\Q(\xi):\Q]\le r,\qquad h(\xi)\le TA\,L_w(\alpha),\qquad|\xi-G(\alpha)|_w\le|\alpha|_w^{\,C'T^e}.
+\]
+
+\begin{theorem}\label{abv:thm:G}
+There are constants $C,K$ depending only on $d$ and $t$ such that, with $C_{r,A}=C(Ar)^{2+\rho}$ and $K_{r,A}=K(Ar)^{1+\rho}$, for every place $w$ and all $r,A,T\ge1$:
+\begin{enumerate}
+\item[(a)] if $\rho\le(1+\sqrt5)/2$, then $\sum_{\alpha\in E^w_{r,A}(T;C_{r,A},a)}L_w(\alpha)\le K_{r,A}T^{\eta_1}$;
+\item[(b)] for every $\rho$, $\sum_{\alpha\in E^w_{r,A}(T;C_{r,A},1)}L_w(\alpha)\le K_{r,A}T^{\theta}$.
+\end{enumerate}
+Consequently $\sum_{\alpha\in E^w_{r,A}(T;C_{r,A},a)}L_w(\alpha)\le K_{r,A}T^{\eta}$, where $\eta=\eta(d,t)$ equals $\eta_1$ if $\rho\le(1+\sqrt5)/2$ and $\theta$ otherwise.
+\end{theorem}
+
+At $w=\infty$ and $A=1$ the inputs are the numbers $\pm1/b$ with $b\ge2$ an integer, and $L_\infty(1/b)=\log b$. At $w=q$ and $A=1$ they are the numbers $\pm q^k/\nu$ with $k\ge1$, $1\le\nu\le q^k$ and $q\nmid\nu$, among them the powers $\pm q^k$. For general $A$ the inputs are described in Section~\ref{abv:sec:inputs}. The approximants $\xi$ may be complex or $q$-adic. The exponent $\eta_1$ is negative exactly when $2\rho^2<1$, and $\eta(d,t)<1$ always. Table~\ref{h:tab:eta} lists it for some pairs.
+
+\begin{table}[ht]
+\centering
+{\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{lcccccccccc}
+$(d,t)$ & $(3,2)$ & $(5,3)$ & $(7,4)$ & $(12,6)$ & $(9,5)$ & $(4,3)$ & $(2,2)$ & $(3,3)$ & $(2,3)$ & $(2,4)$\\
+\hline
+$\eta(d,t)$ & $-0.0766$ & $-0.0241$ & $0.0051$ & $0.0135$ & $0.0243$ & $0.0797$ & $0.25$ & $0.25$ & $0.6022$ & $0.6667$
+\end{tabular}}
+\caption{The exponent $\eta(d,t)$ of Theorem~\ref{abv:thm:G}, rounded to four places. The first two pairs lie below the threshold, where $\eta<0$.}\label{h:tab:eta}
+\end{table}
+
+Since the constants do not depend on the place, Theorem~\ref{abv:thm:G} has the following consequences. Put $\ell_\infty=\log2$ and $\ell_q=\log q$.
+
+\begin{corollary}\label{abv:cor:G}
+Fix $r,A,T\ge1$ and write $\eta=\eta(d,t)$. Let $C_{r,A}$, $K_{r,A}$ be as in Theorem~\ref{abv:thm:G}.
+\begin{enumerate}
+\item[(i)] For every place $w$, the set $E^w_{r,A}(T;C_{r,A},a)$ has at most $K_{r,A}T^\eta/\ell_w$ elements. For comparison, $\Acal_q(1)$ has at least $q^k$ elements of each valuation $k\ge1$.
+\item[(ii)] If $\log q>K_{r,A}T^\eta$, then $|\xi-G(\alpha)|_q>|\alpha|_q^{\,C_{r,A}T^a}$ for every $\alpha\in\Acal_q(A)$ and every algebraic $\xi\in\C_q$ with $[\Q(\xi):\Q]\le r$ and $h(\xi)\le TA\,L_q(\alpha)$.
+\item[(iii)] Assume $\eta=\eta(d,t)>0$, that is $2\rho^2>1$, and let $\alpha\in\Acal_w(A)$ be such that $G(\alpha)\in\Qbar$ has degree at most $r$. If $L_w(\alpha)>K_{r,A}$, then
+\[
+h(G(\alpha))\ge A\,L_w(\alpha)\Bigl(\frac{L_w(\alpha)}{K_{r,A}}\Bigr)^{1/\eta}.
+\]
+For each place $w$ there is $c_{r,A,w}>0$ with $h(G(\alpha))\ge c_{r,A,w}L_w(\alpha)^{1+1/\eta}$ for every such $\alpha$. If $w=q$ with $\log q>K_{r,A}$, one may take $c_{r,A,q}=AK_{r,A}^{-1/\eta}$.
+\end{enumerate}
+\end{corollary}
+
+At $w=\infty$ and $A=r=1$, part (i) bounds the integers $b\ge2$ for which $G(1/b)$ is rational with denominator at most $Q'\ge2$: there are at most $K(\log2)^{-1-\eta}(\log Q')^\eta$ of them. Part (iii) gives $h(G(1/b))\ge c_r(\log b)^{1+1/\eta}$ for every $b\ge2$ such that $G(1/b)$ is algebraic of degree at most $r$.
+
+Theorem~\ref{abv:thm:G} is a special case of a theorem for polynomial Mahler systems. Let $K_0\subset\Qbar$ be a number field, $d\ge2$, $\ell\ge1$, $P\in K_0[z,\Y]^\ell$ with $\Y=(Y_1,\dots,Y_\ell)$, and $\F\in K_0[[z]]^\ell$ the formal solution of
+\[
+\F(z)=P\bigl(z,\F(z^d)\bigr),\qquad\F(0)=P(0,\F(0)).
+\]
+Assume that $(z,\Y)\mapsto(z,P(z,\Y))$ is a finite morphism of affine space. Let $V$ be the Zariski closure of the formal graph, the spectrum of the ring $\Qbar[z,\F]$. For $\alpha\in\Qbar$ let $V_\alpha$ be its fiber over $\alpha$ with the reduced structure, and $I(V_\alpha)\subset\Qbar[\Y]$ the ideal of polynomials vanishing on $V_\alpha$. Assume that the rank is one, that is $\trdeg_{\Qbar(z)}\Qbar(z,\F)=1$, and that the degree of the system
+\[
+t:=[\Qbar(z,\F(z^d)):\Qbar(z,\F(z))]
+\]
+is greater than $1$. Put $\rho=\log_dt$, $\theta=\rho/(1+\rho)$ and
+\[
+e_\lambda=\theta+\lambda\,\frac{\rho-1-\theta}{1+\rho}\qquad(0\le\lambda\le1),
+\]
+so $e_0=\theta$ and $e_1=\eta_1$. The series $\F$ converges on the open unit disc of $\C_w$ at every place $w$ (Lemma~\ref{abv:lem:conv}), and $\F(\alpha)\in\C_w^\ell$ denotes its sum at $\alpha$.
+
+Fix an integer $D\ge1$ and $0<r_0<1$. For real $A,B,R\ge1$, $T\ge0$ and $0\le\lambda\le1$ put $N=ABR$, $S=B+T/A$,
+\[
+\Pi_\lambda=\max\{N^2S^{1+\lambda\theta},\,N^{2+\rho}S^{\lambda\rho}\},\qquad\Gamma_\lambda=\max\{N^{1+\theta}S^{e_\lambda},\,N^{1+\rho}S^{\lambda(\rho-1)}\}.
+\]
+For a place $w$ and a constant $C$, let $E^w_C(A,B,R,T,\lambda)$ be the set of $\alpha\in\Qbar$ with
+\begin{equation}\label{abv:eq:inputs}
+0<|\alpha|_w\le r_0,\qquad[\Q(\alpha):\Q]\le D,\qquad h(\alpha)\le A\,L_w(\alpha),
+\end{equation}
+for which some nonzero $Q\in\Qbar[\Y]$ satisfies
+\begin{equation}\label{abv:eq:relation}
+\deg Q\le B,\qquad[\Q(\alpha,[Q]):\Q(\alpha)]\le R,\qquad h([Q])\le T\,L_w(\alpha),\qquad Q\notin I(V_\alpha),
+\end{equation}
+\begin{equation}\label{abv:eq:small}
+|Q(\F(\alpha))|_w\le\|Q\|_w\exp\bigl(-C\,B\,\Pi_\lambda\,L_w(\alpha)\bigr).
+\end{equation}
+Here $[Q]$ is the coefficient vector of $Q$ up to scaling, $h([Q])$ its projective height, $\Q([Q])$ the field generated by the ratios of the coefficients, and $\|Q\|_w$ the largest absolute value of a coefficient.
+
+\begin{theorem}\label{abv:thm:sparse}
+There is a constant $C\ge1$, depending only on the system, $D$ and $r_0$, such that for every place $w$, all $A,B,R\ge1$, $T\ge0$ and $0\le\lambda\le1$,
+\[
+\sum_{\alpha\in E^w_C(A,B,R,T,\lambda)}L_w(\alpha)\le C\,\Gamma_\lambda .
+\]
+\end{theorem}
+
+The polynomial $Q$ and its field may change with $\alpha$. An exact relation $Q(\F(\alpha))=0$ satisfies \eqref{abv:eq:small} for every $\lambda$. The other absolute values of $\alpha$ enter only through $h(\alpha)$, so $\alpha$ need not be small at any place other than $w$. For instance $\alpha=q$ is allowed at $w=q$. At a finite place over $q$ with $q^{-1/D}\le r_0$, the radius condition in \eqref{abv:eq:inputs} is only $0<|\alpha|_w<1$. The constants depend on $r_0$ only through $\ell_0=\log(1/r_0)$.
+
+Below the threshold Theorem~\ref{abv:thm:sparse} gives a measure that is uniform in the input and in the place.
+
+\begin{corollary}\label{abv:cor:measure}
+Assume $2\rho^2<1$, and fix $D$, $r_0$, $A$, $B$ and $R$. There are $T_0$ and $C'$, independent of $w$, with the following property. Let $w$ be a place and $\alpha\in\Qbar$ with $0<|\alpha|_w\le r_0$, $[\Q(\alpha):\Q]\le D$ and $h(\alpha)\le A\,L_w(\alpha)$. Let $Q\in\Qbar[\Y]$ be nonzero with $\deg Q\le B$, $[\Q(\alpha,[Q]):\Q(\alpha)]\le R$ and $Q\notin I(V_\alpha)$. Then
+\[
+|Q(\F(\alpha))|_w>\|Q\|_w\exp\Bigl(-C'\max\bigl(T_0,h([Q])/L_w(\alpha)\bigr)^{a}\,L_w(\alpha)\Bigr).
+\]
+\end{corollary}
+
+For $G$ take $D=1$, $B=1$, $R=r$ and $Q=Y-\xi$. Since $I(V_\alpha)=0$, Corollary~\ref{abv:cor:measure} gives $|\xi-G(\alpha)|_w>|\alpha|_w^{\,C''\max(T_0,h(\xi)/L_w(\alpha))^{a}}$ for every $\alpha\in\Acal_w(A)$ and every algebraic $\xi\in\C_w$ of degree at most $r$. At $w=\infty$ and $\alpha=1/b$ this implies $|G(1/b)-\xi|>b^{-C'''\max(1,h(\xi)/\log b)^{a}}$ for every real or complex algebraic $\xi$ of degree at most $r$. The transcendence theorem \cite[Theorem~1.1]{M2} holds at every algebraic $\alpha$, with no condition on $h(\alpha)$. Corollary~\ref{abv:cor:measure} adds a measure that is uniform in $\alpha$ and in $w$, for the inputs with $h(\alpha)\le A\,L_w(\alpha)$.
+
+The last theorem says that the values at most inputs satisfy no relation beyond those forced by the fiber. Put
+\[
+\kappa(\rho)=\min_{0\le\lambda\le1}\max\bigl\{2(1+\theta)+e_\lambda,\ 2+2\rho+\lambda(\rho-1)\bigr\}.
+\]
+By Lemma~\ref{abv:lem:kappa}, $\kappa(\rho)=\max\{1+3\rho,(1+6\rho+6\rho^2)/(1+\rho)^2\}$ for $0<\rho<1$ and $\kappa(\rho)=2+2\rho$ for $\rho\ge1$.
+
+\begin{theorem}\label{abv:thm:generic}
+In the setting of Theorem~\ref{abv:thm:sparse}, fix a place $w$, $D\ge1$ and $0<r_0<1$, and let $0<c<D(D+1)/\kappa(\rho)$. For $H\ge1$ let $\Pcal^w_H$ be the set of $\alpha\in\Qbar$ with $0<|\alpha|_w\le r_0$, $[\Q(\alpha):\Q]\le D$ and $h(\alpha)\le H$. Let $0<\varepsilon<D(D+1)-c\kappa(\rho)$. Then for all $\alpha\in\Pcal^w_H$ outside a subset of at most $O(e^{-\varepsilon H})|\Pcal^w_H|$ elements,
+\[
+Q(\F(\alpha))=0\ \text{in }\C_w\iff Q\in I(V_\alpha)
+\]
+holds simultaneously for all $Q\in\Qbar[\Y]$ with $\deg Q\le e^{cH}$, $[\Q(\alpha,[Q]):\Q(\alpha)]\le e^{cH}$ and $h([Q])\le e^{cH}$. The same holds for the inputs of degree exactly $D$. For $H\ge\max(1,\log(1/r_0))$ the number of exceptional $\alpha$ is at most $C''H^{1+\rho}\exp(c\kappa(\rho)H)$, with $C''$ independent of $w$. The constant in $O(\cdot)$ depends on $w$ only through the lower bound for $|\Pcal^w_H|$.
+\end{theorem}
+
+For $G$ the ideal $I(V_\alpha)$ is zero. So Theorem~\ref{abv:thm:generic} says that outside an exponentially small proportion of inputs, $G(\alpha)$ is not a root of any nonzero polynomial with coefficients of degree and height at most $e^{cH}$.
+
+\subsection{Earlier work}\label{abv:sec:earlier}
+
+\emph{Thresholds.} For one variable and a polynomial transformation $T$ with a zero of order at least $2$ at $0$, Nishioka proved the transcendence of $f(\alpha)$ for $P(z,f(z),f(Tz))=0$ under a degree condition and a growth condition on the coefficients \cite{Nishioka82}, and later deduced the growth condition from the equation \cite{Nishioka83}. Becker treated algebraic transformations \cite{Becker93}. For $G$ their conditions read $d>t^2$. The companion paper \cite{M2} replaces this by $d>t^{\sqrt2}$, for all derivatives of $G$ \cite[Theorem~1.1]{M2}, and for transcendental solutions of $G(z)=\varphi(z,G(z^d))$ with $\varphi$ of degree $t$ in $G(z^d)$, under conditions on the orbit of $\alpha$ \cite[Theorem~1.2]{M2}, at every place. Mahler's method at $p$-adic places goes back to Flicker \cite{Flicker79}.
+
+\emph{Algebraic values at many points.} Bombieri and Pila bounded the number of rational points of bounded height on the graph of a transcendental analytic function \cite{BombieriPila}. Pila extended this to algebraic points of bounded degree \cite{Pila09}. Surroca studied the algebraic points of bounded degree and height at which a transcendental analytic function takes algebraic values \cite{Surroca06}. Polylogarithmic counts were obtained by Masser for the values of the Riemann zeta function \cite{Masser11}, by Boxall and Jones \cite{BoxallJones15}, and by Boxall, Jones and Schmidt for functions on the unit disc \cite{BJS22}. Their method combines a zero estimate with one auxiliary polynomial that vanishes at many points, and its hypotheses do not cover $G$. Marques proved that algebraic values of bounded degree and polynomially bounded height are sparse on rational translates of the graph of a transcendental entire function \cite{Marques2608}. Bombieri and Pila also evaluate monomials at many points in one determinant. In the non-archimedean setting, counting theorems of Pila--Wilkie type for rational points are due to Cluckers, Forey and Loeser \cite{CFL19} and to Binyamini and Kato \cite{BinyaminiKato}. All these results concern one place and exact algebraic values. We are not aware of a bound of the kind of Theorem~\ref{abv:thm:sparse} for a function satisfying a Mahler-type equation, nor of a bound for approximate values summed with the weights $\log(1/|\alpha|_w)$ uniformly over all places.
+
+\emph{At a fixed point.} Bell, Bugeaud and Coons proved that the value $F(1/b)$ of a Mahler function $F\in\Z[[z]]$ satisfying a linear equation is not a Liouville number \cite{BBC15}. Measures at a fixed algebraic point are known for nonlinear Mahler functions. T\"opfer gave measures of algebraic independence for the values of functions satisfying $f(z^p)=Q(z,f(z))/R(z,f(z))$ \cite{Topfer95comp}, and a transcendence measure for $f(\alpha)$ when $P(z,f(z),f(z^d))=0$, under a condition relating $d$ to the degrees of $P$ \cite{Topfer96}. Becker related transcendence measures for the values of generalized Mahler functions to zero estimates, also in positive characteristic \cite{Becker94}. Greuel proved lower bounds for the transcendence degree of the values of several functions satisfying implicit equations \cite{Greuel}. Zorin gave measures of algebraic independence for values of Mahler functions at complex points \cite{Zorin1309}. For linear equations see Adamczewski and Faverjon \cite{AF25}. All these results concern one fixed point. Corollary~\ref{abv:cor:measure} is uniform in the point and in the place.
+
+\emph{Genericity.} That there are between $e^{D(D+1)(H-1)}$ and $e^{D(D+1)(H+1)}$ algebraic numbers of degree at most $D$ and height at most $H$ is Surroca's lemma \cite[Lemme~1.1]{Surroca06}. Surroca also showed that no general bound of this kind holds for all heights. For every positive function $\phi$ with $\phi(x)/x\to0$ there are a transcendental entire function $f$ and heights $N_k\to\infty$ such that, for $k\ge D$, at least $e^{D(D+1)\phi(N_k)-\log2}$ algebraic $\alpha$ with $|\alpha|\le1$ satisfy $[\Q(\alpha,f(\alpha)):\Q]\le D$, $h(\alpha)\le N_k$ and $h(f(\alpha))\le N_k$ \cite[Th\'eor\`eme~1.2]{Surroca06}. Theorem~\ref{abv:thm:generic} gives, for the functions treated here, an exceptional proportion $O(e^{-\varepsilon H})$ for every $H$.
+
+\emph{Structure and zero estimates.} The classification of invariant varieties by Medvedev and Scanlon \cite{MedvedevScanlon14}, and its use by Medvedev, Nguyen and Scanlon for Mahler functions \cite{MNS}, concern forward equations $f(z^p)=P(f(z))$. Theorem~\ref{abv:thm:structure} concerns the backward relation $\F(z)=P(z,\F(z^d))$ of rank one, in which the shift is a correspondence. Zero order estimates for functions satisfying generalized Mahler functional equations were proved by T\"opfer \cite{Topfer98}. Zorin deduced the optimal multiplicity estimate for generalized Mahler equations under a condition on stable varieties, and proved it unconditionally for linear systems \cite{ZorOrd}. He also proved multiplicity estimates without any assumption of algebraic independence \cite{Zorin12}. Lemma~\ref{abv:lem:order} is a bound linear in the degree in $z$ for one series related to its shift by an algebraic equation, with no condition relating $d$ to the degrees, at the price of an unspecified constant.
+
+\subsection{What is needed}\label{abv:sec:needed}
+
+The proof of transcendence below the threshold compares, at one input, the analytic gain of an auxiliary polynomial at level $n$ of the tower with the degree $t^n$ of the level field. Above the threshold the gain no longer pays for this degree at a single input. To go beyond, one auxiliary object must serve many inputs at once. This raises three problems. First, a relation among the values $\F(\alpha)$ of a system must be turned into an approximation of one series along the tower, and this needs the geometry of the fibers: a general rank-one system is not a single equation $f(z)=\varphi(z,f(z^d))$. Second, the descent along the tower must control degree and height of the approximants at every place at once, with losses uniform in the place. Third, the count must be organized so that each input is charged its own analytic gain while the cost of the auxiliary data is paid once.
+
+\subsection{New ideas}\label{abv:sec:ideas}
+
+\begin{enumerate}
+\item \emph{A structure theorem for rank-one systems.} The normalization of the generic fiber of the Zariski closure of the graph is the affine line, and in a rational coordinate $u$ the transition is a polynomial $u(z)=\Psi(z,u(z^d))$ of degree exactly $t$ (Theorem~\ref{abv:thm:structure}). The proof applies Riemann--Hurwitz to the transition, and excludes a second point at infinity by a unit theorem for the normalized generic fiber (Theorem~\ref{abv:thm:units}). The unit theorem rests on the finiteness of the transition over every nonzero input.
+\item \emph{Descent of an approximation along the tower.} An approximate relation $Q$ at $\alpha$ becomes, through the polynomial parametrization of the fiber, an algebraic number close to $u(\alpha^{d^j})$. It is followed down the tower by a contraction in the complete field $\C_w$. At each step its degree grows by the factor $t$ and its height is divided by $t$. The depth of descent is a free parameter $\lambda$, which interpolates between precision and count.
+\item \emph{One determinant for all inputs.} An interpolation determinant takes Taylor rows at $0$ and the conjugate evaluation rows of all inputs. A Galois element moves the place above $w$ to $w$, so every input is charged its own analytic gain at the places above $w$. The Taylor rows are paid once, through a growth bound for $f$ whose exponent is $\rho=\log_dt$ with $t$ the degree of the system, not the degree of $P$.
+\item \emph{Uniformity in the place.} The place enters only through four local facts: the Liouville inequality, the loss in the descent, the size of the Taylor coefficients, and the tail of the Taylor series. Each holds at every place with a constant bounded over all places. So the exponents and the constant of Theorem~\ref{abv:thm:sparse} do not depend on $w$ (Remark~\ref{abv:rem:places}).
+\end{enumerate}
+
+\subsection{Organization and notation}\label{abv:sec:organization}
+
+Section~\ref{abv:sec:structure} proves the structure theorem and the facts on fibers. Section~\ref{abv:sec:local} proves the local facts at a place. Section~\ref{abv:sec:order} proves an order estimate and a spanning lemma for the Taylor rows. Section~\ref{abv:sec:sparsity} proves Theorem~\ref{abv:thm:sparse}. Section~\ref{abv:sec:heights} proves Corollary~\ref{abv:cor:measure}, Theorem~\ref{abv:thm:G} and Corollary~\ref{abv:cor:G}. Section~\ref{abv:sec:generic} proves Theorem~\ref{abv:thm:generic}. Section~\ref{abv:sec:questions} lists open questions.
+
+\emph{Logical dependence.} Section~\ref{abv:sec:sparsity} uses Sections~\ref{abv:sec:structure}--\ref{abv:sec:order}. Section~\ref{abv:sec:heights} uses Theorem~\ref{abv:thm:sparse} and Section~\ref{abv:sec:G}. Section~\ref{abv:sec:generic} uses Theorem~\ref{abv:thm:sparse} and Lemma~\ref{abv:lem:conv}. Section~\ref{abv:sec:order} uses only that $f$ is transcendental and algebraically dependent with $f(z^d)$. No proof in this paper depends on \cite{M2}.
+
+\emph{Notation.} The variable is $z$, the input $\alpha$, the base $d$, and the system $\F=(F_1,\dots,F_\ell)$, with $z$ separate. We write $\kk=\Qbar(z)$ and $\sigma g(z)=g(z^d)$. Places, heights and Gauss norms are fixed in Section~\ref{abv:sec:conv}. The letter $K_0$ denotes the field of the system, except in Lemma~\ref{abv:lem:span} and Section~\ref{abv:sec:sparsity}, where it is an integer.
+\section{Rank-one systems}\label{abv:sec:structure}
+
+This section is algebraic. No place of a number field occurs in it. We fix conventions, prove that the generic fiber of the Zariski closure of the graph is geometrically integral, describe the fibers over algebraic inputs, and prove the structure theorem: in rank one the normalized generic fiber is an affine line, and in a rational coordinate the transition is a polynomial of degree $t$. The proof uses Riemann--Hurwitz twice and a unit theorem in between.
+
+\subsection{Conventions}\label{abv:sec:conv}
+
+\emph{Places and heights.} Let $\Fsf$ be a number field. For a place $v$ of $\Fsf$ we normalize $|\cdot|_v$ so that it extends the ordinary or a $q$-adic absolute value of $\Q$, with $|q|_q=1/q$, and we put $n_v=[\Fsf_v:\Q_v]$. The product formula reads $\sum_vn_v\log|x|_v=0$ for $x\in\Fsf^\times$. The absolute logarithmic Weil height of $x\in\Fsf$ is
+\[
+h(x)=\frac1{[\Fsf:\Q]}\sum_vn_v\log^+|x|_v ,
+\]
+and it does not depend on $\Fsf$. For a nonzero vector $a=(a_0,\dots,a_n)$ over $\Fsf$ the projective height is $h([a])=[\Fsf:\Q]^{-1}\sum_vn_v\log\max_j|a_j|_v$, and the affine height is \mbox{$\haff(a)=h([1:a_0:\dots:a_n])$}. For a nonzero polynomial $Q$ with algebraic coefficients, $[Q]$ is its coefficient vector up to scaling, $h([Q])$ its projective height, $\haff(Q)$ the affine height of its coefficient vector, and $\Q([Q])$ the field generated by the ratios of its coefficients. These are the conventions of Bombieri and Gubler \cite[Sections~1.5 and~1.6]{BombieriGubler}. If $Q$ has a coefficient equal to $1$, then $\haff(Q)=h([Q])$.
+
+A \emph{place} $w$ in the statements of Section~\ref{sec:intro} is an absolute value on $\Qbar$ that restricts to the ordinary or to a $q$-adic absolute value on $\Q$. Its completion is $\C_w$, which is $\C$ or $\C_q$, and $\Qbar\subset\C_w$. For a number field $\Fsf$ the restriction of $w$ to $\Fsf$ is a place of $\Fsf$, denoted $w|_\Fsf$. For $x\in\C_w$ with $0<|x|_w<1$ we write $L_w(x)=\log(1/|x|_w)$. For a polynomial $Q$ over $\Qbar$, $\|Q\|_w$ is the largest $|\cdot|_w$ of a coefficient.
+
+\emph{Gauss norms.} Let $v$ be a place of a number field $\Fsf$, let $0<r<1$, and let $g=\sum_\nu g_\nu z^\nu\in\Fsf[[z]]$. If $v$ is finite, $|g|_{v,r}=\sup_\nu|g_\nu|_vr^\nu$ is the Gauss norm. It is multiplicative on the series that converge on the open unit disc, and $|g(z^d)|_{v,r^{1/d}}=|g|_{v,r}$. If $v$ is archimedean, $|g|_{v,r}$ is the maximum of $|g|$ on the circle $|z|=r$ in the embedding of $v$, when $g$ converges there.
+
+\emph{The setting.} We recall the setting of Theorem~\ref{abv:thm:sparse}. Let $K_0\subset\Qbar$ be a number field, $d\ge2$, $\ell\ge1$, $P\in K_0[z,\Y]^\ell$ with $\Y=(Y_1,\dots,Y_\ell)$, and $c\in K_0^\ell$ with $P(0,c)=c$. A formal solution $\F\in K_0[[z]]^\ell$ of
+\begin{equation}\label{abv:eq:system}
+\F(z)=P\bigl(z,\F(z^d)\bigr),\qquad \F(0)=c,
+\end{equation}
+exists and is unique. Indeed, for $\nu\ge1$ the coefficient of $z^\nu$ on the right is a polynomial in the coefficients of $\F$ of index at most $\nu/d<\nu$. We assume that the morphism $(z,\Y)\mapsto(z,P(z,\Y))$ of affine space is finite, that is, each $Y_i$ is integral over $\Qbar[z,P_1(z,\Y),\dots,P_\ell(z,\Y)]$. Scalar laws $P=a_tY^t+a_{t-1}(z)Y^{t-1}+\dots+a_0(z)$ with $a_t\in\Qbar^\times$ satisfy this. So do triangular laws in which $P_i$ has the form $a_iY_i^{e_i}+{}$terms of lower degree in $Y_i$ with coefficients in $\Qbar[z,Y_1,\dots,Y_{i-1}]$, with $a_i\in\Qbar^\times$, by induction on $i$ and transitivity of integrality.
+
+Let $R=\Qbar[z,\F]\subset\Qbar[[z]]$ be the ring generated by $z$ and the coordinates of $\F$, and $V=\Spec R$. It is the Zariski closure of the formal graph. Its ideal $I(V)\subset\Qbar[z,\Y]$ consists of the polynomials $g$ with $g(z,\F)=0$. For $b\in\Qbar$ the fiber $V_b$ is the set of $y\in\Qbar^\ell$ with $g(b,y)=0$ for all $g\in I(V)$, with its reduced structure, and $I(V_b)\subset\Qbar[\Y]$ is the ideal of polynomials vanishing on $V_b$. We write
+\[
+\kk=\Qbar(z),\qquad L=\kk(\F),\qquad L'=\kk(\F(z^d)).
+\]
+Since $\F=P(z,\F(z^d))$, we have $L\subset L'$. Since each coordinate of $\F(z^d)$ is integral over $\Qbar[z,\F]$, the degree
+\[
+t=[L':L]
+\]
+is finite. We call $t$ the \emph{degree of the system}. The \emph{rank} is $\trdeg_\kk L$. In Theorem~\ref{abv:thm:sparse} the rank is one and $t>1$.
+
+\emph{Puiseux series.} Let $\Puis=\bigcup_{n\ge1}\Qbar((z^{1/n}))$ be the field of Puiseux series. It is algebraically closed, by the Newton--Puiseux theorem, and $\ord$ denotes its valuation, with values in $\Q$. The substitution $\sigma\colon g(z)\mapsto g(z^d)$, that is $z^{1/n}\mapsto z^{d/n}$, is an automorphism of $\Puis$ with inverse $z^{1/n}\mapsto z^{1/(dn)}$, and $\ord\sigma g=d\ord g$. Let $\Omega$ be the algebraic closure of $\kk$ in $\Puis$. It is an algebraic closure of $\kk$. The field $\sigma\Omega$ is algebraically closed and algebraic over $\sigma\kk=\Qbar(z^d)$, hence contained in $\Omega$. Since $\Omega$ is algebraic over $\Qbar(z^d)\subset\sigma\Omega$, we get $\sigma\Omega=\Omega$. We write $\F(z^d)=\sigma\F$ and $L'=\kk\,\sigma L$.
+
+\subsection{The algebraic part of the function field}\label{abv:sec:relalg}
+
+The first lemma is the source of all rigidity in this section. It is used twice: for the relative algebraic closure of $\kk$ in $L$, and for the field of definition of units in Section~\ref{abv:sec:units}.
+
+\begin{lemma}\label{abv:lem:stable}
+Let $E\subset\Omega$ be a field containing $\kk$ with $m=[E:\kk]$ finite and $\sigma E\subset E$. Then $E=\Qbar(z^{1/m})$.
+\end{lemma}
+
+\begin{proof}
+The map $\sigma$ restricts to an embedding of $E$ into itself over $\Qbar$. Since $[\kk:\sigma\kk]=d$ and $[\sigma E:\sigma\kk]=m$, we have $[E:\sigma E]=[E:\sigma\kk]/m=d$. Let $X$ be the smooth projective curve over $\Qbar$ with function field $E$. The embedding $\sigma$ is the pullback by a morphism $\varphi\colon X\to X$ of degree $d$, and $\varphi^*z=z^d$. Let $Z\subset X$ be the set of zeros and poles of the function $z$, and $s=|Z|\ge2$. A point $p\in X$ lies in $Z$ if and only if $z(\varphi(p))=z(p)^d$ is $0$ or $\infty$, that is, if and only if $\varphi(p)\in Z$. So $\varphi^{-1}(Z)=Z$. As $\varphi$ is surjective, $\varphi$ maps the finite set $Z$ onto itself, hence bijectively. Each $p\in Z$ is therefore the only point over $\varphi(p)$, and its ramification index is $d$. Riemann--Hurwitz \cite[Tag~0C1B]{Stacks} gives, for the genus $g$ of $X$,
+\[
+2g-2\ge d(2g-2)+s(d-1),\qquad\text{so}\qquad(d-1)(2g-2+s)\le0 .
+\]
+Hence $g=0$ and $s=2$. Let $p_0$ be the zero and $p_\infty$ the pole of $z$. Since $X$ has genus $0$ over the algebraically closed field $\Qbar$, there is $\tau_1\in E$ with $E=\Qbar(\tau_1)$ and divisor $p_0-p_\infty$. The divisor of $z$ is $m(p_0-p_\infty)$, because $m$ is the degree of $z$ as a function on $X$. So $z=\lambda\tau_1^m$ with $\lambda\in\Qbar^\times$. In $\Puis$ this gives $\tau_1=\mu z^{1/m}$ with $\mu^m=\lambda^{-1}$, and $E=\Qbar(z^{1/m})$.
+\end{proof}
+
+\begin{proposition}\label{abv:prop:relalg}
+Let $\F\in\Qbar[[z]]^\ell$ satisfy $\F(z)=P(z,\F(z^d))$ for some $P\in\Qbar[z,\Y]^\ell$. Then $\kk$ is algebraically closed in $\kk(\F)$. No finiteness of $P$ is needed.
+\end{proposition}
+
+\begin{proof}
+Put $L=\kk(\F)$ and let $A$ be the algebraic closure of $\kk$ in $L$. It is finite over $\kk$. Indeed, if $x\in L$ is transcendental over $\kk$, every finite subextension $A_1$ of $A$ satisfies $[A_1:\kk]=[A_1(x):\kk(x)]\le[L:\kk(x)]$.
+
+The ring $\sigma L[z]=\sum_{i=0}^{d-1}z^i\,\sigma L$ is a field, since $z$ is algebraic over $\sigma L$. It contains $\kk$ and $\sigma\F$, so it equals $\kk(\sigma\F)$, and it contains $L$ because $\F=P(z,\sigma\F)$. The elements of $\sigma L$ are Laurent series in $z^d$. Comparing exponents modulo $d$, every $v\in L$ has a unique expansion
+\[
+v=\sum_{i=0}^{d-1}z^i\,\sigma(v_i),\qquad v_i\in L .
+\]
+Let $v\in A$. For a $d$-th root of unity $\zeta$, the substitution $z\mapsto\zeta z$ is an automorphism of $\Qbar((z))$ that preserves $\kk$ and fixes the Laurent series in $z^d$. So $v(\zeta z)=\sum_i\zeta^iz^i\sigma(v_i)$, and
+\[
+z^i\sigma(v_i)=\frac1d\sum_{\zeta^d=1}\zeta^{-i}v(\zeta z)
+\]
+is algebraic over $\kk$. Hence $\sigma(v_i)$ is algebraic over $\kk$, and so over $\sigma\kk$. Applying $\sigma^{-1}$, $v_i$ is algebraic over $\kk$, that is $v_i\in A$. This shows $A\subset\sum_iz^i\sigma A=\kk\,\sigma A$. A basis of $\sigma A$ over $\sigma\kk$ spans $\kk\,\sigma A$ over $\kk$, so $[\kk\,\sigma A:\kk]\le[\sigma A:\sigma\kk]=[A:\kk]$. Hence $A=\kk\,\sigma A\supset\sigma A$. By Lemma~\ref{abv:lem:stable}, $A=\Qbar(z^{1/m})$ with $m=[A:\kk]$. But $A\subset\Qbar((z))$, which contains $z^{1/m}$ only for $m=1$. So $A=\kk$.
+\end{proof}
+
+The proposition applies to $\F$ and to $\sigma\F$, since $\sigma\F(z)=P(z^d,\sigma\F(z^d))$. So $\kk$ is algebraically closed in $L$ and in $L'$. In characteristic zero this has the following consequence.
+
+\begin{corollary}\label{abv:cor:disjoint}
+The natural maps $L\otimes_\kk\Omega\to\Omega(\F)$ and $L'\otimes_\kk\Omega\to\Omega(\sigma\F)$, into $\Puis$, are isomorphisms. In particular $\Omega$ is the algebraic closure of $\kk$ in $\Omega(\F)$, and $[\Omega(\sigma\F):\Omega(\F)]=t$.
+\end{corollary}
+
+\begin{proof}
+Let $E\subset\Omega$ be finite over $\kk$, generated by $\beta$ with minimal polynomial $\mu$ over $\kk$. The coefficients of a monic factor of $\mu$ over $L$ are polynomials in roots of $\mu$, so they are algebraic over $\kk$, and they lie in $\kk$ by Proposition~\ref{abv:prop:relalg}. So $\mu$ is irreducible over $L$, and $L\otimes_\kk E\cong L[X]/(\mu)$ is a field. It maps onto $L(\beta)=LE$. Taking the union over all $E$ gives the first isomorphism, and the second is the same. Finally $\Omega(\sigma\F)\cong(L\otimes_\kk\Omega)\otimes_LL'$ has dimension $[L':L]=t$ over $\Omega(\F)$.
+\end{proof}
+
+\subsection{Fibers}\label{abv:sec:fibers}
+
+The next proposition transports the fiber $V_{b^d}$ onto $V_b$ by $\Y\mapsto P(b,\Y)$. Irreducibility then descends from generic fibers to every input that is not preperiodic.
+
+\needspace{14\baselineskip}
+\begin{proposition}\label{abv:prop:fibers}
+Assume that $(z,\Y)\mapsto(z,P(z,\Y))$ is finite and that the rank is one.
+\begin{enumerate}
+\item[(a)] For every $b\in\Qbar$ the map $y\mapsto P(b,y)$ sends $V_{b^d}$ onto $V_b$, and it is finite.
+\item[(b)] For every $b\in\Qbar$ the fiber $V_b$ is nonempty. For $b\ne0$ every irreducible component of $V_b$ has dimension one.
+\item[(c)] If $\alpha\in\Qbar$ is neither $0$ nor a root of unity, then $V_\alpha$ is irreducible of dimension one. This holds in particular if $0<|\alpha|_w<1$ at some place $w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Put $R^{(d)}=\Qbar[z,\sigma\F]$. The map $\Qbar[z]\otimes_{\Qbar[z^d]}\sigma R\to R^{(d)}$, $z^i\otimes g\mapsto z^ig$, is an isomorphism. It is onto, and it is injective because $\Qbar[z]$ is free over $\Qbar[z^d]$ on $1,z,\dots,z^{d-1}$ and the elements of $\sigma R$ are series in $z^d$. So $\Spec R^{(d)}$ is the base change of $V\cong\Spec\sigma R$ by $z\mapsto z^d$, and its fiber over $b$ is $V_{b^d}$. The inclusion $R\subset R^{(d)}$ comes from $\F=P(z,\sigma\F)$, and it corresponds to $(z,y)\mapsto(z,P(z,y))$. By the finiteness hypothesis each coordinate of $\sigma\F$ is integral over $R$, so $R^{(d)}$ is a finite $R$-module. A finite injective ring map is surjective on spectra by lying over \cite[Tag~00GQ]{Stacks}. Finiteness and surjectivity are preserved by base change to the fiber over $b$ and by passing to reduced structures.
+
+(b) The point $(0,c)$ lies in $V$. The projection $V\to\A^1$ is dominant, so its image is constructible and dense, and it contains all but finitely many $b$. Suppose $V_b=\emptyset$ for some $b\ne0$. If $b_1^d=b$, then (a) maps $V_b=V_{b_1^d}$ onto $V_{b_1}$, so $V_{b_1}=\emptyset$. Iterating, $V_{b'}=\emptyset$ for all $b'$ with $b'^{d^j}=b$ for some $j$. These are infinitely many, a contradiction. For $b\ne0$ the element $z-b$ of the two-dimensional affine domain $R$ is neither zero nor a unit. By Krull's principal ideal theorem every minimal prime over $(z-b)$ has height one, so every component of $V_b$ has dimension one.
+
+(c) The generic fiber of $V\to\A^1$ is $\Spec\kk[\F]$. By Corollary~\ref{abv:cor:disjoint}, $\Omega\otimes_\kk\kk[\F]$ is a subring of the field $\Omega(\F)$. So the generic fiber is geometrically integral, and by \cite[Tag~0559]{Stacks} there is a finite set $\Sigma\subset\Qbar$ such that $V_b$ is irreducible for $b\notin\Sigma$. Let $\alpha$ be neither $0$ nor a root of unity. The numbers $\alpha^{d^j}$, $j\ge0$, are pairwise distinct, so $V_{\alpha^{d^j}}$ is irreducible for some $j$. By (a), $V_{\alpha^{d^{j-1}}}$ is the image of $V_{\alpha^{d^j}}$ under a morphism, so it is irreducible. Descending in $j$, $V_\alpha$ is irreducible, and it has dimension one by (b). If $0<|\alpha|_w<1$, then $\alpha\ne0$ and $\alpha$ is not a root of unity.
+\end{proof}
+
+\subsection{Units on the generic fiber}\label{abv:sec:units}
+
+From now on the rank is one. Then $\Omega(\F)$ is a function field of one variable over the algebraically closed field $\Omega$. Let $\Ocal_\Omega$ be the integral closure of $\Omega[\F]$ in $\Omega(\F)$ and $\Ocal'_\Omega$ the integral closure of $\Omega[\sigma\F]$ in $\Omega(\sigma\F)$. The ring $\Ocal_\Omega$ is the ring of functions on the normalization of the generic fiber after extending the constants to $\Omega$. The automorphism $\sigma$ of $\Puis$ maps $\Omega[\F]$ onto $\Omega[\sigma\F]$, hence $\Ocal_\Omega$ onto $\Ocal'_\Omega$. Since $\Omega[\F]\subset\Omega[\sigma\F]$ and $\Omega[\sigma\F]$ is integral over $\Omega[\F]$, the ring $\Ocal'_\Omega$ contains $\Ocal_\Omega$ and is its integral closure in $\Omega(\sigma\F)$.
+
+\begin{theorem}\label{abv:thm:units}
+Assume that $(z,\Y)\mapsto(z,P(z,\Y))$ is finite and that the rank is one. Then $\Ocal_\Omega^\times=\Omega^\times$.
+\end{theorem}
+
+The theorem concerns functions that are invertible on the whole normalized generic fiber. Its proof uses the finiteness at every nonzero input, through Proposition~\ref{abv:prop:fibers}(b).
+
+\begin{proof}
+\emph{Step 1: the lattice.} Let $C_\Omega$ be the smooth projective curve over $\Omega$ with function field $\Omega(\F)$. The ring $\Ocal_\Omega$ consists of the functions with no pole outside the finite set $B_\Omega$ of places at which some coordinate of $\F$ has a pole \cite[Chapter~3]{Stichtenoth09}. The divisor of a unit of $\Ocal_\Omega$ is supported on $B_\Omega$, and a function with zero divisor is constant. So $M=\Ocal_\Omega^\times/\Omega^\times$ embeds in $\Z^{B_\Omega}$, and it is free of finite rank $h$. Suppose $h\ge1$. Since $\sigma$ maps $\Ocal_\Omega^\times$ onto $\Ocal_\Omega'^\times$ and $\Omega^\times$ onto itself, $M'=\Ocal_\Omega'^\times/\Omega^\times$ equals $\sigma(M)$ and is free of rank $h$. The inclusion $\Ocal_\Omega\subset\Ocal'_\Omega$ induces an injection $\iota\colon M\to M'$. Let $u_1,\dots,u_h\in\Ocal_\Omega^\times$ represent a basis of $M$. Then the classes of $\sigma u_1,\dots,\sigma u_h$ form a basis of $M'$, and
+\begin{equation}\label{abv:eq:unitrel}
+u_i=a_i\prod_{j=1}^h\sigma(u_j)^{M_{ij}}\qquad(1\le i\le h),
+\end{equation}
+with $a_i\in\Omega^\times$ and an integer matrix $(M_{ij})$ of nonzero determinant, since $\iota$ is injective.
+
+\emph{Step 2: a field of definition.} The group $\Gal(\Omega/\kk)$ acts on $\Omega(\F)\cong\Omega\otimes_\kk L$ and on $\Omega(\sigma\F)\cong\Omega\otimes_\kk L'$ through the first factor (Corollary~\ref{abv:cor:disjoint}). It preserves $\Omega[\F]$, $\Omega[\sigma\F]$ and their integral closures, so it acts on $M$ and $M'$, and $\iota$ is equivariant. Each $u_i$ lies in $E_0(\F)$ for some finite extension $E_0$ of $\kk$, so the kernel $\mathcal N$ of the action on $M$ is open. Let $E$ be its fixed field, a finite Galois extension of $\kk$ in $\Omega$. For $\gamma\in\Gal(\Omega/\kk)$ put $\gamma'=\sigma^{-1}\gamma\sigma$. It fixes $\kk$, because $\gamma$ fixes $\sigma\kk\subset\kk$. The two maps $\gamma\circ\sigma$ and $\sigma\circ\gamma'$ from $\Omega(\F)$ to $\Omega(\sigma\F)$ agree on $\Omega$ and on the coordinates of $\F$, so they are equal. Hence $\gamma(\sigma x)=\sigma(\gamma'x)$ for $x\in M$. Now let $\gamma$ fix $\kk\,\sigma E$. Then $\gamma'$ fixes $E$, so $\gamma'\in\mathcal N$, and $\gamma$ acts trivially on $M'=\sigma(M)$. By equivariance and injectivity of $\iota$, $\gamma$ acts trivially on $M$. So $\Gal(\Omega/\kk\,\sigma E)\subset\Gal(\Omega/E)$, that is $E\subset\kk\,\sigma E$. As in the proof of Proposition~\ref{abv:prop:relalg}, $[\kk\,\sigma E:\kk]\le[E:\kk]$, so $E=\kk\,\sigma E\supset\sigma E$. By Lemma~\ref{abv:lem:stable}, $E=\Qbar(\tau)$ with $\tau=z^{1/m}$, and $\sigma\tau=\tau^d$.
+
+We may take $u_i\in E(\F)$. Indeed, fix a basis $(e_j)$ of $L$ over $\kk$ and write $u_i=\sum_jc_j\otimes e_j$ with $c_j\in\Omega$. Divide $u_i$ by a nonzero $c_{j_0}$. This does not change its class. For $\gamma\in\Gal(\Omega/E)$ we have $\gamma(u_i)=\kappa_\gamma u_i$ with $\kappa_\gamma\in\Omega^\times$, and comparing the coefficients of $e_{j_0}$ gives $\kappa_\gamma=1$. So $u_i$ is fixed by $\Gal(\Omega/E)$, and its coefficients lie in $E$. Then $\sigma u_j\in\sigma E(\sigma\F)\subset E(\sigma\F)$, and by \eqref{abv:eq:unitrel} the element $a_i\in\Omega$ is fixed by $\Gal(\Omega/E)$. So $a_i\in E^\times=\Qbar(\tau)^\times$. Since $\F\in\Qbar[[z]]\subset\Qbar[[\tau]]$, all of $u_i$, $\sigma u_j$, $a_i$ lie in $\Qbar((\tau))$, and $\sigma$ acts there by $\tau\mapsto\tau^d$.
+
+\emph{Step 3: divisors over the punctured $\tau$-line.} Let $\tilde\Ocal$ be the integral closure of $\Qbar[\tau^{\pm1},\F]$ in $\Qbar(\tau,\F)=E(\F)$. It is a normal noetherian domain of dimension two, finitely generated over $\Qbar$. Inverting the nonzero elements of $\Qbar[\tau]$ in $\tilde\Ocal$ gives the integral closure $\Ocal_E$ of $E[\F]$ in $E(\F)$. An element of $E(\F)$ that is integral over $\Omega[\F]$ is integral over $E_1[\F]$ for a finite extension $E_1$ of $E$, hence over $E[\F]$. So $u_i^{\pm1}\in\Ocal_E$. A height-one prime $D$ of $\tilde\Ocal$ is \emph{horizontal} if $D\cap\Qbar[\tau^{\pm1}]=0$. Otherwise $D$ contains $\tau-b$ for exactly one $b\in\Qbar^\times$, and $D$ is \emph{vertical over $b$}. The horizontal primes correspond to the height-one primes of $\Ocal_E$, so $\ord_Du_i=0$ for them. Only finitely many $D$ have $\ord_Du_i\ne0$. For every $b\in\Qbar^\times$ there is a vertical prime over $b$. Indeed $\Qbar[\tau^{\pm1},\F]\cong\Qbar[\tau^{\pm1}]\otimes_{\Qbar[z]}R$, by the same comparison of exponents modulo $m$ as in Proposition~\ref{abv:prop:fibers}(a). Its fiber over $\tau=b$ is $V_{b^m}$, which is nonempty by Proposition~\ref{abv:prop:fibers}(b). By lying over, $\tau-b$ is not a unit of $\tilde\Ocal$, and a minimal prime over it has height one.
+
+For $b\in\Qbar^\times$ let $H_b\subset\Q^h$ be the finite nonempty set of vectors
+\[
+\Bigl(\frac{\ord_Du_i}{\ord_D(\tau-b)}\Bigr)_{1\le i\le h},\qquad D\text{ vertical over }b .
+\]
+Then $H_b=\{0\}$ for all but finitely many $b$.
+
+\emph{Step 4: the shifted surface.} Let $\tilde\Ocal'$ be the integral closure of $\Qbar[\tau^{\pm1},\sigma\F]$ in $\Qbar(\tau,\sigma\F)$. Then $\sigma\tilde\Ocal$ is the integral closure of $\Qbar[\tau^{\pm d},\sigma\F]$ in $\Qbar(\tau^d,\sigma\F)$, and its elements are series in $\tau^d$. The ring map $\Qbar[\tau^{\pm d}]\to\Qbar[\tau^{\pm1}]$ is finite étale. So $T=\Qbar[\tau^{\pm1}]\otimes_{\Qbar[\tau^{\pm d}]}\sigma\tilde\Ocal$ is étale over $\sigma\tilde\Ocal$, hence normal \cite[Tag~033C]{Stacks}. Comparing exponents modulo $d$, $T$ maps isomorphically onto the subring $\sum_{i<d}\tau^i\sigma\tilde\Ocal$ of $\Qbar((\tau))$. This is a normal domain, integral over $\Qbar[\tau^{\pm1},\sigma\F]$, with fraction field $\Qbar(\tau,\sigma\F)$. Hence $T=\tilde\Ocal'$. Moreover $\tilde\Ocal\subset\tilde\Ocal'$, and $\tilde\Ocal'$ is integral over $\tilde\Ocal$, because $\sigma\F$ is integral over $\Qbar[z,\F]$.
+
+Both $\tilde\Ocal\subset\tilde\Ocal'$ and $\sigma\tilde\Ocal\subset\tilde\Ocal'$ are integral extensions of normal domains. By lying over, incomparability and going down \cite[Tags~00GQ, 00GT and~00H8]{Stacks}, contraction maps the height-one primes of $\tilde\Ocal'$ onto the height-one primes of each subring. The restriction of $\ord_{D'}$ to a subring field is a positive multiple of the valuation of the contracted prime. For the étale extension $\sigma\tilde\Ocal\subset\tilde\Ocal'$ this multiple is $1$.
+
+Let $D'$ be a height-one prime of $\tilde\Ocal'$ containing $\tau-b$, with $b\in\Qbar^\times$. Put $D=D'\cap\tilde\Ocal$, vertical over $b$, and $D''=D'\cap\sigma\tilde\Ocal$, which contains $\tau^d-b^d$. For $\zeta^d=1$, $\zeta\ne1$, the element $\tau-\zeta b=(\tau-b)+(1-\zeta)b$ is a unit at $D'$, so $\ord_{D'}(\tau^d-b^d)=\ord_{D'}(\tau-b)$. Taking $\ord_{D'}$ in \eqref{abv:eq:unitrel} and dividing by $\ord_{D'}(\tau-b)$ gives
+\[
+\Bigl(\frac{\ord_Du_i}{\ord_D(\tau-b)}\Bigr)_i=\bigl(\ord_ba_i\bigr)_i+(M_{ij})\Bigl(\frac{\ord_{D''}\sigma u_j}{\ord_{D''}(\tau^d-b^d)}\Bigr)_j .
+\]
+Here $\ord_b$ is the order at $\tau=b$ of a rational function of $\tau$. As $D'$ varies, $D$ runs over all vertical primes of $\tilde\Ocal$ over $b$. Also $D''$ runs over all primes of $\sigma\tilde\Ocal$ containing $\tau^d-b^d$. Indeed a prime of $\tilde\Ocal'$ over such a $D''$ contains $\tau-\zeta b$ for some $\zeta$, and the automorphism $\tau\mapsto\zeta^{-1}\tau$ of $\tilde\Ocal'$ over $\sigma\tilde\Ocal$ moves it to a prime containing $\tau-b$. Under $\sigma^{-1}$ these $D''$ correspond to the vertical primes of $\tilde\Ocal$ over $b^d$, with the same ratios. Hence, as sets,
+\begin{equation}\label{abv:eq:Hb}
+H_b=(\ord_ba_i)_i+(M_{ij})\,H_{b^d}\qquad(b\in\Qbar^\times).
+\end{equation}
+
+\emph{Step 5: the vertical part is a function of $\tau$.} Since $(M_{ij})$ is injective, \eqref{abv:eq:Hb} gives $|H_b|=|H_{b^d}|$. If $|H_b|\ge2$ for some $b$, then $|H_{b'}|\ge2$ for all $b'$ with $b'^{d^j}=b$, which are infinitely many. So $H_b=\{\eta_b\}$ is a single vector for every $b$, and $\eta_b=0$ for all but finitely many $b$. Choose an integer $N\ge1$ with $N\eta_b\in\Z^h$ for all $b$, and put
+\[
+r_i=\prod_{b\ne0}(\tau-b)^{N\eta_{b,i}}\in\Qbar(\tau)^\times,\qquad w_i=u_i^N/r_i .
+\]
+Then $\ord_Dw_i=0$ for every height-one prime $D$ of $\tilde\Ocal$: for vertical $D$ over $b$ because $H_b=\{\eta_b\}$, and for horizontal $D$ because $u_i$ and $r_i$ are units of $\Ocal_E$. So $w_i\in\tilde\Ocal^\times$, since $\tilde\Ocal$ is the intersection of its localizations at height-one primes \cite[Tag~031T]{Stacks}. By \eqref{abv:eq:unitrel},
+\[
+w_i=A_i\prod_j\sigma(w_j)^{M_{ij}},\qquad A_i=a_i^N\,r_i^{-1}\prod_j\sigma(r_j)^{M_{ij}}\in\Qbar(\tau)^\times .
+\]
+Here $A_i=w_i\prod_j\sigma(w_j)^{-M_{ij}}$ is a unit of $\tilde\Ocal'$. If $A_i$ had a zero or a pole at some $b\in\Qbar^\times$, then $\ord_{D'}A_i=\ord_{D'}(\tau-b)\ord_bA_i\ne0$ for a height-one prime $D'$ of $\tilde\Ocal'$ containing $\tau-b$. Such a prime exists, as above. So $A_i=\lambda_i\tau^{k_i}$ with $\lambda_i\in\Qbar^\times$ and $k_i\in\Z$.
+
+\emph{Step 6: the germ at $0$.} Write $w_i=\gamma_i\tau^{o_i}(1+\varepsilon_i)$ in $\Qbar((\tau))$, with $\gamma_i\ne0$ and $\varepsilon_i\in\tau\Qbar[[\tau]]$. The leading monomials in $w_i=\lambda_i\tau^{k_i}\prod_j w_j(\tau^d)^{M_{ij}}$ agree, so
+\[
+1+\varepsilon_i(\tau)=\prod_j\bigl(1+\varepsilon_j(\tau^d)\bigr)^{M_{ij}} .
+\]
+If some $\varepsilon_i\ne0$, let $\mu$ be the least order of a nonzero $\varepsilon_i$. The right side differs from $1$ only in orders at least $d\mu>\mu$, while the left side differs from $1$ in order $\mu$ for some $i$. So every $\varepsilon_i=0$, and $w_i\in\Qbar(\tau)$. Then $u_i^N=w_ir_i\in\Omega$, so $u_i$ is algebraic over $\Omega$. As $\Omega$ is algebraically closed, $u_i\in\Omega$, and its class in $M$ is trivial. This contradicts $h\ge1$. So $h=0$.
+\end{proof}
+
+\subsection{The structure theorem}\label{abv:sec:structurethm}
+
+\begin{theorem}\label{abv:thm:structure}
+Assume that $(z,\Y)\mapsto(z,P(z,\Y))$ is finite, that the rank is one and that \mbox{$t>1$}. There are a number field $K\supset K_0$, a rational function $U\in K(z,\Y)$ whose denominator does not vanish at $\Y=\F$, and polynomials $\Phi_1,\dots,\Phi_\ell,\Psi\in K(z)[Z]$, such that $u:=U(z,\F)\in K((z))$ is transcendental over $\kk$, $L=\kk(u)$, and
+\[
+\F(z)=\Phi\bigl(z,u(z)\bigr),\qquad u(z)=\Psi\bigl(z,u(z^d)\bigr),\qquad\deg_Z\Psi=t .
+\]
+\end{theorem}
+
+Geometrically, the normalization of the generic fiber of $V$ is the affine line over $\kk$, and the complement in its smooth completion is one rational point.
+
+\begin{proof}
+Let $C_\Omega$, $B_\Omega$ be as in Step~1 of the proof of Theorem~\ref{abv:thm:units}, $g$ the genus of $C_\Omega$ and $q=|B_\Omega|$. Some coordinate of $\F$ is not in $\Omega$, because the rank is one, so $q\ge1$. Let $C'_\Omega$ and $B'_\Omega$ be the same objects for $\Omega(\sigma\F)$ and $\Ocal'_\Omega$. The field isomorphism $\sigma\colon\Omega(\F)\to\Omega(\sigma\F)$ maps $\Omega$ onto $\Omega$ and $\Ocal_\Omega$ onto $\Ocal'_\Omega$. So $C'_\Omega$ has genus $g$ and $|B'_\Omega|=q$. The inclusion $\Omega(\F)\subset\Omega(\sigma\F)$ has degree $t$ by Corollary~\ref{abv:cor:disjoint}, and it defines a finite morphism $\pi\colon C'_\Omega\to C_\Omega$ of degree $t$. Since $\Ocal'_\Omega$ is the integral closure of $\Ocal_\Omega$, a place of $\Omega(\sigma\F)$ is nonnegative on $\Ocal'_\Omega$ if and only if its restriction is nonnegative on $\Ocal_\Omega$. So $\pi^{-1}(B_\Omega)=B'_\Omega$. In particular $\pi$ maps $B'_\Omega$ onto $B_\Omega$, and $|B'_\Omega|=|B_\Omega|=q$. So each point of $B_\Omega$ has exactly one preimage, with ramification index $t$, and the points of $B'_\Omega$ contribute $q(t-1)$ to the ramification. Riemann--Hurwitz \cite[Tag~0C1B]{Stacks} gives
+\[
+2g-2\ge t(2g-2)+q(t-1),\qquad\text{so}\qquad(t-1)(2g-2+q)\le0 .
+\]
+As $t>1$, we get $g=0$ and $q\le2$. If $q=2$, then $C_\Omega\cong\PP^1_\Omega$ and the spectrum of $\Ocal_\Omega$ is $\PP^1_\Omega$ minus two points, on which a coordinate with a zero at one point and a pole at the other is a nonconstant unit. This contradicts Theorem~\ref{abv:thm:units}. So $q=1$.
+
+Now descend to $\kk$. Let $C$ be the smooth projective curve over $\kk$ with function field $L$, and $B\subset C$ the set of points at which some coordinate of $\F$ has a pole. By Corollary~\ref{abv:cor:disjoint}, $C$ is geometrically integral and $C_\Omega=C\times_\kk\Omega$. The points of $C_\Omega$ over a closed point $p\in C$ correspond to the factors of $\kappa(p)\otimes_\kk\Omega\cong\Omega^{[\kappa(p):\kk]}$. So $1=q=\sum_{p\in B}[\kappa(p):\kk]$, and $B=\{p_\infty\}$ with $\kappa(p_\infty)=\kk$. By flat base change $H^1(C,\Ocal_C)\otimes_\kk\Omega=H^1(C_\Omega,\Ocal)=0$. The rational point $p_\infty$ gives an invertible module of degree one. So $C\cong\PP^1_\kk$ \cite[Tag~0C6U]{Stacks}, and we may choose the isomorphism to send $p_\infty$ to $\infty$. Let $u\in L$ be the corresponding coordinate. Then $L=\kk(u)$, and the integral closure of $\kk[\F]$ in $L$, which is the ring of functions with no pole outside $B$ \cite[Chapter~3]{Stichtenoth09}, is $\kk[u]$. Hence $F_i=\Phi_i(z,u)$ with $\Phi_i\in\kk[Z]$.
+
+Next, $L'=\kk\,\sigma L=\kk(\sigma u)$, and $\sigma u$ is transcendental over $\kk$. The element $u\in L'$ is integral over $\kk[\F]$, which is contained in $\kk[\sigma\F]\subset\kk[\sigma u]$, since $\sigma F_i=\Phi_i^\sigma(z^d,\sigma u)$, where $\Phi_i^\sigma$ has the coefficients of $\Phi_i$ with $z$ replaced by $z^d$. As the polynomial ring $\kk[\sigma u]$ is integrally closed, $u=\Psi(z,\sigma u)$ for some $\Psi\in\kk[Z]$. Then $\deg_Z\Psi=[\kk(\sigma u):\kk(u)]=[L':L]=t$.
+
+Finally, $u\in\kk(\F)$ can be written $u=U(z,\F)$ with $U=U_1/U_2$, $U_1,U_2\in\kk[\Y]$ and $U_2(z,\F)\ne0$. Let $K$ be the number field generated over $K_0$ by the coefficients of the numerators and denominators of the coefficients of $U_1,U_2,\Phi_i,\Psi$. Then $u\in K((z))$, and the identities hold in $K((z))$.
+\end{proof}
+
+Fix a coordinate $f=F_{i_0}$ with $\deg_Z\Phi_{i_0}>0$. It exists, since otherwise every $F_i$ would lie in $\kk$ and the rank would be zero. Then $f$ is transcendental over $\kk$, and $f$ and $f(z^d)$ are algebraically dependent over $\kk$, because $\trdeg_\kk L'=1$. The numbers $t$, $\rho=\log_dt$ and the coordinate $f$ are fixed from now on. For $G$ the structure is visible.
+
+\subsection{The function \texorpdfstring{$G$}{G}}\label{abv:sec:G}
+
+Let $d,t\ge2$ and let $G\in\Z[[z]]$ be the solution of $G(z)=z+G(z^d)^t$ with $G(0)=0$. Here $\ell=1$, $K_0=\Q$, $P(z,Y)=z+Y^t$ and $c=0$. The map $(z,Y)\mapsto(z,z+Y^t)$ is finite, since $Y$ is integral over $\Qbar[z,z+Y^t]$. The functions $z,G,\delta G,\delta^2G,\dots$ with $\delta=z\,d/dz$ are algebraically independent over $\C$ \cite[Theorem~1.3(i) and Section~7.7]{M1}. In particular $G$ is transcendental over $\C(z)$, so the rank is one, $R=\Qbar[z,G]$ is a polynomial ring, $V=\A^2$, $V_x=\A^1$ and $I(V_x)=0$ for every $x$. The series $G(z^d)$ is a root of $Y^t-(G-z)$ over $\kk(G)$. This polynomial is irreducible, by Eisenstein's criterion at the prime element $G-z$ of the polynomial ring $\kk[G]$ and Gauss's lemma. So the degree of the system is $t$, and $\rho=\log_dt$. In Theorem~\ref{abv:thm:structure} one may take $K=\Q$, $u=G$, $\Phi=Z$ and $\Psi=z+Z^t$.
+\section{Analysis at a place}\label{abv:sec:local}
+
+This section collects the analytic facts used in the proof of Theorem~\ref{abv:thm:sparse}. Each holds at every place, with constants that are bounded over all places and trivial outside a finite set. There are four of them: the convergence of $\F$ and of the parameter $u$ (Lemmas~\ref{abv:lem:conv} and~\ref{abv:lem:germs}), the growth of $f$ (Proposition~\ref{abv:prop:growth}), the Liouville inequality (Lemma~\ref{abv:lem:liouville}), and a nearby algebraic lift along the tower (Lemma~\ref{abv:lem:lift}). Throughout, the setting of Theorem~\ref{abv:thm:structure} is fixed, with $K$, $U$, $u$, $\Phi$, $\Psi$ and the coordinate $f=F_{i_0}$. Constants depend only on the system unless said otherwise.
+
+\subsection{Convergence}
+
+\begin{lemma}\label{abv:lem:conv}
+Let $v$ be a place of $K_0$. There are $C_F\ge1$ and $\varrho_1\ge1$ with $|[z^\nu]F_i|_v\le C_F\varrho_1^{\,\nu}$ for all $i$ and $\nu\ge0$. If $v$ is finite and the coefficients of $P$ and $c$ are $v$-integral, which holds for all but finitely many $v$, one may take $C_F=\varrho_1=1$. For every place $w$ the coordinates of $\F$ converge on the open unit disc of $\C_w$, and $\F(x)=P(x,\F(x^d))$ for $|x|_w<1$.
+\end{lemma}
+
+\begin{proof}
+Let $t_P$ be the total degree of $P$ in $\Y$, $n_P$ the largest number of monomials of a coordinate of $P$, $C_P\ge1$ a bound for the $|\cdot|_v$ of the coefficients of $P$, and $C_F=\max(1,\max_i|c_i|_v)$. Put $\kappa=C_PC_F^{t_P-1}$ if $v$ is finite and $\kappa=n_PC_PC_F^{t_P-1}2^{t_P}$ if $v$ is archimedean, and $\varrho_1=\kappa^2$. We show $|[z^\nu]F_i|_v\le C_F\varrho_1^{\,\nu}$ by induction on $\nu$. It holds for $\nu=0$. Let $\nu\ge1$. The coefficient $[z^\nu]F_i$ is a sum over the monomials $pz^e\Y^\beta$ of $P_i$, with $s=|\beta|\le t_P$, and over the tuples $(\mu_1,\dots,\mu_s)$ with $d(\mu_1+\dots+\mu_s)=\nu-e$, of $p$ times a product of the coefficients $[z^{\mu_j}]F_{i_j}$. There are at most $(\nu+1)^{t_P}\le2^{\nu t_P}$ tuples, and every $\mu_j\le\nu/d<\nu$. By induction each term has absolute value at most $C_PC_F^{t_P}\varrho_1^{\,\nu/d}$. At a finite place the ultrametric inequality gives $|[z^\nu]F_i|_v\le C_F\kappa\varrho_1^{\,\nu/d}$, and at an archimedean place the number of terms gives $|[z^\nu]F_i|_v\le C_F\kappa2^{(\nu-1)t_P}\varrho_1^{\,\nu/d}$. In both cases the bound is at most $C_F\varrho_1^{\,\nu}$, because $\varrho_1^{\,\nu(1-1/d)}\ge\kappa^{\nu}\ge\kappa2^{(\nu-1)t_P}$ at archimedean places and $\varrho_1^{\,\nu(1-1/d)}\ge\kappa$ at finite places. If $v$ is finite and $P$, $c$ are $v$-integral, then $C_P=C_F=\kappa=1$.
+
+Let $w$ be a place and $v=w|_{K_0}$. The coordinates of $\F$ converge on $|x|_w<\varrho_1^{-1}$. Suppose that they converge on $|x|_w<r$ for some $r<1$. If $w$ is archimedean, the function $P(x,\F(x^d))$ is holomorphic on $|x|<r^{1/d}$, and it agrees with $\F$ near $0$ by the formal identity. So the Taylor series of $\F$ converges on $|x|<r^{1/d}$. If $w$ is finite, the Gauss norm of $\F$ at every radius below $r$ is finite. It is multiplicative, and $|g(z^d)|_{v,\varrho^{1/d}}=|g|_{v,\varrho}$, so $|\F|_{v,\varrho^{1/d}}=|P(z,\F(z^d))|_{v,\varrho^{1/d}}\le C_P\max(1,|\F|_{v,\varrho})^{t_P}$ for $\varrho<r$. Iterating, $\F$ converges on the open unit disc. Evaluation at $x$ is a ring homomorphism on the series that converge there, and $g(z^d)$ has the value $g(x^d)$. So the formal identity \eqref{abv:eq:system} evaluates at $x$.
+\end{proof}
+
+\subsection{Germs with constants trivial at almost all places}
+
+Let $\Kg\subset K((z))$ be the set consisting of $0$ and of the series
+\[
+g=\gamma z^{o}(1+z\,k_g),\qquad\gamma\in K^\times,\ o=o(g)\in\Z,\ k_g\in K[[z]],
+\]
+such that (i) at every place $v$ of $K$ the series $k_g$ has a positive radius of convergence, that is $|[z^\nu]k_g|_v\le C_v\varrho_v^{-\nu}$ for some $C_v,\varrho_v>0$, and (ii) for all but finitely many $v$ we have $|\gamma|_v=1$ and $k_g\in\Ocal_v[[z]]$, where $\Ocal_v$ is the valuation ring of $v$.
+
+\begin{lemma}\label{abv:lem:germs}\leavevmode
+\begin{enumerate}
+\item[(a)] $\Kg$ is a subfield of $K((z))$. It contains $K(z)$ and $F_1,\dots,F_\ell$, and it is stable under $g\mapsto g(z^d)$. In particular it contains $u$, $u(z^d)$ and $g_1:=\partial_Z\Psi(z,u(z^d))$, and $u\ne0$, $g_1\ne0$.
+\item[(b)] Let $\Gl\subset\Kg\smallsetminus\{0\}$ be finite. For each place $v$ of $K$ there are $0<r_v\le1$ and $\kappa_v\ge1$, with $r_v=\kappa_v=1$ for all but finitely many $v$, such that the following holds for every place $w$ with $w|_K=v$, every $x\in\C_w$ with $0<|x|_w<r_v$ and every $g\in\Gl$. The series $k_g$ converges at $x$, $|x\,k_g(x)|_w<1$, and $g(x):=\gamma x^{o(g)}(1+x\,k_g(x))$ satisfies
+\[
+\kappa_v^{-1}|x|_w^{o(g)}\le|g(x)|_w\le\kappa_v|x|_w^{o(g)} .
+\]
+The series $g$, $1/g$ and $g(z^d)$ converge at $x$, the last with value $g(x^d)$. Every identity in $K((z))$ between polynomials in $z$, $z^{-1}$, the coordinates of $\F$, and the series $g$, $1/g$, $g(z^d)$ for $g\in\Gl$, holds after evaluation at $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) First, every nonzero $s\in K[[z]]$ that has a positive radius of convergence at every $v$ and is $v$-integral for all but finitely many $v$ lies in $\Kg$. Indeed, write $s=\gamma z^o(1+zk)$ with $\gamma$ its first nonzero coefficient. Then $zk$ is $s/(\gamma z^o)-1$, so $k$ converges at every $v$, and it is $v$-integral whenever $s$ is and $|\gamma|_v=1$. This gives $K[z]\smallsetminus\{0\}\subset\Kg$, and $F_i\in\Kg$ for $F_i\ne0$, by Lemma~\ref{abv:lem:conv}. Products of elements of $\Kg$ lie in $\Kg$. So do inverses: $(1+zk)^{-1}=1+zk'$ with $k'=-k\sum_{n\ge0}(-zk)^n$. This series has a positive radius of convergence at every $v$, because a convergent power series with nonzero constant term is a unit in the ring of convergent power series, and it is $v$-integral when $k$ is. So do sums: $g_1+g_2=z^{o}s$ with $o=\min(o(g_1),o(g_2))$ and $s\in K[[z]]$ convergent at every $v$ and $v$-integral for almost all $v$. So $g_1+g_2$ is $0$ or lies in $\Kg$ by the first remark. Stability under $z\mapsto z^d$ is clear. So $\Kg$ is a field containing $K(z,\F)$, hence $u=U(z,\F)$, $u(z^d)$ and $g_1$. The series $u$ is transcendental over $\kk$, so $u\ne0$. If $u(z^d)$ were algebraic over $\kk$ it would be algebraic over $\Qbar(z^d)$, and $u$ would be algebraic over $\kk$. So $u(z^d)$ is transcendental, and $g_1\ne0$ because $\partial_Z\Psi$ is a nonzero polynomial in $Z$ of degree $t-1$.
+
+(b) Let $v$ be finite with $|\gamma|_v=1$ and $k_g\in\Ocal_v[[z]]$ for all $g\in\Gl$. This excludes finitely many $v$. For $|x|_w<1$ the series $k_g$ converges at $x$ and $|x\,k_g(x)|_w\le|x|_w<1$, so $|1+x\,k_g(x)|_w=1$ and $|g(x)|_w=|x|_w^{o(g)}$. Take $r_v=\kappa_v=1$. For each remaining $v$ choose $C_v,\varrho_v$ valid for all $g\in\Gl$, and put $r_v=\min(1,\varrho_v/2,1/(4C_v))$. For $|x|_w<r_v$,
+\[
+\sum_{\nu\ge0}|[z^\nu]k_g|_v\,|x|_w^{\nu+1}\le|x|_w\sum_\nu C_v\bigl(|x|_w/\varrho_v\bigr)^\nu\le2C_v|x|_w\le\tfrac12 ,
+\]
+so $1/2\le|1+x\,k_g(x)|_w\le3/2$. Take $\kappa_v=2\max_{g\in\Gl}\max(|\gamma|_v,|\gamma|_v^{-1})$. In both cases the series $\sum_n(-x\,k_g(x))^n$ converges: at the remaining places because its terms are bounded by the powers of the majorant sum above, which is at most $1/2$, and at the other places because $|x\,k_g(x)|_w\le|x|_w<1$. So $1/g$ converges at $x$. The Laurent series with finitely many negative terms whose power series part converges on $|x|_w<r_v$ form a ring, evaluation at $x$ is a ring homomorphism on it, and it contains $\F$ by Lemma~\ref{abv:lem:conv}. Since $|x^d|_w<r_v$, the series $g(z^d)$ lies in this ring and has the value $g(x^d)$.
+\end{proof}
+
+\emph{The list $\Gl$ and the uniform constants.} Write the coefficients in $Z$ of $\Phi_1,\dots,\Phi_\ell$ and of $\Psi$ as quotients of polynomials in $K[z]$. Let $\Gl$ consist of $u$, $g_1$, and all the nonzero numerators and all the denominators of these coefficients. Let $r_v,\kappa_v$ be as in Lemma~\ref{abv:lem:germs}(b), and put
+\[
+L_0:=\max\Bigl(4,\ 1+\max_v\log\frac1{r_v}\Bigr),\qquad c_0:=1+\max_{g\in\Gl}|o(g)|+\max_v\log\kappa_v .
+\]
+These depend only on the system. Let $w$ be a place and $x\in\C_w$ with $\lambda:=L_w(x)\ge L_0$. Then $|x^{d^i}|_w<r_v$ for all $i\ge0$, and since $\lambda\ge1$,
+\begin{equation}\label{abv:eq:germbound}
+e^{-c_0\lambda}\le|g(x)|_w\le e^{c_0\lambda}\qquad(g\in\Gl).
+\end{equation}
+In particular all coefficients of $\Phi(x,Z)$ and $\Psi(x,Z)$ are defined, each is zero or has absolute value at most $e^{2c_0\lambda}$, the leading coefficients of $\Psi(x,Z)$ and $\Phi_{i_0}(x,Z)$ are nonzero, $u$ converges at $x$ and at $x^d$, and by Lemma~\ref{abv:lem:germs}(b)
+\begin{equation}\label{abv:eq:evaluated}
+\F(x)=\Phi\bigl(x,u(x)\bigr),\qquad u(x)=\Psi\bigl(x,u(x^d)\bigr),\qquad g_1(x)=\partial_Z\Psi\bigl(x,u(x^d)\bigr)\ne0 .
+\end{equation}
+
+\begin{lemma}\label{abv:lem:dense}
+Let $x\in\Qbar$ with $L_w(x)\ge L_0$ at some place $w$. Then $Z\mapsto\Phi(x,Z)$ is a nonconstant polynomial map from $\A^1$ into $V_x$, and its image is dense in $V_x$.
+\end{lemma}
+
+\begin{proof}
+For $g\in I(V)$ the element $g(z,\Phi(z,Z))\in K(z)[Z]$ vanishes at $Z=u$, and $u$ is transcendental over $\kk$, so it is zero. Its coefficients are defined at $x$ by \eqref{abv:eq:germbound}. So $\Phi(x,\zeta)\in V_x$ for every $\zeta\in\Qbar$. The coordinate $\Phi_{i_0}(x,Z)$ has positive degree. By Proposition~\ref{abv:prop:fibers}(c), $V_x$ is an irreducible curve. The image is irreducible and infinite, so its closure is all of $V_x$.
+\end{proof}
+
+\subsection{Growth}
+
+\begin{proposition}\label{abv:prop:growth}
+For each place $v$ of $K$ there is $c_v\ge0$ with
+\begin{equation}\label{abv:eq:growth}
+\log^+|f|_{v,e^{-s}}\le c_v\,s^{-\rho}\qquad(0<s\le1),
+\end{equation}
+and $c_v=0$ for every finite $v$ at which the coefficients of $f$ are $v$-integral. Consequently, for $v$ a place of $K$, $b\ge1$, $i\ge0$, $0\le l\le b$ and $0<s\le1$,
+\begin{equation}\label{abv:eq:taylor}
+\log\bigl|[z^\nu](z^if^l)\bigr|_v\le\nu s+c_v\,b\,s^{-\rho}\qquad(\nu\ge0).
+\end{equation}
+For integers $m\ge b\ge1$ put $s_0=(b/m)^{1/(1+\rho)}\le1$ and $H_0=b^{1-\theta}m^\theta$, with $\theta=\rho/(1+\rho)$. Then $ms_0=bs_0^{-\rho}=H_0$, and for $\nu<m$
+\begin{equation}\label{abv:eq:taylorH}
+\log\bigl|[z^\nu](z^if^l)\bigr|_v\le c'_vH_0,\qquad c'_v:=\begin{cases}0,&v\text{ finite, coefficients of }f\ v\text{-integral},\\1+c_v,&\text{otherwise.}\end{cases}
+\end{equation}
+\end{proposition}
+
+The numbers $c'_v$ vanish outside a finite set of places, by Lemma~\ref{abv:lem:conv}. We put $c_{\max}=\max_vc_v$. The proof runs the recursion for the parameter $u$, which has the exact degree $t$, rather than the recursion for $\F$, whose degree $\deg_\Y P$ may be larger.
+
+\begin{proof}
+If $v$ is finite and $f$ is $v$-integral, then $|f|_{v,r}\le1$ for $r<1$, and $c_v=0$ works. Let $v$ be another place. Write
+\[
+f=\sum_{j=0}^{e_f}\varphi_j(z)\,u^j,\qquad u=\sum_{j=0}^{t}\psi_j(z)\,\sigma(u)^j,\qquad\varphi_j,\psi_j\in K(z),\ \varphi_{e_f}\psi_t\ne0,
+\]
+with $e_f=\deg_Z\Phi_{i_0}\ge1$, and $u=U_1(z,\F)/U_2(z,\F)$ with $U_1,U_2\in K[z,\Y]$. By Lemma~\ref{abv:lem:conv} both $U_1(z,\F)$ and $U_2(z,\F)\ne0$ converge on the open unit disc at $v$.
+
+\emph{The norm of $u$.} If $v$ is finite, the Gauss norm $|\cdot|_{v,r}$, $0<r<1$, is multiplicative on the ring of series over the completion $K_v$ that converge on the open unit disc. So it extends to the fraction field of this ring by $|U_1(z,\F)/U_2(z,\F)|_{v,r}:=|U_1(z,\F)|_{v,r}/|U_2(z,\F)|_{v,r}$, and the extension is multiplicative. The recursion $u=\Psi(z,\sigma u)$ holds in this field, and $|\sigma g|_{v,r^{1/d}}=|g|_{v,r}$ there. The Gauss norm of a convergent series is a continuous positive function of $r$, so $|u|_{v,r}$ is bounded on compact subintervals of $(0,1)$. Put $s_2=1/d$. If $v$ is archimedean, $u$ is meromorphic on the unit disc in the embedding of $v$. At a point $z_0$ where all $\varphi_j$ are holomorphic and $\varphi_{e_f}(z_0)\ne0$, a pole of $u$ of order $k$ would give $f$ a pole of order $ke_f$. Since $f$ is holomorphic, the poles of $u$ lie in the finite set of zeros of $\varphi_{e_f}$ and poles of the $\varphi_j$. Choose $s_2\in(0,1/d]$ so that every zero or pole of a nonzero $\varphi_j$ or $\psi_j$ in the open disc has modulus less than $e^{-2s_2}$. Then $u$ is holomorphic on $e^{-s_2}\le|z|<1$, and it is bounded on $e^{-s_2}\le|z|\le e^{-s_2/d}$. In both cases put $x(s)=\log^+|u|_{v,e^{-s}}$ for $0<s\le s_2$, and $X_2=\max\{x(s):s_2/d\le s\le s_2\}$.
+
+\emph{The coefficients.} There is $C\ge1$ with $\log|\varphi|_{v,e^{-s}}\le C(1+|\log s|)$ for $0<s\le s_2$ and every nonzero $\varphi$ among the $\varphi_j$, $\psi_j$. At a finite place, a nonzero polynomial has Gauss norm bounded above and below by positive constants for $e^{-1}\le r<1$, and $|a/b|_{v,r}=|a|_{v,r}/|b|_{v,r}$. At an archimedean place write $\varphi=a/b$ with polynomials $a,b$. Then $|a|$ is bounded on the disc, and $|b(z)|\ge|\lc b|\prod_\beta|z-\beta|$ over the roots $\beta$ of $b$. On $|z|=e^{-s}$ a root with $|\beta|>1$ gives $|z-\beta|\ge|\beta|-1$, a root with $|\beta|<1$ gives $|z-\beta|\ge e^{-s_2}-e^{-2s_2}$, and a root with $|\beta|=1$ gives $|z-\beta|\ge1-e^{-s}\ge s/2$.
+
+\emph{The recursion.} Let $0<s\le s_2/d$. Then $s$ and $ds$ lie in $(0,s_2]$. On $|z|=e^{-s}$ we have $u(z)=\sum_j\psi_j(z)u(z^d)^j$ with $|z^d|=e^{-ds}$, respectively $|\sigma u|_{v,e^{-s}}=|u|_{v,e^{-ds}}$ at a finite place. So
+\[
+x(s)\le t\,x(ds)+\log(t+1)+C(1+|\log s|)\le t\,x(ds)+C_2(1+|\log s|).
+\]
+Given $s\le s_2/d$, let $n\ge1$ be least with $d^ns>s_2/d$, so that $d^ns\in(s_2/d,s_2]$ and $d^is\le s_2/d$ for $i<n$. Iterating,
+\[
+x(s)\le t^nX_2+C_2\sum_{i<n}t^i\bigl(1+|\log(d^is)|\bigr).
+\]
+Since $d^is\ge d^{i-n}s_2/d$, we have $|\log(d^is)|\le|\log(s_2/d)|+(n-i)\log d$. So the sum is at most $t^n\sum_{k\ge1}t^{-k}\bigl(1+|\log(s_2/d)|+k\log d\bigr)\le C_3t^n$. As $t^n=(d^n)^\rho\le(s_2/s)^\rho$, we get $x(s)\le C_4s^{-\rho}$ for $0<s\le s_2/d$.
+
+\emph{The coordinate $f$.} For $0<s\le s_2/d$, the expansion of $f$ in $u$ gives $\log^+|f|_{v,e^{-s}}\le e_fx(s)+\log(e_f+1)+C(1+|\log s|)\le C_5s^{-\rho}$. The function $r\mapsto|f|_{v,r}$ is nondecreasing, by the maximum principle at an archimedean place. So for $s_2/d\le s\le1$ we have $\log^+|f|_{v,e^{-s}}\le C_5(s_2/d)^{-\rho}\le C_5(s_2/d)^{-\rho}s^{-\rho}$. This proves \eqref{abv:eq:growth}.
+
+For \eqref{abv:eq:taylor}, Cauchy's inequality on $|z|=e^{-s}$ at an archimedean place, or the definition of the Gauss norm at a finite place, gives $|[z^\nu]g|_v\le e^{\nu s}|g|_{v,e^{-s}}$. For $g=z^if^l$ we have $|g|_{v,e^{-s}}\le|f|_{v,e^{-s}}^l$, and $l\le b$. The identities $ms_0=bs_0^{-\rho}=H_0$ follow from $1/(1+\rho)=1-\theta$. Then \eqref{abv:eq:taylorH} follows from \eqref{abv:eq:taylor} with $s=s_0$, and at a finite place where $f$ is $v$-integral the coefficients of $z^if^l$ are $v$-integral.
+\end{proof}
+
+\subsection{Two facts about heights}
+
+\begin{lemma}\label{abv:lem:liouville}
+Let $w$ be a place.
+\begin{enumerate}
+\item[(a)] A nonzero algebraic number $\xi$ of degree at most $\Delta$ satisfies $\log|\xi|_w\ge-\Delta h(\xi)$.
+\item[(b)] A root $\zeta$ of a nonzero polynomial $W$ in one variable with algebraic coefficients satisfies $h(\zeta)\le h([W])+\log2$.
+\item[(c)] For $\varphi\in K(z)$ there is $c_\varphi\ge1$ with $h(\varphi(x))\le c_\varphi(1+h(x))$ for every $x\in\Qbar$ at which $\varphi$ is defined.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $v$ be the place of $\Fsf=\Q(\xi)$ below $w$. Its weight $n_v/[\Fsf:\Q]$ is at least $1/\Delta$. The product formula gives $n_v\log|\xi|_v=-\sum_{v'\ne v}n_{v'}\log|\xi|_{v'}\ge-[\Fsf:\Q]h(\xi)$.
+
+(b) Write $W=\sum_{j\le n}a_jZ^j$ with $a_n\ne0$, in a number field $\Fsf$ containing $\zeta$. At a finite place, $|\zeta|_v\le\max_j|a_j/a_n|_v$, since otherwise $|a_n\zeta^n|_v>|a_j\zeta^j|_v$ for all $j<n$. At an archimedean place, $|\zeta|_v\le1+\max_{j<n}|a_j/a_n|_v\le2\max_j|a_j/a_n|_v$. The right sides are at least $1$. Summing $\log^+$ over the places with weights $n_v/[\Fsf:\Q]$, and using the product formula for $a_n$, gives the claim.
+
+(c) Write $\varphi=a/b$ with coprime $a,b\in K[z]$. Then $h(\varphi(x))\le h(a(x))+h(b(x))$. At each place $|a(x)|_v\le\epsilon_v\max_j|a_j|_v\max(1,|x|_v)^{\deg a}$, with $\epsilon_v=\deg a+1$ at archimedean places and $\epsilon_v=1$ otherwise. Summing gives $h(a(x))\le\deg a\cdot h(x)+\haff(a)+\log(\deg a+1)$, and likewise for $b$.
+\end{proof}
+
+\subsection{A nearby root}
+
+\begin{lemma}\label{abv:lem:contraction}
+Let $\mathbb E$ be a field complete for an absolute value $|\cdot|$, archimedean or not. Let $t'\ge1$, $\Lambda\ge1$, and $Q(Y)=\sum_{i=1}^{t'}q_iY^i\in\mathbb E[Y]$ with $|q_1|\ge\Lambda^{-1}$ and $|q_i|\le\Lambda$ for $i\ge2$. Let $\varepsilon\in\mathbb E$ with $|\varepsilon|\le\Lambda^{-3}/(4t'^2)$. Then there is $Y\in\mathbb E$ with $Q(Y)=\varepsilon$ and $|Y|\le2\Lambda|\varepsilon|$.
+\end{lemma}
+
+\begin{proof}
+Put $r=2|\varepsilon|/|q_1|$, so $r\le2\Lambda|\varepsilon|\le\Lambda^{-2}/(2t'^2)\le1/2$, and $\Xi(Y)=q_1^{-1}\bigl(\varepsilon-\sum_{i\ge2}q_iY^i\bigr)$. For $|Y|\le r$,
+\[
+\Bigl|\sum_{i\ge2}q_iY^i\Bigr|\le t'\Lambda r^2\le2t'\Lambda^2r\,|\varepsilon|\le|\varepsilon| ,
+\]
+so $|\Xi(Y)|\le2|\varepsilon|/|q_1|=r$. For $|Y|,|Y'|\le r$ and $i\ge2$ we have $|Y^i-Y'^i|\le ir^{i-1}|Y-Y'|\le t'r|Y-Y'|$, so $|\Xi(Y)-\Xi(Y')|\le\Lambda\cdot t'\Lambda\cdot t'r|Y-Y'|\le\frac12|Y-Y'|$. Thus $\Xi$ is a contraction of the closed ball of radius $r$, which is complete. Its fixed point $Y$ satisfies $Q(Y)=\varepsilon$, by the Banach fixed point theorem.
+\end{proof}
+
+\subsection{Heights along a lift}
+
+\begin{lemma}\label{abv:lem:liftheight}
+There is $c_h\ge1$ with the following property. Let $x\in\Qbar$ be a point at which all coefficients of $\Psi(x,Z)$ and $\Phi_{i_0}(x,Z)$ are defined and the leading coefficient of $\Psi(x,Z)$ is nonzero. If $\zeta,\zeta'\in\Qbar$ and $\Psi(x,\zeta')=\zeta$, then
+\[
+t\,h(\zeta')\le h(\zeta)+c_h\bigl(1+h(x)\bigr),\qquad h\bigl(\Phi_{i_0}(x,\zeta)\bigr)\le c_h\bigl(1+h(\zeta)+h(x)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Psi(x,Z)=\sum_{j\le t}p_jZ^j$ with $p_j=\psi_j(x)$ and $p_t\ne0$. Work in a number field containing $x,\zeta,\zeta'$, and let $v$ be a place of it. Put $B_v=\max(1,\max_{j<t}|p_j/p_t|_v)$, and $\epsilon_v=2t$ at archimedean places, $\epsilon_v=1$ at finite places. If $|\zeta'|_v>\epsilon_vB_v$, then $|\sum_{j<t}(p_j/p_t)\zeta'^j|_v$ is at most $\frac12|\zeta'|_v^t$ at an archimedean place and less than $|\zeta'|_v^t$ at a finite place. So $|\zeta'|_v^t\le2|\zeta/p_t|_v$, respectively $=|\zeta/p_t|_v$. Otherwise $t\log^+|\zeta'|_v\le t\log(\epsilon_vB_v)$. In all cases
+\[
+t\log^+|\zeta'|_v\le\log^+|\zeta|_v+\log^+|1/p_t|_v+t\log^+B_v+t\log\epsilon_v+\log2\cdot[v\text{ archimedean}] .
+\]
+Summing over the places, $t\,h(\zeta')\le h(\zeta)+h(p_t)+t\sum_{j<t}\bigl(h(p_j)+h(p_t)\bigr)+t\log(2t)+\log2$. By Lemma~\ref{abv:lem:liouville}(c) each $h(p_j)$ is $O(1+h(x))$. The second bound follows in the same way from $h(\sum_ja_j\zeta^j)\le\sum_j(h(a_j)+jh(\zeta))+\log(e_f+1)$ for the coefficients $a_j=\varphi_j(x)$ of $\Phi_{i_0}(x,Z)$.
+\end{proof}
+
+\subsection{A nearby lift at a place}
+
+\begin{lemma}\label{abv:lem:lift}
+There is $c_L\ge1$, depending only on the system, with the following property. Let $w$ be a place, $x\in\Qbar$ with $L_w(x)\ge L_0$, $n\ge0$, and $\zeta\in\Qbar$ with $|\zeta-u(x)|_w\le\exp(-c_Ld^nL_w(x))$. Then there are $\zeta_0=\zeta,\zeta_1,\dots,\zeta_n\in\Qbar$ with $\Psi(x^{d^i},\zeta_{i+1})=\zeta_i$, such that $\omega:=\Phi_{i_0}(x^{d^n},\zeta_n)$ satisfies
+\[
+|\omega-f(x^{d^n})|_w\le\exp\bigl(c_Ld^nL_w(x)\bigr)\,|\zeta-u(x)|_w,
+\]
+\[
+t\,h(\zeta_{i+1})\le h(\zeta_i)+c_L\bigl(1+h(x^{d^i})\bigr),\qquad h(\omega)\le c_L\bigl(1+h(\zeta_n)+h(x^{d^n})\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=L_w(x)$, $x_i=x^{d^i}$ and $\lambda_i=d^i\lambda\ge L_0$. All absolute values are $|\cdot|_w$. For $i\ge0$ expand
+\[
+\Psi\bigl(x_i,u(x_{i+1})+Y\bigr)-u(x_i)=\sum_{e=1}^{t}q_e^{(i)}Y^e,\qquad q_e^{(i)}=\sum_{j\ge e}\binom je\psi_j(x_i)\,u(x_{i+1})^{j-e}.
+\]
+The constant term vanishes and $q_1^{(i)}=g_1(x_i)$, by \eqref{abv:eq:evaluated} at $x_i$. By \eqref{abv:eq:germbound} at $x_i$ and at $x_{i+1}$, $|q_1^{(i)}|\ge e^{-c_0\lambda_i}$, $|\psi_j(x_i)|\le e^{2c_0\lambda_i}$ and $|u(x_{i+1})|\le e^{c_0d\lambda_i}$. Using $\lambda_i\ge1$,
+\[
+|q_e^{(i)}|\le(t+1)2^te^{2c_0\lambda_i}e^{tc_0d\lambda_i}\le e^{c_{\Lambda}\lambda_i},\qquad c_{\Lambda}:=(2+td)c_0+\log\bigl((t+1)2^t\bigr).
+\]
+Put $\Lambda_i=e^{c_{\Lambda}\lambda_i}$ and $\varepsilon_0=|\zeta-u(x)|$.
+
+Suppose that $\zeta_i\in\Qbar$ is given with $|\zeta_i-u(x_i)|\le\varepsilon_i\le\Lambda_i^{-3}/(4t^2)$. Lemma~\ref{abv:lem:contraction} in $\C_w$, with $\varepsilon=\zeta_i-u(x_i)$, gives $Y$ with $|Y|\le2\Lambda_i\varepsilon_i$ and $\Psi(x_i,u(x_{i+1})+Y)=\zeta_i$. Put $\zeta_{i+1}=u(x_{i+1})+Y$. It is a root of the polynomial $\Psi(x_i,Z)-\zeta_i$ of degree $t$ with algebraic coefficients, so $\zeta_{i+1}\in\Qbar$, and $|\zeta_{i+1}-u(x_{i+1})|\le\varepsilon_{i+1}:=2\Lambda_i\varepsilon_i$. Since $\log2\le\lambda_e$ and $\sum_{e<i}d^e\le d^i$,
+\[
+\varepsilon_i\le\varepsilon_0\prod_{e<i}2e^{c_{\Lambda}\lambda_e}\le\varepsilon_0\exp\bigl((c_{\Lambda}+1)d^i\lambda\bigr).
+\]
+Since $4t^2\le e^{2t}\le e^{2t\lambda_i}$, the condition $\varepsilon_i\le\Lambda_i^{-3}/(4t^2)$ holds for all $i<n$ as soon as $\varepsilon_0\le\exp(-(4c_{\Lambda}+1+2t)d^n\lambda)$. So the chain exists through level $n$.
+
+Write $\Phi_{i_0}(x_n,Z)=\sum_ja_jZ^j$. By \eqref{abv:eq:evaluated}, $f(x_n)=\Phi_{i_0}(x_n,u(x_n))$. By \eqref{abv:eq:germbound}, $|a_j|\le e^{2c_0\lambda_n}$ and $|u(x_n)|\le e^{c_0\lambda_n}$, and $|\zeta_n|\le|u(x_n)|+1\le2e^{c_0\lambda_n}$ since $\varepsilon_n\le1$. So
+\[
+|\omega-f(x_n)|\le\sum_j|a_j|\,j\,(2e^{c_0\lambda_n})^{j-1}\varepsilon_n\le e^{c_{\omega}\lambda_n}\varepsilon_n\le\exp\bigl((c_{\Lambda}+c_{\omega}+1)d^n\lambda\bigr)\varepsilon_0,
+\]
+with $c_{\omega}:=(2+e_f)c_0+\log(e_f^22^{e_f})$. The height bounds are Lemma~\ref{abv:lem:liftheight}, which applies at every $x_i$ by the remarks after \eqref{abv:eq:germbound}. Take $c_L=\max(4c_{\Lambda}+1+2t,\ c_{\Lambda}+c_{\omega}+1,\ c_h)$.
+\end{proof}
+
+The constants $L_0$, $c_0$ and $c_L$ do not depend on $w$.
+\section{An order estimate and a spanning lemma}\label{abv:sec:order}
+
+The determinant of Section~\ref{abv:sec:sparsity} needs Taylor rows that can be completed to a basis by polynomials of small degree. This section supplies them. The first lemma bounds the order at $0$ of $E(z,f)$ for a polynomial $E$ of degree at most $p$ in $z$ and $b$ in $W$ by a constant times $pb$. It holds for any power series related to its shift by an algebraic equation, with no condition relating $d$ to the degrees of the equation. The second lemma multiplies polynomials of small degree to reach every order below $m$. Section~\ref{abv:sec:earlier} compares Lemma~\ref{abv:lem:order} with the known zero estimates.
+
+\begin{lemma}\label{abv:lem:order}
+Let $f\in\Qbar[[z]]$ be transcendental over $\kk$, and suppose that $R_0(z,f(z),f(z^d))=0$ for some nonzero $R_0\in\Qbar[z,U_0,U_1]$. There is $C\ge1$ such that every nonzero $E\in\Qbar[z,W]$ of degree at most $p$ in $z$ and at most $b$ in $W$, with $1\le b\le p$, satisfies
+\[
+\ord_0E(z,f)\le C\,p\,b .
+\]
+\end{lemma}
+
+\begin{proof}
+The series $f(z^d)$ is transcendental over $\kk$. Otherwise it would be algebraic over $\Qbar(z^d)$, and $f$ would be algebraic over $\kk$. The relation $R_0$ shows that $\kk(f,\sigma f)$ has transcendence degree one over $\kk$, so $f$ is algebraic over $\kk(\sigma f)$. Let $R\in\Qbar[z,U_1][U_0]$ be its minimal polynomial over $\kk(\sigma f)$, with the denominators cleared. In characteristic zero $R$ is separable, so $R_{U_0}(z,f,\sigma f)\ne0$, where $R_{U_0}=\partial R/\partial U_0$. Put $s=\ord R_{U_0}(z,f,\sigma f)\ge0$, and let $r_0,r_1,r_z$ be the degrees of $R$ in $U_0$, $U_1$ and $z$.
+
+Let $E$ be as in the statement, and let $b'\le b$ be its degree in $W$. If $b'=0$, then $\ord E(z,f)\le p$. Let $b'\ge1$. Over the Puiseux field $\Puis$ write $E=e(z)\prod_{i=1}^{b'}(W-\beta_i)$ with $e\in\Qbar[z]\smallsetminus\{0\}$ and $\beta_i\in\Puis$. Then
+\[
+\ord E(z,f)=\ord e+\sum_i\ord(f-\beta_i),\qquad\ord e\le p,
+\]
+and each $\ell_i:=\ord(f-\beta_i)$ is finite, since $\beta_i$ is algebraic over $\kk$ and $f$ is not. Call $\beta_i$ \emph{close} if $\ell_i>s$. The roots that are not close contribute at most $sb'$.
+
+\emph{A close root moves its error by the factor $d$.} Let $\beta=\beta_i$ be close and $\ell=\ell_i$. Expand $R(z,\beta,\sigma\beta)$ at $(f,\sigma f)$. The constant term $R(z,f,\sigma f)$ vanishes. The term $R_{U_0}(z,f,\sigma f)(\beta-f)$ has order $s+\ell$. The term $R_{U_1}(z,f,\sigma f)\,\sigma(\beta-f)$ has order at least $d\ell\ge2\ell$, and the terms of higher degree have order at least $2\ell$. All the coefficients are power series. Since $2\ell>s+\ell$,
+\begin{equation}\label{abv:eq:closeorder}
+\ord R(z,\beta,\sigma\beta)=s+\ell .
+\end{equation}
+
+\emph{Elimination.} The roots of $E(z^d,U_1)$ in $U_1$ are the $\sigma\beta_j$, and its leading coefficient is $e(z^d)$. So
+\[
+R_1(z,U_0,Z):=\Res_{U_1}\bigl(E(z^d,U_1),\,Z-R(z,U_0,U_1)\bigr)=\pm e(z^d)^{r_1}\prod_{j=1}^{b'}\bigl(Z-R(z,U_0,\sigma\beta_j)\bigr),
+\]
+with the resultant taken in formal degree $r_1$ for the second polynomial. It lies in $\Qbar[z,U_0,Z]$. From its Sylvester matrix, $\deg_zR_1\le r_1dp+b'r_z$ and $\deg_{U_0}R_1\le b'r_0$. In the same way
+\[
+\Theta(z,Z):=\Res_{U_0}\bigl(E(z,U_0),R_1(z,U_0,Z)\bigr)=c(z)\prod_{i,j=1}^{b'}\bigl(Z-\gamma_{ij}\bigr),\qquad\gamma_{ij}=R(z,\beta_i,\sigma\beta_j),
+\]
+with $c(z)=\pm e(z)^{N_0}e(z^d)^{r_1b'}\ne0$, where $N_0\le b'r_0$ is the formal degree of $R_1$ in $U_0$. So $\Theta\in\Qbar[z,Z]$ is nonzero, and
+\[
+\deg_z\Theta\le N_0p+b'(r_1dp+b'r_z)\le(r_0+r_1d+r_z)\,p\,b ,
+\]
+using $b'\le b\le p$.
+
+\emph{Valuations.} Write $\Theta=\sum_k\theta_k(z)Z^k$. Let $\kappa$ be the number of pairs $(i,j)$ with $\gamma_{ij}=0$. Then $\theta_\kappa=\pm c\prod_{\gamma_{ij}\ne0}\gamma_{ij}$ is a nonzero polynomial, so $\ord\theta_\kappa\le\deg_z\Theta$. The Gauss valuation $\min_k\ord\theta_k$ of $\Theta$ is multiplicative, so it equals $\ord c+\sum_{\gamma_{ij}\ne0}\min(0,\ord\gamma_{ij})$. It is nonnegative, because the $\theta_k$ are polynomials. Subtracting,
+\[
+\sum_{\gamma_{ij}\ne0}\max(0,\ord\gamma_{ij})=\ord\theta_\kappa-\min_k\ord\theta_k\le\deg_z\Theta .
+\]
+For a close root $\beta_i$ the diagonal term $\gamma_{ii}$ is nonzero, of order $s+\ell_i>0$, by \eqref{abv:eq:closeorder}. Distinct indices $i$ give distinct pairs $(i,i)$, even when roots repeat. So $\sum_{\text{close}}\ell_i\le\deg_z\Theta$, and
+\[
+\ord E(z,f)\le p+(r_0+r_1d+r_z)\,p\,b+s\,b\le C\,p\,b
+\]
+with $C=1+r_0+r_1d+r_z+s$.
+\end{proof}
+
+For the coordinate $f=F_{i_0}$ of Theorem~\ref{abv:thm:structure} the hypothesis holds, since $f$ is transcendental and $\trdeg_\kk\kk(f,\sigma f)=1$. Let $C$ be the constant of Lemma~\ref{abv:lem:order} for this $f$.
+
+\begin{lemma}\label{abv:lem:span}
+There are $C_0,C_1\ge1$ with the following property. Let $K_0\ge1$ and $M\ge C_0K_0$ be integers and $m=K_0M$. Then the map $E\mapsto E(z,f)\bmod z^m$, on the polynomials $E\in K[z,W]$ with $\deg_zE\le M/2$ and $\deg_WE\le C_1K_0$, is onto $K[[z]]/(z^m)$.
+\end{lemma}
+
+In this lemma and in Section~\ref{abv:sec:sparsity} the integer $K_0$ is a size parameter. The field $K_0$ of the system does not occur in these places.
+
+\begin{proof}
+It suffices to construct, for each $v_0\in\{0,\dots,m-1\}$, a polynomial $E$ in the stated box with $\ord E(z,f)=v_0$. The images of these polynomials form a triangular basis of $K[[z]]/(z^m)$.
+
+Start with $E=1$ and the residual order $v=v_0$. While $v>M/4$, put
+\[
+b_v=\Bigl\lceil32K_0\sqrt{v/m}\Bigr\rceil,\qquad p_v=\Bigl\lfloor\frac v{Cb_v}\Bigr\rfloor .
+\]
+Since $v>M/4$, we have $32K_0\sqrt{v/m}>16\sqrt{K_0}\ge1$, so $b_v\le64K_0\sqrt{v/m}$ and $b_v^2\le4096K_0v/M$. Take $C_0=8192\,C$. Then $M\ge C_0K_0$ gives $v\ge2Cb_v^2$, hence $p_v\ge v/(Cb_v)-1\ge b_v\ge1$ and $b_v\le v/(2C)$. The polynomials over $K$ of degree at most $p_v$ in $z$ and $b_v$ in $W$ form a space of dimension $(p_v+1)(b_v+1)>p_vb_v$. So some nonzero $E_v$ in it has $\ord E_v(z,f)\ge p_vb_v$, and by Lemma~\ref{abv:lem:order} its order $u_v$ satisfies $p_vb_v\le u_v\le Cp_vb_v\le v$. Replace $E$ by $EE_v$ and $v$ by $v-u_v$. When $v\le M/4$, replace $E$ by $z^vE$. Orders add under multiplication, so the final $E$ has order exactly $v_0$.
+
+Its degree in $z$ is at most $M/4+\sum p_v$. Since $p_v\le u_v/b_v\le u_v\sqrt m/(32K_0\sqrt v)$ and $u_v/\sqrt v\le\int_{v-u_v}^vy^{-1/2}\,dy$,
+\[
+\sum p_v\le\frac{\sqrt m}{32K_0}\int_0^my^{-1/2}\,dy=\frac{m}{16K_0}=\frac M{16} .
+\]
+So $\deg_zE\le M/2$. For the degree in $W$, note $u_v\ge p_vb_v\ge v/C-b_v\ge v/(2C)$. So the residual orders $v_0>v_1>\dots$ of the successive steps satisfy $v_k\le q^km$ with $q=1-1/(2C)$, and they stay above $M/4=m/(4K_0)$. The number of steps is therefore at most $1+\log(4K_0)/\log(1/q)$, and
+\[
+\sum b_v\le\#\{\text{steps}\}+32K_0\sum_{k\ge0}q^{k/2}\le C_1K_0
+\]
+for a suitable $C_1$ depending only on $C$.
+\end{proof}
+\section{Proof of Theorem~\ref{abv:thm:sparse}}\label{abv:sec:sparsity}
+
+We now prove Theorem~\ref{abv:thm:sparse}. The proof has three steps. An approximate relation $Q$ at $\alpha$ is pulled back to the parameter line, where it produces an algebraic number $\zeta$ close to $u(x)$ for $x=\alpha^{d^j}$ (Section~\ref{abv:sec:param}). This number is followed down the tower to a pair $(y,\omega)$ with $y=x^{d^n}$ and $\omega$ close to $f(y)$. Its degree grows by the factor $t$ at each step while its height is divided by $t$ (Section~\ref{abv:sec:transport}). Finally one interpolation determinant collects Taylor rows at $0$ and the conjugate evaluation rows at all the pairs $(y,\omega)$ at once (Sections~\ref{abv:sec:rectangle} and~\ref{abv:sec:det}). The product formula charges each input its own analytic gain, and the Taylor rows are paid once for all inputs.
+
+Constants $c_1,c_2,\dots$ in this section are new. They depend only on the system, on $D$ and on $r_0$, and not on $w$. Put $\ell_0=\log(1/r_0)$, so that $L_w(\alpha)\ge\ell_0$ for every $\alpha$ satisfying \eqref{abv:eq:inputs}, and fix an integer $j\ge0$ with $d^j\ell_0\ge L_0$. The constants $J$, $J'$ and $C$ are fixed in this order in Section~\ref{abv:sec:end}. Fix a place $w$ and $A,B,R,T,\lambda$, and let $\alpha$ satisfy \eqref{abv:eq:inputs}--\eqref{abv:eq:small} with a polynomial $Q$. Write $L=L_w(\alpha)$, $|\cdot|=|\cdot|_w$ and $x=\alpha^{d^j}$, so that $L_w(x)=d^jL\ge L_0$. Note that $1+h(\alpha)\le(1+1/\ell_0)AL$.
+
+\subsection{From the relation to a parameter}\label{abv:sec:param}
+
+Put
+\[
+\Phi^*_\alpha(Z):=P\Bigl(\alpha,P\bigl(\alpha^d,\dots P\bigl(\alpha^{d^{j-1}},\Phi(x,Z)\bigr)\dots\bigr)\Bigr)\in K(\alpha)[Z]^\ell .
+\]
+By Lemma~\ref{abv:lem:dense} the image of $\Phi(x,\cdot)$ is dense in $V_x$. By Proposition~\ref{abv:prop:fibers}(a) the maps $P(\alpha^{d^i},\cdot)\colon V_{\alpha^{d^{i+1}}}\to V_{\alpha^{d^i}}$ are continuous and surjective. So the image of $\Phi^*_\alpha$ is dense in $V_\alpha$. The degree of $\Phi^*_\alpha$ is at most a constant $c_1$. Each of its coefficients is a fixed rational function of $\alpha$ over $K$, independent of $\alpha$ as a function and defined at $\alpha$. By Lemma~\ref{abv:lem:liouville}(c), applied to each of these finitely many rational functions, the affine height of its coefficient vector is at most $c_2(1+h(\alpha))\le c_3AL$. By \eqref{abv:eq:evaluated} and Lemma~\ref{abv:lem:conv}, $\Phi^*_\alpha(u(x))=\F(\alpha)$ in $\C_w$.
+
+Let $\tilde Q$ be $Q$ divided by a coefficient of largest $|\cdot|_w$. Then $\tilde Q$ has a coefficient $1$, so $\haff(\tilde Q)=h([Q])\le TL$. Its coefficients lie in $\Q([Q])$, and $|\tilde Q(\F(\alpha))|=|Q(\F(\alpha))|/\|Q\|_w$. Put
+\[
+Q_\alpha(Z):=\tilde Q\bigl(\Phi^*_\alpha(Z)\bigr).
+\]
+Since $Q\notin I(V_\alpha)$ and the image of $\Phi^*_\alpha$ is dense in $V_\alpha$, we have $Q_\alpha\ne0$. Also $\deg Q_\alpha\le c_1B$. Each coefficient of $Q_\alpha$ is a sum of products of one coefficient of $\tilde Q$ and at most $B$ coefficients of $\Phi^*_\alpha$. The number of terms is at most $(B+1)^\ell(c_1+1)^{\ell B}$. Bounding each place separately and summing,
+\[
+\haff(Q_\alpha)\le TL+B\,c_3AL+c_4B\le c_5\,AL\,S ,
+\]
+since $T/A\le S$, $B\le S$ and $1\le AL/\ell_0$. The coefficients of $Q_\alpha$ lie in $K(\alpha,[Q])$, of degree at most $[K:\Q]DR$ over $\Q$. By Lemma~\ref{abv:lem:liouville}(a) at $w$, the leading coefficient satisfies
+\begin{equation}\label{abv:eq:lclower}
+\log|\lc Q_\alpha|\ge-c_6\,R\,AL\,S\ge-c_6\,\Pi_\lambda L ,
+\end{equation}
+because $RA\le N$ and $NS\le\Pi_\lambda$. By \eqref{abv:eq:small}, $|Q_\alpha(u(x))|=|\tilde Q(\F(\alpha))|\le\exp(-CB\Pi_\lambda L)$. Take $C\ge2c_6$. Then $Q_\alpha$ is not constant, since a constant $Q_\alpha$ would equal $\lc Q_\alpha$ and contradict~\eqref{abv:eq:lclower}. Write $Q_\alpha=\lc Q_\alpha\prod_e(Z-\zeta_e)$ with $\zeta_e\in\Qbar\subset\C_w$. The root $\zeta$ nearest to $u(x)$ at $w$ satisfies
+\[
+|\zeta-u(x)|^{\deg Q_\alpha}\le\prod_e|u(x)-\zeta_e|=\frac{|Q_\alpha(u(x))|}{|\lc Q_\alpha|}\le\exp\bigl(-\tfrac12CB\Pi_\lambda L\bigr).
+\]
+With Lemma~\ref{abv:lem:liouville}(b),
+\begin{equation}\label{abv:eq:zeta}
+|\zeta-u(x)|\le\exp\Bigl(-\frac{C}{2c_1}\,\Pi_\lambda L\Bigr),\qquad[K(\alpha,[Q],\zeta):K]\le c_1\,DRB,\qquad h(\zeta)\le c_7\,AL\,S .
+\end{equation}
+The argument includes exact relations $Q(\F(\alpha))=0$, for which $\zeta=u(x)$, and multiple roots.
+
+\subsection{Transport}\label{abv:sec:transport}
+
+Put
+\[
+n:=\bigl\lfloor\lambda\log_{dt}S\bigr\rfloor,\qquad y:=x^{d^n}=\alpha^{d^{j+n}},\qquad\text{so}\qquad\frac{S^\lambda}{dt}<(dt)^n\le S^\lambda\le S .
+\]
+Since $d^nL_w(x)\le d^jSL\le d^j\Pi_\lambda L$, the hypothesis of Lemma~\ref{abv:lem:lift} follows from \eqref{abv:eq:zeta} once $C\ge2c_1c_Ld^j$. Let $\zeta_0=\zeta,\dots,\zeta_n$ and $\omega=\Phi_{i_0}(y,\zeta_n)$ be as in Lemma~\ref{abv:lem:lift}. We sum the height recursion of that lemma, using $h(x^{d^i})=d^{i+j}h(\alpha)\le d^{i+j}AL$, $\sum_{i<n}t^{-(n-i)}\le1$ and $\sum_{i<n}t^{-(n-i)}d^i\le d^n/(dt-1)$. This gives $h(\zeta_n)\le t^{-n}h(\zeta)+c_8d^nAL$. Since $d^n\le St^{-n}$, \eqref{abv:eq:zeta} and Lemma~\ref{abv:lem:lift} give
+\begin{equation}\label{abv:eq:transport}
+\Delta_\alpha:=[K(y,\omega):K]\le c_9\,DRB\,t^n,\qquad h(y)\le d^{n+j}AL,\qquad h(\omega)\le c_{10}\,AL\,S\,t^{-n},
+\end{equation}
+\begin{equation}\label{abv:eq:transportclose}
+|\omega-f(y)|_w\le\exp\Bigl(c_Ld^{n+j}L-\frac{C}{2c_1}\Pi_\lambda L\Bigr).
+\end{equation}
+The degree bound holds because $\omega\in K(\alpha,[Q],\zeta_0,\dots,\zeta_n)$, and each $\zeta_{i+1}$ has degree at most $t$ over the field generated by $\zeta_i$ and $\alpha$. The coordinate $f$ and the depth $n$ do not depend on $\alpha$, $Q$ or $w$.
+
+\subsection{The rectangle}\label{abv:sec:rectangle}
+
+This subsection does not involve the place. With constants $J,J'\ge1$ put
+\[
+K_0:=\bigl\lceil JNt^n\bigr\rceil,\qquad b:=\lceil C_1K_0\rceil,\qquad M:=\Bigl\lceil J'\max\Bigl\{\frac{NS}{d^n},\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}\Bigr\}\Bigr\rceil,
+\]
+\[
+m:=K_0M,\qquad H_0:=b^{1-\theta}m^\theta .
+\]
+Here $C_0,C_1$ are the constants of Lemma~\ref{abv:lem:span}. Since $JNt^n\ge1$ and $J'NS/d^n\ge1$, we have $K_0\le2JNt^n$, $b\le2C_1K_0$, and $M$ is at most twice the quantity in the ceiling. We record five inequalities.
+\begin{enumerate}
+\item[(R1)] If $J'\ge\max(2C_0J,4D,2C_1)$, then $M\ge C_0K_0$, $M\ge4D$ and $b\le m$. Indeed $NS/d^n\ge Nt^n$ because $S\ge(dt)^n$, so $M\ge J'Nt^n\ge2C_0JNt^n\ge C_0K_0$. Also $M\ge J'\ge2C_1$, so $b\le2C_1K_0\le K_0M=m$.
+\item[(R2)] If $J\ge c_9D$, then $b\ge\Delta_\alpha$ for every $\alpha$, because $N\ge RB$.
+\item[(R3)] If $J\ge4c_9D[K:\Q]$ and $J'\ge8c_9c_{10}C_1D[K:\Q]$, then
+\[
+\Delta_\alpha\bigl(M\,h(y)+b\,h(\omega)\bigr)\le\frac{m\,d^{n+j}L}{2[K:\Q]} .
+\]
+Indeed, by \eqref{abv:eq:transport}, $\Delta_\alpha Mh(y)\le c_9DNt^nMd^{n+j}L\le(c_9D/J)\,m\,d^{n+j}L$. Also, because $Md^n\ge J'NS$,
+\[
+\Delta_\alpha b\,h(\omega)\le2c_9c_{10}C_1D\,NS\,K_0L\le(2c_9c_{10}C_1D/J')\,m\,d^nL .
+\]
+\item[(R4)] $m\,d^n\le4JJ'\,\Pi_\lambda$. Indeed $Nt^n\cdot NS=N^2St^n$ and $t^n=(dt)^{n\theta}\le S^{\lambda\theta}$. Also
+\[
+Nt^n\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}d^n=N^{2+\rho}t^{n(2+\rho)}d^{-n\rho}=N^{2+\rho}(dt)^{n\rho}\le N^{2+\rho}S^{\lambda\rho},
+\]
+because $\theta(2+\rho)-(1-\theta)\rho=\rho$.
+\item[(R5)] $K_0M^\theta d^{-n}\le c_{11}J(J')^\theta\,\Gamma_\lambda$. Indeed $Nt^n(NS/d^n)^\theta d^{-n}=N^{1+\theta}S^\theta(t/d^{1+\theta})^n$, and $t/d^{1+\theta}=(dt)^{(\rho-1-\theta)/(1+\rho)}$. So this is at most $(dt)^{|e_1-\theta|}N^{1+\theta}S^{e_\lambda}$. Also
+\[
+Nt^n\Bigl(\frac{Nt^n}{d^n}\Bigr)^{\rho}d^{-n}=\Bigl(\frac{Nt^n}{d^n}\Bigr)^{1+\rho}=N^{1+\rho}(dt)^{n(\rho-1)}\le(dt)^{|\rho-1|}N^{1+\rho}S^{\lambda(\rho-1)}.
+\]
+\end{enumerate}
+
+\subsection{The determinant}\label{abv:sec:det}
+
+Let $\Xcal$ be a finite set of inputs satisfying \eqref{abv:eq:inputs}--\eqref{abv:eq:small} at $w$, with the pairs $(y_\alpha,\omega_\alpha)$ of Section~\ref{abv:sec:transport}, such that
+\begin{enumerate}
+\item[(i)] the numbers $y_\alpha$, $\alpha\in\Xcal$, lie in pairwise different conjugacy classes over $K$;
+\item[(ii)] $\sum_{\alpha\in\Xcal}[K(y_\alpha):K]\le M/2$.
+\end{enumerate}
+Let $O_\alpha$ be the set of conjugates $(y',\omega')$ of the pair $(y_\alpha,\omega_\alpha)$ over $K$, so $|O_\alpha|=\Delta_\alpha$, and let $\Ocal=\bigcup_\alpha O_\alpha$. Consider the matrix whose columns are indexed by the pairs $(i,l)$ with $0\le i\le M$ and $0\le l\le b$, with the following rows:
+\begin{itemize}
+\item the Taylor rows $\tau_\nu$, $0\le\nu<m$, with entries $[z^\nu](z^if^l)\in K$;
+\item the evaluation rows $\epsilon_{(y',\omega')}$, $(y',\omega')\in\Ocal$, with entries $y'^i\omega'^l$.
+\end{itemize}
+
+\emph{The rows are independent.} No place is involved here. By (i) and (ii) the distinct first coordinates $y'$ are at most $M/2$ in number. They are nonzero, and their set is stable under conjugation over $K$. Over each $y'$ there are at most $\Delta_\alpha\le b$ values $\omega'$, by (R2). Lagrange interpolation in $W$ at each $y'$, and then in $z$, gives a polynomial of degree less than $M/2$ in $z$ and at most $b$ in $W$ with any prescribed values at the points of $\Ocal$. The product of $z-y'$ over the distinct $y'$ lies in $K[z]$, has degree at most $M/2$, and is a unit of $K[[z]]$. Multiplying it by the polynomials of Lemma~\ref{abv:lem:span}, which applies by (R1) and has $\deg_W\le C_1K_0\le b$, we obtain any prescribed Taylor rows without changing the evaluation rows. Lemma~\ref{abv:lem:span} is stated over $K$, and its surjectivity persists over any field containing $K$ by tensoring. So the row space is everything.
+
+Hence there is a square submatrix on all $n_r:=m+|\Ocal|$ rows with determinant $\Xi\ne0$. Let $\Fsf\subset\Qbar$ be a number field, Galois over $\Q$, containing $K$ and all entries. The product formula gives $\sum_{v'}n_{v'}\log|\Xi|_{v'}=0$ over the places $v'$ of $\Fsf$. We bound each term.
+
+\emph{Size.} By (ii) and (R2), $|\Ocal|\le(M/2)b\le C_1m$. So $n_r\le(1+C_1)m$ and $\log n_r\le c_{12}m^\theta\le c_{12}H_0$.
+
+\emph{Taylor rows.} By \eqref{abv:eq:taylorH}, which applies because $m\ge b$ by (R1), at every place $v'$ the entries of $\tau_\nu$ have $\log|\cdot|_{v'}\le c'_vH_0$, where $v$ is the place of $K$ below $v'$. The places of $\Fsf$ above $v$ have total weight at most $1$.
+
+\emph{Evaluation rows, ordinary bound.} At every place the entries of $\epsilon_{(y',\omega')}$ have $\log|\cdot|_{v'}\le M\log^+|y'|_{v'}+b\log^+|\omega'|_{v'}$, which is nonnegative. Summed over the places with the weights $n_{v'}/[\Fsf:\Q]$, this is $M\,h(y_\alpha)+b\,h(\omega_\alpha)$ for each of the $\Delta_\alpha$ rows of $O_\alpha$.
+
+\emph{Evaluation rows, the gain at the places above $w$.} Let $v_0=w|_K$, and let $v'$ be a place of $\Fsf$ above $v_0$. These places have total weight $[K_{v_0}:\Q_{v_0}]/[K:\Q]\ge1/[K:\Q]$. The group $\Gal(\Fsf/K)$ permutes the places above $v_0$ transitively. So there is $\sigma'\in\Gal(\Fsf/K)$ with $|\xi|_{v'}=|\sigma'(\xi)|_w$ for all $\xi\in\Fsf$. Then $|\Xi|_{v'}=|\sigma'(\Xi)|_w$, and $\sigma'(\Xi)$ is the determinant of the matrix obtained by applying $\sigma'$ to all entries. The Taylor rows are fixed by $\sigma'$. As $\psi$ runs over the embeddings of $K(y_\alpha,\omega_\alpha)$ into $\Fsf$ over $K$, so does $\sigma'\psi$, and exactly one of them is the inclusion. So for each $\alpha\in\Xcal$ exactly one row of $O_\alpha$ has as its $\sigma'$-image the row $(y_\alpha^i\omega_\alpha^l)_{i,l}$. Subtract from that row the combination $\sum_{\nu<m}y_\alpha^\nu\tau_\nu$. This does not change $\sigma'(\Xi)$. By Lemma~\ref{abv:lem:conv}, $y_\alpha^if(y_\alpha)^l=\sum_{\nu\ge0}[z^\nu](z^if^l)\,y_\alpha^\nu$ in $\C_w$, so the new entry is
+\[
+y_\alpha^i\bigl(\omega_\alpha^l-f(y_\alpha)^l\bigr)+\sum_{\nu\ge m}[z^\nu](z^if^l)\,y_\alpha^\nu .
+\]
+By \eqref{abv:eq:taylor} at $v_0$ with $s=s_0$, $|[z^\nu](z^if^l)|_{w}\le\exp(\nu s_0+c_{\max}bs_0^{-\rho})$ for all $\nu$. Since $L_w(y_\alpha)\ge L_0\ge4\ge s_0+3$, the tail is at most $2\exp(-m(L_w(y_\alpha)-s_0)+c_{\max}bs_0^{-\rho})$. At an archimedean place this is a geometric sum, and at a finite place the tail is bounded by its largest term. Recall $ms_0=bs_0^{-\rho}=H_0$. Put $C_f:=1+e^{c_{\max}}$. By \eqref{abv:eq:growth} with $s=1$ and the maximum principle, respectively the ultrametric inequality, $|f(y_\alpha)|_w\le e^{c_{\max}}$. If
+\begin{equation}\label{abv:eq:precision}
+|\omega_\alpha-f(y_\alpha)|_w\le\exp\bigl(-m\,L_w(y_\alpha)-b\log(2C_f)\bigr),
+\end{equation}
+then $|\omega_\alpha|_w\le C_f$ and $|\omega_\alpha^l-f(y_\alpha)^l|_w\le bC_f^b|\omega_\alpha-f(y_\alpha)|_w\le e^{-mL_w(y_\alpha)}$. So the new row has entries of logarithmic absolute value at most $-m\,L_w(y_\alpha)+c_{13}H_0$, with $c_{13}=3+c_{\max}$. We use this bound at $v'$ in place of the ordinary one, which was nonnegative.
+
+\emph{Conclusion.} At a finite place $|\Xi|_{v'}$ is at most the product of the row maxima, and at an archimedean place at most $n_r!$ times this product. This holds also at the places above $v_0$ for the matrix with the modified rows. Put $W_0:=[K_{v_0}:\Q_{v_0}]/[K:\Q]\in[1/[K:\Q],1]$. Summing over all places,
+\[
+0\le\Bigl(\sum_vc'_v\Bigr)mH_0+n_r\log n_r+\sum_{\alpha\in\Xcal}\Delta_\alpha\bigl(Mh(y_\alpha)+bh(\omega_\alpha)\bigr)-W_0\sum_{\alpha\in\Xcal}\bigl(m\,L_w(y_\alpha)-c_{13}H_0\bigr).
+\]
+Here $L_w(y_\alpha)=d^{n+j}L_w(\alpha)$ and $|\Xcal|\le M\le m$. By (R3) and $W_0\ge1/[K:\Q]$,
+\begin{equation}\label{abv:eq:detsum}
+\frac{m\,d^{n+j}}{2[K:\Q]}\sum_{\alpha\in\Xcal}L_w(\alpha)\le c_{14}\,m\,H_0,\qquad\text{so}\qquad\sum_{\alpha\in\Xcal}L_w(\alpha)\le C_*\frac{H_0}{d^n}\le2C_1C_*\frac{K_0M^\theta}{d^n},
+\end{equation}
+with $c_{14}=\sum_vc'_v+(1+C_1)c_{12}+c_{13}$ and $C_*:=2[K:\Q]c_{14}$. The last step uses $b\le2C_1K_0$ and $(2C_1)^{1-\theta}\le2C_1$. The constant $C_*$ does not depend on $J$, $J'$, $C$, on $A,B,R,T,\lambda$, or on $w$.
+
+\subsection{Choice of constants and the end of the proof}\label{abv:sec:end}
+
+Fix $J$ satisfying (R2) and (R3). Fix $J'$ satisfying (R1), (R3) and
+\begin{equation}\label{abv:eq:Jprime}
+J'>\bigl(16\,D\,C_1C_*J/\ell_0\bigr)^{1+\rho}.
+\end{equation}
+Fix $C\ge\max(2c_6,2c_1c_Ld^j)$ so large that \eqref{abv:eq:transportclose} implies \eqref{abv:eq:precision}. This is possible: $c_Ld^{n+j}L\le c_Ld^j\Pi_\lambda L$, then $mL_w(y_\alpha)=m\,d^{n+j}L\le4JJ'd^j\Pi_\lambda L$ by (R4), and $b\log(2C_f)\le m\log(2C_f)\le c_{15}JJ'\Pi_\lambda L$ by (R1), (R4) and $L\ge\ell_0$. None of these choices depends on $w$.
+
+Let $E'$ be any finite subset of $E^w_C(A,B,R,T,\lambda)$. Call $\alpha,\alpha'\in E'$ equivalent if $y_\alpha$ and $y_{\alpha'}$ are conjugate over $K$. A conjugacy class contains at most $D$ numbers. If $\alpha^{d^{j+n}}=\alpha'^{d^{j+n}}$, then $\alpha/\alpha'$ is a root of unity in a field of degree at most $D^2$, and there are at most $c(D)$ such roots of unity. So every equivalence class has at most $Dc(D)$ elements. Let $\Rcal\subset E'$ contain one element of largest $L_w(\alpha)$ from each class. Then $\Rcal$ satisfies condition (i) of Section~\ref{abv:sec:det}, and
+\[
+\sum_{\alpha\in E'}L_w(\alpha)\le Dc(D)\sum_{\alpha\in\Rcal}L_w(\alpha).
+\]
+
+We claim that $|\Rcal|<s_*:=\lfloor M/(2D)\rfloor$. Note $s_*\ge M/(4D)$ by (R1). Otherwise choose $\Xcal\subset\Rcal$ with exactly $s_*$ elements. It satisfies condition (ii), because $[K(y_\alpha):K]\le D$. Every $L_w(\alpha)\ge\ell_0$, so \eqref{abv:eq:detsum} gives
+\[
+\frac{M\ell_0}{4D}\le2C_1C_*\frac{K_0M^\theta}{d^n}\le4C_1C_*J\,\frac{Nt^n}{d^n}M^\theta .
+\]
+Since $1/(1-\theta)=1+\rho$, this gives $M\le\bigl(16DC_1C_*J\,Nt^n/(\ell_0d^n)\bigr)^{1+\rho}$. This contradicts $M\ge J'(Nt^n/d^n)^{1+\rho}$ and \eqref{abv:eq:Jprime}.
+
+So $\Rcal$ itself satisfies conditions (i) and (ii), and \eqref{abv:eq:detsum} with (R5) gives
+\[
+\sum_{\alpha\in E'}L_w(\alpha)\le Dc(D)\,2C_1C_*\,c_{11}J(J')^\theta\ \Gamma_\lambda .
+\]
+The right side depends neither on $E'$ nor on $w$. Enlarging $C$ beyond the constant on the right proves Theorem~\ref{abv:thm:sparse}, since $E^w_C$ decreases when $C$ increases. \qed
+
+\begin{remark}\label{abv:rem:places}
+The exponents do not depend on the place. The parameters $n,K_0,b,M,m$ and the inequalities (R1)--(R5) contain no place. The place enters through four local facts, and each holds at every place with a constant that is bounded over all places: the Liouville bound (Lemma~\ref{abv:lem:liouville}(a)), the nearby lift with loss $\exp(c_Ld^nL_w(x))$ (Lemma~\ref{abv:lem:lift}), the size $c'_vH_0$ of the Taylor coefficients (Proposition~\ref{abv:prop:growth}), and the tail $-mL_w(y_\alpha)+c_{13}H_0$ of the Taylor series at $y_\alpha$. At a finite place the last two are slightly better: there is no factor $n_r!$, a supremum replaces a sum, and outside a finite set of places there is no growth term. But the sum over all places of the Taylor cost is the same global quantity $\sum_vc'_v\,mH_0$, whatever $w$ is. The constants depend on $r_0$ only through $\ell_0=\log(1/r_0)$.
+\end{remark}
+\section{The measure and the heights theorem}\label{abv:sec:heights}
+
+This section deduces Corollary~\ref{abv:cor:measure}, Theorem~\ref{abv:thm:G} and Corollary~\ref{abv:cor:G} from Theorem~\ref{abv:thm:sparse}. Each deduction is a choice of the parameters $A,B,R,T,\lambda$ followed by an estimate of $\Pi_\lambda$ and $\Gamma_\lambda$.
+
+\subsection{Proof of Corollary~\ref{abv:cor:measure}}
+
+Assume $2\rho^2<1$. Then $\rho<1$, so $e_1=(2\rho^2-1)/(1+\rho)^2<0$ and $\rho-1<0$. Put $\mu=\min(|e_1|,1-\rho)>0$. Let $C$ be the constant of Theorem~\ref{abv:thm:sparse} for the given $D$ and $r_0$, and take $\lambda=1$. We have $S=B+T/A\ge B\ge1$, so $S^{e_1}\le S^{-\mu}$ and $S^{\rho-1}\le S^{-\mu}$. Also $N^{1+\theta}\le N^{1+\rho}$ since $N\ge1$. For $T\ge A$ we have $S\ge T/A$, hence
+\[
+\Gamma_1\le N^{1+\rho}S^{-\mu}\le N^{1+\rho}(T/A)^{-\mu}.
+\]
+Every $\alpha$ in $E^w_C(A,B,R,T,1)$ has $L_w(\alpha)\ge\ell_0=\log(1/r_0)$, and the sum in Theorem~\ref{abv:thm:sparse} is at least $L_w(\alpha)$. So this set is empty as soon as $C\Gamma_1<\ell_0$, which holds for
+\[
+T\ge T_0:=A\max\bigl(1,(CN^{1+\rho}/\ell_0)^{1/\mu}\bigr)+1 .
+\]
+The number $T_0$ depends on $D,r_0,A,B,R$ and the system, and not on $w$.
+
+Now let $w$, $\alpha$ and $Q$ be as in the statement, and put $T=\max(T_0,h([Q])/L_w(\alpha))$. Then $h([Q])\le TL_w(\alpha)$, so \eqref{abv:eq:inputs} and \eqref{abv:eq:relation} hold. Since $T\ge T_0$, the input $\alpha$ is not in $E^w_C(A,B,R,T,1)$, so \eqref{abv:eq:small} fails:
+\[
+|Q(\F(\alpha))|_w>\|Q\|_w\exp\bigl(-CB\,\Pi_1L_w(\alpha)\bigr).
+\]
+Since $\rho<a$, $N\ge1$ and $S\ge1$, we have $\Pi_1=\max\{N^2S^{a},N^{2+\rho}S^\rho\}\le N^{2+\rho}S^a$. Since $T\ge T_0>1$, also $S\le B+T\le(B+1)T$. So $CB\,\Pi_1\le C'T^a$ with $C'=CBN^{2+\rho}(B+1)^a$. This proves Corollary~\ref{abv:cor:measure}. \qed
+
+\subsection{The inputs}\label{abv:sec:inputs}
+
+Let $G$ be as in Theorem~\ref{abv:thm:G}. Since $G$ has integer coefficients and converges on the complex unit disc (Lemma~\ref{abv:lem:conv}), the value $G(\alpha)\in\C_w$ is defined for $|\alpha|_w<1$ at every place $w$. Write a nonzero rational number as $\alpha=\pm\mu/\nu$ in lowest terms, so that $h(\alpha)=\log\max(\mu,\nu)$.
+\begin{itemize}
+\item At $w=\infty$, $\Acal_\infty(A)$ is the set of $\pm\mu/\nu$ with $2\mu\le\nu$ and $\mu\le\nu^{1-1/A}$. For $A=1$ these are the numbers $\pm1/b$ with $b\ge2$ an integer, and $L_\infty(1/b)=\log b$.
+\item At $w=q$, the condition $|\alpha|_q<1$ already gives $|\alpha|_q\le1/q\le1/2$. Write $\alpha=\pm q^k\mu/\nu$ with $k=v_q(\alpha)\ge1$, $\gcd(\mu,\nu)=1$ and $q\nmid\mu\nu$. Then $L_q(\alpha)=k\log q$ and $h(\alpha)=\log\max(q^k\mu,\nu)$. So
+\[
+\Acal_q(A)=\Bigl\{\pm\frac{q^k\mu}{\nu}:\ k\ge1,\ \gcd(\mu,\nu)=1,\ q\nmid\mu\nu,\ 1\le\mu\le q^{k(A-1)},\ 1\le\nu\le q^{kA}\Bigr\}.
+\]
+For $A=1$ these are the numbers $\pm q^k/\nu$ with $1\le\nu\le q^k$ and $q\nmid\nu$, among them the powers $\pm q^k$. There are $2q^k(1-1/q)\ge q^k$ of them for each $k$. The integers in $\Acal_q(A)$ are the nonzero integers divisible by $q$ whose $q$-part is at least $|\alpha|^{1/A}$.
+\end{itemize}
+In both cases $L_w(\alpha)\ge\ell_w$ for every $\alpha\in\Acal_w(A)$, where $\ell_\infty=\log2$ and $\ell_q=\log q$.
+
+\subsection{Proof of Theorem~\ref{abv:thm:G}}
+
+By Section~\ref{abv:sec:G}, $G$ is a system as in Theorem~\ref{abv:thm:sparse}, with $\ell=1$, $K_0=\Q$, $P=z+Y^t$, degree $t$, $V=\A^2$ and $I(V_x)=0$. Its $\rho,\theta,e_\lambda$ are $\log_dt$, $\rho/(1+\rho)$ and $e_\lambda$ with $e_1=\eta_1$, and $1+\theta=a$. Apply Theorem~\ref{abv:thm:sparse} with $D=1$, $r_0=1/2$, the given $A$, $B=1$, $R=r$, and $TA$ in place of $T$. Then $N=Ar$ and $S=1+T\in[T,2T]$. Let $C_{\rm s}$ be the constant of Theorem~\ref{abv:thm:sparse} for these $D,r_0$. It depends only on $d$ and $t$. An input $\alpha\in\Acal_w(A)$ satisfies \eqref{abv:eq:inputs}. For $\xi$ as in the definition of $E^w_{r,A}(T;C',e)$ put $Q=Y-\xi$. Then $\deg Q=1$, $\Q(\alpha,[Q])=\Q(\xi)$ has degree at most $r$, $h([Q])=h(\xi)\le TA\,L_w(\alpha)$, $Q\notin I(V_\alpha)=0$, $\|Q\|_w\ge1$ and $|Q(G(\alpha))|_w=|\xi-G(\alpha)|_w$. So \eqref{abv:eq:relation} holds, and \eqref{abv:eq:small} holds as soon as $|\xi-G(\alpha)|_w\le|\alpha|_w^{\,C_{\rm s}\Pi_\lambda}$. For a real exponent $\beta$ of either sign, $S^\beta\le2^{|\beta|}T^\beta$.
+
+(a) Let $\rho\le(1+\sqrt5)/2$ and $\lambda=1$. Then $\rho\le a$ and $\rho-1\le\eta_1$, because
+\[
+a-\rho=\frac{1+\rho-\rho^2}{1+\rho},\qquad\eta_1-(\rho-1)=\frac{\rho(1+\rho-\rho^2)}{(1+\rho)^2}.
+\]
+Since $T\ge1$ and $N\ge1$,
+\[
+\Pi_1=\max\{N^2S^a,N^{2+\rho}S^\rho\}\le2^aN^{2+\rho}T^a,
+\]
+\[
+\Gamma_1=\max\{N^{1+\theta}S^{\eta_1},N^{1+\rho}S^{\rho-1}\}\le2^{1+\rho}N^{1+\rho}T^{\eta_1}.
+\]
+So for $C\ge2^aC_{\rm s}$ every $\alpha\in E^w_{r,A}(T;C_{r,A},a)$ lies in $E^w_{C_{\rm s}}(A,1,r,TA,1)$, and Theorem~\ref{abv:thm:sparse} gives (a) with $K=2^{1+\rho}C_{\rm s}$.
+
+(b) Let $\lambda=0$. Then $\Pi_0=\max\{N^2S,N^{2+\rho}\}\le2N^{2+\rho}T$ and $\Gamma_0=\max\{N^{1+\theta}S^\theta,N^{1+\rho}\}\le2N^{1+\rho}T^\theta$. So for $C\ge2C_{\rm s}$ every $\alpha\in E^w_{r,A}(T;C_{r,A},1)$ lies in $E^w_{C_{\rm s}}(A,1,r,TA,0)$, and Theorem~\ref{abv:thm:sparse} gives (b).
+
+For $\rho>(1+\sqrt5)/2$ use (b) and $E^w_{r,A}(T;C_{r,A},a)\subset E^w_{r,A}(T;C_{r,A},1)$, which holds because $a\ge1$, $T\ge1$ and $|\alpha|_w<1$. \qed
+
+\begin{remark}\label{abv:rem:golden}
+The golden ratio enters only through the choice $\lambda=1$ in part (a). Both conditions $\rho\le a$ and $\rho-1\le\eta_1$ mean $1+\rho-\rho^2\ge0$. For larger $\rho$ the choice $\lambda=1$ would require the precision exponent $\rho>a$ and give the count exponent $\rho-1>\eta_1$. So part (b), with $\lambda=0$, is used instead.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{abv:cor:G}}
+
+Fix $r,A,T\ge1$ and write $\eta=\eta(d,t)$ and $E=E^w_{r,A}(T;C_{r,A},a)$.
+
+(i) Every $\alpha\in\Acal_w(A)$ has $L_w(\alpha)\ge\ell_w$ (Section~\ref{abv:sec:inputs}). So Theorem~\ref{abv:thm:G} gives $\ell_w|E|\le K_{r,A}T^\eta$.
+
+For the statement on $G(1/b)$, let $Q'\ge2$, $T=\log Q'/\log2\ge1$, $w=\infty$ and $A=r=1$. Let $b\ge2$ be an integer such that $G(1/b)$ is rational with denominator at most $Q'$. By the bound $|G(\alpha)|\le\frac32|\alpha|$ proved in (iii) below, $\xi=G(1/b)$ lies in $(0,1)$. So $h(\xi)$ is the logarithm of its denominator, and $h(\xi)\le\log Q'=T\log2\le T\log b$. Hence $1/b\in E^\infty_{1,1}(T;C_{1,1},a)$, with an exact approximation. By (i) the number of such $b$ is at most $K(\log2)^{-1}T^\eta=K(\log2)^{-1-\eta}(\log Q')^\eta$.
+
+(ii) If $\log q>K_{r,A}T^\eta$ and some $\alpha\in\Acal_q(A)$ lay in $E^q_{r,A}(T;C_{r,A},a)$, then $\log q\le L_q(\alpha)\le K_{r,A}T^\eta$, a contradiction.
+
+(iii) Assume $\eta=\eta(d,t)>0$, that is $2\rho^2>1$. Let $\alpha\in\Acal_w(A)$, and let $G(\alpha)$ be algebraic of degree at most $r$. Put $T=h(G(\alpha))/(A\,L_w(\alpha))$. If $T<1$, then $\alpha\in E^w_{r,A}(1;C_{r,A},a)$ with $\xi=G(\alpha)$, so $L_w(\alpha)\le K_{r,A}$. If $T\ge1$, then $\alpha\in E^w_{r,A}(T;C_{r,A},a)$, so $L_w(\alpha)\le K_{r,A}T^\eta$. Hence $L_w(\alpha)>K_{r,A}$ forces $T\ge1$ and $T\ge(L_w(\alpha)/K_{r,A})^{1/\eta}$, which is the first assertion. If $w=q$ and $\log q>K_{r,A}$, every $\alpha\in\Acal_q(A)$ has $L_q(\alpha)\ge\log q>K_{r,A}$, and the first assertion gives $c=AK_{r,A}^{-1/\eta}$.
+
+For the second assertion at a general place, the inputs $\alpha\in\Acal_w(A)$ with $L_w(\alpha)\le K_{r,A}$ are rational with $h(\alpha)\le AK_{r,A}$. There are finitely many of them, by Northcott's theorem \cite[Section~1.6]{BombieriGubler}. We show that $h(G(\alpha))>0$ for each of them, by showing that $G(\alpha)$ is neither $0$ nor a root of unity \cite[Section~1.5]{BombieriGubler}.
+
+At $w=\infty$ we first show $G(x)\le x+4x^4$ for $0\le x\le1/2$. Let $G_0=0$ and $G_{k+1}(z)=z+G_k(z^d)^t$. By induction the $G_k$ are polynomials with nonnegative coefficients, they increase coefficientwise, and they converge coefficientwise to $G$. If $G_k(x)\le x+4x^4$ on $[0,1/2]$, then $G_{k+1}(x)\le x+x^{dt}(1+4x^{3d})^t$, and
+\[
+x^{dt-4}(1+4x^{3d})^t\le2^{4-dt}(17/16)^t\le16\,(17/64)^t\le4 ,
+\]
+using $d\ge2$, $t\ge2$ and $x\le1/2$. So $G_{k+1}(x)\le x+4x^4$. Letting $k\to\infty$ gives the claim. The coefficients of $G$ are nonnegative, and the coefficient of $z$ is $1$, so $|G(\alpha)-\alpha|\le G(|\alpha|)-|\alpha|\le4|\alpha|^4$. Hence
+\[
+0<|\alpha|(1-4|\alpha|^3)\le|G(\alpha)|\le\tfrac32|\alpha|\le\tfrac34 .
+\]
+At $w=q$ we have $G(\alpha)=\alpha+\sum_{n\ge2}g_n\alpha^n$ with $g_n\in\Z$, so $|G(\alpha)|_q=|\alpha|_q\in(0,1)$. In both cases $0<|G(\alpha)|_w<1$, so $G(\alpha)$ is neither $0$ nor a root of unity.
+
+Take $c_{r,A,w}$ to be the minimum of $AK_{r,A}^{-1/\eta}$ and of the finitely many ratios
+\[
+h(G(\alpha))/L_w(\alpha)^{1+1/\eta},
+\]
+over the $\alpha\in\Acal_w(A)$ with $L_w(\alpha)\le K_{r,A}$ for which $G(\alpha)$ is algebraic of degree at most $r$. \qed
+\section{Genericity}\label{abv:sec:generic}
+
+We prove Theorem~\ref{abv:thm:generic}. An exact relation is an approximate relation of every precision. So the inputs with an unexpected relation within the budgets lie in one set $E^w_C(A,B,R,T,\lambda)$ of Theorem~\ref{abv:thm:sparse}, for parameters that grow with $H$. Their number is compared with the number of inputs of degree at most $D$ and height at most $H$, which is of order $e^{D(D+1)H}$.
+
+\subsection{The rate}
+
+The rate $\kappa(\rho)$ of Theorem~\ref{abv:thm:generic} is the minimum over $\lambda$ of the exponent produced by $\Gamma_\lambda$ in this application.
+
+\begin{lemma}\label{abv:lem:kappa}
+Put $f_1(\lambda)=2(1+\theta)+e_\lambda$ and $f_2(\lambda)=2+2\rho+\lambda(\rho-1)$ for $0\le\lambda\le1$. Then
+\[
+\min_{0\le\lambda\le1}\max\{f_1(\lambda),f_2(\lambda)\}=\kappa(\rho)=\begin{cases}\max\Bigl\{1+3\rho,\ \dfrac{1+6\rho+6\rho^2}{(1+\rho)^2}\Bigr\},&0<\rho<1,\\[2mm]2+2\rho,&\rho\ge1.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\rho-1-\theta=(\rho^2-\rho-1)/(1+\rho)$, the slope of $f_1$ is $(\rho^2-\rho-1)/(1+\rho)^2$. It is negative for $\rho<(1+\sqrt5)/2$. The slope of $f_2$ is $\rho-1$. For $\rho<1$ both functions decrease, so the minimum of their maximum is attained at $\lambda=1$. There $f_2(1)=1+3\rho$ and
+\[
+f_1(1)=2+\frac{2\rho}{1+\rho}+\frac{2\rho^2-1}{(1+\rho)^2}=\frac{1+6\rho+6\rho^2}{(1+\rho)^2}.
+\]
+For $\rho\ge1$ the function $f_2$ does not decrease, so $\max\{f_1,f_2\}\ge f_2(0)=2+2\rho$ everywhere. At $\lambda=0$ we have $f_1(0)=2+3\theta<2+2\rho$, since $2(1+\rho)-(2+3\theta)=\rho(2\rho-1)/(1+\rho)>0$. So the minimum is $2+2\rho$.
+\end{proof}
+
+For $\rho<1$ the two values at $\lambda=1$ differ by $(1+3\rho)-f_1(1)=\rho(3\rho^2+\rho-1)/(1+\rho)^2$. So $\kappa(\rho)=1+3\rho$ when $3\rho^2+\rho\ge1$, and $\kappa(\rho)=(1+6\rho+6\rho^2)/(1+\rho)^2$ otherwise.
+
+\subsection{Proof of Theorem~\ref{abv:thm:generic}}
+
+\emph{The expected relations hold.} Let $Q\in I(V_\alpha)$. For $g\in I(V)$ the series $g(z,\F)$ is zero, so $g(\alpha,\F(\alpha))=0$ in $\C_w$ by Lemma~\ref{abv:lem:conv}. By the Nullstellensatz a power of $Q$ lies in the ideal of $\Qbar[\Y]$ generated by the polynomials $g(\alpha,\Y)$, $g\in I(V)$. So $Q(\F(\alpha))=0$.
+
+\emph{The bad inputs.} Call $\alpha\in\Pcal^w_H$ \emph{bad} if some $Q\notin I(V_\alpha)$ within the budgets has $Q(\F(\alpha))=0$. Let $\ell_0=\log(1/r_0)$ and $H\ge\max(1,\ell_0)$, and put
+\[
+A=H/\ell_0,\qquad B=R=e^{cH},\qquad T=e^{cH}/\ell_0 .
+\]
+For $\alpha\in\Pcal^w_H$ we have $L_w(\alpha)\ge\ell_0$, hence $h(\alpha)\le H\le A\,L_w(\alpha)$ and $h([Q])\le e^{cH}\le T\,L_w(\alpha)$. An exact relation satisfies \eqref{abv:eq:small}. So every bad $\alpha$ lies in $E^w_C(A,B,R,T,\lambda)$ for every $\lambda$, with $C$ the constant of Theorem~\ref{abv:thm:sparse}. Since each $L_w(\alpha)\ge\ell_0$, Theorem~\ref{abv:thm:sparse} gives
+\[
+\#\{\text{bad }\alpha\}\le\frac C{\ell_0}\,\Gamma_\lambda\qquad(0\le\lambda\le1).
+\]
+Here $N=(H/\ell_0)e^{2cH}$ and $S=e^{cH}(1+1/H)$, so $e^{cH}\le S\le2e^{cH}$. Hence, for every real exponent $\beta$,
+\[
+S^\beta\le2^{|\beta|}e^{c\beta H}.
+\]
+This holds whatever the sign of $\beta$. Since $H/\ell_0\ge1$ and $\theta<\rho$,
+\[
+N^{1+\theta}S^{e_\lambda}\le2^{|e_\lambda|}(H/\ell_0)^{1+\rho}e^{cf_1(\lambda)H},\qquad N^{1+\rho}S^{\lambda(\rho-1)}\le2^{|\rho-1|}(H/\ell_0)^{1+\rho}e^{cf_2(\lambda)H}.
+\]
+Choose $\lambda$ attaining the minimum in Lemma~\ref{abv:lem:kappa}. Then
+\begin{equation}\label{abv:eq:badcount}
+\#\{\text{bad }\alpha\}\le C''H^{1+\rho}e^{c\kappa(\rho)H},
+\end{equation}
+with $C''$ depending only on the system, $D$ and $r_0$, and not on $w$.
+
+\emph{The population.} We show that $\Pcal^w_H$ contains at least $c_we^{D(D+1)H}$ elements of degree exactly $D$ for $H\ge H_w$, with $c_w>0$ and $H_w$ depending on $w$, $D$ and $r_0$. Put \mbox{$M_0=\lfloor e^{DH}/(D+1)\rfloor$}. In each case below we give a family of primitive irreducible polynomials $p=\sum_{i\le D}p_iz^i\in\Z[z]$ of degree $D$, with $p_D>0$ and $|p_i|\le M_0$, each having a root $\alpha\in\Qbar$ with $0<|\alpha|_w\le r_0$. Such a root has degree $D$, and its height is $\frac1D$ times the logarithm of the Mahler measure of $p$. So $h(\alpha)\le\frac1D\log((D+1)M_0)\le H$ \cite[Section~1.6]{BombieriGubler}. Distinct $p$ are distinct minimal polynomials and give distinct roots. So it suffices that the family has at least a constant times $M_0^{D+1}$ members. Surroca proved the corresponding count without the condition at $w$: the number of algebraic numbers of degree at most $D$ and height at most $H$ lies between $e^{D(D+1)(H-1)}$ and $e^{D(D+1)(H+1)}$ \cite[Lemme~1.1]{Surroca06}.
+
+\emph{$w$ archimedean.} Take $p_D$ odd in $[M_0/2,M_0]$, $p_0=-2b_0$ with $b_0$ odd in $[1,r_0^DM_0/8]$ and prime to $p_D$, and $p_1,\dots,p_{D-1}$ positive even integers at most $M_0$. Each $p$ is primitive, because $\gcd(p_D,p_0)=1$. It is Eisenstein at $2$, hence irreducible. Also $p(0)<0<p_Dr_0^D-2b_0\le p(r_0)$, so $p$ has a real root in $(0,r_0)$. The embedding of $\Qbar$ in $\C$ given by $w$ maps the roots of $p$ in $\Qbar$ onto its complex roots. So some root $\alpha\in\Qbar$ has $0<|\alpha|_w<r_0$. The number of admissible pairs $(p_D,b_0)$ is at least a constant times $M_0^2$, and there are $\lfloor M_0/2\rfloor^{D-1}$ choices of $p_1,\dots,p_{D-1}$.
+
+\emph{$w$ over a prime $q$.} Put $\epsilon_0=1+D\lceil\ell_0/\log q\rceil$. Then $\gcd(\epsilon_0,D)=1$ and $q^{-\epsilon_0/D}<r_0$. Take $p_D\in[M_0/2,M_0]$ prime to $q$, $p_0=q^{\epsilon_0}b_0$ with $1\le b_0\le M_0/q^{\epsilon_0}$, $q\nmid b_0$ and $\gcd(b_0,p_D)=1$, and $p_1,\dots,p_{D-1}$ positive multiples of $q^{\epsilon_0}$ at most $M_0$. Then $p$ is primitive, since $\gcd(p_D,p_0)=1$. The Newton polygon of $p$ at $q$ is the segment from $(0,\epsilon_0)$ to $(D,0)$, because $v_q(p_i)\ge\epsilon_0$ for $0<i<D$. So every root of $p$ in $\C_q$ has valuation $\epsilon_0/D$. Since $\gcd(\epsilon_0,D)=1$, a root generates an extension of $\Q_q$ whose ramification index is divisible by $D$. So $p$ is irreducible over $\Q_q$, and over $\Q$. All $D$ roots $\alpha\in\Qbar$ satisfy $|\alpha|_w=q^{-\epsilon_0/D}\in(0,r_0)$. By M\"obius inversion over the common divisors prime to $q$, the number of admissible pairs $(p_D,b_0)$ is at least a constant depending on $q$, $r_0$ and $D$ times $M_0^2$, for $M_0$ large. There are $\lfloor M_0/q^{\epsilon_0}\rfloor^{D-1}$ choices of $p_1,\dots,p_{D-1}$.
+
+\emph{Conclusion.} Let $0<\varepsilon<D(D+1)-c\kappa(\rho)$. For $H\ge\max(1,\ell_0,H_w)$, \eqref{abv:eq:badcount} and the population bound give
+\[
+\frac{\#\{\text{bad }\alpha\}}{|\Pcal^w_H|}\le\frac{C''H^{1+\rho}}{c_w}e^{-(D(D+1)-c\kappa(\rho))H}\le C_{w,\varepsilon}e^{-\varepsilon H},
+\]
+and the same bound holds with $\Pcal^w_H$ replaced by its subset of inputs of degree exactly $D$. For smaller $H$ the ratio is at most $1$, which is at most $e^{\varepsilon\max(1,\ell_0,H_w)}e^{-\varepsilon H}$. So the number $\varepsilon$ does not depend on $w$, and the constant in $O(\cdot)$ depends on $w$ only through $c_w$ and $H_w$, that is, through the lower bound for $|\Pcal^w_H|$. Outside the bad inputs the equivalence of Theorem~\ref{abv:thm:generic} holds by definition and by the first step. \qed
+
+
+\begin{remark}\label{abv:rem:finitepop}
+At a finite place $w$ over $q$ with $q^{-1/D}\le r_0$, the set $\Pcal^w_H$ is the set of all $\alpha$ of degree at most $D$ and height at most $H$ with $|\alpha|_w<1$. Indeed $|\alpha|_w<1$ forces $|\alpha|_w\le q^{-1/D}$ for such $\alpha$, since the value group of $\Q_q(\alpha)$ is contained in $q^{\Z/D}$.
+\end{remark}
+\section{Open questions}\label{abv:sec:questions}
+
+\begin{question}[A single input above the threshold]\label{abv:q:single}
+Let $G(z)=z+G(z^d)^t$ with $2\rho^2>1$, for instance $(d,t)=(2,2)$ or $(7,4)$. Is $G(1/b)$ irrational for some integer $b\ge2$? Is $G(q)\in\Z_q$ irrational for some prime $q$? Theorem~\ref{abv:thm:G} shows that the inputs at which $G$ has a good algebraic approximation are sparse, at every place. It decides no single input.
+\end{question}
+
+\begin{question}[Genericity without a budget]\label{abv:q:budget}
+In the setting of Theorem~\ref{abv:thm:sparse}, does the equivalence $Q(\F(\alpha))=0\iff Q\in I(V_\alpha)$ hold for all $Q\in\Qbar[\Y]$ at all $\alpha$ of degree at most $D$ outside a set of density zero in height? Theorem~\ref{abv:thm:generic} allows budgets $e^{cH}$ only.
+\end{question}
+
+\begin{question}[The exponents]\label{abv:q:exponents}
+Is the exponent of $\Gamma_\lambda$ in Theorem~\ref{abv:thm:sparse}, or the exponent $\eta(d,t)$ in Theorem~\ref{abv:thm:G}, optimal?
+\end{question}
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol
+and GPT-6.3 Astra from OpenAI in Codex.
+
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AF25}
+Boris Adamczewski and Colin Faverjon, \emph{{Algebraic independence measures
+  for values of {$E$}-functions and {$M$}-functions}},
+  \href{https://arxiv.org/abs/2502.09999}{arXiv:2502.09999}, 2025.
+
+\bibitem{Becker93}
+Paul-Georg Becker, \emph{{Transcendence of the values of functions satisfying
+  generalized {M}ahler type functional equations}}, J. Reine Angew. Math.
+  \textbf{440} (1993), 111--128.
+
+\bibitem{Becker94}
+\bysame, \emph{{Transcendence measures for the values of generalized {Mahler}
+  functions in arbitrary characteristic}}, Publ. Math. Debrecen \textbf{45}
+  (1994), no.~3-4, 269--282.
+
+\bibitem{BBC15}
+Jason~P. Bell, Yann Bugeaud, and Michael Coons, \emph{{Diophantine
+  approximation of {Mahler} numbers}}, Proc. Lond. Math. Soc. (3) \textbf{110}
+  (2015), no.~5, 1157--1206.
+
+\bibitem{BinyaminiKato}
+Gal Binyamini and Fumiharu Kato, \emph{{Rational points of rigid analytic sets:
+  a {Pila--Wilkie} type theorem}},
+  \href{https://arxiv.org/abs/2203.10530}{arXiv:2203.10530}, 2022.
+
+\bibitem{BombieriGubler}
+Enrico Bombieri and Walter Gubler, \emph{{Heights in {D}iophantine Geometry}},
+  New Mathematical Monographs, vol.~4, Cambridge University Press, Cambridge,
+  2006.
+
+\bibitem{BombieriPila}
+Enrico Bombieri and Jonathan Pila, \emph{{The number of integral points on arcs
+  and ovals}}, Duke Math. J. \textbf{59} (1989), no.~2, 337--357.
+
+\bibitem{BJS22}
+Gareth Boxall, Gareth Jones, and Harry Schmidt, \emph{{Rational values of
+  transcendental functions and arithmetic dynamics}}, J. Eur. Math. Soc.
+  \textbf{24} (2022), no.~5, 1567--1592.
+
+\bibitem{BoxallJones15}
+Gareth~J. Boxall and Gareth~O. Jones, \emph{{Algebraic values of certain
+  analytic functions}}, Int. Math. Res. Not. \textbf{2015} (2015), no.~4,
+  1141--1158.
+
+\bibitem{CFL19}
+Raf Cluckers, Arthur Forey, and Fran{\c c}ois Loeser, \emph{{Uniform
+  {Yomdin--Gromov} parametrizations and points of bounded height in valued
+  fields}}, \href{https://arxiv.org/abs/1902.06589}{arXiv:1902.06589}, 2019.
+
+\bibitem{Flicker79}
+Yuval~Z. Flicker, \emph{{Algebraic independence by a method of {Mahler}}}, J.
+  Austral. Math. Soc. Ser. A \textbf{27} (1979), 173--188.
+
+\bibitem{Greuel}
+Bernd Greuel, \emph{{Algebraic independence of the values of {Mahler} functions
+  satisfying implicit functional equations}}, Acta Arith. \textbf{93} (2000),
+  no.~1, 1--20.
+
+\bibitem{M2}
+Sean Litsey, \emph{{Algebraic independence of values of nonlinear {Mahler}
+  towers at every place}},
+  \href{https://hexagonmath.org/abs/2612.07039}{Hexagon 2612.07039}, 2026.
+
+\bibitem{M1}
+\bysame, \emph{{On the algebraic independence of functions satisfying nonlinear
+  {Mahler} equations}}, \href{https://hexagonmath.org/abs/2612.11662}{Hexagon
+  2612.11662}, 2026.
+
+\bibitem{Marques2608}
+Diego Marques, \emph{{Height rigidity for entire functions}},
+  \href{https://arxiv.org/abs/2608.15891}{arXiv:2608.15891}, 2026.
+
+\bibitem{Masser11}
+David Masser, \emph{{Rational values of the {Riemann} zeta function}}, J.
+  Number Theory \textbf{131} (2011), no.~11, 2037--2046.
+
+\bibitem{MNS}
+Alice Medvedev, Khoa~D. Nguyen, and Thomas Scanlon, \emph{{Skew-invariant
+  curves and the algebraic independence of {Mahler} functions}},
+  \href{https://arxiv.org/abs/2203.05083}{arXiv:2203.05083}, 2022.
+
+\bibitem{MedvedevScanlon14}
+Alice Medvedev and Thomas Scanlon, \emph{{Invariant varieties for polynomial
+  dynamical systems}}, Ann. of Math. (2) \textbf{179} (2014), no.~1, 81--177.
+
+\bibitem{Nishioka82}
+Kumiko Nishioka, \emph{{On a problem of Mahler for transcendency of function
+  values}}, J. Austral. Math. Soc. Ser. A \textbf{33} (1982), 386--393.
+
+\bibitem{Nishioka83}
+\bysame, \emph{{On a problem of Mahler for transcendency of function values
+  {II}}}, Tsukuba J. Math. \textbf{7} (1983), 265--279.
+
+\bibitem{Pila09}
+Jonathan Pila, \emph{{On the algebraic points of a definable set}}, Selecta
+  Math. (N.S.) \textbf{15} (2009), no.~1, 151--170.
+
+\bibitem{Stichtenoth09}
+Henning Stichtenoth, \emph{{Algebraic Function Fields and Codes}}, second ed.,
+  Graduate Texts in Mathematics, vol. 254, Springer, Berlin, 2009.
+
+\bibitem{Surroca06}
+Andrea Surroca, \emph{{Valeurs alg{\'e}briques de fonctions transcendantes}},
+  Int. Math. Res. Not. (2006), Art. ID 16834.
+
+\bibitem{Stacks}
+{The Stacks Project Authors}, \emph{{The {S}tacks Project}},
+  \url{https://stacks.math.columbia.edu}, 2026.
+
+\bibitem{Topfer95comp}
+Thomas T{\"o}pfer, \emph{{An axiomatization of {Nesterenko}'s method and
+  applications on {Mahler} functions {II}}}, Compositio Math. \textbf{95}
+  (1995), no.~3, 323--342.
+
+\bibitem{Topfer96}
+\bysame, \emph{{Simultaneous approximation measures for functions satisfying
+  generalized functional equations of {Mahler} type}}, Abh. Math. Sem. Univ.
+  Hamburg \textbf{66} (1996), 177--201.
+
+\bibitem{Topfer98}
+\bysame, \emph{{Zero order estimates for functions satisfying generalized
+  functional equations of {Mahler} type}}, Acta Arith. \textbf{85} (1998),
+  no.~1, 1--12.
+
+\bibitem{Zorin12}
+Evgeniy Zorin, \emph{{Multiplicity estimates for algebraically dependent
+  analytic functions}},
+  \href{https://arxiv.org/abs/1211.0639}{arXiv:1211.0639}, 2012.
+
+\bibitem{Zorin1309}
+\bysame, \emph{{Algebraic independence and normality of the values of
+  {M}ahler's functions}},
+  \href{https://arxiv.org/abs/1309.0105}{arXiv:1309.0105}, 2013.
+
+\bibitem{ZorOrd}
+\bysame, \emph{{Zero order estimates for analytic functions}}, Int. J. Number
+  Theory \textbf{9} (2013), no.~2, 333--392.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,654 @@
+% Section 5: above weight p.
+\section{Above weight \texorpdfstring{$p$}{p}}\label{sec:high}
+
+This section proves Theorem~\ref{fil:thm:high} and part (iii) of
+Theorem~\ref{fil:thm:findet}. Throughout, case (Z) holds, $w\ge2$, $H=wD$,
+$\fu_w=\bigoplus_{W\le w}\Zp\ell_W$ and $R=\WFp$. Above weight $p$ the jet
+groups have class at least $p$, and Abrashkin's theory is not available. Two
+facts replace it. The first is elementary: on the congruence subgroups
+$K_w(n)$ the logarithm is additive to first order, and a closed subgroup that
+fills $K_w(n)$ modulo $K_w(n+1)$ is all of $K_w(n)$. The second is a
+canonical residue series, the logarithmic $t$-derivative of the chart, whose
+Frobenius columns describe every upper group to first order at every level.
+
+\subsection{The congruence subgroups}\label{fil:sec:Kn}
+
+The groups $K_w(n)$, $n\ge1$, are uniform pro-$p$ groups in the sense of
+\cite{DDMS}, and Lazard's correspondence \cite{Lazard1965} gives their
+logarithms. We need only the following facts, which we prove directly.
+
+\begin{lemma}\label{fil:lem:Kn}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(a)] $\exp$ and $\log$ are inverse bijections between $p^n\fu_w$ and
+$K_w(n)$. For every $X\in\fu_w$ one has $\exp(p^nX)\equiv z+p^nX(z)\bmod p^{2n}$, and for
+$h,h'\in K_w(n)$ the displacements add modulo $p^{2n}$:
+$h\circ h'-z\equiv(h-z)+(h'-z)\bmod p^{2n}$.
+\item[(b)] If $N\subseteq K_w(n)$ is a closed subgroup with
+$NK_w(n+1)=K_w(n)$, then $N=K_w(n)$.
+\item[(c)] Let $M\ge1$ and let $G$ be a closed subgroup with
+$K_w(M)\subseteq G\subseteq K_w(1)$ such that $\log G$ is a $\Zp$-module.
+Then $[G:K_w(M)]=[\log G:p^M\fu_w]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $h\in K_w(n)$ the substitution operator $S_h:F\mapsto F\circ h$ on
+$\Zp[z]/(z^{w+2})$ is $1+N_h$ with $N_h\equiv0\bmod p^n$. The series
+$\log S_h=\sum_{k\ge1}(-1)^{k+1}N_h^k/k$ converges, its terms have valuation
+at least $nk-v_p(k)\ge n$, and it is a derivation, that is, a vector field in
+$p^n\fu_w$. Conversely, for a derivation $D$ with coefficients in $p^n\Zp$ the
+terms of $\exp D=\sum_kD^k/k!$ have valuation at least $nk-v_p(k!)\ge n$. So
+$\exp$ and $\log$ are inverse bijections between $p^n\fu_w$ and $K_w(n)$. The
+term $k$ of $\exp(p^nX)(z)$ has valuation at least $nk-v_p(k!)$, which is at
+least $2n$ for $k\ge2$: for $k<p$ this is $nk\ge2n$, and for $k\ge p$ it
+follows from $v_p(k!)\le(k-1)/(p-1)$ and $(k-2)(p-1)\ge k-1$. Finally
+$(z+X)\circ(z+Y)=z+X+Y+(X(z+Y)-X(z))$, and the last term is divisible by
+$p^{2n}$ when $X,Y\equiv0\bmod p^n$.
+
+(b) We show $NK_w(n+k)=K_w(n)$ for all $k\ge1$ by induction. Let
+$h\in K_w(n+k)$, $h\equiv z+p^{n+k}Y\bmod p^{n+k+1}$. Choose $g\in N$ with
+$g\equiv z+p^nY\bmod p^{n+1}$. Then $S_g=1+N_g$ with
+$N_g\equiv p^nY\partial_z\bmod p^{n+1}$, and
+$S_g^{p^k}=1+\sum_{i\ge1}\binom{p^k}iN_g^i$. The term $i=1$ is
+$\equiv p^{n+k}Y\partial_z\bmod p^{n+k+1}$. For $i\ge2$ its valuation is at
+least $k-v_p(i)+in\ge n+k+1$, since $(i-1)n\ge1+v_p(i)$ for $i\ge2$ and $p$
+odd. So $g^{p^k}\in N$ and $g^{p^k}\equiv h\bmod p^{n+k+1}$, and
+$h\in NK_w(n+k+1)$. As $N$ is closed, $N=K_w(n)$.
+
+(c) For $1\le n<M$ let $\gr_nG$ be the image of $G\cap K_w(n)$ in
+$K_w(n)/K_w(n+1)\cong\fu_w/p\fu_w$, $h\mapsto(h-z)/p^n\bmod p$, and
+$\gr_n\log G$ the image of $\log G\cap p^n\fu_w$ under $X\mapsto X/p^n\bmod p$.
+By (a), $\log(G\cap K_w(n))=\log G\cap p^n\fu_w$, and $\log h\equiv h-z\bmod
+p^{n+1}$ for $h\in K_w(n)$. So the two graded pieces agree, and
+$[G:K_w(M)]=\prod_{n<M}|\gr_nG|=\prod_{n<M}|\gr_n\log G|=[\log G:p^M\fu_w]$.
+\end{proof}
+
+\subsection{Integral logarithms}\label{fil:sec:intlog}
+
+\begin{proof}[Proof of Theorem~\ref{fil:thm:high}\textup{(b)}]
+Let $W\le w$ and $j=a_W(v)$. If $j\ge1$, then $v>WDp^{j-1}$, so
+$G_W(v)\subseteq K_W(j)$ by Theorem~\ref{fil:thm:findet}(ii) at weight $W$.
+As $G_W(v)$ is the truncation of $G_w(v)$, every $g\in G_w(v)$ has
+$b_W(g)\in p^{a_W(v)}\Zp$. If $v>wD/p$, Lemma~\ref{fil:lem:explog}(b) shows that
+every such $g$ is $\exp X$ with $X\in\Lambda_w(v)$. For $\lambda\in\Zp$,
+$g^\lambda\in G_w(v)$ and $\log g^\lambda=\lambda\log g$, since
+$\exp(\lambda X)=\exp(X)^\lambda$ for $\lambda\in\Z$ and both sides are
+continuous in $\lambda$. Finally let $w\ge p+1$, $v\le D$ and $\varepsilon=0$.
+The proof of part (a) below gives $g''\in G_w(v)$ with
+$(x_1,x_2)(g'')\equiv(1,1)\bmod p$, and by
+Lemma~\ref{fil:lem:explog}(c), $x_{p+1}(g'')\equiv-1/p\bmod\Zp$. So $\log g''$
+is not integral.
+\end{proof}
+
+\subsection{The bottom of the filtration}\label{fil:sec:bottom}
+
+\begin{proof}[Proof of Theorem~\ref{fil:thm:high}\textup{(a)}]
+Let $w\ge p+1$, $0<v\le D$ and $\varepsilon=0$. Then
+$\bar\xi_1(\psi_\tau)\ne0$ and $\bar\xi_2(\psi_\tau)\ne0$
+(Section~\ref{fil:sec:xi}). By Theorem~\ref{fil:thm:B} with $k=2$,
+$\Gal(K_2/K)$ is the full group of $2$-jets over $\Fp$, and its upper group at
+$v$ is the image of $\Nott_{(\lceil v/D\rceil)}(\Fp)=\Nott(\Fp)$. The field
+$K_2$ is the fixed field of the reduction modulo $p$ of the jet
+representation through weight $2$, and upper numbering passes to quotients.
+So the reduction of $G_w(v)$ modulo $p$ and modulo weight $3$ is the full
+group of $2$-jets over $\Fp$. This group is abelian, with additive
+coordinates $x_1=b_1$ and $x_2=b_2-b_1^2$. Choose $g,g'\in G_w(v)$ with
+$(b_1,b_2)\equiv(1,1)$ and $(0,1)\bmod p$. Then $(x_1,x_2)$ is $(1,0)$ and
+$(0,1)\bmod p$, and by~\eqref{fil:eq:firstden} $x_{p+1}(g)$ and $x_{p+1}(g')$
+are integral. If $\log g+\log g'=\log g''$ with $g''\in G_w(v)$, then $g''$ is a
+jet over $\Zp$ with $(x_1,x_2)\equiv(1,1)\bmod p$ and $x_{p+1}(g'')\in\Zp$,
+contradicting~\eqref{fil:eq:firstden}. Logarithms commute with truncation,
+so the case $w>p+1$ follows from $w=p+1$. The jet $g''=gg'$ is the element used
+in the proof of part (b).
+\end{proof}
+
+The obstruction is the term of Lie degree $p$ in the exponential: a $p$-th
+root of a product of $p$ factors is needed. Adding brackets to a set of
+generators does not remove it, because the property that fails is additivity.
+Through weight $p$ the exponential is integral on $\mathfrak p^{(p)}$
+(Lemma~\ref{fil:lem:explog}(a)), and~\eqref{fil:eq:firstden} is its first
+denominator. So the weight $p$ in Theorem~\ref{fil:thm:column} is sharp.
+
+\subsection{The residue series}\label{fil:sec:residue}
+
+Let $\theta_t$ be the unique extension of $t\,d/dt$ to the Cohen ring of
+$K^{\rm sep}$. It exists and is unique because the extension is \'etale modulo
+$p$. It is integral, commutes with $\Gamma_K$, and satisfies
+$\theta_t\sigma=p\sigma\theta_t$. We realize the Cohen ring of $K^{\rm sep}$
+inside the Hahn ring $\mathcal H(\Fpbar)$ of Section~\ref{fil:sec:statements},
+and for an element $f$ we write $f_\gamma$ for its coefficient of
+$t^{-\gamma}$. For a jet $F$ whose coefficients lie in a ring carrying
+$\theta_t$ put $\delta_t(F)=(\theta_tF)/F'$, a vector field. Then
+$\delta_t(F\circ G)=G^*(\delta_tF)+\delta_t(G)$, where $G^*X=(X\circ G)/G'$.
+
+Let $Z=P\circ\sigma Z$ be a chart through weight $w$ at full precision and
+$\rho(g)=Z^{-1}\circ g(Z)$. Put
+\[
+ \Theta=\delta_t(Z),\qquad \eta=(\sigma Z)^*(\delta_tP).
+\]
+
+\begin{proposition}\label{fil:prop:theta}
+\leavevmode
+\begin{enumerate}
+\item $\Theta$ has coefficients in the Cohen ring of $K^{\rm sep}$.
+\item $g(\Theta)=\rho(g)^*\Theta$ for every $g\in\Gamma_K$.
+\item $\Theta-p\sigma(\Theta)=\eta$, and $\Theta=\sum_{m\ge0}p^m\sigma^m(\eta)$ is
+the only $p$-adically convergent solution.
+\item The weight-$W$ component of $\eta$ has no exponent of $t$ below $-WD$.
+Hence $\Theta_\gamma=\sum_{m\ge0}p^m\sigma^m(\eta_{\gamma/p^m})$, the weight-$W$
+component of $\Theta_\gamma$ is divisible by $p^{a_W(\gamma)}$, and
+$\Theta_{p\gamma}=p\sigma(\Theta_\gamma)$ for every $\gamma>H/p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\theta_t$ is integral and $Z'$ is a unit jet. (2) $g$ commutes with
+$\theta_t$ and $\rho(g)$ has coefficients in $\Zp$, so
+$\theta_t(gZ)=\theta_t(Z\circ\rho(g))=(\theta_tZ)\circ\rho(g)$, and
+$(gZ)'=(Z'\circ\rho(g))\rho(g)'$. (3) Apply the chain rule to $Z=P\circ\sigma Z$:
+$\theta_tZ=(\theta_tP)\circ\sigma Z+(P'\circ\sigma Z)\,p\sigma(\theta_tZ)$ and
+$Z'=(P'\circ\sigma Z)(\sigma Z)'$. Divide. The operator $1-p\sigma$ is
+invertible on $p$-adically complete modules. (4) The weight-$W$ coefficient of
+$P$ has exponents at least $-WD$. Solving $Z=P\circ\sigma Z$ weight by weight,
+the weight-$W$ coefficient of $Z$ has exponents at least $-WD/p$, so that of
+$\sigma Z$ has exponents at least $-WD$. Weights and exponents add under
+composition, pull-back and division by a unit jet, and $\theta_t$ preserves
+supports. The three consequences follow by comparing coefficients of
+$t^{-\gamma}$ in (3): a term $p^m\sigma^m\eta_{\gamma/p^m}$ of weight $W$ is
+nonzero only if $\gamma/p^m\le WD$, that is, $m\ge a_W(\gamma)$, and
+$\eta_{p\gamma}=0$ in every weight once $p\gamma>H$.
+\end{proof}
+
+\begin{definition}\label{fil:def:Ssig}
+For $v>0$ let $\Ssig(v)$ be the smallest $\Zp$-submodule $S$ of $\fu_w$ with
+$\Theta_\gamma\in S\otimes R$ for all $\gamma\ge v$. Equivalently, $\Ssig(v)$ is
+the $\Zp$-descent of the $R$-span of the $\sigma^i\Theta_\gamma$, $i\in\Z$,
+$\gamma\ge v$.
+\end{definition}
+
+The two descriptions agree because a $\sigma^{\pm1}$-stable $R$-submodule $V$
+of $\fu_w\otimes R$, or of its reduction modulo $p^N$, satisfies
+$V=V^{\sigma=1}\otimes R$. So a $\Zp$-linear form on $\fu_w$ vanishes on
+$\Ssig(v)$ if and only if its $R$-linear extension vanishes on every
+$\Theta_\gamma$, $\gamma\ge v$.
+
+\begin{lemma}\label{fil:lem:Ssig}
+$\Ssig(v)\subseteq\Lambda_w(v)$, and $\Ssig(pv)=p\Ssig(v)$ for $v>H/p$.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{fil:prop:theta}(4): the weight-$W$ component of $\Theta_\gamma$
+is divisible by $p^{a_W(\gamma)}$, $a_W$ is nondecreasing in its argument, and
+$\gamma\mapsto p\gamma$ is a bijection of $[v,\infty)$ onto $[pv,\infty)$.
+\end{proof}
+
+\subsection{First order at every level}\label{fil:sec:firstorder}
+
+We use the Artin--Schreier--Witt criterion in the following form. Let $q_0$
+run through distinct positive integers prime to $p$, and let
+$b_{q_0}\in R/p^N$. Then $\sum_{q_0}[T^{q_0}]b_{q_0}$ lies in
+$(1-\sigma)W_N(\Omega_0)$ only if all $b_{q_0}=0$. Modulo $p$ this is the pole
+at infinity: if $x^p-x=f$ with $x\in\Omega_0$ and $f$ a polynomial in $T$ with
+exponents prime to $p$, then $x$ is a polynomial in some $T^{1/p^n}$, and its
+largest exponent $e_0>0$ gives the exponent $pe_0$ of $f$, so $e_0\notin\Z$. The term $T^{e_0}$ of $x$ must then be cancelled in $x^p-x$ by a term
+$T^{e_0/p}$ of $x$, and so on, which is impossible. Hence $f=0$. In general,
+divide by the least power of $p$ occurring in the $b_{q_0}$ and reduce modulo
+$p$, using that the $\sigma$-fixed elements of $W_N(\Omega_0)$ are
+$\Z/p^N$.
+
+\begin{proposition}\label{fil:prop:firstorder}
+Let $j\ge1$ and $Hp^{j-1}<v\le Hp^j$. Then $G_w(v)\subseteq K_w(j)$, and the image
+of $G_w(v)$ in $K_w(j)/K_w(2j)=p^j\fu_w/p^{2j}\fu_w$ is $\Ssig(v)$ modulo $p^{2j}$.
+\end{proposition}
+
+\begin{proof}
+The inclusion is Theorem~\ref{fil:thm:findet}(ii). The identification of the
+quotient is Lemma~\ref{fil:lem:Kn}(a). Fix a rational $r\ge v$, and let
+$j'\ge j$ be its level, $Hp^{j'-1}<r\le Hp^{j'}$. Let $\iota$ be the
+perturbation $t\mapsto tE$, $E=[1+Tu^r]$, of Section~\ref{fil:sec:all}. It
+commutes with $\sigma$. By Step~2 of the proof of Lemma~\ref{fil:lem:2.5A},
+$\iota(Z)$ is the perturbed chart $Z'$, and by Step~5, for
+$\varsigma\in\Gal(\Omega/\Omega_0)$ the constant jet
+$h_\varsigma=\rho(g_\varsigma)$ satisfies $\varsigma(Z')=Z'\circ h_\varsigma$, and
+these $h_\varsigma$ form $J_r$. Since $\varsigma$ fixes $Z$, the jet
+$Y=Z^{-1}\circ\iota(Z)$ satisfies $\varsigma(Y)=Y\circ h_\varsigma$, so
+$h_\varsigma=Y^{-1}\circ\varsigma(Y)$. From $Z=P\circ\sigma Z$,
+\[
+ Y=Q\circ\sigma Y,\qquad Q=(\sigma Z)^{-1}\circ\bigl(P^{-1}\circ\iota(P)\bigr)\circ\sigma Z .
+\]
+Grade a term of weight $W$ and exponent $e$ by $x=WD+e$. Every term of $P$,
+$\iota(P)$, $\sigma Z$ and their inverses has $x\ge0$, and $x$ is additive under
+composition. So the jets all of whose terms have $x>H$ form a normal subgroup.
+Its terms have positive exponent in every weight $W\le w$, so
+$\sigma$-torsors in it are trivial by forward summation, and it meets the
+constant jets trivially. We work modulo this subgroup and modulo $p^{2j'}$.
+
+By~\eqref{fil:eq:2.3a} at precision $p^{2j'}$,
+$l=\log E\equiv\sum_q\pm[T^q]t^{qr}/q\bmod p^{2j'}$, the sum over positive
+$q\in p^{1-2j'}\Z$. A term with $qr>H$ only produces terms with $x>H$, so
+only $qr\le H$ matters. Then $q\le H/r<p^{1-j'}$, so $v_p(1/q)\ge j'$, and
+$l\equiv0\bmod p^{j'}$ in the relevant range. Since $\iota$ multiplies $t$ by
+$\exp(l)$, $\iota(P)=\sum_kl^k\theta_t^k(P)/k!$, and $v_p(l^k/k!)\ge2j'$ for
+$k\ge2$. Hence $P^{-1}\circ\iota(P)\equiv\exp(l\,\delta_t(P))$ and
+$Q\equiv\exp(l\eta)$ modulo $p^{2j'}$, with $l\eta\equiv0\bmod p^{j'}$. By
+Lemma~\ref{fil:lem:Kn}(a), modulo $K_w(2j')$ the torsor is additive:
+$Y\equiv z+y$ with $y-\sigma y=l\eta$.
+
+In the Hahn ring over $\Omega_0$ every term $ct^e$ with $e\ne0$ is a
+$(\sigma-1)$-coboundary: $ct^e=(1-\sigma)\sum_{n\ge0}\sigma^n(ct^e)$ for $e>0$
+and $ct^e=(\sigma-1)\sum_{n\ge1}\sigma^{-n}(ct^e)$ for $e<0$. For constants,
+$\sigma^{-k}(c)-c$ is a coboundary. The terms of exponent $0$ of $l\eta$ are
+$\pm q^{-1}[T^q]\eta_{qr}$. Write $q=q_0p^{-k}$ with $q_0$ prime to $p$ and
+$k\ge0$. Then $q^{-1}[T^q]\eta_{qr}=q_0^{-1}p^k\sigma^{-k}\bigl([T^{q_0}]\sigma^k(\eta_{q_0rp^{-k}})\bigr)$
+is cohomologous to $q_0^{-1}p^k[T^{q_0}]\sigma^k(\eta_{q_0rp^{-k}})$. Summing
+over $k$ and using Proposition~\ref{fil:prop:theta}(4), $l\eta$ is cohomologous
+to
+\[
+ c_r=\sum_{q_0\ge1,\ p\nmid q_0}\pm\frac{[T^{q_0}]}{q_0}\,\Theta_{q_0r}\pmod{p^{2j'}} .
+\]
+The monodromy of $y-\sigma y=c_r$ is the subgroup of $\fu_w\otimes\Z/p^{2j'}$
+cut out by the $\Zp$-linear forms $\lambda$ for which $\lambda(c_r)$ is a
+coboundary. By the Artin--Schreier--Witt criterion, these are the $\lambda$
+with $\lambda(\Theta_{q_0r})=0$ for all $q_0$. So the image of $J_r$ modulo
+$K_w(2j')$ is the $\Zp$-descent of the $R$-span of the $\sigma^i\Theta_{q_0r}$,
+modulo $p^{2j'}$.
+
+By Corollary~\ref{fil:cor:2.5B} at precision $p^{2j}$, the image of $G_w(v)$
+modulo $K_w(2j)$ is generated by the images of the $J_r$, $r\ge v$. Their sum
+is the descent of the span of the $\sigma^i\Theta_\gamma$, $\gamma\ge v$, since
+every $\gamma\ge v$ is $q_0r$ with $q_0=1$, $r=\gamma$. This is $\Ssig(v)$ modulo
+$p^{2j}$.
+\end{proof}
+
+\subsection{The defect of the column lattice}\label{fil:sec:defect}
+
+Let $c'$ be the least $c\ge0$ with $p^c\fu_w\subseteq\Ssig(H)$. Put
+$A=A_w=\lceil\log_pw\rceil$. For $v>0$ write $\Lambda(v)=\Lambda_w(v)$ and let
+$\bar\ell_W$ be the class of $p^{a_W(v)}\ell_W$ in
+$\Lambda(v)/p\Lambda(v)=\bigoplus_W\Fp\bar\ell_W$. Let $\eta^{(W)}_\beta$ be the
+coefficient of $t^{-\beta}$ in the weight-$W$ component of $\eta$.
+
+\begin{lemma}[top coefficients]\label{fil:lem:top}
+For $1\le W\le w$, $\eta^{(W)}_{WD}=-D\,\xi_W(\psi_\tau)\,l^W$. Hence for $a\ge0$
+the weight-$W$ component of $\Theta_{WDp^a}$ is congruent to
+$p^a\sigma^a(-D\xi_W(\psi_\tau)l^W)$ modulo $p^{a+1}$.
+\end{lemma}
+
+\begin{proof}
+Consider jets $F=z+\sum_Wf_Wz^{W+1}$ over the Hahn ring whose weight-$W$
+coefficient has exponents at least $-WD$, and put
+$\mathrm{top}(F)=z+\sum_W(f_W)_{WD}z^{W+1}$. A product of terms of weights $W_i$
+and exponents $e_i\ge-W_iD$ has exponent $-(\sum W_i)D$ only if every
+$e_i=-W_iD$. So these jets form a group, and $\mathrm{top}$ is a homomorphism to
+the jets over $R$. The same holds for vector fields under pull-back and
+division by $F'$. Since $L=l\,t^{-D}(1+O(t))$ and $\gamma_j(0)=\binom\tau j/\tau$,
+$\mathrm{top}(P)=P_0:=l^{-1}\psi_\tau(lz)$. The coefficient of weight $W$ of $Z$
+has exponents at least $-WD/p>-WD$, so $\mathrm{top}(Z)=z$, and
+$\mathrm{top}(\sigma Z)=P_0^{-1}$ from $Z=P\circ\sigma Z$. The operator $\theta_t$
+multiplies the coefficient of $t^{-WD}$ by $-WD$, so
+$\mathrm{top}(\theta_tP)=-D(zP_0'(z)-P_0(z))$. With $x=P_0^{-1}(y)$,
+$(P_0'\circ P_0^{-1})(P_0^{-1})'=1$ gives
+$\mathrm{top}(\eta)(y)=-D(xP_0'(x)-P_0(x))$. With $\omega=lx$ and
+$X=ly=\psi_\tau(\omega)$ this is
+$-Dl^{-1}(\omega\psi_\tau'(\omega)-\psi_\tau(\omega))=-D\sum_K\xi_Kl^Ky^{K+1}$
+by~\eqref{fil:eq:0.2}. The second statement follows from
+Proposition~\ref{fil:prop:theta}(4), since the weight-$W$ component of
+$\eta_{WDp^{a-m}}$ vanishes for $m<a$.
+\end{proof}
+
+\begin{lemma}[reduction modulo $p\Lambda$]\label{fil:lem:redcol}
+Let $v>0$, $\gamma\ge v$ and $a_W=a_W(v)$. Then
+\[
+ \Theta_\gamma\equiv\sum_W\sigma^{a_W}\bigl(\eta^{(W)}_{\gamma/p^{a_W}}\bigr)\,p^{a_W}\ell_W\pmod{p\Lambda(v)\otimes R},
+\]
+and the $W$-th term vanishes unless $\gamma\le WDp^{a_W}$. At
+$\gamma=WDp^{a_W}$ the $W$-th coefficient is $\sigma^{a_W}(-D\xi_W l^W)$.
+\end{lemma}
+
+\begin{proof}
+The weight-$W$ component of $\Theta_\gamma$ is
+$\sum_mp^m\sigma^m(\eta^{(W)}_{\gamma/p^m})$. A term is nonzero only if
+$WDp^m\ge\gamma\ge v$, so $m\ge a_W$, and modulo $p^{a_W+1}$ only $m=a_W$
+remains. The last statement is Lemma~\ref{fil:lem:top}.
+\end{proof}
+
+\begin{lemma}[stability]\label{fil:lem:Ad}
+Let $\Gamma_w=G_w(0^+)$ be the image of $\Gamma_K$. For every $v>H/p$ the
+lattices $\Ssig(v)$, $\Lambda(v)$ and $p\Lambda(v)$ are stable under
+$\AdW(h)$, the push-forward of vector fields, for every $h\in\Gamma_w$.
+\end{lemma}
+
+\begin{proof}
+For a jet $h$ over $\Zp$, $\AdW(h)\ell_s-\ell_s$ is a $\Zp$-combination of the
+$\ell_{s'}$, $s'>s$, and $a_W(v)$ is nonincreasing in $W$. So $\Lambda(v)$ is
+stable. For $\Ssig(v)$ let $Hp^{j_0-1}<v\le Hp^{j_0}$, $j_0\ge0$, $k\ge1$ and
+$j=j_0+k$. By Proposition~\ref{fil:prop:firstorder} and
+Lemma~\ref{fil:lem:Ssig}, the image of $G_w(p^kv)$ in $K_w(j)/K_w(2j)$ is
+$p^k\Ssig(v)$ modulo $p^{2j}$. Conjugation by a jet $h$ over $\Zp$ acts on this
+quotient by $\AdW(h)$, by Lemma~\ref{fil:lem:Kn}(a), and $G_w(p^kv)$ is normal
+in $\Gamma_w$. So $\Ssig(v)+p^{2j_0+k}\fu_w$ is $\AdW(\Gamma_w)$-stable for every
+$k\ge1$, and so is the intersection $\Ssig(v)$.
+\end{proof}
+
+\begin{lemma}[the action modulo $p$]\label{fil:lem:modp}
+Let $v>0$ and $M=\Lambda(v)/p\Lambda(v)$. Call a \emph{block} a maximal interval
+of weights on which $a_W(v)$ is constant, and its least element its
+\emph{bottom}.
+\begin{enumerate}
+\item[(a)] For every jet $h$ over $\Zp$, $(\AdW(h)-1)\bar\ell_s$ is a combination
+of the $\bar\ell_{s'}$ with $s'>s$ in the block of $s$, and the coefficient of
+$\bar\ell_{s+1}$ is $(1-s)b_1(h)$ when $s+1$ is in the block of $s$.
+\item[(b)] If $h=z+bz^{i+1}$, the coefficient of $\bar\ell_{s+i}$ is $(i-s)b$ when
+$s+i$ is in the block of $s$.
+\item[(c)] Let $T(v)$ be the set of the bottoms $W_0$, together with $W_0+1$ for
+each bottom $W_0\equiv1\bmod p$ such that $W_0+1$ lies in the block of $W_0$.
+Let $I_JM$ be the span of the $(\AdW(h)-1)m$, $h$ a jet over $\Zp$, $m\in M$.
+Then an $\Fp$-linear form on $M$ vanishes on $I_JM$ if and only if it vanishes
+on the $\bar\ell_s$ with $s\notin T(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $h=z+b_1z^2+\cdots$ and $X=z^{s+1}\partial_z$, the push-forward is
+$h'(x)x^{s+1}$ at $x=h^{-1}(y)$, which is
+$y^{s+1}+(1-s)b_1y^{s+2}+O(y^{s+3})$. For $h=z+bz^{i+1}$ it is
+$y^{s+1}+(i-s)by^{s+i+1}+O(y^{s+2i+1})$. In the basis $p^{a_W}\ell_W$ the
+coefficient of $\ell_{s'}$ is multiplied by $p^{a_s-a_{s'}}$, which is divisible
+by $p$ unless $s'$ is in the block of $s$. This gives (a) and (b). For (c), by
+(a) no element of $I_JM$ has a component on a bottom, nor on $W_0+1$ when
+$W_0\equiv1\bmod p$. Conversely let $s'$ lie in a block with bottom $W_0$,
+$s'\notin T(v)$. If $s'=W_0+1$, then $p\nmid1-W_0$, and (b) with $s=W_0$, $i=1$
+gives a vector with a unit coefficient on $\bar\ell_{s'}$ and other components on
+$\bar\ell_{s''}$, $s''>s'$ in the block. If $s'\ge W_0+2$, use (b) with
+$(s,i)=(W_0,s'-W_0)$ or $(W_0+1,s'-W_0-1)$. The factors $s'-2W_0$ and
+$s'-2W_0-2$ differ by $2$, so one is a unit. Descending induction on $s'$
+inside the block gives the claim.
+\end{proof}
+
+If $\varepsilon=0$, then (I) holds \cite[Proposition~5.4]{W2}, so
+$\Gamma=P_\kappa=P_0=\Nott(\Zp)$ by \cite[Theorem~1.1]{W2}, since $\kappa\le\varepsilon$.
+Hence $\Gamma_w$ is the group of all jets over $\Zp$ through weight $w$.
+
+\begin{proposition}[criterion]\label{fil:prop:criterion}
+Assume $\varepsilon=0$ and let $v>H/p$. Then $\Ssig(v)=\Lambda(v)$ if and only if
+there is no nonzero family $(\lambda_q)_{q\in T(v)}$ in $\Fp$ with
+\[
+ \sum_{q\in T(v)}\lambda_q\,\sigma^{a_q(v)}\bigl(\eta^{(q)}_{\gamma/p^{a_q(v)}}\bmod p\bigr)=0\qquad\text{for all }\gamma\ge v .
+\]
+In particular $\Ssig(v)=\Lambda(v)$ if $(v,T(v))$ is \emph{admissible}:
+$\xi_q(\psi_\tau)$ is a unit for every $q\in T(v)$, and the numbers
+$qp^{a_q(v)}$, $q\in T(v)$, are pairwise distinct.
+\end{proposition}
+
+\begin{proof}
+Let $\bar S$ be the image of $\Ssig(v)$ in $M$. By Lemma~\ref{fil:lem:Ad} it is a
+module over the group of all jets. The jets act on $M$ by unipotent operators,
+so if $\bar S+I_JM=M$, then $M/\bar S=I_J(M/\bar S)$, hence $M=\bar S$, hence
+$\Ssig(v)=\Lambda(v)$ by Nakayama's lemma. So $\Ssig(v)=\Lambda(v)$ if and only if
+no nonzero linear form on $M$ vanishes on $\bar S$ and on $I_JM$. By
+Lemma~\ref{fil:lem:modp}(c), the descent remark after
+Definition~\ref{fil:def:Ssig} and Lemma~\ref{fil:lem:redcol}, these forms are
+the families of the statement. Assume admissibility and let $\lambda$ be such a
+family. Order $T(v)$ by $\gamma_q=qDp^{a_q(v)}$, decreasingly. At
+$\gamma=\gamma_q$ the terms with $\gamma_{q'}<\gamma_q$ vanish
+(Lemma~\ref{fil:lem:redcol}), the term $q$ has the unit coefficient
+$\sigma^{a_q}(-D\xi_ql^q)$, and by induction $\lambda_{q'}=0$ for
+$\gamma_{q'}>\gamma_q$. So $\lambda_q=0$.
+\end{proof}
+
+\begin{lemma}[generation]\label{fil:lem:gen}
+If $\varepsilon=0$, then $\fu_w=\Zp[\Gamma_w]\ell_1+\Zp[\Gamma_w]\ell_2$. Hence for
+every $\AdW(\Gamma_w)$-stable lattice $S\subseteq\fu_w$ the exponent of $\fu_w/S$
+is $p^{\max(m_1,m_2)}$, where $m_i$ is the least $c$ with $p^c\ell_i\in S$.
+\end{lemma}
+
+\begin{proof}
+For $s\ge3$, by Lemma~\ref{fil:lem:modp}(b) over $\Zp$,
+$(\AdW(z+z^s)-1)\ell_1=(s-2)\ell_s+(\text{higher weights})$ and
+$(\AdW(z+z^{s-1})-1)\ell_2=(s-4)\ell_s+(\text{higher weights})$. The factors
+differ by $2$, so one is a unit. Descending induction on $s$ from $w$ shows
+that the module contains every $\ell_s$, $s\ge3$.
+\end{proof}
+
+\begin{proposition}\label{fil:prop:defect}
+\leavevmode
+\begin{enumerate}
+\item $c'\ge A_w$. In particular $c'\ge1$ for $w\ge2$.
+\item Let $\Delta_k$ be the least valuation of the $k$-rowed minors of the
+matrix whose columns are the vectors $\sigma^i\Theta_\gamma$, $i\in\Z$,
+$\gamma\ge H$, in the coordinates $\ell_1,\dots,\ell_w$. Then
+$c'=\Delta_w-\Delta_{w-1}$, and $A_w\le c'\le C_w$. The same matrix is obtained
+from the columns $\sigma^i\Theta_H$ and $p\sigma^i\Theta_\gamma$, $H/p<\gamma<H$.
+\item Let $B_w$ be the set of the weights $q\le w$ among $2$ and $p^b+1$,
+$p^b+2$ for $1\le b\le A_w-1$. If $\xi_q(\psi_\tau)$ is a unit for every $q\in B_w$,
+then $\Lambda((p^A+1)D)\subseteq\Ssig(H)$, hence $p\Lambda(H)\subseteq\Ssig(H)$ and
+$c'\le A_w+1$.
+\item Assume $\varepsilon=0$. If $(yD,T(yD))$ is admissible for some integer $y$
+with $w\le y\le p^A$, then $c'=A_w$. In particular, if $\xi_j(\psi_\tau)$ is a
+unit for all $j\le w$ and $w\le p^A-(p^A-1)/(p-1)$, then $c'=A_w$.
+\item If $w=p^A$ and $\xi_w(\psi_\tau)$ is a unit, then $c'\ge A_w+1$.
+\end{enumerate}
+\end{proposition}
+
+By Lucas' theorem $\xi_K(\psi_\tau)$ is a unit if and only if every base-$p$
+digit of $K+1$ is at most the corresponding digit of $\theta=1-1/\tau$. So the
+hypothesis of (3) reads: for $p\ge5$, $\theta_0\ge3$ and $\theta_b\ge1$ for
+$1\le b\le A-1$. For $p=3$, $\theta_1\ge1$, $\theta_b\ge1$ for $2\le b\le A-1$, and
+$\theta_1=2$ if $w\ge5$. It contains $\varepsilon=0$.
+
+\begin{proof}
+(1) $\Ssig(H)\subseteq\Lambda(H)$, whose weight-one part is
+$p^{a_1(H)}\Zp\ell_1$ with $a_1(H)=\#\{a:\ p^a<w\}=A_w$.
+
+(2) $\Ssig(H)\otimes R$ is the $R$-span of the columns, a lattice in
+$\fu_w\otimes R$. If its invariant factors are $p^{d_1},\dots,p^{d_w}$,
+$d_1\le\dots\le d_w$, then $\Delta_k=d_1+\dots+d_k$, and the exponent of
+$\fu_w/\Ssig(H)$ is $p^{d_w}$ by faithful flatness. So
+$c'=\Delta_w-\Delta_{w-1}$. For the bound $c'\le C_w$: by
+Lemma~\ref{fil:lem:2.5C}, $K_w(j+C_w)\subseteq G_w(Hp^j)$, and by
+Proposition~\ref{fil:prop:firstorder} and Lemma~\ref{fil:lem:Ssig} the image of
+$G_w(Hp^j)$ in $K_w(j)/K_w(2j)$ is $p^j\Ssig(H)$ modulo $p^{2j}$. For $j>C_w$ this
+gives $p^{C_w}\fu_w\subseteq\Ssig(H)+p^j\fu_w$ for all $j$, hence
+$p^{C_w}\fu_w\subseteq\Ssig(H)$. For the last sentence write $\gamma>H$ as
+$p^k\gamma_0$ with $k\ge1$ and $H/p<\gamma_0\le H$. Then
+$\sigma^i\Theta_\gamma=p^k\sigma^{i+k}\Theta_{\gamma_0}$.
+
+(3) Put $y=p^A+1$ and $v=yD$. Then $H<v\le pH$, because $p^{A-1}<w\le p^A$.
+One has $a_1(v)=A+1$ and $a_W(v)=A-b$ for $p^b<W\le p^{b+1}$, $0\le b\le A-1$.
+The blocks are $\{1\}$ and the intervals $(p^b,p^{b+1}]$ intersected with
+$[1,w]$. The bottoms are $1$, $2$ and $p^b+1$, $1\le b\le A-1$. The bottoms
+congruent to $1$ modulo $p$ whose successor lies in the same block are the
+$p^b+1$, $b\ge1$. So $T(v)=\{1\}\cup B_w$. The numbers $qp^{a_q(v)}$ are
+$p^{A+1}$, $2p^A$, $p^A+p^{A-b}$ and $p^A+2p^{A-b}$, $1\le b\le A-1$, pairwise
+distinct since $p$ is odd. As $\xi_1(\psi_\tau)$ is a unit in case (Z) and
+$\xi_2(\psi_\tau)$ is a unit by hypothesis, $\varepsilon=0$ and $(v,T(v))$ is
+admissible, so $\Ssig(v)=\Lambda(v)$ by Proposition~\ref{fil:prop:criterion}. Now
+$\Ssig(H)\supseteq\Ssig(v)$ since $v\ge H$, and
+$\Lambda(v)\supseteq\Lambda(pH)=p\Lambda(H)$ since $v\le pH$. As $a_W(v)\le A+1$
+for all $W$, $p^{A+1}\fu_w\subseteq\Lambda(v)$, so $c'\le A+1$.
+
+(4) Let $w\le y\le p^A$ and $v=yD\in[H,p^AD]$ with $(v,T(v))$ admissible. Then
+$\Ssig(H)\supseteq\Ssig(v)=\Lambda(v)$, and $a_W(v)\le a_1(v)=\lceil\log_py\rceil\le
+A$, so $p^A\fu_w\subseteq\Ssig(H)$ and $c'=A$ by (1). For the special case put
+$n=p^A-(p^A-1)/(p-1)=(p-2)(p+\dots+p^{A-1})+(p-1)$, $y=n+1$, and assume
+$w\le n$. Then $p^{A-1}<w<y\le p^A$. For $a\ge1$ the block of the weights with
+$a_W(v)=a$ is $[y/p^a,y/p^{a-1})$, with bottom $W_a=\lfloor n/p^a\rfloor+1$, for
+$1\le a\le A$ ($W_A=1$), as far as $W_a\le w$. The digits of $n$ at the
+positions $1,\dots,A-1$ are $p-2$, so $W_a\equiv-1\bmod p$ for $1\le a\le A-1$:
+no such bottom is $0$ or $1$ modulo $p$. The bottom $1$ has its successor $2$ in
+its block exactly when that block contains $2$. So $T(v)$ consists of $1$, of
+$2$, and of the $W_a\le w$, $1\le a\le A-1$. The numbers
+$x_a=p^aW_a=n-(n\bmod p^a)+p^a$ satisfy
+$x_{a+1}-x_a=(p-1-d_a)p^a=p^a>0$ for the digit $d_a=p-2$, $x_A=p^A$, and
+$2p^A$ exceeds them all. So $(v,T(v))$ is admissible
+when every $\xi_j(\psi_\tau)$ with $j\le w$ is a unit.
+
+(5) Let $w=p^A$, $A\ge1$, and suppose $p^A\ell_1\in\Ssig(H)$. Then
+$p^A\ell_1=\sum_ir_i\sigma^i\Theta_H+s$ with $r_i\in R$ and $s$ an
+$R$-combination of the $\sigma^i\Theta_\gamma$, $\gamma>H$. For $\gamma>H$,
+$\sigma^i\Theta_\gamma=p\sigma^{i+1}\Theta_{\gamma/p}$ with $\gamma/p>H/p$. This is
+divisible by $p$, and its weight-one component by $p^{1+a_1(\gamma/p)}$, where
+$a_1(\gamma/p)\ge\#\{a:\ Dp^a\le H/p\}=A$. The weight-$w$ component of
+$\Theta_H$ is $-D\xi_wl^w$ modulo $p$, and its weight-one component is
+$p^A\sigma^A(-D\xi_1l)$ modulo $p^{A+1}$ (Lemma~\ref{fil:lem:top}). Reduce
+modulo $p$, using $l^{p^A}\equiv\sigma^A(l)\bmod p$. Weight $w$ gives
+$\sum_ir_i\sigma^{i+A}(l)\equiv0$, because $D\xi_w$ is a unit. Weight one,
+divided by $p^A$, gives $1\equiv-D\xi_1\sum_ir_i\sigma^{i+A}(l)\equiv0$, a
+contradiction. So $c'\ge A+1$.
+\end{proof}
+
+\begin{proposition}[the exact value of $c'$]\label{fil:prop:cexact}
+Assume the hypothesis of Proposition~\textup{\ref{fil:prop:defect}(3)}. Then
+$c'=A_w+\delta$ with $\delta\in\{0,1\}$, and $\delta=0$ if and only if
+$\bar\ell_1$, and also $\bar\ell_2$ when $w>2p^{A-1}$, lie in the smallest
+$\Fp$-subspace $N$ of $\Lambda(H)/p\Lambda(H)$ such that $N\otimes\Fpbar$
+contains the reduced columns
+\[
+ c_\gamma=\sum_{W\le w}\sigma^{a_W(H)}\bigl(\eta^{(W)}_{\gamma/p^{a_W(H)}}\bmod p\bigr)\bar\ell_W,\qquad H\le\gamma<pH .
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{fil:prop:defect}(3), $p\Lambda(H)\subseteq\Ssig(H)$ and $c'$ is
+$A$ or $A+1$. The hypothesis contains $\varepsilon=0$, so by
+Lemmas~\ref{fil:lem:Ad} and~\ref{fil:lem:gen}, $c'=A$ if and only if $p^A\ell_1$
+and $p^A\ell_2$ lie in $\Ssig(H)$. Now $p^A\ell_1$ represents $\bar\ell_1$
+because $a_1(H)=A$, and $p^A\ell_2$ represents $\bar\ell_2$ if $a_2(H)=A$, that
+is, $w>2p^{A-1}$, and lies in $p\Lambda(H)$ otherwise. Since $\Ssig(H)$ contains
+$p\Lambda(H)$, the condition is that these classes lie in the image of
+$\Ssig(H)$ in $\Lambda(H)/p\Lambda(H)$. By the descent remark this image is $N$,
+and by Lemma~\ref{fil:lem:redcol} the reduced column of $\Theta_\gamma$ is
+$c_\gamma$, which vanishes for $\gamma\ge pH$.
+\end{proof}
+
+\begin{example}\label{fil:ex:cprime}
+Let $p=3$ and $\tau=2$, for instance $\Phi=[a_2]T^2$, and $w=4$. Here
+$\theta=\frac12$, and $\xi_1=\frac12$, $\xi_2=-\frac12$, $\xi_4=-\frac78$ are
+$3$-adic units, and $A_4=2$. Take $y=4$, $v=H=4D$: $a_W(H)=(2,1,1,0)$, the
+blocks are $\{1\}$, $\{2,3\}$, $\{4\}$, $T(H)=\{1,2,4\}$, and the numbers
+$qp^{a_q}$ are $9,6,4$. So $(H,T(H))$ is admissible, and
+\[
+ \Ssig(4D)=\Lambda_4(4D)=9\Z_3\ell_1+3\Z_3\ell_2+3\Z_3\ell_3+\Z_3\ell_4,\qquad c'=2 .
+\]
+By Theorem~\ref{fil:thm:high}(c), $\log G_4(v)=\Ssig(v)$ for every $v>36D$.
+\end{example}
+
+The proof of Proposition~\ref{fil:prop:defect}(3) gives more than the defect:
+at every $v=p^jv_0>Hp^{c'}$ with $(v_0,T(v_0))$ admissible,
+$\log G_w(v)=p^j\Lambda_w(v_0)=\Lambda_w(v)$, that is,
+$G_w(v)=\{b_W\in p^{a_W(v)}\Zp\}$. Admissibility fails just below a value
+$qDp^a$ shared by two elements of $T(v_0)$, for instance $q$ and $pq$. This is
+why $c'=A_w+1$ at $w=p^{A_w}$.
+
+\subsection{The deep range}\label{fil:sec:deep}
+
+\begin{proof}[Proof of Theorem~\ref{fil:thm:high}\textup{(c)}]
+The statements on $c'$ are Proposition~\ref{fil:prop:defect}. Let $j>c'$ and
+$Hp^{j-1}<v\le Hp^j$. By Lemma~\ref{fil:lem:Ssig},
+$\Ssig(v)=p^j\Ssig(v/p^j)\supseteq p^j\Ssig(H)\supseteq p^{j+c'}\fu_w$. By
+Proposition~\ref{fil:prop:firstorder}, $K_w(j+c')\subseteq G_w(v)K_w(2j)$. Put
+$N=G_w(v)\cap K_w(j+c')$. Then $NK_w(2j)=K_w(j+c')$, and $2j\ge j+c'+1$, so
+$NK_w(j+c'+1)=K_w(j+c')$, and $N=K_w(j+c')$ by Lemma~\ref{fil:lem:Kn}(b). So
+$K_w(2j)\subseteq G_w(v)$, and $G_w(v)$ is the full preimage in $K_w(j)$ of the
+image of $\exp\Ssig(v)$ modulo $K_w(2j)$. By Lemma~\ref{fil:lem:Kn}(a) the
+logarithm is additive on $K_w(j)$ modulo $p^{2j}$, so
+$\log G_w(v)=\Ssig(v)+p^{2j}\fu_w=\Ssig(v)$. This is a lattice contained in
+$\Lambda_w(v)$, and $\log G_w(pv)=p\log G_w(v)$ by Lemma~\ref{fil:lem:Ssig}.
+\end{proof}
+
+The argument needs only $p^{2j-1}\fu_w\subseteq\Ssig(v)$. With
+$v_0=v/p^j\in(H/p,H]$ and $c(v_0)$ the defect of $\Ssig(v_0)$, this is
+$j\ge c(v_0)+1$, and $c'-1\le c(v_0)\le c'$ because
+$\Ssig(v_0)\supseteq\Ssig(H)\supseteq\Ssig(pv_0)=p\Ssig(v_0)$. If
+$\log G_w(v)=\Ssig(v)$ holds at some $v=v_0p^j$, then $K_w(2j)\subseteq G_w(v)$ is
+equivalent to $j\ge c(v_0)$. So the method cannot reach below $Hp^{c'-1}$.
+
+The range $H/p<v\le Hp^{c'}$ has an equivalent form.
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{fil:prop:pthpower}
+The following are equivalent.
+\begin{enumerate}
+\item $\log G_w(v)=\Ssig(v)$ for every $v>H/p$.
+\item $G_w(pv)=\{g^p:\ g\in G_w(v)\}$ for every $v\in(H/p,Hp^{c'}]$.
+\end{enumerate}
+If they hold, then $\log G_w(pv)=p\log G_w(v)$ for every $v>H/p$.
+\end{proposition}
+
+\begin{proof}
+If (1) holds, then $G_w(pv)=\exp(p\Ssig(v))=\{\exp(X)^p:\ X\in\Ssig(v)\}=G_w(v)^p$
+by Lemma~\ref{fil:lem:Ssig}. Conversely, $\log(g^p)=p\log g$, so (2) and the
+deep range give $\log G_w(p^kv)=p^k\log G_w(v)$ for all $k\ge0$. For $k$ large
+the left side is $p^k\Ssig(v)$, and $\fu_w\otimes\Q_p$ is torsion free, so
+$\log G_w(v)=\Ssig(v)$. The last statement is Lemma~\ref{fil:lem:Ssig}.
+\end{proof}
+
+Additivity of $\log G_w(v)$ is not a formal property of closed subgroups of
+$\exp\Lambda_w(v)$, as the next example shows.
+
+\begin{example}\label{fil:ex:nonadditive}
+Let $p=3$, $w=4$ and $4D/3<v\le2D$, so that
+$\Lambda_4(v)=3\Z_3\ell_1+\Z_3\ell_2+\Z_3\ell_3+\Z_3\ell_4$. The closed subgroup
+$G$ generated by $a=\exp(3\ell_1)$ and $b=\exp(\ell_2)$ consists of jets with
+$b_W\in p^{a_W(v)}\Z_3$, and $\log G$ is not closed under addition.
+\end{example}
+
+\begin{proof}
+Here $[\ell_1,\ell_2]=-\ell_3$, $[\ell_1,\ell_3]=-2\ell_4$, and all brackets of
+weight at least $5$ vanish. By the Campbell--Hausdorff formula through degree
+$3$, $\log(a^\alpha b^\beta)=3\alpha\ell_1+\beta\ell_2\pm\frac{3\alpha\beta}2\ell_3
++\frac{3\alpha^2\beta}2\ell_4$. The sign of the $\ell_3$-term depends on the order
+convention, and the $\ell_4$-term does not. Further $\log(a,b)\equiv\pm3\ell_3\bmod
+9\ell_4$, and the third term of the lower central series is
+$\exp(9\Z_3\ell_4)$, which is central. Hence
+$G=\{a^\alpha b^\beta(a,b)^\gamma\exp(9\delta\ell_4)\}$. The elements of $\log G$
+with vanishing $\ell_3$-coefficient are $3\alpha\ell_1+\beta\ell_2+c\ell_4$ with
+$c\equiv3\alpha^2\beta/2\bmod9$, since multiplying by $(a,b)^\gamma$ changes the
+$\ell_4$-coefficient by a multiple of $9$. So $3\ell_1$ and $\ell_2$ lie in
+$\log G$, but $3\ell_1+\ell_2+c\ell_4$ lies in $\log G$ only for $c\equiv3/2\bmod9$,
+and $c=0$ does not qualify.
+\end{proof}
+
+If $G$ is normalized by an element $\exp(\ell_1+\cdots)$, as $G_4(v)$ is
+whenever the weight-one jump at $D$ is present, then the commutators with
+that element put $\ell_3$ and a unit multiple of $\ell_4$ into $\log G$, and
+additivity is restored in this example. So normality of $G_w(v)$ in
+$\Gamma_w$ is an input that any proof of additivity in the remaining range must
+use.
+
+\subsection{Finite determination}\label{fil:sec:findet}
+
+\begin{proof}[Proof of Theorem~\ref{fil:thm:findet}\textup{(iii)}, \textup{(v)}]
+Let $w\ge2$, $c\ge c'$ and $m=2c+1$. For $Hp^c<v\le Hp^{c+1}$ put $j=c+1>c'$.
+By Theorem~\ref{fil:thm:high}(c) and Lemma~\ref{fil:lem:Ssig},
+$\log G_w(v)=\Ssig(v)=p^j\Ssig(v/p^j)\supseteq p^j\Ssig(H)\supseteq p^{c+1+c'}\fu_w
+\supseteq p^m\fu_w$, so $K_w(m)\subseteq G_w(v)$ by Lemma~\ref{fil:lem:Kn}(a).
+Smaller $v$ follow since the filtration decreases. As $K_w(m)$ is the kernel of
+reduction modulo $p^m$, $G_w(v)$ is the full preimage of $\Gamma^v_{\le w,m}$
+for $v\le Hp^{c+1}$. For $x>Hp^c\ge Hp^{c'}$, Theorem~\ref{fil:thm:high}(c)
+gives $\log G_w(px)=p\log G_w(x)$, and $\exp(pX)=\exp(X)^p$, so
+$G_w(px)=\{g^p:\ g\in G_w(x)\}$, and by induction
+$G_w(p^ix)=\{g^{p^i}:\ g\in G_w(x)\}$.
+
+Consequently, for $v<Hp^{c+1}$ the groups $G_w(v)$ and $G_w(v+)$ are the full
+preimages of $\Gamma^v_{\le w,m}$ and $\Gamma^{v+}_{\le w,m}$, so the jumps of the
+filtration in $(0,Hp^{c+1})$ are the jumps of $\Gamma_{\le w,m}$ there, and these
+lie in $\mathcal R_m$ by Corollary~\ref{fil:cor:2.5B}. By the scaling identity,
+$G_w(Hp^{c+1}+)=G_w(Hp^c+)^p$, so $Hp^{c+1}$ is a jump if and only if
+$G_w(Hp^{c+1})\ne G_w(Hp^c+)^p$, both groups being determined by
+$\Gamma^{Hp^{c+1}}_{\le w,m}$ and $\Gamma^{Hp^c+}_{\le w,m}$. For
+$r\in(Hp^c,Hp^{c+1}]$ and $i\ge1$, $p^ir$ is a jump if and only if $r$ is. The
+orders follow from Lemma~\ref{fil:lem:Kn}(c): for $v\le Hp^{c+1}$ and $M\ge m$,
+$\log_p|\Gamma^v_{\le w,M}|=\log_p|\Gamma^v_{\le w,m}|+w(M-m)$, and for
+$Hp^c<x\le Hp^{c+1}$ and $M\ge i+m$,
+$\log_p|\Gamma^{p^ix}_{\le w,M}|=[p^i\log G_w(x):p^M\fu_w]=\log_p|\Gamma^x_{\le w,M-i}|$,
+where indices are written additively in $\log_p$. Everything is therefore
+determined by $\Gamma_{\le w,m}$ on $(0,Hp^{c+1}]$, hence by the groups $J_r$,
+$r\in\mathcal R_m$, $r\le Hp^{c+1}$ (Corollary~\ref{fil:cor:2.5B}).
+
+For $w=1$ the jets are $z+b_1z^2$, $G_1(v)=\{b_1\in p^{a_1(v)}\Zp\}$ with
+$a_1(v)=\#\{a\ge0:\ Dp^a<v\}$, by $u_{1,a}=Dp^a$ (Theorem~\ref{fil:thm:A.4}).
+So $K_1(1)\subseteq G_1(v)$ for $v\le Dp$ and $G_1(pv)=G_1(v)^p$ for $v>D$. This
+is part (v).
+\end{proof}

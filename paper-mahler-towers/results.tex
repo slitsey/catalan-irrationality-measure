@@ -1,14 +1,16 @@
 \section{Setting, hypotheses and statements}\label{sec:results}\label{p1:sec:1}
 
-This section fixes the setting and the notation. It contains the transformation $p$ and the orbit of the point (Lemma~\ref{p1:lem:1.1}), the tower as a correspondence over $p$ and the variety of the correspondence (Lemma~\ref{p1:lem:1.2}), resolutions and the size factor (Proposition~\ref{p1:prop:1.3}), the nondegeneracy conditions, the Siegel property, the growth data and the unit exponents. The section ends with the statements of the general theorem at the complex place and at a finite place, and with the deduction of the two theorems of the introduction.
+This section fixes the setting and the notation. A place $w$ is fixed throughout. The section contains the transformation $p$, the stable disc and the orbit of the point at $w$ (Lemmas~\ref{p1:lem:disc} and~\ref{p1:lem:1.1}), the tower as a correspondence over $p$ and its variety (Lemma~\ref{p1:lem:1.2}), the values of the tower along the orbit (Definition~\ref{p1:def:V}), resolutions and the size factor (Proposition~\ref{p1:prop:1.3}), the nondegeneracy conditions, the Siegel property, the growth data and the unit exponents. The section ends with the two general theorems, the Main Theorem at a place and full independence for triangular systems, and with the deduction of Theorems~\ref{intro:thm:scalar} and~\ref{intro:thm:towers}.
 
-\emph{Generality.} The setting is written for a number field $K_0$ of coefficients and a rational map $p$ with a superattracting fixed point at $0$. Sections~\ref{p2:sec:interface} to~\ref{p6:sec:6} and Section~\ref{p10:sec:10} are proved in this generality. For $K_0=\Q$ and a polynomial $p$ every statement below reduces to its classical form, and the reader interested only in that case may read $K_0=\Q$, $\Ozero=\Z$ and $B=1$ throughout. The independence results of Sections~\ref{p7:sec:7} and~\ref{p7:sec:7.5}, the applications of Sections~\ref{p8:sec:8} and~\ref{p9:sec:9}, and the applications at finite places in Section~\ref{p10:sec:10} are stated over $\Q$ or over a transformation named in each statement.
+\emph{Generality.} The setting is written for a number field $K_0$ of coefficients and a rational map $p$ with a superattracting fixed point at $0$. Sections~\ref{p2:sec:interface} to~\ref{p6:sec:6} are proved in this generality, at every place. For $K_0=\Q$ and a polynomial $p$ every statement below reduces to its classical form, and the reader interested only in that case may read $K_0=\Q$, $\Ozero=\Z$ and $B=1$ throughout. Sections~\ref{cmp:sec} to~\ref{shp:sec} concern the transformation $z^d$, and the applications of Section~\ref{p8:sec:8} name their transformation in each statement.
 
-\subsection{Conventions}\label{p1:sec:1.1}
+\subsection{Places and conventions}\label{p1:sec:1.1}
 
 Throughout, $n\ge1$. We write $Y=(Y_1,\dots,Y_n)$ and $W=(W_1,\dots,W_n)$, and $(z,W,Y)$ are the coordinates of $\mathbb A^{2n+1}$.
 
-$K_0\subset\C$ is a number field, $\delta_0:=[K_0:\Q]$, and $\Ozero$ is its ring of integers. $\Qbar\subset\C$ is the algebraic closure of $\Q$.
+A \emph{place} $w$ is either the archimedean place $w=\infty$, with $\C_w=\C$, or a prime number $w=q$, with $\C_w=\C_q$ the completion of an algebraic closure of $\Q_q$. We write $|\cdot|_w$ for the absolute value of $\C_w$, normalized by $|q|_q=1/q$, and often $|\cdot|$ when $w$ is clear. $\Qbar\subset\C_w$ is the algebraic closure of $\Q$ in $\C_w$.
+
+$K_0\subset\Qbar\subset\C_w$ is a number field with a fixed embedding, $\delta_0:=[K_0:\Q]$, and $\Ozero$ is its ring of integers. The embedding is arbitrary. For $w=q$ it is the same thing as a place $v$ of $K_0$ above $q$ together with an embedding of the completion $K_{0,v}$ in $\C_q$.
 
 $h$ is the absolute logarithmic Weil height. For a polynomial, $\nrm{\cdot}_1$ is the sum of the absolute values of its coefficients and $M(\cdot)$ is its Mahler measure.
 
@@ -34,21 +36,23 @@ N_j:=k^j,\qquad \lamp:=\log_kd\ge1.
 \]
 The case $\lamp=1$ means $d=k$, that is $A=a\,z^k$ and $\deg B\le k$, so $p=a\,z^k/B(z)$. For a polynomial $p$ this is $p=c\,z^k$ with $c\in K_0^\times$. Among rational maps it also contains, for example, $z^k/(1+z^k)$.
 
-The map $\sigma\colon\C((z))\to\C((z))$, $g\mapsto g\circ p$, is an injective field homomorphism, because $p\in z^k\C[[z]]^\times$. It multiplies $\ord_0$ by $k$ and maps $\C(z)$ onto $\C(p(z))$.
+The map $\sigma\colon\C_w((z))\to\C_w((z))$, $g\mapsto g\circ p$, is an injective field homomorphism, because $p\in z^k\C_w[[z]]^\times$. It multiplies $\ord_0$ by $k$ and maps $\C_w(z)$ onto $\C_w(p(z))$.
 
-The homogeneous forms $\widetilde A(u,v):=v^dA(u/v)$ and $\widetilde B(u,v):=v^dB(u/v)$ lie in $\Ozero[u,v]$. They are homogeneous of degree $d$ and have no common zero in $\PP^1(\C)$.
+The homogeneous forms $\widetilde A(u,v):=v^dA(u/v)$ and $\widetilde B(u,v):=v^dB(u/v)$ lie in $\Ozero[u,v]$. They are homogeneous of degree $d$ and have no common zero in $\PP^1(\C_w)$.
+
+The \emph{basin} of $0$ at $w$ is the set of $x\in\C_w$ such that $p^l(x)$ is defined for all $l\ge0$ and $p^l(x)\to0$ in $\C_w$. For $p=c\,z^k$ and $w=q$ it is the disc $|z|_q<|c|_q^{-1/(k-1)}$, and for $p=z^d$ it is the open unit disc of $\C_w$ at every place.
 
 \subsection{The tower as a correspondence}\label{p1:sec:1.3}
 
-\begin{definition}[(C) Correspondence over $p$]\label{p1:def:C}
-The series $f_1,\dots,f_n\in K_0[[z]]$ have positive radius of convergence for the given embedding $K_0\subset\C$, and there are $R_1,\dots,R_n\in\Ozero[z][W,Y]$ with
+\begin{definition}[Condition (C): correspondence over $p$]\label{p1:def:C}
+The series $f_1,\dots,f_n$ lie in $K_0[[z]]$, and there are $R_1,\dots,R_n\in\Ozero[z][W,Y]$ with
 \[
 R_i\bigl(z;f(z),f(p(z))\bigr)=0\quad(1\le i\le n),\qquad \cJ\bigl(z;f(z),f(p(z))\bigr)\neq0\ \text{as a power series},
 \]
 where $\cJ:=\det(\partial R_i/\partial Y_m)_{1\le i,m\le n}$.
 \end{definition}
 
-We call $\gamma(z):=(z,f(z),f(p(z)))$ the \emph{germ}, and put $\Gamma(z):=(z,f_1(z),\dots,f_n(z))\in K_0[[z]]^{n+1}$.
+Under (C) and (Ind) below, the series converge near $0$ at every place of $K_0$, with geometric bounds for their Taylor coefficients (Lemma~\ref{p4:lem:4.1}). In particular they converge near $0$ in $\C_w$. We call $\gamma(z):=(z,f(z),f(p(z)))$ the \emph{germ}, and put $\Gamma(z):=(z,f_1(z),\dots,f_n(z))\in K_0[[z]]^{n+1}$.
 
 The following shapes are contained in (C).
 \begin{itemize}
@@ -58,30 +62,74 @@ The following shapes are contained in (C).
 \item Mixtures of these.
 \end{itemize}
 
-\begin{definition}[(Ind)]\label{p1:def:T0}
+\begin{definition}[Condition (Ind)]\label{p1:def:T0}
 The series $z,f_1,\dots,f_n$ are algebraically independent over $\C$.
 \end{definition}
 
-\begin{definition}[($\Omega$) Domain]\label{p1:def:Omega}
+For series with coefficients in $K_0$ this condition does not depend on the field. A polynomial relation of bounded degree over a field $E\supseteq K_0$ is a nonzero solution in $E$ of a system of linear equations with coefficients in $K_0$, namely the vanishing of the Taylor coefficients. Such a system has a nonzero solution in $E$ if and only if it has one in $K_0$. So (Ind) is the same condition over $K_0$, over $\C_q$ and over $\C$ for any embedding $K_0\subset\C$.
+
+\begin{definition}[Condition ($\Omega$): domain, at $w=\infty$]\label{p1:def:Omega}
 $\Omega\subset\C$ is open, $0\in\Omega$, $p$ is holomorphic on $\Omega$, $p(\Omega)\subset\Omega$, and $p^l(z)\to0$ for every $z\in\Omega$. The $f_i$ extend to meromorphic functions on $\Omega$ that agree with the series near $0$.
 \end{definition}
 
-\emph{The point.} $\alpha\in\Omega$ is algebraic, with $x_l:=p^l(\alpha)\neq0$ for all $l\ge0$. We put $K:=K_0(\alpha)$, with ring of integers $\OO_K$. We write $P_l:=f(x_l)$ when it is defined, $y_l:=(x_l,P_l,P_{l+1})$, and $y_\infty:=(0,f(0),f(0))=\lim y_l$.
+At a finite place the series have no meromorphic continuation, and the values along the orbit are given by Definition~\ref{p1:def:V} below. That definition is used at every place.
+
+\subsection{The stable disc and the orbit at \texorpdfstring{$w$}{w}}\label{p1:sec:disc}
+
+The first task is to find a disc on which $p$ contracts and on which the series converge and may be composed with $p$. By Lemma~\ref{p4:lem:4.1}, applied at the place of $K_0$ given by the embedding, there are $\rho_w\in(0,1]$ and $B_w\ge1$ with
+\begin{equation}\label{p1:eq:coef}
+|[z^m]f_i|_w\le B_w\,\rho_w^{-m}\qquad\text{for all }i,m.
+\end{equation}
+At $w=q$ these are the numbers $\varrho_v^{1/d_v}$ and $B_v^{1/d_v}$ of that lemma, with $d_v:=[K_{0,v}:\Q_q]$. For towers with coefficients in $\Ozero$ one may take $\rho_q=B_q=1$.
+
+Write $A=\sum_{i=k}^{\deg A}a_iz^i$ and $c:=a_k/B(0)\in K_0^\times$, so that $p(z)=c\,z^k(1+O(z))$. At $w=q$ put
+\[
+r_A:=\min_{i>k,\ a_i\ne0}\Bigl(\frac{|a_k|}{|a_i|}\Bigr)^{1/(i-k)},\qquad r_B:=\min\{|\beta|:\beta\in\C_q,\ B(\beta)=0\},
+\]
+each being $\infty$ when the set is empty, and $r_0:=\min(\rho_q,r_A,r_B,|c|^{-1/(k-1)})$. At $w=\infty$ let $r_0\in(0,\rho_\infty)$ be so small that $B$ has no zero and $|p(z)|\le|z|/2$ on $|z|\le r_0$. This is possible since $p(z)=O(z^k)$ and $k\ge2$. The \emph{stable disc} is $D_0:=\{z\in\C_w:|z|<r_0\}$.
+
+\begin{lemma}[The stable disc]\label{p1:lem:disc}
+Assume \textup{(C)} and \textup{(Ind)}.
+\begin{enumerate}
+\item[(a)] The $f_i$ converge on $|z|<\rho_w$. For $z\in D_0\setminus\{0\}$ one has $B(z)\ne0$ and $|p(z)|<|z|$. Hence $p(D_0)\subset D_0$, and $p^l(z)\to0$ for $z\in D_0$. At $w=q$ moreover $|p(z)|=|c|\cdot|z|^k$ on $D_0$.
+\item[(b)] (Substitution.) For $G\in K_0[z,W,Y]$ the formal series $\psi_G:=G(\gamma(z))\in K_0[[z]]$ converges on $D_0$. For $x\in D_0$ its sum is $G(x,f(x),f(p(x)))$, computed with the sums of the series. For $0<r_1<r_0$ there is $C_G$ with $|[z^i]\psi_G|\le C_G\cdot r_1^{-i}$ for all $i$. Hence $\gamma(x)\in\Gbar(\C_w)$ for $x\in D_0$, where $\Gbar$ is the variety of Lemma~\textup{\ref{p1:lem:1.2}}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At $w=\infty$, (a) holds by the choice of $r_0$, with $|p^l(z)|\le2^{-l}|z|$. For (b), the functions $f_i$ and $f_i\circ p$ are holomorphic on $D_0$, because $p(D_0)\subset D_0$ and $r_0<\rho_\infty$. The formal series $f_i\circ p$ is the Taylor series at $0$ of the holomorphic function $f_i\circ p$, and a holomorphic function on a disc centered at $0$ is the sum of its Taylor series there. So $\psi_G$ is the Taylor series of the holomorphic function $G(z,f(z),f(p(z)))$ on $D_0$, and the coefficient bound is Cauchy's estimate on $|z|=r_1$.
+
+Let $w=q$. (a) The convergence is \eqref{p1:eq:coef}. Let $0<|z|<r_0$. Then $|a_iz^i|<|a_kz^k|$ for $i>k$, so $|A(z)|=|a_k|\cdot|z|^k$. Write $B(z)=B(0)\prod_\beta(1-z/\beta)$ over the zeros $\beta$ of $B$ with multiplicity. Since $|z/\beta|<1$, one has $|B(z)|=|B(0)|\ne0$. Hence $|p(z)|=|c|\cdot|z|^k$, and $|c|\cdot|z|^{k-1}<1$.
+
+(b) Fix $r_1<r_0$. Let $\mathfrak B$ be the algebra of the series $h=\sum h_iz^i$ over $\C_q$ with $|h|_{r_1}:=\sup_i|h_i|\,r_1^i<\infty$. This norm is ultrametric, multiplicative on polynomials and submultiplicative on $\mathfrak B$. For $|x|<r_1$, evaluation $h\mapsto h(x)$ is a ring homomorphism $\mathfrak B\to\C_q$, since the Cauchy product of two series with terms tending to $0$ converges to the product. By \eqref{p1:eq:coef} and $r_1<\rho_q$, one has $f_i\in\mathfrak B$ with $|f_i|_{r_1}\le B_q$.
+
+The Taylor series of $p$ lies in $\mathfrak B$ with $|p|_{r_1}=|c|\cdot r_1^k\le r_1$. Indeed $|A|_{r_1}=|a_k|\cdot r_1^k$ since $r_1<r_A$. Next $1/B=B(0)^{-1}\prod_\beta\sum_m(z/\beta)^m$ has $|1/B|_{r_1}\le|B(0)|^{-1}$ since $r_1<r_B$, while $|B|_{r_1}=|B(0)|$. So $|p|_{r_1}\le|c|\cdot r_1^k$. Equality holds because $|A|_{r_1}\le|p|_{r_1}\cdot|B|_{r_1}$. Finally $|c|\cdot r_1^{k-1}<1$.
+
+Write $p^m=\sum_e\pi_{m,e}z^e$. Then $|\pi_{m,e}|\,r_1^e\le|p|_{r_1}^m\le(|c|\cdot r_1^k)^m$. The formal series $f_i\circ p$ has coefficients $\sum_mf_{i,m}\pi_{m,e}$. These sums are finite, since $\pi_{m,e}=0$ for $e<km$. So $|f_i\circ p|_{r_1}\le\sup_m|f_{i,m}|\,r_1^m\le B_q$. At a point $x$ with $|x|<r_1$ the family $f_{i,m}\pi_{m,e}x^e$ ($m\ge0$, $e\ge0$) satisfies
+\[
+|f_{i,m}\pi_{m,e}x^e|\le B_q\cdot\Bigl(\frac{|c|\cdot r_1^k}{\rho_q}\Bigr)^m\Bigl(\frac{|x|}{r_1}\Bigr)^e,\qquad |c|\cdot r_1^k<r_1<\rho_q,\quad |x|<r_1.
+\]
+So it tends to $0$ along the filter of cofinite sets. A family tending to $0$ in a complete ultrametric field may be summed in any order. Hence $(f_i\circ p)(x)=\sum_mf_{i,m}\,p(x)^m=f_i(p(x))$. For rational $p$ the family is infinite in $e$ for each $m$, and the displayed bound handles this. The series $\psi_G$ is a polynomial in $z$, $f_i$ and $f_i\circ p$. So $\psi_G\in\mathfrak B$, and its sum at $x$ is $G(x,f(x),f(p(x)))$. Every point of $D_0$ lies in such a disc.
+
+At both places, $\psi_G=0$ for $G$ in the ideal of $\Gbar$, which gives $\gamma(x)\in\Gbar(\C_w)$.
+\end{proof}
+
+\emph{The point.} $\alpha\in\Qbar\subset\C_w$ lies in the basin of $0$ at $w$, with $x_l:=p^l(\alpha)\neq0$ for all $l\ge0$. We put $K:=K_0(\alpha)\subset\C_w$, with ring of integers $\OO_K$. Let $l_0$ be such that $x_l\in D_0$ for $l\ge l_0$.
 
 \begin{lemma}[The orbit]\label{p1:lem:1.1}
-\textup{(a)} There are $g_1,g_2>0$ and $j_0$ with $g_1N_j\le\log(1/|x_j|)\le g_2N_j$ for $j\ge j_0$.
+\textup{(a)} There are $g_1,g_2>0$ and $j_0\ge l_0$ with $g_1N_j\le\log(1/|x_j|_w)\le g_2N_j$ and $|x_j|_w\le1$ for $j\ge j_0$.
 
 \textup{(b)} There are $u_l,v_l\in\OO_K$, $v_l\neq0$, with $x_l=u_l/v_l$, such that every conjugate of $u_l$ and of $v_l$ has absolute value at most $\exp(C d^l)$. Hence $h(x_l)\le Cd^l$. If $p$ is a polynomial and $K_0=\Q$, one can take $v_l=a_1^{d^l}$ with a fixed integer $a_1\ge1$.
 \end{lemma}
 
 \begin{proof}
-(a) Near $0$ we have $p(z)=c\,z^k(1+O(z))$ with $c\neq0$. So there are $r_0>0$ and $E$ with $|\log(1/|p(z)|)-k\log(1/|z|)|\le E$ for $0<|z|\le r_0$. Put $w_l:=\log(1/|x_l|)$. Since $x_l\to0$, there is $l_0$ with $|x_l|\le r_0$ for $l\ge l_0$ and $w_{l_0}\ge2E/(k-1)+1$. Then $w_{l+1}=kw_l+e_l$ with $|e_l|\le E$ for $l\ge l_0$. Hence
+(a) Near $0$ we have $p(z)=c\,z^k(1+O(z))$ with $c\neq0$. So there are $r>0$ and $E$ with $|\log(1/|p(z)|)-k\log(1/|z|)|\le E$ for $0<|z|\le r$. Put $\omega_l:=\log(1/|x_l|)$. Since $x_l\to0$, there is $l_1$ with $|x_l|\le r$ for $l\ge l_1$ and $\omega_{l_1}\ge2E/(k-1)+1$. Then $\omega_{l+1}=k\omega_l+e_l$ with $|e_l|\le E$ for $l\ge l_1$. Hence
 \[
-\frac{w_{l_0+i}}{k^i}=w_{l_0}+\sum_{m<i}e_{l_0+m}k^{-m-1}
+\frac{\omega_{l_1+i}}{k^i}=\omega_{l_1}+\sum_{m<i}e_{l_1+m}k^{-m-1}
 \]
-lies between $w_{l_0}-E/(k-1)>0$ and $w_{l_0}+E/(k-1)$.
+lies between $\omega_{l_1}-E/(k-1)>0$ and $\omega_{l_1}+E/(k-1)$. At $w=q$ one has the exact formula $\omega_{l+1}=k\omega_l-\log|c|$ for $l\ge l_0$, by Lemma~\ref{p1:lem:disc}(a). So $\log(1/|x_j|)=G_qk^j+\log|c|/(k-1)$ for $j\ge l_0$, with $G_q:=k^{-l_0}(\log(1/|x_{l_0}|)-\log|c|/(k-1))>0$.
 
-(b) Let $a_0\ge1$ be an integer with $a_0\alpha\in\OO_K$. Put $(u_0,v_0):=(a_0\alpha,a_0)$ and $(u_{l+1},v_{l+1}):=(\widetilde A(u_l,v_l),\widetilde B(u_l,v_l))$. These lie in $\OO_K$. By induction $v_l\neq0$ and $u_l/v_l=x_l$. Indeed $v_{l+1}=v_l^dB(x_l)$, and $B(x_l)\neq0$ because $p$ is holomorphic at $x_l\in\Omega$ and $A,B$ are coprime. Moreover $u_{l+1}/v_{l+1}=A(x_l)/B(x_l)$. For an embedding $\tau$ of $K$, the quantity $m_l(\tau):=\log\max(1,|\tau u_l|,|\tau v_l|)$ satisfies
+(b) Let $a_0\ge1$ be an integer with $a_0\alpha\in\OO_K$. Put $(u_0,v_0):=(a_0\alpha,a_0)$ and $(u_{l+1},v_{l+1}):=(\widetilde A(u_l,v_l),\widetilde B(u_l,v_l))$. These lie in $\OO_K$. By induction $v_l\neq0$ and $u_l/v_l=x_l$. Indeed $v_{l+1}=v_l^dB(x_l)$, and $B(x_l)\neq0$ because $p^{l+1}(\alpha)$ is defined and $A,B$ are coprime. Moreover $u_{l+1}/v_{l+1}=A(x_l)/B(x_l)$. For an embedding $\tau$ of $K$ in $\C$, the quantity $m_l(\tau):=\log\max(1,|\tau u_l|,|\tau v_l|)$ satisfies
 \[
 m_{l+1}(\tau)\le d\,m_l(\tau)+\log\max(\nrm{\tau A}_1,\nrm{\tau B}_1),
 \]
@@ -89,6 +137,8 @@ so $m_l(\tau)\le Cd^l$. Since $u_l,v_l$ are integers, $h(x_l)\le[K:\Q]^{-1}\sum_
 
 In the polynomial case over $\Q$, with $B=q_p\in\Z$, we get $v_l=q_p^{e_l}a_0^{d^l}$ with $e_0=0$ and $e_{l+1}=de_l+1\le2d^l$. Replacing $(u_l,v_l)$ by $(u_lw,v_lw)$ with the integer $w=q_p^{2d^l-e_l}a_0^{d^l}$ gives $v_l=a_1^{d^l}$, where $a_1=q_p^2a_0^2$.
 \end{proof}
+
+So the analytic scale is $N_j=k^j$ at every place. The arithmetic scale $d^j$, which governs the height and the denominators of $x_j$, is global and does not depend on $w$.
 
 \subsection{The variety of the correspondence and the root degree}\label{p1:sec:1.4}
 
@@ -119,12 +169,53 @@ The $f_i\circ p$ are algebraic over $F:=\C(z,f)$. Indeed, every $F$-derivation $
 \]
 and the matrix has determinant $\cJ(\gamma)\neq0$. So $\partial=0$. In characteristic $0$ a finitely generated extension without nonzero derivations over $F$ is algebraic. Hence $\dim\Gbar=n+1$ and $\troot=[\C(\gamma):\C(z,f)]$ is finite. The two projections are dominant by (Ind) and (a).
 
-$\Gbar$ is defined over $K_0$. For each bound on the degree, the condition $G(\gamma)=0$ is a system of linear equations in the coefficients of $G$, with coefficients in $K_0$, because the Taylor coefficients of $\gamma$ lie in $K_0$. So $I$ is generated by $I\cap K_0[z,W,Y]$. Since $I$ is prime in $\C[z,W,Y]$, the variety $\Gbar$ is geometrically irreducible, and the degree of the extension of function fields is the same over $K_0$ and over $\C$.
+$\Gbar$ is defined over $K_0$. For each bound on the degree, the condition $G(\gamma)=0$ is a system of linear equations in the coefficients of $G$, with coefficients in $K_0$, because the Taylor coefficients of $\gamma$ lie in $K_0$. So $I$ is generated by $I_{K_0}:=I\cap K_0[z,W,Y]$. Since $I$ is prime in $\C[z,W,Y]$, the variety $\Gbar$ is geometrically irreducible, and the degree of the extension of function fields is the same over $K_0$ and over $\C$. So $I_{K_0}\cdot E[z,W,Y]$ is prime for every algebraically closed field $E\supseteq K_0$, in particular for $E=\C_q$, and $\Gbar(E)$ denotes its zero set in $E^{2n+1}$.
 
 $\Gbar$ is a component of $\cZ$. At a point of the germ with $\cJ\neq0$ the differentials of the $R_i$ are independent. So $\cZ$ is a manifold of dimension $n+1$ there, and it contains $\Gbar$, which has dimension $n+1$.
 
 (d) On the open set $\{\cJ\neq0\}$ of $\cZ$ the tangent space of $\Gbar$ at a point $y$ is $\ker dR(y)$. The projection $\Gbar\to\mathbb A^{n+1}$ to $(z,Y)$ is a dominant map between varieties of dimension $n+1$ in characteristic $0$. So its differential is bijective on a nonempty open set $V$ of $\Gbar$. At $y\in V\cap\{\cJ\neq0\}$ we have $\ker dR(y)\cap\{dz=0,\,dY=0\}=0$, that is, $(\partial R/\partial W)(y)$ is injective.
 \end{proof}
+
+\subsection{Values along the orbit}\label{p1:sec:values}
+
+At the complex place the values of the tower along the orbit can be given by meromorphic continuation. At a finite place this is impossible, and the values are a chosen sequence of points. We use the second description at every place.
+
+\begin{definition}[Condition (V)$_w$: values along the orbit]\label{p1:def:V}
+A sequence $P_l\in\C_w^n$ $(l\ge0)$ satisfies (V)$_w$ if
+\begin{enumerate}
+\item[(V1)] $P_l=f(x_l)$, the sums of the series, for all $l\ge l_0$;
+\item[(V2)] $y_l:=(x_l,P_l,P_{l+1})\in\Gbar(\C_w)$ for all $l\ge0$.
+\end{enumerate}
+The \emph{values of the tower at $\alpha$} are $f(\alpha):=P_0$. We put $y_\infty:=(0,f(0),f(0))=\lim y_l$.
+\end{definition}
+
+Increasing $l_0$ does not change the condition, since $x_l\in D_0$ for $l\ge l_0$ and Lemma~\ref{p1:lem:disc}(b) gives (V2) there.
+
+\begin{lemma}[When (V)$_w$ holds]\label{p1:lem:V}
+Assume \textup{(C)} and \textup{(Ind)}.
+\begin{enumerate}
+\item[(i)] If $\alpha\in D_0$, then $P_l:=f(x_l)$ satisfies \textup{(V)$_w$}, and no other sequence satisfies \textup{(V1)} with $l_0=0$.
+\item[(ii)] Let $w=\infty$, assume \textup{($\Omega$)} with $\alpha\in\Omega$, and assume that every $f_i$ is holomorphic at every $x_l$ and that $(x_l,f(x_l),f(x_{l+1}))\in\Gbar$ for all $l$. Then $P_l:=f(x_l)$ satisfies \textup{(V)$_\infty$}. The condition $(x_l,f(x_l),f(x_{l+1}))\in\Gbar$ holds automatically when $x_l$ lies in the connected component of $\Omega$ that contains $0$, by the identity theorem.
+\item[(iii)] Let the tower be a rational transport, $R_i=W_iQ_i(z;Y)-P_i(z;Y)$. Compute $P_l:=f(x_l)$ for $l\ge l_0$ and then backwards, $P_l:=(P_i/Q_i)(x_l;P_{l+1})$ for $l=l_0-1,\dots,0$, under the hypothesis that $Q_i(x_l;P_{l+1})\neq0$ for every $i$ and every $l<l_0$. Then these values satisfy \textup{(V)$_w$}, and no other values do for the same $l_0$.
+\item[(iv)] For a polynomial transport, \textup{(V)$_w$} holds at every $\alpha$ of the basin with $x_l\ne0$ for all $l$, with the values of \textup{(iii)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Lemma~\ref{p1:lem:disc}(b) with $l_0=0$.
+
+(ii) For large $l$ the point $x_l$ lies in a disc about $0$ contained in $\Omega\cap D_0$ on which the continuation agrees with the series, so (V1) holds. (V2) is the hypothesis. If $x_l$ lies in the component $\Omega'$ of $\Omega$ containing $0$, then for every $G$ in the ideal of $\Gbar$ the function $G(z,f(z),f(p(z)))$ is meromorphic on $\Omega'$, holomorphic at $x_l$, and vanishes near $0$. So it vanishes at $x_l$.
+
+(iii) The set $\cZ\cap\{\prod_iQ_i\ne0\}$ is the graph of $W=P/Q$ over the open set $\{\prod_iQ_i\ne0\}$ of the $(z,Y)$-space. It is irreducible of dimension $n+1$. It contains the germ, because $Q_i(z;f\circ p)\ne0$ as a series by Lemma~\ref{p1:lem:1.2}(a). So it is contained in $\Gbar$, the Zariski closure of the germ. Hence the points $y_l$ computed backwards lie in $\Gbar(\C_w)$, and for $l\ge l_0$ they lie there by Lemma~\ref{p1:lem:disc}(b). Conversely, (V2) with $Q_i(x_l;P_{l+1})\ne0$ forces $W=P/Q$ at $y_l$.
+
+(iv) For $Q_i=1$ the hypothesis of (iii) is empty.
+\end{proof}
+
+For forward towers $F(p(z))=\Psi(z;F(z))$ the values propagate forwards, $P_{l+1}=\Psi(x_l;P_l)$, and (V1) determines nothing backwards. For implicit correspondences several points $y_l$ may lie over $(x_l,P_{l+1})$. In both cases, outside the stable disc and outside the situation of (ii), (V)$_w$ is a hypothesis. The theorems below hold for every choice of values satisfying (V)$_w$ and the nondegeneracy condition (ND)$_w$ of Definition~\ref{p1:def:ND}. Under (V)$_w$ put
+\[
+C_f:=2+\sup_{l,i}|P_{l,i}|_w+\sup_l|x_l|_w,
+\]
+which is finite because $x_l\to0$ and $P_l=f(x_l)\to f(0)$.
 
 \subsection{Resolutions, the size factor and the forward degree}\label{p1:sec:1.5}
 
@@ -168,33 +259,32 @@ The forward degree is attached to $\Gbar$ together with its coordinates $(z,W,Y)
 
 \subsection{Nondegeneracy}\label{p1:sec:1.6}
 
-\begin{definition}[(ND) Nondegenerate orbit at $\alpha$]\label{p1:def:ND}
-With respect to a resolution: for every $l\ge0$,
+\begin{definition}[Condition (ND)$_w$: nondegenerate orbit at $\alpha$]\label{p1:def:ND}
+With respect to a resolution and to values $(P_l)$ satisfying \textup{(V)$_w$}: for every $l\ge0$,
 \begin{enumerate}
-\item[(i)] every $f_i$ is holomorphic at $x_l$, and $y_l\in\Gbar$.
-\item[(ii)] $\cJ(y_l)\neq0$.
-\item[(iii)] $c_b(y_l)\neq0$ for every block $b$.
+\item[(i)] $\cJ(y_l)\neq0$;
+\item[(ii)] $c_b(y_l)\neq0$ for every block $b$.
 \end{enumerate}
 \end{definition}
 
-The second part of (i) is automatic when $x_l$ lies in the connected component of $\Omega$ that contains $0$, by the identity theorem. It is also automatic whenever $\cZ\cap\{\cJ\prod_bc_b\neq0\}$ is irreducible, as for root towers, forward towers and polynomial transports, where $\cZ$ is a graph.
+At $w=\infty$, with the values $P_l=f(x_l)$ of Lemma~\ref{p1:lem:V}(ii), these are conditions on the meromorphic continuations at the points of the orbit.
 
-\begin{definition}[(ND$_0$) Nondegenerate limit point]\label{p1:def:ND0}
+\begin{definition}[Condition (ND$_0$): nondegenerate limit point]\label{p1:def:ND0}
 $\cJ(y_\infty)\neq0$, and $c_b(y_\infty)\neq0$ for every block $b$.
 \end{definition}
 
-Condition (ND) cannot be dropped (Proposition~\ref{p9:prop:9.4.1}). For the defect that replaces (ND) at complex points see Section~\ref{p9:sec:9.3}.
+Condition (ND$_0$) is a condition on the point $y_\infty\in K_0^{2n+1}$. It does not depend on the place. Condition (ND)$_w$ cannot be dropped at the complex place (Proposition~\ref{p9:prop:9.4.1}). For the defect that replaces (ND)$_\infty$ at complex points see Section~\ref{p9:sec:9.3}.
 
 \subsection{The Siegel property}\label{p1:sec:1.7}
 
-\begin{definition}[(AUX$_a$), $1\le a\le n+1$]\label{p1:def:AUX}
-There are $c_0,C_L,C_9>0$ and $\ell_0$ such that for every $\ell\ge\ell_0$ there is $Q^{(\ell)}\in\Z[z,Y]\smallsetminus\{0\}$ of total degree at most $\ell$ with $\log\nrm{Q^{(\ell)}}_1\le C_9\ell^a$ and, for every $j\ge j_0$ with $C_9\ell^a\le N_j$,
+\begin{definition}[Condition (AUX$_a$)$_w$, $1\le a\le n+1$]\label{p1:def:AUX}
+Let $(P_l)$ satisfy \textup{(V)$_w$}. There are $c_0,C_L,C_9>0$ and $\ell_0$ such that for every $\ell\ge\ell_0$ there is $Q^{(\ell)}\in\Z[z,Y]\smallsetminus\{0\}$ of total degree at most $\ell$ with $\log\nrm{Q^{(\ell)}}_1\le C_9\ell^a$ and, for every $j\ge j_0$ with $C_9\ell^a\le N_j$,
 \[
-\exp(-C_L\ell^{n+1}N_j)\le\bigl|Q^{(\ell)}(x_j,f(x_j))\bigr|\le\exp(-c_0\ell^{n+1}N_j).
+\exp(-C_L\ell^{n+1}N_j)\le\bigl|Q^{(\ell)}(x_j,P_j)\bigr|_w\le\exp(-c_0\ell^{n+1}N_j).
 \]
 \end{definition}
 
-The exponent $n+1$ of $\ell$ in the two-sided bound is the exponent of the \emph{gain}. The exponent $a$ is the exponent of the \emph{range}. Property (AUX$_{n+1}$) holds under (C) and (Ind) alone (Theorem~\ref{p4:thm:4.3}). Property (AUX$_a$) with $a=a(\rhog)<n+1$ holds when the defect defined below vanishes (Theorem~\ref{p4:thm:4.6}).
+Since $j_0\ge l_0$, the points are $(x_j,f(x_j))$, and the condition does not depend on the values $P_l$ with $l<l_0$. The exponent $n+1$ of $\ell$ in the two-sided bound is the exponent of the \emph{gain}. The exponent $a$ is the exponent of the \emph{range}. Property (AUX$_{n+1}$)$_w$ holds under (C) and (Ind) alone (Theorem~\ref{p4:thm:4.3}). Property (AUX$_a$)$_w$ with $a=a(\rhog)<n+1$ holds when the defect defined below vanishes (Theorem~\ref{p4:thm:4.6}).
 
 \subsection{Growth, arithmetic radii and the defect}\label{p1:sec:1.8}
 
@@ -217,7 +307,7 @@ and $[z^m]f_i$ is $v$-integral for every finite $v\notin S_f$.
 \log^+|f_i^\tau(z)|\le\Gamma_2\,G_\tau(z)^{-\rhog}\qquad\text{for } z\in\Omega_\tau,\ G_\tau(z)\le\sigma_0.
 \]
 The number $\rhog$ is the \emph{growth exponent}.
-\item[(U3)] \emph{The orbit lies in the domain of the given place.} For the given embedding $\tau=\mathrm{id}$: $x_j\in\Omega_{\mathrm{id}}$ for $j\ge j_0$.
+\item[(U3)] \emph{The orbit.} At $w=\infty$, with the embedding $\mathrm{id}\colon K_0\subset\C$: $x_j\in\Omega_{\mathrm{id}}$ for $j\ge j_0$. At $w=q$ there is no condition.
 \end{itemize}
 The \emph{defect} of the datum is
 \[
@@ -225,7 +315,7 @@ The \emph{defect} of the datum is
 \]
 \end{definition}
 
-For $K_0=\Q$ the defect is $\kappa=-\log R_\infty-\sum_q\log R_q$, with $R_q$ the $q$-adic radius in the usual normalization. For polynomial transports over $c\,z^k$ a datum with defect $0$ exists automatically (Theorem~\ref{p12:thm:A}).
+Since $x_j\to0$ and $\Omega_{\mathrm{id}}$ is an open neighborhood of $0$, condition (U3) holds after enlarging $j_0$. For $K_0=\Q$ the defect is $\kappa=-\log R_\infty-\sum_q\log R_q$, with $R_q$ the $q$-adic radius in the usual normalization. For polynomial transports over $c\,z^k$ a datum with defect $0$ exists automatically (Theorem~\ref{p12:thm:A}). The defect is a sum over all places of $K_0$, and it does not depend on $w$.
 
 \subsection{Unit exponents}\label{p1:sec:1.9}
 
@@ -238,62 +328,80 @@ For a resolution with size factor $\lambda$ put
 and $\upspone:=\max(\lamp-\rhol,0)$ in both cases, used for $r=1$.
 \end{definition}
 
-\subsection{The general theorem}\label{p1:sec:statements}
+\subsection{The general theorems}\label{p1:sec:statements}
 
 The following theorem is the main result of the paper. It is proved in Section~\ref{p6:sec:6}.
 
-\begin{theorem}[Main Theorem]\label{intro:thm:general}\label{p6:thm:main}
-Let $K_0$ be a number field and $p\in K_0(z)$ a rational map with a superattracting fixed point at $0$, of local degree $k\ge2$ and degree $d$ (Section~\ref{p1:sec:1.2}). Assume \textup{(C)}, \textup{(Ind)}, \textup{($\Omega$)}, a resolution with size factor $\lambda$, and \textup{(ND)} at the algebraic point $\alpha\in\Omega$, with $x_l=p^l(\alpha)\neq0$ for all $l$. Let $1\le a\le n+1$ be such that \textup{(AUX$_a$)} holds, and let $1\le r\le n$.
+\begin{theorem}[Main Theorem at a place]\label{intro:thm:general}\label{p6:thm:main}
+Let $w$ be a place, let $K_0\subset\Qbar\subset\C_w$ be a number field, with a fixed and arbitrary embedding, and let $p=A/B\in K_0(z)$ be a rational map with a superattracting fixed point at $0$, of local degree $k\ge2$ and degree $d$ (Section~\ref{p1:sec:1.2}). Assume \textup{(C)}, \textup{(Ind)} and a resolution with size factor $\lambda$. Let $\alpha\in\Qbar\subset\C_w$ be such that $p^l(\alpha)$ is defined, $p^l(\alpha)\to0$ in $\C_w$ and $p^l(\alpha)\neq0$ for all $l$, with values \textup{(V)$_w$}, \textup{(ND)$_w$} and \textup{(AUX$_a$)$_w$} for some $1\le a\le n+1$. Let $1\le r\le n$.
 
-\textup{(a)} If
+\textup{(a)} Let $r\ge2$. If
 \begin{equation}\label{p6:eq:6.1}
 a\,(\rhof+r\rhol+\upsp-1)<n+1-r,
 \end{equation}
-then $\trdeg_\Q\Q(f_1(\alpha),\dots,f_n(\alpha))\ge r$.
+then $\trdeg_\Q\Q(f_1(\alpha),\dots,f_n(\alpha))\ge r$, the values being $P_0\in\C_w^n$.
 
-\textup{(b)} If $a\,(\rhof+\rhol+\upspone-1)<n$, then at least one $f_i(\alpha)$ is transcendental.
+\textup{(b)} Let $r=1$. If $a\,(\rhof+\rhol+\upspone-1)<n$, then at least one $f_i(\alpha)\in\C_w$ is transcendental.
 
-\textup{(c)} \textup{(AUX$_{n+1}$)} always holds. So \textup{(a)} and \textup{(b)} hold with $a=n+1$ and no hypothesis on auxiliary polynomials.
+\textup{(c)} \textup{(AUX$_{n+1}$)$_w$} always holds. So \textup{(a)} and \textup{(b)} hold with $a=n+1$ and no hypothesis on auxiliary polynomials.
 
-\textup{(d)} If the tower has a datum $\fU$ with defect $\kappa\le0$ and growth exponent $\rhog$, then \textup{(AUX$_a$)} holds with $a=a(\rhog)=(1+(n+1)\rhog)/(1+\rhog)$. So \textup{(a)} and \textup{(b)} hold with this $a$. This is the case for $p=c\,z^k$ under the hypotheses of Theorem~\ref{p4:thm:4.9}.
+\textup{(d)} If the tower has a datum $\fU$ with defect $\kappa\le0$ and growth exponent $\rhog$, then \textup{(AUX$_a$)$_w$} holds with $a=a(\rhog)=(1+(n+1)\rhog)/(1+\rhog)$. So \textup{(a)} and \textup{(b)} hold with this $a$. This is the case for $p=c\,z^k$ under the hypotheses of Theorem~\ref{p4:thm:4.9}.
 \end{theorem}
 
-Here $\rhof=\log_k\troot$, $\rhol=\log_k\lambda$, $\lamp=\log_kd$, and $\upsp$, $\upspone$ are the unit exponents of Definition~\ref{p1:def:unit}. The inequality in (a) for $r$ implies the same inequality for every smaller $r$, and it implies the hypothesis of (b). Indeed the left side of the hypothesis of (b) does not decrease with $r$, its right side decreases, and $\upspone\le\upsp$. So part (a) for $r=1$ is implied by part (b). This is why the exponent $\upsp$ is used only for $r\ge2$, and why Theorem~\ref{intro:thm:places} below states (a) for $r\ge2$. The number $\rhof$ may be replaced by any upper bound, and $\lambda$ by the size factor of any resolution. The best choice is $\lambda=\tfwd$.
+Here $\rhof=\log_k\troot$, $\rhol=\log_k\lambda$, $\lamp=\log_kd$, and $\upsp$, $\upspone$ are the unit exponents of Definition~\ref{p1:def:unit}. None of these numbers depends on $w$, and the range exponents $a$ of (c) and (d) do not either. So the inequality is the same at every place. The inequality in (a) for $r$ implies the same inequality for every smaller $r\ge2$, and it implies the hypothesis of (b). Indeed the left side of the hypothesis of (b) does not decrease with $r$, its right side decreases, and $\upspone\le\upsp$. The exponent $\upsp$ is used only for $r\ge2$, because part (a) for $r=1$ is implied by part (b). The number $\rhof$ may be replaced by any upper bound, and $\lambda$ by the size factor of any resolution. The best choice is $\lambda=\tfwd$.
+
+At $w=\infty$ the hypotheses hold in the classical form: under ($\Omega$), with the values $f(x_l)$ given by meromorphic continuation and the conditions of Lemma~\ref{p1:lem:V}(ii). At a finite place (V)$_q$ is automatic in the stable disc and for polynomial transports in the whole basin (Lemma~\ref{p1:lem:V}). In return, (ND)$_q$ is often easier than its complex counterpart. For the towers of the functions $W$, of the jets of $G$ and of the M\"obius fiber with its jets, it holds at every algebraic $\alpha$ with $0<|\alpha|_q<1$ (Lemmas~\ref{p8:lem:Kq} and~\ref{p8:lem:Wq}).
 
 Over $p=z^d$ the theorem takes the form of Corollary~\ref{p6:thm:M}. For triangular root towers it becomes the inequality $\Phi(n,r,\rho)<0$ of Corollary~\ref{p6:cor:6.3}, whose consequences are Theorem~\ref{intro:thm:towers} and Corollary~\ref{p6:cor:6.4}. For forward towers it is Corollary~\ref{p6:cor:6.5}.
 
-The same inequality holds at every finite place. Let $q$ be a prime and $\C_q$ the completion of an algebraic closure of $\Q_q$, and fix an embedding $K_0\subset\Qbar\subset\C_q$. At a finite place the series have no meromorphic continuation. Their values along the orbit are therefore a choice of points $P_l\in\C_q^{n}$ that equal the sums of the series for large $l$ and satisfy $(x_l,P_l,P_{l+1})\in\Gbar(\C_q)$ for all $l$. This is condition (V)$_q$ of Definition~\ref{p10:def:V}. Condition (ND)$_q$ of Definition~\ref{p10:def:NDq} is the nonvanishing of $\cJ$ and of the $c_b$ at these points, and (AUX$_a$)$_q$ of Definition~\ref{p10:def:AUXq} is the Siegel property with the $q$-adic absolute value. The following theorem is proved in Section~\ref{p10:sec:10}.
+For triangular polynomial systems over $z^d$ the second general theorem gives full independence in a wider range. Let $d\ge2$, $s\ge1$ and $r_1,\dots,r_s\ge1$, and put $n=r_1+\dots+r_s$. Write $Y=(Y^{(1)},\dots,Y^{(s)})$, where the block $Y^{(i)}$ is a tuple of $r_i$ variables. For a monomial $Y^\nu$ write $\nu=(\nu^{(1)},\dots,\nu^{(s)})$ accordingly, and let $|\nu^{(i)}|$ be its total degree in the block $Y^{(i)}$.
 
-\begin{theorem}[Main Theorem at $q$]\label{intro:thm:places}\label{p10:thm:10.2}
-Let $K_0\subset\C_q$ be a number field and $p=A/B\in K_0(z)$ as in Section~\ref{p1:sec:1.2}, of local degree $k\ge2$ at $0$ and degree $d$. Assume \textup{(C)}, \textup{(Ind)} and a resolution with size factor $\lambda$. Let $\alpha\in\Qbar\subset\C_q$ be such that $p^l(\alpha)$ is defined, $p^l(\alpha)\to0$ in $\C_q$ and $p^l(\alpha)\neq0$ for all $l$, with values \textup{(V)$_q$}, \textup{(ND)$_q$} and \textup{(AUX$_a$)$_q$}. Let $1\le r\le n$.
-
-\textup{(a)} Let $r\ge2$. If
-\begin{equation}\label{p10:eq:10.2}
-a\,(\rhof+r\rhol+\upsp-1)<n+1-r,
+\begin{definition}[triangular systems]\label{cmp:def:tri}
+A \emph{triangular system over $z^d$} consists of $P=(P^{(1)},\dots,P^{(s)})$ with $P^{(i)}\in K_0[z,Y^{(1)},\dots,Y^{(i)}]^{r_i}$, and of $f=(f^{(1)},\dots,f^{(s)})\in K_0[[z]]^n$ with
+\begin{equation}\label{cmp:eq:sys}
+f(z)=P\bigl(z,f(z^d)\bigr).
 \end{equation}
-then $\trdeg_\Q\Q(f_1(\alpha),\dots,f_n(\alpha))\ge r$, the values being $P_0\in\C_q^{n}$.
+The \emph{own degree} $e_i\ge1$ of the $i$-th block is the maximum of $1$ and of the total degrees in $Y^{(i)}$ of the coordinates of $P^{(i)}$. Put
+\[
+\rho_i:=\max_{k\ge i}\log_de_k,\qquad \rho:=\rho_1=\log_d\max_ke_k,\qquad \Sigma:=\sum_{i=1}^sr_i\rho_i .
+\]
+For $x\in\Qbar$ let $P_x$ be the polynomial map $Y\mapsto P(x,Y)$.
+\end{definition}
 
-\textup{(b)} Let $r=1$. If $a\,(\rhof+\rhol+\upspone-1)<n$, then at least one $f_i(\alpha)\in\C_q$ is transcendental over $\Q$.
+Every polynomial transport over $z^d$ in the sense of Section~\ref{p12:sec:A}, with coefficients in $K_0[z]$, is a triangular system with one block. The root towers of Theorem~\ref{intro:thm:towers} are triangular systems with $n$ blocks of size one. By triangularity, $\det(\partial P/\partial Y)$ is the product of the determinants $\det(\partial P^{(i)}/\partial Y^{(i)})$. In characteristic $0$ the map $P_x$ is dominant if and only if this product does not vanish identically at $z=x$. This is a condition over $\Qbar$, and it does not involve a place. For the systems of Section~\ref{p8:sec:8} it is a nonzero constant times a polynomial in $Y$, so $P_x$ is dominant for every $x$.
 
-\textup{(c)} \textup{(a)} and \textup{(b)} hold with $a=n+1$ and no hypothesis \textup{(AUX)}.
-
-\textup{(d)} If $p=c\,z^k$ with $c\in K_0^\times$, and the series satisfy \textup{(U1)}, \textup{(U2)} as in Theorem~\ref{p4:thm:4.9} with growth exponent $\rhog$, then \textup{(a)} and \textup{(b)} hold with $a=a(\rhog)=(1+(n+1)\rhog)/(1+\rhog)$.
+\begin{theorem}[Full independence at a place]\label{cmp:thm:main}
+Let $w$ be a place, let $K_0\subset\Qbar\subset\C_w$ be a number field with a fixed and arbitrary embedding, and let $(P,f)$ be a triangular system over $z^d$ satisfying \textup{(Ind)}. Assume
+\begin{equation}\label{cmp:eq:cond}
+\rho(\rho+\Sigma)<1.
+\end{equation}
+Then every coordinate of $f$ converges on the open unit disc $\{x\in\C_w:|x|_w<1\}$, and $f(x)=P(x,f(x^d))$ there. Let $\alpha\in\Qbar\subset\C_w$ with $0<|\alpha|_w<1$, and assume that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Then the $n$ coordinates of $f(\alpha)\in\C_w^n$ are algebraically independent over $\Q$.
 \end{theorem}
 
-The inequality in (a) is the inequality of Theorem~\ref{intro:thm:general}, with the same $\rhof$, $\rhol$, $\lamp$ and $\upsp$, and (c), (d) give the same exponents $a$. So the $q$-adic inequality equals the complex one. Condition (ND$_0$) is a condition on numbers of $K_0$, and it enters at $q$ exactly as at the complex place. For the towers of the functions $W$, of the jets of $G$ and of the M\"obius fiber with its jets, condition (ND)$_q$ holds at every algebraic $\alpha$ with $0<|\alpha|_q<1$ (Lemmas~\ref{p10:lem:10.26} and~\ref{p10:lem:10.29}). The applications at finite places are Theorems~\ref{p10:thm:10.24} to~\ref{p10:thm:10.30}.
+The theorem is proved in Section~\ref{cmp:sec}. No hypothesis on the values along the orbit is needed: for a polynomial system over $z^d$ the series themselves converge on the whole open unit disc of $\C_w$.
+
+\begin{remark}[the shape of the condition]\label{cmp:rem:shape}
+For one block, \eqref{cmp:eq:cond} reads $(n+1)\rho^2<1$. A block $k$ with $e_k=1$ contributes $r_k\rho_k$ to $\Sigma$, and $\rho_k=0$ when every later block also has own degree $1$. So for one block of size one with own degree $t$, followed by any number of blocks of own degree $1$, the condition is $2(\log_dt)^2<1$ whatever the number of blocks. The order of the blocks matters only through the maxima $\rho_i$. A block may come early only if the later blocks depend on it.
+\end{remark}
+
+\begin{remark}[root towers]\label{cmp:rem:towers}
+Under the hypotheses of Theorem~\ref{intro:thm:towers} the map $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Indeed its Jacobian determinant is $\prod_ie_i\,b_i(\alpha^{d^l};Y_{<i})\,Y_i^{e_i-1}$, and $b_i(\alpha^{d^l};\cdot)$ is a nonzero polynomial because its value at $f_{<i}(\alpha^{d^{l+1}})$ is nonzero. Since $\rho_i\le\log_dt$ for $t=e_1\cdots e_n$, condition~\eqref{cmp:eq:cond} is implied by $(n+1)(\log_dt)^2<1$. So Theorem~\ref{cmp:thm:main} contains the full independence statement of Theorem~\ref{intro:thm:towers}, in the wider range $\rho(\rho+\Sigma)<1$ and without the condition $f_i(\alpha^{d^{l+1}})\neq0$.
+\end{remark}
+
+Theorem~\ref{cmp:thm:main} is the case of one place of the joint inequality of Section~\ref{adl:sec}, which bounds the total weight of the places at which a polynomial is very small at the values (Theorem~\ref{adl:thm:measure}).
 
 \subsection{Proof of the theorems of the introduction}\label{p1:sec:proofs}
 
-Both theorems are instances of Theorem~\ref{intro:thm:general} over $p=z^d$, where the basin of $0$ is the unit disc $\DD$. In both, the functions form a polynomial transport $f=\varphi(z;f(z^d))$ over $z^d$, with $\varphi$ polynomial in $z$ and $Y$ and with coefficients in $K_0$. By Proposition~\ref{p12:prop:A.1} they extend holomorphically to $\DD$, so ($\Omega$) holds with $\Omega=\DD$. By Theorem~\ref{p12:thm:A}, applied with $c=1$, the weight $\omega=(1,\dots,1)$ and $\tau_\varphi$ the total degree in $Y$ of the transport, they have a datum with defect $0$ and growth exponent $\log_d\tau_\varphi$, and (AUX$_a$) holds with $a=a(\log_d\tau_\varphi)$. Since $\DD$ is connected, the second part of (ND)(i) is automatic.
+Both theorems are instances of Theorem~\ref{p6:thm:main} over $p=z^d$, whose basin is the open unit disc of $\C_w$. In both, the functions form a polynomial transport $f=\varphi(z;f(z^d))$ over $z^d$, with $\varphi$ polynomial in $z$ and $Y$ and with coefficients in $K_0$. At $w=\infty$ they extend holomorphically to the unit disc by Proposition~\ref{p12:prop:A.1}. At $w=q$ they converge on the open unit disc of $\C_q$, because Proposition~\ref{p12:prop:A.3}(b) with $c=1$ gives $\sup_m|[z^m]f_i|_qr^m<\infty$ for every $r<1$. So (V)$_w$ holds at every $\alpha$ with $0<|\alpha|_w<1$, with $P_l=f(x_l)$ for all $l$, by Lemma~\ref{p1:lem:V}(iv). By Theorem~\ref{p12:thm:A}, applied with $c=1$, the weight $\omega=(1,\dots,1)$ and $\tau_\varphi$ the total degree in $Y$ of the transport, they have a datum with defect $0$ and growth exponent $\log_d\tau_\varphi$. So (AUX$_a$)$_w$ holds with $a=a(\log_d\tau_\varphi)$, by Theorem~\ref{p4:thm:4.6}.
 
 \begin{proof}[Proof of Theorem~\ref{intro:thm:scalar}]
 Here $n=1$, $f_1=G$ and $R_1=q_\varphi\,(W_1-\varphi(z,Y_1))$, with a nonzero integer $q_\varphi$ such that $q_\varphi\varphi$ has coefficients in $\Ozero$. Condition (Ind) says that $G$ is transcendental over $\C(z)$. Then $z$ and $G(z^d)$ are algebraically independent over $\C$, as in Lemma~\ref{p1:lem:1.2}(a). Since $\partial\varphi/\partial Y$ is a nonzero polynomial, $\cJ(\gamma)=-q_\varphi(\partial\varphi/\partial Y)(z,G(z^d))$ is a nonzero series, and (C) holds. On $\Gbar$ the coordinate $Y_1$ satisfies $\varphi(z,Y_1)-W_1=0$, an equation of degree $t$ over $K_0(z,W_1)$. So $\troot\le t$ and $\rhof\le\rho:=\log_dt$.
 
-A resolution is given by one block $\beta_1=\{1\}$ and $E_1(X):=q_\varphi(\varphi(z,X)-W_1)$. Its leading coefficient $c_1=q_\varphi\varphi_t(z)$ is free of $W$. The coefficients $c_{1,\kappa}$ are free of $W$ for $\kappa<t$, and $c_{1,t}c_1^{t-1}$ has degree $1\le t$ in $W_1$. Take $g_z:=t\deg_z(q_\varphi\varphi)$. So $A=(1)$ and $L=0$ satisfy the conditions of Definition~\ref{p1:def:res}, and the size factor is $\lambda=1$, so $\rhol=0$. Condition (ND) at $\alpha$ is $\cJ(y_l)=-q_\varphi(\partial\varphi/\partial Y)(x_l,G(x_{l+1}))\neq0$ and $c_1(y_l)=q_\varphi\varphi_t(x_l)\neq0$ for all $l\ge0$, which is the hypothesis. With $\lamp=1$ and $\rhol=0$ we get $\upspone=1$.
+A resolution is given by one block $\beta_1=\{1\}$ and $E_1(X):=q_\varphi(\varphi(z,X)-W_1)$. Its leading coefficient $c_1=q_\varphi\varphi_t(z)$ is free of $W$. The coefficients $c_{1,\kappa}$ are free of $W$ for $\kappa<t$, and $c_{1,t}c_1^{t-1}$ has degree $1\le t$ in $W_1$. Take $g_z:=t\deg_z(q_\varphi\varphi)$. So $A=(1)$ and $L=0$ satisfy the conditions of Definition~\ref{p1:def:res}, and the size factor is $\lambda=1$, so $\rhol=0$. Condition (ND)$_w$ at $\alpha$ is $\cJ(y_l)=-q_\varphi(\partial\varphi/\partial Y)(x_l,G(x_{l+1}))\neq0$ and $c_1(y_l)=q_\varphi\varphi_t(x_l)\neq0$ for all $l\ge0$, which is the hypothesis. With $\lamp=1$ and $\rhol=0$ we get $\upspone=1$.
 
-The total degree of the transport in $Y$ is $t\ge2$, so $a=a(\rho)=(1+2\rho)/(1+\rho)$. The hypothesis of Theorem~\ref{intro:thm:general}(b) reads $a(\rho)\rhof<1$. It is implied by $a(\rho)\rho<1$, that is $(1+2\rho)\rho<1+\rho$, that is $2\rho^2<1$. This is $\log_dt<1/\sqrt2$, that is $d>t^{\sqrt2}$.
+The total degree of the transport in $Y$ is $t\ge2$, so $a=a(\rho)=(1+2\rho)/(1+\rho)$. The hypothesis of Theorem~\ref{p6:thm:main}(b) reads $a(\rho)\rhof<1$. It is implied by $a(\rho)\rho<1$, that is $(1+2\rho)\rho<1+\rho$, that is $2\rho^2<1$. This is $\log_dt<1/\sqrt2$, that is $d>t^{\sqrt2}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{intro:thm:towers}]
-The tower is a triangular root tower over $z^d$, of shape (S1) of Section~\ref{p5:sec:5.8}. There $\lambda=1$, $\troot\le e_1\cdots e_n=t$, and (ND) is the stated condition on $\alpha$. The transport has total degree at most $t$ in $Y$, so Theorem~\ref{p12:thm:A} gives a datum with defect $0$ and growth exponent $\rhog\le\rho=\log_dt$. If $\rhog=\rho$, Corollary~\ref{p6:cor:6.3}(iii) gives the conclusion under $\Phi(n,r,\rho)<0$. If $\rhog<\rho$, Corollary~\ref{p6:cor:6.3}(ii) requires $a(\rhog)\rho<n+1-r$, which is implied by $a(\rho)\rho<n+1-r$, that is by $\Phi(n,r,\rho)<0$. The statement on full independence is the case $r=n$, since $\Phi(n,n,\rho)=(n+1)\rho^2-1$ (Corollary~\ref{p6:cor:6.4}).
+The tower is a triangular root tower over $z^d$, of shape (S1) of Section~\ref{p5:sec:5.8}. There $\lambda=1$, $\troot\le e_1\cdots e_n=t$, and (ND)$_w$ is the stated condition on $\alpha$. The transport has total degree at most $t$ in $Y$, so Theorem~\ref{p12:thm:A} gives a datum with defect $0$ and growth exponent $\rhog\le\rho=\log_dt$. If $\rhog=\rho$, Corollary~\ref{p6:cor:6.3}(iii) gives the conclusion under $\Phi(n,r,\rho)<0$. If $\rhog<\rho$, Corollary~\ref{p6:cor:6.3}(ii) requires $a(\rhog)\rho<n+1-r$, which is implied by $a(\rho)\rho<n+1-r$, that is by $\Phi(n,r,\rho)<0$. The statement on full independence is the case $r=n$, since $\Phi(n,n,\rho)=(n+1)\rho^2-1$ (Corollary~\ref{p6:cor:6.4}).
 \end{proof}

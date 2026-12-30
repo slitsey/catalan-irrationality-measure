@@ -1,0 +1,298 @@
+\section{Algebraic families}\label{sec:algebraic}
+
+We now prove Theorem~\ref{thm:A}. The proof has three steps. First, an algebraic
+family with an algebraic center is polynomial. This uses bounds at every place of
+a number field and an average over the complex embeddings. Second, polynomial
+families are compared with each other and with their shifts, which gives the
+list. Third, a family with a transcendental center is specialized to infinitely
+many algebraic centers, which the list does not allow outside the translation
+case.
+
+Recall the translation identity
+\begin{equation}\label{alg:eq:T}
+  P\bigl(z,T+B(z^d)\bigr)=p(T)+B(z),\qquad B\in\Qbar[z],\ B(0)=0. \tag{T}
+\end{equation}
+Comparing the coefficients of $T^{t-1}$ shows that \eqref{alg:eq:T} can hold
+only for
+\begin{equation}\label{alg:eq:Bcand}
+  t\,B(z^d)=[T^{t-1}]\bigl(p(T)-P(z,T)\bigr).
+\end{equation}
+
+\subsection{Two elementary facts}
+We use twice that a linear system with infinitely many equations and finitely
+many unknowns has the same solutions over a field and over an extension field.
+
+\begin{lemma}\label{alg:lem:descent}
+Let $F\subset E$ be fields and let $f\in F[[z]]$. If $f$ is algebraic over
+$E(z)$, then there is a nonzero $D\in F[z,T]$ with $D(z,f)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $D=\sum_{a\le A,\,b\le B}c_{ab}z^aT^b$ with $D(z,f)=0$ and some
+$c_{ab}\in E$ nonzero. The conditions $[z^m]D(z,f)=0$, $m\ge0$, are linear
+equations in the finitely many unknowns $c_{ab}$, with coefficients in $F$. A
+finite subset of them has the same solutions as the whole system over $F$, and
+the rank of a matrix over $F$ does not change over $E$. So the system has a
+nonzero solution over $F$.
+\end{proof}
+
+\begin{lemma}\label{alg:lem:finite}
+If a center history takes only finitely many values, it is periodic.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the finite set of values taken for infinitely many indices. For
+$c\in F$, $p(c)$ is taken infinitely often, so $p(F)\subset F$. Each $c\in F$ is
+$u_i$ for infinitely many $i$, and $u_{i+1}$ takes some value $c'\in F$ for
+infinitely many of these $i$, so $p(F)=F$. Thus $p$ permutes $F$. For large $i$
+all $u_i$ lie in $F$, and then $u_{i+1}$ is the unique preimage of $u_i$ in $F$.
+So a tail of $u$ is periodic for the permutation, and the earlier entries are
+forward images of a periodic point. Hence $u$ is periodic.
+\end{proof}
+
+\subsection{Bounds at every place}
+Let $k$ be a number field and $v$ a place of $k$. We fix an algebraically closed
+complete field $\C_v$ containing the completion of $k$ at $v$, and consider all
+embeddings $\iota:\Qbar\to\C_v$ over $k$. For a power series $f$ over $\C_v$ and
+$0<\rho\le1$ let $\|f\|_\rho=\sup_m|[z^m]f|_v\rho^m$ be the Gauss norm when $v$ is
+finite. It is multiplicative. Let $A_v=\max(1,\max|c|_v)$, the maximum over the
+coefficients $c$ of $P$.
+
+\begin{lemma}\label{alg:lem:local}
+Let $u$ be a center history with $u_0\in k$, and assume $P\in k[z,T]$.
+\begin{enumerate}
+\item If $v$ is finite, then $|\iota(u_i)|_v\le\max(A_v,|u_0|_v)$ for all $i$ and
+all $\iota$. For all but finitely many $v$ this bound is $1$ and all Taylor
+coefficients of all $H_i$ are $v$-integral under every $\iota$.
+\item If $v$ is finite, there are $r_v\in(0,1)$ and $i_v$, independent of
+$\iota$, such that $\|\iota(H_i)-\iota(u_i)\|_{r_v}<1$ for $i\ge i_v$. Every
+$\iota(H_i)$ converges on the open unit disc of $\C_v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $|T|_v>A_v$ and $|z|_v\le1$, the term $T^t$ strictly dominates the other
+terms of $P(z,T)$, so $|P(z,T)|_v=|T|_v^t>|T|_v$. The argument of
+Lemma~\ref{his:lem:bound} gives the bound. If the coefficients of $P$ and $u_0$
+are $v$-integral, the bound is $1$, and the Taylor coefficients are integral by
+\eqref{his:eq:trunc}, since they are polynomials with integral coefficients in
+the centers.
+
+(2) Let $M$ be the bound of (1). For power series $S,S'$ with
+$\|S\|_\rho,\|S'\|_\rho\le M+1$ the ultrametric inequality gives
+$\|P(z,S)-P(z,S')\|_\rho\le L\|S-S'\|_\rho$, and
+$\|P(z,c)-p(c)\|_\rho\le L\rho$ for constants $|c|_v\le M$, with
+$L=A_v(M+1)^t$. The proof of Proposition~\ref{his:prop:interp} with $b_j=0$,
+read in Gauss norms, shows that the truncations $D_r(z,u_{i+r})$ converge in
+$\|\cdot\|_{r_v}$ for small $r_v$ and large $i$, with
+$\|\iota(H_i)-\iota(u_i)\|_{r_v}<1$. By \eqref{his:eq:trunc} their limit is the
+formal series $\iota(H_i)$. The functional equation then gives convergence on
+$|z|_v<r_v^{1/d^m}$ for every $m$, hence on the open unit disc.
+\end{proof}
+
+\subsection{Polynomiality}
+\begin{proposition}\label{alg:prop:poly}
+Let $u$ be a center history with $u_0$ algebraic. If $H_0$ is algebraic over
+$\C(z)$, then every $H_i$ is a polynomial.
+\end{proposition}
+
+\begin{proof}
+Let $k$ be a number field containing $u_0$ and the coefficients of $P$. The
+Taylor coefficients of $H_0$ are algebraic by \eqref{his:eq:trunc}. By
+Lemma~\ref{alg:lem:descent} with $F=\Qbar$ there is a nonzero $D\in\Qbar[z,T]$
+with $D(z,H_0)=0$. Enlarge $k$ to contain its coefficients. The Taylor
+coefficients of the $H_i$, and the centers $u_i$, may still lie in number fields
+of unbounded degree. The bounds below are uniform over all embeddings.
+
+Write $D=\sum_{j=0}^mD_j(z)T^j$ with $D_m\ne0$. We claim: for every place $v$ of
+$k$ there are $i_v$ and $B_v\ge1$ such that for $i\ge i_v$ every Taylor
+coefficient $c$ of $H_i$ satisfies $|\iota(c)|_v\le B_v$ for all
+$\iota:\Qbar\to\C_v$ over $k$, and $B_v=1$ for all but finitely many $v$.
+
+\emph{Finite places.} For almost all $v$ this is
+Lemma~\ref{alg:lem:local}(1) with $i_v=0$ and $B_v=1$. Let $v$ be one of the
+remaining finite places and fix $\iota$. By Lemma~\ref{alg:lem:local}(2) the
+Gauss norms $\|\iota(H_0)\|_\rho$ are finite for $\rho<1$. As $\rho\uparrow1$,
+$\|D_m\|_\rho$ is bounded below by a positive constant and the $\|D_j\|_\rho$
+are bounded above. If $\|\iota(H_0)\|_\rho$ were large, the term
+$D_m\iota(H_0)^m$ would have strictly larger Gauss norm than every other term
+of $D(z,\iota(H_0))=0$. So $\|\iota(H_0)\|_\rho\le B$ for all $\rho<1$, with $B$
+depending only on $D$ and $v$. If $\|H_{i+1}(z^d)\|_\rho=\|H_{i+1}\|_{\rho^d}$
+exceeds $A_v$, then the top term of $P$ dominates and
+$\|H_i\|_\rho=\|H_{i+1}\|_{\rho^d}^t$. Hence
+\[
+  \|\iota(H_{i+1})\|_{\rho^d}\le\max\bigl(A_v,\|\iota(H_i)\|_\rho^{1/t}\bigr),
+\]
+and by induction $\|\iota(H_i)\|_{\rho^{d^i}}\le\max(A_v,B)$ for all
+$\rho<1$. Letting $\rho\uparrow1$ bounds every coefficient of $\iota(H_i)$ by
+$B_v=\max(A_v,B)$, for all $i$, so $i_v=0$.
+
+\emph{Archimedean places.} Let $\sigma:\Qbar\to\C$ extend the embedding of $k$
+belonging to $v$. By \eqref{his:eq:trunc} and uniqueness from the centers,
+$\sigma(H_i)$ is the family of the conjugate law $P^\sigma$ and the conjugate
+history $\sigma(u)$, so it is holomorphic on $\mathbb D$. Only $P^\sigma$,
+$D^\sigma$ and $\sigma(u_0)$ enter the bounds below, and they depend only on
+$\sigma|_k$. Choose a closed arc $I$ of the unit circle containing no zero of
+$D_m^\sigma$, and $\rho_1<1$ such that $|D_m^\sigma|$ is bounded below on the
+sector $S=\{z:z/|z|\in I,\ \rho_1\le|z|<1\}$. On $S$ all
+roots in $T$ of $D^\sigma(z,T)$ are bounded by some $B'$, so
+$|\sigma(H_0)|\le B'$ on $S$. On $|z|\le\rho_1$ we have $|\sigma(H_0)|\le B''$,
+where $B''$ depends only on $P^\sigma$ and $|\sigma(u_0)|$ by
+Proposition~\ref{his:prop:interp}. Let $i_v$ be such that $2\pi/d^{i}$ is less
+than the length of $I$ for $i\ge i_v$. For $i\ge i_v$ and $\omega\in\mathbb D$ some
+$z$ with $z^{d^i}=\omega$ has its argument in $I$. Then $z\in S$ or $|z|\le\rho_1$,
+and $|\sigma(H_0)(z)|\le\max(B',B'')$. The numbers
+$\omega_j=\sigma(H_j)(z^{d^j})$ satisfy $\omega_j=P^\sigma(z^{d^j},\omega_{j+1})$ with
+$|z^{d^j}|\le1$, so Lemma~\ref{his:lem:bound} gives
+$|\sigma(H_i)(\omega)|=|\omega_i|\le B_v:=\max(B',B'',R_0)$. This holds for all
+$\omega\in\mathbb D$, and Cauchy's inequality bounds the coefficients by $B_v$.
+
+\emph{Averaging.} Let $i\ge\max_vi_v$, the maximum over the archimedean places.
+Let $F$ be a number field containing $k$ and the first $N+1$ Taylor coefficients
+$c_0,\dots,c_N$ of $H_i$. For each embedding $\tau:F\to\C$, Parseval's identity
+on circles of radius tending to $1$ gives
+\[
+  \sum_{m\le N}|\tau(c_m)|^2\le\sup_{\mathbb D}|\tau(H_i)|^2\le B_\infty^2,
+\]
+where $B_\infty$ is the largest archimedean $B_v$. Let $c=c_m\ne0$. By the claim
+at the finite places and the product formula,
+\[
+  \frac1{[F:\Q]}\sum_{\tau:F\to\C}\log|\tau(c)|
+  =-\sum_{w\nmid\infty}\frac{[F_w:\Q_w]}{[F:\Q]}\log|c|_w
+  \ge-\beta,\qquad
+  \beta=\sum_{v\nmid\infty}\frac{[k_v:\Q_v]}{[k:\Q]}\log B_v,
+\]
+and $\beta$ does not depend on $F$ or $N$. By the inequality between the
+arithmetic and the geometric mean,
+$[F:\Q]^{-1}\sum_\tau|\tau(c)|^2\ge e^{-2\beta}$. Averaging the Parseval bound
+over $\tau$ shows that at most $B_\infty^2e^{2\beta}$ of $c_0,\dots,c_N$ are
+nonzero. Since $N$ is arbitrary, $H_i$ is a polynomial. The functional equation
+then makes every earlier $H_i$ a polynomial.
+\end{proof}
+
+\subsection{The list}
+\begin{lemma}\label{alg:lem:div}
+Let $(H_l)$ and $(J_l)$ be two families of polynomials satisfying the functional
+equation \eqref{his:eq:family}. If $H_l\ne J_l$, then $H_{l+1}\ne J_{l+1}$ and
+$H_{l+1}(z^d)-J_{l+1}(z^d)$ divides $H_l-J_l$. In particular
+$H_l-J_l$ is a nonzero constant for all large $l$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $T-T'$ divides $P(z,T)-P(z,T')$ in $\C[z,T,T']$. Substitute
+$T=H_{l+1}(z^d)$ and $T'=J_{l+1}(z^d)$. So
+$\deg(H_l-J_l)\ge d\deg(H_{l+1}-J_{l+1})$, and the degrees of the differences
+are eventually $0$.
+\end{proof}
+
+The shift of a family is again a family: $(H_{l+1})_l$ is the family of the
+shifted history $(u_{l+1})_l$, by uniqueness from the centers. Similarly, if $u$
+has period $q$, then $H_{l+q}=H_l$ for all $l$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{The translation case.} If \eqref{alg:eq:T} holds, then for every history
+\[
+  P\bigl(z,u_{i+1}+B(z^d)\bigr)=p(u_{i+1})+B(z)=u_i+B(z).
+\]
+So the functions $u_i+B$ satisfy \eqref{his:eq:family}, and by uniqueness
+$H_i=u_i+B$. Hence $\cE=\cP_0$.
+
+\emph{Algebraic centers.} Let $u\in\cE$ with $u_0$ algebraic. By
+Proposition~\ref{alg:prop:poly} all $H_l$ are polynomials. Suppose that $u$ is
+not periodic. It is not constant, so some $H_l-H_{l+1}$ is nonzero. By
+Lemma~\ref{alg:lem:div}, applied to the family and its shift, there are $l_1$
+and constants $c_l$ with $H_l=H_{l+1}+c_l$ for $l\ge l_1$. Evaluating at $0$
+gives $c_l=u_l-u_{l+1}$, so $B:=H_l-u_l$ does not depend on $l\ge l_1$, and
+$B(0)=0$. The functional equation reads
+$P(z,u_{l+1}+B(z^d))=p(u_{l+1})+B(z)$ for $l\ge l_1$. By
+Lemma~\ref{alg:lem:finite} the history takes infinitely many values, so this
+polynomial identity holds for infinitely many $T$, hence identically. This is
+\eqref{alg:eq:T}.
+
+So if \eqref{alg:eq:T} fails, every $u\in\cE$ with algebraic center is
+periodic. Let $q$ be its period. If $q=1$, all $H_l$ are equal to one
+polynomial $H$ and we put $B=H-u_0$. If $q\ge2$, consecutive centers on the
+cycle differ, so $H_l-H_{l+1}$ is a nonzero constant for large $l$ by
+Lemma~\ref{alg:lem:div}, hence for all $l$ by periodicity. In both cases
+$H_l=u_l+B$ for all $l$, with one polynomial $B$ and $B(0)=0$.
+
+A periodic history is determined by its first entry. Indeed, if $a$ and $b$ are
+periodic points with $p(a)=p(b)=c$, then $a$ and $b$ lie on the cycle of $c$, and
+both equal $p^{\circ(q-1)}(c)$, where $q$ is the period of $c$. Let $u\ne u'$ be
+two periodic histories in $\cE$ with displacements $B$ and $B'$. Then
+$u_l\ne u'_l$ for all $l$, since $u_0=p^{\circ l}(u_l)$. By
+Lemma~\ref{alg:lem:div} the difference $H_l-H'_l=u_l-u'_l+B-B'$ is constant for
+large $l$, hence for all $l$ by periodicity, and $B=B'$ because
+$B(0)=B'(0)=0$. So all histories of $\cE$ with algebraic centers share one
+displacement $B$, and each of their entries lies in
+\[
+  S_B=\{c\in\Qbar:\ P(z,c+B(z^d))=p(c)+B(z)\ \text{identically in}\ z\}.
+\]
+Conversely, if a periodic history has all its entries in $S_B$, the computation
+of the translation case shows that $H_l=u_l+B$, so it lies in $\cE$. Since
+\eqref{alg:eq:T} fails, the polynomial $P(z,T+B(z^d))-p(T)-B(z)$ is nonzero. As
+$P$ is monic, each of its coefficients in $z$ is a polynomial in $T$ of degree at
+most $t-1$, and $S_B$ lies in the zero set of a nonzero one. Thus
+$|S_B|\le t-1$. Distinct histories of $\cE$ have distinct first entries in
+$S_B$, so at most $t-1$ of them have algebraic centers.
+
+\emph{Transcendental centers.} Suppose that \eqref{alg:eq:T} fails and that
+$u\in\cE$ has transcendental $u_0$. Then every $u_i$ is transcendental, and
+$\Qbar[u_i]\subset\Qbar[u_{i+1}]$ is an inclusion of polynomial rings in one
+variable. Let $A=\bigcup_i\Qbar[u_i]$. By \eqref{his:eq:trunc} the Taylor
+coefficients of $H_0$ lie in $A$. By Lemma~\ref{alg:lem:descent} with $F$ the
+fraction field of $A$, and after clearing denominators, there is a nonzero
+$D\in A[z,T]$ with $D(z,H_0)=0$. Its finitely many coefficients lie in
+$\Qbar[u_h]$ for some $h$, and one of them, $c(u_h)$, is a nonzero polynomial.
+
+Let $a\in\Qbar$ with $c(a)\ne0$. Put $a_h=a$, choose successive roots
+$p(a_{j+1})=a_j$ for $j\ge h$, and put $a_j=p^{\circ(h-j)}(a)$ for $j<h$. The
+assignments $u_j\mapsto a_j$ define compatible homomorphisms
+$\Qbar[u_j]\to\Qbar$, hence a homomorphism $\varphi:A\to\Qbar$. By
+\eqref{his:eq:trunc}, applying $\varphi$ to the coefficients of $H_0$ gives the
+first function of the family of the history $(a_j)$. Applying $\varphi$ to the
+coefficients of $D$ gives a nonzero polynomial, since $\varphi(c(u_h))=c(a)\ne0$,
+and it vanishes at this function. So $(a_j)\in\cE$, and its center
+$a_0=p^{\circ h}(a)$ is algebraic. Infinitely many choices of $a$ give
+infinitely many distinct $a_0$, because $p^{\circ h}$ has finite fibers. This
+contradicts the bound $t-1$. Hence $\cE\subset\cA_0$, and the list is complete.
+
+\emph{Decision from finite data.} The only candidate for \eqref{alg:eq:T} is
+\eqref{alg:eq:Bcand}. If \eqref{alg:eq:T} fails, every history of $\cE$ lies on a
+cycle of length at most $t-1$ in $S_B$. Let $(H_l)$ be a polynomial family along
+such a cycle, and let $m$ be the largest degree of its members, attained at
+$H_{l+1}$. In $H_l=P(z,H_{l+1}(z^d))$ the term $H_{l+1}(z^d)^t$ has degree
+$dtm$, and the term $p_j(z)H_{l+1}(z^d)^j$ has degree at most $\deg p_j+dmj$. If
+$m>C$, all these are less than $dtm$, so $\deg H_l=dtm>m$, which contradicts the
+choice of $m$. Hence $\deg B\le C$. The cycles of $p$ of length at most $t-1$
+are finite in number and algebraic. For each of them we compute the Taylor
+polynomials through degree $C$ by \eqref{his:eq:trunc} and test
+\eqref{his:eq:family} exactly.
+
+\emph{Realizability.} Let $S$ be a union of cycles of $p$ with $|S|<t$, and
+$P=p(T)+z\prod_{c\in S}(T-c)$. Every $p_j$ has degree at most $1<d(t-j)$, so
+$C=0$, and the degree argument applies to every polynomial family. If
+\eqref{alg:eq:T} held, then $\deg B\le C=0$ would give $B=0$ and
+$z\prod_{c\in S}(T-c)=0$, which is false. A periodic polynomial family is then
+constant, $H_l=u_l$, and the functional equation reads
+$z\prod_{c\in S}(u_{l+1}-c)=0$. So $\cE$ is exactly the set of periodic
+histories in $S$. For $p=T^t$ and $S$ the $t-1$ nonzero fixed points,
+$|\cE|=t-1$.
+\end{proof}
+
+\begin{remark}\label{alg:rem:mns}
+The translation case has a dynamical meaning. Read the law as the family of maps
+$T\mapsto P(z,T)$ from the fiber over $z^d$ to the fiber over $z$. Identity
+\eqref{alg:eq:T} says that the fiber translations $T\mapsto T+B(z)$ conjugate
+this family to the constant family $p$, so that the skew product becomes a split
+map. For split maps $(x,y)\mapsto(P(x),P^\tau(y))$ over a
+difference field, with $P$ a non-exceptional polynomial, Medvedev, Nguyen and
+Scanlon proved that every skew-invariant curve is a horizontal or vertical line
+or a skew-twist curve \cite[Theorem~1.3]{MNS}. A skew-twist curve is the graph of
+a polynomial over one of the two state variables, and the translation
+\eqref{alg:eq:T} plays the same role for our skew product. There the fibers have
+constant coefficients and the curves lie in the plane of two state variables.
+Here the fiber polynomial depends on $z$, and Theorem~\ref{thm:A} classifies
+the invariant polynomial sections: outside the conjugacy \eqref{alg:eq:T} there
+are at most $t-1$ of them, all periodic and all displaced by one polynomial $B$.
+\end{remark}

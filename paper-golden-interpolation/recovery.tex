@@ -1,0 +1,115 @@
+\section{Rational updates near the top of the rank range}\label{sec:recovery}
+
+We prove Theorem~\ref{thm:D}. Throughout, $\rho<\varphi$ and $F$ has interpolation data at $\alpha$ in a tower $(K_k)$ with constants $C,B$. The fields $V_m$, $U$, $U_j$ and the numbers $r\ge1$ and $p$ are as in the introduction. By Theorem~\ref{thm:B}(i), $r\le r_*\le\rho/\lambda$, so $p\ge0$. We write $N=d^k$.
+
+The proof has three steps. First we find bases of $V_m$ over a fixed $V_{m_0}$ consisting of monomials of low degree in the kernel series. Then Lemma~\ref{lem:aux}, applied with these bases, bounds $[V_m:V_{m_0}]$. Finally, a single equality $V_s=V_{s+1}$ propagates to all larger depths and yields the rational update.
+
+\subsection{Low-degree bases}
+
+Choose $m_0$ such that $V_{m_0}$ has transcendence degree $r$, and choose algebraically independent kernel series $g_1,\dots,g_r$ among the generators of $V_{m_0}$. Every extension $V_m/V_{m_0}$ with $m\ge m_0$ is then algebraic and finitely generated, hence finite. Put $b_m=[V_m:V_{m_0}]$ and, for $m>m_0$, $\beta_m=[V_m:V_{m-1}]$.
+
+By Theorem~\ref{thm:B}(ii) there is a least $b\ge0$ such that $F,F(z^d),\dots,F(z^{d^b})$ are algebraically dependent over $\Q(z)$. As in the proof of Theorem~\ref{thm:C}(iv), the series $F(z^d),\dots,F(z^{d^b})$ are algebraically independent over $\Q(z)$, and there is $P\in\Q[z,Y_0,\dots,Y_b]$ of degree $e\ge1$ in $Y_0$ with $P(z,F(z),\dots,F(z^{d^b}))=0$. Its leading coefficient in $Y_0$ is a nonzero polynomial in $z,Y_1,\dots,Y_b$, so it does not vanish at $(z,F(z^d),\dots,F(z^{d^b}))$. Enlarging $m_0$, we assume $m_0\ge b$.
+
+\begin{lemma}\label{lem:bases}
+Let $m>m_0$. There is a basis of $V_m$ over $V_{m_0}$ consisting of monomials in the kernel series $G_{j,i}$ with $m_0<j\le m$, whose total degree in the kernel series of depth $j$ is at most $(e-1)\log_2\beta_j$ for each $j$. In particular each basis monomial has total degree at most $(e-1)\log_2b_m$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a root of $w^{d^m}=z$. By Lemma~\ref{lem:reconstruction}(d), adjoining $w$ preserves the degrees $\beta_j$ and $b_m$. For $j\le m$ and $\zeta^{d^j}=1$ consider the series $F(\zeta z^{1/d^j})\in\C((w))$, where $z^{1/d^j}=w^{d^{m-j}}$. Since $F(\zeta z^{1/d^j})=\sum_{i<d^j}\zeta^iz^{i/d^j}G_{j,i}(z)$, the finite Fourier transform shows that, over $\C(w)$, the kernel series of depth $j$ and the series $F(\zeta z^{1/d^j})$, $\zeta^{d^j}=1$, span the same vector space. So $V_j(w)$ is generated over $V_{j-1}(w)$ by the series $F(\zeta z^{1/d^j})$.
+
+Substitute $z\mapsto\zeta z^{1/d^j}$ in the relation $P$. This substitution is an injective homomorphism of fields of Laurent series, and $(\zeta z^{1/d^j})^{d^q}=\zeta^{d^q}z^{1/d^{j-q}}$. For $j>m_0\ge b$ and $1\le q\le b$ the arguments of the later entries are therefore of the form $\zeta'z^{1/d^{j'}}$ with $0\le j'<j$, and the corresponding series lie in $V_{j-1}(w)$. So each $F(\zeta z^{1/d^j})$ is a root of a polynomial of degree $e$ over $V_{j-1}(w)$, with nonzero leading coefficient. Adjoin these series one at a time to $V_{j-1}(w)$, for $j=m_0+1,\dots,m$. Each adjunction has degree at most $e$, and the degrees of the adjunctions at depth $j$ have product $\beta_j$. So at most $\log_2\beta_j$ of them are nontrivial. The products of powers of the adjoined series, with exponents less than the degrees of the successive adjunctions, form a basis of $V_m(w)$ over $V_{m_0}(w)$. Their total degree in the series adjoined at depth $j$ is at most $(e-1)\log_2\beta_j$.
+
+Expanding each $F(\zeta z^{1/d^j})$ in the kernel series of depth $j$, each basis element becomes a $\C(w)$-linear combination of monomials in the kernel series with the same degree bounds at each depth. So these kernel monomials span $V_m(w)$ over $V_{m_0}(w)$, and we can choose $b_m$ of them forming a basis. They are linearly independent over $V_{m_0}(w)$, hence over $V_{m_0}$, and they span $V_m$ over $V_{m_0}$ because $[V_m:V_{m_0}]=b_m$.
+\end{proof}
+
+\subsection{The growth estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(i)}]
+Let $m>m_0$, and let $b_1',\dots,b_M'$, $M=b_m$, be the basis of Lemma~\ref{lem:bases}. These are integer series, linearly independent over $V_{m_0}\supseteq\C(z,g_1,\dots,g_r)$. Put
+\[
+\ell=\Bigl\lceil A_1\sum_{j=m_0+1}^mt^j\log(2\beta_j)\Bigr\rceil
+\]
+with a constant $A_1\ge1$ independent of $m$, fixed below. We check the hypotheses of Lemma~\ref{lem:aux} with constants $a_1,a_2,e_0$ independent of $m$.
+
+By Lemma~\ref{lem:analytic}(b), $\log(1+M_{G_{j,i}}(s))\le C't^js^{-\rho}$ for $0<s\le1$, uniformly in $j$ and $i$. So each $b_i'$ satisfies $\log(1+M_{b_i'}(s))\le C'(e-1)s^{-\rho}\sum_jt^j\log_2\beta_j\le\ell s^{-\rho}$ if $A_1\ge C'(e-1)/\log2$. The series $g_h$ are fixed. This gives hypothesis (a).
+
+The values of the kernel series of depth $j$ at $x_k$ are the coefficients of $R_{k,j}$. By \ref{I3}, their joint height is at most $Bd^kt^j$. Bounding the local maximum of the monomials $b_i'(x_k)$ depth by depth,
+\[
+h(b_1'(x_k),\dots,b_M'(x_k))\le\sum_{j=m_0+1}^m(e-1)\log_2(\beta_j)\,Bd^kt^j\le\ell N
+\]
+if also $A_1\ge(e-1)B/\log2$. The values $g_h(x_k)$ have height at most $Bd^kt^{m_0}$. All values lie in $K_k$, and $[K_k:\Q]\le[K_0:\Q]N^\rho$. This gives hypothesis (b) with $k_0=0$ and $e_0=[K_0:\Q]$.
+
+Lemma~\ref{lem:aux} now gives, with a constant $C_{10}$ independent of $m$,
+\[
+\frac{b_m\ell^{r+1}}2-1\le\Bigl\lfloor\frac{b_m(\ell+1)^{r+1}}2\Bigr\rfloor\le n\le C_{10}\ell^{1+\rho/\lambda},
+\qquad\text{so}\qquad b_m\le(2C_{10}+2)\ell^p.
+\]
+Since $\beta_j\le b_m$, we have $\ell\le2A_1t^{m+1}\log(2b_m)$, and so $b_m\le C_{11}(t^m\log(2b_m))^p$. If $p=0$, then $b_m$ is bounded. If $p>0$, take logarithms. Then $\log b_m\le\log C_{11}+pm\log t+p\log\log(2b_m)$, and $p\log\log(2b_m)\le\frac12\log b_m+O_p(1)$. So $\log(2b_m)\ll m+1$, and substituting back gives $b_m\ll((m+1)t^m)^p$.
+\end{proof}
+
+\subsection{Stabilization and the rational update}
+
+\begin{lemma}\label{lem:persist}
+If $V_s=V_{s+1}$ for some $s$, then $V_m=V_s$ for all $m\ge s$, so $U=V_s$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:reconstruction}(c), $V_s\subseteq\C(z,\sigma V_{s+1})=\C(z,\sigma V_s)$. By Lemma~\ref{lem:reconstruction}(a), every $u\in V_s$ can be written uniquely as $u=\sum_{i<d}z^i\sigma(u_i)$ with $u_i\in V_s$. The $u_i$ are the series formed by the coefficients of $u$ in the residue classes modulo $d$. For $u=G_{s,i}$ these are the kernel series $G_{s+1,i+d^su}$, by \eqref{eq:reconstruction}. Applying the same argument to the kernel series of depth $s+1$, which lie in $V_s$, and continuing by induction, every kernel series lies in $V_s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(ii)}]
+Let $t^p<2$. If $V_s\ne V_{s+1}$ for all $s\ge m_0$, then $b_m\ge2^{m-m_0}$, which contradicts (i). So by Lemma~\ref{lem:persist} there is $s$ with $U=V_s$. Let $S$ be the tuple of all kernel series of depth at most $s$. It contains $F=G_{0,0}$, and $U=\C(z,S)$. By Lemma~\ref{lem:reconstruction}(c), $U\subseteq U_1=\C(z,\sigma U)=\C(z,S(z^d))$. So every entry of $S(z)$ lies in $\C(z,S(z^d))$, and Lemma~\ref{lem:descent}(c) gives rational functions $R$ over $\Q$ with $S(z)=R(z,S(z^d))$, whose denominators do not vanish at $(z,S(z^d))$.
+
+\emph{The degree $\delta$.} The field $U_1=\C(z,S(z^d))$ is finitely generated, has transcendence degree $r$ by Lemma~\ref{lem:reconstruction}(a), and contains $U$, which also has transcendence degree $r$. So $\delta=[U_1:U]$ is finite. By Lemma~\ref{lem:reconstruction}(c) and (b), $[U_{j+1}:U_j]=[(U_1)_j:U_j]=[U_1:U]=\delta$, so $[U_j:U]=\delta^j$.
+
+\emph{The fields $L_k$.} The entries of $S(x_k)$ are coefficients of the polynomials $R_{k,j}$ with $j\le s$, so they lie in $K_k$. Since $\alpha\in K_0$, we get $L_k\subseteq K_k$. The denominator of $R$, evaluated at $(z,S(z^d))$, is a nonzero power series convergent on the unit disc. It vanishes at only finitely many of the points $x_k$, which tend to $0$. For larger $k$ we have $S(x_k)=R(x_k,S(x_{k+1}))$, so $S(x_k)\in L_{k+1}$. Hence $L_k\subseteq L_{k+1}=L_k(S(x_{k+1}))$ for large $k$.
+
+Now $U_1=U(S(z^d))$. Adjoin the entries $\sigma_1,\dots,\sigma_q$ of $S(z^d)$ to $U$ one at a time, with degrees $\delta_1,\dots,\delta_q$, so that $\delta_1\cdots\delta_q=\delta$. By Lemma~\ref{lem:descent}(d), for each $i$ there is a polynomial $\Psi_i$ over $\Q$ in $z$, the entries of $S(z)$, $\sigma_1,\dots,\sigma_{i-1}$ and a variable $Y$, of degree $\delta_i$ in $Y$, with root $Y=\sigma_i$, whose leading coefficient in $Y$ does not vanish as a series. For large $k$ none of these leading coefficients vanishes at $x_k$. Evaluating at $x_k$ shows that the $i$-th entry of $S(x_{k+1})$ has degree at most $\delta_i$ over $L_k$ adjoined the first $i-1$ entries. Hence $[L_{k+1}:L_k]\le\delta$ for all $k\ge k_1$, and $[L_k:\Q]\le[L_{k_1}:\Q]\delta^{k-k_1}$.
+
+\emph{Lower bounds.} Some $r$ entries of $S$ are algebraically independent over $\C(z)$. By Theorem~\ref{thm:B}(iii) applied to them, $[L_k:\Q]\ge\kappa d^{kr\lambda}$ for large $k$. Comparing with the upper bound gives $\delta\ge d^{r\lambda}$. Since $[K_k:\Q]\le[K_0:\Q]t^k=[K_0:\Q]d^{k\rho}$ and $\rho=\lambda(r+p)$,
+\[
+[K_k:L_k]=\frac{[K_k:\Q]}{[L_k:\Q]}\le\frac{[K_0:\Q]}{\kappa}\,d^{k(\rho-r\lambda)}=\frac{[K_0:\Q]}{\kappa}\,d^{k\lambda p}.
+\]
+
+\emph{Full steps.} Let $\delta=d^{r\lambda}$ and $a_k=[L_{k+1}:L_k]\le\delta$ for $k\ge k_1$. Then
+\[
+\kappa\delta^k\le[L_k:\Q]\le[L_{k_1}:\Q]\prod_{k_1\le i<k}a_i.
+\]
+If $a_i\le\delta-1$ for infinitely many $i$, the right side divided by $\delta^k$ tends to zero, which is impossible. So $a_k=\delta$ for all large $k$.
+
+\emph{The case $p=0$.} Then $d^{r\lambda}=d^\rho=t$, so $\delta\ge t$. For the upper bound fix $j\ge1$. The field $U_j=\C(z,S(z^{d^j}))$ contains $U$ and is algebraic over $V=\C(z,g_1,\dots,g_r)$, where $g_1,\dots,g_r$ are $r$ algebraically independent entries of $S$. A field generated by finitely many algebraic elements is the algebra they generate. So the monomials in $z$ and the entries of $S(z^{d^j})$ span $U_j$ over $V$, and we can choose a basis $b''_1,\dots,b''_M$ of such monomials, with $M=[U_j:V]$. These are integer series, linearly independent over $V$. Their values at $x_k$ are monomials in $x_k$ and the entries of $S(x_{k+j})$, which lie in $K_{k+j}$ and have height $O(d^{k+j}t^s)$. For $\ell$ beyond a threshold depending on $j$ and the list, hypotheses (a) and (b) of Lemma~\ref{lem:aux} hold with constants $a_1,a_2$ independent of $j$, and $[E_k:\Q]\le[K_0:\Q]t^jN^\rho$. Lemma~\ref{lem:aux} with $\rho/\lambda=r$ gives
+\[
+\frac{M\ell^{r+1}}2-1\le n\le C_{12}t^{j/\lambda}\ell^{r+1}
+\]
+for all large $\ell$, with $C_{12}$ independent of $j$. Hence $M\le(2C_{12}+2)t^{j/\lambda}=(2C_{12}+2)d^{rj}$, because $t^{1/\lambda}=d^{\rho/\lambda}=d^r$. Therefore $\delta^j=[U_j:U]\le[U_j:V]\le(2C_{12}+2)d^{rj}$ for every $j$, and $\delta\le d^r$.
+
+Finally $[K_k:\Q]\ge[L_k:\Q]\ge\kappa t^k$, while $[K_k:\Q]\le[K_0:\Q]\prod_{i<k}[K_{i+1}:K_i]$ with every factor at most $t$. The argument used for full steps shows $[K_{k+1}:K_k]=t$ for all large $k$.
+\end{proof}
+
+\subsection{The boundary case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(iii)}]
+Let $t^p=2$, and assume that the fields $V_m$ never stabilize. By Lemma~\ref{lem:persist}, $\beta_j\ge2$ for all $j>m_0$. Put $\Lambda_m=b_m/2^{m-m_0}=\prod_{m_0<j\le m}(\beta_j/2)\ge1$. In the proof of (i),
+\[
+\sum_{j=m_0+1}^mt^j\log(2\beta_j)=\sum_jt^j\bigl(2\log2+\log(\beta_j/2)\bigr)\le4\log2\cdot t^m+t^m\log\Lambda_m,
+\]
+since $t\ge2$. So $\ell\le C_{13}t^m(1+\log\Lambda_m)$. The bound $b_m\le(2C_{10}+2)\ell^p$ obtained there and $t^{mp}=2^m$ give
+\[
+2^{m-m_0}\Lambda_m\le(2C_{10}+2)C_{13}^p\,2^m(1+\log\Lambda_m)^p.
+\]
+So $\Lambda_m\ll(1+\log\Lambda_m)^p$, and $\Lambda_m$ is bounded. Every factor $\beta_j/2$ is at least one, and those with $\beta_j\ge3$ are at least $3/2$. So $\beta_j=2$ for all large $j$.
+\end{proof}
+
+The depth-weighted choice of $\ell$ is what makes (iii) work. A bound of the form $\ell\ll t^m\log b_m$ would only give $b_m\ll(m+1)^p2^m$, which allows degrees larger than two infinitely often.
+
+\begin{remark}\label{rem:examples}
+(a) Let $d>t$, so $\rho<1$. Then $\rho/\lambda<2$, because $\rho(1+\rho)<2(1+\rho-\rho^2)$ is equivalent to $(3\rho+2)(\rho-1)<0$. A transcendental $F$ has $r\ge1$, since $F=G_{0,0}\in U$, so $r=1$ and
+\[
+p=\frac{\rho}{\lambda}-1=\frac{2\rho^2-1}{1+\rho-\rho^2}.
+\]
+For $(d,t)=(7,4)$ we have $\rho=0.71241\ldots$, $p=0.012506\ldots$ and $t^p=1.0175\ldots<2$. So Theorem~\ref{thm:D}(ii) applies.
+
+(b) Let $(d,t)=(2,2)$. Then $\rho=1$, $\gamma=\lambda=1/2$ and $\rho/\lambda=2$. If $r=2$, then $p=0$ and part (ii) applies with $t\le\delta\le4$ and $[K_{k+1}:K_k]=2$ for large $k$. If $r=1$, then $t^p=2$ and part (iii) applies.
+
+(c) Let $F(z)=P(z,F(z^d))$ with $P\in\Z[z,Y]$ monic in $Y$, $P(0,0)=0$, and $Q_m$ as in the proof of Proposition~\ref{prop:laws}. Write $Q_m(z,Y)=\sum_{i<d^m}z^iA_i(z^{d^m},Y)$. Then $F(z)=\sum_iz^iA_i(z^{d^m},F(z^{d^m}))$. Comparing with $F(z)=\sum_iz^iG_{m,i}(z^{d^m})$ residue class by residue class gives $G_{m,i}=A_i(z,F)\in\Q[z,F]$. So $V_m=V_0=\C(z,F)$ for every $m$, and the conclusion of Theorem~\ref{thm:D}(ii) holds trivially, with $S=(F)$ and the law itself as the update. Theorem~\ref{thm:D} gives no information about the value $F(\alpha)$ of such a series.
+\end{remark}

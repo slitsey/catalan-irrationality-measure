@@ -1,0 +1,3224 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{needspace}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareFontFamily{U}{euf}{}
+\DeclareFontShape{U}{euf}{m}{n}{<-> eufm10}{}
+\DeclareFontShape{U}{euf}{b}{n}{<-> eufb10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Inverse histories and critical values of nonlinear Mahler equations}}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\begin{document}
+\title{Inverse histories and critical values of nonlinear Mahler equations}
+\author{Sean Litsey}
+\date{December 29, 2026}
+
+\begin{abstract}
+Let $P(z,T)\in\Qbar[z,T]$ be monic of degree $t\ge2$ in $T$, and let $d\ge2$. A
+solution of $H(z)=P(z,H(z^d))$ is determined by a backward orbit of
+$p=P(0,\cdot)$, its center history, and its values at the points $\alpha^{d^i}$
+form a marked history. We classify the algebraic families of solutions for all
+$d$ and $t$. Outside a global polynomial translation there are at most $t-1$ of
+them, all periodic and polynomial. For $d>t^6$, a family with an algebraic center
+and an algebraic marked value at one algebraic mark is on this list. For $p=T^t$
+the endpoint set contains no other algebraic curves, and it meets every other
+curve in a set of Hausdorff dimension zero. At the zero history the marked value
+becomes an entire function of $\log u_0$. Its critical values are explicit
+algebraic numbers that accumulate only at the normalized value $F(\alpha)$, and
+for additive laws local inverse monodromy at $F(\alpha)$ selects the normalized
+history. The positions of the critical values determine two further numbers
+$K(\alpha)$ and $A(\alpha)$, and at least two of $F(\alpha),K(\alpha),A(\alpha)$
+are algebraically independent for $F(z)=z+F(z^7)^4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}
+In Mahler's method a function satisfies an equation that gives $f(z^d)$ as a
+rational function of $z$ and $f(z)$. Then the values along the orbit
+$\alpha,\alpha^d,\alpha^{d^2},\dots$ are rational functions of the value at
+$\alpha$. This paper studies the other orientation,
+\[
+  H(z)=P\bigl(z,H(z^d)\bigr),
+\]
+where $P(z,T)\in\Qbar[z,T]$ is monic of degree $t\ge2$ in $T$ and $d\ge2$. Put
+$p(T)=P(0,T)$. A solution is no longer determined by its constant term. Setting
+$z=0$ shows that the constant terms $u_i=H_i(0)$ of a chain of solutions
+$H_i(z)=P(z,H_{i+1}(z^d))$ form a backward orbit $u_i=p(u_{i+1})$ of $p$, which
+we call a \emph{center history}. Conversely, every center history determines a
+unique chain of holomorphic functions on the unit disc
+(Proposition~\ref{his:prop:interp}). Fix a complex number $\alpha$ with
+$0<|\alpha|<1$ and put $x_i=\alpha^{d^i}$. The values $y_i=H_i(x_i)$ form a
+\emph{marked history}, $y_i=P(x_i,y_{i+1})$, and every marked history arises from
+exactly one center history. We write $\cP_0$ and $\cP_\alpha$ for the two sets of
+histories, $\Phi_\alpha:\cP_0\to\cP_\alpha$ for this bijection, and, for
+algebraic $\alpha$, $\cA_0$ and $\cA_\alpha$ for the histories whose first entry
+is algebraic.
+
+The questions are when such a family is algebraic, and what its arithmetic is at
+the two ends. The answers form one chain. A special role is played by the
+\emph{translation case}, in which there is $B\in\Qbar[z]$ with $B(0)=0$ and
+\begin{equation}\tag{T}
+  P\bigl(z,T+B(z^d)\bigr)=p(T)+B(z).
+\end{equation}
+Write $P=T^t+\sum_{j<t}p_j(z)T^j$ and
+$C=\lfloor\max(\{0\}\cup\{\deg p_j/(d(t-j)):p_j\ne0\})\rfloor$.
+
+\begin{maintheorem}\label{thm:A}
+Let $\cE$ be the set of center histories $u\in\cP_0$, with arbitrary complex
+entries, whose first function $H_0$ is algebraic over $\C(z)$. Exactly one of the
+following holds.
+\begin{enumerate}
+\item \textup{(T)} holds. Then $H_i=u_i+B$ for every history, and $\cE=\cP_0$.
+\item \textup{(T)} fails. Then $\cE$ has at most $t-1$ elements, each phase of a
+cycle counted as one history. They are algebraic and periodic. If
+$\cE\ne\varnothing$, there is one polynomial $B$ with $B(0)=0$ such that
+$H_i=u_i+B$ for every $u\in\cE$, and $\cE$ is exactly the set of periodic
+histories with all entries in
+$S_B=\{c\in\Qbar:P(z,c+B(z^d))=p(c)+B(z)\}$.
+\end{enumerate}
+In case (2) every $H_i$ of a history in $\cE$ is a polynomial with algebraic
+coefficients, so $\Phi_\alpha(\cE)\subset\cA_\alpha$ for every algebraic
+$\alpha$. Moreover:
+\begin{enumerate}
+\item[(a)] The only candidate for \textup{(T)} is given by
+$tB(z^d)=[T^{t-1}](p(T)-P(z,T))$. In case (2) every polynomial family on a cycle
+has degree at most $C$, and $\cE$ is computed by testing the cycles of $p$ of
+length at most $t-1$.
+\item[(b)] For every monic $p$ and every union $S$ of cycles of $p$ with
+$|S|<t$, the law $P=p(T)+z\prod_{c\in S}(T-c)$ has $\cE=S$. The bound $t-1$ is
+attained for $p=T^t$.
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:A} needs no relation between $d$ and $t$. The next theorem
+imposes algebraicity at both ends of one family.
+
+\begin{maintheorem}\label{thm:B}
+Let $d>t^6$. For every algebraic $\alpha$ with $0<|\alpha|<1$,
+\[
+  \cA_0\cap\Phi_\alpha^{-1}(\cA_\alpha)=\cE\cap\cA_0.
+\]
+\end{maintheorem}
+
+So a family with an algebraic center that takes an algebraic value at one
+nonzero algebraic mark is polynomial, and it is algebraic at every algebraic
+mark of the disc. No bound on the period, the fields or the degrees of the
+centers is assumed. Section~\ref{sec:arithmetic} draws three consequences outside
+the translation case. The algebraic points of the set of endpoint pairs
+$(u_0,y_0)$ are the at most $t-1$ pairs coming from $\cE$
+(Corollary~\ref{ari:cor:pairs}). Changing the history while keeping the law, the
+center and any finite number of Taylor coefficients makes the marked value
+transcendental, and the same holds with the roles of the two ends exchanged
+(Corollary~\ref{ari:cor:switch}). Finally, one algebraic line
+$y_0-c=s(u_0-c)$ selects a unique history in a disc of escaping centers, and
+both of its ends are transcendental with exactly that relation between them
+(Corollary~\ref{ari:cor:line}).
+
+The geometric form of the question lets the history change from point to point.
+For $p=T^t$ the \emph{endpoint set} is
+\[
+  \cT=\{(x,u,y)\in\C^3:0<|x|<1,\ u=u_0,\ y=H_0(x)\ \text{for some center history}\}.
+\]
+
+\begin{maintheorem}\label{thm:C}
+Let $p=T^t$. If \textup{(T)} holds, $\cT$ is the surface $y=u+B(x)$. Otherwise
+the only irreducible complex algebraic curves with a relatively open arc in
+$\cT$ are the curves $u=c$, $y=c+B(x)$, where $c$ is the first entry of a history
+in $\cE$. There are at most $t-1$ of them, and each lies in $\cT$ over the
+punctured disc. Every other irreducible complex algebraic curve, with arbitrary
+complex coefficients, meets $\cT$ in a set of Hausdorff dimension $0$.
+\end{maintheorem}
+
+There is no condition relating $d$ and $t$. The theorem asserts neither
+discreteness nor finiteness of the intersections. Corollaries~\ref{cur:cor:trdeg}
+and~\ref{cur:cor:match} give transcendence degree at least two for analytic
+families of triples off the listed curves, and functional transcendence of the
+solutions selected by a line.
+
+Next we let the center history degenerate to the zero history. Let $p=T^t$ and
+let $F$ be the normalized solution, $F(z)=P(z,F(z^d))$ with $F(0)=0$. For roots
+of unity $\eta_0=1$, $\eta_{j+1}^t=\eta_j$, the histories $u_j(s)=\eta_je^{s/t^j}$
+have marked values $h(s)$, an entire function of $s$, which we call a
+\emph{logarithmic leaf}. Put $P_j(T)=P(x_j,T)$ and
+$Q_n=P_0\circ\dots\circ P_{n-1}$.
+
+\begin{maintheorem}\label{thm:D}
+\renewcommand{\theenumi}{\roman{enumi}}\renewcommand{\labelenumi}{(\theenumi)}%
+Let $p=T^t$ and $0<|\alpha|<1$. Every leaf satisfies $h(s)\to F(\alpha)$ as
+$\Re s\to-\infty$, $e^{-s}h(s)\to1$ as $\Re s\to+\infty$, and
+$|h(s)|\le C\max(1,e^{\Re s})$, uniformly in the labels.
+\begin{enumerate}
+\item $F(\alpha)$ is the only finite asymptotic value of $h$. If \textup{(T)}
+holds, $h=F(\alpha)+e^s$.
+\end{enumerate}
+Suppose that \textup{(T)} fails.
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item Every leaf and each of its tails takes every complex value infinitely often.
+\item The critical values of every leaf are exactly the elements of
+\[
+  \cB=\bigcup_{j\ge0}Q_{j+1}(\Crit P_j),
+\]
+independently of the labels. They are algebraic when $\alpha$ is algebraic.
+The set $\cB$ is infinite and $F(\alpha)$ is its unique accumulation point.
+\item On each leaf there are nonzero centers $e^s\to0$ with $h(s)=F(\alpha)$
+exactly, whose marked prefixes equal the normalized one through arbitrarily
+large depth.
+\item Let $m<t$ be the least index with $b_m\ne0$ in
+$P(z,F(z^d)+W)-F(z)=\sum_kb_k(z)W^k$, and $\beta=\log(dm)/\log(dt)$. For
+$\lambda\in(0,1)$ outside a countable set and
+$R_N=\lambda\log(1/|\alpha|)(dt)^N$ there are $C>c>0$ with
+\[
+  \exp(-CR_N^\beta)\le|h(s)-F(\alpha)|\le\exp(-cR_N^\beta)
+  \quad\text{on}\quad\Re s=-R_N,
+\]
+uniformly in the leaves and in $\Im s$, for large $N$. If $m>1$, then $F$ is a
+polynomial.
+\end{enumerate}
+\end{maintheorem}
+
+The lower bound in (v) holds on a sequence of radii only, which is compatible
+with the exact returns in (iv). The returns need not occur at algebraic centers.
+
+\begin{maintheorem}\label{thm:E}
+\renewcommand{\theenumi}{\roman{enumi}}\renewcommand{\labelenumi}{(\theenumi)}%
+Let $p=T^t$, let \textup{(T)} fail, let $h$ be a logarithmic leaf at $\alpha$,
+and $S=\{F(\alpha)\}\cup\cB$.
+\begin{enumerate}
+\item Every local inverse of $h$ at a point $y_*\notin S$ continues along every
+path in $\C\setminus S$. For each $n$ the map $h^{-1}(y_*)\to Q_n^{-1}(y_*)$,
+$s\mapsto y_n(s)$, is surjective and intertwines continuation. Every monodromy
+permutation of $Q_n$ is attained, and the action on the rooted tree of marked
+prefixes is faithful.
+\item Let $P=T^t+R(z)$ with $R\in\Qbar[z]$, $R(0)=0$, let $0<\alpha<1$ and
+$R(x_j)>0$ for all $j$. The numbers $b_j=Q_{j+1}(0)$ increase to $F(\alpha)$. Let
+$N\ge1$ and $F(\alpha)-b_N<\delta<F(\alpha)-b_{N-1}$. The positive circuit of the
+circle of radius $\delta$ about $F(\alpha)$, based on the real axis, fixes every
+subtree at depth $N$ except the one below the normalized prefix
+$(F(x_1),\dots,F(x_N))$, and acts on that subtree by a single cycle of length
+$t^k$ at every further depth $k$. The local monodromy group on that subtree
+through $k$ levels is the iterated wreath product of $k$ copies of $C_t$. As
+$N\to\infty$ the nested supports select the normalized history, which no finite
+$s$ realizes.
+\end{enumerate}
+\end{maintheorem}
+
+The monodromy data in Theorem~\ref{thm:E} are the same for the law $z+T^t$, whose
+normalized solution is transcendental, and for $z-z^{dt}+T^t$, whose normalized
+solution is $F=z$ (Example~\ref{mon:ex:matched}). The positions of the critical
+values distinguish them. Let $P=T^t+R(z)$ as in Theorem~\ref{thm:E}(ii), with
+$\alpha$ algebraic, and let $C_{i,n}=P_i\circ\dots\circ P_{n-1}(0)$ be the
+positions. Put $\rho=\log_dt$ and $\theta=\rho/(1+\rho)$.
+
+\begin{maintheorem}\label{thm:F}
+\textup{(F1)} Let $R(z)=zg(z)$ with $g\in\Qbar[z]$, $g=1+O(z^{dt-1})$ and
+$g(x_j)>0$ for all $j$. Put $U=F/z$, $c_n=C_{0,n}/\alpha$,
+$l_j=t^j\alpha^{(dt-1)(d^j-1)/(d-1)}$, $c=(t-1)/2$ and
+$K(z)=\prod_{j\ge1}U(z^{d^j})^{t-1}$. Then
+\[
+  K(\alpha)=\lim_n\frac{t(c_{n+1}-c_n)}{l_n},\qquad
+  cA(\alpha)=\lim_n\Bigl(\frac{K(\alpha)}{c_{n+1}-c_n}-\frac t{l_n}
+  -c\sum_{j=1}^{n-1}\frac1{l_j}\Bigr),
+\]
+where $A(z)=\sum_{j\ge1}(K(z^{d^j})/U(z^{d^j})-1)/l_j(z)$ and
+$l_j(z)=t^jz^{(dt-1)(d^j-1)/(d-1)}$.
+\begin{enumerate}
+\item[(a)] If $F$ is not a polynomial, then $U$, $K$, $A$ are algebraically
+independent over $\C(z)$.
+\item[(b)] If $F$ is not a polynomial and
+$s=\trdeg_{\Qbar}\Qbar(F(\alpha),K(\alpha),A(\alpha))$, then
+$3-s\le\rho(1+3\theta)$. Hence $s\ge2$ when $4\rho^2-\rho-2<0$, in particular for
+$(d,t)=(7,4)$: if $F(\alpha)$ is algebraic, then $K(\alpha)$ and $A(\alpha)$
+are algebraically independent. For $d=t=2$, $s\ge1$. If $2\rho^2<1$, for
+instance for $(d,t)=(8,4)$, then $s=3$.
+\end{enumerate}
+\textup{(F2)} Let $R$ have lowest term $r_0z^\ell$, let $B\in\Qbar[z]$ have the
+same lowest term with $B(x_i)\ne0$ for all $i$, and $U=F/B$. The positions
+$C_{0,n}$ determine the array $C_{i,n}$, and the limits $M_i[B]$ of
+\eqref{pos:eq:M} equal $\prod_{j>i}U(x_j)^{t-1}$. For periodic nonnegative integer
+weights $w$ put $D_w(z)=\prod_{j\ge1}U(z^{d^j})^{w_j}$, so that the weighted
+product of the ratios $M_{j-1}[B]/M_j[B]$ equals $D_w(\alpha)^{t-1}$. Suppose
+$F$ is not a polynomial.
+\begin{enumerate}
+\item[(a)] For linearly independent $w_1,\dots,w_k$ the functions
+$F,D_{w_1},\dots,D_{w_k}$ are algebraically independent over $\C(z)$.
+\item[(b)] $\trdeg_{\Qbar}\Qbar(F(\alpha),D_{w_1}(\alpha),\dots,D_{w_k}(\alpha))
+\ge r-\rho(1+r\theta)$ with $r=k+1$.
+\item[(c)] For the indicators of the $k$ residue classes modulo $k$, the products
+alone have transcendence degree at least $(k+1)(1-\rho^2/(1+\rho))-\rho-1$, which
+is $(k-3)/2$ for $d=t=2$.
+\item[(d)] If $\rho<(1+\sqrt5)/2$, then $F$, now arbitrary in this class, is a
+polynomial if and only if some admissible $B$ gives finite transcendence degree
+to the field generated by all periodic products at $\alpha$.
+\item[(e)] If $\rho<1$ and $F(\alpha)$ is algebraic, every nonempty periodic
+product $D_w(\alpha)$ is transcendental. If $\rho=1$ and $F(\alpha)$ is
+algebraic, one of the products over the even and over the odd indices is
+transcendental.
+\end{enumerate}
+\end{maintheorem}
+
+The estimates do not say that an algebraic $F(\alpha)$ makes $K(\alpha)$ or
+$A(\alpha)$ algebraic. Section~\ref{sec:questions} lists three open questions.
+
+\subsection{Background}
+The classical theory concerns equations of the form $f(z^d)=R(z,f(z))$, and
+their analogues $f(z^p)=P(f(z))$ with constant coefficients. Equations that are
+polynomial in $f(z^d)$ form a special case of a problem posed by Mahler
+\cite{Mahler69}. Kubota \cite{Kubota77} and Nishioka \cite{Nishioka90acta,Nishioka96}
+developed the algebraic independence theory and its
+zero estimates, Töpfer \cite{Topfer95acta,Topfer98} extended it to generalized
+equations, and Greuel \cite{Greuel} treated implicit equations. Nishioka \cite{Nishioka82} and Becker \cite{Becker93} proved the
+transcendence of one value of a normalized solution of an equation polynomial
+in the deeper iterate, such as $G(z)=z+G(z^d)^t$, for $d>t^2$. Becker
+and Bergweiler studied the transcendence of local conjugacies and of their values
+\cite{BB93} and their hypertranscendence \cite{BB95}. Zannier
+\cite{Zannier98} studied the equation relating a Laurent series $f(x)$ to
+$f(x^m)$. Adamczewski's survey \cite{Adamczewski19} describes the current state
+of the method. These works treat one normalized solution at a time. Here a solution is a whole
+history, and all histories of one law are considered together.
+
+The companion paper \cite{MT} proves, for equations of the present orientation
+with a fixed normalized center, that one value $G(\alpha)$ is transcendental for
+$d>t^{\sqrt2}$ \cite[Theorem~1.2]{MT}, that all derivatives of
+$G(z)=z+G(z^d)^t$ are algebraically independent at algebraic points for
+$d>t^{\sqrt2}$ \cite[Theorem~1.1]{MT}, and the full independence theorem for
+triangular systems \cite[Theorem~2.18]{MT}. Theorem~\ref{thm:B} lets the center history vary
+freely, imposes algebraicity at both ends, and needs no normalization. We know of
+no earlier statement about two algebraic ends of one history.
+
+The classification of invariant curves and varieties of split polynomial maps
+is due to Medvedev and Scanlon \cite{MedvedevScanlon14}, with refinements for
+skew-invariant curves by Medvedev, Nguyen and Scanlon \cite{MNS} and for
+semiconjugacies by Pakovich \cite{Pakovich}. Nguyen \cite{Nguyen13,Nguyen21} and
+Xie \cite{Xie22} study algebraic independence and transcendence in polynomial
+dynamics, Saleh \cite{Saleh26} the bialgebraic geometry of Böttcher coordinates,
+and the author \cite{Litsey05010,Litsey04497} Ax--Schanuel statements and
+transcendence measures for Böttcher coordinates and their inverses. All of these
+concern maps whose fibers do not depend on the input. Remark~\ref{alg:rem:mns}
+compares Theorem~\ref{thm:A} with the skew-twist curves of \cite{MNS}. We know of
+no classification of algebraic histories, and no Hausdorff dimension statement
+for an endpoint set, in this literature.
+
+The singular values of an entire function, the closure of its critical and
+asymptotic values, control its inverse branches \cite{EremenkoLyubich92}.
+Theorems~\ref{thm:D} and~\ref{thm:E} compute them for the logarithmic leaves.
+Iterated monodromy groups and arboreal representations of autonomous polynomials
+are treated by Nekrashevych \cite{Nekrashevych05}, Pink \cite{Pink13} and in
+Jones's survey \cite{Jones13}. Theorem~\ref{thm:E} concerns nonautonomous
+histories and loops about an asymptotic value. For the arithmetic of
+Theorem~\ref{thm:F} the tools are those of \cite{MT}, with Töpfer, Nishioka and
+Zorin \cite{Topfer98,Nishioka90acta,Zorin13} as background. Sadahiro
+\cite{Sadahiro} recovers a tail coefficient from critical-value gaps for a
+different sequence of positions, without arithmetic.
+
+\subsection{What is needed beyond the existing methods}
+The Mahler method transports a relation along the orbit $\alpha^{d^n}$ and
+compares it with the Taylor expansion of the functions at $0$. For a family of
+histories both sides move. The Taylor coefficients of $H_n$ depend on the
+unknown tail of the center history, and the value $y_n$ depends on the chosen
+inverse branches. Neither is controlled by a fixed number field. The geometric
+statements need a mechanism that sees all histories at once, including those
+that change from point to point. The critical-value statements need an entire
+function attached to the degenerate history, and the arithmetic of
+Theorem~\ref{thm:F} needs functions of the input that are visible at one mark
+and that the monodromy does not determine.
+
+\subsection{The new ideas}
+\begin{enumerate}
+\item The interpolation of Proposition~\ref{his:prop:interp} pairs whole
+histories at the center and at the mark, so arithmetic conditions can be imposed
+at both ends of one analytic family.
+\item An algebraic family is polynomial by bounds at every place, averaged over
+the complex embeddings by Parseval's identity and the product formula. No bound
+on the fields of the centers is needed.
+\item A Siegel lemma keeps the terminal center as a variable, so one auxiliary
+polynomial serves every possible tail of the center history. An exact contact
+identity holds on consecutive levels: the product over the $d$ rotations of a
+curve, transported by the law, has the same order of contact one level down. A
+resultant then forces a nonincreasing sequence of contact orders.
+\item The number of paired prefixes in a fiber of the transport is
+subexponential, by the first varying coefficient of the universal family. This
+gives a winding obstruction for curves.
+\item In the universal family, the order at which the exponents of the center
+first acquire a further power of a prime dividing $t$ in their denominators is
+multiplied by $d$ at each step. One valuation at that prime reads this growth in
+the Taylor coefficients of a moving center, and a Vandermonde argument excludes
+cancellation for arbitrary complex constants.
+\item The logarithmic leaf makes the marked value an entire function of
+$\log u_0$. Its critical values are given by the finite polynomials
+$Q_{j+1}(\Crit P_j)$, it returns exactly to $F(\alpha)$, and its rate of
+approach comes from the two extreme Newton slopes of the recentered law.
+\item Finite remainders of divergent sums of reciprocal gaps, and periodic
+products of measured ratios, are new functions of the input. The moving critical
+positions make them algebraically independent, and a rank estimate at one mark,
+in which the level degree is paid once, evaluates them.
+\end{enumerate}
+
+\subsection{Organization and notation}
+Section~\ref{sec:histories} constructs the families. Section~\ref{sec:algebraic}
+proves Theorem~\ref{thm:A} and Section~\ref{sec:arithmetic} proves
+Theorem~\ref{thm:B} and its corollaries. Section~\ref{sec:fibers} counts the
+prefixes in a fiber, Section~\ref{sec:curves} proves Theorem~\ref{thm:C}, and
+Section~\ref{sec:unit} proves the local case it needs.
+Sections~\ref{sec:center} and~\ref{sec:monodromy} prove Theorems~\ref{thm:D}
+and~\ref{thm:E}. Section~\ref{sec:rank} proves the rank estimate at one mark,
+and Section~\ref{sec:positions} proves Theorem~\ref{thm:F}.
+Section~\ref{sec:questions} states open questions.
+
+Throughout, $d,t\ge2$, $\rho=\log_dt$, $\theta=\rho/(1+\rho)$, $x_j=\alpha^{d^j}$,
+$P_j(T)=P(x_j,T)$, $Q_{i,n}=P_i\circ\dots\circ P_{n-1}$ and $Q_n=Q_{0,n}$. The
+letter $h$ denotes the absolute logarithmic Weil height in
+Sections~\ref{sec:arithmetic}, \ref{sec:rank} and~\ref{sec:positions}, and a
+logarithmic leaf in Sections~\ref{sec:center} and~\ref{sec:monodromy}. The letter
+$s$ is the slope of a line in Section~\ref{sec:arithmetic}, a local parameter in
+Section~\ref{sec:unit}, the logarithmic parameter in Sections~\ref{sec:center}
+and~\ref{sec:monodromy}, and a transcendence degree in Sections~\ref{sec:rank}
+and~\ref{sec:positions}.
+\section{Histories and their interpolation}\label{sec:histories}
+
+This section fixes the setting and proves that the center histories and the
+marked histories of a monic law are paired by one analytic family. Everything
+here holds for an arbitrary complex mark in the punctured unit disc.
+
+\subsection{Laws and histories}
+Throughout, $d\ge 2$ and $t\ge2$ are integers and
+\[
+  P(z,T)=T^t+\sum_{j<t}p_j(z)T^j\in\Qbar[z,T]
+\]
+is monic of degree $t$ in $T$. We call $P$ a \emph{law} and put $p(T)=P(0,T)$.
+For a complex number $\alpha$ with $0<|\alpha|<1$ we write $x_j=\alpha^{d^j}$,
+\[
+  P_j(T)=P(x_j,T),\qquad Q_{i,n}=P_i\circ P_{i+1}\circ\cdots\circ P_{n-1}
+  \quad(i\le n),\qquad Q_n=Q_{0,n},
+\]
+with $Q_{i,i}$ the identity. A \emph{center history} is a sequence
+$u=(u_i)_{i\ge0}$ of complex numbers with $u_i=p(u_{i+1})$ for all $i$, and a
+\emph{marked history} at $\alpha$ is a sequence $y=(y_i)_{i\ge0}$ with
+$y_i=P(x_i,y_{i+1})=P_i(y_{i+1})$. We write $\cP_0$ and
+$\cP_\alpha$ for the two sets of histories, with the topology induced from the
+product topology of $\C^{\mathbb N}$. When $\alpha$ is algebraic, $\cA_0$ and
+$\cA_\alpha$ denote the histories whose first entry $u_0$, respectively $y_0$, is
+algebraic.
+
+If $y_0$ is algebraic, then so is every $y_i$, because $y_{i+1}$ is a root of the
+monic polynomial $P(x_i,T)-y_i$ with algebraic coefficients. Conversely $y_0$ is
+a polynomial in $y_i$. The same holds for center histories. No single number
+field need contain all the entries.
+
+All statements of this paper concern monic scalar laws over $\Qbar$ on the base
+$z\mapsto z^d$, and compare a history at a nonzero mark with a history at the
+input $0$. Nothing is asserted for two arbitrary nonzero inputs.
+
+\subsection{Bounded inverse choices}
+\begin{lemma}\label{his:lem:bound}
+There is $R_0\ge1$ such that $|P(z,T)|\ge 2|T|$ for $|z|\le1$ and $|T|\ge R_0$.
+Let $(b_j)_{j\ge0}$ be complex numbers with $|b_j|\le1$ and let $(w_j)$ satisfy
+$w_j=P(b_j,w_{j+1})$ for all $j$. If $|w_0|\le R$, then $|w_j|\le\max(R,R_0)$ for
+all $j$. In particular the histories in $\cP_0$ or $\cP_\alpha$ with
+$|u_0|\le R$, respectively $|y_0|\le R$, form a compact set.
+\end{lemma}
+
+\begin{proof}
+The first assertion holds because $P$ is monic in $T$ and its other coefficients
+are bounded on $|z|\le1$. Put $M=\max(R,R_0)$. If $|w_j|\le M$ and
+$|w_{j+1}|>M$, then $|w_j|\ge2|w_{j+1}|>M$, a contradiction. Induction on $j$
+gives the bound. The set of histories with $|w_0|\le R$ is closed in the product
+of the discs of radius $M$, which is compact.
+\end{proof}
+
+\subsection{Interpolation}
+For a polynomial $P$ define $P^{[m]}$ by $P^{[0]}(z,T)=T$ and
+\[
+  P^{[m+1]}(z,T)=P\bigl(z,P^{[m]}(z^d,T)\bigr).
+\]
+Then
+\[
+  P^{[m]}(z,T)=P\bigl(z,P(z^d,\ldots,P(z^{d^{m-1}},T))\bigr),\qquad
+  P^{[m]}(x_j,T)=Q_{j,j+m}(T).
+\]
+
+\begin{proposition}\label{his:prop:interp}
+Let $0<|\alpha|<1$. For every $u\in\cP_0$ there is a unique sequence of
+functions $H_i$ holomorphic on the unit disc $\mathbb D$ with
+\begin{equation}\label{his:eq:family}
+  H_i(0)=u_i,\qquad H_i(z)=P\bigl(z,H_{i+1}(z^d)\bigr)\qquad(i\ge0).
+\end{equation}
+The functions $H_i$ are bounded on a disc $|z|\le r_0$ uniformly in $i$, and
+uniformly over histories with $|u_0|$ bounded. The map
+\[
+  \Phi_\alpha:\cP_0\to\cP_\alpha,\qquad u\mapsto\bigl(H_i(x_i)\bigr)_{i\ge0},
+\]
+is a homeomorphism. The $H_i$ depend continuously on $u$, uniformly on compact
+subsets of $\mathbb D$. If $y=\Phi_\alpha(u)$, then
+\begin{equation}\label{his:eq:limit}
+  u_i=\lim_{n\to\infty}p^{\circ(n-i)}(y_n)\qquad(i\ge0).
+\end{equation}
+Moreover a sequence of holomorphic functions on $\mathbb D$ satisfying the
+functional equation in \eqref{his:eq:family} is determined by its centers
+$H_i(0)$, and also by its marks $H_i(x_i)$.
+\end{proposition}
+
+We call $(H_i)$ the \emph{family} of the history $u$, or of $y=\Phi_\alpha(u)$.
+The value $y_0=H_0(\alpha)$ is the \emph{marked value}.
+
+\begin{proof}
+\emph{Construction.} Let $b_j$ be either $x_j$ for all $j$ or $0$ for all $j$,
+and let $w$ satisfy $w_j=P(b_j,w_{j+1})$ with $|w_0|\le R$. By
+Lemma~\ref{his:lem:bound} all $|w_j|\le M=\max(R,R_0)$. Choose $L\ge1$ with
+\[
+  |P(z,T)-P(z',T')|\le L\bigl(|z-z'|+|T-T'|\bigr)
+  \qquad(|z|,|z'|\le1,\ |T|,|T'|\le M+1).
+\]
+Since $|b_{j+h}|\le|\alpha|^{d^{j+h}}$, there are $r\in(0,1)$ and $j_0$,
+depending only on $M$, $L$ and $|\alpha|$, with
+\begin{equation}\label{his:eq:lip}
+  \sigma_j:=\sum_{h\ge0}L^{h+1}\bigl(r^{d^h}+|b_{j+h}|\bigr)<1\qquad(j\ge j_0).
+\end{equation}
+For $n\ge j$ define polynomials $H_{j,n}$ by $H_{n,n}=w_n$ and
+$H_{j,n}(z)=P(z,H_{j+1,n}(z^d))$. We claim that for $j_0\le j\le n$ and
+$|z|\le r$,
+\[
+  |H_{j,n}(z)-w_j|\le\sum_{h=0}^{n-j-1}L^{h+1}\bigl(r^{d^h}+|b_{j+h}|\bigr).
+\]
+This holds for $j=n$. If it holds for $j+1$, then $|H_{j+1,n}(z^d)-w_{j+1}|<1$
+for $|z|\le r$, because $|z^d|\le r^d$ and the bound for $j+1$ at radius $r^d$ is at most
+$\sigma_{j+1}$. So the Lipschitz bound applies to
+$H_{j,n}(z)-w_j=P(z,H_{j+1,n}(z^d))-P(b_j,w_{j+1})$ and gives
+$|H_{j,n}(z)-w_j|\le L(r+|b_j|)+L|H_{j+1,n}(z^d)-w_{j+1}|$. Inserting the bound
+for $j+1$ at radius $r^d$ proves the claim. In the same way
+$|H_{n,n+1}(z)-H_{n,n}(z)|=|P(z,w_{n+1})-P(b_n,w_{n+1})|\le L(|z|+|b_n|)$, and
+propagation through $n-j$ steps gives
+\[
+  |H_{j,n+1}(z)-H_{j,n}(z)|\le L^{n-j+1}\bigl(r^{d^{n-j}}+|b_n|\bigr)
+  \qquad(|z|\le r,\ j_0\le j\le n).
+\]
+The right side is summable in $n$. So $H_{j,n}$ converges uniformly on
+$|z|\le r$ to a holomorphic $H_j$ with $|H_j-w_j|<1$, for every $j\ge j_0$, and
+$H_j(z)=P(z,H_{j+1}(z^d))$ there. The convergence is uniform over all $w$ with
+$|w_0|\le R$, and each $H_{j,n}$ depends continuously on finitely many entries
+of $w$. Hence $H_j$ depends continuously on $w$, uniformly on $|z|\le r$.
+
+For arbitrary $j$ and $k$ with $j+k\ge j_0$ put
+$H_j(z)=P^{[k]}(z,H_{j+k}(z^{d^k}))$ for $|z|<r^{1/d^k}$. These definitions are
+compatible, and letting $k\to\infty$ defines every $H_j$ on $\mathbb D$, with the
+functional equation and continuity in $w$ on compact subsets. Since
+$b_j^d=b_{j+1}$, induction from $H_{n,n}=w_n$ gives $H_{j,n}(b_j)=w_j$ whenever
+$|b_j|\le r$. So $H_j(b_j)=w_j$ for large $j$, and then for all $j$ by the
+functional equation.
+
+\emph{Uniqueness from the centers.} Let $(H_i)$ and $(J_i)$ satisfy the
+functional equation with $H_i(0)=J_i(0)$ for all $i$. If
+$H_{i}\equiv J_{i}\bmod z^{d^m}$ for all $i$, then
+$H_{i+1}(z^d)\equiv J_{i+1}(z^d)\bmod z^{d^{m+1}}$, and hence
+$H_i\equiv J_i\bmod z^{d^{m+1}}$. Induction on $m$ gives $H_i=J_i$.
+
+\emph{Uniqueness from the marks.} Let $H_i(x_i)=J_i(x_i)$ for all $i$. For
+$m\ge0$ and $\zeta^{d^m}=1$ we have $(x_i\zeta)^{d^m}=x_{i+m}$, so
+\[
+  H_i(x_i\zeta)=P^{[m]}\bigl(x_i\zeta,H_{i+m}(x_{i+m})\bigr)
+  =P^{[m]}\bigl(x_i\zeta,J_{i+m}(x_{i+m})\bigr)=J_i(x_i\zeta).
+\]
+These points accumulate on the circle $|z|=|x_i|$, so $H_i=J_i$ by the identity
+theorem.
+
+\emph{The homeomorphism.} Apply the construction with $b_j=0$ to $u\in\cP_0$.
+It gives the family of \eqref{his:eq:family}, bounded on $|z|\le r$ uniformly in
+$i$ and in $u$ with $|u_0|\le R$, and $\Phi_\alpha(u)\in\cP_\alpha$ because
+$H_i(x_i)=P(x_i,H_{i+1}(x_{i+1}))$. Apply it with $b_j=x_j$ to $y\in\cP_\alpha$.
+It gives a family with marks $y$, whose centers $H_i(0)=P(0,H_{i+1}(0))$ form a
+center history $\Psi_\alpha(y)$. By the two uniqueness statements $\Psi_\alpha$
+and $\Phi_\alpha$ are inverse to each other. Both are continuous by the
+continuity of the construction. Finally, in the construction from $y$ we have
+$H_{i,n}(0)=p^{\circ(n-i)}(y_n)$, which converges to $H_i(0)=u_i$. This is
+\eqref{his:eq:limit}.
+\end{proof}
+
+The proof of uniqueness from the centers gives a formula that we use
+repeatedly. Put
+\begin{equation}\label{his:eq:D}
+  D_0(z,U)=U,\qquad D_{r+1}(z,U)=P\bigl(z,D_r(z^d,U)\bigr).
+\end{equation}
+Then $D_r(z,U)=P^{[r]}(z,U)$ and, for every family,
+\begin{equation}\label{his:eq:trunc}
+  H_n(z)\equiv D_r(z,u_{n+r})\bmod z^{d^r}\qquad(n,r\ge0).
+\end{equation}
+Indeed $D_r(z,u_{n+r})$ is the value at $z$ of the family truncated at level
+$n+r$ by the constant $u_{n+r}$, and the induction above compares it with $H_n$.
+So the Taylor coefficients of every $H_i$ are polynomials in the centers with
+coefficients in the field generated by the coefficients of $P$.
+\section{Algebraic families}\label{sec:algebraic}
+
+We now prove Theorem~\ref{thm:A}. The proof has three steps. First, an algebraic
+family with an algebraic center is polynomial. This uses bounds at every place of
+a number field and an average over the complex embeddings. Second, polynomial
+families are compared with each other and with their shifts, which gives the
+list. Third, a family with a transcendental center is specialized to infinitely
+many algebraic centers, which the list does not allow outside the translation
+case.
+
+Recall the translation identity
+\begin{equation}\label{alg:eq:T}
+  P\bigl(z,T+B(z^d)\bigr)=p(T)+B(z),\qquad B\in\Qbar[z],\ B(0)=0. \tag{T}
+\end{equation}
+Comparing the coefficients of $T^{t-1}$ shows that \eqref{alg:eq:T} can hold
+only for
+\begin{equation}\label{alg:eq:Bcand}
+  t\,B(z^d)=[T^{t-1}]\bigl(p(T)-P(z,T)\bigr).
+\end{equation}
+
+\subsection{Two elementary facts}
+We use twice that a linear system with infinitely many equations and finitely
+many unknowns has the same solutions over a field and over an extension field.
+
+\begin{lemma}\label{alg:lem:descent}
+Let $F\subset E$ be fields and let $f\in F[[z]]$. If $f$ is algebraic over
+$E(z)$, then there is a nonzero $D\in F[z,T]$ with $D(z,f)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $D=\sum_{a\le A,\,b\le B}c_{ab}z^aT^b$ with $D(z,f)=0$ and some
+$c_{ab}\in E$ nonzero. The conditions $[z^m]D(z,f)=0$, $m\ge0$, are linear
+equations in the finitely many unknowns $c_{ab}$, with coefficients in $F$. A
+finite subset of them has the same solutions as the whole system over $F$, and
+the rank of a matrix over $F$ does not change over $E$. So the system has a
+nonzero solution over $F$.
+\end{proof}
+
+\begin{lemma}\label{alg:lem:finite}
+If a center history takes only finitely many values, it is periodic.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the finite set of values taken for infinitely many indices. For
+$c\in F$, $p(c)$ is taken infinitely often, so $p(F)\subset F$. Each $c\in F$ is
+$u_i$ for infinitely many $i$, and $u_{i+1}$ takes some value $c'\in F$ for
+infinitely many of these $i$, so $p(F)=F$. Thus $p$ permutes $F$. For large $i$
+all $u_i$ lie in $F$, and then $u_{i+1}$ is the unique preimage of $u_i$ in $F$.
+So a tail of $u$ is periodic for the permutation, and the earlier entries are
+forward images of a periodic point. Hence $u$ is periodic.
+\end{proof}
+
+\subsection{Bounds at every place}
+Let $k$ be a number field and $v$ a place of $k$. We fix an algebraically closed
+complete field $\C_v$ containing the completion of $k$ at $v$, and consider all
+embeddings $\iota:\Qbar\to\C_v$ over $k$. For a power series $f$ over $\C_v$ and
+$0<\rho\le1$ let $\|f\|_\rho=\sup_m|[z^m]f|_v\rho^m$ be the Gauss norm when $v$ is
+finite. It is multiplicative. Let $A_v=\max(1,\max|c|_v)$, the maximum over the
+coefficients $c$ of $P$.
+
+\begin{lemma}\label{alg:lem:local}
+Let $u$ be a center history with $u_0\in k$, and assume $P\in k[z,T]$.
+\begin{enumerate}
+\item If $v$ is finite, then $|\iota(u_i)|_v\le\max(A_v,|u_0|_v)$ for all $i$ and
+all $\iota$. For all but finitely many $v$ this bound is $1$ and all Taylor
+coefficients of all $H_i$ are $v$-integral under every $\iota$.
+\item If $v$ is finite, there are $r_v\in(0,1)$ and $i_v$, independent of
+$\iota$, such that $\|\iota(H_i)-\iota(u_i)\|_{r_v}<1$ for $i\ge i_v$. Every
+$\iota(H_i)$ converges on the open unit disc of $\C_v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $|T|_v>A_v$ and $|z|_v\le1$, the term $T^t$ strictly dominates the other
+terms of $P(z,T)$, so $|P(z,T)|_v=|T|_v^t>|T|_v$. The argument of
+Lemma~\ref{his:lem:bound} gives the bound. If the coefficients of $P$ and $u_0$
+are $v$-integral, the bound is $1$, and the Taylor coefficients are integral by
+\eqref{his:eq:trunc}, since they are polynomials with integral coefficients in
+the centers.
+
+(2) Let $M$ be the bound of (1). For power series $S,S'$ with
+$\|S\|_\rho,\|S'\|_\rho\le M+1$ the ultrametric inequality gives
+$\|P(z,S)-P(z,S')\|_\rho\le L\|S-S'\|_\rho$, and
+$\|P(z,c)-p(c)\|_\rho\le L\rho$ for constants $|c|_v\le M$, with
+$L=A_v(M+1)^t$. The proof of Proposition~\ref{his:prop:interp} with $b_j=0$,
+read in Gauss norms, shows that the truncations $D_r(z,u_{i+r})$ converge in
+$\|\cdot\|_{r_v}$ for small $r_v$ and large $i$, with
+$\|\iota(H_i)-\iota(u_i)\|_{r_v}<1$. By \eqref{his:eq:trunc} their limit is the
+formal series $\iota(H_i)$. The functional equation then gives convergence on
+$|z|_v<r_v^{1/d^m}$ for every $m$, hence on the open unit disc.
+\end{proof}
+
+\subsection{Polynomiality}
+\begin{proposition}\label{alg:prop:poly}
+Let $u$ be a center history with $u_0$ algebraic. If $H_0$ is algebraic over
+$\C(z)$, then every $H_i$ is a polynomial.
+\end{proposition}
+
+\begin{proof}
+Let $k$ be a number field containing $u_0$ and the coefficients of $P$. The
+Taylor coefficients of $H_0$ are algebraic by \eqref{his:eq:trunc}. By
+Lemma~\ref{alg:lem:descent} with $F=\Qbar$ there is a nonzero $D\in\Qbar[z,T]$
+with $D(z,H_0)=0$. Enlarge $k$ to contain its coefficients. The Taylor
+coefficients of the $H_i$, and the centers $u_i$, may still lie in number fields
+of unbounded degree. The bounds below are uniform over all embeddings.
+
+Write $D=\sum_{j=0}^mD_j(z)T^j$ with $D_m\ne0$. We claim: for every place $v$ of
+$k$ there are $i_v$ and $B_v\ge1$ such that for $i\ge i_v$ every Taylor
+coefficient $c$ of $H_i$ satisfies $|\iota(c)|_v\le B_v$ for all
+$\iota:\Qbar\to\C_v$ over $k$, and $B_v=1$ for all but finitely many $v$.
+
+\emph{Finite places.} For almost all $v$ this is
+Lemma~\ref{alg:lem:local}(1) with $i_v=0$ and $B_v=1$. Let $v$ be one of the
+remaining finite places and fix $\iota$. By Lemma~\ref{alg:lem:local}(2) the
+Gauss norms $\|\iota(H_0)\|_\rho$ are finite for $\rho<1$. As $\rho\uparrow1$,
+$\|D_m\|_\rho$ is bounded below by a positive constant and the $\|D_j\|_\rho$
+are bounded above. If $\|\iota(H_0)\|_\rho$ were large, the term
+$D_m\iota(H_0)^m$ would have strictly larger Gauss norm than every other term
+of $D(z,\iota(H_0))=0$. So $\|\iota(H_0)\|_\rho\le B$ for all $\rho<1$, with $B$
+depending only on $D$ and $v$. If $\|H_{i+1}(z^d)\|_\rho=\|H_{i+1}\|_{\rho^d}$
+exceeds $A_v$, then the top term of $P$ dominates and
+$\|H_i\|_\rho=\|H_{i+1}\|_{\rho^d}^t$. Hence
+\[
+  \|\iota(H_{i+1})\|_{\rho^d}\le\max\bigl(A_v,\|\iota(H_i)\|_\rho^{1/t}\bigr),
+\]
+and by induction $\|\iota(H_i)\|_{\rho^{d^i}}\le\max(A_v,B)$ for all
+$\rho<1$. Letting $\rho\uparrow1$ bounds every coefficient of $\iota(H_i)$ by
+$B_v=\max(A_v,B)$, for all $i$, so $i_v=0$.
+
+\emph{Archimedean places.} Let $\sigma:\Qbar\to\C$ extend the embedding of $k$
+belonging to $v$. By \eqref{his:eq:trunc} and uniqueness from the centers,
+$\sigma(H_i)$ is the family of the conjugate law $P^\sigma$ and the conjugate
+history $\sigma(u)$, so it is holomorphic on $\mathbb D$. Only $P^\sigma$,
+$D^\sigma$ and $\sigma(u_0)$ enter the bounds below, and they depend only on
+$\sigma|_k$. Choose a closed arc $I$ of the unit circle containing no zero of
+$D_m^\sigma$, and $\rho_1<1$ such that $|D_m^\sigma|$ is bounded below on the
+sector $S=\{z:z/|z|\in I,\ \rho_1\le|z|<1\}$. On $S$ all
+roots in $T$ of $D^\sigma(z,T)$ are bounded by some $B'$, so
+$|\sigma(H_0)|\le B'$ on $S$. On $|z|\le\rho_1$ we have $|\sigma(H_0)|\le B''$,
+where $B''$ depends only on $P^\sigma$ and $|\sigma(u_0)|$ by
+Proposition~\ref{his:prop:interp}. Let $i_v$ be such that $2\pi/d^{i}$ is less
+than the length of $I$ for $i\ge i_v$. For $i\ge i_v$ and $\omega\in\mathbb D$ some
+$z$ with $z^{d^i}=\omega$ has its argument in $I$. Then $z\in S$ or $|z|\le\rho_1$,
+and $|\sigma(H_0)(z)|\le\max(B',B'')$. The numbers
+$\omega_j=\sigma(H_j)(z^{d^j})$ satisfy $\omega_j=P^\sigma(z^{d^j},\omega_{j+1})$ with
+$|z^{d^j}|\le1$, so Lemma~\ref{his:lem:bound} gives
+$|\sigma(H_i)(\omega)|=|\omega_i|\le B_v:=\max(B',B'',R_0)$. This holds for all
+$\omega\in\mathbb D$, and Cauchy's inequality bounds the coefficients by $B_v$.
+
+\emph{Averaging.} Let $i\ge\max_vi_v$, the maximum over the archimedean places.
+Let $F$ be a number field containing $k$ and the first $N+1$ Taylor coefficients
+$c_0,\dots,c_N$ of $H_i$. For each embedding $\tau:F\to\C$, Parseval's identity
+on circles of radius tending to $1$ gives
+\[
+  \sum_{m\le N}|\tau(c_m)|^2\le\sup_{\mathbb D}|\tau(H_i)|^2\le B_\infty^2,
+\]
+where $B_\infty$ is the largest archimedean $B_v$. Let $c=c_m\ne0$. By the claim
+at the finite places and the product formula,
+\[
+  \frac1{[F:\Q]}\sum_{\tau:F\to\C}\log|\tau(c)|
+  =-\sum_{w\nmid\infty}\frac{[F_w:\Q_w]}{[F:\Q]}\log|c|_w
+  \ge-\beta,\qquad
+  \beta=\sum_{v\nmid\infty}\frac{[k_v:\Q_v]}{[k:\Q]}\log B_v,
+\]
+and $\beta$ does not depend on $F$ or $N$. By the inequality between the
+arithmetic and the geometric mean,
+$[F:\Q]^{-1}\sum_\tau|\tau(c)|^2\ge e^{-2\beta}$. Averaging the Parseval bound
+over $\tau$ shows that at most $B_\infty^2e^{2\beta}$ of $c_0,\dots,c_N$ are
+nonzero. Since $N$ is arbitrary, $H_i$ is a polynomial. The functional equation
+then makes every earlier $H_i$ a polynomial.
+\end{proof}
+
+\subsection{The list}
+\begin{lemma}\label{alg:lem:div}
+Let $(H_l)$ and $(J_l)$ be two families of polynomials satisfying the functional
+equation \eqref{his:eq:family}. If $H_l\ne J_l$, then $H_{l+1}\ne J_{l+1}$ and
+$H_{l+1}(z^d)-J_{l+1}(z^d)$ divides $H_l-J_l$. In particular
+$H_l-J_l$ is a nonzero constant for all large $l$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $T-T'$ divides $P(z,T)-P(z,T')$ in $\C[z,T,T']$. Substitute
+$T=H_{l+1}(z^d)$ and $T'=J_{l+1}(z^d)$. So
+$\deg(H_l-J_l)\ge d\deg(H_{l+1}-J_{l+1})$, and the degrees of the differences
+are eventually $0$.
+\end{proof}
+
+The shift of a family is again a family: $(H_{l+1})_l$ is the family of the
+shifted history $(u_{l+1})_l$, by uniqueness from the centers. Similarly, if $u$
+has period $q$, then $H_{l+q}=H_l$ for all $l$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{The translation case.} If \eqref{alg:eq:T} holds, then for every history
+\[
+  P\bigl(z,u_{i+1}+B(z^d)\bigr)=p(u_{i+1})+B(z)=u_i+B(z).
+\]
+So the functions $u_i+B$ satisfy \eqref{his:eq:family}, and by uniqueness
+$H_i=u_i+B$. Hence $\cE=\cP_0$.
+
+\emph{Algebraic centers.} Let $u\in\cE$ with $u_0$ algebraic. By
+Proposition~\ref{alg:prop:poly} all $H_l$ are polynomials. Suppose that $u$ is
+not periodic. It is not constant, so some $H_l-H_{l+1}$ is nonzero. By
+Lemma~\ref{alg:lem:div}, applied to the family and its shift, there are $l_1$
+and constants $c_l$ with $H_l=H_{l+1}+c_l$ for $l\ge l_1$. Evaluating at $0$
+gives $c_l=u_l-u_{l+1}$, so $B:=H_l-u_l$ does not depend on $l\ge l_1$, and
+$B(0)=0$. The functional equation reads
+$P(z,u_{l+1}+B(z^d))=p(u_{l+1})+B(z)$ for $l\ge l_1$. By
+Lemma~\ref{alg:lem:finite} the history takes infinitely many values, so this
+polynomial identity holds for infinitely many $T$, hence identically. This is
+\eqref{alg:eq:T}.
+
+So if \eqref{alg:eq:T} fails, every $u\in\cE$ with algebraic center is
+periodic. Let $q$ be its period. If $q=1$, all $H_l$ are equal to one
+polynomial $H$ and we put $B=H-u_0$. If $q\ge2$, consecutive centers on the
+cycle differ, so $H_l-H_{l+1}$ is a nonzero constant for large $l$ by
+Lemma~\ref{alg:lem:div}, hence for all $l$ by periodicity. In both cases
+$H_l=u_l+B$ for all $l$, with one polynomial $B$ and $B(0)=0$.
+
+A periodic history is determined by its first entry. Indeed, if $a$ and $b$ are
+periodic points with $p(a)=p(b)=c$, then $a$ and $b$ lie on the cycle of $c$, and
+both equal $p^{\circ(q-1)}(c)$, where $q$ is the period of $c$. Let $u\ne u'$ be
+two periodic histories in $\cE$ with displacements $B$ and $B'$. Then
+$u_l\ne u'_l$ for all $l$, since $u_0=p^{\circ l}(u_l)$. By
+Lemma~\ref{alg:lem:div} the difference $H_l-H'_l=u_l-u'_l+B-B'$ is constant for
+large $l$, hence for all $l$ by periodicity, and $B=B'$ because
+$B(0)=B'(0)=0$. So all histories of $\cE$ with algebraic centers share one
+displacement $B$, and each of their entries lies in
+\[
+  S_B=\{c\in\Qbar:\ P(z,c+B(z^d))=p(c)+B(z)\ \text{identically in}\ z\}.
+\]
+Conversely, if a periodic history has all its entries in $S_B$, the computation
+of the translation case shows that $H_l=u_l+B$, so it lies in $\cE$. Since
+\eqref{alg:eq:T} fails, the polynomial $P(z,T+B(z^d))-p(T)-B(z)$ is nonzero. As
+$P$ is monic, each of its coefficients in $z$ is a polynomial in $T$ of degree at
+most $t-1$, and $S_B$ lies in the zero set of a nonzero one. Thus
+$|S_B|\le t-1$. Distinct histories of $\cE$ have distinct first entries in
+$S_B$, so at most $t-1$ of them have algebraic centers.
+
+\emph{Transcendental centers.} Suppose that \eqref{alg:eq:T} fails and that
+$u\in\cE$ has transcendental $u_0$. Then every $u_i$ is transcendental, and
+$\Qbar[u_i]\subset\Qbar[u_{i+1}]$ is an inclusion of polynomial rings in one
+variable. Let $A=\bigcup_i\Qbar[u_i]$. By \eqref{his:eq:trunc} the Taylor
+coefficients of $H_0$ lie in $A$. By Lemma~\ref{alg:lem:descent} with $F$ the
+fraction field of $A$, and after clearing denominators, there is a nonzero
+$D\in A[z,T]$ with $D(z,H_0)=0$. Its finitely many coefficients lie in
+$\Qbar[u_h]$ for some $h$, and one of them, $c(u_h)$, is a nonzero polynomial.
+
+Let $a\in\Qbar$ with $c(a)\ne0$. Put $a_h=a$, choose successive roots
+$p(a_{j+1})=a_j$ for $j\ge h$, and put $a_j=p^{\circ(h-j)}(a)$ for $j<h$. The
+assignments $u_j\mapsto a_j$ define compatible homomorphisms
+$\Qbar[u_j]\to\Qbar$, hence a homomorphism $\varphi:A\to\Qbar$. By
+\eqref{his:eq:trunc}, applying $\varphi$ to the coefficients of $H_0$ gives the
+first function of the family of the history $(a_j)$. Applying $\varphi$ to the
+coefficients of $D$ gives a nonzero polynomial, since $\varphi(c(u_h))=c(a)\ne0$,
+and it vanishes at this function. So $(a_j)\in\cE$, and its center
+$a_0=p^{\circ h}(a)$ is algebraic. Infinitely many choices of $a$ give
+infinitely many distinct $a_0$, because $p^{\circ h}$ has finite fibers. This
+contradicts the bound $t-1$. Hence $\cE\subset\cA_0$, and the list is complete.
+
+\emph{Decision from finite data.} The only candidate for \eqref{alg:eq:T} is
+\eqref{alg:eq:Bcand}. If \eqref{alg:eq:T} fails, every history of $\cE$ lies on a
+cycle of length at most $t-1$ in $S_B$. Let $(H_l)$ be a polynomial family along
+such a cycle, and let $m$ be the largest degree of its members, attained at
+$H_{l+1}$. In $H_l=P(z,H_{l+1}(z^d))$ the term $H_{l+1}(z^d)^t$ has degree
+$dtm$, and the term $p_j(z)H_{l+1}(z^d)^j$ has degree at most $\deg p_j+dmj$. If
+$m>C$, all these are less than $dtm$, so $\deg H_l=dtm>m$, which contradicts the
+choice of $m$. Hence $\deg B\le C$. The cycles of $p$ of length at most $t-1$
+are finite in number and algebraic. For each of them we compute the Taylor
+polynomials through degree $C$ by \eqref{his:eq:trunc} and test
+\eqref{his:eq:family} exactly.
+
+\emph{Realizability.} Let $S$ be a union of cycles of $p$ with $|S|<t$, and
+$P=p(T)+z\prod_{c\in S}(T-c)$. Every $p_j$ has degree at most $1<d(t-j)$, so
+$C=0$, and the degree argument applies to every polynomial family. If
+\eqref{alg:eq:T} held, then $\deg B\le C=0$ would give $B=0$ and
+$z\prod_{c\in S}(T-c)=0$, which is false. A periodic polynomial family is then
+constant, $H_l=u_l$, and the functional equation reads
+$z\prod_{c\in S}(u_{l+1}-c)=0$. So $\cE$ is exactly the set of periodic
+histories in $S$. For $p=T^t$ and $S$ the $t-1$ nonzero fixed points,
+$|\cE|=t-1$.
+\end{proof}
+
+\begin{remark}\label{alg:rem:mns}
+The translation case has a dynamical meaning. Read the law as the family of maps
+$T\mapsto P(z,T)$ from the fiber over $z^d$ to the fiber over $z$. Identity
+\eqref{alg:eq:T} says that the fiber translations $T\mapsto T+B(z)$ conjugate
+this family to the constant family $p$, so that the skew product becomes a split
+map. For split maps $(x,y)\mapsto(P(x),P^\tau(y))$ over a
+difference field, with $P$ a non-exceptional polynomial, Medvedev, Nguyen and
+Scanlon proved that every skew-invariant curve is a horizontal or vertical line
+or a skew-twist curve \cite[Theorem~1.3]{MNS}. A skew-twist curve is the graph of
+a polynomial over one of the two state variables, and the translation
+\eqref{alg:eq:T} plays the same role for our skew product. There the fibers have
+constant coefficients and the curves lie in the plane of two state variables.
+Here the fiber polynomial depends on $z$, and Theorem~\ref{thm:A} classifies
+the invariant polynomial sections: outside the conjugacy \eqref{alg:eq:T} there
+are at most $t-1$ of them, all periodic and all displaced by one polynomial $B$.
+\end{remark}
+\section{Two algebraic ends}\label{sec:arithmetic}
+
+In this section $\alpha$ is algebraic with $0<|\alpha|<1$ and $d>t^6$. We prove
+Theorem~\ref{thm:B} and deduce three corollaries. One inclusion is easy. If
+$u\in\cE\cap\cA_0$, then by Theorem~\ref{thm:A} all $H_i$ are polynomials with
+algebraic coefficients, so $y_0=H_0(\alpha)$ is algebraic. The content of the
+theorem is the converse.
+
+The idea is the following. An algebraic center history makes the Taylor
+coefficients of the family arithmetically accessible at every depth, through the
+polynomials $D_r$ of \eqref{his:eq:D}. An algebraic marked history makes the
+values of auxiliary polynomials at the marks arithmetically accessible. If
+$H_0$ were transcendental, the two together would force auxiliary curves to
+have high contact with the graphs of the $H_n$. The law transports such a curve
+from level $n$ to level $n+1$ with exactly the same order of contact, and this
+is incompatible with the growth of the contact.
+
+\subsection{Size of the two histories}
+Fix $u\in\cA_0$ with $y=\Phi_\alpha(u)\in\cA_\alpha$, and a number field $k$
+containing $u_0$, $y_0$, $\alpha$ and the coefficients of $P$. Write $h$ for the
+absolute logarithmic Weil height, $N=d^n$, $\rho=\log_dt$ and
+$\lambda=-\log|\alpha|$.
+
+\begin{lemma}\label{ari:lem:size}
+For all $n,r\ge0$,
+\begin{equation}\label{ari:eq:size}
+  [k(u_{n+r}):k]\le t^{n+r},\quad [k(y_n):k]\le t^n,\quad
+  h(u_{n+r})=O(1),\quad h(y_n)=O(N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The degrees are bounded because each entry is a root of a monic polynomial of
+degree $t$ over the field of the previous one. By
+Lemma~\ref{alg:lem:local}(1) and Lemma~\ref{his:lem:bound} at the archimedean
+places, $|u_i|_w$ is bounded at every place $w$ of $\Qbar$ by a constant
+depending only on the place of $k$ below $w$, and equal to $1$ for all but
+finitely many places of $k$. So $h(u_i)=O(1)$. For the marked history, the
+roots of a monic polynomial $T^t+\sum_{j<t}a_jT^j$ have absolute value at most
+$2\max_j|a_j|^{1/(t-j)}$, and at most $\max_j|a_j|^{1/(t-j)}$ at a finite place.
+Applied to $P(x_i,T)-y_i$ this gives
+$h(y_{i+1})\le h(y_i)+\deg_z(P)\,h(x_i)+O(1)$, and $h(x_i)=d^ih(\alpha)$.
+Summing over $i<n$ gives $h(y_n)=O(N)$.
+\end{proof}
+
+By Proposition~\ref{his:prop:interp} there are $r_0\in(0,1)$ and $C_1\ge1$ with
+$|H_n(z)|\le C_1$ for all $n$ and all $|z|\le r_0$.
+
+\subsection{Auxiliary polynomials with a terminal variable}
+For a polynomial $F$ with coefficients in $k$ and an embedding
+$\sigma:k\to\C$, write $\ell_\sigma(F)$ for the sum of the absolute values of
+the coefficients of $F^\sigma$. Let $\delta\ge1$ be an integer such that
+$\delta P$ has integral coefficients.
+
+\begin{lemma}\label{ari:lem:D}
+The polynomial $D_r(z,U)$ of \eqref{his:eq:D} has degree $t^r$ in $U$, and
+$\log\ell_\sigma(D_r)=O(t^r)$ for every $\sigma$. The number
+$\Delta_r=\delta^{(t^r-1)/(t-1)}$ satisfies $\Delta_rD_r\in\mathcal O_k[z,U]$.
+\end{lemma}
+
+\begin{proof}
+From $D_{r+1}(z,U)=P(z,D_r(z^d,U))$ we get
+$\ell_\sigma(D_{r+1})\le\ell_\sigma(P)\max(1,\ell_\sigma(D_r))^t$, so
+$\log^+\ell_\sigma(D_r)\le\frac{t^r-1}{t-1}\log^+\ell_\sigma(P)$. If
+$\Delta_rD_r$ is integral, then $\delta\Delta_r^tD_{r+1}$ is integral, and
+$\delta\Delta_r^t=\Delta_{r+1}$.
+\end{proof}
+
+\begin{lemma}\label{ari:lem:siegel}
+There is $c\in(0,1]$, depending only on $[k:\Q]$, with the following property.
+Let $J\ge2$ and $L\ge1$ be integers, let $r$ be the least integer with
+$d^r>2JL^2+1$, and put $\tau=t^r$. There is a polynomial $W(z,Y,U)$ with integer
+coefficients such that
+\begin{enumerate}
+\item $\deg_zW\le L$, $\deg_YW\le L$, $\deg_UW\le L\tau$, and $\log\ell(W)=O_J(L\tau)$;
+\item $\ord_{z=0}W(z,D_r(z,U),U)\ge cL^2$;
+\item $W(z,Y,u)$ is a nonzero polynomial in $(z,Y)$ for every complex $u$.
+\end{enumerate}
+\end{lemma}
+
+The variable $U$ stands for the terminal center $u_{n+r}$. Keeping it as a
+variable lets one polynomial serve every possible tail of the center history.
+
+\begin{proof}
+Consider the columns $z^iD_r(z,U)^jU^l$ with $0\le i,j\le L$ and $0\le l\le L\tau$.
+Their $U$-degrees are at most $2L\tau$. By Lemma~\ref{ari:lem:D} the columns
+multiplied by $\Delta_r^L=\exp(O(L\tau))$ have coefficients in $\mathcal O_k$ whose
+conjugates are $\exp(O(L\tau))$. Fix an integral basis of $\mathcal O_k$. The
+condition that the coefficients of $z^m$, $m<\lceil cL^2\rceil$, of
+$\sum q_{ijl}z^iD_r^jU^l$ vanish as polynomials in $U$ is a system of at most
+$[k:\Q]\lceil cL^2\rceil(2L\tau+1)$ linear equations with integer coefficients of
+absolute value $\exp(O(L\tau))$ in the $(L+1)^2(L\tau+1)$ unknowns $q_{ijl}$. For $c$
+small, depending on $[k:\Q]$, there are at most half as many equations as
+unknowns. Let the unknowns range over the integers in $[0,X]$. The values of the
+equations range over at most $(X\exp(C'L\tau))^{\#\text{equations}}$ integer
+vectors, which is less than the number $(X+1)^{\#\text{unknowns}}$ of choices
+when $X=\exp(CL\tau)$ with $C$ large. Two choices give the same values, and their
+difference is a nonzero integer solution of absolute value at most
+$\exp(CL\tau)$. This gives $W$ with (1) and (2).
+
+Write $W=\sum_{a,b}q_{ab}(U)z^aY^b$ with $q_{ab}\in\Z[U]$, and divide by the
+greatest common divisor $g$ of the nonzero $q_{ab}$ in $\Z[U]$. Since $k[U]$ is a
+domain, the vanishing of the low coefficients in (2) survives division by $g$.
+The new coefficients have no common complex zero, which is (3). Each
+$q_{ab}/g$ is an integral factor of $q_{ab}$. Since the Mahler measure is
+multiplicative, at least $1$ on nonzero integer polynomials, and satisfies
+$M(f)\le\ell(f)\le2^{\deg f}M(f)$ \cite[\S1.6]{BombieriGubler}, we have
+$\ell(q_{ab}/g)\le2^{L\tau}\ell(q_{ab})$. So (1) still holds.
+\end{proof}
+
+\subsection{The cost of two algebraic ends}
+Suppose now that $H_0$ is transcendental. Then every $H_n$ is transcendental,
+since $H_0(z)=P^{[n]}(z,H_n(z^{d^n}))$. Fix $J\ge2$. For each $n$ take
+$L=L_n=\lfloor\sqrt N\rfloor$ and let $W$, $r$, $\tau$ be as in
+Lemma~\ref{ari:lem:siegel}. Then
+\begin{equation}\label{ari:eq:scale}
+  r=n+O_J(1),\qquad \tau\asymp_JN^\rho,\qquad N^{1/2+3\rho}=o(N),
+\end{equation}
+the last because $\rho<1/6$, which is the hypothesis $d>t^6$. Put
+\[
+  W_n(z,Y)=W(z,Y,u_{n+r}),\qquad m_n=\ord_{z=0}W_n\bigl(z,H_n(z)\bigr).
+\]
+By Lemma~\ref{ari:lem:siegel}(3) the polynomial $W_n$ is nonzero, so $m_n$ is
+finite because $H_n$ is transcendental. By \eqref{his:eq:trunc},
+$W_n(z,H_n(z))\equiv W(z,D_r(z,u_{n+r}),u_{n+r})\bmod z^{d^r}$, and
+$d^r>cL^2$, so $m_n\ge cL^2$.
+
+\begin{lemma}\label{ari:lem:excess}
+For each fixed $J\ge2$ and all large $n$, $m_n>JL_n^2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $m_n\le JL^2$. Then $m_n<d^r/2$, and the coefficient
+$\beta=[z^{m_n}]W_n(z,H_n)$ equals $G(u_{n+r})$, where
+$G(U)=[z^{m_n}]W(z,D_r(z,U),U)\in k[U]$. By Lemma~\ref{ari:lem:D} and
+Lemma~\ref{ari:lem:siegel}(1), $G$ has degree at most $2L\tau$ and height
+$O_J(L\tau)$. By \eqref{ari:eq:size}, $h(\beta)=O_J(L\tau)$, and $\beta$ lies in
+$k(u_{n+r})$, a field of degree $O_J(N^{2\rho})$ over $\Q$. Liouville's
+inequality $\log|\beta|\ge-[\Q(\beta):\Q]\,h(\beta)$ and \eqref{ari:eq:scale}
+give
+\begin{equation}\label{ari:eq:beta}
+  -\log|\beta|\ll_JN^{2\rho}L\tau\ll_JN^{1/2+3\rho}=o(N).
+\end{equation}
+We also have $\log^+|\beta|=O_J(L\tau)$, since the centers are bounded.
+
+Write $W_n(z,H_n(z))=\sum_{m\ge m_n}e_mz^m$ and evaluate at $x_n=\alpha^N$,
+where $|x_n|=e^{-\lambda N}$ and $H_n(x_n)=y_n$. For $m_n\le m<d^r$ the
+coefficient $e_m$ is again a polynomial of length $\exp(O_J(L\tau))$ in the bounded
+number $u_{n+r}$, so $|e_m|\le\exp(O_J(L\tau))$. For $m\ge d^r$ Cauchy's estimate on
+$|z|=r_0$, where $|W_n(z,H_n(z))|\le\ell(W)\max(1,|u_{n+r}|)^{L\tau}C_1^L$, gives
+$|e_m|\le\exp(O_J(L\tau))r_0^{-m}$. Since $m-m_n>m/2$ for $m\ge d^r$, and
+$L\tau=o(N)$, we obtain
+\begin{align*}
+  \Bigl|\frac{W_n(x_n,y_n)}{x_n^{m_n}}-\beta\Bigr|
+  &\le\exp\bigl(O_J(L\tau)-\lambda N\bigr)
+  \\&\quad+\sum_{m\ge d^r}\exp\bigl(O_J(L\tau)+m\log(1/r_0)-\lambda Nm/2\bigr)
+  \\&=\exp(-\lambda N+o(N)).
+\end{align*}
+The proof keeps the Taylor prefix up to $d^r>2JL^2$ in the terminal variable,
+twice the order $JL^2$ at which $\beta$ is read, so the terms beyond $d^r$ are
+negligible. By \eqref{ari:eq:beta} the number $\gamma=W_n(x_n,y_n)$ is nonzero
+and
+\[
+  0<|\gamma|\le\exp\bigl(-\lambda Nm_n+o(N)\bigr).
+\]
+On the other hand $\gamma=W(\alpha^N,y_n,u_{n+r})$ lies in $k(u_{n+r},y_n)$, of
+degree $O_J(N^{3\rho})$ over $\Q$ by \eqref{ari:eq:size}. Its height is at most
+$\log\ell(W)+L\,h(\alpha^N)+L\,h(y_n)+L\tau\,h(u_{n+r})=O_J(LN)$. Liouville's
+inequality and $m_n\ge cL^2$ give
+\[
+  c\lambda NL^2\le\lambda Nm_n\le O_J\bigl(N^{3\rho}LN\bigr)+o(N),
+\]
+so $L\ll_JN^{3\rho}$. This is impossible for large $n$, since
+$L\asymp N^{1/2}$ and $3\rho<1/2$.
+\end{proof}
+
+\subsection{Contact on consecutive levels}
+This step uses no arithmetic. Fix $J$, to be chosen large below, and let $n$ be
+large. The polynomial $W_n$ has total degree at most $2L_n$. Factor it into
+irreducible factors over $\C[z,Y]$. The orders $\ord_{z=0}S(z,H_n)$ of the
+factors, counted with multiplicity, add up to $m_n>JL_n^2$, and their total
+degrees add up to at most $2L_n$. So some irreducible factor $S_n$, of total
+degree $e_n\ge1$, satisfies
+\[
+  v_n:=\ord_{z=0}S_n\bigl(z,H_n(z)\bigr)>\tfrac J2L_ne_n.
+\]
+The factor $S_n$ depends on $Y$, since otherwise $v_n\le\deg S_n=e_n$. Put
+\[
+  \Pi_n(z^d,Y)=\prod_{\zeta^d=1}S_n\bigl(\zeta z,P(\zeta z,Y)\bigr).
+\]
+The right side is invariant under $z\mapsto\zeta z$, so $\Pi_n$ is a polynomial.
+It is nonzero because $z$ and $P(z,Y)$ are algebraically independent, and its
+total degree is at most $C_0e_n$ with $C_0=d\max(1,\deg P)$.
+
+\begin{lemma}\label{ari:lem:contact}
+$\ord_{z=0}\Pi_n\bigl(z,H_{n+1}(z)\bigr)=v_n$.
+\end{lemma}
+
+\begin{proof}
+By the functional equation at the rotated points,
+\[
+  \Pi_n\bigl(z^d,H_{n+1}(z^d)\bigr)
+  =\prod_{\zeta^d=1}S_n\bigl(\zeta z,P(\zeta z,H_{n+1}((\zeta z)^d))\bigr)
+  =\prod_{\zeta^d=1}S_n\bigl(\zeta z,H_n(\zeta z)\bigr).
+\]
+Each factor on the right has order $v_n$, so the right side has order $dv_n$.
+The left side is a series in $z^d$ whose order is $d$ times the order of
+$\Pi_n(z,H_{n+1}(z))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Suppose $H_0$ transcendental, and let $n$ be large. If $S_{n+1}$ does not divide
+$\Pi_n$, then, since $S_{n+1}$ is irreducible and depends on $Y$, the resultant
+$\Res_Y(S_{n+1},\Pi_n)$ is a nonzero polynomial in $z$ of degree at most
+$C_0e_ne_{n+1}$. It has the form $A_1S_{n+1}+A_2\Pi_n$ with $A_1,A_2\in\C[z,Y]$.
+Substituting $Y=H_{n+1}$ and using Lemma~\ref{ari:lem:contact}, its order at
+$0$ is at least $\min(v_n,v_{n+1})$. Since $e_n\le2L_n$ and $e_{n+1}\le2L_{n+1}$,
+\[
+  \min(v_n,v_{n+1})>\tfrac J4e_ne_{n+1}\min\Bigl(\frac{L_n}{L_{n+1}},
+  \frac{L_{n+1}}{L_n}\Bigr),
+\]
+and $L_{n+1}/L_n\to\sqrt d$. For $J>8C_0\sqrt d$ and large $n$ the order exceeds
+the degree, which is impossible. So $S_{n+1}$ divides $\Pi_n$, and by
+Lemma~\ref{ari:lem:contact}
+\[
+  v_{n+1}\le\ord_{z=0}\Pi_n\bigl(z,H_{n+1}(z)\bigr)=v_n.
+\]
+Thus the positive integers $v_n$ are nonincreasing for large $n$, while
+$v_n>\frac J2L_n\to\infty$. This contradiction shows that $H_0$ is algebraic,
+so $u\in\cE$.
+\end{proof}
+
+The proof uses only upper bounds for the degrees of the entries of the two
+histories. Each history may generate its own sequence of number fields, and no
+compatibility between them is assumed beyond the analytic family.
+
+\subsection{Consequences}
+Assume for the rest of this section that \eqref{alg:eq:T} fails. By
+Theorem~\ref{thm:A}, $\cE$ consists of at most $t-1$ periodic histories with a
+common displacement $B$, and their marked values are $u_0+B(\alpha)$. Put
+\[
+  \Gamma_\alpha=\{(u_0,\Phi_\alpha(u)_0):u\in\cP_0\},\qquad
+  E_\alpha=\{(u_0,u_0+B(\alpha)):u\in\cE\}.
+\]
+
+\begin{corollary}\label{ari:cor:pairs}
+Let $d>t^6$ and let $\alpha$ be algebraic with $0<|\alpha|<1$. Then
+$\Gamma_\alpha\cap\Qbar^2=E_\alpha$. On every irreducible plane curve over
+$\Qbar$, a pair of $\Gamma_\alpha$ outside $E_\alpha$ is a generic point. If
+both projections of the curve are nonconstant, both coordinates of such a pair
+are transcendental.
+\end{corollary}
+
+\begin{proof}
+The first assertion is Theorem~\ref{thm:B}. A point of a curve over $\Qbar$
+that is not generic is algebraic, which proves the second. Let the curve be
+$F(u,y)=0$ with $F$ irreducible and depending on both variables. If $u_0$ were
+algebraic, then $F(u_0,Y)$ would be a nonzero polynomial, so $y_0$ would be
+algebraic too. The same holds with the roles exchanged.
+\end{proof}
+
+The next corollary changes the history while the law stays fixed. Let
+$(c_i)$ be a cycle in $\cE$, and put $b_i=c_i+B(x_i)$. Changing the history does
+not preserve a stationary normalization. The original periodic history is the
+unique solution of its own normalization.
+
+\begin{corollary}\label{ari:cor:switch}
+Let $d>t^6$ and let $\alpha$ be algebraic with $0<|\alpha|<1$.
+\begin{enumerate}
+\item Among all center histories with $u_0=c_0$, exactly one has an algebraic
+marked value. If some phase of the cycle has a second preimage under $p$, then for
+every $m$ there is another such history that agrees with $(c_i)$ through depth
+$m$, whose first function agrees with the polynomial one modulo $z^{d^m}$, and
+whose marked value is transcendental.
+\item Among all marked histories with $y_0=b_0$, exactly one has an algebraic
+center. For every $m$ there is another one that agrees with $(b_i)$ through depth
+$m$, whose first function agrees with the polynomial one at every $\alpha\zeta$
+with $\zeta^{d^m}=1$, and whose center is transcendental.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $u_0=c_0$ and $y_0$ is algebraic, then $u\in\cE$ by Theorem~\ref{thm:B}.
+A periodic history is determined by its first entry, so $u=(c_i)$. Let $q$ be
+the period, let the phase $c_j$ have a second preimage $c'\ne c_{j+1}$, and let
+$l\ge m$ with $l\equiv j\bmod q$. Put $u_i=c_i$ for $i\le l$, $u_{l+1}=c'$, and
+continue by arbitrary roots. This history lies in $\cA_0$ and differs from
+$(c_i)$, so its marked value is transcendental. By \eqref{his:eq:trunc} both
+first functions are congruent to $D_l(z,c_l)$ modulo $z^{d^l}$.
+
+(2) If $y_0=b_0$ and $u_0$ is algebraic, then $u\in\cE$, and $u_0+B(\alpha)=b_0$
+forces $u_0=c_0$, so $y=(b_i)$. We claim that for all large $l$ the polynomial
+$P(x_l,T)-b_l$ has a root different from $b_{l+1}$. Otherwise
+$P(x_l,T)-b_l=(T-b_{l+1})^t$ for infinitely many $l$, and we may take these $l$
+with a fixed phase $(c_l,c_{l+1})=(c,c')$. Since $b_l=c+B(x_l)$ and
+$b_{l+1}=c'+B(x_l^d)$,
+\[
+  P\bigl(x,T+B(x^d)\bigr)=c+B(x)+(T-c')^t
+\]
+at infinitely many distinct $x=x_l$, identically in $T$, hence as polynomials.
+At $x=0$ this gives $p(T)=c+(T-c')^t$, and then the identity is
+\eqref{alg:eq:T}, which we excluded. Choose such an $l\ge m$, put $y'_i=b_i$
+for $i\le l$, let $y'_{l+1}\ne b_{l+1}$ be another root, and continue by
+arbitrary roots. Then $y'\in\cA_\alpha$ and $y'\ne(b_i)$, so its center is
+transcendental. For $\zeta^{d^l}=1$ both first functions take the value
+$P^{[l]}(\alpha\zeta,b_l)$ at $\alpha\zeta$.
+\end{proof}
+
+\begin{remark}\label{ari:rem:branch}
+The two directions have different hypotheses. A cycle none of whose phases has
+a second preimage consists of a single fixed point $c$ with
+$p(T)=c+(T-c)^t$, because $p(T)-c_j=(T-c_{j+1})^t$ makes $c_{j+1}$ a critical
+point of multiplicity $t-1$, and $p'$ has degree $t-1$. On the marked side no
+hypothesis is needed.
+\end{remark}
+
+\begin{example}\label{ari:ex:supply}
+Let $S$ be a union of cycles of a monic $p$ with $1\le|S|\le t-1$, let $h\ge1$
+with $d\nmid h$, and put $P=p(T)+z^h\prod_{c\in S}(T-c)$. The only polynomial
+families are the constant histories on the cycles of $S$. Indeed, by the degree
+bound of Theorem~\ref{thm:A} every polynomial family has $\deg B\le h/d<h$. In
+the identity
+\[
+  p\bigl(u_{l+1}+B(z^d)\bigr)-p(u_{l+1})
+  +z^h\prod_{c\in S}\bigl(u_{l+1}+B(z^d)-c\bigr)=B(z)
+\]
+the product term occupies only exponents congruent to $h$ modulo $d$, and starts
+at degree $h$, where $B$ has no terms. So the product vanishes identically,
+which forces $B=0$ and $u_{l+1}\in S$. The translation case would give a
+polynomial family at a fixed point of $p$, so $B=0$ by the same argument, and
+then $P=p$, which is false. For $p=T^t$ and $S$ a set of nonzero fixed points,
+each phase has $t$ distinct preimages, so both parts of
+Corollary~\ref{ari:cor:switch} apply.
+
+For $P=T^t+z(T-1)$ the only polynomial history is $H_i=1$. Take
+$u_0=\dots=u_m=1$, then $u_{m+1}=\zeta$ with $\zeta^t=1\ne\zeta$, and continue
+by arbitrary roots. Then
+\[
+  H_0(z)=1+t^m(\zeta-1)z^{d^m}+O\bigl(z^{d^m+1}\bigr).
+\]
+Indeed $H_m=(\zeta+O(z^d))^t+z(\zeta-1+O(z^d))=1+(\zeta-1)z+O(z^2)$, and if
+$H_{j+1}-1=az^e+O(z^{e+1})$ with $e\ge1$, then
+$H_j-1=(H_{j+1}(z^d)^t-1)+z(H_{j+1}(z^d)-1)=taz^{de}+O(z^{de+1})$. For
+$d>t^6$ the marked value of this history is transcendental at every algebraic
+$\alpha$ with $0<|\alpha|<1$. Conversely, the polynomial $P(x_m,T)-1$ has the
+simple root $1$, since its derivative there is $t+x_m\ne0$, so it has a root
+different from $1$. Keeping $y_0=\dots=y_m=1$ and choosing that root gives a
+transcendental center.
+\end{example}
+
+Finally we let one algebraic relation choose both ends. Here the mark is fixed
+and the history varies.
+
+\needspace{16\baselineskip}
+\begin{corollary}\label{ari:cor:line}
+Let $c\in\Qbar$ lie in the basin of infinity of $p$ and have a closed disc
+neighborhood in the basin that is disjoint from the forward orbits
+$\{p^{\circ j}(\omega):j\ge1\}$ of the critical points $\omega$ of $p$. Let $D$
+be an open disc about $c$ whose closure lies in that neighborhood, and let
+$s\in\Qbar\setminus\{0,1\}$. For every labeling of the inverse branches of the
+iterates of $p$ over $D$ and all sufficiently small $|\alpha|>0$, the equation
+\begin{equation}\label{ari:eq:line}
+  y_0-c=s(u_0-c)
+\end{equation}
+has exactly one solution history with $u_0\in D$ along that labeling. It is a
+simple solution and depends analytically on $\alpha$. If moreover $d>t^6$ and
+$\alpha$ is algebraic, then $u_0$ and $y_0$ are transcendental and the ideal of
+their algebraic relations over $\Qbar$ is generated by $y_0-c-s(u_0-c)$. If
+\eqref{alg:eq:T} holds, the same rule gives the algebraic solution
+$u_0=c+B(\alpha)/(s-1)$, $y_0=u_0+B(\alpha)$.
+\end{corollary}
+
+Such points $c$ exist. Beyond a large circle $p$ doubles the modulus, so each
+critical orbit meets a far annulus $R<|w|<2R$ in finitely many points, and any
+algebraic $c$ in the annulus off these points will do.
+
+\begin{proof}
+The critical values of $p^{\circ i}$ are among the excluded forward critical
+orbits, so all $t^i$ branches of $p^{-i}$ are holomorphic on a simply connected
+neighborhood of $\overline D$. A labeling is a compatible choice of these
+branches, that is, holomorphic functions $u_i(w)$ with $u_0(w)=w$ and
+$p(u_{i+1}(w))=u_i(w)$. They are uniformly bounded by Lemma~\ref{his:lem:bound}.
+Let $Z(w,z)$ be the first function of the family of the history $u(w)$. The
+truncations in the proof of Proposition~\ref{his:prop:interp} are holomorphic in
+$(w,z)$ and converge uniformly near $\overline D\times\{|z|\le r\}$, with bounds
+uniform over the labelings. So $Z$ is holomorphic, $Z(w,0)=w$, and
+$|Z(w,z)-w|\le C|z|$ near $\overline D$ for $|z|\le r/2$, uniformly in the
+labeling. At $z=0$ the function $Z(w,0)-c-s(w-c)=(1-s)(w-c)$ has one simple zero
+in $D$. By Rouch\'e's theorem on $\partial D$, for $|\alpha|$ small
+the function $Z(w,\alpha)-c-s(w-c)$ has exactly one zero in $D$, counted with
+multiplicity. It depends analytically on $\alpha$. This proves the first part,
+with $u_0=w$ and $y_0=Z(w,\alpha)$.
+
+Let $d>t^6$ and $\alpha$ algebraic. The center $u_0$ lies in the basin of
+infinity, so it is not periodic, and $(u_0,y_0)\notin E_\alpha$. By
+Corollary~\ref{ari:cor:pairs} applied to the line \eqref{ari:eq:line}, both
+coordinates are transcendental. So the prime ideal of relations of
+$(u_0,y_0)$ over $\Qbar$ has height one and contains the irreducible
+polynomial $y-c-s(u-c)$, which therefore generates it. In the translation case
+$Z(w,\alpha)=w+B(\alpha)$, and \eqref{ari:eq:line} becomes
+$(1-s)(w-c)=-B(\alpha)$.
+\end{proof}
+
+In the translation case the solution is algebraic for every labeling, although
+the center histories are not periodic. With the matching rule, the mark, the
+autonomous map and the labeling held fixed, the two cases of
+Theorem~\ref{thm:A} lead to opposite arithmetic outcomes.
+\section{Fibers of the transport}\label{sec:fibers}
+
+This section prepares the proof of Theorem~\ref{thm:C}. Fix a complex number $x$
+with $0<|x|<1$ and write $x_i=x^{d^i}$. Fix a center $u_0$ and a marked value
+$y_0$, and consider all center histories $u$ with this first entry such that the
+marked history $y=\Phi_x(u)$ starts at $y_0$. We show that, outside the
+translation case, these histories have only subexponentially many distinct
+prefixes. The count is for pairs of prefixes, before projection to either side.
+The mark $x$ and the starts may be arbitrary complex numbers. Throughout this
+section \eqref{alg:eq:T} fails.
+
+\subsection{The universal family}
+Let $K\subset\C$ be the field generated by the coefficients of $P$. Let
+$U_0,U_1,\dots$ be symbols with $U_i=p(U_{i+1})$ and $U_0$ transcendental over
+$K$, so that $K[U_0]\subset K[U_1]\subset\cdots$ are polynomial rings. The
+formulas \eqref{his:eq:trunc} define a universal family $(H_i^{\rm u})$ with
+coefficients in $\bigcup_jK[U_j]$, satisfying $H_i^{\rm u}(0)=U_i$ and the
+functional equation \eqref{his:eq:family}. Every family is obtained from it by
+specializing the $U_j$ to the entries of the history. Write
+$C_k=[z^k]H_0^{\rm u}$. The coefficients of $H_i^{\rm u}$ are obtained from
+those of $H_0^{\rm u}$ by shifting the indices of the $U_j$ by $i$.
+
+\begin{lemma}\label{fib:lem:first}
+There is a least $b\ge1$ such that $C_b$ is not constant. Then $C_b=R(U_1)$ with
+$1\le r:=\deg R<t$. For $h\ge1$ put $L_h=bd^{h-1}$. Then
+\begin{enumerate}
+\item for $0<k<L_h$, $C_k$ lies in $K[U_{h-1}]$ and has degree less than
+$t^{h-1}$ in $U_{h-1}$;
+\item $C_{L_h}=A_h(U_h)$ with $\deg A_h=t^h-t+r$.
+\end{enumerate}
+Consequently
+\begin{equation}\label{fib:eq:index}
+  \bigl[K(T):K\bigl(p^{\circ h}(T),A_h(T)\bigr)\bigr]\le t-r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If all positive coefficients were constant, then $H_0^{\rm u}=U_0+B(z)$ and
+$H_1^{\rm u}=U_1+B(z)$ with $B\in K[[z]]$, and the functional equation would give
+$P(z,U_1+B(z^d))=p(U_1)+B(z)$. Since $U_1$ is transcendental, this is an
+identity in $T=U_1$, and \eqref{alg:eq:Bcand} makes $B$ a polynomial. This is
+\eqref{alg:eq:T}, which we excluded. So $b$ exists.
+
+The coefficients of $H_0^{\rm u}=P(z,H_1^{\rm u}(z^d))$ of order at most $b$
+involve only the coefficients of $H_1^{\rm u}$ of index at most $b/d<b$, which
+are $U_1$ and constants. In the expansion of $P(z,S)$ with
+$S=U_1+(\text{constant terms of positive order})$, the power $U_1^t$ occurs only
+from $T^t$ at order $0$. So $C_b$ is a polynomial in $U_1$ of degree at most
+$t-1$, and it is not constant. This proves the case $h=1$.
+
+Suppose (1) and (2) hold for $h$. For $0<k\le dL_h$ the coefficient $C_k$ of
+$P(z,H_1^{\rm u}(z^d))$ involves the coefficients of $H_1^{\rm u}$ of index at
+most $L_h$. By the shifted form of (1), those of positive index below $L_h$ lie
+in $K[U_h]$ and have degree less than $t^{h-1}$ in $U_h$, while the constant
+coefficient $U_1=p^{\circ(h-1)}(U_h)$ has degree exactly $t^{h-1}$. A term of
+$P(z,S)$ is a product of at most $t$ such coefficients. It reaches degree $t^h$
+only if it is $U_1^t$, which occurs only at order $0$. So $C_k$ has degree less
+than $t^h$ in $U_h$ for $0<k<dL_h=L_{h+1}$, which is (1) for $h+1$. At
+$k=L_{h+1}$ the coefficient $A_h(U_{h+1})$ of $H_1^{\rm u}$ of index $L_h$ enters
+for the first time. It can only be combined with factors of order $0$, and this
+gives the term $p'(U_1)A_h(U_{h+1})$. All other terms lie in $K[U_h]$ with
+degree less than $t^h$, so they have degree at most $t^{h+1}-t$ in $U_{h+1}$.
+The new term has degree $(t-1)t^h+t^h-t+r=t^{h+1}-t+r$. This is (2) for $h+1$.
+
+Finally $[K(T):K(f(T))]=\deg f$ for every nonconstant polynomial $f$. By the
+tower law the index in \eqref{fib:eq:index} divides $t^h$ and $t^h-t+r$, hence
+divides their difference $t-r$.
+\end{proof}
+
+\subsection{Pairs of blocks}
+All histories considered now have the fixed center $u_0$ and the fixed marked
+value $y_0$. By Lemma~\ref{his:lem:bound} and
+Proposition~\ref{his:prop:interp} their centers and marks are bounded, and their
+families satisfy $|H_i|\le C_1$ on $|z|\le r_0$ for constants $C_1,r_0$. In
+particular $|y_i-u_i|\le C_2|x_i|$.
+
+Fix a block length $h\ge1$. Let $i$ be a multiple of $h$, and fix a paired
+prefix, that is, a pair of prefixes $(u_0,\dots,u_i)$ and $(y_0,\dots,y_i)$,
+that occurs in the fiber. Its
+\emph{children} are the pairs $(u_{i+h},y_{i+h})$ of histories of the fiber with
+this prefix. A child determines the entries between $i$ and $i+h$, since
+\[
+  u_{i+j}=p^{\circ(h-j)}(u_{i+h}),\qquad y_{i+j}=Q_{i+j,i+h}(y_{i+h}).
+\]
+So there are at most $t^{2h}$ children. Put $f=p^{\circ h}$.
+
+\begin{lemma}\label{fib:lem:blocks}
+There are a finite set $S_h\subset\C$ and constants $C_h,\epsilon_h>0$ such that
+a vertex at level $i$ has at most $t-r$ children unless
+\begin{equation}\label{fib:eq:visit}
+  \dist(u_i,S_h)\le C_he^{-\epsilon_hd^i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $(U,Z)$ and $(V,Z')$ be two children, so $f(U)=f(V)=u_i$. The coefficients of
+order at most $L_h$ of the $i$-th family of each child are obtained by
+specializing the shifted universal coefficients, which lie in $K[U_{i+h}]$ by
+Lemma~\ref{fib:lem:first}. Write them as polynomials $C_j(T)$ in the block
+terminal $T=u_{i+h}$, so that $C_0(U)=C_0(V)=u_i$ and $C_{L_h}=A_h$.
+
+Suppose the two children differ in some coefficient, and let $j>0$ be the first
+index with $D:=C_j(U)-C_j(V)\ne0$. Both $i$-th families take the value $y_i$ at
+$x_i$, and their coefficients of order $m$ are $O(r_0^{-m})$. So
+$0<|D|\le C|x_i|$, with $C$ depending on $h$. The resultant
+\[
+  \Res_V\bigl(f(V)-f(U),\,W-C_j(U)+C_j(V)\bigr)
+  =\pm\prod_{f(V')=f(U)}\bigl(W-C_j(U)+C_j(V')\bigr)
+\]
+is a polynomial in $U$ and $W$, monic in $W$. Divide it by the largest power of
+$W$ dividing it, to obtain $G(U,W)$ with $G(U,0)$ not the zero polynomial. Then
+$G(U,D)=0$, so $|G(U,0)|\le C'|D|\le C''|x_i|$, because $U$ and $D$ are bounded.
+If $G(U,0)$ is a nonzero constant, this is impossible for large $i$. Otherwise
+$U$ lies within $C'''|x_i|^{1/\deg G}$ of a zero of $G(\cdot,0)$, and $u_i=f(U)$
+lies within a constant times this distance of the image of that zero under
+$f$. Since $|x_i|=|x|^{d^i}$, this is \eqref{fib:eq:visit} for a suitable finite
+set, after taking the union over the finitely many $j\le L_h$.
+
+So, outside \eqref{fib:eq:visit}, all children $V$ satisfy $f(V)=f(U)$ and
+$A_h(V)=A_h(U)$. Let $M(a,b,X)\in K[a,b][X]$ be a polynomial of degree
+$e\le t-r$ in $X$ with $M(f(T),A_h(T),T)=0$, obtained from the minimal
+polynomial in \eqref{fib:eq:index} by clearing denominators, and let $m_e$ be its
+leading coefficient. If $m_e(f(U),A_h(U))\ne0$, then every child $V$ is a root of
+the nonzero polynomial $M(f(U),A_h(U),X)$, so there are at most $t-r$ of them.
+The finitely many $U$ with $m_e(f(U),A_h(U))=0$ have finitely many images
+$f(U)$, which we add to $S_h$.
+
+It remains to show that each $V$ has only one marked partner $Z'$. Let $Z'\ne Z''$
+be two marked endpoints over $V$. Both lie within $C_2|x_{i+h}|$ of $V$, and
+$Q_{i,i+h}(Z')=Q_{i,i+h}(Z'')=y_i$. The polynomial $Q_{i,i+h}$ differs from $f$
+by a polynomial with coefficients $O(|x_i|)$. So the divided difference of
+$Q_{i,i+h}$ at $Z',Z''$ vanishes, and comparing it with the divided difference
+of $f$ gives $|f'(V)|\le C|x_i|$. Then $V$ is within $C|x_i|^{1/(t^h-1)}$ of a
+critical point of $f$, and $u_i=f(V)$ is within a constant times this distance of
+a critical value of $f$. Adding the critical values of $f$ to $S_h$ completes
+the proof.
+\end{proof}
+
+\subsection{The count}
+\begin{proposition}\label{fib:prop:count}
+Suppose that \eqref{alg:eq:T} fails. For fixed $0<|x|<1$ and fixed starts
+$(u_0,y_0)$, the number $N_n$ of distinct pairs of prefixes
+$((u_0,\dots,u_n),(y_0,\dots,y_n))$ that extend to a history $u$ with
+$\Phi_x(u)_0=y_0$ satisfies $\log N_n=o(n)$.
+\end{proposition}
+
+No rate uniform in the starts is claimed.
+
+\begin{proof}
+Fix $h$, and call a level $i$, a multiple of $h$, a \emph{visit} to $s\in S_h$
+if $|u_i-s|\le C_he^{-\epsilon_hd^i}$.
+
+\emph{Nonperiodic targets.} Let $s\in S_h$ be not periodic for $p$, and let
+$G\ge1$. If $i$ and $i+q$ are visits to $s$ with $1\le q\le G$, then
+$p^{\circ q}(u_{i+q})=u_i$ gives $|p^{\circ q}(s)-s|\le C_Ge^{-\epsilon_hd^i}$,
+because the centers are bounded. Since $p^{\circ q}(s)\ne s$ for these $q$, this
+fails for $i\ge i(G)$, uniformly over the fiber. So among the first $n$ levels
+there are at most $n/G+i(G)$ visits to nonperiodic targets, on every history of
+the fiber. This is $o(n)$ uniformly.
+
+\emph{Periodic targets.} Let $s\in S_h$ be periodic. If $l$ is a visit to $s$,
+then $u_j=p^{\circ(l-j)}(u_l)$ lies within $M^{l}C_he^{-\epsilon_hd^l}$ of the
+point $p^{\circ(l-j)}(s)$ of the cycle of $s$, for every $j\le l$, where $M$ is a
+Lipschitz constant of $p$ on a disc containing all centers. Distinct preimages
+under $p$ of the finitely many cycle points are separated by some $\delta>0$.
+For large $l$, the fixed center $u_0$ must therefore equal a cycle point, and
+induction on $j$ shows that $u_j$ equals the cycle point $p^{\circ(l-j)}(s)$
+for all $j\le l$. So a late visit to a periodic target lies inside the initial
+segment of $u$ on which $u$ agrees with a periodic history.
+
+We bound the marked prefixes that share such a periodic center segment
+$u_0,\dots,u_l$. Let $u^*$ be the periodic history and $z^*$ its marked history.
+Then $|y_l-z^*_l|\le2C_2|x_l|$, and propagating with a Lipschitz constant $M$ of
+the maps $P_j$ gives $|y_j-z^*_j|\le2C_2M^{l-j}|x_l|$ for $j\le l$. If
+$y_0\ne z^*_0$, this bounds $l$. Otherwise let $j\ge1$ be the first index with
+$\tau:=y_j-z^*_j\ne0$. Both $y_j$ and $z^*_j$ are roots of
+$P(x_{j-1},T)-y_{j-1}$. Write
+$P(z,H^*_j(z^d)+T)-P(z,H^*_j(z^d))=\sum_{k\ge1}g_k(z)T^k$, where $(H^*_j)$ is the
+family of $u^*$ and $g_t=1$. Only finitely many phases occur. Let $k_0$ be the
+least $k$ with $g_k\ne0$. Since $H^*_j(x_{j-1}^d)=z^*_j$, we get
+$|g_{k_0}(x_{j-1})|\le C|\tau|$, and hence $|\tau|\ge c|x_{j-1}|^B$ for some
+$c>0$ and $B\ge1$, after adjusting the constants for finitely many early $j$.
+Comparing with $|\tau|\le2C_2M^{l-j}|x_{j-1}|^{d^{l-j+1}}$ shows that $l-j$ is
+bounded. So only boundedly many final marked entries can differ, and there are
+boundedly many paired prefixes of length $l$ with a given periodic center
+segment.
+
+\emph{Counting.} Partition the paired prefixes of length $n$ according to the
+length $l$ of their initial periodic center segment, including the cases where it
+is absent or lasts through $n$. There are at most $n+2$ classes. In each class
+the paired prefixes through $l$ are boundedly many, and the block containing
+$l$ costs at most $t^{2h}$. After it, visits to periodic targets occur only at
+boundedly many early levels, and visits to nonperiodic targets occur at $o(n)$
+levels uniformly. By Lemma~\ref{fib:lem:blocks} every other vertex has at most
+$t-r$ children. Choosing the positions of the exceptional blocks costs
+$\exp(o(n))$, their children cost $(t^{2h})^{o(n)}$, and the other blocks cost
+$(t-r)^{n/h+O(1)}$. Hence $\limsup_nn^{-1}\log N_n\le h^{-1}\log(t-r)$. Since
+$h$ is arbitrary, $\log N_n=o(n)$.
+\end{proof}
+\section{Algebraic curves in the endpoint set}\label{sec:curves}
+
+We prove Theorem~\ref{thm:C}, except for one local case that is treated in
+Section~\ref{sec:unit}. The center of the law is now the power map,
+$p(T)=T^t$, so a center history is a coherent sequence of roots
+$u_{i+1}^t=u_i$. Recall the endpoint set
+\[
+  \cT=\{(x,u,y)\in\C^3:\ 0<|x|<1,\ u=u_0,\ y=H_0(x)
+  \ \text{for some center history}\ (u_i)\}.
+\]
+Different points of $\cT$ may come from different histories. An algebraic curve
+means an irreducible complex algebraic curve in $\C^3$, with arbitrary complex
+coefficients.
+
+The proof has three ingredients. A loop on a curve along which a coherent
+choice of roots continues permutes the prefixes of the histories, and
+Proposition~\ref{fib:prop:count} allows only subexponentially many of them in a
+fiber. Constant centers are handled by Theorem~\ref{thm:A}. Finally, when no
+single analytic choice of history works on a piece of the curve, the incidences
+are covered by small discs, and their number is too small for positive
+Hausdorff dimension.
+
+\subsection{Loops}
+Let $\Gamma$ be an algebraic curve and $W$ a connected open subset of its smooth
+locus on which $x,u,y$ are holomorphic and $0<|x|<1$. A \emph{realizing choice}
+on $W$ is a sequence of holomorphic functions $u_i$ on $W$ with $u_0=u$,
+$p(u_{i+1})=u_i$, such that $y=H_0(x)$ for the family of the history
+$(u_i(\gamma))$ at every $\gamma\in W$.
+
+\begin{lemma}\label{cur:lem:loop}
+Let $p$ be any monic polynomial, let \eqref{alg:eq:T} fail, and let $(u_i)$ be a
+realizing choice on $W$. Let $\gamma_0\in W$ and let $G$ be a group of loops at
+$\gamma_0$ in the smooth locus of $\Gamma\cap\{0<|x|<1\}$, along which $y$ is
+holomorphic and all the $u_i$ continue analytically. Then the orbit of the prefix
+$(u_0(\gamma_0),\dots,u_n(\gamma_0))$ under $G$ has $\exp(o(n))$ elements.
+\end{lemma}
+
+\begin{proof}
+Along a path on which the $u_i$ continue, they stay bounded on compact sets by
+Lemma~\ref{his:lem:bound}. The truncations
+$P^{[k]}(x,u_k)$ of the proof of Proposition~\ref{his:prop:interp} are then
+holomorphic and converge locally uniformly, so the transported value
+$H_0(x)$ continues holomorphically. It equals $y$ on $W$, hence along the whole
+path. After a loop of $G$ the continued sequence is again a realizing choice at
+$\gamma_0$, with the same triple $(x,u,y)(\gamma_0)$. Its marked history is
+determined by the history. So the orbit consists of center prefixes of histories
+in one fiber of Proposition~\ref{fib:prop:count}, each giving a distinct paired
+prefix.
+\end{proof}
+
+\begin{remark}\label{cur:rem:winding}
+For $p=T^t$ all roots continue along every path on which $u$ has no zero or
+pole. A loop along which $u$ winds $w$ times around $0$ multiplies $u_n$ by
+$e^{2\pi iw/t^n}$, so the orbit of the prefix of length $n$ under the group it
+generates has $t^n/\gcd(t^n,|w|)$ elements. If \eqref{alg:eq:T} fails,
+Lemma~\ref{cur:lem:loop} therefore forces $w=0$ for every such loop.
+\end{remark}
+
+
+\begin{proposition}\label{cur:prop:realized}
+Let $p=T^t$, let \eqref{alg:eq:T} fail, and let $\Gamma$ be an algebraic curve
+with a realizing choice on some open set $W$. Then $u$ is constant on $\Gamma$,
+and $\Gamma$ is the curve $u=c$, $y=c+B(x)$ for the first entry $c$ of a history
+in $\cE$.
+\end{proposition}
+
+\begin{proof}
+\emph{Constant center.} If $u=c$ on $\Gamma$, then each $u_i$ is a continuous
+function on $W$ with values in the finite set of $t^i$-th roots of $c$, so it is
+constant, and the history is fixed. If $x$ were constant on $\Gamma$, so would be
+$y=H_0(x)$, and $\Gamma$ would be a point. So $x$ is not constant, and
+$y=H_0(x)$ on $W$ makes $H_0$ algebraic over $\C(x)$, because $\Gamma$ lies in
+the surface defined by one irreducible relation between $x$ and $y$. By
+Theorem~\ref{thm:A} the history lies in $\cE$, $H_0=c+B$, and $\Gamma$ is the
+stated curve.
+
+\emph{Varying center.} Suppose that $u$ is not constant. Let $\tilde\Gamma$ be
+the normalization of the projective closure of $\Gamma$, a compact Riemann
+surface on which $x,u,y$ are meromorphic. Let $E\subset\tilde\Gamma$ be the
+finite set of zeros and poles of $u$, poles of $y$, zeros of $x$ and points
+over the singular locus. If $x$ is constant, equal to $x_0$ with
+$0<|x_0|<1$, then $\tilde\Gamma\setminus E$ is connected and contains $W$, and
+$u$ has a zero $\gamma^*$. A small loop about $\gamma^*$, joined to $W$ by a path
+in $\tilde\Gamma\setminus E$, is a loop along which all the $u_i$ continue and
+$u$ winds $\ord_{\gamma^*}u\ne0$ times. This contradicts
+Remark~\ref{cur:rem:winding}.
+
+So $x$ is not constant. Let $V$ be the connected component of
+$x^{-1}(\mathbb D)$ that contains $W$. The map $x:V\to\mathbb D$ is proper and
+open, hence surjective, and $V\setminus E$ is connected. If $u$ had a zero or a
+pole $\gamma^*\in V$, possibly over $x=0$, a small loop about $\gamma^*$ would
+give the same contradiction. So $u$ has no zero or pole in $V$. Pick
+$\gamma_0\in V$ with $x(\gamma_0)=0$, and continue the realizing choice along a
+path in $V\setminus E$ to a punctured disc about $\gamma_0$. Since $u$ is a unit
+at $\gamma_0$, the roots $u_i$ extend holomorphically to the whole disc, with
+coherent values $u_i(\gamma_0)$, $u_0(\gamma_0)=c\ne0$. The transported value
+is bounded near $\gamma_0$, so $y$ has no pole there, and $y$ equals the
+transported first entry on the disc. Now $x$ and $u$ are nonconstant algebraic
+functions near $\gamma_0$, and $y$ is algebraic over their function field. This
+contradicts Theorem~\ref{uni:thm:unit}.
+\end{proof}
+
+\subsection{Removing the single choice}
+\begin{lemma}\label{cur:lem:cover}
+Let $\Lambda$ be a compact space and $(g_\eta)_{\eta\in\Lambda}$ a family of
+holomorphic functions on an open disc $\Delta$, continuous in $\eta$ for the
+topology of local uniform convergence, with no $g_\eta$ identically zero. For
+every compact $K\subset\Delta$ there are $C',m_0>0$ and integers $L,L'\ge1$ such
+that for all $\eta$ and $0<\epsilon\le m_0$ the set
+$\{s\in K:|g_\eta(s)|\le\epsilon\}$ is covered by $L'$ discs of radius
+$C'\epsilon^{1/L}$.
+\end{lemma}
+
+\begin{proof}
+Fix $\eta$. Choose a closed disc $\Delta_\eta\subset\Delta$ containing $K$ in its
+interior, with $g_\eta$ zero-free on $\partial\Delta_\eta$. Let
+$\mu_\eta=\min_{\partial\Delta_\eta}|g_\eta|$. For $\eta'$ in a neighborhood
+$N_\eta$ of $\eta$, $|g_{\eta'}-g_\eta|<\mu_\eta/2$ on $\partial\Delta_\eta$, so
+by Rouch\'e's theorem $g_{\eta'}$ has the same number $k_\eta$ of zeros
+$a_1,\dots,a_{k_\eta}$ in $\Delta_\eta$, and $|g_{\eta'}|\ge\mu_\eta/2$ on
+$\partial\Delta_\eta$. Write $g_{\eta'}=\prod_j(s-a_j)\varphi$. On
+$\partial\Delta_\eta$ we have $|\varphi|\ge c_\eta$, where $c_\eta>0$ depends
+only on $\mu_\eta$, $k_\eta$ and the diameter of $\Delta_\eta$, and by the minimum
+modulus principle $|\varphi|\ge c_\eta$ on $\Delta_\eta$. So
+$|g_{\eta'}(s)|\le\epsilon$ forces $|s-a_j|\le(\epsilon/c_\eta)^{1/k_\eta}$ for
+some $j$, and if $k_\eta=0$ it is impossible for $\epsilon<c_\eta$. Cover
+$\Lambda$ by finitely many $N_\eta$ and take the largest $k_\eta$ as $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+If \eqref{alg:eq:T} holds, every family is $H_i=u_i+B$, and every complex $u$
+is the first entry of a history, so $\cT$ is the surface $y=u+B(x)$. Suppose
+that \eqref{alg:eq:T} fails. Each curve $u=c$, $y=c+B(x)$ from $\cE$ lies in
+$\cT$ over the punctured disc. Let $\Gamma$ be any other algebraic curve.
+
+Cover the points of $\Gamma$ with $0<|x|<1$, except finitely many points (the
+singular points, the zeros and poles of a nonconstant $u$ and the poles of $y$),
+by countably many discs $\Delta$ in local parameters $s$, with $x,u,y$
+holomorphic on a neighborhood of $\overline\Delta$ and $|x|\le r<1$ there.
+Label the histories over $\Delta$ as follows. If $u=c$ is constant, let
+$\Lambda$ be the compact set of histories with $u_0=c$. If $u$ is not constant,
+fix a branch $\log u$ on $\Delta$, and let $\Lambda$ be the compact set of
+sequences of roots of unity with $\eta_0=1$, $\eta_{i+1}^t=\eta_i$, so that
+$u_i=\eta_i\exp(t^{-i}\log u)$. For $\eta\in\Lambda$ let $g_\eta(s)$ be the
+transported value at $x(s)$ of the history labeled $\eta$, minus $y(s)$. It is
+holomorphic on $\Delta$ and continuous in $\eta$.
+
+If some $g_\eta$ vanishes identically, then $\eta$ is a realizing choice and
+$\Gamma$ is a listed curve by Proposition~\ref{cur:prop:realized}. Otherwise
+Lemma~\ref{cur:lem:cover} applies on a compact subdisc $K$. If two labels agree
+through level $n$, their $n$-th families have the same center and are bounded
+near $0$, so they differ by $O(|z|)$ there. Composing with
+$P^{[n]}(x,\cdot)$, which has Lipschitz constant $O(C^n)$ on bounded sets,
+gives
+\[
+  |g_\eta-g_{\eta'}|\le\epsilon_n:=C^{n+1}r^{d^n}\quad\text{on }K.
+\]
+Choose one label for each of the at most $t^n$ prefixes of length $n$. Every
+point of $\cT\cap\Gamma$ over $K$ lies in $\{|g_{\eta'}|\le\epsilon_n\}$ for one of
+these labels, so it is covered by $t^nL'$ discs of radius
+$C'\epsilon_n^{1/L}$. For every $\delta>0$,
+$t^nL'(2C'\epsilon_n^{1/L})^\delta\to0$, since $\epsilon_n$ decays doubly
+exponentially. So the intersection over $K$ has Hausdorff dimension $0$, and so
+does $\Gamma\cap\cT$, a countable union of such sets and finitely many points.
+
+If $x$ and $u$ are both constant on $\Gamma$, then $y$ is not, and no $g_\eta$
+is identically zero, so the same argument applies.
+
+Finally, a curve with a relatively open arc in $\cT$ has an intersection of
+positive dimension, so it has a realizing choice on some chart, and it is a
+listed curve.
+\end{proof}
+
+The theorem asserts neither discreteness nor finiteness of the intersections.
+Countably many isolated points fit the alternative of dimension zero.
+
+\begin{corollary}\label{cur:cor:trdeg}
+Let $p=T^t$ and let \eqref{alg:eq:T} fail. Let $\gamma\mapsto(x,u,y)(\gamma)$ be
+a nonconstant holomorphic map from a disc into $\cT$ whose image does not lie on
+a listed curve. Then the three coordinate functions have transcendence degree at
+least $2$ over $\C$.
+\end{corollary}
+
+\begin{proof}
+Transcendence degree $0$ means a constant map. If it were $1$, the Zariski
+closure of the image would be an algebraic curve containing a relatively open
+arc of the image, which lies in $\cT$. By Theorem~\ref{thm:C} the curve is a
+listed one.
+\end{proof}
+
+The corollary concerns the three functions together. It does not assert that
+they are independent.
+
+\begin{corollary}\label{cur:cor:match}
+Let $p=T^t$ and let \eqref{alg:eq:T} fail. Let $|c|>1$ and $s\ne0,1$. Let
+$x\mapsto(u(x),y(x))$ be holomorphic near $0$ with $u(0)=y(0)=c$, with
+$(x,u(x),y(x))\in\cT$ for small $x\ne0$, and with $y-c=s(u-c)$. Then $u$ and
+$y$ are transcendental over $\C(x)$.
+\end{corollary}
+
+Such solutions exist for every labeling, by the construction in the proof of
+Corollary~\ref{ari:cor:line}.
+
+\begin{proof}
+If one of $u,y$ is algebraic over $\C(x)$, so is the other. Then the germ of
+$x\mapsto(x,u(x),y(x))$ lies on an algebraic curve with an open arc in $\cT$, a
+listed curve. So $u$ is constant and equal to a periodic point of $T^t$, which
+has modulus $0$ or $1$. This contradicts $u(0)=c$.
+\end{proof}
+\section{A moving nonzero center}\label{sec:unit}
+
+This section proves the local statement used at the end of the proof of
+Proposition~\ref{cur:prop:realized}. A moving center that stays away from $0$
+admits no loop with nonzero winding, so the monodromy argument gives nothing.
+Instead we read the Taylor coefficients of the transported value with a
+valuation at a prime dividing $t$. The exponents of the center that occur in the
+universal family acquire larger and larger powers of that prime in their
+denominators, and the order at which a new power first appears is multiplied by
+$d$ at each step. This forces coefficients whose valuations decrease faster than
+linearly, which an algebraic function does not have.
+
+\begin{theorem}\label{uni:thm:unit}
+Let $P\in\C[z,T]$ be monic of degree $t$ in $T$ with $P(0,T)=T^t$, and assume
+that \eqref{alg:eq:T} fails for every $B\in\C[z]$. Let $x$ and $u$ be
+nonconstant algebraic functions on a complex curve near a point $\gamma_0$ with
+$x(\gamma_0)=0$ and $u(\gamma_0)=c\ne0$. Let $u_i$ be holomorphic functions near
+$\gamma_0$ with $u_0=u$ and $u_{i+1}^t=u_i$. Then the transported value
+$y=H_0(x)$ of the history $(u_i)$ is transcendental over the function field of
+the curve.
+\end{theorem}
+
+\subsection{Normal form}
+Choose a local parameter $s$ at $\gamma_0$ with
+\[
+  u=c(1+s^e),\qquad x=as^bL(s),\qquad a\ne0,\ L(0)=1,\ b,e\ge1.
+\]
+This is possible by extracting an $e$-th root of a unit. Since $s$ is algebraic
+over $\C(u)$, the function field of the curve and $\C(s)$ have the same
+algebraic closure, and it suffices to show that $y$ is transcendental over
+$\C(s)$. The functions $x$ and $L$ are algebraic over $\C(s)$. The coherent roots
+are given by a homomorphism $\chi:\Z[1/t]\to\C^*$ with $\chi(1)=c$, through
+\[
+  u_i=\chi(t^{-i})(1+s^e)^{1/t^i}.
+\]
+For $r\in\Z[1/t]$ we interpret $Y^r$ as $\chi(r)(1+s^e)^r$, expanded by the
+binomial series.
+
+\subsection{First appearances of denominators}
+Let $\mathcal R=\bigcup_i\C[Y^{1/t^i}]$. Define $A_j\in\mathcal R$ by
+\[
+  H(X,Y)=\sum_{j\ge0}A_j(Y)X^j=P\bigl(X,H(X^d,Y^{1/t})\bigr),\qquad A_0=Y.
+\]
+This is the universal family of Section~\ref{sec:fibers} with $U_i=Y^{1/t^i}$.
+For $j>0$ every exponent $r$ occurring in $A_j$ satisfies $0\le r<1$. Indeed, a
+term of positive order coming from $T^t$ uses at least one factor of positive
+order, whose exponents are less than $1/t$ by induction, and the lower powers
+$T^k$ give exponents at most $k/t$.
+
+\begin{lemma}\label{uni:lem:spec}
+On a small disc in $s$, $y(s)=\sum_jA_j(u(s))x(s)^j$, the series converging
+uniformly. In particular $[s^N]y$ is a finite sum of contributions of the terms
+with $j\le N/b$.
+\end{lemma}
+
+\begin{proof}
+On a small closed disc the roots $u_i(s)$ are bounded uniformly in $i$. By
+Proposition~\ref{his:prop:interp} the families of the histories $(u_i(s))$ are
+bounded by a constant $C_1$ on $|X|\le r_0$, uniformly in $s$. Their
+coefficients are the specializations $A_j(u(s))$, so
+$|A_j(u(s))|\le C_1r_0^{-j}$. For $|x(s)|\le r_0/2$ the series converges
+uniformly in $s$, and each term is holomorphic. The term of order $j$ vanishes to
+order $bj$ at $s=0$.
+\end{proof}
+
+If no exponent in $(0,1)$ occurs, then $H=Y+B(X)$ with constant coefficients,
+and the functional equation becomes $P(X,T+B(X^d))=T^t+B(X)$ with
+$T=Y^{1/t}$. By \eqref{alg:eq:Bcand} $B$ is a polynomial, which we excluded. So
+some exponent in $(0,1)$ occurs. Its reduced denominator is a power of $t$
+greater than $1$. Fix a prime $\ell$ dividing it and put $V=v_\ell(t)\ge1$.
+
+Give $r\in\Z[1/t]$ the \emph{level} $\max(0,-v_\ell(r))$. The level of a sum is
+at most the largest level of the summands. Replacing $Y$ by $Y^{1/t}$ raises a
+positive level by exactly $V$ and turns level $0$ into a level at most $V$. For
+$m\ge1$ let $J(m)$ be the least $j$ such that $A_j$ has a term of level at least
+$m$. It is nondecreasing in $m$.
+
+\begin{lemma}\label{uni:lem:J}
+For $m\ge1$, $J(m+V)=dJ(m)$. All $J(m)$ are finite. The part of level at least
+$m+V$ of $A_{dJ(m)}$ is $t\sum c_rY^{1+(r-1)/t}$, where $\sum c_rY^r$ is the part
+of level at least $m$ of $A_{J(m)}$.
+\end{lemma}
+
+\begin{proof}
+A term of $A_j$ of level at least $m+V$ must use a factor
+$A_{j'}(Y^{1/t})X^{dj'}$ with a term of level at least $m$ in $A_{j'}$, since the
+coefficients of $P$ have exponent $0$ and level $0$ becomes at most $V$. So
+$j\ge dJ(m)$. At order $j=dJ(m)$ such a factor can only be combined with factors
+of order $0$, and with the coefficient of $X^0$ in $P$. Since $P(0,T)=T^t$, this
+gives $tY^{(t-1)/t}A_{J(m)}(Y^{1/t})$. A term $c_rY^r$ of level $m'\ge m$ becomes
+$tc_rY^{1+(r-1)/t}$, of level exactly $m'+V$, and distinct $r$ give distinct
+exponents. All other terms of order $dJ(m)$ have level less than $m+V$. This
+proves the formula and $J(m+V)=dJ(m)$. Since an exponent of positive level
+occurs, $J(1)<\infty$, and $J(m)\le J(1+kV)=d^kJ(1)$ for $1+kV\ge m$.
+\end{proof}
+
+Extend $j_l=J(l)$ to all integers $l$ by $j_{l+V}=dj_l$. These are positive real
+numbers, $j_l\to0$ as $l\to-\infty$, and $j_l$ grows exponentially as
+$l\to\infty$. Choose $R>J(1)$ outside the countable set of numbers
+$(j_l-j_{l'})/(l-l')$. Then $Rl-j_l$ tends to $-\infty$ at both ends and has a
+unique maximum at some integer $m$. Since $R-j_1>0>Rl-j_l$ for $l\le0$, we have
+$m\ge1$. Since $R(m+1)-j_{m+1}<Rm-j_m$, we have $j_{m+1}>j_m$. So at order
+$J=j_m$ the largest level occurring is exactly $m$. Let
+\[
+  C(Y)=\sum_{r\in I}c_rY^r
+\]
+be the part of level $m$ of $A_J$, with $I$ finite and $c_r\ne0$. For $n\ge1$ put
+\[
+  m_n=m+nV,\qquad J_n=Jd^n,\qquad \theta_r=1+\frac{r-1}{t^n}\quad(r\in I).
+\]
+By Lemma~\ref{uni:lem:J}, $J(m_n)=J_n$ and $J(m_n+1)=d^nj_{m+1}\ge J_n+d^n$.
+
+Recall from Section~\ref{sec:histories} that $P^{[n]}(X,T)$ is the composition of
+$P$ with inputs $X,X^d,\dots,X^{d^{n-1}}$, the earliest outside. Then
+$P^{[n]}(0,T)=T^{t^n}$.
+
+\begin{lemma}\label{uni:lem:part}
+Modulo $X^{J_n+d^n}$ the part of level $m_n$ of $H$ is
+\begin{equation}\label{uni:eq:part}
+  X^{J_n}C\bigl(Y^{1/t^n}\bigr)\,\partial_TP^{[n]}\bigl(X,Y^{1/t^n}\bigr),
+\end{equation}
+and $H$ has no terms of level greater than $m_n$ there. The coefficient of
+$X^{J_n}$ in \eqref{uni:eq:part} is $t^n\sum_{r\in I}c_rY^{\theta_r}$.
+\end{lemma}
+
+\begin{proof}
+Iterating the functional equation gives
+$H(X,Y)=P^{[n]}(X,H(X^{d^n},Y^{1/t^n}))$. Write
+$H(X^{d^n},Y^{1/t^n})=Y^{1/t^n}+\delta$ with
+$\delta=\sum_{j\ge1}A_j(Y^{1/t^n})X^{d^nj}$, and expand $P^{[n]}$ in powers of
+$\delta$. The coefficients $\partial_T^kP^{[n]}(X,Y^{1/t^n})$ have exponents in
+$t^{-n}\Z_{\ge0}$, of level at most $nV$. Modulo $X^{d^n(J+1)}$ only the terms of
+$\delta$ with $j\le J$ matter, and a term with $j=J$ can occur only linearly. The
+terms of $A_j$ with $j<J$ have level less than $m$, so after the substitution
+their level is less than $m_n$. A term $c_rY^r$ of $A_J$ of level $m$ becomes a
+term of level exactly $m_n$, and multiplying it by $Y^{q/t^n}$ with
+$q\in\Z_{\ge0}$ keeps the level $m_n$, because $v_\ell(r)<0\le v_\ell(q)$. Terms
+of $A_J$ of lower level give lower levels. This proves \eqref{uni:eq:part}. The
+absence of higher levels is $J(m_n+1)\ge J_n+d^n$. Finally
+$\partial_TP^{[n]}(0,T)=t^nT^{t^n-1}$.
+\end{proof}
+
+\subsection{Valuations}
+Extend $v_\ell$ to a real-valued nonarchimedean valuation $v$ of $\C$, for
+instance by a Gauss valuation on a transcendence basis of $\C$ over $\Q$ and an
+extension to the algebraic closure. We apply $v$ only to finite algebraic
+expressions in the formal coefficients, never to a complex limit. Since
+$\chi(r)^{t^i}=c^{rt^i}$ for $r\in t^{-i}\Z$, we have $v(\chi(r))=rv(c)$, which
+is bounded for $0\le r\le1$.
+
+\begin{lemma}\label{uni:lem:alg}
+If $f(s)=\sum f_is^i\in\C[[s]]$ is algebraic over $\C(s)$, then
+$v(f_i)\ge-C(i+1)$ for some $C$. In particular $v([s^q]L^j)\ge-Cq$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+Let $D(s,T)$ be the minimal polynomial of $f$ over $\C(s)$, with coefficients in
+$\C[s]$, and $h=\ord_sD_T(s,f)$. Write $f=f_{<k}+s^kg$ with $k>h$. Then
+$D_T(s,f_{<k})$ has order exactly $h$ and $D(s,f_{<k})$ has order at least
+$k+h$. Hence
+$\hat D(s,W)=s^{-k-h}D(s,f_{<k}+s^kW)$ is a polynomial whose linear coefficient
+in $W$ is a unit and whose higher coefficients vanish at $s=0$. So $g$ is the
+solution of $\hat D(s,g)=0$ given by the implicit function theorem. Write
+$g=g(0)+W'$ and solve for $W'$:
+$W'=\sum\beta_{iq}s^qW'^i$, a finite sum over pairs $(i,q)$ with $q\ge1$, or with
+$q=0$ and $i\ge2$. Substitute $W'=\lambda W''$ and $s=\mu s''$. Choose
+$\lambda$ with $v(\beta_{i0}\lambda^{i-1})\ge0$ for $i\ge2$, and then $\mu$ with
+$v(\beta_{iq}\lambda^{i-1}\mu^q)\ge0$ for $q\ge1$. All coefficients of the new
+equation are integral, and its coefficient recursion for $W''$ expresses each
+coefficient through earlier ones. So $W''$ has integral coefficients, and
+$v(g_i)\ge v(\lambda)-iv(\mu)$. This proves the bound for $f$. For $L$, which
+is algebraic with $L(0)=1$, the same bound shows that $L(\mu s)$ has integral
+coefficients for a suitable $\mu$, hence so has $L(\mu s)^j$.
+\end{proof}
+
+\begin{lemma}\label{uni:lem:coef}
+There is $C\ge0$ such that for all $j,\delta,h,n$,
+\begin{equation}\label{uni:eq:coef}
+  v\bigl([Y^r]A_j\bigr)\ge-Cj,\qquad
+  v\bigl([X^\delta T^h]\,t^{-n}\partial_TP^{[n]}\bigr)\ge-C\delta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $P=T^t+\sum_{k<t}p_k(X)T^k$ with $p_k(0)=0$, and let $C_0\ge0$ bound
+$-v$ of the coefficients of the $p_k$. In the recursion for $A_j$ the top power
+$T^t$ has coefficient $1$, and every other choice uses a coefficient of some
+$p_k$ of positive degree in $X$. Counting these choices gives the first bound
+with $C=C_0$. Next,
+$t^{-n}\partial_TP^{[n]}=\prod_{i<n}t^{-1}P_T(X^{d^i},Q^{(i)})$ with inner
+compositions $Q^{(i)}$. In $t^{-1}P_T(X,W)=W^{t-1}+\sum_{k<t}(k/t)p_k(X)W^{k-1}$
+the top coefficient is $1$, and each other coefficient costs at most $V+C_0$
+and at least one degree in $X$. The same count inside each $Q^{(i)}$ gives the
+second bound with $C=V+C_0$.
+\end{proof}
+
+\subsection{A large coefficient}
+Let $n$ be large and put
+\[
+  N=bJ_n+ek=RbnVd^n+O(1),
+\]
+for $|I|$ consecutive values of $k$. In $[s^N]y$, the term of order $J_n$ with
+the factor $L^{J_n}(0)=1$ and the part of level $m_n$ contributes, by
+Lemma~\ref{uni:lem:part},
+\begin{equation}\label{uni:eq:main}
+  t^na^{J_n}\sum_{r\in I}c_r\chi(\theta_r)\binom{\theta_r}{k}.
+\end{equation}
+
+\begin{lemma}\label{uni:lem:vdm}
+For at least one of the $|I|$ values of $k$, the valuation of
+\eqref{uni:eq:main} is
+\begin{equation}\label{uni:eq:val}
+  nV+J_nv(a)-m_nk-v(k!)+O(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $\theta_r$ has level $m_n$, so $v(\theta_r-j)=-m_n$ for every integer $j$.
+Multiply the sum for $k$ by $\ell^{m_nk}k!$, and put $Z_r=\ell^{m_n}\theta_r$, a
+unit. If the first value is $k_0$, factor
+$F_r=c_r\chi(\theta_r)\prod_{j<k_0}(Z_r-\ell^{m_n}j)$ out of the $r$-th term.
+These factors have bounded valuations. The remaining matrix has entries
+$\pi_i(Z_r)$, where
+$\pi_i(Z)=\prod_{j=0}^{i-1}(Z-\ell^{m_n}(k_0+j))$ is monic of degree $i$ with
+integral coefficients. Its determinant is the Vandermonde determinant of the
+$Z_r$, and $v(Z_r-Z_{r'})=m_n+v_\ell(r-r')-nV=m+v_\ell(r-r')$ does not depend on
+$n$. So the inverse matrix has entries of valuation bounded below, and the
+vector of row sums, which is the matrix times $(F_r)$, cannot have all its
+entries of large valuation. Each row sum has valuation at least
+$\min_rv(F_r)$.
+\end{proof}
+
+\subsection{Separation from the other contributions}
+A term of $[s^N]y$ comes from an order $j$, an exponent $r$ of $A_j$ of some
+level $m'$, an extra degree $q\ge0$ from $L^j$, and the binomial index
+$k'=(N-bj-q)/e$, which must be a nonnegative integer. Its valuation is
+\[
+  v([Y^r]A_j)+v(\chi(r))+jv(a)+v([s^q]L^j)+v\tbinom r{k'}.
+\]
+For $m'\ge1$ the last term is exactly $-m'k'-v(k'!)$, and for $m'=0$ it is at
+least $-v(k'!)$. We show that every term other than those in
+\eqref{uni:eq:main} has valuation larger than \eqref{uni:eq:val} by a quantity
+tending to infinity.
+
+\emph{Level $m_n$, order $J_n+\delta$ with $0\le\delta<d^n$.} Here
+$e(k-k')=b\delta+q$, and $k-k'\ge1$ unless the term belongs to
+\eqref{uni:eq:main}. By Lemma~\ref{uni:lem:part} and \eqref{uni:eq:coef} the
+coefficient has valuation at least $nV-C\delta$. Using
+$v(k!)\ge v(k'!)$ and Lemma~\ref{uni:lem:alg}, the difference from
+\eqref{uni:eq:val} is at least $m_n(k-k')-C(\delta+q)-O(1)\ge(m_n-Ce)(k-k')-O(1)$,
+which tends to infinity.
+
+\emph{Level $m_n$, order $j\ge J_n+d^n$.} The first bound in \eqref{uni:eq:coef}
+loses $C(J_n+\delta+q)+nV$ instead. Since $\delta\ge d^n$ we have
+$J_n\le J\delta$, so this loss is at most $C(J+1)e(k-k')+nV$, while the gain is
+$m_n(k-k')$ with $k-k'\ge d^n/e$. The difference tends to infinity.
+
+\emph{Other levels.} Let $\gamma=1/(\ell-1)$, so $v(k'!)\le\gamma k'$ and
+$v(k!)=\gamma k+O(\log N)$. Terms of bounded level have valuation at least
+$-O(N)$, while \eqref{uni:eq:val} is at most $-cnN$ for some $c>0$. For a level
+$m'\ne m_n$ beyond a fixed bound, a term of order $j\ge J(m')$ has valuation at
+least $-C(j+q)-(m'+\gamma)(N-bj-q)/e$. Each extra unit of $j-J(m')$ or $q$ gains
+a multiple of $m'$ and costs a bounded amount, so the valuation is at least
+\begin{equation}\label{uni:eq:other}
+  -(m'+\gamma)\bigl(N-bJ(m')\bigr)/e-CJ(m')-C.
+\end{equation}
+Write $m'=nV+l$, so $J(m')=d^nj_l$, and only levels with $bJ(m')\le N$ occur,
+which gives $|l|=O(n)$. A direct computation gives
+\begin{align*}
+  &\frac{(m_n+\gamma)(N-bJ_n)-(m'+\gamma)(N-bJ(m'))}{bd^n}\\
+  &\qquad=nV\bigl[(Rm-j_m)-(Rl-j_l)\bigr]+(l+\gamma)j_l-(m+\gamma)j_m
+  +O\Bigl(\frac{|l-m|}{d^n}\Bigr).
+\end{align*}
+The bracket divided by $1+j_l$ has a positive lower bound $\eta$ over $l\ne m$,
+by the strict maximum and the behavior of $Rl-j_l$ at both ends. The term
+$(l+\gamma)j_l$ is bounded below. So the left side is at least
+$\eta nV(1+j_l)-O(1)$. Comparing \eqref{uni:eq:other} with \eqref{uni:eq:val},
+written as $-(m_n+\gamma)(N-bJ_n)/e+O(J_n+n+\log N)$, the remaining costs
+$O(d^n(1+j_l)+n+\log N)$ are absorbed by the gain
+$bd^n\eta nV(1+j_l)/e$.
+
+\begin{proof}[Proof of Theorem~\ref{uni:thm:unit}]
+For the value of $k$ given by Lemma~\ref{uni:lem:vdm}, the coefficient $[s^N]y$
+has valuation \eqref{uni:eq:val}. Since $k\sim RbnVd^n/e$ and $N\sim RbnVd^n$,
+this valuation divided by $N$ tends to $-\infty$. This contradicts
+Lemma~\ref{uni:lem:alg} if $y$ is algebraic over $\C(s)$.
+\end{proof}
+
+The proof uses arbitrarily many Taylor coefficients of a moving center. It
+requires no inequality between $d$ and $t$, and it says nothing about the
+evaluation of one fixed history.
+\section{Central degeneration}\label{sec:center}
+
+We prove Theorem~\ref{thm:D}. Throughout, $p(T)=T^t$ and $\alpha$ is a complex
+number with $0<|\alpha|<1$. The only center history with $u_0=0$ is the zero
+history, and its first function is the normalized solution $F$ of
+$F(z)=P(z,F(z^d))$, $F(0)=0$. We write $F_j=F(x_j)$, $\kappa=\log(1/|\alpha|)$,
+and use the notation $P_j$, $Q_{i,n}$, $Q_n$ of Section~\ref{sec:histories}.
+
+\subsection{Logarithmic leaves}
+Fix roots of unity $\eta_j$ with $\eta_0=1$ and $\eta_{j+1}^t=\eta_j$, and put
+\[
+  u_j(s)=\eta_je^{s/t^j},\qquad y_j(s)=\lim_{n\to\infty}Q_{j,n}\bigl(u_n(s)\bigr),
+  \qquad h(s)=y_0(s).
+\]
+So $y(s)=\Phi_\alpha(u(s))$, and $h(s)$ is the marked value of the center history
+$u(s)$ with $u_0=e^s$. Every center history with $u_0\ne0$ arises on some leaf.
+Continuing once around $u_0=0$ replaces $s$ by $s+2\pi i$. The $j$-th tail
+$s\mapsto y_j(s)$ is a logarithmic leaf for the mark $x_j$, in the parameter
+$s/t^j$ shifted by a constant.
+
+\begin{lemma}\label{cen:lem:leaf}
+Each leaf $h$ is an entire function of $s$, and uniformly in the labels and in
+$\Im s$,
+\begin{equation}\label{cen:eq:asym}
+  h(s)\to F_0\ (\Re s\to-\infty),\qquad e^{-s}h(s)\to1\ (\Re s\to+\infty),
+  \qquad |h(s)|\le C\max(1,e^{\Re s}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On compact sets of $s$ the centers are bounded, and the truncations
+$Q_n(u_n(s))$ are holomorphic and converge locally uniformly by the proof of
+Proposition~\ref{his:prop:interp}. So $h$ is entire. Let $N\ge n$ and consider
+the two monic polynomials $Q_N(T)$ and $Q_n(T^{t^{N-n}})$ of degree $t^N$. For
+$|T|=1$, $T$ is the $N$-th entry of a history with $|u_0|=1$, and
+$Q_N(T)=Q_n(Q_{n,N}(T))$. By the bounds in the proof of
+Proposition~\ref{his:prop:interp} at the point $z=x_n$,
+$|Q_{n,N}(T)-T^{t^{N-n}}|\le\sum_{h\ge0}L^{h+1}|x_{n+h}|$, and $Q_n$ has Lipschitz
+constant at most $L^n$ on the relevant disc. So
+$|Q_N(T)-Q_n(T^{t^{N-n}})|\le\epsilon_n$ on $|T|=1$, with $\epsilon_n\to0$
+independent of $N$. The difference has degree less than $t^N$. The maximum
+principle inside the unit circle, and for the difference divided by $T^{t^N}$
+outside it, gives
+$|Q_N(T)-Q_n(T^{t^{N-n}})|\le\epsilon_n\max(1,|T|^{t^N})$. Put $T=u_N(s)$, so that
+$|T|^{t^N}=e^{\Re s}$, and let $N\to\infty$:
+\[
+  \bigl|h(s)-Q_n(u_n(s))\bigr|\le\epsilon_n\max(1,e^{\Re s}).
+\]
+For fixed $n$, $Q_n(u_n(s))\to Q_n(0)$ as $\Re s\to-\infty$ and
+$e^{-s}Q_n(u_n(s))\to1$ as $\Re s\to+\infty$, uniformly in the labels, and
+$Q_n(0)\to F_0$ as $n\to\infty$. This gives \eqref{cen:eq:asym}.
+\end{proof}
+
+\begin{lemma}\label{cen:lem:asym}
+$F_0$ is the only finite asymptotic value of $h$. It is attained along the
+negative real axis.
+\end{lemma}
+
+\begin{proof}
+Let $s(\tau)$ be a path tending to infinity with $h(s(\tau))\to b\ne F_0$. By
+\eqref{cen:eq:asym}, for large $\tau$ the path stays in a strip
+$|\Re s|\le K$. Choose $s_k=s(\tau_k)\to\infty$. The functions
+$w\mapsto h(s_k+w)$ are locally bounded by \eqref{cen:eq:asym}, so a subsequence
+converges locally uniformly to an entire $g$ with $g(0)=b$. By
+\eqref{cen:eq:asym} again $g$ is not constant. Choose $\rho>0$ with $g\ne b$ on
+$|w|=\rho$. For large $k$, $|h-b|$ is bounded below on the circle
+$|s-s_k|=\rho$, which the path must cross after $\tau_k$. This contradicts
+$h(s(\tau))\to b$.
+\end{proof}
+
+If \eqref{alg:eq:T} holds, then $F=B$ and $h(s)=e^s+B(\alpha)=F_0+e^s$. From now
+on we assume that \eqref{alg:eq:T} fails.
+
+\subsection{The recentered law}
+Put
+\[
+  D(z,W)=P\bigl(z,F(z^d)+W\bigr)-F(z)=\sum_{k=1}^tb_k(z)W^k,\qquad
+  G_j=y_j-F_j.
+\]
+Then $G_j=D(x_j,G_{j+1})$ and $b_t=1$. The constant term vanishes by the
+functional equation of $F$. Each nonzero $b_k$ has a first term $a_kz^{\nu_k}$,
+with $a_k\ne0$, and $\nu_k>0$ for $k<t$ because $P(0,T)=T^t$. Below, sums and
+minima over $k$ run over the indices with $b_k\ne0$. (In this section $a_k$
+denotes these coefficients. The letter $\alpha$ is reserved for the mark.) Let
+$m$ be the least such index.
+
+\begin{lemma}\label{cen:lem:m}
+$m<t$. If $m>1$, then $F$ is a polynomial.
+\end{lemma}
+
+\begin{proof}
+If $m=t$, then $P(z,T)=F(z)+(T-F(z^d))^t$, and comparing the coefficients of
+$T^{t-1}$ shows that $F$ is a polynomial. Then \eqref{alg:eq:T} holds with
+$B=F$. If $m>1$, then $b_1=P_T(z,F(z^d))$ vanishes identically, so $F(z^d)$ is
+algebraic over $\C(z)$, and so is $F$. By Theorem~\ref{thm:A} applied to the
+zero history, $F$ is a polynomial.
+\end{proof}
+
+The converse fails: the law $z-z^{dt}+T^t$ has $F=z$ and $m=1$
+(Example~\ref{mon:ex:matched}).
+
+\subsection{Exact returns}
+Put $\gamma=\min_{k<t}\nu_k/(t-k)>0$. Fix a logarithm of $\alpha$ and use it for
+all powers $x_j^\gamma$.
+
+\begin{lemma}\label{cen:lem:return}
+On every leaf there are centers $e^s\ne0$, tending to $0$, with $h(s)=F_0$ and
+$y_j(s)=F_j$ for $j\le N$, for arbitrarily large $N$.
+\end{lemma}
+
+\begin{proof}
+Parametrize the leaf near level $N+1$ by $u_{N+1}=x_N^\gamma w$, with $w$ in a
+compact disc avoiding $0$. This is a holomorphic change of variable
+$s=t^{N+1}\log(x_N^\gamma w/\eta_{N+1})$. We claim
+$G_{N+1}/x_N^\gamma\to w$ uniformly. Fix $H\ge1$ with $\gamma/t^{H-1}<d^H$. Then
+$|u_{N+H}|\asymp|x_N|^{\gamma/t^{H-1}}$, which is larger than $|x_{N+H}|=|x_N|^{d^H}$
+by an unbounded factor. Since $y_j=u_j+O(|x_j|)$ and $F_j=O(|x_j|)$, we get
+$G_{N+H}=u_{N+H}(1+o(1))$. For $N<j<N+H$ we have
+$|u_{j+1}|/|x_j|^\gamma\to\infty$, so in $D(x_j,G_{j+1})$ every term
+$b_k(x_j)G_{j+1}^k$ with $k<t$ is negligible against $G_{j+1}^t$. Descending
+gives the claim. Consequently
+\[
+  \frac{G_N}{x_N^{t\gamma}}\longrightarrow w^t+\sum_{k<t,\ \nu_k=\gamma(t-k)}a_kw^k
+\]
+uniformly. The limit is not a monomial, so it has a nonzero root. Take the disc
+about such a root, with zero-free boundary. By Rouch\'e's theorem $G_N$ has a
+zero inside for large $N$, and then $G_j=D(x_j,0)=0$ for all $j\le N$. As
+$N\to\infty$ the centers $e^s=u_{N+1}^{t^{N+1}}$ tend to $0$.
+\end{proof}
+
+These centers need not be algebraic. No lower bound for $|h(s)-F_0|$ holds
+uniformly over all small nonzero centers.
+
+\subsection{Value distribution and critical values}
+\begin{lemma}\label{cen:lem:values}
+Every leaf and every tail of a leaf takes every complex value infinitely often.
+\end{lemma}
+
+\begin{proof}
+Suppose $h-b$ has finitely many zeros. Then $h-b=A(s)e^{g(s)}$ with a nonzero
+polynomial $A$ and an entire $g$. By \eqref{cen:eq:asym},
+$\Re g\le O(1+|s|)$ on large circles. The mean of $\Re g$ over a circle is
+$\Re g(0)$, so the mean of $|\Re g|$ is $O(1+|s|)$. The Fourier coefficients of
+$\Re g$ on circles of radius $\rho$ give $|[s^n]g|\rho^n=O(\rho)$, so $g$ is
+linear. Since $h$ is bounded on the imaginary axis, the linear coefficient is
+real and $A$ is constant. Then \eqref{cen:eq:asym} gives $h=F_0+e^s$, which never
+takes the value $F_0$. This contradicts Lemma~\ref{cen:lem:return}. The tails
+are leaves for the marks $x_j$, so the same holds for them.
+\end{proof}
+
+\begin{lemma}\label{cen:lem:crit}
+For every leaf,
+\begin{equation}\label{cen:eq:deriv}
+  h'(s)=e^s\prod_{j\ge0}\frac{P_j'(y_{j+1}(s))}{t\,u_{j+1}(s)^{t-1}},
+\end{equation}
+the product converging locally uniformly. The critical values of $h$ are exactly
+the elements of $\cB=\bigcup_{j\ge0}Q_{j+1}(\Crit P_j)$, and they tend to $F_0$
+as $j\to\infty$.
+\end{lemma}
+
+\begin{proof}
+On compact sets of $s$, $y_n-u_n=O(|x_n|)$, and by Cauchy's estimate the same
+holds for the derivatives. Since $u_n'=u_n/t^n$ and $|x_n|$ decays doubly
+exponentially, $y_n'/u_n'\to1$. The chain rule applied to $h=Q_n(y_n)$, together
+with $\prod_{j<n}tu_{j+1}^{t-1}\cdot u_n'=u_n^{t^n}=e^s$, gives
+\[
+  h'(s)=e^s\prod_{j<n}\frac{P_j'(y_{j+1})}{tu_{j+1}^{t-1}}\cdot\frac{y_n'}{u_n'}.
+\]
+The factors are $1+O(|x_j|)$ locally uniformly, because
+$P_j'(T)/t=T^{t-1}+O(|x_j|)$ in its coefficients and $y_{j+1}$ is close to the
+nonzero $u_{j+1}$. This proves \eqref{cen:eq:deriv}. So $h'(s)=0$ exactly when
+$y_{j+1}(s)\in\Crit P_j$ for some $j$, and then
+$h(s)=Q_{j+1}(y_{j+1}(s))\in\cB$. Conversely every point of $\Crit P_j$ is a
+value of the tail $y_{j+1}$ by Lemma~\ref{cen:lem:values}. The critical points of
+$P_j$ are $O(|x_j|^{1/(t-1)})$, as is their distance to $F_{j+1}=O(|x_{j+1}|)$.
+Through the maps $P_0,\dots,P_j$, which are Lipschitz with a common constant $M$
+on a tube of radius one about the normalized history, this distance grows at
+most by $M^{j+1}$. So the critical values of level $j$ are within
+$M^{j+1}O(|x_j|^{1/(t-1)})$ of $F_0$.
+\end{proof}
+
+\begin{lemma}\label{cen:lem:acc}
+For all large $j$ some element of $Q_{j+1}(\Crit P_j)$ differs from $F_0$. In
+particular $\cB$ is infinite and $F_0$ is its unique accumulation point.
+\end{lemma}
+
+\begin{proof}
+Put $\sigma=\max_{k>m}(\nu_m-\nu_k)/(k-m)$, which is positive because $k=t$
+gives $\nu_m/(t-m)>0$, and $\delta=\nu_m+m\sigma$. Then $\nu_k+k\sigma\ge\delta$
+for all $k\ge m$, with equality for $k=m$ and for at least one $k>m$. So
+\[
+  x_j^{-\delta}D(x_j,x_j^\sigma w)\longrightarrow\Lambda(w)
+  =\sum_{\nu_k+k\sigma=\delta}a_kw^k
+\]
+uniformly on compact sets, with derivatives. The polynomial $\Lambda$ has a zero
+of order $m$ at $0$ and another distinct root. Counting the zeros of $\Lambda'$
+at the roots of $\Lambda$ gives at most $\deg\Lambda-2$ of them, so some
+critical point $w_*$ of $\Lambda$ has $\Lambda(w_*)\ne0$. By Hurwitz's theorem
+$D(x_j,\cdot)$ has a critical point $W_j\sim x_j^\sigma w_*$ with value
+$V_j\sim x_j^\delta\Lambda(w_*)$. Now $F_{j+1}+W_j\in\Crit P_j$, and its image
+under $Q_{j+1}$ is $F_0+G_0$, where $G_{j}=V_j$ and $G_i=D(x_i,G_{i+1})$ for
+$i<j$.
+
+We show $G_0\ne0$. For a small fixed $\epsilon$ and all late levels $i$, the
+term $b_m(x_i)W^m$ dominates the sum of the others by a factor two when
+$0<|W|\le\epsilon|x_i|^\sigma$, by the inequalities defining $\sigma$. Then
+$D(x_i,W)\ne0$ and $|D(x_i,W)|\le C\epsilon^m|x_i|^\delta\le\epsilon|x_{i-1}|^\sigma$,
+because $|x_i|^\delta=|x_{i-1}|^{d\delta}$ and $d\delta>\sigma$. Since
+$|V_j|/|x_{j-1}|^\sigma\to0$, the values $G_i$ stay nonzero down to a fixed
+level $i_0$. At the finitely many levels below $i_0$ the inputs tend to $0$ as
+$j\to\infty$, and each $D(x_i,\cdot)$ has an isolated zero at $0$. So $G_0\ne0$
+for large $j$. Together with Lemma~\ref{cen:lem:crit} this proves the claim.
+\end{proof}
+
+\subsection{The rate on radii}
+Let $\beta=\log(dm)/\log(dt)$, which is less than $1$ by Lemma~\ref{cen:lem:m}.
+
+\begin{lemma}\label{cen:lem:rate}
+For $\lambda\in(0,1)$ outside a countable set, put
+$R_N=\lambda\kappa(dt)^N$. There are $C>c>0$ such that for all large $N$, every
+leaf and every $s$ with $\Re s=-R_N$,
+\[
+  \exp(-CR_N^\beta)\le|h(s)-F_0|\le\exp(-cR_N^\beta).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $L_i=-\log|G_i|$ and $S_i=L_i/(\kappa d^i)$. On $\Re s=-R_N$ we have
+$|u_N|=e^{-R_N/t^N}=|x_N|^\lambda$, and $G_N=u_N+O(|x_N|)$, so $S_N\to\lambda$.
+Let $f(q)=\min_k(\nu_k+dkq)$. If a single $k$ attains this minimum at $S_{i+1}$,
+its term dominates $D(x_i,G_{i+1})$ and $S_i$ is close to $f(S_{i+1})$. The
+function $f$ is strictly increasing and piecewise linear with finitely many
+ties, and we take $\lambda$ outside the countable set of iterated preimages of
+the ties. Then $S_{N-h}\to f^{\circ h}(\lambda)$ for each fixed $h$, uniformly.
+Since $f(q)\ge dq$, we may fix $h$ with $f^{\circ h}(\lambda)$ above any given
+threshold $\Theta$.
+
+If $\Theta$ is large and $i$ is a late level with $S_{i+1}\ge\Theta$, then
+$|G_{i+1}|\le\epsilon|x_i|^\sigma$, and the dominance used in the proof of
+Lemma~\ref{cen:lem:acc} gives
+\[
+  L_i=mL_{i+1}+\nu_m\kappa d^i+O(1).
+\]
+In particular $S_i\ge S_{i+1}$, so the threshold is kept, and the last two terms
+lie between $0$ and $C_1d^i$. Iterating from $L_{N-h}\asymp d^N$ down to a fixed
+level $i_1$ gives $L_{i_1}\asymp(dm)^N$, by a geometric sum. At the finitely
+many levels $i<i_1$ we have $L_i=m_iL_{i+1}+O(1)$, where $m_i\ge1$ is the order
+of $D(x_i,\cdot)$ at $0$, for small nonzero inputs. So
+$L_0=-\log|h(s)-F_0|\asymp(dm)^N\asymp R_N^\beta$.
+\end{proof}
+
+The lower bound holds only on the radii $R_N$. It is compatible with the exact
+returns of Lemma~\ref{cen:lem:return}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Entireness and \eqref{cen:eq:asym} are Lemma~\ref{cen:lem:leaf}. Part (i) is
+Lemma~\ref{cen:lem:asym} together with the translation case. Parts (ii), (iii)
+and (iv) are Lemmas~\ref{cen:lem:values}, \ref{cen:lem:crit}, \ref{cen:lem:acc}
+and~\ref{cen:lem:return}. Part (v) is Lemma~\ref{cen:lem:rate}, and the
+statement about $m>1$ is Lemma~\ref{cen:lem:m}.
+\end{proof}
+\section{Inverse monodromy}\label{sec:monodromy}
+
+We prove Theorem~\ref{thm:E}. Here $p(T)=T^t$, \eqref{alg:eq:T} fails, and $h$ is
+a logarithmic leaf at a mark $\alpha$. By Lemmas~\ref{cen:lem:crit}
+and~\ref{cen:lem:acc} the set $S=\{F_0\}\cup\cB$ is closed and countable. The
+loops considered here are loops in the plane of the marked value $y$. They are
+different from the loops of the center, which shift $s$ by $2\pi i$.
+
+\subsection{Path lifting and the tree of prefixes}
+\begin{lemma}\label{mon:lem:lift}
+Every local inverse of $h$ at a point $y_*\notin S$ continues analytically along
+every path in $\C\setminus S$ starting at $y_*$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma:[0,1]\to\C\setminus S$ be a path and suppose the lift $s(\tau)$
+exists for $\tau<\tau_1$ but not at $\tau_1$. If $s(\tau)$ has a finite cluster
+point $s^*$ as $\tau\to\tau_1$, then $h(s^*)=\gamma(\tau_1)\notin S$, so $s^*$ is
+not a critical point, and $h$ maps a neighborhood $U$ of $s^*$ biholomorphically
+onto a disc about $\gamma(\tau_1)$. A tail of $\gamma$ stays in this disc, and a
+lift that visits $U$ there must follow the inverse of $h|_U$ by uniqueness of
+lifts, so it continues past $\tau_1$. Otherwise $s(\tau)\to\infty$, and
+$\gamma(\tau_1)$ is a finite asymptotic value of $h$ outside $S$, which
+contradicts Lemma~\ref{cen:lem:asym}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}(i)]
+The path lifting is Lemma~\ref{mon:lem:lift}. Fix $n$ and $y_*\notin S$. Since
+$Q_n(y_n(s))=h(s)$, the map $s\mapsto y_n(s)$ sends $h^{-1}(y_*)$ to
+$Q_n^{-1}(y_*)$. It is surjective, because the tail $y_n$ takes every value by
+Lemma~\ref{cen:lem:values}. It intertwines continuation, since continuing $s$
+along a path continues $y_n(s)$ along the same path through $Q_n$. By the chain
+rule the finite critical values of $Q_n$ are the points $Q_{j+1}(c)$ with
+$c\in\Crit P_j$ and $j<n$, which lie in $S$. A loop at $y_*$ avoiding these
+finitely many values can be replaced, in its homotopy class in their complement,
+by a polygonal loop avoiding $S$. Indeed, once a vertex is fixed outside $S$,
+the next vertices for which the segment meets a given point of $S$ form a set of
+planar measure zero, and $S$ is countable. So every monodromy permutation of
+$Q_n$ over $y_*$ is induced by a loop in $\C\setminus S$, and by Lemma
+\ref{mon:lem:lift} and the intertwining it is attained on $h^{-1}(y_*)$.
+
+If $y_n(s)=y_n(s')$ for all $n$, then $s$ and $s'$ have the same marked
+history, hence the same center history by Proposition~\ref{his:prop:interp}.
+Then $e^{(s-s')/t^n}=1$ for all $n$, which forces $s=s'$. So the action of the
+loops on $h^{-1}(y_*)$ is faithfully represented on the rooted tree of marked
+prefixes.
+\end{proof}
+
+Surjectivity at every finite level does not mean that a single leaf realizes
+every infinite path of the tree.
+
+\subsection{A small loop at the normalized value}
+Now let $P=T^t+R(z)$ with $R\in\Qbar[z]$, $R(0)=0$, $0<\alpha<1$ and
+$r_j=R(x_j)>0$ for all $j$. Identity \eqref{alg:eq:T} fails, since by
+\eqref{alg:eq:Bcand} it would force $B=0$ and $R=0$. Each $P_j(T)=T^t+r_j$ is
+strictly increasing on $[0,\infty)$. Its only finite critical point is $0$, with
+critical value $r_j$. Put $b_j=Q_{j+1}(0)=Q_j(r_j)$. Then
+$b_{j+1}=Q_{j+1}(r_{j+1})>Q_{j+1}(0)=b_j$, and $b_j\to F_0$. So $\cB=\{b_j\}$ is a
+strictly increasing sequence of positive numbers, and the finite critical values
+of $Q_n$ are $b_0,\dots,b_{n-1}$. All tails have the same properties.
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}(ii)]
+Fix $N\ge1$ and $\delta_N$ with $F_0-b_N<\delta_N<F_0-b_{N-1}$, and let $D_N$ be the
+open disc of radius $\delta_N$ about $F_0$. Its closure contains no critical value
+of $Q_N$, so the $t^N$ inverse branches of $Q_N$ are univalent on a neighborhood
+of $\overline{D_N}$ and have disjoint images. Let $w_N$ be the branch with
+$w_N(F_0)=F_N$. It maps $D_N\cap\mathbb R$ to positive reals. Take a radius
+$\delta'$ with $F_0-b_N<\delta'<\delta_N$, the loop $\partial D(F_0,\delta')$ traversed
+positively, and the basepoint $y_*=F_0+\delta'$, which is not in $S$.
+
+The finite critical values of the tail $Q_{N,N+k}$ are $Q_{N,j+1}(0)$ for
+$N\le j<N+k$. They are positive, and $Q_N$ maps them to $b_j\in D(F_0,\delta')$, so
+they equal $w_N(b_j)$ and lie in $w_N(D_N)$. Over the image of every other
+branch the tail polynomial is unramified on a simply connected domain, so the
+loop fixes every subtree below depth $N$ except the one below the vertex
+$w_N(y_*)$. The curve $w_N(\partial D(F_0,\delta'))$ is a Jordan curve enclosing
+all finite critical values of $Q_{N,N+k}$. So the monodromy of $Q_{N,N+k}$ along
+it equals the monodromy along a large circle, which is a single cycle of length
+$t^k$, the local degree at infinity. This holds for one loop at every depth $k$
+at once.
+
+The children of a vertex at depth $j$ are the $t$ roots of
+$T^t=y_j-r_j$. Multiplication by $e^{2\pi i/t}$ permutes them cyclically and
+commutes with continuation, so every loop acts on the children of each vertex by
+a rotation. Hence the local group on the subtree through $k$ further levels lies
+in the iterated wreath product of $k$ copies of $C_t$. We show equality by
+induction on $k$. Passing from $k$ to $k+1$ levels, take a small loop about
+$b_{N+k}$, joined to $y_*$ by a path in $D_N\setminus S$. The composite
+$Q_{N+k}$ is unramified over $b_{N+k}$, and exactly one of its preimages, namely
+$r_{N+k}$, is the critical value of the new step $P_{N+k}$. This parent lies in
+the subtree below $w_N(y_*)$. Around the small loop $y_{N+k}-r_{N+k}$ winds once
+about $0$ at that parent, and stays away from $0$ at the others. So the loop
+rotates the children of one parent by a full $t$-cycle and fixes all other
+vertices at depth $N+k+1$. Conjugating by powers of the boundary loop, which acts
+transitively on the depth $N+k$ vertices of the subtree, gives independent
+rotations at all parents. This is the kernel of the restriction to $k$ levels,
+and the induction is complete.
+
+Finally take compatible basepoints and connecting paths along the real ray
+$y>F_0$. As $N$ grows, the selected vertices are the positive branches, with
+limits $F_1,F_2,\dots$, and the supports are nested. They select the normalized
+marked history as a limit of prefixes. By Proposition~\ref{his:prop:interp} it
+comes only from the zero center, so no finite $s$ realizes it.
+\end{proof}
+
+\begin{example}\label{mon:ex:matched}
+For all $d,t\ge2$ and $0<\alpha<1$, compare
+\[
+  P_1=z+T^t,\qquad P_2=z-z^{dt}+T^t,\qquad P_3=z+(T-z^d)^t.
+\]
+The laws $P_1$ and $P_2$ satisfy the hypotheses of Theorem~\ref{thm:E}(ii),
+since $x_j>0$ and $x_j-x_j^{dt}>0$. So they have the same finite groups, nested
+supports and orbit lengths, up to identification of the trees. Both have $m=1$
+and the same exponent $\beta=\log d/\log(dt)$ in Theorem~\ref{thm:D}(v), because
+$F(z)=z+O(z^2)$ and the recentered coefficient is $b_1(z)=tF(z^d)^{t-1}\ne0$. The
+law $P_2$ has the polynomial section $F=z$. For $P_1$ the degree bound of
+Theorem~\ref{thm:A} is $C=0$, so a polynomial section would be constant, which is
+impossible. Hence $F$ is transcendental for $P_1$. The law $P_3$ is a
+translation, $P_3(z,T+z^d)=T^t+z$, with $F=z$ and $h=\alpha+e^s$. It has no
+critical values and no return to $F_0$.
+\end{example}
+
+So the monodromy data of Theorem~\ref{thm:E} do not detect a polynomial section.
+Equal finite groups and nested supports do not mean that the critical values are
+equal as functions of $\alpha$, and indeed they differ for $P_1$ and $P_2$.
+Section~\ref{sec:positions} uses the positions of the critical values.
+\section{A rank estimate at one mark}\label{sec:rank}
+
+This section proves a lower bound for the transcendence degree of the values at
+one algebraic mark of a tuple of functions that satisfy a polynomial transition
+in the root direction. It is an interpolation determinant in the style of the
+full independence theorem for triangular systems \cite[Theorem~2.18]{MT},
+whose proof is in \cite[\S7.4]{MT}. Two features of the applications in
+Section~\ref{sec:positions} require changes. The transitions have rational
+coefficients, and the numerical locus at the late mark is described by an
+explicit lift rather than by a transported relation. The level degree $t^n$ of
+the lift is paid once, because every late coordinate is a rational expression in
+one terminal scalar and the initial tuple.
+
+Throughout, $k\subset\C$ is a number field, $q\in k[z]$ with $q(0)\ne0$, and
+$k[z]_{(q)}$ denotes the ring of rational functions whose denominators are powers
+of $q$. For a width vector $h=(h_0,h_1)$ with $h_0\ge h_1\ge0$ let
+$\mathcal P(h)\subset\C[z,Y_1,\dots,Y_r]$ be the span of the monomials $z^iY^\nu$
+with $i\le h_0$ and $|\nu|\le h_1$, let $\mathcal P_k(h)$ be its part over $k$,
+and put $B(h)=\max(1,h_0)\max(1,h_1)^r$. These are the boxes of \cite[\S7.2]{MT}
+for a system with one block.
+
+\subsection{Zero estimate and Taylor spanning for rational transitions}
+\begin{lemma}\label{rk:lem:boxes}
+Let $D\ge2$ and let $f=(f_1,\dots,f_r)\in k[[z]]^r$ satisfy
+$f(z)=\Phi(z,f(z^D))$ with $\Phi\in k[z]_{(q)}[Y]^r$. Assume that
+$z,f_1,\dots,f_r$ are algebraically independent over $\C$. Put
+$\gamma(z)=(z,f(z))$.
+\begin{enumerate}
+\item The map $\Psi(z,Y)=(z,\Phi(z,Y))$, regular on $D(q)$, is dominant, and
+there is a nonzero $B_0\in k[z,Y]$ divisible by $q$ such that
+$\Psi^{-1}(D(B_0))\to D(B_0)$ is finite.
+\item There is $C_B\ge1$ with $\ord_0H(\gamma)\le C_BB(h)$ for every width
+vector $h$ and every nonzero $H\in\mathcal P(h)$.
+\item There is $c_1\in(0,1]$ such that for every width vector $h$ and every
+integer $1\le M\le1+c_1B(h)$ the map $\mathcal P_k(h)\to k[[z]]/(z^M)$,
+$H\mapsto H(\gamma)\bmod z^M$, is surjective.
+\end{enumerate}
+\end{lemma}
+
+For $q=1$ the system is a triangular system over $z^D$ with one block, and the
+three statements are the finiteness lemma \cite[Lemma~7.6]{MT}, the zero
+estimate in boxes \cite[Theorem~7.5]{MT} and the Taylor spanning in boxes
+\cite[Proposition~7.8]{MT}. Their proofs use the polynomiality of $\Phi$ at
+three places only: the finiteness of $\Psi$ in \cite[Lemma~7.6]{MT}, the
+transport of equations in Step~4 of the contact induction
+\cite[Proposition~7.7]{MT}, and the transport of varieties and points in its
+Step~6. We give the changes at
+these places. Everything else in those proofs uses only the germ $\gamma$ and
+the independence of $z,f_1,\dots,f_r$.
+
+\begin{proof}
+(1) The coordinates of $\gamma_1(z)=(z,f(z^D))$ are algebraically independent
+over $\C$. Indeed, if $R(z,f(z^D))=0$ with $R\ne0$, then
+$\prod_{\zeta^D=1}R(\zeta z,Y)=\tilde R(z^D,Y)$ is a nonzero polynomial vanishing
+at $(z^D,f(z^D))$, so $\tilde R(z,f(z))=0$. Since $\Psi(\gamma_1)=\gamma$, a
+polynomial $H$ with $H\circ\Psi=0$ satisfies $H(\gamma)=0$, so $H=0$. Thus
+$\Psi^*$ is injective and $\Psi$ is dominant, and $k(z,Y)$ is a finite extension
+of $\Psi^*k(z,Y)$. Each of $z,Y_1,\dots,Y_r,1/q$ satisfies a monic equation with
+coefficients in $\Psi^*(k[z,Y][1/B_0])$ for a suitable nonzero $B_0$, which we
+may take divisible by $q$. Since $\Psi^*q=q$, the function $\Psi^*B_0$ is
+divisible by $q$, and $k[z,Y][1/\Psi^*B_0]$, the coordinate ring of
+$\Psi^{-1}(D(B_0))$, is generated by these elements over
+$\Psi^*(k[z,Y][1/B_0])$. So it is finite.
+
+Let $\kappa_0$ be such that $q(z)^{\kappa_0}B_0(\Psi(z,Y))$ is a polynomial. The
+product
+\[
+  \prod_{\zeta^D=1}q(\zeta z)^{\kappa_0}B_0\bigl(\Psi(\zeta z,Y)\bigr)
+\]
+is invariant under $z\mapsto\zeta z$, hence equals $G_0(z^D,Y)$ for a nonzero
+$G_0\in k[z,Y]$, and $e_0=\ord_0G_0(\gamma)$ is finite. This replaces the
+polynomial $G_0$ of \cite[Lemma~7.6]{MT}.
+
+(2) Write $\Phi=\tilde\Phi/q^\kappa$ with $\tilde\Phi\in k[z,Y]^r$ of degrees at
+most $c_P$ in $z$ and in $Y$.
+
+\emph{Transport of equations} (Step~4 of \cite[Proposition~7.7]{MT}). Let $H\in\mathcal P(\lfloor uh\rfloor)$ and put
+$E=\lfloor uh_1\rfloor$. Then
+\[
+  q(z)^{\kappa E}H\bigl(z,\Phi(z,Y)\bigr)=\sum_{l=0}^{D-1}z^lH_l(z^D,Y)
+\]
+with $H_l\in\mathcal P(\lfloor T_0uh\rfloor)$, where $T_0=1+c_P+\kappa\deg q$.
+Indeed a monomial $z^iY^\nu$ of $H$ becomes
+$z^iq^{\kappa(E-|\nu|)}\tilde\Phi^\nu$, of degree at most
+$uh_0+\kappa\deg q\,uh_1+c_Puh_1\le T_0uh_0$ in $z$ and at most $c_Puh_1$ in $Y$.
+Substituting $Y=f(z^D)$ gives
+$q(z)^{\kappa E}H(\gamma)=\sum_lz^l(H_l(\gamma))(z^D)$. Since $q(0)\ne0$, the
+left side has the order of $H(\gamma)$, and the orders of the terms on the right
+are distinct modulo $D$. So $\ord H_l(\gamma)\ge(\ord H(\gamma)-D+1)/D$, as in
+the polynomial case. The constant $T_0$ replaces the constant $T$ of
+that step.
+
+\emph{Transport of varieties} (Step~6 of \cite[Proposition~7.7]{MT}, with $D(q)$
+in place of affine space). Let $C$ be the component chosen in that step. There $z$ is not constant on $C$, and the closeness
+$c(C)$ of $C$ to $\gamma$ exceeds $e_0$. Let
+$C'=\{(z,Y):(z^D,Y)\in C\}$. If the $H_l$ vanish on $C$, then
+$q^{\kappa E}\cdot(H\circ\Psi)$ vanishes on $C'$, so $H\circ\Psi$ vanishes on
+$C'\cap D(q)$. No component $C''$ of $C'$ lies in $\{q=0\}$, since $z$ is not
+constant on $C''$. As in the polynomial case $G_0$ does not vanish on $C$, so
+the factor $q(z)^{\kappa_0}B_0(\Psi(z,Y))$ does not vanish identically on any
+$C''$. So $C''\cap D(q)\cap\Psi^{-1}(D(B_0))$ is a nonempty open subset of
+$C''$, its image is closed in $D(B_0)$ of the same dimension by (1), and the
+closure $Z'$ of $\Psi(C''\cap D(q))$ is irreducible of dimension $\dim C$. So
+if $H\in\mathcal P(\lfloor uh\rfloor)$ has all $H_l$ vanishing on $C$, then $H$
+vanishes on $Z'$. With Step~4 of \cite[Proposition~7.7]{MT} this gives
+$Z'\subset V_u$, the set of that step.
+
+\emph{Transport of points} (also in Step~6). Let $(v(z),Y(z))$ be a point of $C$ with
+coordinates in the valuation ring $\mathcal O$ of the Puiseux field and
+closeness $l$ to $\gamma$. Write $v(z^D)=z^D(1+w)$ and $x=z(1+w)^{1/D}$. The
+point $\xi=(x,Y(z^D))$ lies on a component $C''$ of $C'$. Since $x$ has positive
+order, $q(x)$ is a unit of $\mathcal O$, so $\xi\in D(q)$, and
+$\Psi(\xi)=(x,\Phi(x,Y(z^D)))$ has coordinates in $\mathcal O$. The coefficients
+of $\Phi$ are power series in $z$, because $q(0)\ne0$. So the coordinates of
+$\Psi(\xi)-\gamma$ have order at least
+$\min(\ord(x-z),\ord(Y(z^D)-f(z^D)))$, exactly as in the polynomial case. With
+these three changes the contact induction and the proof of the zero estimate go
+through unchanged, with $D$ in place of $d$, and give (2).
+
+(3) The proof of \cite[Proposition~7.8]{MT} uses only the zero estimate
+(2) and linear algebra over $k$. It applies verbatim.
+\end{proof}
+
+For polynomial transitions, such as the state used for Theorem~\ref{thm:F}(F1),
+one may cite \cite[Theorem~7.5 and Proposition~7.8]{MT} directly.
+
+\subsection{The estimate}
+Let $f=(f_1,\dots,f_r)$ be algebraically independent over $\C(z)$, with
+coefficients in $k$. Let $\alpha\in k$ with $0<|\alpha|<1$, put $x_n=\alpha^{d^n}$,
+$L=d^n$, $\rho=\log_dt$ and $\theta=\rho/(1+\rho)$, and let $n$ run through the
+multiples of a fixed period $m\ge1$. Consider the hypotheses:
+\begin{enumerate}
+\item[(R1)] $f(z)=\Phi(z,f(z^{d^m}))$ with $\Phi\in k[z]_{(q)}[Y]^r$, $q(0)\ne0$.
+\item[(R2)] For every $b$ there is a power series $D_b\in k[[z]]$ with
+$D_b(0)\ne0$ such that the series $D_bz^if^\nu$, $0\le i\le3b$, $|\nu|\le b$,
+are analytic on the open unit disc at every place of $k$, integral outside a
+finite set $S$ of finite places independent of $b$, and satisfy
+$\log^+|D_bz^if^\nu|_{v,e^{-u}}\le Cbu^{-\rho}$ for $0<u\le1$ at the places in
+$S$ and the archimedean places. Here $|g|_{v,e^{-u}}$ is the Gauss norm at
+radius $e^{-u}$ at a finite place and the maximum on $|z|=e^{-u}$ at an
+archimedean one. Moreover $|D_b(x_n)|\ge c>0$ at the given embedding whenever
+$b\le L$.
+\item[(R3)] Let $s=\trdeg_{\Qbar}\Qbar(f(\alpha))$. For all large $n$ and $b$
+there is a subspace $\Xi_{n,b}$ of the space of linear forms on the monomials
+$Y^\nu$, $|\nu|\le b$, defined over a fixed number field $F\supset k$, of
+dimension $O(t^nb^s)$, whose complex extension contains the evaluation form
+$Y^\nu\mapsto f(x_n)^\nu$, and which is spanned over $\Qbar$ by forms of
+projective height $O(bL)$.
+\end{enumerate}
+
+\begin{theorem}\label{rk:thm:rank}
+Under (R1), (R2) and (R3),
+\[
+  r-s\le\rho(1+r\theta).
+\]
+\end{theorem}
+
+No comparison of $\rho$ with $1$ is assumed.
+
+\begin{proof}
+Suppose $r-s>\rho(1+r\theta)$, choose $\rho/(r-s)<a<1/(1+r\theta)$, and let
+$b=\lfloor L^a\rfloor$. Take the columns $z^iY^\nu$ with $0\le i\le3b$ and
+$|\nu|\le b$, and $M=\lfloor c_2b^{r+1}\rfloor$ with $c_2$ small enough that
+$M\le c_1B(2b,b)$. Consider the rows
+\[
+  T_\mu(H)=[z^\mu]D_b(z)H(\gamma)\quad(\mu<M),\qquad
+  E_\xi(z^iY^\nu)=x_n^i\xi(Y^\nu)\quad(\xi\in\Xi_{n,b}).
+\]
+The evaluation $E(H)=H(x_n,f(x_n))$ is a complex combination of the $E_\xi$, and
+$E=D_b(x_n)^{-1}\sum_{\mu\ge0}x_n^\mu T_\mu$ entrywise.
+
+\emph{Independence.} The rows $T_0,\dots,T_{M-1}$ and $E_{\xi_1},\dots,E_{\xi_e}$,
+for a basis $\xi_1,\dots,\xi_e$ of $\Xi_{n,b}$, are linearly independent over
+$\C$. Indeed, let $\sum c_\mu T_\mu+E_\xi=0$ with $\xi$ in the complex extension.
+For $H\in\mathcal P(2b,b)$ the product $(z-x_n)H$ is a combination of the columns
+and $E_\xi((z-x_n)H)=0$. By Lemma~\ref{rk:lem:boxes}(3) with $D=d^m$, the series
+$H(\gamma)$ fill $\C[[z]]/(z^M)$, and multiplication by $D_b(z)(z-x_n)$ is
+bijective there. So all $c_\mu$ vanish, and then $\xi(Y^\nu)=E_\xi(Y^\nu)=0$ for
+all $\nu$. Choose $M+e$ columns on which these rows have a nonzero minor $\Delta$.
+Its entries lie in $F$, so $\Delta$ is a nonzero element of $F$.
+
+\emph{Local bounds.} Put $u=(b/M)^{1/(1+\rho)}$ and $\Lambda=b^{1-\theta}M^\theta$, so
+that $Mu=bu^{-\rho}=\Lambda$. At a place in $S$ or an archimedean place, Cauchy's
+inequality at radius $e^{-u}$ and (R2) bound every entry of $T_\mu$ by
+$\exp(\mu u+Cbu^{-\rho})$, hence by $\exp((1+C)\Lambda)$. At the other
+finite places the entries are integral. The Laplace expansion along the last
+$e$ rows gives
+$|\Delta|_v\le\prod_\mu\|T_\mu\|_v\cdot\|E_{\xi_1}\wedge\dots\wedge E_{\xi_e}\|_v$,
+with Euclidean norms at archimedean places and maximum norms at finite places.
+
+At the given embedding we do better. Let $o_1=E/\|E\|$ and extend it to an
+orthonormal basis $o_1,\dots,o_e$ of the complex span of the $E_{\xi_j}$. Then
+$\Delta=\det(a_{jl})\Delta'$, where $E_{\xi_j}=\sum_la_{jl}o_l$,
+$|\det(a_{jl})|=\|E_{\xi_1}\wedge\dots\wedge E_{\xi_e}\|$, and $\Delta'$ is the
+minor of $T_0,\dots,T_{M-1},o_1,\dots,o_e$ on the same columns. Replacing $o_1$
+by $(\|E\|D_b(x_n))^{-1}\sum_{\mu\ge M}x_n^\mu T_\mu$ does not change
+$\Delta'$. The entry of $E$ at the monomial $1$ is $1$, so $\|E\|\ge1$, and
+$|D_b(x_n)|\ge c$. With the same $u$, the new row has entries at most
+$2|x_n|^Me^{(1+C)\Lambda}$ for large $n$. By Hadamard's inequality,
+\[
+  \log|\Delta|\le\sum_{\mu<M}\log\|T_\mu\|
+  +\log\|E_{\xi_1}\wedge\dots\wedge E_{\xi_e}\|
+  -ML\log\frac1{|\alpha|}+O(\Lambda+\log b).
+\]
+
+\emph{The product formula.} The span of the rows $E_\xi$ is defined over $F$,
+and its height is at most $h(\Xi_{n,b})+e(3b\,h(x_n)+\log(3b+1))$, as in the
+proof of the full independence theorem in \cite[\S7.4]{MT}. Since $\Xi_{n,b}$ is spanned
+over $\Qbar$ by forms of height $O(bL)$, wedging an independent subset gives
+$h(\Xi_{n,b})=O(ebL)$, and this height does not depend on the choice of basis.
+Summing the local bounds over all places with the product formula gives
+\begin{equation}\label{rk:eq:main}
+  ML\ll M\Lambda+ebL+M\log b,
+\end{equation}
+with constants depending only on the fixed data. Now $M\asymp b^{r+1}$ and
+$e=O(t^nb^s)=O(L^\rho b^s)$, so $ebL/(ML)=O(L^\rho b^{s-r})\to0$ because
+$a(r-s)>\rho$. Also $\Lambda\asymp b^{1+r\theta}=o(L)$ because $a(1+r\theta)<1$.
+This contradicts \eqref{rk:eq:main}.
+\end{proof}
+
+\subsection{The arithmetic row space}
+Both applications construct the space of (R3) in the same way, from all lifts of
+algebraic points of the locus of the initial values.
+
+\begin{proposition}\label{rk:prop:rows}
+Let $f$ and $\alpha$ be as above, let $W\subset\mathbb A^r$ be the Zariski
+closure over $\Qbar$ of the point $f(\alpha)$, of dimension $s$, and let $Y$ be
+a polynomial function of degree one on $\mathbb A^r$. Let $F\supset k$ be a number field over which
+$W$ is defined, and assume:
+\begin{enumerate}
+\item there are $A_j,B_j\in F$ with $B_j\ne0$ such that, with
+$P_j(T)=A_j+B_jT^t$ and $Q_{i,n}=P_i\circ\dots\circ P_{n-1}$, the terminal scalar
+$V_n\in\C$ satisfies $Q_{0,n}(V_n)=Y(f(\alpha))$;
+\item $Y(f(\alpha))\ne Q_{0,j}(0)$ for $1\le j\le n$;
+\item $f(x_n)=R_n(V_n,f(\alpha))$ for rational functions $R_n$ over $F$ with a
+common denominator $\Delta_n$, $\Delta_n(V_n,f(\alpha))\ne0$, of degree $O(t^n)$
+in $V$ and $O(1)$ in the coordinates of $W$;
+\item for every algebraic $w\in W$ of height at most a fixed bound, and every $V$
+with $Q_{0,n}(V)=Y(w)$ and $\Delta_n(V,w)\ne0$, the point $R_n(V,w)$ has height
+$O(L)$.
+\end{enumerate}
+Then (R3) holds.
+\end{proposition}
+
+\begin{proof}
+Let $\Omega\subset W$ be the open set where $Y\ne Q_{0,j}(0)$ for $1\le j\le n$,
+and $X_n=\{(V,w):w\in\Omega,\ Q_{0,n}(V)=Y(w)\}$. The polynomial $Q_{0,n}$ has
+degree $T=t^n$ and nonzero constant leading coefficient. Its derivative at $V$
+is a nonzero constant times $\prod_{j\ge1}Q_{j,n}(V)^{t-1}$, and $Q_{j,n}(V)=0$
+would give $Y=Q_{0,j}(0)$. So $X_n\to\Omega$ is finite and \'etale, and free with
+basis $1,V,\dots,V^{T-1}$. Let $X_n^\circ=X_n\cap\{\Delta_n\ne0\}$. By (2) and
+(3) the point $(V_n,f(\alpha))$ lies in $X_n^\circ$.
+
+Let $\Xi_{n,b}$ be the span of the forms $Y^\nu\mapsto R_n(P)^\nu$ over all
+algebraic points $P\in X_n^\circ$. It is stable under $\mathrm{Gal}(\Qbar/F)$,
+hence defined over $F$. Since it is defined over $\Qbar$, its complex
+annihilator is spanned by forms with algebraic coefficients. Such a form
+$\sum\lambda_\nu Y^\nu$ annihilating $\Xi_{n,b}$ gives a regular function $\sum\lambda_\nu R_n^\nu$ on $X_n^\circ$ vanishing
+at all algebraic points, hence everywhere, in particular at $(V_n,f(\alpha))$.
+So the complex extension of $\Xi_{n,b}$ contains the evaluation form at
+$f(x_n)$.
+
+Multiply all monomials by $\Delta_n^b$. The functions $\Delta_n^bR_n^\nu$ are
+polynomials of degree $O(bT)$ in $V$ and $O(b)$ in $w$. Reducing them modulo
+$Q_{0,n}(V)-Y$ gives polynomials of degree less than $T$ in $V$ whose
+coefficients have degree $O(b)$ in $w$, since each reduction trades $T$ powers
+of $V$ for one factor $Y$. Their restrictions to $X_n$ span a space of dimension
+at most $T$ times the value of the Hilbert function of $W$ at $O(b)$, which is
+$O(Tb^s)$. This bounds $\dim\Xi_{n,b}$.
+
+Finally, choose a finite linear projection $\pi:W\to\mathbb A^s$ defined over
+$F$. The points of $\mathbb A^s$ whose coordinates are roots of unity are
+Zariski dense, and their preimages in $W$ have uniformly bounded height, since
+they are roots of fixed monic equations. These preimages are dense in $W$,
+because $\pi$ is finite and surjective, and they remain dense in $\Omega$. Their
+lifts are dense in $X_n$, because a finite \'etale map is open, and so their
+lifts in $X_n^\circ$ are dense there. The forms of these lifts therefore span
+$\Xi_{n,b}$, by the annihilator argument above. By (4) they have projective
+height $O(bL)$. When $s=0$ one uses the point $f(\alpha)$ itself.
+\end{proof}
+\section{Arithmetic of the critical positions}\label{sec:positions}
+
+We prove Theorem~\ref{thm:F}. In this section $P=T^t+R(z)$ is additive, so the
+normalized solution satisfies $F(z)=R(z)+F(z^d)^t$, $F(0)=0$, and $\alpha$ is
+real with $0<\alpha<1$ and $R(x_i)>0$ for all $i$. As in
+Section~\ref{sec:monodromy}, $P_i(T)=R(x_i)+T^t$, and the critical values of the
+logarithmic leaves are the \emph{positions}
+\[
+  C_{0,n}=Q_{0,n}(0),\qquad\text{more generally}\quad C_{i,n}=Q_{i,n}(0),
+\]
+with $C_{i,i}=0$ and $C_{i,n}=R(x_i)+C_{i+1,n}^t$. They increase strictly to
+$F_i=F(x_i)$ as $n\to\infty$, and they are algebraic numbers when $\alpha$ is
+algebraic. Every number constructed below is a limit of explicit expressions in
+these positions. The positions at the mark $\alpha$ alone recover the whole
+array, since
+\[
+  R(x_i)=C_{i,i+1},\qquad C_{i+1,n}=\bigl(C_{i,n}-C_{i,i+1}\bigr)^{1/t}
+\]
+with nonnegative roots. This uses the depths of the positions and $t$.
+
+\subsection{Two numbers from the gaps}
+Assume now that $R(z)=zg(z)$ with $g\in\Qbar[z]$ and $g=1+O(z^{dt-1})$, and that
+$g(x_j)>0$ for all $j$. Put $U=F/z$, so that $U=g+z^{dt-1}U(z^d)^t$, and write
+$U_j=U(x_j)$. Let
+\[
+  c_{i,n}=C_{i,n}/x_i,\qquad c_n=c_{0,n},\qquad
+  l_j=t^j\alpha^{(dt-1)(d^j-1)/(d-1)},\qquad c=\frac{t-1}2,
+\]
+and
+\[
+  K(z)=\prod_{j\ge1}U(z^{d^j})^{t-1},\qquad
+  A(z)=\sum_{j\ge1}\frac{K(z^{d^j})/U(z^{d^j})-1}{l_j(z)},\qquad
+  l_j(z)=t^jz^{(dt-1)(d^j-1)/(d-1)}.
+\]
+Note that $l_j=l_j(\alpha)=\prod_{i<j}tx_i^{dt-1}$.
+
+\begin{proposition}\label{pos:prop:gaps}
+With $K_j=K(x_j)$, we have $K(\alpha)>0$ and
+\begin{equation}\label{pos:eq:gaps}
+  K(\alpha)=\lim_{n\to\infty}\frac{t(c_{n+1}-c_n)}{l_n},\qquad
+  cA(\alpha)=\lim_{n\to\infty}\Bigl(\frac{K(\alpha)}{c_{n+1}-c_n}-\frac t{l_n}
+  -c\sum_{j=1}^{n-1}\frac1{l_j}\Bigr).
+\end{equation}
+\end{proposition}
+
+The second formula subtracts an increasing number of divergent terms from the
+reciprocal gaps and keeps the finite remainder. The subtraction uses only
+$\alpha$, $d$, $t$ and the first limit.
+
+\begin{proof}
+Put $V_i=K_i/U_i$, $w_i=(U_i-c_{i,n})/K_i$ and $\phi(v)=(1-(1-v)^t)/(tv)$, with
+$\phi(0)=1$. Since $c_{i,n}=g(x_i)+x_i^{dt-1}c_{i+1,n}^t$ and
+$K_i=U_{i+1}^{t-1}K_{i+1}$,
+\[
+  w_i=tx_i^{dt-1}w_{i+1}\,\phi(V_{i+1}w_{i+1}),
+\]
+because $U^t-(U-\epsilon)^t=tU^{t-1}\epsilon\,\phi(\epsilon/U)$ and
+$\epsilon/U_{i+1}=V_{i+1}w_{i+1}$. All $V_iw_i$ lie in $[0,1]$, and $V_nw_n=1$
+since $c_{n,n}=0$. On $[0,1]$ we have $1/\phi(v)=1+cv+O(v^2)$, and the $V_i$ are
+positive and bounded. Dividing the recursion by $l_{i+1}=l_itx_i^{dt-1}$ and
+taking reciprocals gives
+\[
+  \frac1{l_iw_i}=\frac1{l_{i+1}w_{i+1}}+\frac{cV_{i+1}}{l_{i+1}}
+  +O\Bigl(\frac{w_{i+1}}{l_{i+1}}\Bigr),\qquad
+  \frac1{l_{n-1}w_{n-1}}=\frac{tV_n}{l_n},
+\]
+the last because $\phi(1)=1/t$. Telescoping from $i=0$, where $l_0=1$ and
+$1/w_0=K_0/(U_0-c_n)$,
+\[
+  \frac{K_0}{U_0-c_n}=\frac{tV_n}{l_n}+c\sum_{j=1}^{n-1}\frac{V_j}{l_j}
+  +O\Bigl(\sum_{j=1}^{n-1}\frac{w_j}{l_j}\Bigr).
+\]
+For $j<n$ we have $c_{j,n}\ge g(x_j)$ and $U_j-g(x_j)=x_j^{dt-1}U_{j+1}^t$, so
+$w_j=O(x_j^{dt-1})$ uniformly, and each fixed $w_j$ tends to $0$. Also
+$V_j-1=O(x_j^{dt-1})$, and
+\[
+  \frac{x_j^{dt-1}}{l_j}=t^{-j}\alpha^{(dt-1)((d-2)d^j+1)/(d-1)}\le t^{-j}.
+\]
+Dominated convergence, also for $d=2$, shows that the error term tends to $0$,
+that $t(V_n-1)/l_n\to0$, and that $c\sum_{j<n}(V_j-1)/l_j\to cA(\alpha)$. This is
+the second formula with $U_0-c_n$ in place of the gap. Since the ratios
+$l_{j+1}/l_j$ tend to $0$, the sum of the $1/l_j$ for $j<n$ is $o(1/l_n)$, so
+$U_0-c_n\sim K_0l_n/t$. Replacing $U_0-c_n$ by the gap $c_{n+1}-c_n$ changes the
+reciprocal by $O(l_{n+1}/l_n^2)=O(x_n^{dt-1}/l_n)=o(1)$. This proves both
+formulas.
+\end{proof}
+
+For the control $g=1-z^{dt-1}$ we have $F=z$, so $U=1$, $K=1$ and $A=0$.
+
+\subsection{Periodic products}
+Return to a general $R\in\Qbar[z]$ with lowest term $r_0z^\ell$, $\ell\ge1$. Let
+$B\in\Qbar[z]$ have the same lowest term, with $B(x_i)\ne0$ for all $i$, and put
+$U=F/B$. The choice $B=r_0z^\ell$ is always possible. Define
+\begin{equation}\label{pos:eq:M}
+  M_i[B]=\lim_{n\to\infty}\frac{C_{i,n+1}-C_{i,n}}
+  {B(x_n)^t\prod_{j=i+1}^{n-1}tB(x_j)^{t-1}}.
+\end{equation}
+
+\begin{lemma}\label{pos:lem:M}
+The limit \eqref{pos:eq:M} exists and equals $\prod_{j>i}U(x_j)^{t-1}$. For a
+periodic sequence $w=(w_j)_{j\ge1}$ of nonnegative integers put
+$D_w(z)=\prod_{j\ge1}U(z^{d^j})^{w_j}$. Then
+\[
+  \prod_{j\ge1}\bigl(M_{j-1}[B]/M_j[B]\bigr)^{w_j}=D_w(\alpha)^{t-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $C_{j,n}=R(x_j)+C_{j+1,n}^t$ and $C_{n,n+1}-C_{n,n}=R(x_n)$,
+\[
+  C_{i,n+1}-C_{i,n}=R(x_n)^t\prod_{j=i+1}^{n-1}\delta_j,
+\]
+where $\delta_j=\sum_{k<t}a^kb^{t-1-k}$ is the divided difference of $T^t$ at
+$a=C_{j,n+1}$ and $b=C_{j,n}$. Both lie between $R(x_j)$ and $F_j$, and
+$R/B$ and $F/B$ are $1+O(z)$. So $\delta_j/(tB(x_j)^{t-1})=1+O(x_j)$ uniformly in
+$n$, and it tends to $U(x_j)^{t-1}\ne0$ for each fixed $j$. Also
+$R(x_n)/B(x_n)\to1$. Dominated convergence gives the first claim, and the
+second follows from $M_{j-1}/M_j=U(x_j)^{t-1}$.
+\end{proof}
+
+So the numbers $D_w(\alpha)^{t-1}$ are products, over infinitely many levels, of
+ratios measured from the positions at the one mark $\alpha$. At an algebraic mark
+each finite position is algebraic, but an infinite product need not lie in the
+field of its factors.
+
+\begin{lemma}\label{pos:lem:free}
+If $F$ is not a polynomial and $w_1,\dots,w_k$ are periodic weights that are
+linearly independent over $\Q$, then $F,D_{w_1},\dots,D_{w_k}$ are
+algebraically independent over $\C(z)$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:A}, applied to the zero history, $F$ is transcendental. A
+monomial in the $D_{w_i}$ is $D_w$ with $w=\sum e_iw_i$, and distinct exponent
+vectors give distinct weights. Suppose there is a relation
+$\sum_{e\in E}c_e(z,F)D_{w_e}=0$ with coefficients in $\C(z,F)$, and take one
+with the least number of terms. It has at least two terms. Let $H$ be a multiple
+of a common period of the $w_i$, put $V=F(z^{d^H})$ and
+$Q_{j,H}(z,T)=P^{[H-j]}(z^{d^j},T)$, so that $F(z^{d^j})=Q_{j,H}(z,V)$. Then
+\[
+  D_w(z)=\prod_{j=1}^H\Bigl(\frac{Q_{j,H}(z,V)}{B(z^{d^j})}\Bigr)^{w_j}D_w(z^{d^H}).
+\]
+The shifted relation $\sum c_e(z^{d^H},V)D_{w_e}(z^{d^H})=0$ is still a shortest
+relation over $\C(z,V)$. Indeed, the shifted functions are series in
+$z^{d^H}$, and $\C(z,V)=\bigoplus_{l<d^H}z^l\C(z^{d^H},V)$ because $V$ is
+transcendental over $\C(z)$, so a shorter relation would split according to
+the exponents modulo $d^H$. Substituting $F=Q_{0,H}(z,V)$ and the displayed
+product into the original relation gives a second relation with the same
+support. Two shortest relations with the same support are proportional.
+Comparing two of their terms gives a nonzero $S\in\C(z,T)$, a nonzero periodic
+integer weight $m$ independent of $H$, and a nonzero $c_H\in\C(z)$ with
+\begin{equation}\label{pos:eq:div}
+  S(z^{d^H},V)=S\bigl(z,Q_{0,H}(z,V)\bigr)\,c_H(z)\prod_{j=1}^HQ_{j,H}(z,V)^{m_j},
+\end{equation}
+an identity in the transcendental $V$.
+
+The polynomials $Q_{j,H}(z,\cdot)$ for distinct $j$ have no common zero over an
+algebraic closure of $\C(z)$: for $j<j'$ a common zero would make the nonempty
+truncation $Q_{j,j'}(z,0)$ vanish, while its value at $\alpha$ is $C_{j,j'}>0$.
+The critical positions $C_{0,j}(z)=Q_{0,j}(z,0)$ are distinct, since they
+increase strictly at $\alpha$. Fix $j$ with $m_j\ne0$ such that $C_{0,j}(z)$ is
+neither a zero nor a pole of $S(z,\cdot)$. At every zero $V^*$ of
+$Q_{j,H}(z,\cdot)$ we have $Q_{0,H}(z,V^*)=Q_{0,j}(z,0)=C_{0,j}(z)$. So the right
+side of \eqref{pos:eq:div} has zeros or poles of total multiplicity at least
+$|m_j|t^{H-j}$, while the left side has bounded degree in $V$. Letting $H\to\infty$
+gives a contradiction.
+\end{proof}
+
+The moving critical positions enter here: each new position contributes a
+divisor that no fixed rational function can absorb.
+
+\subsection{Functional freedom of the gap function}
+\begin{proposition}\label{pos:prop:UKA}
+In the setting of Proposition~\ref{pos:prop:gaps}, if $F$ is not a polynomial,
+then $U$, $K$ and $A$ are algebraically independent over $\C(z)$.
+\end{proposition}
+
+\begin{proof}
+The sum defining $A$ converges near $0$, and $A=O(z^{(d-1)(dt-1)})$. Write
+$\sigma H(z)=H(z^d)$, $T=\sigma U$ and $J=\sigma K$. Then
+\begin{equation}\label{pos:eq:rec}
+  U=g+z^{dt-1}T^t,\qquad K=T^{t-1}J,\qquad \sigma A=tz^{dt-1}A+1-J/T,
+\end{equation}
+the last because $l_{j+1}(z)=tz^{dt-1}l_j(z^d)$. With $B=z$ we have
+$K=D_w^{t-1}$ for the constant weight $w=(1,1,\dots)$, so $U$ and $K$ are
+algebraically independent over $\C(z)$ by Lemma~\ref{pos:lem:free}.
+
+Suppose $A$ is algebraic over $M=\C(z,U,K)$, of degree $\delta$, and let
+$R_A(z,U,K)$ be its trace divided by $\delta$. Applying $\sigma$, the
+element $\sigma A$ has degree $\delta$ over $\sigma M=\C(z^d,T,J)$, and also over
+$\C(z,T,J)$, because the series $T$, $J$, $\sigma A$ lie in $\C[[z^d]]$ and a
+shorter relation over $\C(z,T,J)$ would split according to the exponents modulo
+$d$. Its normalized trace there is $R_A(z^d,T,J)$. By \eqref{pos:eq:rec}, $M$ is a
+subfield of $\C(z,T,J)$, and $A$ is an affine function of $\sigma A$ over
+$\C(z,T,J)$. So $A$ also has degree $\delta$ over $\C(z,T,J)$, its normalized
+trace there is $R_A(z,U,K)$, and
+\[
+  R_A(z^d,T,J)=tz^{dt-1}R_A\bigl(z,g+z^{dt-1}T^t,T^{t-1}J\bigr)+1-J/T.
+\]
+Here $T$ and $J$ are independent variables over $\C(z)$. Take the constant term
+of the Laurent expansion in $J$ at $J=0$. It is a rational function
+$r\in\C(z,U)$, and
+\[
+  r(z^d,T)=tz^{dt-1}r\bigl(z,g+z^{dt-1}T^t\bigr)+1.
+\]
+Comparing rational degrees in $T$ gives $\deg r=t\deg r$, so $r=r(z)$. Comparing
+orders at $z=0$ excludes a pole, and then $r(0)=1$. The coefficient of
+$z^{dt-1}$ is $0$ on the left, since $d\nmid dt-1$, and $tr(0)=t$ on the right.
+This contradiction proves that $A$ is transcendental over $\C(z,U,K)$.
+\end{proof}
+
+The constant $1$ in the recursion for $A$, which comes from the subtraction in
+\eqref{pos:eq:gaps}, is what prevents a rational trace.
+
+\subsection{Values at one algebraic mark}
+\begin{proof}[Proof of Theorem~\ref{thm:F}(F1)]
+The formulas are Proposition~\ref{pos:prop:gaps}, and part (a) is
+Proposition~\ref{pos:prop:UKA}. For part (b), consider the state
+\[
+  Y_1=\frac{U-1}{z^{dt-1}},\qquad Y_2=\frac{K-1}{z^{dt-1}},\qquad
+  Y_3=\frac{KA}{z^{dt-1}}.
+\]
+With $T=1+z^{d(dt-1)}\sigma Y_1$ and $J=1+z^{d(dt-1)}\sigma Y_2$, the relations
+\eqref{pos:eq:rec} become
+\begin{equation}\label{pos:eq:state}
+\begin{aligned}
+  Y_1&=\frac{g-1}{z^{dt-1}}+T^t,\qquad
+  Y_2=\frac{T^{t-1}J-1}{z^{dt-1}},\\
+  Y_3&=\frac{z^{(d-2)(dt-1)}}t\Bigl(T^{t-1}\sigma Y_3+T^{t-2}J(\sigma Y_2-\sigma Y_1)\Bigr).
+\end{aligned}
+\end{equation}
+The quotients are polynomials in $z$ and $\sigma Y$, because $g-1$ is divisible
+by $z^{dt-1}$ and $T^{t-1}J-1$ by $z^{d(dt-1)}$. So \eqref{pos:eq:state} is a
+triangular system over $z^d$ with polynomial coefficients over a number field and
+own degrees $t,1,1$. Its Jacobian is triangular with diagonal entries
+$tz^{d(dt-1)}T^{t-1}$, $z^{(d-1)(dt-1)}T^{t-1}$ and $z^{(d-2)(dt-1)}T^{t-1}/t$,
+which are nonzero polynomials in the state for every $z\ne0$. The functions $U$,
+$K$ and $KA$ are holomorphic on the unit disc. For $KA$ this holds because
+$K(z)/U(z^{d^j})$ is a product of powers $U(z^{d^i})^{t-1}$ and
+$U(z^{d^j})^{t-2}$, and the series converges locally uniformly. So $Y_1,Y_2,Y_3$
+are holomorphic on the disc, agree there with the continuation given by
+\eqref{pos:eq:state}, and their values at $\alpha$ are given by the products and
+the sum in \eqref{pos:eq:gaps}. Since $K(0)=1$, the functions $z,Y_1,Y_2,Y_3$
+are algebraically independent over $\C$ exactly when $U,K,A$ are algebraically
+independent over $\C(z)$, which is part (a). Since $\alpha$ is algebraic and
+$K(\alpha)>0$, the values $Y(\alpha)$ generate the same field over $\Qbar$ as
+$F(\alpha),K(\alpha),A(\alpha)$.
+
+We verify the hypotheses of Theorem~\ref{rk:thm:rank} for $f=(Y_1,Y_2,Y_3)$ with
+period $m=1$ and $q=1$. (R1) is \eqref{pos:eq:state}. For (R2) take $D_b=1$. The Taylor
+coefficients lie in a fixed number field and are integral outside a finite set of
+places, by the polynomial recursion. At the remaining places, with Gauss norms or
+maxima on $|z|=e^{-u}$, the first equation gives
+$\log^+|Y_1|_{e^{-u}}\le t\log^+|Y_1|_{e^{-du}}+O(1)$, and iterating down to a
+fixed radius gives $O(u^{-\rho})$. The second and third equations are linear in
+$\sigma Y_2$ and $\sigma Y_3$, so the corresponding bounds add $O((d^ju)^{-\rho})$
+at each step, and the geometric sums are again $O(u^{-\rho})$. For (R3) we apply
+Proposition~\ref{rk:prop:rows} with the degree one function
+$U_0=1+\alpha^{dt-1}Y_1$ and the terminal scalar $V=U_n$. The steps are
+$U_j=g(x_j)+x_j^{dt-1}U_{j+1}^t$, of the form required, and with
+$A_j=A(x_j)$
+\[
+  K_j=K_0\Big/\prod_{h=1}^jU_h^{t-1},\qquad
+  A_{j+1}=tx_j^{dt-1}A_j+1-K_{j+1}/U_{j+1}.
+\]
+These express the state at $x_n$ rationally in $V$ and the state at $\alpha$, with
+a common denominator dividing a power of $K_0\prod_{h=1}^nU_h$, of degree
+$O(t^n)$ in $V$ and $O(1)$ in the initial state. The condition $U_0\ne c_{0,j}$
+holds because the positions increase strictly, and the denominators are positive
+at the actual point. For algebraic lifts over initial points of bounded height,
+$th(U_{j+1})\le h(U_j)+O(d^j)$, so $h(U_j)=O(d^j)$. The products for $K_j$ cost
+$O(d^j)$ in height and the affine step for $A_{j+1}$ costs $O(d^{j+1})$, so the
+state at $x_n$ has height $O(d^n)$. Theorem~\ref{rk:thm:rank} gives
+\[
+  3-s\le\rho\Bigl(1+\frac{3\rho}{1+\rho}\Bigr).
+\]
+If $s\le1$, this says $4\rho^2-\rho-2\ge0$. So $s\ge2$ when $4\rho^2-\rho-2<0$,
+for instance for $(d,t)=(7,4)$, where $\rho=\log4/\log7$. For $d=t=2$ the bound
+gives $s\ge1$.
+
+If $2\rho^2<1$, apply the full independence theorem for triangular systems
+\cite[Theorem~2.18]{MT} to \eqref{pos:eq:state}, with the definition of
+triangular systems in \cite[Definition~2.17]{MT}. Its condition \cite[(2.4)]{MT}
+reads $\rho(\rho+\rho)<1$, that is $2\rho^2<1$, because only the first block has
+own degree greater than $1$. Its other hypotheses were verified above: holomorphy on the disc,
+algebraic independence of $z,Y_1,Y_2,Y_3$, and dominance at every nonzero input.
+So $s=3$.
+\end{proof}
+
+For the pure forcing $g=1$ the law is not a polynomial section, since the
+degree bound of Theorem~\ref{thm:A} is $C=0$. Table~\ref{pos:tab:F1} records what
+the theorem gives at an algebraic mark.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llp{6.2cm}}
+law & $\trdeg_{\Qbar}\Qbar(F(\alpha),K(\alpha),A(\alpha))$ & consequence\\
+\hline
+$g=1$, $(d,t)=(8,4)$ & $3$ & full independence\\
+$g=1$, $(d,t)=(7,4)$ & at least $2$ & if $F(\alpha)\in\Qbar$, then $K(\alpha)$ and $A(\alpha)$ are algebraically independent\\
+$g=1$, $d=t=2$ & at least $1$ & if $F(\alpha)\in\Qbar$, one of $K(\alpha),A(\alpha)$ is transcendental\\
+$g=1-z^{dt-1}$ & $0$ & $F(\alpha)=\alpha$, $K(\alpha)=1$, $A(\alpha)=0$
+\end{tabular}
+\caption{What Theorem~\ref{thm:F}(F1) gives at an algebraic mark $\alpha\in(0,1)$.}\label{pos:tab:F1}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}(F2)]
+The recovery of the array was shown at the beginning of this section, and the
+limits are Lemma~\ref{pos:lem:M}. Part (a) is Lemma~\ref{pos:lem:free}.
+
+(b) Let $m$ be a common period of the weights, put $Y=F/(r_0z^\ell)$ and
+$B_*=B/(r_0z^\ell)$, a polynomial with $B_*(0)=1$. Then
+$Y=R/(r_0z^\ell)+r_0^{t-1}z^{\ell(dt-1)}Y(z^d)^t$ is a polynomial transition, and
+\[
+  D_w(z)=\prod_{j=1}^m\Bigl(\frac{Y(z^{d^j})}{B_*(z^{d^j})}\Bigr)^{w_j}
+  D_w(z^{d^m}).
+\]
+Expressing $Y(z^{d^j})$ through $Y(z^{d^m})$, the tuple $f=(Y,D_{w_1},\dots,D_{w_k})$
+satisfies (R1) with period $m$ and $q=\prod_{j=1}^mB_*(z^{d^j})$, and it is
+algebraically independent by part (a). For (R2), write $D_w=N_w/E_w$ with
+$N_w=\prod_jY(z^{d^j})^{w_j}$ and $E_w=\prod_jB_*(z^{d^j})^{w_j}$. Both are
+holomorphic on the disc with constant term $1$, and we take
+$D_b=(\prod_iE_{w_i})^b$. Then $D_b(x_n)=1+O(bx_{n+1})$, which is bounded below
+for $b\le L$. The Taylor coefficients lie in a fixed number field and are
+integral outside a fixed finite set of places. At the other places,
+$\log^+|Y|_{e^{-u}}=O(u^{-\rho})$ by the recursion, and summing over $d^ju$, with
+$\log^+|Y|_{e^{-d^ju}}=O(e^{-d^ju})$ for large $d^ju$, gives
+$O(u^{-\rho})$ for $N_w$ and $E_w$. So the columns cost $O(bu^{-\rho})$. For (R3)
+apply Proposition~\ref{rk:prop:rows} with the degree one function
+$F(\alpha)=r_0\alpha^\ell Y(\alpha)$, the steps $F_j=R(x_j)+F_{j+1}^t$ and the
+terminal scalar $V=F_n$, for $n$ a multiple of $m$. Then
+\[
+  D_{w_i}(x_n)=D_{w_i}(\alpha)\prod_{j=1}^n\Bigl(\frac{B(x_j)}{Q_{j,n}(V)}\Bigr)^{w_{i,j}},
+\]
+with denominators that are nonzero on the open set of
+Proposition~\ref{rk:prop:rows} and of degree $\sum_jt^{n-j}w_{i,j}=O(t^n)$. For
+lifts of bounded-height points, $th(F_{j+1})\le h(F_j)+O(d^j)$ gives
+$h(F_j)=O(d^j)$, and the products cost $O(d^n)$. Theorem~\ref{rk:thm:rank} gives
+(b).
+
+(c) Take the indicators $w_i$ of the residue classes $i$ modulo $k$. Dropping
+$F(\alpha)$ from (b) loses at most one, which gives
+$(k+1)(1-\rho^2/(1+\rho))-\rho-1$. For $d=t=2$ this is $(k-3)/2$.
+
+(d) If $F$ is a polynomial, then $B=F$ is admissible, $U=1$, and all products are
+$1$. If $F$ is not a polynomial, then for every admissible $B$ the bound in (c)
+tends to infinity with $k$ when $\rho^2/(1+\rho)<1$, that is, when
+$\rho<(1+\sqrt5)/2$.
+
+(e) Let $F$ be nonpolynomial and $F(\alpha)$ algebraic. For $\rho<1$ and one
+nonzero weight $w$, (b) with $r=2$ gives a transcendence degree at least
+$2-\rho-2\rho^2/(1+\rho)>0$, so $D_w(\alpha)$ is transcendental. For $\rho=1$ and
+the indicators of the even and odd indices, (b) with $r=3$ gives at least
+$1/2$, so one of the two products is transcendental.
+\end{proof}
+
+\begin{remark}\label{pos:rem:scope}
+The products use infinitely many limits at one mark. No step commutes a Galois
+action with a limit, and no estimate says that an algebraic $F(\alpha)$ makes
+$K(\alpha)$, $A(\alpha)$ or a product algebraic. The full independence for
+$2\rho^2<1$ rests on \cite[Theorem~2.18]{MT}. Nothing is claimed for
+laws with several critical points. The threshold $(1+\sqrt5)/2$ in (d) comes from
+the quadratic $\rho^2-\rho-1$, which also gives the golden-ratio threshold for
+arithmetic interpolation in \cite[Theorems~A and~B]{G1}. Neither result depends on the other.
+\end{remark}
+\section{Questions}\label{sec:questions}
+
+The following questions are open.
+
+\begin{question}\label{q:two-ends}
+Does $\cA_0\cap\Phi_\alpha^{-1}(\cA_\alpha)=\cE\cap\cA_0$ hold for all $d,t\ge2$
+and every algebraic $\alpha$ with $0<|\alpha|<1$?
+\end{question}
+
+This is Theorem~\ref{thm:B} without the condition $d>t^6$. For $P=z+T^t$ the set
+$\cE$ is empty, and the zero history lies in $\cA_0$. So a positive answer
+contains the transcendence of $F(\alpha)$ for the normalized solution of
+$F(z)=z+F(z^d)^t$ at every algebraic $\alpha$, which \cite[Theorem~1.2]{MT}
+proves for $d>t^{\sqrt2}$. It also asserts that no nonperiodic center history
+can have algebraic values at both ends.
+
+\begin{question}\label{q:which}
+For $F(z)=z+F(z^7)^4$ and an algebraic $\alpha\in(0,1)$, Theorem~\ref{thm:F}
+shows that at least two of $F(\alpha),K(\alpha),A(\alpha)$ are algebraically
+independent. Which of the three can be algebraic?
+\end{question}
+
+\begin{question}\label{q:curves}
+Does the classification of algebraic curves in the endpoint set
+(Theorem~\ref{thm:C}) hold when $p$ is not conjugate to a power map?
+\end{question}
+
+The proof of Theorem~\ref{thm:C} uses the power map in two places: all roots
+continue along loops avoiding the zeros and poles of the center, and the local
+argument of Section~\ref{sec:unit} reads the denominators of the exponents of a
+power. Lemma~\ref{cur:lem:loop} and the case of constant centers hold for every
+monic $p$.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol
+and GPT-6.3 Astra from OpenAI in Codex.
+
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Adamczewski19}
+Boris Adamczewski, \emph{{Mahler's method}}, Doc. Math. \textbf{Extra Vol.
+  Mahler Selecta} (2019), 95--122.
+
+\bibitem{Becker93}
+Paul-Georg Becker, \emph{{Transcendence of the values of functions satisfying
+  generalized {M}ahler type functional equations}}, J. Reine Angew. Math.
+  \textbf{440} (1993), 111--128.
+
+\bibitem{BB93}
+Paul-Georg Becker and Walter Bergweiler, \emph{{Transcendency of local
+  conjugacies in complex dynamics and transcendency of their values}},
+  Manuscripta Math. \textbf{81} (1993), 329--337.
+
+\bibitem{BB95}
+\bysame, \emph{{Hypertranscendency of conjugacies in complex dynamics}}, Math.
+  Ann. \textbf{301} (1995), 463--468.
+
+\bibitem{BombieriGubler}
+Enrico Bombieri and Walter Gubler, \emph{{Heights in {D}iophantine Geometry}},
+  New Mathematical Monographs, vol.~4, Cambridge University Press, Cambridge,
+  2006.
+
+\bibitem{EremenkoLyubich92}
+Alexandre~E. Eremenko and Mikhail~Yu. Lyubich, \emph{{Dynamical properties of
+  some classes of entire functions}}, Ann. Inst. Fourier (Grenoble) \textbf{42}
+  (1992), 989--1020.
+
+\bibitem{Greuel}
+Bernd Greuel, \emph{{Algebraic independence of the values of {Mahler} functions
+  satisfying implicit functional equations}}, Acta Arith. \textbf{93} (2000),
+  1--20.
+
+\bibitem{Jones13}
+Rafe Jones, \emph{{Galois representations from pre-image trees: an arboreal
+  survey}}, Publications Math{\'e}matiques de Besan{\c{c}}on. Alg{\`e}bre et
+  Th{\'e}orie des Nombres (2013), 107--136.
+
+\bibitem{Kubota77}
+K.~K. Kubota, \emph{{On the algebraic independence of holomorphic solutions of
+  certain functional equations and their values}}, Math. Ann. \textbf{227}
+  (1977), 9--50.
+
+\bibitem{G1}
+Sean Litsey, \emph{{A golden-ratio threshold for arithmetic interpolation}},
+  Hexagon 2612.11813, 2026.
+
+\bibitem{Litsey04497}
+\bysame, \emph{{A {L}indemann-type measure for {B}{\"o}ttcher values}}, Hexagon
+  2612.04497, 2026.
+
+\bibitem{MT}
+\bysame, \emph{{Algebraic independence of values of nonlinear {M}ahler towers
+  at every place}}, Hexagon 2612.07039, 2026.
+
+\bibitem{Litsey05010}
+\bysame, \emph{{Ax--Schanuel for inverse B{\"o}ttcher coordinates: pairs,
+  curves and inputs that leave the disk}}, Hexagon 2612.05010, 2026.
+
+\bibitem{Mahler69}
+Kurt Mahler, \emph{{Remarks on a paper by W. Schwarz}}, J. Number Theory
+  \textbf{1} (1969), 512--521.
+
+\bibitem{MNS}
+Alice Medvedev, Khoa~D. Nguyen, and Thomas Scanlon, \emph{{Skew-invariant
+  curves and the algebraic independence of {Mahler} functions}},
+  \href{https://arxiv.org/abs/2203.05083}{arXiv:2203.05083}, 2022.
+
+\bibitem{MedvedevScanlon14}
+Alice Medvedev and Thomas Scanlon, \emph{{Invariant varieties for polynomial
+  dynamical systems}}, Ann. of Math. (2) \textbf{179} (2014), 81--177.
+
+\bibitem{Nekrashevych05}
+Volodymyr Nekrashevych, \emph{{Self-Similar Groups}}, Mathematical Surveys and
+  Monographs, vol. 117, American Mathematical Society, Providence, RI, 2005.
+
+\bibitem{Nguyen13}
+Khoa~D. Nguyen, \emph{{Algebraic independence of local conjugacies and related
+  questions in polynomial dynamics}}, Proc. Amer. Math. Soc. \textbf{143}
+  (2015), 1491--1499.
+
+\bibitem{Nguyen21}
+\bysame, \emph{{Transcendence of polynomial canonical heights}}, Math. Ann.
+  \textbf{387} (2023), 1--15.
+
+\bibitem{Nishioka82}
+Kumiko Nishioka, \emph{{On a problem of Mahler for transcendency of function
+  values}}, J. Austral. Math. Soc. Ser. A \textbf{33} (1982), 386--393.
+
+\bibitem{Nishioka90acta}
+\bysame, \emph{{On an estimate for the orders of zeros of Mahler type
+  functions}}, Acta Arith. \textbf{56} (1990), 249--256.
+
+\bibitem{Nishioka96}
+\bysame, \emph{{Mahler Functions and Transcendence}}, Lecture Notes in
+  Mathematics, vol. 1631, Springer, Berlin, 1996.
+
+\bibitem{Pakovich}
+Fedor Pakovich, \emph{{Polynomial semiconjugacies, decompositions of
+  iterations, and invariant curves}}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)
+  \textbf{17} (2017), 1417--1446,
+  \href{https://arxiv.org/abs/1505.06351}{arXiv:1505.06351}.
+
+\bibitem{Pink13}
+Richard Pink, \emph{{Profinite iterated monodromy groups arising from quadratic
+  polynomials}}, \href{https://arxiv.org/abs/1307.5678}{arXiv:1307.5678}, 2013.
+
+\bibitem{Sadahiro}
+Atsuo Sadahiro, \emph{{Sharp local recovery of a tail coefficient from finitely
+  many critical-value gaps}}, Hexagon 2612.06391, 2026.
+
+\bibitem{Saleh26}
+Sina Saleh, \emph{{Bialgebraic geometry of {B}{\"o}ttcher coordinates}},
+  \href{https://arxiv.org/abs/2606.24553}{arXiv:2606.24553}, 2026.
+
+\bibitem{Topfer95acta}
+Thomas T{\"o}pfer, \emph{{Algebraic independence of the values of generalized
+  {Mahler} functions}}, Acta Arith. \textbf{70} (1995), 161--181.
+
+\bibitem{Topfer98}
+\bysame, \emph{{Zero order estimates for functions satisfying generalized
+  functional equations of {Mahler} type}}, Acta Arith. \textbf{85} (1998),
+  1--12.
+
+\bibitem{Xie22}
+Junyi Xie, \emph{{Algebraicity criteria, invariant subvarieties and
+  transcendence problems from arithmetic dynamics}}, Peking Math. J. \textbf{7}
+  (2024), 345--398.
+
+\bibitem{Zannier98}
+Umberto Zannier, \emph{{On a functional equation relating a {L}aurent series
+  $f(x)$ to $f(x^m)$}}, Aequationes Math. \textbf{55} (1998), 15--43.
+
+\bibitem{Zorin13}
+Evgeniy Zorin, \emph{{Algebraic independence and normality of the values of
+  {M}ahler's functions}},
+  \href{https://arxiv.org/abs/1309.0105}{arXiv:1309.0105}, 2013.
+
+\end{thebibliography}
+\end{document}

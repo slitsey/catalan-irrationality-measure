@@ -1,46 +1,10 @@
 \section{Full independence for triangular systems}\label{cmp:sec}
 
-The Main Theorem bounds the transcendence degree of the values from below. Its cost is governed by one exponent for the whole tower, and for full independence it requires $(n+1)\rho^2<1$ for triangular root towers. This section proves full independence for triangular polynomial systems over $z^d$ under a condition that distinguishes the blocks of the system (Theorem~\ref{cmp:thm:main}). A block whose own degree is $1$, placed after the nonlinear blocks, costs nothing. This is what gives the algebraic independence of all derivatives of $G$ (Theorem~\ref{intro:thm:jets}).
+The Main Theorem bounds the transcendence degree of the values from below. Its cost is governed by one exponent for the whole tower, and for full independence it requires $(n+1)\rho^2<1$ for triangular root towers. This section proves Theorem~\ref{cmp:thm:main}: full independence for triangular polynomial systems over $z^d$, at every place, under a condition that distinguishes the blocks of the system. A block whose own degree is $1$, placed after the nonlinear blocks, costs nothing. This is what gives the algebraic independence of all derivatives of $G$ (Theorem~\ref{intro:thm:jets}), proved at the end of the section.
 
-The proof is an interpolation determinant. An algebraic relation among the values at $\alpha$ is transported to the point $\alpha^{d^N}$. There its degree in the $i$-th block grows like $d^{N\rho_i}$, and these rates differ from block to block. We measure the transported relation in boxes whose widths follow these rates. The determinant pays the full height of the algebraic space that contains the true evaluation vector and earns one analytic saving. The zero estimate needed for such boxes is proved by the contact induction of Section~\ref{p3:sec:3}, carried out in an embedding adapted to the widths (Theorem~\ref{cmp:thm:zero}).
+The proof is an interpolation determinant. An algebraic relation among the values at $\alpha$ is transported to the point $\alpha^{d^N}$. There its degree in the $i$-th block grows like $d^{N\rho_i}$, and these rates differ from block to block. We measure the transported relation in boxes whose widths follow these rates. The determinant pays the full height of the algebraic space that contains the true evaluation vector and earns one analytic saving at the place $w$. The zero estimate needed for such boxes is proved by the contact induction of Section~\ref{p3:sec:3}, carried out in an embedding adapted to the widths (Theorem~\ref{cmp:thm:zero}). Only two steps depend on the place: the convergence of the series along the orbit (Lemma~\ref{cmp:lem:conv}) and the analytic saving (Lemma~\ref{cmp:lem:saving}). Everything else is formal, algebraic, or a sum over all places of a number field.
 
-\subsection{Statement}\label{cmp:sec:statement}
-
-Let $K_0\subset\C$ be a number field and $d\ge2$. Let $s\ge1$ and $r_1,\dots,r_s\ge1$, and put $n=r_1+\dots+r_s$. Write $Y=(Y^{(1)},\dots,Y^{(s)})$, where the block $Y^{(i)}$ is a tuple of $r_i$ variables. For a monomial $Y^\nu$ write $\nu=(\nu^{(1)},\dots,\nu^{(s)})$ accordingly, and let $|\nu^{(i)}|$ be its total degree in the block $Y^{(i)}$.
-
-\begin{definition}[triangular systems]\label{cmp:def:tri}
-A \emph{triangular system over $z^d$} consists of $P=(P^{(1)},\dots,P^{(s)})$ with $P^{(i)}\in K_0[z,Y^{(1)},\dots,Y^{(i)}]^{r_i}$, and of $f=(f^{(1)},\dots,f^{(s)})\in K_0[[z]]^n$ with
-\begin{equation}\label{cmp:eq:sys}
-f(z)=P\bigl(z,f(z^d)\bigr).
-\end{equation}
-The \emph{own degree} $e_i\ge1$ of the $i$-th block is the maximum of $1$ and of the total degrees in $Y^{(i)}$ of the coordinates of $P^{(i)}$. Put
-\[
-\rho_i:=\max_{k\ge i}\log_de_k,\qquad \rho:=\rho_1=\log_d\max_ke_k,\qquad \Sigma:=\sum_{i=1}^sr_i\rho_i .
-\]
-For $x\in\C$ let $P_x\colon\C^n\to\C^n$ be the polynomial map $Y\mapsto P(x,Y)$.
-\end{definition}
-
-Every polynomial transport over $z^d$ in the sense of Section~\ref{p12:sec:A}, with coefficients in $K_0[z]$, is a triangular system with one block. The root towers of Theorem~\ref{intro:thm:towers} are triangular systems with $n$ blocks of size one.
-
-\begin{theorem}\label{cmp:thm:main}
-Let $(P,f)$ be a triangular system over $z^d$ such that $z$ and the $n$ coordinates of $f$ are algebraically independent over $\C$. Assume
-\begin{equation}\label{cmp:eq:cond}
-\rho(\rho+\Sigma)<1.
-\end{equation}
-Then $f$ extends to a holomorphic map on the unit disc. Let $\alpha$ be algebraic with $0<|\alpha|<1$, and assume that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Then the $n$ coordinates of $f(\alpha)$ are algebraically independent over $\Q$.
-\end{theorem}
-
-By triangularity, $\det(\partial P/\partial Y)$ is the product of the determinants $\det(\partial P^{(i)}/\partial Y^{(i)})$. In characteristic $0$ the map $P_x$ is dominant if and only if this product does not vanish identically at $z=x$. For the systems of Section~\ref{p8:sec:8} it is a nonzero constant times a polynomial in $Y$, so $P_x$ is dominant for every $x$.
-
-\begin{remark}[the shape of the condition]\label{cmp:rem:shape}
-For one block, \eqref{cmp:eq:cond} reads $(n+1)\rho^2<1$. A block $k$ with $e_k=1$ contributes $r_k\rho_k$ to $\Sigma$, and $\rho_k=0$ when every later block also has own degree $1$. So for one block of size one with own degree $t$, followed by any number of blocks of own degree $1$, the condition is $2(\log_dt)^2<1$ whatever the number of blocks. The order of the blocks matters only through the maxima $\rho_i$. A block may come early only if the later blocks depend on it.
-\end{remark}
-
-\begin{remark}[root towers]\label{cmp:rem:towers}
-Under the hypotheses of Theorem~\ref{intro:thm:towers} the map $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Indeed its Jacobian determinant is $\prod_ie_i\,b_i(\alpha^{d^l};Y_{<i})\,Y_i^{e_i-1}$, and $b_i(\alpha^{d^l};\cdot)$ is a nonzero polynomial because its value at $f_{<i}(\alpha^{d^{l+1}})$ is nonzero. Since $\rho_i\le\log_dt$ for $t=e_1\cdots e_n$, condition~\eqref{cmp:eq:cond} is implied by $(n+1)(\log_dt)^2<1$. So Theorem~\ref{cmp:thm:main} contains the full independence statement of Theorem~\ref{intro:thm:towers}, in the wider range $\rho(\rho+\Sigma)<1$ and without the condition $f_i(\alpha^{d^{l+1}})\neq0$.
-\end{remark}
-
-The rest of the section proves Theorem~\ref{cmp:thm:main}. Throughout, $(P,f)$ is a triangular system over $z^d$ with $z,f_1,\dots,f_n$ algebraically independent over $\C$. This is condition (Ind) of Definition~\ref{p1:def:T0}. Constants $c_1,c_2,\dots$ depend only on $(P,f)$, and in Section~\ref{cmp:sec:proof} also on $\alpha$, on the relation $Q$ and on a fixed $\varepsilon>0$, never on $N$ or on the widths.
+Throughout, $(P,f)$ is a triangular system over $z^d$ (Definition~\ref{cmp:def:tri}) with $z,f_1,\dots,f_n$ algebraically independent over $\C$. This is condition (Ind) of Definition~\ref{p1:def:T0}, and it does not depend on the field. Constants $c_1,c_2,\dots$ depend only on $(P,f)$, and in Section~\ref{cmp:sec:proof} also on $\alpha$, on the relation $Q$ and on a fixed $\varepsilon>0$, never on $N$ or on the widths.
 
 \subsection{Degrees, heights and growth along the orbit}\label{cmp:sec:orbit}
 
@@ -49,7 +13,7 @@ Define polynomial maps $P^{[N]}$ by $P^{[0]}(z,Y)=Y$ and
 P^{[N+1]}(z,Y)=P\bigl(z,P^{[N]}(z^d,Y)\bigr).
 \]
 
-\begin{lemma}[iterates]\label{cmp:lem:iter}
+\begin{lemma}[iterates]\label{cmp:lem:iter}\leavevmode
 \begin{enumerate}
 \item[(a)] The $i$-th block of $P^{[N]}$ depends only on $z,Y^{(1)},\dots,Y^{(i)}$, and $f(z)=P^{[N]}\bigl(z,f(z^{d^N})\bigr)$ in $K_0[[z]]^n$.
 \item[(b)] For $x\in\C$, $P^{[N]}(x,\cdot)=P_x\circ P_{x^d}\circ\dots\circ P_{x^{d^{N-1}}}$.
@@ -63,7 +27,7 @@ P^{[N+1]}(z,Y)=P\bigl(z,P^{[N]}(z^d,Y)\bigr).
 
 For a place $v$ of $K_0$ and $r\in(0,1]$ let $|g|_{v,r}$ be $\max_{|z|=r}|g^\tau(z)|$ if $v$ is archimedean and comes from $\tau\colon K_0\to\C$, and the Gauss norm $\sup_m|[z^m]g|_vr^m$ if $v$ is finite.
 
-\begin{lemma}[holomorphy and growth]\label{cmp:lem:growth}
+\begin{lemma}[holomorphy and growth]\label{cmp:lem:growth}\leavevmode
 \begin{enumerate}
 \item[(a)] For every embedding $\tau$ the series $f^\tau$ converges near $0$ and extends to a holomorphic map on the unit disc that satisfies~\eqref{cmp:eq:sys}. There is a finite set $S_f$ of finite places such that $f\in\OO_v[[z]]^n$ for every finite $v\notin S_f$.
 \item[(b)] For every $\varepsilon>0$ there are $s_0\in(0,1)$ and $\Gamma\ge0$ with $\log^+|f_j|_{v,e^{-s}}\le\Gamma s^{-\rho-\varepsilon}$ for all coordinates $f_j$, all $0<s\le s_0$, and every place $v$ that is archimedean or lies in $S_f$.
@@ -80,6 +44,20 @@ For a place $v$ of $K_0$ and $r\in(0,1]$ let $|g|_{v,r}$ be $\max_{|z|=r}|g^\tau
 and $\theta/(1-\theta)=\rho_g$. For $s\le1$, $s^{-\rho_g}\le s^{-\rho-\varepsilon}$.
 \end{proof}
 
+At a finite place the series of a triangular system converge on the whole open unit disc, and the identities among them survive evaluation there.
+
+\begin{lemma}[convergence at $w$]\label{cmp:lem:conv}
+Let $w$ be a place. Every coordinate of $f$ converges on the open unit disc of $\C_w$, and for every $N\ge0$ and every $x\in\C_w$ with $|x|_w<1$,
+\begin{equation}\label{cmp:eq:conv}
+f(x)=P^{[N]}\bigl(x,f(x^{d^N})\bigr).
+\end{equation}
+Moreover, for every $k\ge0$ and every exponent $\nu$ the series $z^kf^\nu$ converges on the open unit disc to $x^kf(x)^\nu$.
+\end{lemma}
+
+\begin{proof}
+For $w=\infty$ this is Lemma~\ref{cmp:lem:growth}(a) with Lemma~\ref{cmp:lem:iter}(a). Let $w=q$, and let $v$ be the place of $K_0$ given by $K_0\subset\C_q$. If $v\notin S_f$, the coefficients of $f_j$ have absolute value at most $1$, by Lemma~\ref{cmp:lem:growth}(a). If $v\in S_f$, Proposition~\ref{p12:prop:A.3}(b) with $c=1$ gives $|[z^m]f_j|_v\le\exp(\Gamma_1(m+1)^{\theta})$, so $\sup_m|[z^m]f_j|_qr^m<\infty$ for every $r<1$. In both cases $|[z^m]f_j|_q|x|^m\to0$ for $|x|_q<1$, and an ultrametric series converges if and only if its terms tend to $0$. The series convergent on the open unit disc of $\C_q$ form a ring $\mathcal R$, and evaluation at $x$ is a ring homomorphism $\mathcal R\to\C_q$, because the Cauchy product of two series with terms tending to $0$ converges to the product of the sums. For $g\in\mathcal R$ the series $g(z^d)$ lies in $\mathcal R$, with value $g(x^d)$ at $x$. So every identity in $K_0[[z]]$ between polynomial expressions in $z$ and the series $f_j(z^{d^l})$ holds after evaluation at $x$. Apply this to $f(z)=P^{[N]}(z,f(z^{d^N}))$ of Lemma~\ref{cmp:lem:iter}(a), and to $z^kf^\nu$.
+\end{proof}
+
 For a number field $k$ and a place $v$ of $k$ let $n_v=[k_v:\Q_v]$, with $|\cdot|_v$ extending the usual absolute value of $\Q_v$. For $R\in k[Y]$ let $\nrm R_v$ be the sum of the absolute values of its coefficients if $v$ is archimedean and their maximum if $v$ is finite, and put
 \[
 h_1(R)=\frac1{[k:\Q]}\sum_vn_v\log\nrm R_v,\qquad h_1^+(\Psi)=\frac1{[k:\Q]}\sum_vn_v\log\max\bigl(1,\max_l\nrm{\Psi_l}_v\bigr)
@@ -90,29 +68,26 @@ h_1(R\circ\Psi)\le h_1(R)+\deg(R)\,h_1^+(\Psi).
 \end{equation}
 
 \begin{lemma}[transport of a relation]\label{cmp:lem:transport}
-Let $\alpha$ be algebraic with $0<|\alpha|<1$ such that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Let $Q\in\Qbar[Y]$ be nonzero with $Q(f(\alpha))=0$, and let $k_0$ be the field generated over $K_0$ by $\alpha$ and the coefficients of $Q$. For $N\ge0$ put $x_N=\alpha^{d^N}$ and $Q_N(Y)=Q\bigl(P^{[N]}(\alpha,Y)\bigr)\in k_0[Y]$. Then $Q_N\neq0$, $Q_N(f(x_N))=0$, and
+Let $w$ be a place and $\alpha\in\Qbar\subset\C_w$ with $0<|\alpha|_w<1$ such that $P_{\alpha^{d^l}}$ is dominant for every $l\ge0$. Let $Q\in\Qbar[Y]$ be nonzero with $Q(f(\alpha))=0$ in $\C_w$, and let $k_0\subset\Qbar\subset\C_w$ be the field generated over $K_0$ by $\alpha$ and the coefficients of $Q$. For $N\ge0$ put $x_N=\alpha^{d^N}$ and $Q_N(Y)=Q\bigl(P^{[N]}(\alpha,Y)\bigr)\in k_0[Y]$. Then $Q_N\neq0$, $Q_N(f(x_N))=0$ in $\C_w$, and
 \[
 \deg_{Y^{(i)}}Q_N\le c_2(N+1)^{s-1}d^{N\rho_i}\quad(1\le i\le s),\qquad h_1(Q_N)\le c_3(N+1)^{s-1}d^{N(1+\rho)}.
 \]
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{cmp:lem:iter}(a) and Lemma~\ref{cmp:lem:growth}(a), $f(z)=P^{[N]}(z,f(z^{d^N}))$ holds on the unit disc, so $Q_N(f(x_N))=Q(f(\alpha))=0$. By Lemma~\ref{cmp:lem:iter}(b), $P^{[N]}(\alpha,\cdot)$ is a composition of dominant maps. So it is dominant, and $Q_N\neq0$. The degree bound follows from Lemma~\ref{cmp:lem:iter}(c) with $c_2=c_1\deg Q$. For the height, $Q_{N+1}=Q_N\circ P_{x_N}$ by Lemma~\ref{cmp:lem:iter}(b). Write $\nrm P_v$ for the norm of the coefficient vector of $P$ in $(z,Y)$. Then $\nrm{(P_x)_l}_v\le\nrm P_v\max(1,|x|_v)^{\deg_zP}$, so $h_1^+(P_x)\le h_1^+(P)+\deg_z(P)\,h(x)$, and $h(x_l)=d^lh(\alpha)$. The total degree of $Q_l$ is at most $sc_1\deg(Q)(l+1)^{s-1}d^{l\rho}$. By~\eqref{cmp:eq:hcomp},
-\[
-\begin{aligned}
+By~\eqref{cmp:eq:conv}, $Q_N(f(x_N))=Q(f(\alpha))=0$ in $\C_w$. By Lemma~\ref{cmp:lem:iter}(b), $P^{[N]}(\alpha,\cdot)$ is a composition of dominant maps. So it is dominant, and $Q_N\neq0$. The degree bound follows from Lemma~\ref{cmp:lem:iter}(c) with $c_2=c_1\deg Q$. For the height, $Q_{N+1}=Q_N\circ P_{x_N}$ by Lemma~\ref{cmp:lem:iter}(b). Write $\nrm P_v$ for the norm of the coefficient vector of $P$ in $(z,Y)$. Then $\nrm{(P_x)_l}_v\le\nrm P_v\max(1,|x|_v)^{\deg_zP}$, so $h_1^+(P_x)\le h_1^+(P)+\deg_z(P)\,h(x)$, and $h(x_l)=d^lh(\alpha)$. The total degree of $Q_l$ is at most $sc_1\deg(Q)(l+1)^{s-1}d^{l\rho}$. By~\eqref{cmp:eq:hcomp},
+\begin{align*}
 h_1(Q_N)&\le h_1(Q)+\sum_{l<N}sc_1\deg(Q)(l+1)^{s-1}d^{l\rho}\bigl(h_1^+(P)+\deg_z(P)\,d^lh(\alpha)\bigr)\\
-&\le c_3(N+1)^{s-1}d^{N(1+\rho)}.
-\end{aligned}\qedhere
-\]
+&\le c_3(N+1)^{s-1}d^{N(1+\rho)}.\qedhere
+\end{align*}
 \end{proof}
-
 \subsection{A zero estimate in boxes}\label{cmp:sec:zero}
 
 A \emph{width vector} is $h=(h_0,h_1,\dots,h_s)\in\Z^{s+1}$ with $h_0\ge h_1\ge\dots\ge h_s\ge0$. Let $\mathfrak P(h)\subset\C[z,Y]$ be the span of the monomials $z^kY^\nu$ with $k\le h_0$ and $|\nu^{(i)}|\le h_i$ for all $i$, and $\mathfrak P_{K_0}(h)$ its part over $K_0$. Put $r_0=1$ and
 \[
 B(h)=\prod_{i=0}^s\max(1,h_i)^{r_i}.
 \]
-For real $u\ge0$ the vector $\lfloor uh\rfloor=(\lfloor uh_i\rfloor)_i$ is again a width vector. We have $\mathfrak P(h)\mathfrak P(h')\subset\mathfrak P(h+h')$. The point of the next theorem is that the constant does not depend on the ratios of the widths.
+For real $u\ge0$ the vector $\lfloor uh\rfloor=(\lfloor uh_i\rfloor)_i$ is again a width vector. We have $\mathfrak P(h)\mathfrak P(h')\subset\mathfrak P(h+h')$. The point of the next theorem is that the constant does not depend on the ratios of the widths. The zero estimate and the spanning statement of Section~\ref{cmp:sec:span} concern the formal germ $(z,f(z))$ over $K_0$. Their proofs work over $\C$ through an embedding $K_0\subset\C$, whose choice does not matter, and they are used at every place.
 
 \begin{theorem}[zero estimate in boxes]\label{cmp:thm:zero}
 There is $C_B\ge1$ such that $\ord_0H(z,f(z))\le C_B\,B(h)$ for every width vector $h$ and every nonzero $H\in\mathfrak P(h)$.
@@ -233,43 +208,66 @@ h(S)=\frac1{[k:\Q]}\sum_vn_v\log\nrm{w_1\wedge\dots\wedge w_e}_v,
 \]
 with the Euclidean norm at archimedean places and the maximum norm at finite places. By the product formula $h(S)$ does not depend on the basis, and it does not depend on $k$. By Hadamard's inequality and its ultrametric form, $h(S)\le[k:\Q]^{-1}\sum_vn_v\sum_i\log\nrm{w_i}_v$ with the same norms. The annihilator $S^\perp$ of $S$ in the dual space, with the dual basis, satisfies $h(S^\perp)=h(S)$. Indeed, after a permutation of the coordinates $S$ is the row space of a matrix $(I_e\mid A)$, and then $S^\perp$ is the row space of $(-A^{\mathsf T}\mid I_{D-e})$. Every maximal minor of either matrix is, up to sign, a minor of $A$, and the minor of the first matrix on a set of columns equals, up to sign, the minor of the second on the complementary set. So the Pl\"ucker vectors of $S$ and $S^\perp$ for these bases have the same norms at every place.
 
+The proof of Theorem~\ref{cmp:thm:main} earns one analytic saving at the place $w$, through the following lemma.
+
+\begin{lemma}[the saving at one place]\label{cmp:lem:saving}
+Let $F=\C_w$. On $F^D$ and on its exterior powers, in the standard bases, let $\nrm{\cdot}$ be the Euclidean norm if $w=\infty$ and the maximum norm if $w=q$. Let $T_0,\dots,T_{m-1},E_1,\dots,E_e\in F^D$ with $E_1,\dots,E_e$ linearly independent, let $E_*\ne0$ lie in the span of $E_1,\dots,E_e$, let $c_0,\dots,c_{m-1}\in F$, and put $R=E_*-\sum_{\mu<m}c_\mu T_\mu$. Then every minor $\Delta$ of order $m+e$ of the matrix with rows $T_0,\dots,T_{m-1},E_1,\dots,E_e$ satisfies
+\[
+|\Delta|\le\prod_{\mu<m}\nrm{T_\mu}\cdot\nrm{E_1\wedge\dots\wedge E_e}\cdot\nrm R/\nrm{E_*}.
+\]
+Without the row $R$ the same argument gives, at every place $v$ of a number field,
+\begin{equation}\label{cmp:eq:laplace}
+|\Delta|_v\le\prod_{\mu<m}\nrm{T_\mu}_v\cdot\nrm{E_1\wedge\dots\wedge E_e}_v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V$ be the span of the $E_j$. We first produce a basis $o_1,\dots,o_e$ of $V$ and an index $l_0$ such that (i) $\nrm{o_l}\le1$ for all $l$, (ii) $\nrm{o_1\wedge\dots\wedge o_e}=1$, and (iii) $E_*=\sum_lb_lo_l$ with $|b_{l_0}|=\nrm{E_*}$.
+
+At $w=\infty$ take $o_1=E_*/\nrm{E_*}$, completed to an orthonormal basis of $V$, and $l_0=1$, $b_1=\nrm{E_*}$. Property (ii) is the Cauchy--Binet formula for the Gram determinant.
+
+At $w=q$ let $A$ be the $e\times D$ matrix with rows $E_j$. Choose a set $I=\{i_1,\dots,i_e\}$ of columns for which $|\det A_I|$ is maximal among the maximal minors of $A$. It is nonzero. Put $O=A_I^{-1}A$, with rows $o_1,\dots,o_e$. By Cramer's rule the entry of $O$ in row $l$ and column $c$ is the quotient by $\det A_I$ of the determinant of $A_I$ with its $l$-th column replaced by the column $c$ of $A$. This is $0$, $1$, or $\pm$ a maximal minor of $A$ divided by $\det A_I$. So all entries of $O$ have absolute value at most $1$, which is (i), and $O_I$ is the identity. The maximal minors of $O$ are those of $A$ divided by $\det A_I$, so their maximum absolute value is $1$, which is (ii). Write $E_*=\sum_lb_lo_l$. Since $O_I$ is the identity, $b_l$ is the entry of $E_*$ in the column $i_l$, so $\max_l|b_l|\le\nrm{E_*}$. By (i) and the ultrametric inequality $\nrm{E_*}\le\max_l|b_l|$. Choose $l_0$ with $|b_{l_0}|=\nrm{E_*}$.
+
+Now write $E_j=\sum_la_{jl}o_l$. Then $E_1\wedge\dots\wedge E_e=\det(a_{jl})\,o_1\wedge\dots\wedge o_e$, so $|\det(a_{jl})|=\nrm{E_1\wedge\dots\wedge E_e}$ by (ii). Moreover $\Delta=\det(a_{jl})\Delta'$, where $\Delta'$ is the minor on the same columns of the rows $T_0,\dots,T_{m-1},o_1,\dots,o_e$. Replacing the row $o_{l_0}$ by $E_*$ multiplies $\Delta'$ by $b_{l_0}$, and subtracting $\sum_\mu c_\mu T_\mu$ from that row does not change the determinant. So $\Delta'=b_{l_0}^{-1}\Delta''$, where $\Delta''$ is the minor on the same columns of the rows $T_\mu$ $(\mu<m)$, $o_l$ $(l\ne l_0)$ and $R$. By Hadamard's inequality at $w=\infty$, and by the Leibniz expansion and the ultrametric inequality at $w=q$, and since restricting a row to a set of columns does not increase its norm, $|\Delta''|\le\prod_\mu\nrm{T_\mu}\cdot\prod_{l\ne l_0}\nrm{o_l}\cdot\nrm R\le\prod_\mu\nrm{T_\mu}\cdot\nrm R$. Combine with $|b_{l_0}|=\nrm{E_*}$. Bounding $\Delta'$ directly with all rows $o_l$ gives \eqref{cmp:eq:laplace}.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\textup{\ref{cmp:thm:main}}]
-Holomorphy is Lemma~\ref{cmp:lem:growth}(a). Suppose that $Q\in\Qbar[Y]$ is nonzero and $Q(f(\alpha))=0$. Let $k_0\subset\C$ and $Q_N$ be as in Lemma~\ref{cmp:lem:transport}, let $v_0$ be the place of $k_0$ given by the inclusion, and write $\delta_0'=[k_0:\Q]$. Fix $\varepsilon>0$ such that
+Convergence and the functional equation are Lemma~\ref{cmp:lem:conv}. Suppose that $Q\in\Qbar[Y]$ is nonzero and $Q(f(\alpha))=0$ in $\C_w$. Let $k_0\subset\Qbar\subset\C_w$ and $Q_N$ be as in Lemma~\ref{cmp:lem:transport}, let $v_0$ be the place of $k_0$ given by the inclusion $k_0\subset\C_w$, so that $|\cdot|_{v_0}=|\cdot|_w$ on $k_0$, and write $\delta_0'=[k_0:\Q]$. Fix $\varepsilon>0$ such that
 \[
 g(g+S)<1,\qquad\text{where }g_i=\rho_i+\varepsilon,\quad g=g_1,\quad S=\sum_ir_ig_i .
 \]
 This is possible by~\eqref{cmp:eq:cond}. Let $s_0$, $\Gamma$ and $S_f$ be as in Lemma~\ref{cmp:lem:growth}(b) for this $\varepsilon$, so that the growth exponent there is $g$.
 
-\emph{Parameters.} Let $N$ be large, $L=d^N$, $x=\alpha^L$, $b_i=\lceil L^{g_i}\rceil$ for $1\le i\le s$, and $M=4b_1$. Since the $g_i$ do not increase, $(2b_1,b_1,\dots,b_s)$ is a width vector. Let $\mathfrak B$ be the set of exponents $\nu$ with $|\nu^{(i)}|\le b_i$ for all $i$, so that $N_Y:=|\mathfrak B|=\prod_i\binom{b_i+r_i}{r_i}$. The columns below are indexed by the monomials $z^kY^\nu$ with $0\le k\le M$ and $\nu\in\mathfrak B$, which span $\mathfrak P_M:=\mathfrak P(M,b_1,\dots,b_s)$. Put $c_7=c_6/2^{n+1}$ and $m=\lfloor c_7MN_Y\rfloor$. Then $m\le c_6B(2b_1,b_1,\dots,b_s)$, so Proposition~\ref{cmp:prop:span} applies to $(2b_1,b_1,\dots,b_s)$ and $m$.
+\emph{Parameters.} Let $N$ be large, $L=d^N$, $x=\alpha^L$, $b_i=\lceil L^{g_i}\rceil$ for $1\le i\le s$, and $M=4b_1$. Since the $g_i$ do not increase, $(2b_1,b_1,\dots,b_s)$ is a width vector. Let $\mathfrak B$ be the set of exponents $\nu$ with $|\nu^{(i)}|\le b_i$ for all $i$, so that $N_Y:=|\mathfrak B|=\prod_i\binom{b_i+r_i}{r_i}$. The columns below are indexed by the monomials $z^kY^\nu$ with $0\le k\le M$ and $\nu\in\mathfrak B$, which span $\mathfrak P_M:=\mathfrak P(M,b_1,\dots,b_s)$. Put $D:=(M+1)N_Y$, $c_7=c_6/2^{n+1}$ and $m=\lfloor c_7MN_Y\rfloor$. Then $m\le c_6B(2b_1,b_1,\dots,b_s)$, so Proposition~\ref{cmp:prop:span} applies to $(2b_1,b_1,\dots,b_s)$ and $m$.
 
 \emph{The relation.} Let $u_i=\deg_{Y^{(i)}}Q_N$. By Lemma~\ref{cmp:lem:transport}, $u_i/b_i\le c_2(N+1)^{s-1}L^{-\varepsilon}\to0$. Let $\Pi$ be the space of polynomials over $k_0$ with exponents in $\mathfrak B$, and $\Pi'\subset\Pi$ the space of the products $Q_N\,Y^\beta$ with $|\beta^{(i)}|\le b_i-u_i$. Multiplication by $Q_N$ is injective, so $\dim\Pi'=N_Y':=\prod_i\binom{b_i-u_i+r_i}{r_i}$. Let $J\subset\Pi^*$ be the annihilator of $\Pi'$ and $e=\dim J=N_Y-N_Y'$. Since $\binom{b-u+r}{r}\ge(1-u/b)^r\binom{b+r}{r}$, we have $e/N_Y\le1-\prod_i(1-u_i/b_i)^{r_i}\to0$. And $e\ge1$, since $Q_N$ is not constant.
 
-\emph{The rows.} We identify linear forms on $\mathfrak P_M\otimes\C$ with row vectors through the monomial basis. Put
+\emph{The rows.} We identify linear forms on $\mathfrak P_M\otimes\C_w$ with row vectors through the monomial basis. Put
 \[
 T_\mu(H)=[z^\mu]H(z,f(z))\ \ (\mu\ge0),\qquad E_\lambda(H)=\lambda(H(x,Y))\ \ (\lambda\in J),
 \]
-and $E_*(H)=H(x,f(x))$. The entries of $T_\mu$ lie in $K_0$, and $E_\lambda(z^kY^\nu)=x^k\lambda(Y^\nu)$ lies in $k_0$. Since each $z^kf^\nu$ is holomorphic on the disc, $E_*=\sum_{\mu\ge0}x^\mu T_\mu$ entrywise. The linear form $H_1\mapsto H_1(f(x))$ on $\Pi\otimes\C$ vanishes on $\Pi'$, because $Q_N(f(x))=0$. So it lies in $J\otimes\C$, and $E_*$ is a complex linear combination of the $E_\lambda$.
+and $E_*(H)=H(x,f(x))$. The entries of $T_\mu$ lie in $K_0$, and $E_\lambda(z^kY^\nu)=x^k\lambda(Y^\nu)$ lies in $k_0$. By Lemma~\ref{cmp:lem:conv} each series $z^kf^\nu$ converges at $x$ to $x^kf(x)^\nu$, so $E_*=\sum_{\mu\ge0}x^\mu T_\mu$ entrywise in $\C_w$. The linear form $H_1\mapsto H_1(f(x))$ on $\Pi\otimes\C_w$ vanishes on $\Pi'$, because $Q_N(f(x))=0$ in $\C_w$. So it lies in $J\otimes\C_w$, and $E_*$ is a $\C_w$-linear combination of the $E_\lambda$.
 
-The rows $T_0,\dots,T_{m-1}$ and $E_{\lambda_1},\dots,E_{\lambda_e}$, for a basis $\lambda_1,\dots,\lambda_e$ of $J$, are linearly independent. Indeed, let $\sum_{\mu<m}c_\mu T_\mu+E_\lambda=0$ with $c_\mu\in\C$ and $\lambda\in J\otimes\C$. For $H\in\mathfrak P(2b_1,b_1,\dots,b_s)$ the product $(z-x)H$ lies in $\mathfrak P_M$, and $E_\lambda((z-x)H)=0$. By Proposition~\ref{cmp:prop:span} the series $H(z,f(z))$ fill $\C[[z]]/(z^m)$, and multiplication by $z-x$ is bijective there since $x\neq0$. So all $c_\mu$ vanish. Then $\lambda(Y^\nu)=E_\lambda(Y^\nu)=0$ for all $\nu\in\mathfrak B$, so $\lambda=0$. Choose $m+e$ columns on which these rows have a nonzero minor $\Delta\in k_0$.
+The rows $T_0,\dots,T_{m-1}$ and $E_{\lambda_1},\dots,E_{\lambda_e}$, for a basis $\lambda_1,\dots,\lambda_e$ of $J$, are linearly independent. Indeed, let $\sum_{\mu<m}c_\mu T_\mu+E_\lambda=0$ with $c_\mu\in\C_w$ and $\lambda\in J\otimes\C_w$. For $H\in\mathfrak P(2b_1,b_1,\dots,b_s)$ the product $(z-x)H$ lies in $\mathfrak P_M$, and $E_\lambda((z-x)H)=0$. By Proposition~\ref{cmp:prop:span} the series $H(z,f(z))$ fill $\C_w[[z]]/(z^m)$, and multiplication by $z-x$ is bijective there since $x\neq0$. So all $c_\mu$ vanish. Then $\lambda(Y^\nu)=E_\lambda(Y^\nu)=0$ for all $\nu\in\mathfrak B$, so $\lambda=0$. Choose $m+e$ columns on which these rows have a nonzero minor $\Delta\in k_0$.
 
-\emph{Local bounds.} Put $s_*=(b_1/m)^{1/(1+g)}$ and $H_0=m^{g/(1+g)}b_1^{1/(1+g)}$, so that $ms_*=b_1s_*^{-g}=H_0$. For large $N$ we have $s_*\le s_0$ and $|x|e^{s_*}\le1/2$. Let $v$ be a place of $k_0$. If $v$ is archimedean or lies above $S_f$, then for $\mu<m$, $k\le M$ and $\nu\in\mathfrak B$, by Cauchy's inequality or the definition of the Gauss norm on the radius $e^{-s_*}$, and since $|\nu|\le nb_1$,
+\emph{Local bounds on the Taylor rows.} Put $s_*=(b_1/m)^{1/(1+g)}$ and $H_0=m^{g/(1+g)}b_1^{1/(1+g)}$, so that $ms_*=b_1s_*^{-g}=H_0$. For large $N$ we have $s_*\le s_0$ and $|x|_we^{s_*}\le1/2$, because $s_*\to0$ and $|x|_w=|\alpha|_w^L\to0$. Let $v$ be a place of $k_0$ that is archimedean or lies above $S_f$. For $\mu\ge0$, $k\le M$ and $\nu\in\mathfrak B$, Cauchy's inequality or the definition of the Gauss norm on the radius $e^{-s_*}$, together with $|\nu|\le\sum_ib_i\le sb_1\le nb_1$, gives
 \begin{equation}\label{cmp:eq:taylor}
-\log|[z^\mu](z^kf^\nu)|_v\le ms_*+nb_1\Gamma s_*^{-g}\le(1+n\Gamma)H_0 .
+\log|[z^\mu](z^kf^\nu)|_v\le\mu s_*+nb_1\Gamma s_*^{-g}=\mu s_*+n\Gamma H_0 .
 \end{equation}
-At the other finite places these coefficients are integral. In the same way, at $v_0$ every entry of $\sum_{\mu\ge m}x^\mu T_\mu$ has absolute value at most $2(|x|e^{s_*})^m\exp(n\Gamma H_0)$.
+For $\mu<m$ the right side is at most $(1+n\Gamma)H_0$. At the other finite places these coefficients are integral, by Lemma~\ref{cmp:lem:growth}(a).
 
-At every place, the Laplace expansion of $\Delta$ along its last $e$ rows, with the Cauchy--Schwarz inequality at archimedean places, gives
+\emph{The saving at $v_0$.} Put $R:=\sum_{\mu\ge m}x^\mu T_\mu=E_*-\sum_{\mu<m}x^\mu T_\mu\in\C_w^D$. If $v_0$ is archimedean, each entry of $R$ is at most $\sum_{\mu\ge m}(|x|e^{s_*})^\mu e^{n\Gamma H_0}\le2(|x|e^{s_*})^me^{n\Gamma H_0}$, by~\eqref{cmp:eq:taylor}. If $v_0$ is finite and lies above $S_f$, each entry is at most $\sup_{\mu\ge m}(|x|e^{s_*})^\mu e^{n\Gamma H_0}=(|x|e^{s_*})^me^{n\Gamma H_0}$, by~\eqref{cmp:eq:taylor} and the ultrametric inequality. If $v_0$ is finite and does not lie above $S_f$, each entry is at most $|x|^m$. In all three cases, since $ms_*=H_0$ and $|x|_w=|\alpha|_w^L$,
 \[
-|\Delta|_v\le\prod_{\mu<m}\nrm{T_\mu}_v\cdot\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_v,
+\log\nrm R_{v_0}\le-mL\log(1/|\alpha|_w)+(1+n\Gamma)H_0+\log(2D),
 \]
-with the Euclidean norm at archimedean places and the maximum norm at finite places. At $v_0$ we do better. Let $o_1=E_*/\nrm{E_*}$ and extend it to an orthonormal basis $o_1,\dots,o_e$ of the complex span of the $E_{\lambda_j}$. Write $E_{\lambda_j}=\sum_la_{jl}o_l$. Then $|\det(a_{jl})|=\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_{v_0}$, and $\Delta=\det(a_{jl})\Delta'$, where $\Delta'$ is the minor on the same columns of the rows $T_0,\dots,T_{m-1},o_1,\dots,o_e$. Replace $o_1$ by $o_1-\nrm{E_*}^{-1}\sum_{\mu<m}x^\mu T_\mu=\nrm{E_*}^{-1}\sum_{\mu\ge m}x^\mu T_\mu$, which does not change $\Delta'$. The entry of $E_*$ at the monomial $1$ is $1$, so $\nrm{E_*}\ge1$. By Hadamard's inequality,
-\[
-\log|\Delta|_{v_0}\le\sum_{\mu<m}\log\nrm{T_\mu}_{v_0}+\log\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_{v_0}-mL\log\frac1{|\alpha|}+(1+n\Gamma)H_0+\log\bigl(2(M+1)N_Y\bigr).
-\]
+where $\log(2D)$ accounts for the Euclidean norm in the archimedean case. The entry of $E_*$ at the monomial $1$ is $1$, so $\nrm{E_*}_{v_0}\ge1$. Lemma~\ref{cmp:lem:saving} with the rows $T_\mu$, $E_j=E_{\lambda_j}$ and $c_\mu=x^\mu$ gives
+\begin{equation}\label{cmp:eq:v0}
+\log|\Delta|_{v_0}\le\sum_{\mu<m}\log\nrm{T_\mu}_{v_0}+\log\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_{v_0}-mL\log\frac1{|\alpha|_w}+(1+n\Gamma)H_0+\log(2D).
+\end{equation}
 
-\emph{The product formula.} The Euclidean norm of a row is at most $((M+1)N_Y)^{1/2}$ times its largest entry. Sum the bounds over all places with the weights $n_v/\delta_0'$. The places that are archimedean or lie above $S_f$ have total weight at most $c_9:=1+|S_f|$, and $n_{v_0}\ge1$. Let $\mathcal B\subset k_0^{(M+1)N_Y}$ be the span of the $E_\lambda$, $\lambda\in J$. The product formula $\sum_vn_v\log|\Delta|_v=0$ and~\eqref{cmp:eq:taylor} give
+\emph{The product formula.} At every place $v\ne v_0$ of $k_0$ use~\eqref{cmp:eq:laplace}. The Euclidean norm of a row is at most $D^{1/2}$ times its largest entry. By~\eqref{cmp:eq:taylor} for $\mu<m$ and integrality elsewhere, $\log\nrm{T_\mu}_v\le(1+n\Gamma)H_0+\frac12\log D$ when $v$ is archimedean or lies above $S_f$, and $\log\nrm{T_\mu}_v\le0$ at all other places. The places of $k_0$ that are archimedean or lie above $S_f$ have total weight $\sum n_v/\delta_0'\le c_9:=1+|S_f|$. Let $\mathcal B\subset k_0^D$ be the span of the $E_\lambda$, $\lambda\in J$, so that $\sum_v(n_v/\delta_0')\log\nrm{E_{\lambda_1}\wedge\dots\wedge E_{\lambda_e}}_v=h(\mathcal B)$. Summing~\eqref{cmp:eq:laplace} over $v\ne v_0$ and~\eqref{cmp:eq:v0} at $v_0$ with the weights $n_v/\delta_0'$, the product formula $\sum_vn_v\log|\Delta|_v=0$ and $1\le n_{v_0}\le\delta_0'$ give
 \begin{equation}\label{cmp:eq:final}
-\frac{mL}{\delta_0'}\log\frac1{|\alpha|}\le c_9(m+1)\bigl((1+n\Gamma)H_0+\log(2(M+1)N_Y)\bigr)+h(\mathcal B).
+\frac{mL}{\delta_0'}\log\frac1{|\alpha|_w}\le c_9(m+1)\bigl((1+n\Gamma)H_0+\log(2(M+1)N_Y)\bigr)+h(\mathcal B).
 \end{equation}
 The maximal minors of the matrix of the $E_{\lambda_j}$ on columns $(k_1,\nu_1),\dots,(k_e,\nu_e)$ vanish unless the $\nu_l$ are distinct, and then equal $x^{k_1+\dots+k_e}$ times the minor of $(\lambda_j(Y^{\nu_l}))$. Summing over the choices of the $k_l$ gives $h(\mathcal B)\le h(J)+e\bigl(Mh(x)+\tfrac12\log(M+1)\bigr)$, with $h(x)=Lh(\alpha)$. By duality and Hadamard's inequality for the basis $Q_NY^\beta$ of $\Pi'$, whose Euclidean norms are at most $\nrm{Q_N}_v$, and by Lemma~\ref{cmp:lem:transport},
 \[
@@ -280,7 +278,21 @@ h(J)=h(\Pi')\le N_Y'\,h_1(Q_N)\le c_3N_Y(N+1)^{s-1}L^{1+\rho}.
 \[
 \frac{h(J)}{mL}\le\frac{2c_3(N+1)^{s-1}L^\rho}{c_7M}\le\frac{c_3(N+1)^{s-1}}{2c_7}L^{-\varepsilon}\to0,\qquad\frac{eMLh(\alpha)}{mL}\le\frac{2h(\alpha)}{c_7}\cdot\frac e{N_Y}\to0,
 \]
-and $e\log(M+1)/(mL)\to0$. So the right side of~\eqref{cmp:eq:final} divided by $mL$ tends to $0$, while the left side is the positive constant $\log(1/|\alpha|)/\delta_0'$. This contradiction proves the theorem.
+and $e\log(M+1)/(mL)\to0$. So the right side of~\eqref{cmp:eq:final} divided by $mL$ tends to $0$, while the left side is the positive constant $\log(1/|\alpha|_w)/\delta_0'$. This contradiction proves the theorem.
 \end{proof}
 
+The absolute values of $\alpha$ at the places other than $w$ enter only through $h(x)=Lh(\alpha)$ in $h(\mathcal B)$, where they are multiplied by $e/N_Y\to0$. So it is irrelevant whether $\alpha$ lies in the unit disc at any other place. For instance $\alpha=q$ is allowed at $w=q$.
+
 The proof uses the growth exponent $g$ for every coordinate, also in the blocks of own degree $1$. The gain comes from the widths alone. The block $i$ needs only width $L^{\rho_i+\varepsilon}$, because the transported relation has degree $O(L^{\rho_i})$ there by Lemma~\ref{cmp:lem:transport}, and the number $m$ of Taylor rows is a fixed fraction of the number of columns. With equal widths in all blocks the same argument gives $(n+1)\rho^2<1$.
+
+\subsection{All derivatives of \texorpdfstring{$G$}{G}}\label{cmp:sec:jets}
+
+We now prove Theorem~\ref{intro:thm:jets}.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{intro:thm:jets}}]
+Let $k\ge1$, $\dlog=z\,d/dz$ and $f=(G,\dlog G,\dots,\dlog^{k-1}G)\in\Z[[z]]^k$. By~\eqref{p8:eq:Gjets} and Section~\ref{p8:sec:8.1}(ii$'$), $f$ is a triangular system over $z^d$ with $K_0=\Q$, $k$ blocks of size one and own degrees $t,1,\dots,1$. So $\rho_1=\rho=\log_dt$, $\rho_i=0$ for $i\ge2$, $\Sigma=\rho$, and~\eqref{cmp:eq:cond} reads $2\rho^2<1$, that is $d>t^{\sqrt2}$, for every $k$. The Jacobian determinant of $P_x$ is $tY_0^{t-1}\prod_{1\le i<k}d^itY_0^{t-1}$, a nonzero integer times a power of $Y_0$, because in~\eqref{p8:eq:Gjets} the terms that contain $(\dlog^iG)(z^d)$ are the $t$ terms with one $i_l=i$, each with multinomial coefficient $1$. So $P_x$ is dominant for every $x\in\Qbar$. Condition (Ind) holds because $z,G,\dlog G,\dlog^2G,\dots$ are algebraically independent over $\C$ \cite[Theorem~1.3(i) and Section~7.7]{M1}. Theorem~\ref{cmp:thm:main} at $w$ shows that the numbers $\dlog^iG(\alpha)$, $i<k$, are algebraically independent over $\Q$ in $\C_w$.
+
+For a series $g=\sum a_mz^m$ convergent on the open unit disc of $\C_w$, the formal derivative converges there. At $w=q$ this holds because $|ma_m|_q\le|a_m|_q$, and at $w=\infty$ it is classical. The identity $\dlog^i=\sum_{j\le i}S(i,j)\,z^j(d/dz)^j$, with Stirling numbers $S(i,j)$ and $S(i,i)=1$, holds coefficientwise, since $m^i=\sum_jS(i,j)\,m(m-1)\cdots(m-j+1)$. Evaluating at $\alpha$ gives $\dlog^iG(\alpha)=\sum_{j\le i}S(i,j)\alpha^jG^{(j)}(\alpha)$ in $\C_w$. Since $\alpha\neq0$, the matrix $(S(i,j)\alpha^j)_{i,j<k}$ is triangular with nonzero diagonal. So the numbers $\dlog^iG(\alpha)$ with $i<k$ and the numbers $G^{(j)}(\alpha)$ with $j<k$ generate the same field over $\Q(\alpha)$. As $\alpha$ is algebraic, the $G^{(j)}(\alpha)$, $j<k$, are algebraically independent over $\Q$. A relation among finitely many derivatives involves only orders $j<k$ for some $k$.
+\end{proof}
+
+For example, for $G(z)=z+G(z^8)^4$ the numbers $G(1/2),G'(1/2),G''(1/2),\dots$ are algebraically independent in $\C$, since $8>4^{\sqrt2}=7.10\ldots$, and $G(2),G'(2),G''(2),\dots$ are algebraically independent in $\C_2$. The number of derivatives does not enter the condition on $d$ and $t$.

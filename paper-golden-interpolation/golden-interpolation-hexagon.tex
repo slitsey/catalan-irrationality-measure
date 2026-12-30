@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlength{\textwidth}{15.4cm}
+\setlength{\textheight}{23.4cm}
+\calclayout
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A golden-ratio threshold for arithmetic interpolation}}
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{corBprime}{Corollary B$'$}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\ord}{ord}
+
+\begin{document}
+
+% title, author, abstract and \maketitle are in introduction.tex
+\title[A golden-ratio threshold for arithmetic interpolation]{A golden-ratio threshold for arithmetic interpolation}
+\author{Sean Litsey}
+\email{sean.litsey.math@gmail.com}
+\date{December 29, 2026}
+
+\begin{abstract}
+Let $d,t\ge2$ be integers and $\rho=\log_dt$. An algebraic value of a solution of $F(z)=P(z,F(z^d))$, with $P\in\mathbb Z[z,Y]$ monic of degree $t$, forces the interpolating polynomials of $F$ on the circles $z^{d^m}=\alpha^{d^k}$ into one tower of number fields with controlled degrees, heights and denominators. We ask what such arithmetic interpolation data force on an integer power series when no functional equation is assumed. The answer changes at the golden ratio $\varphi$. If $\rho\ge\varphi$, one tower carries a continuum of algebraically independent series. If $\rho<\varphi$, the series carried by any tower and their coefficient subsequences have transcendence degree at most $\lfloor\rho/(1-\rho\gamma)\rfloor$ over $\mathbb C(z)$, with $\gamma=\rho/(1+\rho)$. They are countable, and rational when $2\rho^2<1$. Near the top of this range the data force a rational Mahler-type equation. As a corollary, for monic laws over $\mathbb Z$ and $d>t^{\sqrt2}$, the value $F(\alpha)$ is transcendental at every algebraic $\alpha$ in the punctured unit disc unless $F$ is rational.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The results}
+
+Let $d,t\ge2$ be integers. Throughout the paper we put
+\[
+\rho=\log_dt=\frac{\log t}{\log d},\qquad \gamma=\frac{\rho}{1+\rho},\qquad \lambda=1-\rho\gamma=\frac{1+\rho-\rho^2}{1+\rho},\qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+Let $F=\sum_{j\ge0}c_jz^j\in\Z[[z]]$, and let $\alpha$ be an algebraic number with $0<|\alpha|<1$. Put $x_k=\alpha^{d^k}$ for $k\ge0$. For $m\ge0$ and $0\le i<d^m$ let
+\[
+G_{m,i}(z)=\sum_{n\ge0}c_{i+d^mn}z^n,
+\qquad\text{so that}\qquad
+F(z)=\sum_{0\le i<d^m}z^iG_{m,i}(z^{d^m}).
+\]
+These are the generating series of the $d$-kernel of the sequence $(c_j)$ in the sense of Allouche and Shallit \cite{AlloucheShallit}. We call them the \emph{kernel series} of $F$. A \emph{tower} is a sequence of number fields $K_0\subseteq K_1\subseteq\cdots\subset\C$ with $\alpha\in K_0$ and $[K_{k+1}:K_k]\le t$ for all $k$. We write $h$ for the absolute logarithmic Weil height. For a vector $\beta=(\beta_1,\dots,\beta_n)$ of algebraic numbers, $h(\beta)$ is the height of the point $(1:\beta_1:\dots:\beta_n)$, and for a polynomial $R$ with algebraic coefficients, $h(R)$ is the height of its coefficient vector.
+
+\begin{definition}\label{def:data}
+The series $F$ has \emph{interpolation data at $\alpha$ in the tower $(K_k)$} if there are $C,B>0$ and a finite set $S$ of rational primes such that for all $j,k,m\ge0$:
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item\label{I1} $\log(1+|c_j|)\le C(1+j^\gamma)$;
+\item\label{I2} the polynomial $R_{k,m}(z)=\sum_{0\le i<d^m}G_{m,i}(x_k)z^i$ lies in $K_k[z]$, and its coefficients are integral at every prime of $K_k$ not above $S$;
+\item\label{I3} $h(R_{k,m})\le Bd^kt^m$.
+\end{enumerate}
+\end{definition}
+
+Condition \ref{I1} makes $F$ and all its kernel series converge on the open unit disc. By Lemma~\ref{lem:interp}, $R_{k,m}$ is the polynomial of degree less than $d^m$ that interpolates $F$ at all the roots of $z^{d^m}=x_k$. So the data concern whole circles of roots at once. For $m=0$ the polynomial $R_{k,0}$ is the number $F(x_k)$. Several of our results need only these numbers.
+
+\begin{definition}\label{def:depthzero}
+Let $(K_k)_{k\ge0}$ be number fields in $\C$. The series $F$ has \emph{data at depth zero at $\alpha$ in $(K_k)$ with constants $C,B$} if \ref{I1} holds and $F(x_k)\in K_k$ and $h(F(x_k))\le Bd^k$ for all $k\ge0$.
+\end{definition}
+
+Interpolation data in a tower give data at depth zero in the same tower. The motivating example is a solution of a monic polynomial law.
+
+\begin{proposition}\label{prop:laws}
+Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$, and let $F\in z\Z[[z]]$ be the solution of $F(z)=P(z,F(z^d))$. Then $F$ converges on the open unit disc and satisfies \ref{I1}. If $\alpha$ is algebraic with $0<|\alpha|<1$ and $F(\alpha)$ is algebraic, then the fields $K_k=\Q(\alpha,F(x_k))$ form a tower and $F$ has interpolation data at $\alpha$ in $(K_k)$.
+\end{proposition}
+
+So an algebraic value of such an $F$ produces interpolation data, and the question is what these data force. The exponents $\gamma$ and $d^kt^m$ in Definition~\ref{def:data} are those of Proposition~\ref{prop:laws}. Our first result says that above the golden ratio they force nothing.
+
+\begin{mainthm}\label{thm:A}
+Let $\rho\ge\varphi$, let $\alpha=1/2$, and let $K_k=\Q(3^{1/t^k})$, with the positive real root. There are $C,B>0$ depending only on $d$ and $t$, and a family $\cF\subset z+z^2\Z[[z]]$ of the cardinality of the continuum, such that every $F\in\cF$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $c_j>0$ for $j\ge2$, and $\log(1+|c_j|)\le C(1+j^{1/\rho})$ for all $j$.
+\item $R_{k,m}\in\cO_{K_k}[1/2][z]$ and $h(R_{k,m})\le Bd^kt^m$ for all $k,m\ge0$.
+\item The value $F(1/2)$ is a dyadic rational, the same for all $F\in\cF$.
+\item $F(2^{-d^k})$ generates $K_k$ for every $k\ge0$.
+\item $F$ is transcendental over $\C(z)$.
+\end{enumerate}
+Moreover $\cF$ contains a subfamily of the cardinality of the continuum that is algebraically independent over $\C(z)$.
+\end{mainthm}
+
+Since $1/\rho\le\gamma$ when $\rho\ge\varphi$, every member of $\cF$ has interpolation data at $1/2$ in the tower $(K_k)$, with $S=\{2\}$ and constants depending only on $d$ and $t$. The smallest pair is $(d,t)=(2,4)$. Theorem~\ref{thm:A} makes no assertion about series that satisfy a prescribed functional equation.
+
+Below the golden ratio the picture changes. Put
+\[
+r_*=\Bigl\lfloor\frac{\rho}{\lambda}\Bigr\rfloor=\Bigl\lfloor\frac{\rho}{1-\rho\gamma}\Bigr\rfloor .
+\]
+The number $\lambda$ is positive exactly when $\rho^2<\rho+1$, that is, when $\rho<\varphi$.
+
+\begin{mainthm}\label{thm:B}
+Let $\rho<\varphi$. Fix $\alpha$ and a tower $(K_k)$, and let $\cF$ be the set of all $F\in\Z[[z]]$ that have interpolation data at $\alpha$ in $(K_k)$, with constants and prime sets depending on $F$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The field generated over $\C(z)$ by all the series $G_{m,i}(z^{d^j})$, where $G_{m,i}$ runs over the kernel series of the members of $\cF$ and $j\ge0$, has transcendence degree at most $r_*$. The field generated over $\C(z)$ by the series $F(z^{d^j})$, $j\ge0$, where $F$ runs over all series with data at depth zero at $\alpha$ in $(K_k)$, has transcendence degree at most $r_*$.
+\item For every $F$ with data at depth zero at $\alpha$ in $(K_k)$ there is a nonzero $P\in\Q[z,Y_0,\dots,Y_{r_*}]$ with
+\[
+P\bigl(z,F(z),F(z^d),\dots,F(z^{d^{r_*}})\bigr)=0.
+\]
+\item Let $g_1,\dots,g_r$ be kernel series of members of $\cF$, or series $g(z^{d^j})$ with $g$ such a kernel series, and assume that they are algebraically independent over $\C(z)$. Then there is $\kappa>0$, depending on the list, with
+\[
+[\Q(\alpha,g_1(x_k),\dots,g_r(x_k)):\Q]\ge\kappa\,d^{kr\lambda}
+\]
+for all sufficiently large $k$.
+\item If $2\rho^2<1$, that is, if $d>t^{\sqrt2}$, then $r_*=0$, and every $F$ with data at depth zero at $\alpha$ in $(K_k)$ is a rational function.
+\end{enumerate}
+\end{mainthm}
+
+Part (iv) uses one classical step beyond (ii). A series in $\Z[[z]]$ that converges on the unit disc and is algebraic over $\C(z)$ is rational, by the theorem of P\'olya and Carlson \cite{Carlson1921}. With Proposition~\ref{prop:laws} it gives the following corollary.
+
+\begin{corBprime}
+Let $d,t\ge2$ be integers with $d>t^{\sqrt2}$. Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$, and let $F\in z\Z[[z]]$ be the solution of $F(z)=P(z,F(z^d))$. Then either $F$ is rational, or $F(\alpha)$ is transcendental for every algebraic $\alpha$ with $0<|\alpha|<1$.
+\end{corBprime}
+
+For monic laws over $\Z$ with $F(0)=0$, Corollary~B$'$ gives, at the archimedean place, the conclusion of the scalar transcendence theorem \cite[Theorem~1.2]{MT} at every algebraic $\alpha$ in the punctured unit disc, without its two non-vanishing conditions on the orbit of $\alpha$. That theorem holds at every place of $\Q$ and covers non-monic laws with coefficients in a number field, which Corollary~B$'$ does not.
+
+The next theorem shows that the arithmetic data leave only countably many series below the threshold, and finitely many once the constants are fixed.
+
+\begin{mainthm}\label{thm:C}
+Fix $\alpha$ and $C,B,D_0>0$. Consider the series $F\in\Z[[z]]$ with data at depth zero at $\alpha$ with constants $C,B$ in some fields $(K_k)$ with $[K_k:\Q]\le D_0t^k$ for all $k$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\rho<\varphi$, then for each such sequence $(K_k)$ only finitely many $F$ qualify. More precisely, there is $J=J(d,t,|\alpha|,C,B,D_0)$ such that two qualifying series for the same $(K_k)$ that agree through $c_J$ are equal.
+\item If $t<d$, then only finitely many $F$ qualify for all sequences $(K_k)$ together, and the same holds with a prefix bound $J$ depending on the same quantities.
+\item If $t=d$, then only finitely many $F$ qualify for all nested sequences $K_0\subseteq K_1\subseteq\cdots$ together.
+\item If $\rho<\varphi$, then the set of $F\in\Z[[z]]$ that have data at depth zero at some algebraic $\alpha$, in some tower and with some constants, is countable.
+\end{enumerate}
+\end{mainthm}
+
+Theorem~\ref{thm:B} bounds the number of algebraically independent kernel series. The last theorem shows that when this number is close to the bound, the data force a functional equation of Mahler type. For one series $F$ let $V_m$ be the field generated over $\C(z)$ by the kernel series $G_{s,i}$ with $s\le m$. Let $U=\bigcup_mV_m$, let $r=\trdeg_{\C(z)}U$, and put
+\[
+p=\frac{\rho}{\lambda}-r,\qquad U_j=\C\bigl(z,\{u(z^{d^j}):u\in U\}\bigr).
+\]
+
+\begin{mainthm}\label{thm:D}
+Let $\rho<\varphi$, and let $F$ have interpolation data at $\alpha$ in a tower $(K_k)$, with $r\ge1$. Then $p\ge0$, and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is $m_0$ with $[V_m:V_{m_0}]\ll((m+1)t^m)^p$ for all $m\ge m_0$.
+\item Assume $t^p<2$. Then $V_m=U$ for all large $m$, and there are a finite tuple $S$ of kernel series of $F$, containing $F$, and a tuple $R$ of rational functions over $\Q$ with
+\[
+S(z)=R\bigl(z,S(z^d)\bigr),
+\]
+where no denominator of $R$ vanishes identically at $(z,S(z^d))$. Put $\delta=[U_1:U]$. Then $\delta$ is finite and $[U_j:U]=\delta^j$ for all $j$. The fields $L_k=\Q(\alpha,S(x_k))$ satisfy $L_k\subseteq K_k$, and for large $k$ they are nested with $[L_{k+1}:L_k]\le\delta$. Moreover $\delta\ge d^{r\lambda}$ and $[K_k:L_k]\ll d^{k\lambda p}$. If $\delta=d^{r\lambda}$, then $[L_{k+1}:L_k]=\delta$ for all large $k$. If $p=0$, then also $\delta\le d^r$ and $[K_{k+1}:K_k]=t$ for all large $k$.
+\item Assume $t^p=2$. Then either $V_m=U$ for all large $m$, or $[V_m:V_{m-1}]=2$ for all large $m$.
+\end{enumerate}
+\end{mainthm}
+
+The degrees $[V_m:V_{m-1}]$, $\delta$ and $[U_j:U]$ are degrees of fields of functions. They are distinct from the degrees of the number fields $L_k$ and $K_k$. For $d>t$ a transcendental $F$ has $r=1$, and then $p=(2\rho^2-1)/(1+\rho-\rho^2)$. At $(d,t)=(7,4)$ this gives $p=0.0125\ldots$, so part (ii) applies. At $(d,t)=(2,2)$ we have $\rho/\lambda=2$, so part (ii) applies when $r=2$ and part (iii) when $r=1$. For a monic polynomial law, every kernel series of $F$ lies in $\C[z,F]$, so $V_0=U$ from the start (Remark~\ref{rem:examples}). The conclusion of (ii) then holds trivially, and Theorem~\ref{thm:D} says nothing new about the value $F(\alpha)$. Theorem~\ref{thm:D} does not lower any transcendence threshold.
+
+\emph{Why the golden ratio.} Both sides of the threshold come from the equation $\rho^2=\rho+1$. Take two series that agree through index $L-1$. On the circle $|z|=|x_k|$ with $t^k\approx L$, the product formula separates distinct algebraic values of height $O(d^k)$ in a field of degree $O(t^k)$. So a change of one unit at index $L$ must be compensated by a correction of logarithmic size about $d^k=L^{1/\rho}$ (Proposition~\ref{prop:cost}). Such a correction fits the coefficient bound \ref{I1} at index $L$ exactly when $1/\rho\le\gamma$, that is, when $\rho^2\ge\rho+1$. Theorem~\ref{thm:A} shows that it can be done while preserving every earlier grid. On the other side, the proof of Theorem~\ref{thm:B} builds an auxiliary combination whose order of vanishing $n$ is not known in advance. It is evaluated at the first row $d^k$ beyond $\ell^{1-\gamma}n^\gamma$, where $\ell$ is the degree. The comparison with the product formula then gives $n^{1-\rho\gamma}\ll\ell^{1+\gamma}$. This closes exactly when $\lambda=1-\rho\gamma>0$.
+
+\subsection{Earlier work}
+
+\emph{Rationality criteria.} Borel proved in 1894 that a power series with integer coefficients that defines a meromorphic function on a disc of radius larger than one is rational \cite{Borel1894}. P\'olya replaced the disc by a neighborhood of a compact set of transfinite diameter one \cite{Polya1928}. Dwork combined a complex and a $p$-adic disc whose radii have product larger than one \cite{Dwork1960}, and Bertrandias gave a common generalization of the theorems of P\'olya and Dwork \cite{Bertrandias1964}. Robinson \cite{Robinson1968} and Cantor \cite{Cantor1980} extended these results to several series based at distinct points of the projective line. Bost and Chambert-Loir extended the Borel--Dwork--P\'olya--Bertrandias theorem to algebraic curves of arbitrary genus \cite{BostCL2009}, and Chambert-Loir and No\^us extended Cantor's theorem to curves of arbitrary genus \cite{CLNous}. The theorem of P\'olya and Carlson \cite{Carlson1921} says that a series with integer coefficients and radius of convergence one is rational or has the unit circle as its natural boundary. All these criteria assume a continuation of the series beyond the unit disc, at one or several places. The series in this paper have radius exactly one and no continuation is assumed. The interpolation data in a growing tower take the place of the continuation. Theorem~\ref{thm:B}(iv) is the case where the conclusion is the classical one.
+
+\emph{Algebraicity criteria.} The theory of $G$-functions contains arithmetic algebraicity criteria \cite{Bombieri1981,Andre1989}. Calegari, Dimitrov and Tang proved an arithmetic holonomy bound, a quantitative refinement of Andr\'e's algebraicity criterion \cite[Theorem~2.0.1]{CDT2025}, and developed it into effective Diophantine approximation \cite{CDT2510}. Their data are a holomorphic map of the disc and integrality of coefficients, not interpolation on circles of roots. Xie proved that a local analytic subvariety defined over a number field $K$ is $K$-algebraic at a point $o$ if it contains $K$-points that converge to $o$ fast compared with their heights \cite[Theorem~1.3]{Xie}. His field is fixed. Theorem~\ref{thm:B} works in fields of degree up to $t^k$ at the $k$-th point and uses interpolation on whole circles.
+
+\emph{Algebraic values alone.} Algebraic values force nothing by themselves. St\"ackel constructed a transcendental entire function that takes algebraic values at all algebraic points \cite{Stackel1895}. Marques and Moreira constructed transcendental series in $\Z[[z]]$, analytic in the unit disc, whose nonzero coefficients have the form $\pm2^a3^b$ and which take rational values at all rational points of the disc \cite{MarquesMoreira}. Marques proved that for every real algebraic number larger than one there are continuum many transcendental series whose nonzero coefficients are algebraic with moduli in the powers of that number, and whose derivatives of all orders take algebraic values at all algebraic points of the disc \cite[Theorem~1.1]{Marques2026}. Mahler's Problem A, which asks for such a series with bounded integer coefficients and rational values at rational points, is open \cite{Marques2026}. Theorem~\ref{thm:A} is of a different kind. Its series share one tower with degree, height and integrality control on every grid, and contain a continuum of algebraically independent members.
+
+\emph{Mahler's method.} The transcendence theory of solutions of Mahler equations assumes the functional equation \cite{Nishioka96,AF17,AF,Philippon15,Zorin1309,BCZ16}. For the nonlinear equation $G(z)=z+G(z^d)^t$ with $d>t^{\sqrt2}$, the companion paper proves that $G(\alpha),G'(\alpha),G''(\alpha),\dots$ are algebraically independent at every algebraic $\alpha$ with $0<|\alpha|_w<1$, at every place $w$ of $\Q$ \cite[Theorem~1.1]{MT}. Theorem~\ref{thm:D} goes the other way. From arithmetic data it deduces a functional equation.
+
+\subsection{What is needed beyond the existing methods}
+
+The data of Definition~\ref{def:data} are weaker than continuation. At the $k$-th point the field has degree up to $t^k$, and a Liouville inequality pays this degree. A first difference between two series at index $L$ produces a number of size about $|x_k|^L$. The two quantities balance at $t^k\approx L^{\gamma\rho}$, and $\gamma\rho<1$ exactly when $\rho<\varphi$. So a uniqueness argument can only work below $\varphi$, and the first task is to show that above $\varphi$ there is genuinely no uniqueness. This needs a construction that preserves every grid exactly while remaining inside the coefficient budget. Approximation at one point is easy. The difficulty is to keep all earlier interpolants exact and the new ones arithmetic.
+
+Below $\varphi$ a single series can be handled by an auxiliary polynomial, but the order of vanishing of that polynomial is not under control. A row chosen in advance may be too early, where the tail swamps the first term, or too late, where the degree of the field is too large. The second task is to choose the row after the order is known, with constants that do not depend on the auxiliary basis. The third task is to turn a bound on transcendence degree into structure. This needs a way to measure the growth of the fields $V_m$ with the depth $m$, and here the full interpolation data at growing depth enter.
+
+\subsection{The new ideas}
+
+\begin{enumerate}
+\item \emph{Integer digit corrections on every grid.} The grids $z^{d^m}=x_k$ are visited in increasing order of $n=t^k(dt)^m$. At each step we add $z^nW(z)U(z)$, where $W$ is the product of $1-x_j^{-1}z^{d^l}$ over the earlier grids and $U$ has integer coefficients at most $|x_k|^{-1}$ in modulus. Every earlier interpolant stays exact. The new target interpolant is chosen in $\Z[3^{1/t^k},1/2][z]$ by a pigeonhole construction that controls all conjugates. The difference is then realized exactly by expanding the coefficients of a small real polynomial in base $|x_k|^{-1}$. The total cost of the vanishing products is $O(n^{1/\rho})$, which fits the budget $n^\gamma$ exactly when $\rho\ge\varphi$.
+\item \emph{An auxiliary combination priced at a row chosen after its order is known.} Lemma~\ref{lem:aux} constructs, by Siegel's lemma, an integral combination of monomials in a list of kernel series and a list of basis monomials. The combination is evaluated at the first row $d^k\ge A\ell^{1-\gamma}n^\gamma$, where $n$ is its order. The constants are uniform in the basis list. The resulting bound $n\ll\ell^{1+\rho/\lambda}$ gives the rank bound, and, with $\ell\asymp d^{k\lambda}$, a lower bound for the degrees of values at every late row.
+\item \emph{Growth of the kernel fields.} Adjoining $z^{1/d^m}$ turns the kernel series into the values $F(\zeta z^{1/d^j})$ at roots of unity $\zeta$. A shortest relation among the shifts of $F$ bounds the degree of each new value, which gives a basis of $V_m$ over $V_{m_0}$ by kernel monomials of degree $O(\log[V_m:V_{m_0}])$. Lemma~\ref{lem:aux} with these bases gives $[V_m:V_{m_0}]\ll((m+1)t^m)^p$. When $t^p<2$ this forces a stable depth. Reconstruction of a series from its kernel series then gives the rational Mahler equation.
+\item \emph{The degree cost of a first difference.} If two series with data at depth zero first differ at index $L$, then the field generated by their values at the first $x_k$ with $d^k\ge AL^\gamma$ has degree at least $\kappa L$ (Lemma~\ref{lem:firstdiff}). This one estimate gives all the finiteness statements of Theorem~\ref{thm:C}. Countability comes from a shortest relation among shifts with a nonzero partial derivative, which determines the series from a finite prefix.
+\end{enumerate}
+
+\subsection{Organization and notation}
+
+Section~\ref{sec:setting} collects the interpolation formula, analytic estimates for kernel series, the reconstruction identities and the descent of algebraic relations to $\Q(z)$, and proves Proposition~\ref{prop:laws}. Section~\ref{sec:construction} proves Theorem~\ref{thm:A} and explains the cost of a correction. Section~\ref{sec:rank} proves the auxiliary Lemma~\ref{lem:aux}, Theorem~\ref{thm:B} and Corollary~B$'$. Section~\ref{sec:finite} proves Theorem~\ref{thm:C}, and Section~\ref{sec:recovery} proves Theorem~\ref{thm:D}. Section~\ref{sec:questions} states open questions. Section~\ref{sec:construction} uses only Section~\ref{sec:setting}. Section~\ref{sec:rank} uses Section~\ref{sec:setting}. Section~\ref{sec:finite} uses Section~\ref{sec:setting} and, for part (iv), Theorem~\ref{thm:B}(ii). Section~\ref{sec:recovery} uses Lemma~\ref{lem:aux} and Theorem~\ref{thm:B}.
+
+We write $\sigma$ for the operator $\sigma f(z)=f(z^d)$ on $\C((z))$. It is an injective homomorphism of fields. The rank of a set of series is its transcendence degree over $\C(z)$. For a power series $f$ convergent on the unit disc and $s>0$ we write $M_f(s)=\max_{|z|=e^{-s}}|f(z)|$. The notation $A\ll B$ means $A\le cB$ for a constant $c$ that does not depend on the indices $k$, $m$, $n$, $\ell$ in question.
+\section{Preliminaries}\label{sec:setting}
+
+This section collects the tools used throughout. They are elementary, but we state them with the uniformity that the later sections need. At the end we prove Proposition~\ref{prop:laws}.
+
+\subsection{Heights}
+
+We use the conventions of Bombieri and Gubler \cite{BombieriGubler}. Let $E$ be a number field and $M_E$ its set of places. For $v\in M_E$ let $|\cdot|_v$ be the absolute value extending the usual one on $\Q$, and $n_v=[E_v:\Q_v]/[E:\Q]$. For $\beta\in E^n$,
+\[
+h(\beta)=\sum_{v\in M_E}n_v\log\max\{1,|\beta_1|_v,\dots,|\beta_n|_v\}.
+\]
+This does not depend on $E$. We use four standard facts. First, $h(\beta,\beta')\le h(\beta)+h(\beta')$, since $\max\{1,|\beta|_v,|\beta'|_v\}\le\max\{1,|\beta|_v\}\max\{1,|\beta'|_v\}$. Second, if $\xi=\sum_{\mu}a_\mu\beta^\mu$ is a polynomial in $\beta$ with rational integer coefficients, monomials $\beta^\mu$ of total degree at most $e$, and $\sum_\mu|a_\mu|\le L$, then
+\[
+h(\xi)\le\log L+e\,h(\beta),
+\]
+by the triangle inequality at the archimedean places and the ultrametric inequality at the others. More generally, the logarithm of the local maximum of the monomials can be bounded at each place separately, and we use this form for monomials of different degrees in different groups of variables. Third, $h(\xi^{-1})=h(\xi)$ for $\xi\ne0$. Fourth, the product formula gives the Liouville inequality: if $\xi\in E$ is nonzero, then for every embedding $E\subset\C$
+\begin{equation}\label{eq:liouville}
+\log|\xi|\ge-[E:\Q]\,h(\xi).
+\end{equation}
+Northcott's theorem says that there are only finitely many algebraic numbers of bounded degree and bounded height \cite{BombieriGubler}.
+
+\subsection{Interpolation on circles of roots}
+
+\begin{lemma}\label{lem:interp}
+Let $F=\sum c_jz^j$ converge on the open unit disc, let $0<|x|<1$ and $D=d^m$. The polynomial
+\[
+R(z)=\sum_{0\le i<D}G_{m,i}(x)z^i
+\]
+is the unique polynomial of degree less than $D$ with $R(z)=F(z)$ at all roots of $z^D=x$. If $z_0$ is one such root and $\zeta=e^{2\pi\sqrt{-1}/D}$, then
+\begin{equation}\label{eq:fourier}
+G_{m,i}(x)=\frac{z_0^{-i}}{D}\sum_{0\le l<D}\zeta^{-il}F(z_0\zeta^l)\qquad(0\le i<D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a root $z$ of $z^D=x$ the absolutely convergent series $F(z)=\sum_iz^iG_{m,i}(z^D)$ equals $R(z)$. The $D$ roots are distinct, so $R$ is unique. Formula \eqref{eq:fourier} is the inverse of the discrete Fourier transform of the values $R(z_0\zeta^l)=\sum_i(z_0\zeta^l)^iG_{m,i}(x)$.
+\end{proof}
+
+So $R_{k,m}$ of Definition~\ref{def:data} is the interpolant of $F$ on the roots of $z^{d^m}=x_k$. Its coefficients are the values of the kernel series at $x_k$.
+
+\subsection{Analytic estimates}
+
+The next lemma converts the coefficient bound \ref{I1} into bounds for the maximum modulus near the unit circle, and back.
+
+\begin{lemma}\label{lem:analytic}
+Let $C>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is $C'$ depending on $C,d,t$ such that every series $f=\sum a_jz^j$ with $\log(1+|a_j|)\le C(1+j^\gamma)$ satisfies $\log(1+M_f(s))\le C's^{-\rho}$ for $0<s\le1$.
+\item If $F$ satisfies \ref{I1} with constant $C$, then with $C'$ depending only on $C,d,t$ every kernel series satisfies $\log(1+M_{G_{m,i}}(s))\le C't^ms^{-\rho}$ for $0<s\le1$.
+\item Let $f$ be a power series, $\ell\ge1$ and $a>0$, and assume $\log(1+M_f(s))\le a\ell s^{-\rho}$ for $0<s\le1$. Then the coefficient of $z^q$ in $f$ satisfies
+\[
+\log(1+|[z^q]f|)\le(a+1)\,\ell^{1-\gamma}(\ell+q)^\gamma\qquad(q\ge0).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that $\gamma/(1-\gamma)=\rho$. For $b,s>0$ the maximum of $bu^\gamma-su/2$ over $u\ge0$ is $c_\gamma b^{1/(1-\gamma)}s^{-\rho}$ with $c_\gamma$ depending only on $\gamma$.
+
+(a) We have $|a_j|e^{-sj}\le e^{C}\exp(Cj^\gamma-sj/2)e^{-sj/2}\le e^{C}\exp(c_\gamma C^{1/(1-\gamma)}s^{-\rho})e^{-sj/2}$. Summing over $j$ gives $M_f(s)\le e^C\exp(c_\gamma C^{1/(1-\gamma)}s^{-\rho})\cdot3/s$. Since $\log(3/s)\ll s^{-\rho}$ for $0<s\le1$, the claim follows.
+
+(b) The coefficient of $z^n$ in $G_{m,i}$ is $c_{i+d^mn}$, and $i+d^mn<d^m(n+1)$. Since $(n+1)^\gamma\le1+n^\gamma$, we get $\log(1+|c_{i+d^mn}|)\le C(1+d^{m\gamma})+Cd^{m\gamma}n^\gamma$. As in (a), $M_{G_{m,i}}(s)\le e^{C(1+d^{m\gamma})}\exp(c_\gamma(Cd^{m\gamma})^{1/(1-\gamma)}s^{-\rho})\cdot3/s$. Now $d^{m\gamma/(1-\gamma)}=d^{m\rho}=t^m$, and $d^{m\gamma}\le d^{m\rho}=t^m$. This gives (b).
+
+(c) By Cauchy's inequality, $|[z^q]f|\le M_f(s)e^{qs}$ for every $s>0$. Take $s=(\ell/(\ell+q))^{1-\gamma}\le1$. Since $(1-\gamma)\rho=\gamma$, we have $\ell s^{-\rho}=\ell^{1-\gamma}(\ell+q)^\gamma$, and $qs\le\ell^{1-\gamma}(\ell+q)^\gamma$. Hence $\log(1+|[z^q]f|)\le\log(1+M_f(s))+qs\le(a+1)\ell^{1-\gamma}(\ell+q)^\gamma$.
+\end{proof}
+
+Part (a) applies to every shift $f(z^{d^j})$ of a series $f$ with the coefficient bound, with the same constant, since the coefficients of $f(z^{d^j})$ are those of $f$ at smaller indices. If $\log(1+M_{f_i}(s))\le a_is^{-\rho}$ for several series, then $\log(1+M_{f_1\cdots f_q}(s))\le(a_1+\dots+a_q)s^{-\rho}$, because $1+M_{f_1\cdots f_q}\le\prod(1+M_{f_i})$.
+
+\subsection{Reconstruction}
+
+The kernel series of depth $m$ determine those of depth $m+1$ and conversely. Indeed, splitting $n=u+dn'$ with $0\le u<d$ gives
+\begin{equation}\label{eq:reconstruction}
+G_{m,i}(z)=\sum_{0\le u<d}z^u\,G_{m+1,i+d^mu}(z^d).
+\end{equation}
+For a subfield $A\subseteq\C((z))$ containing $\C(z)$ and $j\ge0$, write $\sigma^jA=\{f(z^{d^j}):f\in A\}$ and $A_j=\C(z,\sigma^jA)$.
+
+\begin{lemma}\label{lem:reconstruction}
+Let $D=d^j$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every subfield $A\subseteq\C((z))$ containing $\C(z)$, the field $A_j$ is the direct sum $\bigoplus_{0\le i<D}z^i\,\sigma^jA$ of $\sigma^jA$-vector spaces, and $\trdeg_{\C(z)}A_j=\trdeg_{\C(z)}A$.
+\item If $B\subseteq A$ are such fields, then $[A_j:B_j]=[A:B]$.
+\item If $V$ is the field generated over $\C(z)$ by the kernel series of $F$ of depth at most $m$, then $V\subseteq\C(z,\sigma V')$, where $V'$ is generated by those of depth at most $m+1$. In particular $U\subseteq U_1\subseteq U_2\subseteq\cdots$ for the field $U$ of Theorem~\ref{thm:D}, and $U_{j+1}=(U_1)_j$.
+\item Let $w$ be a root of $w^D=z$, and view $\C((z))\subset\C((w))$. For every subfield $A\subseteq\C((z))$ containing $\C(z)$ we have $[A(w):A]=D$. If $B\subseteq A$, then $[A(w):B(w)]=[A:B]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The field $\sigma^jA$ contains $z^D$, so $z$ is algebraic over it and $A_j=\sigma^jA[z]=\sum_{i<D}z^i\sigma^jA$. Every element of $\sigma^jA$ is a Laurent series in $z^D$. So in a relation $\sum_{i<D}z^ia_i=0$ with $a_i\in\sigma^jA$ the summands have disjoint sets of exponents modulo $D$, and each vanishes. This proves the direct sum. The field $\sigma^jA$ is isomorphic to $A$ through $\sigma^j$, which maps $\C(z)$ onto $\C(z^D)$, and $A_j$ is algebraic over $\sigma^jA$. Hence the transcendence degrees agree.
+
+(b) By (a), $[A_j:\sigma^jA]=[B_j:\sigma^jB]=D$. Since $\sigma^j$ is an isomorphism, $[\sigma^jA:\sigma^jB]=[A:B]$. The tower law for $\sigma^jB\subseteq B_j\subseteq A_j$ and $\sigma^jB\subseteq\sigma^jA\subseteq A_j$ gives $D[A_j:B_j]=D[A:B]$.
+
+(c) The first claim is \eqref{eq:reconstruction}. Taking the union over $m$ gives $U\subseteq\C(z,\sigma U)=U_1$. Next, $(U_1)_j=\C(z,\sigma^j\C(z),\sigma^{j+1}U)=\C(z,\sigma^{j+1}U)=U_{j+1}$. Applying $A\mapsto A_j$ to $U\subseteq U_1$ gives $U_j\subseteq U_{j+1}$.
+
+(d) Since $\C((w))=\bigoplus_{i<D}w^i\C((z))$, the powers $1,w,\dots,w^{D-1}$ are linearly independent over $\C((z))\supseteq A$, and $w^D=z\in A$. So $[A(w):A]=D$. The second claim follows from the tower law.
+\end{proof}
+
+\subsection{Descent to the rationals}
+
+All our series have rational coefficients, and relations over $\C$ can be replaced by relations over $\Q$.
+
+\begin{lemma}\label{lem:descent}
+Let $f_1,\dots,f_q\in\Q[[z]]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\Sigma$ be a finite set of monomials in $z,Y_1,\dots,Y_q$, and let $\mathcal V\subseteq\C^\Sigma$ be the space of coefficient vectors of polynomials $\Phi$ supported on $\Sigma$ with $\Phi(z,f)=0$. Then $\mathcal V$ has a basis in $\Q^\Sigma$. If $\Lambda\colon\C^\Sigma\to\C((z))$ is a linear map of the form $\Phi\mapsto\Phi'(z,f)$, where $\Phi'$ is a polynomial whose coefficients are fixed linear forms over $\Q$ in those of $\Phi$, and $\Lambda$ does not vanish on $\mathcal V$, then $\Lambda$ does not vanish on some element of $\mathcal V\cap\Q^\Sigma$.
+\item If $f_1,\dots,f_q$ are algebraically dependent over $\C(z)$, they are algebraically dependent over $\Q(z)$.
+\item If $f_0\in\Q[[z]]$ lies in $\C(z,f_1,\dots,f_q)$, then $f_0=A(z,f)/B(z,f)$ with $A,B\in\Q[z,Y_1,\dots,Y_q]$ and $B(z,f)\ne0$.
+\item Let $f_0\in\Q[[z]]$ be algebraic of degree $e$ over $\C(z,f_1,\dots,f_q)$. Then there is a polynomial $\Psi\in\Q[z,Y_1,\dots,Y_q,Y]$ of degree $e$ in $Y$ with $\Psi(z,f,f_0)=0$, whose leading coefficient in $Y$ does not vanish at $(z,f)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The condition $\Phi(z,f)=0$ says that every Taylor coefficient of $\Phi(z,f)$ vanishes. Each is a linear form with rational coefficients in the coefficients of $\Phi$. So $\mathcal V$ is the kernel of a rational matrix with finitely many columns, and has a rational basis. A linear map that vanishes on a basis vanishes on $\mathcal V$. The map $\Lambda$ is defined over $\Q$ in the same sense, so it is nonzero on some rational basis vector.
+
+(b) Apply (a) with $\Sigma$ the support of a nonzero relation and $\Lambda$ the identity.
+
+(c) Write $f_0=A_1(z,f)/B_1(z,f)$ over $\C$. Apply (a) to the series $f_0,f_1,\dots,f_q$, the support of $B_1Y_0-A_1$, and $\Lambda(\Phi)=\partial\Phi/\partial Y_0(z,f)$, the coefficient of $Y_0$.
+
+(d) Clear the denominators of the minimal polynomial of $f_0$ and apply (a) with $\Lambda$ the leading coefficient in $Y$. A rational solution with nonzero leading coefficient has degree exactly $e$ in $Y$.
+\end{proof}
+
+\begin{lemma}\label{lem:degrees}
+Let $g_1,\dots,g_r\in\Q[[z]]$ converge on the unit disc, and let $\alpha$ be algebraic with $0<|\alpha|<1$. If some $g_h$ is algebraic over $\C(z)$, then $[\Q(\alpha,g_h(x_k)):\Q(\alpha)]$ is bounded for $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:descent}(b) there is an irreducible $\Phi\in\Q[z,Y]$ of degree $e\ge1$ in $Y$ with $\Phi(z,g_h)=0$. Its leading coefficient is a nonzero polynomial in $z$, which vanishes at only finitely many $x_k$. At the other $x_k$ the number $g_h(x_k)$ is a root of a nonzero polynomial of degree $e$ over $\Q(\alpha)$. The finitely many exceptional $x_k$ do not affect boundedness.
+\end{proof}
+
+\subsection{Rationality}
+
+\begin{lemma}\label{lem:polyacarlson}
+Let $F\in\Z[[z]]$ satisfy \ref{I1}. If $F$ is algebraic over $\C(z)$, then $F\in\Q(z)$.
+\end{lemma}
+
+\begin{proof}
+By \ref{I1} the radius of convergence of $F$ is at least one. If it is larger than one, the integer coefficients tend to zero and $F$ is a polynomial. Otherwise it is one. Let $\Phi\in\C[z,Y]$ be irreducible with $\Phi(z,F)=0$, and let $\Sigma$ be the finite set of zeros of its leading coefficient and its discriminant in $Y$. Near a point $\zeta$ of the unit circle not in $\Sigma$, the roots of $\Phi(z,\cdot)$ are given by distinct holomorphic functions on a disc around $\zeta$. On the intersection of that disc with the unit disc, which is connected, $F$ agrees with one of them. So $F$ continues analytically across all but finitely many points of the unit circle, and the circle is not a natural boundary. By the theorem of P\'olya and Carlson \cite{Carlson1921}, $F$ is rational. Its coefficients are rational, so $F\in\Q(z)$ by Lemma~\ref{lem:descent}(c).
+\end{proof}
+
+\subsection{Monic laws}
+
+We now prove Proposition~\ref{prop:laws}. Let $P\in\Z[z,Y]$ be monic of degree $t$ in $Y$ with $P(0,0)=0$. Comparing coefficients, the equation $F(z)=P(z,F(z^d))$ determines $c_j$ from $c_i$ with $i\le j/d$, so it has exactly one solution $F\in z\Z[[z]]$. Let $\|P\|$ be the sum of the absolute values of the coefficients of $P$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:laws}]
+\emph{Convergence.} For $0<r\le1$ let $X_r$ be the space of holomorphic functions $f$ on $|z|<r$ with $f(0)=0$ and $\|f\|_r=\sup_{|z|<r}|f(z)/z|$ finite. Write $P(z,Y)=P(0,Y)+zP_1(z,Y)$. For $|z|<r$ and $|y|\le1$ we have $|zP_1(z,y)|\le\|P\||z|$ and $|P(0,y)|\le\|P\||y|$, since $P(0,0)=0$. Put $c=2\|P\|+1$ and consider the ball $\|f\|_r\le c$. For such $f$ and $|z|<r$ we have $|f(z^d)|\le c|z|^d\le cr^{d-1}|z|$, which is at most $1$ for small $r$. If $r$ is small, then $|P(z,f(z^d))|\le\|P\||z|(1+cr^{d-1})\le c|z|$, and $|P(z,y)-P(z,y')|\le t\|P\||y-y'|$ for $|y|,|y'|\le1$ gives $\|P(z,f(z^d))-P(z,g(z^d))\|_r\le t\|P\|r^{d-1}\|f-g\|_r$. So $f\mapsto P(z,f(z^d))$ is a contraction of the ball for small $r$, and its fixed point is a holomorphic solution. Its Taylor series is the unique formal solution $F$. So $F$ converges on some disc $|z|<r$. If $F$ is holomorphic on $|z|<r'$, then $P(z,F(z^d))$ is holomorphic on $|z|<r'^{1/d}$ and continues $F$. Iterating, $F$ is holomorphic on the unit disc.
+
+\emph{Coefficients.} For $|z|\le1$ and $y\in\C$ we have $1+|P(z,y)|\le(1+\|P\|)(1+|y|)^t$. Since $M_F(s)$ is nonincreasing in $s$, the equation gives
+\[
+\log(1+M_F(s))\le t\log(1+M_F(ds))+\log(1+\|P\|).
+\]
+Let $0<s\le1$ and let $n\ge0$ be least with $d^ns\ge1$. Iterating $n$ times,
+\[
+\log(1+M_F(s))\le t^n\Bigl(\log(1+M_F(1))+\frac{\log(1+\|P\|)}{t-1}\Bigr).
+\]
+Since $d^{n-1}s<1$ when $n\ge1$, we have $t^n=d^{n\rho}\le(d/s)^\rho$. So $\log(1+M_F(s))\le C_1s^{-\rho}$. For $j\ge1$ take $s=j^{-1/(1+\rho)}$ in Cauchy's inequality $|c_j|\le M_F(s)e^{js}$. Then $s^{-\rho}=js=j^\gamma$, which gives \ref{I1}.
+
+\emph{The tower.} Let $\alpha$ be algebraic with $0<|\alpha|<1$, assume $y_0=F(\alpha)$ is algebraic, and put $y_k=F(x_k)$. Evaluating the equation at $x_k$ gives
+\begin{equation}\label{eq:lawstep}
+y_k=P(x_k,y_{k+1}).
+\end{equation}
+So $y_{k+1}$ is a root of the monic polynomial $P(x_k,Y)-y_k$ of degree $t$. By induction every $y_k$ is algebraic. With $K_k=\Q(\alpha,y_k)$, \eqref{eq:lawstep} shows $y_k\in K_{k+1}$, so $K_k\subseteq K_{k+1}=K_k(y_{k+1})$ and $[K_{k+1}:K_k]\le t$. No non-vanishing condition is needed, since only upper bounds for degrees are used.
+
+\emph{Heights.} Write $P(x_k,Y)-y_k=Y^t+\sum_{b<t}a_bY^b$. Every root $\eta$ satisfies
+\[
+|\eta|_v\le2\max_b|a_b|_v^{1/(t-b)}\quad(v\text{ archimedean}),\qquad |\eta|_v\le\max\Bigl\{1,\max_b|a_b|_v^{1/(t-b)}\Bigr\}\quad(v\text{ finite}).
+\] For $b\ge1$, $a_b=p_b(x_k)$ with $p_b\in\Z[z]$, and $a_0=p_0(x_k)-y_k$. Hence, at every place,
+\[
+\log^+|y_{k+1}|_v\le\frac1t\log^+|y_k|_v+C_2\log^+|x_k|_v+\epsilon_v,
+\]
+where $C_2$ depends only on $P$, and $\epsilon_v$ is a constant depending only on $P$ at archimedean places and $0$ at the others. Summing with the weights $n_v$ gives $h(y_{k+1})\le h(y_k)/t+C_2d^kh(\alpha)+C_3$. If $h(y_k)\le B_0d^k$ with $B_0\ge(C_2h(\alpha)+C_3)/(d-1/t)$, then $h(y_{k+1})\le B_0d^{k+1}$. So $h(y_k)\le B_0d^k$ for all $k$ when $B_0$ is also at least $h(y_0)$.
+
+\emph{Integrality.} Let $S$ be the set of rational primes below the finite places at which $\alpha$ or $y_0$ is not integral. If $\alpha$ and $y_k$ are integral at a place $v$ not above $S$, then $y_{k+1}$ is a root of a monic polynomial with $v$-integral coefficients, and is $v$-integral. By induction all $y_k$ are integral at all places not above $S$.
+
+\emph{Interpolants.} Put $Q_0(z,Y)=Y$ and $Q_{m+1}(z,Y)=P(z,Q_m(z^d,Y))$. By induction $F(z)=Q_m(z,F(z^{d^m}))$, since $Q_{m+1}(z,F(z^{d^{m+1}}))=P(z,Q_m(z^d,F(z^{d^{m+1}})))=P(z,F(z^d))$. At a root of $z^{d^m}=x_k$ this reads $F(z)=Q_m(z,y_k)$. By Lemma~\ref{lem:interp}, $R_{k,m}$ is the remainder of $Q_m(z,y_k)$ modulo $z^{d^m}-x_k$, and so lies in $K_k[z]$. By induction, $Q_m$ has integer coefficients, degree $t^m$ in $Y$, degree $O((dt)^m)$ in $z$, and $\log\|Q_m\|\le(1+t+\dots+t^{m-1})\log\|P\|=O(t^m)$, because $\|Q_{m+1}\|\le\|P\|\max\{1,\|Q_m\|\}^t$. Reduction modulo $z^{d^m}-x_k$ replaces $z^{qd^m+i}$ by $x_k^qz^i$ with $q=O(t^m)$. So each coefficient of $R_{k,m}$ is an integer polynomial in $x_k,y_k$ of degree $O(t^m)$ in $x_k$ and at most $t^m$ in $y_k$, with coefficient sum at most $\|Q_m\|$. Bounding the local maxima as in the second height fact,
+\[
+h(R_{k,m})\le\log\|Q_m\|+O(t^m)h(x_k)+t^mh(y_k)=O(d^kt^m).
+\]
+The coefficients are integral at all places not above $S$. This proves \ref{I2} and \ref{I3}.
+\end{proof}
+\section{A continuum of series above the threshold}\label{sec:construction}
+
+In this section $\rho\ge\varphi$, so that $1/\rho\le\gamma$. We prove Theorem~\ref{thm:A}. The point is $\alpha=1/2$, so $x_k=2^{-d^k}$, and $K_k=\Q(\theta_k)$ with $\theta_k=3^{1/t^k}>0$. By Eisenstein's criterion at $3$ the polynomial $X^{t^k}-3$ is irreducible, so $[K_k:\Q]=t^k$. Since $\theta_{k+1}^t=\theta_k$, the fields are nested with $[K_{k+1}:K_k]=t$.
+
+The series is built as a sum of corrections, one for each grid $z^{d^m}=x_k$. Each correction vanishes on all earlier grids and makes the interpolant on the new grid equal to a prescribed arithmetic polynomial. Throughout the section we use, for a pair $(k,m)$, the abbreviations
+\[
+N=t^k,\qquad D=d^m,\qquad H=d^kt^m,\qquad n=t^k(dt)^m .
+\]
+Then $nd^k/D=NH$, and $d^k=N^{1/\rho}\le n^{1/\rho}$.
+
+\subsection{Arithmetic approximation at one embedding}
+
+The first lemma approximates a real number by an element of $\Z[\theta_k,1/2]$ with controlled conjugates and a fixed denominator.
+
+\begin{lemma}\label{lem:approx}
+Let $N=t^k$, $\theta=\theta_k$ and $L\ge1$. For every real $u$ there is $v\in2^{-L}\Z[\theta]$ with $v-\theta\in3\cdot2^{-L}\Z[\theta]$ and
+\[
+|v-u|\le14N^22^{-LN},\qquad |\tau v|\le|u|+3+14N^2
+\]
+for every embedding $\tau\colon K_k\to\C$. If $N>1$, then every such $v$ generates $K_k$.
+\end{lemma}
+
+\begin{proof}
+The $(2^L+1)^N$ numbers $2^{-L}\sum_{i<N}b_i\theta^i$ with integers $0\le b_i\le2^L$ are distinct, since $1,\theta,\dots,\theta^{N-1}$ are linearly independent over $\Q$. They lie in $[0,3N]$, since $\theta^i\le3$. Two of them differ by at most $3N2^{-LN}$. Their difference $\beta$ is a nonzero element of $2^{-L}\Z[\theta]$ with $|\beta|\le3N2^{-LN}$ and $|\tau\beta|\le\sum_{i<N}|\tau\theta|^i\le3N$ for every embedding $\tau$.
+
+The conjugates of $\theta$ are the numbers $\theta\zeta$ with $\zeta^N=1$. Let $P$ be the polynomial of degree less than $N$ with $P(\theta)=(u-\theta)/(3\beta)$ and $P(\theta\zeta)=0$ for $\zeta\ne1$. These conditions are invariant under complex conjugation, so $P$ has real coefficients. Let $P_0\in\Z[X]$ be obtained by rounding each coefficient of $P$ to a nearest integer, and put $v=\theta+3\beta P_0(\theta)$. Then $v\in2^{-L}\Z[\theta]$ and $v-\theta\in3\cdot2^{-L}\Z[\theta]$. Every coefficient of $P_0-P$ has modulus at most $1/2$, so $|(P_0-P)(\tau\theta)|\le3N/2$ for every $\tau$. At the given embedding $v-u=3\beta(P_0-P)(\theta)$, so $|v-u|\le\frac92N^2\cdot3\cdot2^{-LN}\le14N^22^{-LN}$, and $|v|\le|u|+14N^2$. At every other embedding $P(\tau\theta)=0$, so $\tau v=\tau\theta+3\tau\beta(P_0-P)(\tau\theta)$ and $|\tau v|\le3+14N^2$.
+
+Let $N>1$. The prime $3$ is totally ramified in $K_k$. Let $w$ be the valuation at the prime above $3$ with $w(3)=1$. Then $w(\theta)=1/N$, and $w(v-\theta)\ge1$, so $w(v)=1/N$. The value group of the restriction of $w$ to $\Q(v)$ contains $1/N$. So the ramification index of $\Q(v)$ at $3$ is at least $N$, and $[\Q(v):\Q]\ge N=[K_k:\Q]$.
+\end{proof}
+
+\subsection{The schedule and the coefficient bound}
+
+Order the pairs $(k,m)$ of nonnegative integers by increasing $n=t^k(dt)^m$, breaking ties in a fixed way. Each $n$ has only finitely many pairs below it, so this enumerates all pairs as $\pi_1,\pi_2,\dots$, and $\pi_1=(0,0)$. A pair $(k',m')$ is \emph{earlier} than $(k,m)$ if it comes before it in this order.
+
+The grid of $(k,m)$ is the set of roots of $z^D=x_k$. It lies on the circle $|z|=2^{-d^{k-m}}$. So two grids meet only if they have the same difference $k-m$. If $k'-m'=k-m$ and $m'<m$, then every root of $z^{d^{m'}}=x_{k'}$ is a root of $z^D=x_k$, and $(k',m')$ is earlier than $(k,m)$. If moreover $k,m\ge1$, all such roots are roots of
+\[
+J(z)=z^{D/d}-x_{k-1},
+\]
+the polynomial of the grid of $(k-1,m-1)$. Hence the points of the grid of $(k,m)$ that lie on earlier grids are exactly the roots of $J$ when $k,m\ge1$, and there are none when $k=0$ or $m=0$. We call the other points of the grid \emph{new}.
+
+Fix $B_0>0$, to be chosen in Lemma~\ref{lem:sum}, and the \emph{seed}
+\[
+F_0(z)=z+\sum_{i\ge2}\bigl\lceil\exp(B_0i^{1/\rho})\bigr\rceil z^i.
+\]
+The construction defines series $F_s=F_{s-1}+E_s$ for $s\ge1$. If $\pi_s=(k,m)$, the correction has the form
+\begin{equation}\label{eq:addition}
+E_s(z)=z^{n+1}W_s(z)U_s(z),\qquad W_s(z)=\prod_{(j,l)\text{ earlier than }(k,m)}\bigl(1-x_j^{-1}z^{d^l}\bigr),
+\end{equation}
+with $U_s\in\Z[[z]]$ whose coefficients have modulus at most $2^{d^k}$. The polynomial $W_s$ has integer coefficients, since $x_j^{-1}=2^{d^j}$, and vanishes on every earlier grid. Write $\|\cdot\|_1$ for the sum of the absolute values of the coefficients of a polynomial.
+
+\begin{lemma}\label{lem:sum}
+There are $c_1$ and $C_0$, depending only on $d$ and $t$, such that $\log\|W_s\|_1\le c_1n^{1/\rho}$, and for every choice of the $U_s$ as above the sum of the moduli of the coefficients of $z^i$ in all the corrections $E_s$ is at most $\exp(C_0i^{1/\rho})$ for $i\ge2$. With $B_0=C_0+1$, every $F_s$ and the limit $F=\lim F_s$ lie in $z+z^2\Z[[z]]$, have positive coefficients from index $2$ on, and satisfy $\log(1+|c_j|)\le C(1+j^{1/\rho})$ with $C$ depending only on $d$ and $t$. The series $\sum_sE_s(z)$ converges absolutely at every $z$ in the unit disc.
+\end{lemma}
+
+\begin{proof}
+An earlier pair $(j,l)$ satisfies $t^j(dt)^l\le n$. For fixed $l$, the sum of $d^j=(t^j)^{1/\rho}$ over $t^j\le X$ is at most $\frac{d}{d-1}X^{1/\rho}$. So
+\[
+\log\|W_s\|_1\le\sum_{(j,l)}\log(1+2^{d^j})\le\log2\sum_{l\ge0}\sum_{t^j\le n/(dt)^l}(d^j+1)\ll\sum_{l\ge0}\Bigl(\frac{n}{(dt)^l}\Bigr)^{1/\rho}+(1+\log n)^2\ll n^{1/\rho}.
+\]
+The coefficients of $E_s$ vanish below index $n+1$ and are bounded by $\|W_s\|_1\,2^{d^k}\le\exp((c_1+1)n^{1/\rho})$. At most $(1+\log_ti)(1+\log_{dt}i)$ corrections have $n+1\le i$. This gives the bound $\exp(C_0i^{1/\rho})$ for $i\ge2$. Each coefficient is affected by finitely many corrections, so $F$ is well defined. Since $c_0=0$ and $c_1=1$ for the seed and every correction starts at index at least $2$, all the series lie in $z+z^2\Z[[z]]$. For $i\ge2$, $c_i\ge\exp(B_0i^{1/\rho})-\exp(C_0i^{1/\rho})>0$, and $c_i\le\exp(B_0i^{1/\rho})+1+\exp(C_0i^{1/\rho})$. Absolute convergence holds because $\sum_i\exp(C_0i^{1/\rho})|z|^i<\infty$ for $|z|<1$, as $1/\rho<1$.
+\end{proof}
+
+By the last statement, if $z$ lies on the grid of $\pi_s$, then $F(z)=F_s(z)$, because every later correction vanishes at $z$. So the interpolant of $F$ on that grid equals the interpolant of $F_s$.
+
+\subsection{One step}
+
+Let $s\ge1$, $\pi_s=(k,m)$, and let $G=F_{s-1}$. By Lemma~\ref{lem:sum} and $1/\rho\le\gamma$, $G$ satisfies \ref{I1} with a constant depending only on $d$ and $t$. Let $T$ be the interpolant of $G$ on the grid of $(k,m)$, a polynomial of degree less than $D$ with real coefficients. Write $\|\cdot\|_\infty$ for the largest modulus of a coefficient.
+
+\begin{lemma}\label{lem:T}
+There is $C_4$, depending only on $d$ and $t$, with $\log(1+\|T\|_\infty)\le C_4H$.
+\end{lemma}
+
+\begin{proof}
+Let $s_0=(\log2)d^k/D$, so that the grid lies on $|z|=e^{-s_0}$. By Lemma~\ref{lem:analytic}(a), $\log(1+M_G(s))\le C'(1+s^{-\rho})$ for all $s>0$. Here $s_0^{-\rho}=(\log 2)^{-\rho}t^{m-k}\le(\log2)^{-\rho}t^m$. By \eqref{eq:fourier}, each coefficient of $T$ has modulus at most $e^{s_0D}M_G(s_0)=2^{d^k}M_G(s_0)$. Since $d^k\le H$ and $t^m\le H$, the lemma follows.
+\end{proof}
+
+We now choose the new interpolant. If $k,m\ge1$, let $R_*$ be the interpolant of $G$ on the grid of $(k-1,m-1)$. Since $T-R_*$ vanishes at the roots of $J$, and $\deg R_*<D/d$, the polynomial $R_*$ is the remainder and
+\[
+T=R_*+JQ
+\]
+for a real polynomial $Q$ of degree less than $D-D/d$. If $k=0$ or $m=0$, put $J=1$, $R_*=0$ and $Q=T$. In the division by $z^{D/d}-x_{k-1}$ each coefficient of $Q$ is a sum $\sum_{i\ge1}x_{k-1}^{i-1}\tau_i$ of coefficients $\tau_i$ of $T$. Since $x_{k-1}\le1/2$, we get $\|Q\|_\infty\le2\|T\|_\infty$.
+
+Let $A\ge1$, to be fixed in Lemma~\ref{lem:digits}, and let $L$ be the least integer with $14N^22^{-LN}\le e^{-ANH}$. Since $\log(14N^2)\ll k+1\ll H$, we have $L\le C_5H$ with $C_5$ depending on $A,d,t$. Let $\epsilon\in\{0,1,-1\}$. Apply Lemma~\ref{lem:approx} with this $L$ to each coefficient $q$ of $Q$, using the target $u=q$ for all coefficients except the constant one, for which we use $u=q_0+2\epsilon e^{-ANH}$. This gives a polynomial $Q'$ with coefficients in $2^{-L}\Z[\theta_k]$ and
+\[
+|q'-q|\le3e^{-ANH}
+\]
+for every pair of corresponding coefficients. When $m=0$ the polynomial $Q'$ is a constant, and we use the congruence of Lemma~\ref{lem:approx}. Put
+\[
+R=R_*+JQ'.
+\]
+Since $J$ has two coefficients of modulus at most one, $\|R-T\|_\infty\le6e^{-ANH}$.
+
+\begin{lemma}\label{lem:R}
+The polynomial $R$ agrees with $T$ at the points of the grid of $(k,m)$ that lie on earlier grids, has coefficients in $\Z[\theta_k,1/2]\subseteq\cO_{K_k}[1/2]$, and satisfies $h(R)\le C_6H$ with $C_6$ depending on $A,d,t$. If $m=0$ and $k\ge1$, then $R$ generates $K_k$.
+\end{lemma}
+
+\begin{proof}
+At the roots of $J$ both $R$ and $T$ equal $R_*$. By induction on $s$, $R_*$ is the arithmetic polynomial chosen at the step of $(k-1,m-1)$, because the later corrections vanish on that grid, so its coefficients lie in $\Z[\theta_{k-1},1/2]\subseteq\Z[\theta_k,1/2]$. The polynomial $J$ has coefficients in $\Z[1/2]$. This proves the first two claims. The last one is Lemma~\ref{lem:approx}, since $R=Q'$ when $m=0$.
+
+For the height, consider the coefficient vector of $JQ'$. Each coefficient is $q'_{a-D/d}-x_{k-1}q'_a$ for coefficients $q'$ of $Q'$. At an archimedean place, Lemma~\ref{lem:approx} and Lemma~\ref{lem:T} bound its modulus by $2(2\|T\|_\infty+5+14N^2)\le e^{C_7H}$. At a place above $2$ its absolute value is at most $|2|_v^{-L-d^{k-1}}$, and at the other finite places at most one. Hence the coefficient vector of $JQ'$ has height at most $C_7H+(L+d^{k-1})\log2\le C_8H$. Adding vectors costs at most $\log2$ beyond the sum of the heights. So $h(R)\le h(R_*)+C_8H+\log2$. Along the chain $(k,m),(k-1,m-1),\dots$ the quantity $H$ decreases by the factor $dt$ at each step, and the chain has at most $1+\log_2H$ terms. Summing gives $h(R)\le2C_8H+(1+\log_2H)\log2\le C_6H$.
+\end{proof}
+
+It remains to realize $R$ exactly as the interpolant of $G+E_s$ on the new grid.
+
+\begin{lemma}\label{lem:digits}
+If $A$ is large enough, depending only on $d$ and $t$, there is $U_s\in\Z[[z]]$ with coefficients of modulus at most $2^{d^k}$ such that $G+E_s$, with $E_s$ as in \eqref{eq:addition}, has interpolant $R$ on the grid of $(k,m)$.
+\end{lemma}
+
+\begin{proof}
+First we bound $W_s$ from below at a new point $z$. Let $(j,l)$ be earlier. If $j-l\ne k-m$, then $|x_j^{-1}z^{d^l}|=2^{e'}$ with $e'=d^j-d^{k-m+l}$. The two exponents of $d$ are distinct integers and the first is nonnegative, so $|e'|\ge1-1/d\ge1/2$ and $|1-x_j^{-1}z^{d^l}|\ge1-2^{-1/2}>1/4$. If $j-l=k-m$, then $l<m$ and $\omega=x_j^{-1}z^{d^l}$ satisfies $\omega^{d^{m-l}}=x_j^{-d^{m-l}}x_k=1$. Since $z$ is new, $\omega\ne1$, and $\omega$ is a root of unity of order dividing $D$. So $|1-\omega|\ge2\sin(\pi/D)\ge1/D$. There are at most $2(1+\log n)^2$ earlier pairs, and at most $m$ of the second kind. Since $D^m=d^{m^2}$ and $m\le\log n$, we get
+\[
+|W_s(z)|^{-1}\le4^{2(1+\log n)^2}D^m\le\exp\bigl(C_9(1+\log n)^2\bigr).
+\]
+Also $|z|^{-n-1}=2^{(n+1)d^k/D}\le2^{2NH}$.
+
+Define $V$ on the grid by $V(z)=0$ at the points on earlier grids and
+\[
+V(z)=\frac{R(z)-T(z)}{z^{n+1}W_s(z)}
+\]
+at the new points. Since $|R(z)-T(z)|\le D\|R-T\|_\infty\le6De^{-ANH}$, we have $|V(z)|\le6D\exp(C_9(1+\log n)^2+2NH\log2-ANH)$. The grid, the set of new points, and the values of $V$ are invariant under complex conjugation, since $x_k$ is real and $R$, $T$, $J$, $W_s$ have real coefficients. So the interpolant $\sum_{r<D}v_rz^r$ of $V$ has real coefficients. By \eqref{eq:fourier} applied to this interpolant, $|v_r|\le2^{d^k}\max|V|$. Since $D$, $d^k$ and $(1+\log n)^2$ are all $O(NH)$ with constants depending only on $d,t$, we can fix $A$, depending only on $d$ and $t$, with $|v_r|\le1$ for all $r$.
+
+Expand each $v_r\in[-1,1]$ in base $2^{d^k}$, with its sign and a units digit: $v_r=\sum_{i\ge0}b_{r,i}x_k^i$ with integers $|b_{r,i}|\le2^{d^k}$. Put
+\[
+U_s(z)=\sum_{r<D}\sum_{i\ge0}b_{r,i}z^{r+Di}.
+\]
+The exponents $r+Di$ are distinct, so the coefficients of $U_s$ are the digits. At a point of the grid $z^D=x_k$, so $U_s(z)=\sum_rv_rz^r=V(z)$. At the new points $G+E_s=T+z^{n+1}W_sV=R$. At the other points of the grid $E_s=0$ and $G=T=R$ by Lemma~\ref{lem:R}. So $G+E_s$ agrees with $R$ on the whole grid, and $R$ is its interpolant by Lemma~\ref{lem:interp}.
+\end{proof}
+
+The constant $A$ is now fixed. It depends only on $d$ and $t$, and so do $C_5,\dots,C_8$.
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+For every sequence $\epsilon=(\epsilon_s)_{s\ge2}$ in $\{1,-1\}$ run the construction with $\epsilon=0$ at step $1$ and $\epsilon=\epsilon_s$ at step $s\ge2$. Fix once and for all the choices made in Lemma~\ref{lem:approx} at each step, as functions of the data before that step. Let $F_\epsilon$ be the limit and $\cF$ the set of all $F_\epsilon$.
+
+By Lemma~\ref{lem:sum}, every $F_\epsilon$ lies in $z+z^2\Z[[z]]$, has positive coefficients from index $2$ on, and satisfies (i). By the remark after Lemma~\ref{lem:sum} and Lemmas~\ref{lem:R} and~\ref{lem:digits}, the interpolant of $F_\epsilon$ on the grid of $(k,m)$ is the polynomial $R$ chosen at that step. So $R_{k,m}\in\cO_{K_k}[1/2][z]$ and $h(R_{k,m})\le C_6d^kt^m$, which is (ii) with $B=C_6$. At step $1$ the data are the same for every $\epsilon$: the series is the seed, $N=1$, and $\theta_0=3$. So $F_\epsilon(1/2)=R_{0,0}\in2^{-L}\Z$ is the same dyadic rational for all $\epsilon$, which is (iii). For $k\ge1$, $F_\epsilon(2^{-d^k})=R_{k,0}$ generates $K_k$ by Lemma~\ref{lem:R}, and $K_0=\Q$. This is (iv). Since $[K_k:\Q]=t^k$ is unbounded, Lemma~\ref{lem:degrees} shows that $F_\epsilon$ is transcendental over $\C(z)$, which is (v).
+
+Let $\epsilon\ne\epsilon'$, and let $s$ be the first index with $\epsilon_s\ne\epsilon'_s$, say $\epsilon_s=1$. The two constructions agree before step $s$, so they produce the same $G$, $T$, $R_*$, $J$ and $Q$ at step $s$. Their constant coefficients of $Q'$ satisfy $q'\ge q_0+e^{-ANH}$ and $q''\le q_0-e^{-ANH}$. So the two polynomials $R=R_*+JQ'$ differ, since $J\ne0$. These are the interpolants of $F_\epsilon$ and $F_{\epsilon'}$ on the grid of $\pi_s$, so $F_\epsilon\ne F_{\epsilon'}$. Hence $\cF$ has the cardinality of the continuum.
+
+Finally let $\mathcal I\subseteq\cF$ be a maximal subset that is algebraically independent over $\Q(z)$. Every member of $\cF$ is algebraic over $\Q(z)(\mathcal I)$. The algebraic closure of a field generated over a countable field by an infinite set has the cardinality of that set, and is countable if the set is finite. Since $\cF$ is uncountable, $\mathcal I$ has the cardinality of the continuum. By Lemma~\ref{lem:descent}(b), every finite subset of $\mathcal I$ is algebraically independent over $\C(z)$. This completes the proof of Theorem~\ref{thm:A}. \qed
+
+\subsection{The cost of a correction}
+
+The exponent $1/\rho$ in Theorem~\ref{thm:A}(i) cannot be improved by a cleverer correction, and this is why $\varphi$ is the threshold on this side. The following proposition holds for every algebraic $\alpha$ with $0<|\alpha|<1$.
+
+\begin{proposition}\label{prop:cost}
+Let $L\ge1$ and let $k$ be the largest integer with $t^k\le L$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every polynomial $W=z^L+\sum_{i>L}w_iz^i$ with $W(x_k)=0$ satisfies $\log\|W\|_1\ge d^k\log(1/|\alpha|)\ge d^{-1}\log(1/|\alpha|)L^{1/\rho}$. In particular this holds if $W$ vanishes on every grid $z^{d^m}=x_{k'}$ with $t^{k'}(dt)^m\le L$.
+\item The polynomial $z^L\prod(1-x_{k'}^{-1}z^{d^m})$, the product over all pairs with $t^{k'}(dt)^m\le L$, vanishes on all these grids, and the logarithm of its norm $\|\cdot\|_1$ is $O(L^{1/\rho})$.
+\item Let $C'>0$. If $1/\rho>\gamma$, then for all large $L$ no power series $W=z^L+\sum_{i>L}w_iz^i$ with $\log(1+|w_i|)\le C'(1+i^\gamma)$ satisfies $W(x_k)=0$. If $1/\rho\le\gamma$, the polynomial in \textup{(b)} satisfies this coefficient bound for some $C'$ independent of $L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) From $W(x_k)=0$ we get $1=|\sum_{i>L}w_ix_k^{i-L}|\le|x_k|\,\|W\|_1$. So $\log\|W\|_1\ge\log(1/|x_k|)=d^k\log(1/|\alpha|)$. By the choice of $k$, $d^k=(t^k)^{1/\rho}>(L/t)^{1/\rho}=L^{1/\rho}/d$. The pair $(k,0)$ is among the frozen grids, since $t^k\le L$.
+
+(b) The logarithm of the norm is at most $\sum(d^{k'}\log(1/|\alpha|)+\log2)$ over the pairs. The estimate in the proof of Lemma~\ref{lem:sum} bounds this by $O(L^{1/\rho})$.
+
+(c) Using $(L+u)^\gamma\le L^\gamma+u^\gamma$ and $u^\gamma\le u$,
+\[
+\Bigl|\sum_{i>L}w_ix_k^{i-L}\Bigr|\le e^{C'(1+L^\gamma)}\sum_{u\ge1}e^{-u(d^k\log(1/|\alpha|)-C')}\le2e^{C'(2+L^\gamma)-d^k\log(1/|\alpha|)}
+\]
+once $d^k\log(1/|\alpha|)-C'\ge1$. Since $d^k>L^{1/\rho}/d$ and $1/\rho>\gamma$, the right side is less than one for large $L$, so $W(x_k)\ne0$. If $1/\rho\le\gamma$, the coefficients of the polynomial in (b) vanish below $L$ and are bounded by $\exp(O(L^{1/\rho}))\le\exp(O(i^\gamma))$ at every index $i\ge L$.
+\end{proof}
+
+So at index $L$, a correction that changes the coefficient of $z^L$ by one and preserves the value at $x_k$ costs $\gg L^{1/\rho}$ in logarithmic size, and Lemma~\ref{lem:sum} attains this order while preserving all the earlier grids at once. The coefficient bound \ref{I1} allows $L^\gamma$. The two exponents are compatible exactly when $\rho\ge\varphi$.
+\section{Finite rank below the threshold}\label{sec:rank}
+
+In this section $\rho<\varphi$, so $\lambda=1-\rho\gamma>0$. We prove Theorem~\ref{thm:B} and Corollary~B$'$. Everything rests on one auxiliary construction. A list of series is given, together with a list of basis monomials. Siegel's lemma produces an integral combination of small coefficients that vanishes to high order $n$ at the origin. The order $n$ is not known in advance. We evaluate the combination at the first row $x_k$ at which the first nonzero term dominates the tail, and compare with the Liouville inequality there. We write $N=d^k$ in this section and in Section~\ref{sec:recovery}.
+
+\subsection{The auxiliary combination}
+
+\begin{lemma}\label{lem:aux}
+Let $\alpha$ be algebraic with $0<|\alpha|<1$, let $r\ge1$, $k_0\ge0$ and $a_1,a_2,e_0>0$. There are $A\ge1$ and $C_*$, depending only on $d,t,\alpha,r,a_1,a_2$, with the following property. Let $g_1,\dots,g_r\in\Z[[z]]$ be algebraically independent over $\C(z)$, let $\ell\ge d^{k_0}$ be an integer, and let $b_1,\dots,b_M\in\Z[[z]]$ be linearly independent over $\C(z,g_1,\dots,g_r)$. Assume:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sum_h\log(1+M_{g_h}(s))\le a_1s^{-\rho}$ and $\log(1+M_{b_i}(s))\le a_1\ell s^{-\rho}$ for $0<s\le1$ and all $i$;
+\item for every $k\ge k_0$ the numbers $g_h(x_k)$ and $b_i(x_k)$ are algebraic, $\sum_hh(g_h(x_k))\le a_2N$ and $h(b_1(x_k),\dots,b_M(x_k))\le a_2\ell N$.
+\end{enumerate}
+Put $D=M(\ell+1)^{r+1}$. Then there is a nonzero combination
+\[
+f=\sum_{u,e,i}a_{u,e,i}\,z^ug_1^{e_1}\cdots g_r^{e_r}b_i,\qquad a_{u,e,i}\in\Z,\quad 0\le u,e_1,\dots,e_r\le\ell,\quad1\le i\le M,
+\]
+whose order $n=\ord_0f$ satisfies $n\ge\lfloor D/2\rfloor$, and with $T=\ell^{1-\gamma}n^\gamma$ the following hold for every $k\ge k_0$ with $N\ge AT$:
+\begin{equation}\label{eq:aux-row}
+\begin{gathered}
+0<|f(x_k)|\le\exp\bigl(-nN\log(1/|\alpha|)/2\bigr),\\
+n\le C_*\,\ell\,[E_k:\Q],
+\end{gathered}
+\end{equation}
+where $E_k=\Q(\alpha,g_1(x_k),\dots,g_r(x_k),b_1(x_k),\dots,b_M(x_k))$. If moreover $[E_k:\Q]\le e_0N^\rho$ for all $k\ge k_0$, then
+\begin{equation}\label{eq:aux-order}
+n\le C_*^{1/\lambda}(dA)^{\rho/\lambda}e_0^{1/\lambda}\,\ell^{1+\rho/\lambda}.
+\end{equation}
+\end{lemma}
+
+The constants do not depend on $M$, on the series $b_i$, on $e_0$ or on $\ell$. This uniformity is used in Section~\ref{sec:recovery}, where the list $b_1,\dots,b_M$ grows.
+
+\begin{proof}
+The $D$ series $z^ug^eb_i$ are linearly independent over $\C$. Indeed, a linear relation can be written $\sum_i\Phi_i(z,g)b_i=0$ with polynomials $\Phi_i$, so every $\Phi_i(z,g)$ vanishes, and then every $\Phi_i$ vanishes because $g_1,\dots,g_r$ are algebraically independent over $\C(z)$.
+
+\emph{Coefficients.} For each monomial $z^ug^eb_i$ we have $\log(1+M_{z^ug^eb_i}(s))\le\ell a_1s^{-\rho}+a_1\ell s^{-\rho}$ for $0<s\le1$, by the remark after Lemma~\ref{lem:analytic}. By Lemma~\ref{lem:analytic}(c), its coefficient of $z^q$ satisfies
+\begin{equation}\label{eq:aux-coeff}
+\log(1+|[z^q]z^ug^eb_i|)\le C_1\ell^{1-\gamma}(\ell+q)^\gamma,\qquad C_1=2a_1+1.
+\end{equation}
+
+\emph{Siegel's lemma.} Let $D'=\lfloor D/2\rfloor$ and let $Y=C_1\ell^{1-\gamma}(2D)^\gamma+\log(3D)+1$. Consider all choices of the $D$ coefficients $a_{u,e,i}$ among the integers $0,1,\dots,\lfloor e^Y\rfloor$. For $q<D'$ we have $\ell+q\le2D$, so the coefficient of $z^q$ in the combination is an integer of modulus at most $De^Y\exp(C_1\ell^{1-\gamma}(2D)^\gamma)$. The number of possible vectors of the first $D'$ coefficients is at most $(3De^{2Y-\log(3D)-1})^{D'}<e^{2YD'}\le e^{YD}$, while the number of choices is at least $e^{YD}$. So two choices give the same first $D'$ coefficients, and their difference $f$ has integer coefficients $|a_{u,e,i}|\le e^Y$ and order $n\ge D'$. It is nonzero by linear independence, so $n$ is finite. Since $\log(3D)+1\ll D^\gamma$ and $D\le2n+2\le4n$, we have $Y\le C_2T$ with $C_2$ depending only on $a_1,d,t$.
+
+\emph{The tail.} Let $f_q$ be the coefficient of $z^q$ in $f$. Then $f_n$ is a nonzero integer. For $u\ge0$, since $\ell\le n$, we have $(\ell+n+u)^\gamma\le(2n)^\gamma(1+u)$, so by \eqref{eq:aux-coeff}
+\[
+\log(1+|f_{n+u}|)\le\log D+Y+2C_1T(1+u)\le C_3T(1+u).
+\]
+Let $N\ge AT$. Then
+\[
+\Bigl|\sum_{u\ge1}f_{n+u}x_k^u\Bigr|\le\sum_{u\ge1}e^{C_3T(1+u)-uN\log(1/|\alpha|)}\le\sum_{u\ge1}e^{-uT(A\log(1/|\alpha|)-2C_3)}\le\frac12
+\]
+if $A\log(1/|\alpha|)\ge2C_3+2$, since $T\ge\ell\ge1$ and $\sum_{u\ge1}e^{-2u}=1/(e^2-1)<1/2$. Hence $|f(x_k)|\ge|x_k|^n/2>0$ and $|f(x_k)|\le|x_k|^n(e^{C_3T}+1)$. Since $T\le N/A$ and $n\ge1$, enlarging $A$ gives $|f(x_k)|\le\exp(-nN\log(1/|\alpha|)/2)$.
+
+\emph{The height.} The number $f(x_k)$ is an integral combination, with coefficient sum at most $De^Y$, of the numbers $x_k^ug(x_k)^eb_i(x_k)$. At each place the logarithm of the maximum of these numbers is at most $\ell(\log^+|x_k|_v+\sum_h\log^+|g_h(x_k)|_v)+\max_i\log^+|b_i(x_k)|_v$. Summing over the places,
+\[
+h(f(x_k))\le\log D+Y+\ell\bigl(Nh(\alpha)+a_2N\bigr)+a_2\ell N\le C_4\ell N,
+\]
+using $Y\le C_2T\le C_2N$ and $\log D\le\log(4n)\ll T\le N$. The Liouville inequality \eqref{eq:liouville} in $E_k$ gives $nN\log(1/|\alpha|)/2\le[E_k:\Q]C_4\ell N$. This is \eqref{eq:aux-row} with $C_*=2C_4/\log(1/|\alpha|)$.
+
+\emph{The order.} Let $k$ be the least integer with $d^k\ge AT$. Since $AT\ge\ell\ge d^{k_0}$, we have $k\ge k_0$, and $N<dAT$. Assuming $[E_k:\Q]\le e_0N^\rho$,
+\[
+n\le C_*\ell e_0(dAT)^\rho=C_*e_0(dA)^\rho\,\ell^{1+(1-\gamma)\rho}\,n^{\gamma\rho}.
+\]
+Since $(1-\gamma)\rho=\gamma$ and $1-\gamma\rho=\lambda$, this gives $n^\lambda\le C_*e_0(dA)^\rho\ell^{1+\gamma}$. Finally $(1+\gamma)/\lambda=1+\rho/\lambda$, because $\lambda+\rho=1+\rho-\rho\gamma=1+\gamma$. This is \eqref{eq:aux-order}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+Let $(K_k)$ be the tower of the theorem. We first check the hypotheses of Lemma~\ref{lem:aux} for a finite list. Let $g_1,\dots,g_r$ be algebraically independent series, each of which is either a series $G_{m,i}(z^{d^j})$ with $G_{m,i}$ a kernel series of a member of $\cF$, or a series $F(z^{d^j})$ with $F$ having data at depth zero at $\alpha$ in $(K_k)$. Let $J$ be the largest shift $j$ occurring. Take $M=1$ and $b_1=1$.
+
+By Lemma~\ref{lem:analytic}, and since $M_{g(z^{d^j})}(s)=M_g(d^js)\le M_g(s)$, hypothesis (a) holds with some $a_1$ depending on the list. The value of $G_{m,i}(z^{d^j})$ at $x_k$ is $G_{m,i}(x_{k+j})$. It is a coefficient of $R_{k+j,m}$, so it lies in $K_{k+j}$ and has height at most $Bd^{k+j}t^m$, where $B$ is the constant of the member in question. Similarly $F(x_{k+j})\in K_{k+j}$ has height at most $Bd^{k+j}$. So hypothesis (b) holds with $k_0=0$ and some $a_2$ depending on the list. All the values and $\alpha$ lie in $K_{k+J}$, and
+\[
+[K_{k+J}:\Q]\le[K_0:\Q]t^{k+J}=e_0N^\rho,\qquad e_0=[K_0:\Q]t^J.
+\]
+Lemma~\ref{lem:aux} therefore applies for all $\ell\ge1$, with $E_k\subseteq K_{k+J}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(i) Let $g_1,\dots,g_r$ be algebraically independent members of either generating set. By \eqref{eq:aux-order},
+\[
+\Bigl\lfloor\frac{(\ell+1)^{r+1}}2\Bigr\rfloor\le n\ll\ell^{1+\rho/\lambda}
+\]
+for all $\ell\ge1$. Letting $\ell\to\infty$ gives $r+1\le1+\rho/\lambda$, so $r\le r_*$. The transcendence degree of a field generated over $\C(z)$ by a set of series is the largest size of an algebraically independent finite subset of that set. This proves both statements of (i).
+
+(ii) By (i), the $r_*+1$ series $F,F(z^d),\dots,F(z^{d^{r_*}})$ are algebraically dependent over $\C(z)$. By Lemma~\ref{lem:descent}(b) they are dependent over $\Q(z)$. Clearing denominators gives $P$.
+
+(iii) Let $C'=C_*^{1/\lambda}(dA)^{\rho/\lambda}e_0^{1/\lambda}$ be the constant of \eqref{eq:aux-order}. For every $\ell$, the order of the combination of Lemma~\ref{lem:aux} satisfies $n\le C'\ell^{1+\rho/\lambda}$, so
+\[
+T=\ell^{1-\gamma}n^\gamma\le C'^\gamma\ell^{1-\gamma+\gamma+\gamma\rho/\lambda}=C'^\gamma\ell^{1/\lambda},
+\]
+because $1+\gamma\rho/\lambda=(\lambda+\gamma\rho)/\lambda=1/\lambda$. Let $\kappa_1>0$ be so small that $AC'^\gamma\kappa_1^{1/\lambda}\le1$. For large $k$ put $\ell=\lfloor\kappa_1N^\lambda\rfloor\ge1$. Then $AT\le N$, so \eqref{eq:aux-row} holds at this very row. Here $b_1=1$, so $E_k=\Q(\alpha,g_1(x_k),\dots,g_r(x_k))$. Since $n\ge\lfloor(\ell+1)^{r+1}/2\rfloor\ge\ell^{r+1}/2$, we get
+\[
+[E_k:\Q]\ge\frac{n}{C_*\ell}\ge\frac{\ell^r}{2C_*}\ge\kappa\,N^{r\lambda}=\kappa\,d^{kr\lambda}
+\]
+for all large $k$, with $\kappa>0$ depending on the list.
+
+(iv) We have $\rho<\lambda$ if and only if $\rho(1+\rho)<1+\rho-\rho^2$, that is, $2\rho^2<1$. Also $\rho<1/\sqrt2$ if and only if $d>t^{\sqrt2}$. In this case $\rho<\varphi$ and $r_*=0$. Let $F$ have data at depth zero at $\alpha$ in $(K_k)$. By (i), $F$ is algebraic over $\C(z)$. By Lemma~\ref{lem:polyacarlson}, $F$ is rational.
+\end{proof}
+
+\subsection{Monic laws}
+
+\begin{proof}[Proof of Corollary~B$'$]
+Assume that $F(\alpha)$ is algebraic for some algebraic $\alpha$ with $0<|\alpha|<1$. By Proposition~\ref{prop:laws}, $F$ satisfies \ref{I1}, the fields $K_k=\Q(\alpha,F(x_k))$ form a tower, and $F$ has interpolation data at $\alpha$ in $(K_k)$. In particular it has data at depth zero at $\alpha$ in $(K_k)$. Since $d>t^{\sqrt2}$, Theorem~\ref{thm:B}(iv) shows that $F$ is rational.
+\end{proof}
+
+The proof uses only the data at depth zero, namely \ref{I1}, the tower and the heights $h(F(x_k))\le Bd^k$. A rational $F$ takes algebraic values at all algebraic points, so the alternative in Corollary~B$'$ is sharp. For instance $P=z+Y^t-z^{dt}$ gives $F=z$. By Lemma~\ref{lem:polyacarlson}, for the series of Corollary~B$'$ being rational is equivalent to being algebraic over $\C(z)$.
+\section{Finiteness and countability}\label{sec:finite}
+
+We prove Theorem~\ref{thm:C}. Fix $\alpha$ and $C,B,D_0>0$. Call a series $H\in\Z[[z]]$ \emph{admissible for $(K_k)$} if it has data at depth zero at $\alpha$ in $(K_k)$ with constants $C,B$, where $(K_k)$ are number fields with $[K_k:\Q]\le D_0t^k$. Parts (i)--(iii) rest on one estimate. If two admissible series first differ at index $L$, their values at a suitable $x_k$ are distinct and very close, and the product formula forces the field they generate to have large degree.
+
+\subsection{The degree cost of a first difference}
+
+\begin{lemma}\label{lem:firstdiff}
+Fix $A>0$ with $A\log(1/|\alpha|)>2C+1$. There are $L_0$ and $\kappa>0$, depending only on $d,t,|\alpha|,C,B,A$, with the following property. Let $H$ and $G$ be admissible, for possibly different sequences of fields, and assume that they first differ at index $L\ge L_0$. Let $k$ be the least integer with $d^k\ge AL^\gamma$. Then
+\[
+0<|H(x_k)-G(x_k)|\le\exp\bigl(-Ld^k\log(1/|\alpha|)/2\bigr)\quad\text{and}\quad[\Q(H(x_k),G(x_k)):\Q]\ge\kappa L.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $H-G=\sum_{i\ge L}\delta_iz^i$. Then $\delta_L$ is a nonzero integer and $|\delta_i|\le2\exp(C(1+i^\gamma))$. Using $(L+u)^\gamma\le L^\gamma+u^\gamma$ and $u^\gamma\le u$,
+\[
+\Bigl|\sum_{u\ge1}\delta_{L+u}x_k^u\Bigr|\le2e^{C(1+L^\gamma)}\sum_{u\ge1}e^{u(C-d^k\log(1/|\alpha|))}\le4e^{C(2+L^\gamma)-AL^\gamma\log(1/|\alpha|)}
+\]
+when $d^k\log(1/|\alpha|)-C\ge1$. Since $A\log(1/|\alpha|)>2C+1$, the right side tends to zero as $L\to\infty$, and is at most $1/2$ for $L\ge L_0$. Hence $|H(x_k)-G(x_k)|\ge|x_k|^L/2>0$ and
+\[
+|H(x_k)-G(x_k)|\le|x_k|^L\bigl(2e^{C(1+L^\gamma)}+1\bigr)\le\exp\bigl(-Ld^k\log(1/|\alpha|)+CL^\gamma+C+2\bigr).
+\]
+Since $Ld^k\log(1/|\alpha|)\ge A\log(1/|\alpha|) L^{1+\gamma}$, enlarging $L_0$ gives the upper bound of the lemma.
+
+The difference $\xi=H(x_k)-G(x_k)$ is a nonzero algebraic number with $h(\xi)\le h(H(x_k))+h(G(x_k))+\log2\le(2B+\log2)d^k$. By the Liouville inequality \eqref{eq:liouville} in $\Q(H(x_k),G(x_k))$,
+\[
+Ld^k\log(1/|\alpha|)/2\le[\Q(H(x_k),G(x_k)):\Q]\,(2B+\log2)\,d^k.
+\]
+This is the second claim with $\kappa=\log(1/|\alpha|)/(2(2B+\log2))$.
+\end{proof}
+
+The least $k$ with $d^k\ge AL^\gamma$ satisfies $d^k\le\max\{1,dAL^\gamma\}$, so for large $L$
+\begin{equation}\label{eq:tk}
+t^k=(d^k)^\rho\le(dA)^\rho L^{\gamma\rho}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+We have $\gamma\rho=\rho^2/(1+\rho)<1$ if and only if $\rho<\varphi$, and $2\gamma\rho<1$ if and only if $(2\rho+1)(\rho-1)<0$, that is, $t<d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Fix $A$ as in Lemma~\ref{lem:firstdiff}.
+
+(i) Let $H\ne G$ be admissible for the same $(K_k)$, first differing at $L\ge L_0$. Both values at $x_k$ lie in $K_k$, so by Lemma~\ref{lem:firstdiff} and \eqref{eq:tk}
+\[
+\kappa L\le D_0t^k\le D_0(dA)^\rho L^{\gamma\rho}.
+\]
+Since $\gamma\rho<1$, this bounds $L$ by a constant depending only on $d,t,|\alpha|,C,B,D_0$. Let $J$ be the larger of this constant and $L_0$. Two admissible series for $(K_k)$ that agree through $c_J$ are equal. By \ref{I1} there are finitely many integer prefixes $(c_0,\dots,c_J)$, so finitely many series are admissible for $(K_k)$.
+
+(ii) Let $t<d$, and let $H\ne G$ be admissible for sequences $(K_k)$ and $(K'_k)$. Their values at $x_k$ lie in the compositum $K_kK'_k$, of degree at most $D_0^2t^{2k}\le D_0^2(dA)^{2\rho}L^{2\gamma\rho}$. Since $2\gamma\rho<1$, the argument of (i) applies to all admissible series together.
+
+(iii) Let $t=d$, so $\rho=1$ and $\gamma=1/2$. Suppose that infinitely many distinct series are admissible for nested sequences. Each coefficient takes finitely many values by \ref{I1}. By a diagonal argument there are distinct admissible series $G_1,G_2,\dots$ converging coefficientwise to a series $H\in\Z[[z]]$, and we may assume $G_n\ne H$ for all $n$. Let $(K_{n,k})_k$ be the nested sequence of fields for $G_n$. The uniform bound \ref{I1} gives locally uniform convergence on the unit disc, so $G_n(x_j)\to H(x_j)$ for each $j$. For fixed $j$ the numbers $G_n(x_j)$ have degree at most $D_0t^j$ and height at most $Bd^j$, so they take finitely many values by Northcott's theorem. Hence $G_n(x_j)=H(x_j)$ for all $n\ge n_j$. Put
+\[
+E_k=\Q(H(x_0),\dots,H(x_k)).
+\]
+For $n\ge\max_{j\le k}n_j$, nesting gives $E_k\subseteq K_{n,k}$, so $[E_k:\Q]\le D_0d^k$. In particular $H$ is admissible with the nested fields $E_j$ and the same constants $C$, $B$, $D_0$.
+
+Let $L_n$ be the index at which $G_n$ first differs from $H$. Coefficientwise convergence gives $L_n\to\infty$. Let $k_n$ be the least integer with $d^{k_n}\ge AL_n^{1/2}$, so $d^{k_n}\le dAL_n^{1/2}$ for large $n$. Fix $j$. For all large $n$ we have $k_n\ge j$, and both $E_{k_n}$ and $K_{n,k_n}$ contain $E_j$. Since $[E_{k_n}K_{n,k_n}:E_j]\le[E_{k_n}:E_j][K_{n,k_n}:E_j]$, Lemma~\ref{lem:firstdiff} gives
+\[
+\kappa L_n\le[E_{k_n}K_{n,k_n}:\Q]\le\frac{D_0^2d^{2k_n}}{[E_j:\Q]}\le\frac{D_0^2(dA)^2L_n}{[E_j:\Q]}.
+\]
+So $[E_j:\Q]\le D_0^2(dA)^2/\kappa$ for every $j$. Applying this bound with $j=k_n$,
+\[
+\kappa L_n\le[E_{k_n}:\Q]\,[K_{n,k_n}:\Q]\le\frac{D_0^2(dA)^2}{\kappa}\,D_0\,dA\,L_n^{1/2},
+\]
+which fails for large $n$. So only finitely many series are admissible for nested sequences.
+
+(iv) Let $\rho<\varphi$, and let $F$ have data at depth zero at some algebraic $\alpha$, in some tower, with some constants. By Theorem~\ref{thm:B}(ii) there is a least $b\ge0$ such that $F,F(z^d),\dots,F(z^{d^b})$ are algebraically dependent over $\Q(z)$.
+
+The series $F(z^d),\dots,F(z^{d^b})$ are algebraically independent over $\Q(z)$. Indeed, suppose $\Phi(z,F(z^d),\dots,F(z^{d^b}))=0$ with $\Phi\ne0$. Write $\Phi=\sum_{i<d}z^i\Phi_i(z^d,Y)$. The summands $z^i\Phi_i(z^d,F(z^d),\dots)$ have disjoint sets of exponents modulo $d$, so each vanishes. For some $i$ we have $\Phi_i\ne0$ and $\Phi_i(w,F(w),\dots,F(w^{d^{b-1}}))=0$ with $w=z^d$, which contradicts the minimality of $b$.
+
+So $F$ is algebraic over $\Omega=\Q(z,F(z^d),\dots,F(z^{d^b}))$. Clearing the denominators of its minimal polynomial gives $P\in\Q[z,Y_0,\dots,Y_b]$ with $P(z,F(z),\dots,F(z^{d^b}))=0$ and
+\[
+P_0:=\frac{\partial P}{\partial Y_0}\bigl(z,F(z),\dots,F(z^{d^b})\bigr)\ne0,
+\]
+because a minimal polynomial in characteristic zero is separable. Let $s=\ord_0P_0$.
+
+We claim that $F$ is the only series $G\in\Q[[z]]$ with $P(z,G(z),\dots,G(z^{d^b}))=0$ and $G\equiv F\pmod{z^{s+1}}$. Suppose $G\ne F$ is another one, and let $\Delta=G-F$, of order $l>s$. Expanding the polynomial $P$ in Taylor series around $(z,F(z),\dots,F(z^{d^b}))$,
+\[
+0=P_0\Delta(z)+\sum_{j=1}^b\frac{\partial P}{\partial Y_j}\bigl(z,F(z),\dots\bigr)\Delta(z^{d^j})+\Sigma,
+\]
+where $\Sigma$ is a finite sum of terms of degree at least two in $\Delta(z),\dots,\Delta(z^{d^b})$, with coefficients in $\Q[[z]]$. The first term has order exactly $s+l$. The others have order at least $\min\{dl,2l\}=2l>s+l$. This is a contradiction.
+
+So $F$ is determined by $b$, the polynomial $P$ and the prefix $(c_0,\dots,c_s)$. There are countably many such data. This proves (iv).
+\end{proof}
+
+Part (iv) does not use the point $\alpha$ beyond Theorem~\ref{thm:B}(ii). Finiteness concerns series and makes no assertion of algebraicity. When $2\rho^2<1$ every admissible series is rational by Theorem~\ref{thm:B}(iv).
+\section{Rational updates near the top of the rank range}\label{sec:recovery}
+
+We prove Theorem~\ref{thm:D}. Throughout, $\rho<\varphi$ and $F$ has interpolation data at $\alpha$ in a tower $(K_k)$ with constants $C,B$. The fields $V_m$, $U$, $U_j$ and the numbers $r\ge1$ and $p$ are as in the introduction. By Theorem~\ref{thm:B}(i), $r\le r_*\le\rho/\lambda$, so $p\ge0$. We write $N=d^k$.
+
+The proof has three steps. First we find bases of $V_m$ over a fixed $V_{m_0}$ consisting of monomials of low degree in the kernel series. Then Lemma~\ref{lem:aux}, applied with these bases, bounds $[V_m:V_{m_0}]$. Finally, a single equality $V_s=V_{s+1}$ propagates to all larger depths and yields the rational update.
+
+\subsection{Low-degree bases}
+
+Choose $m_0$ such that $V_{m_0}$ has transcendence degree $r$, and choose algebraically independent kernel series $g_1,\dots,g_r$ among the generators of $V_{m_0}$. Every extension $V_m/V_{m_0}$ with $m\ge m_0$ is then algebraic and finitely generated, hence finite. Put $b_m=[V_m:V_{m_0}]$ and, for $m>m_0$, $\beta_m=[V_m:V_{m-1}]$.
+
+By Theorem~\ref{thm:B}(ii) there is a least $b\ge0$ such that $F,F(z^d),\dots,F(z^{d^b})$ are algebraically dependent over $\Q(z)$. As in the proof of Theorem~\ref{thm:C}(iv), the series $F(z^d),\dots,F(z^{d^b})$ are algebraically independent over $\Q(z)$, and there is $P\in\Q[z,Y_0,\dots,Y_b]$ of degree $e\ge1$ in $Y_0$ with $P(z,F(z),\dots,F(z^{d^b}))=0$. Its leading coefficient in $Y_0$ is a nonzero polynomial in $z,Y_1,\dots,Y_b$, so it does not vanish at $(z,F(z^d),\dots,F(z^{d^b}))$. Enlarging $m_0$, we assume $m_0\ge b$.
+
+\begin{lemma}\label{lem:bases}
+Let $m>m_0$. There is a basis of $V_m$ over $V_{m_0}$ consisting of monomials in the kernel series $G_{j,i}$ with $m_0<j\le m$, whose total degree in the kernel series of depth $j$ is at most $(e-1)\log_2\beta_j$ for each $j$. In particular each basis monomial has total degree at most $(e-1)\log_2b_m$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a root of $w^{d^m}=z$. By Lemma~\ref{lem:reconstruction}(d), adjoining $w$ preserves the degrees $\beta_j$ and $b_m$. For $j\le m$ and $\zeta^{d^j}=1$ consider the series $F(\zeta z^{1/d^j})\in\C((w))$, where $z^{1/d^j}=w^{d^{m-j}}$. Since $F(\zeta z^{1/d^j})=\sum_{i<d^j}\zeta^iz^{i/d^j}G_{j,i}(z)$, the finite Fourier transform shows that, over $\C(w)$, the kernel series of depth $j$ and the series $F(\zeta z^{1/d^j})$, $\zeta^{d^j}=1$, span the same vector space. So $V_j(w)$ is generated over $V_{j-1}(w)$ by the series $F(\zeta z^{1/d^j})$.
+
+Substitute $z\mapsto\zeta z^{1/d^j}$ in the relation $P$. This substitution is an injective homomorphism of fields of Laurent series, and $(\zeta z^{1/d^j})^{d^q}=\zeta^{d^q}z^{1/d^{j-q}}$. For $j>m_0\ge b$ and $1\le q\le b$ the arguments of the later entries are therefore of the form $\zeta'z^{1/d^{j'}}$ with $0\le j'<j$, and the corresponding series lie in $V_{j-1}(w)$. So each $F(\zeta z^{1/d^j})$ is a root of a polynomial of degree $e$ over $V_{j-1}(w)$, with nonzero leading coefficient. Adjoin these series one at a time to $V_{j-1}(w)$, for $j=m_0+1,\dots,m$. Each adjunction has degree at most $e$, and the degrees of the adjunctions at depth $j$ have product $\beta_j$. So at most $\log_2\beta_j$ of them are nontrivial. The products of powers of the adjoined series, with exponents less than the degrees of the successive adjunctions, form a basis of $V_m(w)$ over $V_{m_0}(w)$. Their total degree in the series adjoined at depth $j$ is at most $(e-1)\log_2\beta_j$.
+
+Expanding each $F(\zeta z^{1/d^j})$ in the kernel series of depth $j$, each basis element becomes a $\C(w)$-linear combination of monomials in the kernel series with the same degree bounds at each depth. So these kernel monomials span $V_m(w)$ over $V_{m_0}(w)$, and we can choose $b_m$ of them forming a basis. They are linearly independent over $V_{m_0}(w)$, hence over $V_{m_0}$, and they span $V_m$ over $V_{m_0}$ because $[V_m:V_{m_0}]=b_m$.
+\end{proof}
+
+\subsection{The growth estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(i)}]
+Let $m>m_0$, and let $b_1',\dots,b_M'$, $M=b_m$, be the basis of Lemma~\ref{lem:bases}. These are integer series, linearly independent over $V_{m_0}\supseteq\C(z,g_1,\dots,g_r)$. Put
+\[
+\ell=\Bigl\lceil A_1\sum_{j=m_0+1}^mt^j\log(2\beta_j)\Bigr\rceil
+\]
+with a constant $A_1\ge1$ independent of $m$, fixed below. We check the hypotheses of Lemma~\ref{lem:aux} with constants $a_1,a_2,e_0$ independent of $m$.
+
+By Lemma~\ref{lem:analytic}(b), $\log(1+M_{G_{j,i}}(s))\le C't^js^{-\rho}$ for $0<s\le1$, uniformly in $j$ and $i$. So each $b_i'$ satisfies $\log(1+M_{b_i'}(s))\le C'(e-1)s^{-\rho}\sum_jt^j\log_2\beta_j\le\ell s^{-\rho}$ if $A_1\ge C'(e-1)/\log2$. The series $g_h$ are fixed. This gives hypothesis (a).
+
+The values of the kernel series of depth $j$ at $x_k$ are the coefficients of $R_{k,j}$. By \ref{I3}, their joint height is at most $Bd^kt^j$. Bounding the local maximum of the monomials $b_i'(x_k)$ depth by depth,
+\[
+h(b_1'(x_k),\dots,b_M'(x_k))\le\sum_{j=m_0+1}^m(e-1)\log_2(\beta_j)\,Bd^kt^j\le\ell N
+\]
+if also $A_1\ge(e-1)B/\log2$. The values $g_h(x_k)$ have height at most $Bd^kt^{m_0}$. All values lie in $K_k$, and $[K_k:\Q]\le[K_0:\Q]N^\rho$. This gives hypothesis (b) with $k_0=0$ and $e_0=[K_0:\Q]$.
+
+Lemma~\ref{lem:aux} now gives, with a constant $C_{10}$ independent of $m$,
+\[
+\frac{b_m\ell^{r+1}}2-1\le\Bigl\lfloor\frac{b_m(\ell+1)^{r+1}}2\Bigr\rfloor\le n\le C_{10}\ell^{1+\rho/\lambda},
+\qquad\text{so}\qquad b_m\le(2C_{10}+2)\ell^p.
+\]
+Since $\beta_j\le b_m$, we have $\ell\le2A_1t^{m+1}\log(2b_m)$, and so $b_m\le C_{11}(t^m\log(2b_m))^p$. If $p=0$, then $b_m$ is bounded. If $p>0$, take logarithms. Then $\log b_m\le\log C_{11}+pm\log t+p\log\log(2b_m)$, and $p\log\log(2b_m)\le\frac12\log b_m+O_p(1)$. So $\log(2b_m)\ll m+1$, and substituting back gives $b_m\ll((m+1)t^m)^p$.
+\end{proof}
+
+\subsection{Stabilization and the rational update}
+
+\begin{lemma}\label{lem:persist}
+If $V_s=V_{s+1}$ for some $s$, then $V_m=V_s$ for all $m\ge s$, so $U=V_s$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:reconstruction}(c), $V_s\subseteq\C(z,\sigma V_{s+1})=\C(z,\sigma V_s)$. By Lemma~\ref{lem:reconstruction}(a), every $u\in V_s$ can be written uniquely as $u=\sum_{i<d}z^i\sigma(u_i)$ with $u_i\in V_s$. The $u_i$ are the series formed by the coefficients of $u$ in the residue classes modulo $d$. For $u=G_{s,i}$ these are the kernel series $G_{s+1,i+d^su}$, by \eqref{eq:reconstruction}. Applying the same argument to the kernel series of depth $s+1$, which lie in $V_s$, and continuing by induction, every kernel series lies in $V_s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(ii)}]
+Let $t^p<2$. If $V_s\ne V_{s+1}$ for all $s\ge m_0$, then $b_m\ge2^{m-m_0}$, which contradicts (i). So by Lemma~\ref{lem:persist} there is $s$ with $U=V_s$. Let $S$ be the tuple of all kernel series of depth at most $s$. It contains $F=G_{0,0}$, and $U=\C(z,S)$. By Lemma~\ref{lem:reconstruction}(c), $U\subseteq U_1=\C(z,\sigma U)=\C(z,S(z^d))$. So every entry of $S(z)$ lies in $\C(z,S(z^d))$, and Lemma~\ref{lem:descent}(c) gives rational functions $R$ over $\Q$ with $S(z)=R(z,S(z^d))$, whose denominators do not vanish at $(z,S(z^d))$.
+
+\emph{The degree $\delta$.} The field $U_1=\C(z,S(z^d))$ is finitely generated, has transcendence degree $r$ by Lemma~\ref{lem:reconstruction}(a), and contains $U$, which also has transcendence degree $r$. So $\delta=[U_1:U]$ is finite. By Lemma~\ref{lem:reconstruction}(c) and (b), $[U_{j+1}:U_j]=[(U_1)_j:U_j]=[U_1:U]=\delta$, so $[U_j:U]=\delta^j$.
+
+\emph{The fields $L_k$.} The entries of $S(x_k)$ are coefficients of the polynomials $R_{k,j}$ with $j\le s$, so they lie in $K_k$. Since $\alpha\in K_0$, we get $L_k\subseteq K_k$. The denominator of $R$, evaluated at $(z,S(z^d))$, is a nonzero power series convergent on the unit disc. It vanishes at only finitely many of the points $x_k$, which tend to $0$. For larger $k$ we have $S(x_k)=R(x_k,S(x_{k+1}))$, so $S(x_k)\in L_{k+1}$. Hence $L_k\subseteq L_{k+1}=L_k(S(x_{k+1}))$ for large $k$.
+
+Now $U_1=U(S(z^d))$. Adjoin the entries $\sigma_1,\dots,\sigma_q$ of $S(z^d)$ to $U$ one at a time, with degrees $\delta_1,\dots,\delta_q$, so that $\delta_1\cdots\delta_q=\delta$. By Lemma~\ref{lem:descent}(d), for each $i$ there is a polynomial $\Psi_i$ over $\Q$ in $z$, the entries of $S(z)$, $\sigma_1,\dots,\sigma_{i-1}$ and a variable $Y$, of degree $\delta_i$ in $Y$, with root $Y=\sigma_i$, whose leading coefficient in $Y$ does not vanish as a series. For large $k$ none of these leading coefficients vanishes at $x_k$. Evaluating at $x_k$ shows that the $i$-th entry of $S(x_{k+1})$ has degree at most $\delta_i$ over $L_k$ adjoined the first $i-1$ entries. Hence $[L_{k+1}:L_k]\le\delta$ for all $k\ge k_1$, and $[L_k:\Q]\le[L_{k_1}:\Q]\delta^{k-k_1}$.
+
+\emph{Lower bounds.} Some $r$ entries of $S$ are algebraically independent over $\C(z)$. By Theorem~\ref{thm:B}(iii) applied to them, $[L_k:\Q]\ge\kappa d^{kr\lambda}$ for large $k$. Comparing with the upper bound gives $\delta\ge d^{r\lambda}$. Since $[K_k:\Q]\le[K_0:\Q]t^k=[K_0:\Q]d^{k\rho}$ and $\rho=\lambda(r+p)$,
+\[
+[K_k:L_k]=\frac{[K_k:\Q]}{[L_k:\Q]}\le\frac{[K_0:\Q]}{\kappa}\,d^{k(\rho-r\lambda)}=\frac{[K_0:\Q]}{\kappa}\,d^{k\lambda p}.
+\]
+
+\emph{Full steps.} Let $\delta=d^{r\lambda}$ and $a_k=[L_{k+1}:L_k]\le\delta$ for $k\ge k_1$. Then
+\[
+\kappa\delta^k\le[L_k:\Q]\le[L_{k_1}:\Q]\prod_{k_1\le i<k}a_i.
+\]
+If $a_i\le\delta-1$ for infinitely many $i$, the right side divided by $\delta^k$ tends to zero, which is impossible. So $a_k=\delta$ for all large $k$.
+
+\emph{The case $p=0$.} Then $d^{r\lambda}=d^\rho=t$, so $\delta\ge t$. For the upper bound fix $j\ge1$. The field $U_j=\C(z,S(z^{d^j}))$ contains $U$ and is algebraic over $V=\C(z,g_1,\dots,g_r)$, where $g_1,\dots,g_r$ are $r$ algebraically independent entries of $S$. A field generated by finitely many algebraic elements is the algebra they generate. So the monomials in $z$ and the entries of $S(z^{d^j})$ span $U_j$ over $V$, and we can choose a basis $b''_1,\dots,b''_M$ of such monomials, with $M=[U_j:V]$. These are integer series, linearly independent over $V$. Their values at $x_k$ are monomials in $x_k$ and the entries of $S(x_{k+j})$, which lie in $K_{k+j}$ and have height $O(d^{k+j}t^s)$. For $\ell$ beyond a threshold depending on $j$ and the list, hypotheses (a) and (b) of Lemma~\ref{lem:aux} hold with constants $a_1,a_2$ independent of $j$, and $[E_k:\Q]\le[K_0:\Q]t^jN^\rho$. Lemma~\ref{lem:aux} with $\rho/\lambda=r$ gives
+\[
+\frac{M\ell^{r+1}}2-1\le n\le C_{12}t^{j/\lambda}\ell^{r+1}
+\]
+for all large $\ell$, with $C_{12}$ independent of $j$. Hence $M\le(2C_{12}+2)t^{j/\lambda}=(2C_{12}+2)d^{rj}$, because $t^{1/\lambda}=d^{\rho/\lambda}=d^r$. Therefore $\delta^j=[U_j:U]\le[U_j:V]\le(2C_{12}+2)d^{rj}$ for every $j$, and $\delta\le d^r$.
+
+Finally $[K_k:\Q]\ge[L_k:\Q]\ge\kappa t^k$, while $[K_k:\Q]\le[K_0:\Q]\prod_{i<k}[K_{i+1}:K_i]$ with every factor at most $t$. The argument used for full steps shows $[K_{k+1}:K_k]=t$ for all large $k$.
+\end{proof}
+
+\subsection{The boundary case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(iii)}]
+Let $t^p=2$, and assume that the fields $V_m$ never stabilize. By Lemma~\ref{lem:persist}, $\beta_j\ge2$ for all $j>m_0$. Put $\Lambda_m=b_m/2^{m-m_0}=\prod_{m_0<j\le m}(\beta_j/2)\ge1$. In the proof of (i),
+\[
+\sum_{j=m_0+1}^mt^j\log(2\beta_j)=\sum_jt^j\bigl(2\log2+\log(\beta_j/2)\bigr)\le4\log2\cdot t^m+t^m\log\Lambda_m,
+\]
+since $t\ge2$. So $\ell\le C_{13}t^m(1+\log\Lambda_m)$. The bound $b_m\le(2C_{10}+2)\ell^p$ obtained there and $t^{mp}=2^m$ give
+\[
+2^{m-m_0}\Lambda_m\le(2C_{10}+2)C_{13}^p\,2^m(1+\log\Lambda_m)^p.
+\]
+So $\Lambda_m\ll(1+\log\Lambda_m)^p$, and $\Lambda_m$ is bounded. Every factor $\beta_j/2$ is at least one, and those with $\beta_j\ge3$ are at least $3/2$. So $\beta_j=2$ for all large $j$.
+\end{proof}
+
+The depth-weighted choice of $\ell$ is what makes (iii) work. A bound of the form $\ell\ll t^m\log b_m$ would only give $b_m\ll(m+1)^p2^m$, which allows degrees larger than two infinitely often.
+
+\begin{remark}\label{rem:examples}
+(a) Let $d>t$, so $\rho<1$. Then $\rho/\lambda<2$, because $\rho(1+\rho)<2(1+\rho-\rho^2)$ is equivalent to $(3\rho+2)(\rho-1)<0$. A transcendental $F$ has $r\ge1$, since $F=G_{0,0}\in U$, so $r=1$ and
+\[
+p=\frac{\rho}{\lambda}-1=\frac{2\rho^2-1}{1+\rho-\rho^2}.
+\]
+For $(d,t)=(7,4)$ we have $\rho=0.71241\ldots$, $p=0.012506\ldots$ and $t^p=1.0175\ldots<2$. So Theorem~\ref{thm:D}(ii) applies.
+
+(b) Let $(d,t)=(2,2)$. Then $\rho=1$, $\gamma=\lambda=1/2$ and $\rho/\lambda=2$. If $r=2$, then $p=0$ and part (ii) applies with $t\le\delta\le4$ and $[K_{k+1}:K_k]=2$ for large $k$. If $r=1$, then $t^p=2$ and part (iii) applies.
+
+(c) Let $F(z)=P(z,F(z^d))$ with $P\in\Z[z,Y]$ monic in $Y$, $P(0,0)=0$, and $Q_m$ as in the proof of Proposition~\ref{prop:laws}. Write $Q_m(z,Y)=\sum_{i<d^m}z^iA_i(z^{d^m},Y)$. Then $F(z)=\sum_iz^iA_i(z^{d^m},F(z^{d^m}))$. Comparing with $F(z)=\sum_iz^iG_{m,i}(z^{d^m})$ residue class by residue class gives $G_{m,i}=A_i(z,F)\in\Q[z,F]$. So $V_m=V_0=\C(z,F)$ for every $m$, and the conclusion of Theorem~\ref{thm:D}(ii) holds trivially, with $S=(F)$ and the law itself as the update. Theorem~\ref{thm:D} gives no information about the value $F(\alpha)$ of such a series.
+\end{remark}
+\section{Open questions}\label{sec:questions}
+
+Theorems~\ref{thm:A} and~\ref{thm:B} locate the transition for the rank exactly at $\rho=\varphi$. They leave open where the transition for algebraicity lies. Every series with data at depth zero is rational when $2\rho^2<1$, and transcendental series with interpolation data exist when $\rho\ge\varphi$.
+
+\begin{question}\label{q:alg}
+For which pairs $(d,t)$ with $1/\sqrt2\le\rho<\varphi$ is there an integer power series, transcendental over $\C(z)$, with interpolation data at some algebraic $\alpha$ in some tower?
+\end{question}
+
+A positive answer for a pair $(d,t)$ would not by itself bear on any particular functional equation. A negative answer would give, through Proposition~\ref{prop:laws}, the transcendence of $F(\alpha)$ for every transcendental solution of a monic law of degree $t$ over $\Z$ at every algebraic $\alpha$, as in Corollary~B$'$.
+
+\begin{question}\label{q:rank}
+Is the bound $r_*$ of Theorem~\ref{thm:B}(i) attained? That is, for $\rho<\varphi$ with $r_*\ge1$, is there a series with interpolation data at some algebraic $\alpha$ in some tower whose kernel series have rank $r_*$?
+\end{question}
+
+By Theorem~\ref{thm:D}, a series attaining the bound with $p=0$, as at $(d,t)=(2,2)$ with $r=2$, satisfies a rational Mahler equation on a finite tuple of kernel series, and its tower has relative degree exactly $t$ from some point on. A construction attaining the bound would have to produce such an equation.
+
+\section*{Use of AI}
+The author posed the problem, directed the work and is responsible for the
+results. The project used Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5
+and Claude Fable 5.2 from Anthropic in Claude Code. It also used GPT-6.2 Sol and
+GPT-6.3 Astra from OpenAI in Codex.
+
+\makeatletter
+\let\@biblabel\@defaultbiblabelstyle
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AF17}
+Boris Adamczewski and Colin Faverjon, \emph{{M{\'e}thode de {M}ahler :
+  relations lin{\'e}aires, transcendance et applications aux nombres
+  automatiques}}, Proc. London Math. Soc. (3) \textbf{115} (2017), no.~1,
+  55--90.
+
+\bibitem{AF}
+\bysame, \emph{{Mahler's method in several variables and finite automata}},
+  Ann. of Math. (2) \textbf{204} (2026), no.~2, 455--533.
+
+\bibitem{AlloucheShallit}
+Jean-Paul Allouche and Jeffrey Shallit, \emph{{Automatic Sequences: Theory,
+  Applications, Generalizations}}, Cambridge University Press, Cambridge, 2003.
+
+\bibitem{Andre1989}
+Yves Andr{\'e}, \emph{{{$G$}-functions and Geometry}}, Aspects of Mathematics,
+  no. E13, Friedr. Vieweg \& Sohn, Braunschweig, 1989.
+
+\bibitem{Bertrandias1964}
+Fran{\c{c}}oise Bertrandias, \emph{{Diam{\`e}tre transfini dans un corps
+  valu{\'e}. {A}pplication au prolongement analytique}}, S{\'e}minaire
+  {D}elange--{P}isot--{P}oitou. {T}h{\'e}orie des nombres \textbf{5} (1963/64),
+  1--13, Expos{\'e} no.~3.
+
+\bibitem{Bombieri1981}
+Enrico Bombieri, \emph{{On {$G$}-functions}}, Recent Progress in Analytic
+  Number Theory, {V}ol.~2 ({D}urham, 1979) (H.~Halberstam and C.~Hooley, eds.),
+  Academic Press, London, 1981, pp.~1--67.
+
+\bibitem{BombieriGubler}
+Enrico Bombieri and Walter Gubler, \emph{{Heights in {D}iophantine Geometry}},
+  New Mathematical Monographs, vol.~4, Cambridge University Press, Cambridge,
+  2006.
+
+\bibitem{Borel1894}
+{\'E}mile Borel, \emph{{Sur une application d'un th{\'e}or{\`e}me de {M}.
+  {H}adamard}}, Bull. Sci. Math. (2) \textbf{18} (1894), 22--25.
+
+\bibitem{BostCL2009}
+Jean-Beno{\^\i}t Bost and Antoine Chambert-Loir, \emph{{Analytic curves in
+  algebraic varieties over number fields}}, Algebra, Arithmetic, and Geometry:
+  in Honor of {Y}u.~{I}. {M}anin, {V}ol.~{I} (Yuri Tschinkel and Yuri Zarhin,
+  eds.), Progr. Math., Birkh{\"a}user, Boston, 2009, pp.~69--124.
+
+\bibitem{BCZ16}
+Richard~P. Brent, Michael Coons, and Wadim Zudilin, \emph{{Algebraic
+  independence of {M}ahler functions via radial asymptotics}}, Int. Math. Res.
+  Not. IMRN (2016), no.~2, 571--603.
+
+\bibitem{CDT2510}
+Frank Calegari, Vesselin Dimitrov, and Yunqing Tang, \emph{{Arithmetic holonomy
+  bounds and effective {D}iophantine approximation}},
+  \href{https://arxiv.org/abs/2510.04156}{arXiv:2510.04156}, 2025.
+
+\bibitem{CDT2025}
+\bysame, \emph{{The unbounded denominators conjecture}}, J. Amer. Math. Soc.
+  \textbf{38} (2025), no.~3, 627--702.
+
+\bibitem{Cantor1980}
+David~G. Cantor, \emph{{On an extension of the definition of transfinite
+  diameter and some applications}}, J. Reine Angew. Math. \textbf{316} (1980),
+  160--207.
+
+\bibitem{Carlson1921}
+Fritz Carlson, \emph{{{\"U}ber {P}otenzreihen mit ganzzahligen
+  {K}oeffizienten}}, Math. Z. \textbf{9} (1921), no.~1--2, 1--13.
+
+\bibitem{CLNous}
+Antoine Chambert-Loir and Camille No{\^u}s, \emph{{Potentiel et
+  rationalit{\'e}}}, \href{https://arxiv.org/abs/2305.17210}{arXiv:2305.17210},
+  2023.
+
+\bibitem{Dwork1960}
+Bernard Dwork, \emph{{On the rationality of the zeta function of an algebraic
+  variety}}, Amer. J. Math. \textbf{82} (1960), no.~3, 631--648.
+
+\bibitem{MT}
+Sean Litsey, \emph{{Algebraic independence of values of nonlinear {M}ahler
+  towers at every place}}, Hexagon 2612.07039, 2026.
+
+\bibitem{Marques2026}
+Diego Marques, \emph{{Algebraic values of transcendental power series with
+  geometric coefficient moduli}},
+  \href{https://arxiv.org/abs/2607.23851}{arXiv:2607.23851}, 2026.
+
+\bibitem{MarquesMoreira}
+Diego Marques and Carlos~Gustavo Moreira, \emph{{On the exceptional set of
+  transcendental functions with integer coefficients in a prescribed set: the
+  {P}roblems {A} and {C} of {M}ahler}}, J. Number Theory \textbf{218} (2021),
+  272--287.
+
+\bibitem{Nishioka96}
+Kumiko Nishioka, \emph{{Mahler Functions and Transcendence}}, Lecture Notes in
+  Mathematics, vol. 1631, Springer, Berlin, 1996.
+
+\bibitem{Philippon15}
+Patrice Philippon, \emph{{Groupes de {G}alois et nombres automatiques}}, J.
+  London Math. Soc. (2015), 596--614,
+  \href{https://arxiv.org/abs/1502.00942}{arXiv:1502.00942}.
+
+\bibitem{Polya1928}
+Georg P{\'o}lya, \emph{{{\"U}ber gewisse notwendige {D}eterminantenkriterien
+  f{\"u}r die {F}ortsetzbarkeit einer {P}otenzreihe}}, Math. Ann. \textbf{99}
+  (1928), no.~1, 687--706.
+
+\bibitem{Robinson1968}
+Raphael~M. Robinson, \emph{{An extension of {P}{\'o}lya's theorem on power
+  series with integer coefficients}}, Trans. Amer. Math. Soc. \textbf{130}
+  (1968), no.~3, 532--543.
+
+\bibitem{Stackel1895}
+Paul St{\"a}ckel, \emph{{Ueber arithmetische {E}igenschaften analytischer
+  {F}unctionen}}, Math. Ann. \textbf{46} (1895), no.~4, 513--520.
+
+\bibitem{Xie}
+Junyi Xie, \emph{{Algebraicity criteria, invariant subvarieties and
+  transcendence problems from arithmetic dynamics}}, Peking Math. J. \textbf{7}
+  (2024), no.~1, 345--398.
+
+\bibitem{Zorin1309}
+Evgeniy Zorin, \emph{{Algebraic independence and normality of the values of
+  {M}ahler's functions}},
+  \href{https://arxiv.org/abs/1309.0105}{arXiv:1309.0105}, 2013.
+
+\end{thebibliography}
+\end{document}
