@@ -10,7 +10,7 @@ Three results use finite inequalities verified by computer: Theorem 5 (an
 interval of failure near the angle 1/12, proved in Subsection 3.7),
 Theorem 8 (Lubinsky's angle, Subsection 4.3) and Theorem 20(a) (one common
 pair of consecutive indices on the disk of radius 1/8, Subsection 6.3). The
-paper points to these files in Subsection 1.6 and at each computation. For
+paper states each inequality where it is used, and Subsection 1.6 lists them. For
 Theorems 5 and 8 there is a script in exact rational arithmetic and a second
 script, written separately, in ball arithmetic. For Theorem 20(a) the single
 inequality is a finite recursion over 31 listed split points, checked in exact

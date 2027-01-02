@@ -331,7 +331,7 @@ theorem does and does not decide here.
 ### 18. Convergent subsequences of diagonal Padé approximants in the unit disk
 
 S. Litsey, *Convergent subsequences of diagonal Padé approximants in the unit disk* (2026), Hexagon preprint
-[`hexagon:2612.05210`](https://hexagonmath.org/2612.05210): LaTeX source and PDF in [`paper-pade/`](paper-pade/)
+[`hexagon:2612.05210`](https://hexagonmath.org/2612.05210) (version 4): LaTeX source and PDF in [`paper-pade/`](paper-pade/)
 (`diagonal-pade-hexagon.tex` is the single-file version). This paper has no Lean proof. It constructs a function analytic
 in the unit disk for which no finite list of diagonal subsequences converges at every point of the disk, disproving the
 open-disk form of Baker's patchwork conjecture (Lubinsky's Conjecture 3.9). It disproves Conjecture 6.12 of Aptekarev,
@@ -341,7 +341,7 @@ whose diagonal Padé approximants keep at least `n/8192` poles in a fixed compac
 on the function. For every function meromorphic in the disk and every `r < r_* = ((√17 − 1)/8)^(1/2) ≈ 0.6248`, the best
 chordal error among the approximants of indices `m, …, L` is at most `e^(−c_r L)` uniformly on `|z| ≤ r`, so every point of
 the disk of radius `r_*` has its own geometrically convergent subsequence, and on the disk of radius `1/8` one pair of
-consecutive approximants serves all points at once. An appendix shows that the Hankel determinant inequalities behind
+consecutive approximants serves all points at once. For a function analytic near the closed disk and every large `N`, some approximant of index `n` in `[N, 3N]` has error below `e^(−n)` on `|z| ≤ s` off a set of capacity `O(s^4)`, and the power four is sharp; more generally the sharp power for blocks of consecutive indices is `max{2, (A+1)/(1+b)}`. For functions meromorphic in the plane it proves Lubinsky's Conjecture 3.11, one diagonal subsequence converging locally uniformly off the poles, when `f = a/b` with entire `a`, `b` and `log log M(R) = R^(o(1))` along a sequence of radii (in particular for all quotients of entire functions of finite order), or when the best rational errors on a small disk satisfy `liminf E_nn^(1/(n log log n)) = 0`. An appendix shows that the Hankel determinant inequalities behind
 these results are not stable under multiplication by analytic functions. Whether some
 subsequence converges in capacity is equivalent to an asymptotic condition on finite Taylor jets that no bounded jet
 decides, and for computable coefficients it is a `Π⁰₂`-complete question. For the Rogers–Ramanujan continued fraction at an
