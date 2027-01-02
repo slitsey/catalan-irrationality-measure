@@ -1,0 +1,135 @@
+\section{The rows at resonances of large degree}\label{ap:rows}
+
+This appendix proves Proposition~\ref{pr:rows} for \(m\ge256\).
+The idea is to expand the kernel polynomial \(P\) in a basis built from \(\cos(uz)/\cos z\) and \(\sin((1-u)z)/\cos z\), in which the kernel equation becomes a triangular system with nonnegative coefficients.
+The weights of the expansion then have explicit size, and the three rows can be estimated from them.
+The scale row and the marked row follow from positivity alone.
+The quadratic row needs a comparison of the even and odd parts of \(\mathsf F\) and \(\mathsf D\) with explicit trigonometric functions, because the product \(\mathsf F\mathsf D\) is differentiated \(m\) times.
+
+Throughout, \(m\ge256\) is even, \(l=l_m\), \(b=1+l\), \(x=l/b\), \(y=-l\), \(\tau=2^{-m}\) and \(p=x^m\).
+Since \(x<1/2\), one has \(p<\tau\), and \(1-l^m=p\) gives \(1-l\le1.001\,\tau/m\).
+All three rows are homogeneous of degree one in \(P\), so we may normalize \(P\) by a positive factor.
+
+\begin{proposition}\label{pr:rowslarge}
+For every even \(m\ge256\), \(I>0\), \(M<0\) and \(Q>0\).
+\end{proposition}
+
+\emph{The coefficients of \(\sec+\tan\).}
+Put \(\omega=\pi/2\), \(z=\omega s\), and let \(\gamma_j\) be the coefficient of \(s^j\) in \(\sec z+\tan z\).
+Partial fractions give \(\gamma_0=1\) and, for \(j\ge1\),
+\[
+ \gamma_j=\frac4\pi\sum_{a\ge0}\frac{(-1)^a}{(2a+1)^{j+1}}\quad(j\text{ even}),\qquad \gamma_j=\frac4\pi\sum_{a\ge0}\frac1{(2a+1)^{j+1}}\quad(j\text{ odd}).
+\]
+So \(\gamma_1=\pi/2\), \(\gamma_2=\pi^2/8\), \(1\le\gamma_j\le1.58\) for all \(j\), \(\gamma_j\ge1.2\) for \(j\ge1\), and \(|\gamma_n-4/\pi|\le2\cdot3^{-n}\) for \(n\ge0\).
+
+\emph{A positive expansion of the kernel.}
+For \(j\ge0\) let \(U_j(u)\) be the coefficient of \(s^j\) in \(\cos(uz)/\cos z\) if \(j\) is even, and in \(\sin((1-u)z)/\cos z\) if \(j\) is odd.
+It is a polynomial of degree \(j\) in \(u\).
+Differentiating the generating functions at \(u=0\) and \(u=1\) shows that for weights \(w_i\) and \(P=\sum_iw_iU_i\),
+\[
+\begin{gathered}
+ P^{(j)}(0)=(-1)^{j/2}\omega^jS_j,\qquad P^{(j)}(1)=(-1)^{j/2}\omega^jw_j\qquad(j\text{ even}),\\
+ P^{(j)}(0)=(-1)^{(j+1)/2}\omega^jw_j,\qquad P^{(j)}(1)=(-1)^{(j+1)/2}\omega^jS_j\qquad(j\text{ odd}),
+\end{gathered}
+\]
+where \(S_j=\sum_{i\ge j}\gamma_{i-j}w_i\).
+Indeed at \(u=0\) the derivatives of \(\cos(uz)/\cos z\) are \(\pm z^j\sec z\) or \(0\), and those of \(\sin((1-u)z)/\cos z\) are \(\pm z^j\tan z\) or \(\pm z^j\), and at \(u=1\) the roles are exchanged.
+Taylor expansion at \(u=0\) shows that \(P=P\circ\mathsf C+P\circ\mathsf B\) holds if and only if \((1-y^j)P^{(j)}(0)=x^jP^{(j)}(1)\) for every \(j\).
+By the formulas above this is \(w_j=a_jS_j\) for every \(j\), with
+\[
+ a_j=\frac{1-l^j}{x^j}\quad(j\text{ even}),\qquad a_j=\frac{x^j}{1+l^j}\quad(j\text{ odd}).
+\]
+Here \(a_0=0\), \(a_m=1\), and \(a_j<1\) for \(j<m\), because \(x^j+l^j\) decreases strictly in \(j\) and equals \(1\) at \(j=m\).
+So choose \(w_m>0\), solve \(w_j(1-a_j)=a_j\sum_{i>j}\gamma_{i-j}w_i\) downward, and normalize \(\sum_iw_i=1\).
+All weights are nonnegative, \(w_0=0\), and \(P^{(m)}=(-1)^{m/2}\omega^mw_m\), so \(P\) is a positive multiple of the kernel polynomial of Section~\ref{su:celcont}.
+
+\emph{Size of the weights.}
+For even \(j<m\) the mean value theorem gives \(1-l^j=1-(1-p)^{j/m}\le(j/m)p/(1-p)\), so \(a_j\le2^{j-m}\).
+For odd \(j\), \(l^j\ge1-p\) gives \(a_j\le.501\cdot2^{-j}\).
+Hence \(\sum_{j<m}a_j<1/3+.501\cdot2/3<.668\) and \(\max_ja_j<.251\).
+Let \(t_j=\sum_{i\ge j}w_i\), so \(t_0=1\).
+From \(S_j\le w_j+1.58\,t_{j+1}\) one gets \(w_j\le1.58a_jt_{j+1}/(1-a_j)\), so \(t_j/t_{j+1}\le\exp(1.58a_j/.749)\), and
+\[
+ w_m=t_m\ge\exp(-1.58\cdot.668/.749)>.24 .
+\]
+Since \(S_i\le1.58\), the even weights satisfy \(w_i\le1.58\cdot2^{i-m}\) and the odd weights \(w_i\le.80\cdot2^{-i}\).
+Put \(A_0=(4/\pi)\sum_{i\text{ even}}w_i\), so \(.30<A_0<1.28\), and \(b_j=2^{-j}+2^{j-m}\).
+Writing \(S_j-A_0=\sum_{i\ge j}(\gamma_{i-j}-4/\pi)w_i+(4/\pi)\bigl(\sum_{i\ge j,\,i\text{ odd}}w_i-\sum_{i<j,\,i\text{ even}}w_i\bigr)\) and using the bounds above gives \(|S_j-A_0|\le10.9\cdot2^{j-m}+3.3\cdot2^{-j}\le20b_j\).
+For odd \(j\le m\) one has \(|2^ja_j-1/2|\le3\tau\), so
+\begin{equation}\label{eq:rowsweights}
+ |S_j-A_0|\le20b_j,\qquad |w_j-2^{-j-1}A_0|\le30\cdot2^{-j}b_j\quad(j\text{ odd}).
+\end{equation}
+
+\emph{The scale row.}
+Integration of the generating functions over \([0,1]\) gives \(\tan z/z\) and \((\sec z-1)/z\), so \(\int_0^1U_i=\gamma_{i+1}/\omega\) for both parities.
+Hence \(I=\sum_iw_i\gamma_{i+1}/\omega\ge1.2/\omega>.75\).
+
+\emph{The marked row.}
+For \(0\le v\le1\) let \(c_j(v)\) and \(d_j(v)\) be the coefficients of \(s^j\) in \(\cos(vz)/\cos z\) and \(\sin(vz)/\cos z\).
+Then \(c_0=1\), \(c_j''=-\omega^2c_{j-2}\), \(c_j'(0)=0\) and \(c_j(1)=0\) for \(j\ge1\), so by induction \(c_j\) is nonnegative and nonincreasing on \([0,1]\).
+Also \(d_j'=\omega c_{j-1}\) and \(d_j(0)=0\), so \(d_j\ge0\).
+For odd \(i\), \(U_i'(u)=-\omega c_{i-1}(|1-u|)\le0\) on \([0,2]\), and \(U_1'=-\omega\).
+For even \(i\), \(U_i'=-\omega d_{i-1}\le0\) on \([0,1]\).
+On \([1,2]\), differentiating \(U_i(u)+U_i(2-u)=2[s^i]\cos((u-1)z)\) shows that the positive part of \(U_i'\) is at most \(2\omega^i/(i-1)!\).
+Now \(w_1=a_1S_1\ge a_1=l/b^2>.24\), since \(S_1\ge\sum_{i\ge1}w_i=1\).
+So on \([0,2]\),
+\[
+ P'\le-.24\,\omega+\sum_{i\ge2\text{ even}}1.58\cdot2^{i-m}\frac{2\omega^i}{(i-1)!}\le-.377+3.16\cdot2^{-m}\pi\eul^{\pi}<0 .
+\]
+Since \(\mathsf C([-bl,b])=[1-l^2,b]\subset[0,2]\) and \(1/l-xu\ge1/l-l>0\) on \([-bl,b]\), which carries \(\rho\), we get \(M<0\).
+
+\emph{The quadratic row.}
+The first term of \(Q\) is \(m(x^{m-1}+bl^{m-1})I/b\ge ml^mI>190\), since \(m-1\) is odd.
+It remains to bound the second term \(b\int(\mathsf F\mathsf D)^{(m)}d\mu/P^{(m)}\), and since \(|P^{(m)}|=\omega^mw_m>.24\,\omega^m\) it suffices to prove
+\begin{equation}\label{eq:rowsint}
+ \Bigl|\int(\mathsf F\mathsf D)^{(m)}\,d\mu\Bigr|\le.42\,\omega^m .
+\end{equation}
+Then the second term has modulus at most \(2\cdot.42/.24<4\), and \(Q>0\).
+
+Write \(\phi_e\) and \(\phi_o\) for the even and odd parts of a function \(\phi\) of \(u\).
+From \(\mathsf F'(u)=-xP(\mathsf C(u))=-x(P(u)-P(-lu))\) and \(\mathsf D(u)=P'(-lu)\),
+\[
+ \mathsf F^{(j)}(0)=-x\bigl(1-(-l)^{j-1}\bigr)P^{(j-1)}(0)\quad(j\ge1),\qquad \mathsf D^{(j)}(0)=(-l)^jP^{(j+1)}(0).
+\]
+Compare with the functions
+\[
+ f_e=-\frac{A_0}\omega\cos\frac{\omega u}2,\quad d_e=-\frac{A_0\omega}4\cos\frac{\omega u}2,\quad f_o=\frac{A_0\tau}{2m}\Bigl(\frac{\sin\omega u}\omega-u\cos\omega u\Bigr),\quad d_o=A_0\omega\sin\omega u .
+\]
+Measure the \(j\)th derivative at \(0\) in units of \(\omega^{j-1}\) for \(\mathsf F,f_e,f_o\) and of \(\omega^{j+1}\) for \(\mathsf D,d_e,d_o\).
+By the formulas for \(P^{(j)}(0)\), the expansion \eqref{eq:rowsweights}, \(1-l^j\le j(1-l)\) and \(|1-l^j-j(1-l)|\le j^2(1-l)^2/2\), the derivatives of each pair have the same signs, and in these units
+\[
+ \begin{array}{c|c|c}
+ \text{pair}&\text{each member at most}&\text{difference at most}\\\hline
+ \mathsf F_e,f_e & 50\cdot2^{-j} & 500\cdot2^{-j}b_j\\
+ \mathsf D_e,d_e & 2\cdot2^{-j} & 500\cdot2^{-j}b_j\\
+ \mathsf F_o,f_o & 3\tau(1+j/m) & 500\,\tau(1+j/m)\,b_j\\
+ \mathsf D_o,d_o & 2 & 500\,b_j
+ \end{array}
+\]
+For example, for even \(j\ge2\) the signed magnitudes in the first row are \(x(1+l^{j-1})w_{j-1}\) and \(A_02^{-j}\), and for odd \(j\) in the last row they are \(l^jS_{j+1}\) and \(A_0\).
+At \(j=0\) in the first row, \(|\mathsf F(0)|\omega\le\omega\sup_{[1,b]}|P|\le(1.58\cosh\pi+.80\sinh(\pi/2))\omega<32\), from the Taylor series of \(P\) at \(0\).
+Above the degrees of \(\mathsf F\) and \(\mathsf D\) the differences are the members of the model functions, and \(b_j\ge1\) there.
+
+For \(G=\mathsf F\mathsf D\) one has \(G_e=\mathsf F_e\mathsf D_e+\mathsf F_o\mathsf D_o\) and \(G_o=\mathsf F_e\mathsf D_o+\mathsf F_o\mathsf D_e\).
+By Leibniz's rule, \(|ab-a'b'|\le|a-a'||b|+|a'||b-b'|\) and \(\sum_j\binom Njb_j=(3/2)^N+\tau3^N\),
+\[
+\begin{gathered}
+ \frac{|(G_e-f_ed_e-f_od_o)^{(N)}(0)|}{\omega^N}\le28500\Bigl(1+\frac Nm\Bigr)(2^{-N}+\tau)\bigl((3/2)^N+\tau3^N\bigr),\\
+ \frac{|G_o^{(N)}(0)|}{\omega^N}\le106\Bigl(1+\frac Nm\Bigr)(3/2)^N .
+\end{gathered}
+\]
+The measure \(\mu\) is carried by \([-bl,b]\subset[-2,2]\).
+Taylor summation at \(N=m+r\) on \(|u|\le2\), with \(\sum_{r\ge0}(2+r/m)(3\pi)^r/r!\le(2+3\pi/m)\eul^{3\pi}\), bounds the \(m\)th derivative of \(G_e-f_ed_e-f_od_o\) there by \(3\cdot10^9(3/4)^m\omega^m\).
+For the odd part, the invariance of \(\mu\) under the pair \((\mathsf C,\mathsf B)\) with weights \((p,l^m)\) gives, for every odd function \(J\),
+\[
+ 2\int J\,d\mu=p\int J(\mathsf C(u))\,d\mu+\int\bigl(J(u)-l^mJ(lu)\bigr)\,d\mu .
+\]
+Apply it to \(J=G_o^{(m)}\).
+Since \(p\le\tau\), \(1-l^m=p\) and \(1-l\le1.001\tau/m\), and \(J\) and \(J'\) are bounded on \([-2,2]\) by Taylor summation with the bound for \(G_o\), this gives \(|\int G_o^{(m)}d\mu|\le10^8(3/4)^m\omega^m\).
+Finally \(f_ed_e=A_0^2(1+\cos\omega u)/8\) and \(f_od_o=A_0^2\tau(1-\cos2\omega u-\omega u\sin2\omega u)/(4m)\).
+Differentiating \(m\) times, with \(\tau2^m=1\) and \(|u|\le2\),
+\[
+ \bigl|(f_ed_e)^{(m)}\bigr|\le\frac{A_0^2\omega^m}8,\qquad \bigl|(f_od_o)^{(m)}\bigr|\le\frac{A_0^2\omega^m}{4m}\Bigl(1+2\omega+\frac m2\Bigr)\le.13\,A_0^2\omega^m .
+\]
+So \(|\int(f_ed_e+f_od_o)^{(m)}d\mu|\le.255\,A_0^2\omega^m<.418\,\omega^m\), and with the two exponentially small errors this proves \eqref{eq:rowsint}.
+This completes the proof of Proposition~\ref{pr:rowslarge}.

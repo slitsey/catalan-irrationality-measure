@@ -1,0 +1,593 @@
+\section{The profile at large orders}\label{ap:hyper}
+
+This appendix proves the enclosure of the profile used in Section~\ref{su:hyplarge}.
+Write \(\sT=2L=-2\log q\), \(t=-\log c\), \(w=r/\sT\) with \(r=-\log G\), and \(b=-\log\lambda=L/d\).
+The band constants of Section~\ref{su:unitscript} give \(b\le.275\) for \(d\ge10\).
+Split \([0,.275]\) into the nine panels with endpoints \(0,.006,.015,.030,.055,.085,.130,.180,.225,.275\), and let \(P(v)\) be the polynomial graph of Section~\ref{su:prgraph} on the panel containing \(b\).
+
+\begin{cat}\label{pr:profile}
+For every real \(d\ge10\), at its actual \(b\), the true data \(q\), \(c\) and the ordinary Chebyshev coefficients \(p_j=[T_j](r/\sT)\) in \(2x-1\) satisfy
+\[
+\begin{gathered}
+ 90|q-q_*|+\sum_{j<116}(j+1)^2\bigl|[T_j](r/\sT)-p_{*,j}\bigr|\le10^{-22},\\
+ |[T_j](r/\sT)|\le1.64(2.8)^{-j}\quad(j\ge116),
+\end{gathered}
+\]
+where \(q_*\) and \(p_*=\sum_jp_{*,j}T_j(2x-1)\) are the components of the graph.
+\end{cat}
+
+The proof combines a necessary interpolation identity for the true orbit (Sections~\ref{su:prA}--\ref{su:prtrue}), residual and inverse bounds for the graphs checked in ball arithmetic (Sections~\ref{su:prgraph}--\ref{su:prjac}), and a continuity argument that keeps the true data inside a thin tube around the graphs (Section~\ref{su:prsep}).
+The graphs themselves were produced by approximate Newton steps; how they were produced does not enter.
+
+\subsection{An interpolation identity}\label{su:prA}
+
+Use the real parameter \(A=-2\log\lambda\), so \(s=\eul^{-A}\).
+At the actual solution put \(w=r/\sT\), \(y_i=G^{2i}(0)=U(s^i)\), \(a_i=s^i\).
+For \(N\ge1\) one has
+\[
+ G^{2N}(qx)=U(s^N \eul^{-A w(x)}).
+\]
+This follows from \(E(qx)=\eul^{-A w(x)}\) and \(E\circ G=-\lambda E\).
+In particular \(G(c)=c,\ G'(c)=-\lambda\) and these orbit equations hold in the same chart.
+The identity provides a way of using finite true orbit samples without assuming an asymptotic rate for the branch.
+
+Let \(I\) be any finite set of distinct nonnegative indices containing \(N\), and \(P\) the ordinary interpolation polynomial with \(P(a_i)=y_i\) for \(i\in I\).
+Put \(b=s^N(\eul^{-Aw}-1)\) and \(d_i=\min(s^{-1}-a_i,\lambda^{-1}+a_i)\).
+In any complex unital Banach algebra of holomorphic functions with norm one for the unit and \(\|b\|<d_N\),
+\begin{equation}\label{eq:hm4}
+ \left\|G^{2N}(q\,\cdot)-P(a_N+b)\right\|
+ \le |U'(a_N)|\,\frac{\|b\|}{1-\|b\|/d_N}
+       \prod_{i\in I\setminus\{N\}}\frac{\|b+a_N-a_i\|}{d_i}.
+\end{equation}
+Here the left side means the germ continued by the displayed identity where necessary.
+Indeed the Pick representation at \(a_N\) writes \(U(a_N+v)=y_N+U'(a_N)\int v/(1-vZ)\,d\pi(Z)\), with \(Z=1/(p-a_N)\) for a pole parameter \(p\) outside \((-\lambda^{-1},s^{-1})\), including \(Z=0\).
+These are the endpoints of the continuation of \(U\) in Section~\ref{su:unitstart}.
+Subtracting the Lagrange polynomial of the kernel leaves exactly
+\[
+ \frac{b}{1-bZ}\prod_{i\ne N}\frac{b+a_N-a_i}{p-a_i}.
+\]
+This follows by multiplying through by \(1-bZ\) and checking the zeros and the value at the pole.
+Integration proves \eqref{eq:hm4}.
+For instance the derivative prefactor can be eliminated using
+\[
+ |U'(a_N)|\le\frac{y_{N+1}-y_N}{a_N-a_{N+1}}
+             \left(1+\frac{a_N-a_{N+1}}{d_N}\right),
+\]
+by the same positive kernel formula.
+All identities are necessary for the actual solution.
+No converse for finite interpolation equations is being used.
+
+\subsection{An a priori disk for the profile}\label{su:prB}
+
+There is a disk for the unknown profile in \eqref{eq:hm4} that can be certified without solving a nonlinear problem.
+Put \(\zeta=(x-1/2)/.8\) and use the absolute Taylor norm in \(\zeta\).
+For every \(d\ge10\),
+\begin{equation}\label{eq:hm14}
+                    \|w\|=\|r/\sT\|<.82.
+\end{equation}
+This supplies an a priori tail bound for collocation along the entire remaining branch.
+
+Use the symmetric Pick representation of Section~\ref{su:unitpick}, writing \(A=\nu \sT,\ B_0(y)=2\tanh(Ay/2)/A,\ p=B_0(t/\sT),\ \alpha=p \eul^t\).
+The data give
+\[
+ A\le .55,\quad p\le.17,\quad \alpha\le .400,\quad
+ 0<m\le.610,\quad 0<v\le.140,\quad U_*:=1+A^2/12<1.05 .
+\]
+Here \(v\) is the variance and \(m\) the mean in Section~\ref{su:unitpick}.
+For the first three bounds take the band constants \(T_1,T_2,t_2\) from order ten on and use \(T_2/d_{\min},t_2/T_1,t_2 \eul^{t_2}/T_1\), respectively.
+The largest bound on \(\alpha\) is less than .39935 in the band from 16 to 18.
+In particular \(p\ge .388\alpha\).
+
+Write \(M_0=r'(0)\), \(z=M_0 x/\sT\).
+To invert \(f\) we must solve
+\begin{equation}\label{eq:hm15}
+ B=a(1-vB^2H(B)),\qquad a=\frac{z}{1-mz},\qquad
+ H(B)=\int(1+uB)^{-1}\,d\pi_1(u),\quad 0\le u\le U_* .
+\end{equation}
+Indeed \(M_0 f(Ty)/\sT =B_0(y)/(1+m B_0(y)-v B_0(y)^2 H(B_0(y)))\).
+At the point \(t\), \(f(t)=c\) gives \(\gamma=M_0/\sT =\alpha/(1+mp-vp^2H(p))\le.400\), using \(m\ge.320\).
+Since \(a\) has nonnegative coefficients in \(\zeta\), its norm is its value at \(\zeta=1\), that is at \(x=1.3\), where \(z=1.3\gamma\):
+\[
+ \|a\|=\frac{1.3\gamma}{1-1.3m\gamma}=\frac{1.3\alpha}{1-m(1.3\alpha-p)-vp^2H(p)} .
+\]
+With \(\alpha\le.400\), \(p\ge.388\alpha\), \(p\le.17\) and \(0\le H\le1\) this gives
+\[
+ \|a\|\le\frac{.520}{1-.610(1.3-.388)(.400)-.140(.17)^2}<.68,
+ \quad
+ \frac{a(0)}{\|a\|}=\frac{.5}{1.3}\frac{1-1.3m\gamma}{1-.5m\gamma}>.299 .
+\]
+Here \(a(0)\) is the value at \(\zeta=0\).
+On the norm ball \(\|B-a\|\le.12\) we have \(\|B\|<.8\).
+The reciprocal kernel costs at most
+\[
+       (1-1.05(.68(1-2(.299))+.12))^{-1}<1.71,
+\]
+by expanding about \(1+u\,a(0)\).
+The perturbation in \eqref{eq:hm15} has norm below \(.105\), since \(.68(.14)(.8)^2(1.71)<.105\).
+Its derivative has norm below \(.45\), since
+\[
+ .68(.14)\bigl(1.6(1.71)+.64(1.05)(1.71)^2\bigr)<.45 .
+\] This proves a unique analytic solution in the ball.
+At \(x=0\) it vanishes, so it coincides with the inverse germ by \eqref{eq:hm15}.
+Consequently
+\[
+ w=(2/A)\operatorname{atanh}(AB/2),\qquad
+ \|w\|\le\operatorname{atanh}(.22)/.275<.82 .
+\]
+Analytic continuation identifies the germ on the full real interval with the actual profile.
+This proves \eqref{eq:hm14}.
+
+\paragraph{One uniform interpolation tolerance}
+
+For \(N\ge2\) take \(I=\{0,\ldots,2N\}\) in \eqref{eq:hm4} and retain \(s=\eul^{-A}\).
+Then
+\begin{equation}\label{eq:hm16}
+ \frac{\|G^{2N}(q\,\cdot)-P(s^N \eul^{-Aw})\|}{y_{N+1}-y_N}
+ \le
+ \eul^{.55}\frac{1+1/(N+1/2)}{1-1/(N+1/2)}
+ \prod_{\substack{0\le i\le2N\\i\ne N}}\frac{|i-N|+1}{i+1/2}.
+\end{equation}
+In fact \(d_i\ge s^i A(i+1/2)\) from \(d_i\ge s^{-1/2}-s^i\), and \(\|b\|\le s^{N-1}(1-s)\).
+For \(i<N\), \(|a_N-a_i|+\|b\|\le s^i A(N-i+1)\).
+For \(i>N\) the numerator is at most \(s^{N-1}-s^i\), and we average the exponential on nested intervals.
+Namely
+\[
+ \frac{s^{N-1}-s^i}{s^{-1/2}-s^i}
+ =\frac{\int_{N-1}^{i}\eul^{-Ax}\,dx}{\int_{-1/2}^{i}\eul^{-Ax}\,dx}
+ \le \frac{i-N+1}{i+1/2}.
+\]
+The same averaging gives \(\|b\|/d_N\le1/(N+1/2)\), and \((a_N-a_{N+1})/d_N\le1/(N+1/2)\).
+Finally \(\|b\|/(a_N-a_{N+1})\le s^{-1}\le \eul^{.55}\).
+This gives \eqref{eq:hm16} with the derivative bound from \eqref{eq:hm4}.
+In particular at \(N=32\) the relative error is below \(8\cdot10^{-15}\).
+The norm on the left refers to the continuation through the Pick identity of Section~\ref{su:prA}, even if the individual compositions have only been constructed near the real interval.
+
+
+\subsection{Short interpolation windows}\label{su:prwin}
+
+In \eqref{eq:hm4} choose \(I=[N-l,N+r]\cap\mathbb Z\) from the following table with \(b=-\log\lambda=A/2\).
+The uniform error in the norm \eqref{eq:hm14} divided by \(y_{N+1}-y_N\) is then less than \(1.25\cdot10^{-29}\).
+The sum of norms of the cardinal weights is below 541.
+In particular a very small remainder can be obtained without using 65 closely spaced samples at the attracting end of every interval.
+At most 152 scalar iterations of the return are required to form the nodes. 
+
+\begin{center}\small\begin{tabular}{llll}\toprule
+\(1000b\) & \(N\) & \(l\) & \(r\)\\\midrule
+0--6 & 59 & 17 & 17\\
+6--15 & 53 & 17 & 14\\
+15--30 & 46 & 17 & 11\\
+30--55 & 39 & 16 & 8\\
+55--85 & 30 & 14 & 7\\
+85--130 & 27 & 14 & 5\\
+130--180 & 23 & 13 & 4\\
+180--225 & 20 & 12 & 4\\
+225--275 & 18 & 10 & 3\\
+\bottomrule\end{tabular}\end{center}
+
+\emph{Proof.} Translate by the central node and divide by \(-As^N\).
+In these coordinates the nodes are \(v_A(i)=\int_0^i \eul^{-Ax}\,dx\), \(-l\le i\le r\), and the argument is \(v_A(w)\).
+Its norm is at most \(-v_A(-.82)\).
+A lower bound on each rescaled pole distance is \(v_A(i)-v_A(-N-1/2)\), increasing in \(A\) by pairing opposite integration variables since \(i\le N\).
+On each cell \(A\in[a,b']=[k/500,(k+1)/500]\) write
+\[
+ R=-v_{b'}(-.82),\quad D_i=v_a(i)-v_a(-N-1/2),\quad
+ Y_i=R+\begin{cases}v_a(i)&i>0,\\-v_{b'}(i)&i\le0.\end{cases}
+\]
+For \(i<j\) a lower bound \(d_{ij}\) on the node distance is the sum of the integrals from \(i\) to \(j\) using exponent \(a\) on the negative part and \(b'\) on the positive part.
+Set \(d_{ji}=d_{ij}\).
+Thus \eqref{eq:hm4} and its derivative estimate give the respective upper bounds
+\[
+ \eul^{b'}(1+1/D_0)\frac{R}{1-R/D_0}\prod_{i\ne0}\frac{Y_i}{D_i},
+ \qquad
+ \sum_i\prod_{j\ne i}\frac{Y_j}{d_{ij}} .
+\]
+Here \(\eul^{-b'}\le v_A(1)\le1\).
+On each of the \(275\) closed cells the two upper bounds are below \(1.25\cdot10^{-29}\) and \(541\), and \(D_0>R\) and \(AN<10\) hold; this is checked in \(128\)-bit interval arithmetic, with the removable integral at exponent zero evaluated exactly.
+This proves the two bounds for the true data.
+
+
+\subsection{A nonexpanding return and the true-profile constraint}\label{su:prtrue}
+
+For the same range \(d\ge10\), write \(F=G^{\circ2}\).
+There is an order-independent estimate on every real orbit segment,
+\begin{equation}\label{eq:hm22}
+ 0<(F^{\circ j})'(x)\le
+ \frac{s^j}{(1-(1-s^j)/4)^2}\le1,\qquad
+ |(G^{\circ n})'(x)|\le 2.75\quad(0\le x\le1).
+\end{equation}
+In particular, unconditional propagation of errors of real orbit values takes no negative power of \(1-\lambda\).
+To see this, \(G\) is convex and has negative Schwarzian by Section~\ref{su:unitdistortion}.
+Also \(r=f^{-1}\) is convex by the symmetric representation on \([0,\sT]\), with \(r([0,1])=[0,D]\).
+Hence \(0\le G''(c)\le\lambda^2/c\).
+The chain rule gives
+\[
+ N_{F^{\circ j}}(c)
+     =-\frac{G''(c)}{\lambda(1+\lambda)}(1-s^j).
+\]
+The positive function \(((F^{\circ j})')^{-1/2}\) is convex by its Schwarzian equation.
+Its tangent at \(c\) is a lower bound, of minimum on the real interval at zero.
+Since \(G''(c)c/(2\lambda(1+\lambda))\le1/4\), this proves the first inequality.
+The second uses \(\sqrt{u}\le(3+u)/4\) for \(0\le u\le1\).
+The odd case costs only \(|G'(0)|=M_0\le .4\sT\le2.748\) by \eqref{eq:hm15} and the bands.
+
+\emph{Finite true-profile constraint.} Use the 116 coefficients \(p_0,\ldots,p_{115}\) of the ordinary Chebyshev series of \(w(x)\) in \(2x-1\), with the full constant term.
+Let \(p\) be their polynomial.
+Given \(q,c,p\), form
+\[
+\begin{gathered}
+ g=\eul^{-Tp},\quad J(x)=g(x)-(g(c)-c)-(g'(c)+\lambda)(x-c),\\
+ Z_i=J^{\circ 2i}(0),\qquad \sigma=Z_{N+1}-Z_N.
+\end{gathered}
+\]
+Use the appropriate window of Section~\ref{su:prwin}, and let \(B_i\) be the cardinal polynomials for the nodes \(v_A(i)\) of that window, indexed relative to \(N\).
+At the 116 roots \(x_m\) of \(T_{116}(2x-1)\) evaluate
+\[
+  Q_m=\frac{\sum_{i=-l}^r B_i(v_A(p(x_m)))Z_{N+i}
+                    -J^{\circ 2N}(qx_m)}{\sigma}.
+\]
+Form a 118-vector from \(g(c)-c,\ g'(c)+\lambda\) and the 116 Chebyshev coefficients of the interpolant of \(Q_m\).
+For the projected actual profile its ordinary sum norm is less than \(5\cdot10^{-27}\), uniformly over the whole high range.
+
+\emph{Proof.} The ellipse of parameter 2.8 for \(x\) lies inside \eqref{eq:hm14}, since \((2.8+1/2.8)/4<.8\).
+Thus \(|p_j|\le1.64(2.8)^{-j}\) also for the omitted coefficients.
+On the real unit interval
+\[
+ \|p-w\|_\infty<4\cdot10^{-52},\qquad
+ \|p'-w'\|_\infty<1.2\cdot10^{-47}
+\]
+by summing the tails, using \(2j^2\) for the derivative cost.
+This implies \(\sup_{[0,1]}|J-G|<10^{-45}\).
+Indeed \(\sup|g-G|\le4\cdot10^{-51}\), and the slope discrepancy at the fixed point is below \(10^{-46}\) by the derivative estimate, \(G'(c)=-\lambda\), and \(G(c)=c\).
+
+For a direct second derivative bound on \([-10^{-6},1+10^{-6}]\), the Bernstein ellipse of parameter 1.5 contains all disks of radius .01 around these points, by the ellipse equation.
+There \(|p|\) on each such disk is bounded by \(.82+10^{-26}<1\) by \eqref{eq:hm14} and the omitted series.
+Thus \(|g|\le \eul^{6.87}<1000\) and \(|J''|<2.1\cdot10^7\) by Cauchy.
+At a point of \([0,1]\) the error in \(J'\) is below \(10^{-44}\) by the same calculation as for the slope at \(c\) and \eqref{eq:hm22}.
+Therefore, as long as the iterates differ by at most \(10^{-42}\), the one-step error after subtraction of the linear transport by the actual \(G'\) is below \(2\cdot10^{-45}\).
+Using \eqref{eq:hm22} in the sum of transported errors gives \(152(2.75)2\cdot10^{-45}<10^{-42}\), proving this condition by induction.
+
+The true spacing is bounded below explicitly.
+The identity \(X'(0)=q/M_0\) gives \(-U'(1)=q/(\nu M_0)\).
+At any argument in \([s^{N+1},s^N]\) the derivative kernels relative to those at 1 are at least \(1/(N+2)^2\), since for \(0\le Z\le s\) the worst denominator ratio is \((1-s)/(1-s^{N+2})\) and for \(Z\le0\) it is at least one.
+Hence
+\begin{equation}\label{eq:hm23}
+ \Delta=y_{N+1}-y_N\ \ge\frac{q\,s^N(1-s)}{\nu M_0(N+2)^2}
+ \ \ge\frac{\eul^{-10.55}}{42(.4)61^2}>4.1\cdot10^{-10}.
+\end{equation}
+Here \(q>1/42\) is a starting inequality of Section~\ref{su:unitstart}.
+In particular \(|\sigma-\Delta|<2\cdot10^{-42}\).
+
+Since \(0\le w(x_m)\le D/\sT <1/2\), the cardinal estimate of Section~\ref{su:prwin} is valid also at \(p(x_m)\) and throughout a disk of radius .25 around the segment between those two arguments, using the full allowed radius .82.
+The derivative of the vector of cardinal functions composed with \(v_A\), in sum norm, is bounded by \(4\cdot541\) there on the segment.
+Replacing the interpolated data and the evaluation argument in the numerator thus costs at most \(541\cdot10^{-42}+4(541)4\cdot10^{-52}\).
+Replacing the return from \(qx_m\) costs another \(10^{-42}\).
+Combining \eqref{eq:hm23} and Section~\ref{su:prwin} gives \(|Q_m|<2\cdot10^{-29}\).
+The discrete cosine coefficients cost at most twice the maximum sample, so the two scalar defects and the 116 coefficients together have norm below \(5\cdot10^{-27}\), as claimed.
+
+
+\subsection{Polynomial graphs}\label{su:prgraph}
+
+In each row of the table in Section~\ref{su:prwin} take the input vector \(q,c,p_0,\ldots,p_{27}\) to be the polynomials of the \(i\)-th graph, \(i=0,\ldots,8\), included with the ancillary files.
+Their coefficients are Chebyshev coefficients in order \(0,\ldots,23\) for the affine parameter \(v=(2000b-\mathrm{lo}-\mathrm{hi})/(\mathrm{hi}-\mathrm{lo})\), listed in the displayed input order, with the common denominator \(2^{184}\).
+The remaining spatial coefficients are zero.
+Call the vector \(P(v)\).
+
+\emph{Arithmetic of the graph test.} The test uses the absolute Taylor norm on \(|v|\le1\), retaining 60 coefficients and an upper bound on the absolute tail.
+Both Chebyshev series are converted by their three-term recurrences.
+Products use full head convolution and the two disjoint tail bounds of the Taylor objects in Section~\ref{su:pencil}.
+The only divisions of functions use one of the following bounds, where \(p\) denotes the head and \(h\) a tail bound.
+
+\begin{itemize}
+\item For an inverse compute the formal reciprocal \(B\) through degree 59.
+The remaining norm is at most \(\|B\|e/(1-e)\), \(e=\|[Bp]_{\ge60}\|+h\|B\|<1\).
+\item For the logarithm take the formal head \(B\), with \(p(0)>\|p-p(0)\|+h\).
+An upper bound on the remaining norm is
+\[
+ \frac{\|[\Theta p-p\Theta B]_{\ge60}\|/60+h}
+ {p(0)-\|p-p(0)\|-h}.
+\]
+For the polynomial \(p\) this follows by dividing the derivative defect by \(p\) and integrating coefficients.
+The change from adding the tail to \(p\) follows by integrating the reciprocal on the joining segment.
+\item For \(\exp p\) with head \(B\) the bound is \(e=\|[(\Theta p)B]_{\ge60}\|/(60-\|\Theta p\|)\) by its differential equation.
+Adding the input tail costs at most \((\|B\|+e)(\eul^h-1)\).
+\item For \(D=\exp P-1\), with input \(P=p+\text{tail}\), use the formal head \(B\) of \(D/P\) when the absolute constant of \(p\) dominates the rest.
+The residual norm above the head is bounded by the exponential tail plus \(\|[Bp]_{\ge60}\|+h\|B\|\).
+Divide this by the lower bound on the modulus of the constant minus the rest of the norm.
+This avoids a large spurious tail in the reciprocal when the quotient itself is regular.
+For the removable quotient with \(\|P\|<1\) one can simply sum \(\sum_{i=0}^{64}P^i/(i+1)!\) and charge \(3\|P\|^{65}/66!\) in unrestricted support.
+For an exactly linear input through zero, coefficient shifting in the exponential with one extra degree gives the same result with tail bound \(3\|P\|^{60}/61!\).
+\end{itemize}
+
+In particular \(v_A(u)=u(\exp(-Au)-1)/(-Au)\) has no division problem on the first interval.
+Evaluate the scalar and nodal orbits with \(x-1/2\) as the spatial variable and \(J\) exactly as in Section~\ref{su:prtrue}.
+The cardinal sum uses \(Z_N+\sum_{i\ne0} B_i(v_A(p(x_m)))(Z_{N+i}-Z_N)\).
+Evaluate the polynomial head of \(\sigma\) by interval evaluation on 16 equal closed parts of \([-1,1]\), subtracting the full tail bound, and divide the numerator norm by the resulting positive lower bound.
+This is a test of the proposed graph at every real parameter, without requiring the polynomial orbits to stay real on the complex parameter circle.
+
+
+\emph{Verified bounds for all nine graphs.} In the order of the two scalar defects, spacing, and normalized residual, the test gave
+\begin{equation}\label{eq:hm27}
+ \|g(c)-c\|<10^{-32},\qquad \|g'(c)+\lambda\|<10^{-32},\qquad
+ \sigma>8\cdot10^{-6},\qquad \max_m|Q_m|<10^{-30}
+\end{equation}
+on all nine panels, at all \(9\cdot116=1044\) node and panel combinations, in \(320\)-bit interval arithmetic; the panels are adjacent and cover \([0,.275]\).
+These are residual bounds for the graphs.
+To locate the true solutions near the graphs we also need an inverse bound, which is the subject of the next subsection.
+
+
+\subsection{The Jacobian of the constraint}\label{su:prjac}
+
+Use the system of Section~\ref{su:prtrue} with the divisor \(\sigma\) in the nodal rows replaced by a \emph{fixed} positive number \(d_i\) on each panel.
+In table order take these numbers in millionths:
+\[
+           750,\ 1030,\ 1130,\ 830,\ 670,\ 280,\ 95,\ 46,\ 24.
+\]
+This is a row scaling of the constraint.
+At the trial vector let \(M(v)\) be the 118-dimensional derivative in \(q,c,p\).
+Use the sum norms with respective weights \(90,10,(j+1)^2\) on the input and \(1,1,(j+1)^2\) on the output.
+Holding \(b\) fixed, set \(g=q^{2p}\).
+For an input direction use
+\[
+\begin{gathered}
+ \dot g=g(2p\,\dot q/q+2\log q\,\dot p),\\
+ \dot J(x)=\dot g(x)-\dot g(c)-(x-c)\dot g'(c)
+           +(1+\lambda-(x-c)g''(c))\dot c .
+\end{gathered}
+\]
+The two scalar derivatives are \(\dot g(c)+(g'(c)-1)\dot c\) and \(\dot g'(c)+g''(c)\dot c\).
+On each orbit take
+\(\dot y_{j+1}=J'(y_j)\dot y_j+\dot J(y_j)\), starting at zero for the scalar orbit and \(x_m\dot q\) for the nodal one.
+The cardinal sum has the extra term
+\[
+    \eul^{-A p(x_m)}\dot p(x_m)\sum_i B_i'(v_A(p(x_m))) Z_{N+i}.
+\]
+The expression for \(\dot J\) includes the motion of the evaluation point in the two subtractions.
+In particular its \(c\) column has constant term \(1+\lambda\), even at trials that fail the constraints.
+
+\emph{Sufficient domain bounds.} The following finite tests imply that \(M\) is analytic on \(|v|\le2.5\) with operator norm below \(10^{48}\).
+In the list the centered spatial variable is \(y=x-1/2\), and the polynomial bounds include all parameter values in that disk.
+
+\begin{itemize}
+\item Check \(|q|>.02,\ |2\log q|<7,\ |\lambda|<2,\ |c-1/2|<.2\).
+On \(|y|\le.51\) require \(|p|<.5,\ |p'|<1,\ |p''|<3\).
+\item Check that the centers \(c\) and all orbit arguments used for substitution are inside the Bernstein ellipse of parameter 1.25 for \([0,1]\), with \(|y|\le .51\).
+All terminal images should have \(|y|\le .51\) as well.
+Along each computed orbit start a bound \(s_0\) at zero on the scalar orbit and one on a nodal orbit.
+Require \(s_{j+1}=1+\|J'(y_j+1/2)\|s_j<10^6\), using the absolute parameter series norm.
+\item Check a bound \(10^{10}\) for \(\sum_i |B_i(v_A(u))|\) on \(|u|\le.8\).
+Use the product formula and \(|v_A(u)|\le(\eul^{.8\|A\|}-1)/\|A\|\), bounding the reciprocals of node differences by their Taylor defects.
+Thus Cauchy bounds the sum of absolute derivatives with respect to \(u\) by \(4\cdot10^{10}\) on \(|u|\le.5\).
+\end{itemize}
+
+These tests can use the arithmetic of Section~\ref{su:prgraph} with coefficients rescaled by \(2.5^j\) before the nonlinear operations.
+For the ellipse test let the semiaxes be \(a_*,b_*\).
+If the series for \(y\) has real constant of absolute value \(h\) and remaining norm \(r\), it suffices that
+\[
+ r<\min_{0\le u\le1}\big(\sqrt{b_*^2+u^2/4}-hu\big)
+ =\begin{cases} b_*\sqrt{1-4h^2}&4a_*h\le1,\\ a_*-h&4a_*h\ge1.\end{cases}
+\]
+This is the distance to the supporting lines, using \(a_*^2-b_*^2=1/4\).
+An interval straddling the comparison can use \(a_*-1/2\) as a lower bound when \(h\le1/2\).
+
+To verify the stated implication, on the input unit ball \(|\dot p|\le1.25^{115}<10^{12}\) and \(|\dot p'|\le 2(115)^2 1.25^{115}<3\cdot10^{16}\).
+Use \(T_j'=jU_{j-1}\) and the finite Laurent sum for the Chebyshev polynomial of the second kind on the ellipse.
+Hence \(|g|<34,\ |\dot g|<10^{15},\ |\dot g'|<10^{19}\), by differentiating the displayed variation, and \(|g''|<3000\).
+Thus \(|\dot J|\le2\cdot10^{19}\).
+The orbit recursions cost at most \(2\cdot10^{25}\) each.
+At the real nodes \(|\dot p(x_m)|\le1\).
+The entire variation of the cardinal sum, after subtraction of the nodal return, is below \(3\cdot10^{35}\).
+Divide by \(d_i\ge .000024\) and use \(2\sum_{j=1}^{116}j^2<1.1\cdot10^6\) for the cosine transform in weighted norm.
+This proves the implication.
+
+
+The domain tests hold on all nine panels, for the \(1044\) nodal substitution chains and the nine scalar ones; they are checked with \(40\) coefficients in the expanded parameter and \(256\)-bit interval arithmetic.
+The analytic bound concerns the matrix itself, so no assumption on the domain of its inverse is needed.
+
+\emph{Real interpolation test.} Set \(m=120,\ h=24\) and use \(v_j=\cos((2j+1)\pi/(2m))\), \(0\le j<m\).
+Let \(A\) interpolate any real trial inverse matrices at \(j=5k+2,\ 0\le k<h\).
+These are the roots of \(T_h\).
+Suppose at every one of the \(m\) nodes
+\begin{equation}\label{eq:hm28}
+   \|A(v_j)\|\le B\le1200,\qquad
+   \|I-A(v_j)M(v_j)\|<10^{-5}.
+\end{equation}
+Then \(M\) is invertible on the whole real panel and
+\begin{equation}\label{eq:hm29}
+                  \sup_{-1\le v\le1}\|M(v)^{-1}\|\le1.25 B .
+\end{equation}
+
+Indeed on the Bernstein ellipse of parameter \(\rho=4.75\), which lies inside \(|v|\le2.5\), the polynomial \(A\) has norm at most \(2B\sum_{k<h}\rho^k\) by the cosine formula.
+The norm of the residual there is at most \(1+2B10^{48}\rho^h/(\rho-1)\).
+The Chebyshev coefficient bound and aliasing estimate used in Section~\ref{su:hyplarge} give a uniform interpolation error bounded by this last quantity times \(4\rho^{-m}/(1-\rho^{-1})\), less than \(10^{-10}\).
+The polynomial interpolant of the residual at the \(m\) nodes has norm at most \(2m\,10^{-5}\) on the interval.
+
+To bound \(A\) on the real interval without a large interpolation loss, use both signs of the \(m\) angles in a period.
+Let \(F_j(\theta)=|\sum_{l=0}^{j-1}\eul^{il\theta}|^2/j\), and put \(p=h-1,\ L=2m-p\).
+The kernel \((LF_L-pF_p)/(L-p)\) has Fourier coefficients one on \([-p,p]\) and zero beyond \([1-L,L-1]\).
+Convolution against the discrete uniform measure on the \(2m\) angles, with values \(A(\cos\theta)\), therefore reproduces \(A\), since \(L-1+p<2m\).
+Each nonnegative Fejér kernel has discrete mean one at any translate.
+Hence the norm on the interval is at most \(B(L+p)/(L-p)=120B/97\).
+Apply the inverse series for the product \(AM\), with error below .002401, to obtain \eqref{eq:hm29}.
+
+In the computation the trial inverse at each of the \(24\) interpolation nodes is an approximate inverse of the midpoint matrix, and \eqref{eq:hm28} is checked against the whole ball matrix with the weights above.
+The orbit rows of \(M\) are the forward variation formula above, evaluated exactly in interval arithmetic, with no replacement of orbit points by midpoints.
+The scalar spacing enters only as the fixed divisor \(d_i\).
+
+
+\subsection{Separation from the boundary of a tube}\label{su:prsep}
+
+Here is a quantitative rule converting \eqref{eq:hm28} and sufficiently sharp graph defects into an enclosure of the true branch.
+The argument uses the interpolation equation only as a necessary condition.
+
+Use the norm on the input of Section~\ref{su:prjac}.
+Measure the distance \(u\) between the true \(q,c\) and its 116 Chebyshev coefficients and the polynomial graph \(P(v)\).
+Use a continuous piecewise linear radius \(\varrho(b)\), constant \(10^{-24}\) on panels 0--2, increasing from \(10^{-24}\) to \(10^{-23}\) on panel 3, increasing from \(10^{-23}\) to \(10^{-22}\) on panel 4, and constant \(10^{-22}\) thereafter.
+Panel numbers start at zero.
+Suppose
+\begin{equation}\label{eq:hm30}
+                         .99\varrho(b)\le u\le1.01\varrho(b).
+\end{equation}
+We derive the following necessary scalar inequality, with all constants specified below:
+\begin{equation}\label{eq:hm31}
+                  1\le1.25 B\big(Y/u+Zu\big).
+\end{equation}
+
+\paragraph{Derivative and propagation estimates}
+
+For this comparison use the full true \(w\) on one end of the segment from the polynomial graph.
+Write \(e=u+10^{-44}\).
+The field variation on the real interval is bounded in value by \(e\), in first derivative by \(2.001e\), in second derivative by \(3\cdot10^4 e\), and in third derivative by \(2\cdot10^9 e\).
+The same bounds hold within \(10^{-15}\) of the real interval, with a factor \(1.00001\) in the value bound.
+Indeed by V.~Markov's inequality the \(k\)-th derivative in \(x\) of \(T_j(2x-1)\) is at most \(2^kT_j^{(k)}(1)=2^k\prod_{i<k}(j^2-i^2)/(2i+1)\) on the interval; divided by the weight \((j+1)^2\) this is at most \(2.001\), \(1.73\cdot10^4\) and \(9.2\cdot10^7\) for \(k=1,2,3\) and \(j\le115\).
+For the extension off the interval the cruder bound \((2j^2)^k\), obtained by expanding \(T_j'\) in Chebyshev polynomials with nonnegative coefficients of sum \(j^2\) and iterating, suffices.
+On extension by \(10^{-15}\) one can multiply by \(\exp(2j^2\,10^{-15})\) for \(j\le115\) by Taylor's formula.
+For the true tail use \(|p_j|\le1.64(2.8)^{-j}\) and the extra factor \(1.000001^j\), since the ellipse of that parameter contains the \(10^{-15}\) neighborhood.
+The derivative polynomials have the same extra factor by their nonnegative Chebyshev expansions.
+In particular the true tail alone costs at most \(5\cdot10^{-52}\) in value and \(1.3\cdot10^{-47}\) in first derivative there.
+Its second and third derivative costs are below \(10^{-42},10^{-37}\), respectively, which fit the stated bounds under \eqref{eq:hm30}.
+
+For the true map, \(0\le w\le1/2,\ 0<w'<.96\) on the interval.
+The derivative bound follows by inversion of the symmetric formula:
+\[
+ w'(x)\le (M_0/\sT)(1+1.05/2)^2\cosh^2(.55/4)<.96 .
+\]
+In particular \(G''\le |G'|r'<18.2\) by \eqref{eq:hm22}, \(G''(c)\le1/c\), and the third derivative is bounded by \(10^5\) by Cauchy from \eqref{eq:hm14}.
+The following relaxed bounds therefore hold along the joining segment throughout the indicated real neighborhood.
+Write dots for differentiation along this segment from trial to true.
+Use \(|\dot q|\le e/90,\ |\dot c|\le e/10,\ q>1/42\) at the true end.
+In particular \(|\dot \sT |\le.94e,\ |\ddot \sT |\le.45\eul^2\).
+Then
+\begin{equation}\label{eq:hm32}
+ \begin{gathered}
+ |g|<1.001,\quad |g'|<2.76,\quad |g''|<19,\quad |g'''|<2\cdot10^5,\\
+ |g(c)|<.524,\quad |g'(c)|<1.001,\quad |g''(c)|<2.6,\\
+ |\dot J|\le22e,\quad|\dot J'|\le53e,\quad
+ |\ddot J|\le10^6 \eul^2 .                                        
+ \end{gathered}
+\end{equation}
+Here \(c\) in the middle line moves with the segment.
+For details, the first line follows by differentiating the exponential and using the field bounds just given to compare to the true endpoint.
+Extension off the real interval costs less than \(10^{-6}\) in each of the first three entries by Cauchy on radius .29 for the true \(G\), and the center moves by at most \(e/10\).
+For \(a=-\sT p\), \(|\dot a|<7.36e,\ |\dot a'|<14.8e,\ |\dot a''|<2.1\cdot10^5 e\), using also \(|w''|\le 2(.82)/.29^2\).
+Thus \(|\dot g|<7.4e,\ |\dot g'|<36e\), and at \(c\) the corresponding bounds are \(3.86e,15.2e\).
+Here \(\sT\le6.87\) is used.
+Substitute in Section~\ref{su:prjac} using \(|x-c|\le.613\), which holds since \(c\in[.388,.523]\).
+For the second variation use
+\[
+ \ddot J=\ddot g(x)-\ddot g(c)-(x-c)\ddot g'(c)
+    -2(x-c)\dot g''(c)\dot c+
+                 (g''(c)-(x-c)g'''(c))\dot c^2 .
+\]
+Here \(|\ddot g|\le100\eul^2,\ |\ddot g'|\le1000\eul^2,\ |\dot g''|\le 3\cdot10^5e\) by the exponential formula and the bounds for \(\dot \sT,\ddot \sT\).
+This gives \eqref{eq:hm32} and also bounds the sum of the two scalar Taylor remainders by \(10^7 \eul^2\).
+
+Put \(s_+=\exp(-2b_{\min})\) for the panel in question, \(\rho=s_+/(1-(1-s_+)/4)^2\), and
+\[
+ H=3.75\sum_{i=0}^{N+r_{\rm win}}\rho^i,\qquad C=23H,\qquad
+ D_2=1.001H(10 C^2+53 C+10^6).
+\]
+Here \(r_{\rm win}\) is the right window length from Section~\ref{su:prwin}.
+The sum of absolute consecutive derivative products ending at any one index of a true orbit, including length zero, is at most \(H\) by \eqref{eq:hm22} on successive pairs.
+Compare each trial orbit and the corresponding true one.
+The initial error is at most \(e/90\).
+The errors remain below \(Ce\), since after subtracting transport by the true derivative the error per step is at most \(22e+10(Ce)^2\), by comparing the maps at the trial argument and then using Taylor's formula on the true map.
+This closes by the product sum and \(H\le289\), in particular within the stated \(10^{-15}\) neighborhood.
+
+On the trial orbit the sum of derivative products is at most \(1.001H\).
+In fact the one-step derivative perturbation is bounded by \((53+19 C)e\).
+If \(L\) is the maximal sum of product moduli, expansion at the first changed factor gives \(L\le H+H(53+19 C)e L\).
+To subtract the first variation calculated at the trial input, take a Taylor expansion of one step in the segment parameter and the spatial argument simultaneously.
+By \eqref{eq:hm32} its remainder is bounded by \((10 C^2+53 C+10^6)\eul^2\).
+The starting nodal argument is affine.
+Hence the full remainder at every orbit sample is bounded by \(D_2 \eul^2\).
+
+\paragraph{Bound on the normalized constraint}
+
+Let \(\mathcal L\) bound the sum of absolute cardinal values on the real range \(-.0001\le p(x_m)\le.5001\).
+Use the computation in Section~\ref{su:prwin}, replacing \(Y_i\) in the cardinal bound by \(v_a(i)+.001\) for \(i>0\) and \(.501-v_{b'}(i)\) otherwise.
+This is valid since \(-.001<v_A(p(x_m))<.501\), and the nonzero nodes are farther from zero than .501.
+For the first and half the second derivatives with respect to \(p\) one can use \(2164\) and \(8656\), respectively, by Cauchy on radius .25 from the original 541 bound.
+In the cardinal sum the coefficient of the orbit remainders is at most \(\mathcal L\), the mixed term costs at most \(2164(1.00001)C \eul^2\), and the cardinal Taylor remainder is bounded by \(8656(1.00001)^2(1+Ce)\eul^2\).
+Since \(C\le 6647\), the last two costs together are below \((2164 C+10000)\eul^2\).
+The subtracted return adds one more orbit remainder.
+
+Write \(P_2=(2\sum_{j=1}^{116}j^4)^{1/2}\).
+The discrete cosine transform costs at most \(P_2\) from nodal maximum to weighted sum by orthogonality and Cauchy--Schwarz.
+A bound for the quadratic remainder divided by \(u^2\) is therefore
+\[
+ Z=1.001\left[10^7+\frac{P_2}{d_i}
+                 ((1+\mathcal L)D_2+2164 C+10000)\right].
+\]
+The factor covers \(\eul^2/u^2\).
+The differential of the omitted true tail evaluated at the trial profile costs at most
+\[
+  2\cdot10^{-45}+
+         P_2(1+\mathcal L)H\,10^{-45}/d_i .
+\]
+Indeed its bounds in value and first derivative give a variation of \(J\) below \(10^{-46}\) by the formula of Section~\ref{su:prjac}.
+Its direct cardinal term is below \(2164(5\cdot10^{-52})(1+Ce)\).
+The orbit product bound \(1.001H\) then gives the displayed loss.
+
+Let \(\epsilon_i\) be the bound of Section~\ref{su:prwin} on that particular panel using its own 1/1000 cells.
+Suppose the additional graph tests give \(\sigma(P)/d_i<3.9\), and \(\max_m |Q_m(P)|<\delta_i\).
+In \eqref{eq:hm30} the true spacing divided by \(d_i\) is then below four by the orbit error \(Ce\).
+For the full true profile, the scalar constraints vanish and the remaining residual before cosine transformation is the restriction of a function bounded by \(4\epsilon_i\) on the ellipse of parameter 2.8.
+This is the analytic interpolation error of \eqref{eq:hm4} and \eqref{eq:hm14}--\eqref{eq:hm15}, evaluated through the true identity.
+Hence the weighted norm after interpolation is at most \(4W\epsilon_i\), where
+\[
+ W=2\sum_{j\ge0}(j+1)^2(2.8)^{-j}
+   =2(1+1/2.8)/(1-1/2.8)^3.
+\]
+Higher Chebyshev modes alias to lower ones or vanish, so the same weights suffice on the discrete transform.
+This is why estimating this particular error by \(P_2\) is unnecessary.
+Take
+\[
+ Y=4 W\epsilon_i + 2\cdot10^{-45}+
+       P_2(1+\mathcal L)H\,10^{-45}/d_i
+       +2\cdot10^{-32}+3.9P_2\delta_i.
+\]
+The first variation of the retained 118-vector therefore has norm at most \(Y+Zu^2\).
+Inequality \eqref{eq:hm29} proves \eqref{eq:hm31}.
+
+For fixed \(i\) the right side of \eqref{eq:hm31} is convex in \(u\).
+So if it is below one at the two endpoints \(.99\min\varrho\) and \(1.01\max\varrho\) of a panel, \eqref{eq:hm30} is impossible there.
+At every shared endpoint of two panels the two graphs differ by less than \(10^{-31}\) in the weighted norm.
+At \(b=0\) the graph is within \(10^{-31}\) of the projection of the limiting return certified in \cite[Appendix~E, Lemma~E.1]{Ends}.
+That enclosure has error \(10^{-43}\) in the unit spatial Taylor norm.
+Each monomial of degree \(k\) in \(x-1/2\) has nonnegative Chebyshev coefficients of sum \(2^{-k}\), so the weighted projection multiplies this error by at most \(116^2<P_2\), and the scalar coordinates add at most \(90\cdot10^{-43}\).
+
+The true projected data vary continuously along the curve: \(d\mapsto(q,c,G|_{[0,1]})\) is continuous on \([10,\infty)\) by Theorem~\ref{th:curve}, \(b(d)\in(0,.275]\) there by the band constants, and as \(d\to\infty\) the data converge to those of the limiting return \cite[Proposition~5.1]{Ends}, which lie inside the tube by the comparison just made.
+Consider the set of orders \(d\ge10\) at which \(u<.99\varrho(b)\) on every panel containing \(b(d)\).
+It is relatively open and closed, because the shell \eqref{eq:hm30} is excluded and \(u\) is continuous in \(d\).
+At a junction all incident panels give the same answer, since the jump between graphs is smaller than the width of the shell.
+It contains all large orders by the comparison at \(b=0\).
+So it is all of \([10,\infty)\); no monotonicity of \(b\) in \(d\) is used.
+
+
+\paragraph{Completed enclosure}
+
+\begin{proof}[Proof of Proposition~\ref{pr:profile} and method of verification]
+The inequalities \eqref{eq:hm28} hold at all \(1080\) parameter nodes, in \(320\)-bit interval arithmetic.
+The residual bounds \(\max_m|Q_m|<\delta_i\) and \(\sigma(P)/d_i<3.9\) hold on each panel, with the same evaluator as in Section~\ref{su:prgraph} and the spacing bounded on \(64\) closed subintervals.
+In the table \(B\) bounds the preconditioner at the nodes, and the last column bounds the right side of \eqref{eq:hm31} over the whole shell.
+
+\begin{center}\small\begin{tabular}{llll}\toprule
+Panel & \(B\) & \(\delta_i\) & Shell bound\\\midrule
+0 & 100 & \(10^{-34}\) & .105\\
+1 & 90 & \(10^{-34}\) & .018\\
+2 & 120 & \(10^{-34}\) & .010\\
+3 & 190 & \(10^{-33}\) & .089\\
+4 & 200 & \(10^{-33}\) & .076\\
+5 & 370 & \(10^{-31}\) & .252\\
+6 & 290 & \(10^{-31}\) & .190\\
+7 & 250 & \(10^{-31}\) & .186\\
+8 & 290 & \(10^{-31}\) & .184\\
+\bottomrule\end{tabular}\end{center}
+
+Every shell bound is below one.
+The junction and limit comparisons and the two endpoint values of \eqref{eq:hm31} are checked on every panel, with the bounds \(\epsilon_i\) of Section~\ref{su:prwin}.
+The check is carried out by the ancillary program described in the README of the ancillary files.
+By Sections~\ref{su:prjac} and~\ref{su:prsep} the true data satisfy \(u<.99\varrho(b)\le10^{-22}\) for every \(d\ge10\).
+Dropping the nonnegative contribution of \(c\) gives the inequality of the proposition.
+\end{proof}
+

@@ -1,0 +1,194 @@
+\begin{document}
+\begin{abstract}
+We study the period-doubling renormalization fixed point of even unimodal maps with a critical point of real order \(d>1\), in the Epstein class.
+For every \(d>1\) there is exactly one such fixed point, and these fixed points form one real analytic curve over \((1,\infty)\).
+At every order the fixed point is hyperbolic: the normalized derivative of renormalization, acting on real analytic germs near the fundamental interval modulo the dilation, has exactly one eigenvalue outside the open unit disk, the simple eigenvalue \(\delta(d)\).
+The same tangent identity shows that the spatial scale \(|\alpha|\) decreases and \(\delta\) increases strictly along the curve, and that \(q=|\alpha|^{-d}\) has exactly one critical point, a nondegenerate maximum at an order \(d_*\in[1.69150,1.69275]\).
+The proofs combine this identity with Pick and Herglotz distortion estimates.
+Several steps are computer-assisted verifications of explicit inequalities, in exact or interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{se:intro}
+
+\subsection{The problem and the results}\label{su:results}
+
+Consider even unimodal maps \(\varphi(x)=f(|x|^d)\) with a critical point of order \(d>1\), normalized by \(f(0)=1\).
+A period-doubling renormalization fixed point satisfies
+\begin{equation}\label{eq:introreturn}
+ \varphi\circ\varphi(ax)=a\varphi(x),\qquad a=\varphi(1)=\varphi^{\circ2}(0),
+\end{equation}
+with the combinatorics of period doubling.
+It carries two constants, the spatial scale \(\alpha=1/a\) and the expanding eigenvalue \(\delta\) of the renormalization operator.
+For \(d=2\) these are Feigenbaum's constants \cite{F78,F79,CT}, and Lanford proved the existence and hyperbolicity of the fixed point with computer assistance \cite{Lanford}.
+
+The order of the critical point is the one parameter that renormalization does not change.
+Maps with different orders have different constants, and the physics literature has studied \(\alpha\) and \(\delta\) as functions of the order since the late 1970s.
+At even integer orders the fixed point and its hyperbolicity are part of the complex-analytic renormalization theory.
+At other orders the map \(\varphi\) is not analytic at the critical point, and only local results were known: near order one, near each even integer, and on \([2,4]\) (Section~\ref{su:literature}).
+A statement about every real order needs two things that continuation along one branch does not give.
+Uniqueness must hold among all fixed points of the class, so that no second branch appears or disappears.
+And the hyperbolicity estimates must survive both ends of the curve: as \(d\downarrow1\) the scale tends to zero, and as \(d\to\infty\) the spectrum of the derivative accumulates on the unit circle, so no uniform spectral gap is available.
+
+For non-integer \(d\) the natural unknown is \(f\).
+We work in the Epstein class: \(f\) is the restriction of a real map whose inverse extends to a holomorphic map of the upper half-plane into the lower half-plane (Definition~\ref{de:epstein}).
+Epstein proved that fixed points of this kind exist at every real order \cite{EpsteinII,EpsteinP}.
+We write \(\lambda=1/|\alpha|\), \(\nu=1/d\), \(q=\lambda^d\) and \(L=-\log q\).
+
+The Epstein class is a cone of functions and has no tangent space of its own.
+The spectral statements concern the derivative of the normalized doubling operator at the fixed point, acting on real analytic vector fields on a complex neighborhood of the fundamental interval \(I=[-\lambda,1]\) in the chart of Theorem~\ref{th:chart}, modulo the line of the dilation.
+We call it the normalized derivative.
+Its nonzero eigenvalues and their multiplicities do not depend on the neighborhood (Theorem~\ref{th:chart}).
+The choice of space matters.
+In a space of analytic functions that are not required to be even, the quadratic fixed point has three eigenvalues outside the unit circle \cite{Varin}, and in the space of \(C^2\) maps it is not hyperbolic \cite{CMMT}.
+
+\begin{mainthm}\label{th:curve}
+For every real \(d>1\) there is exactly one doubling Epstein fixed point of order \(d\).
+Its normalized derivative does not have the eigenvalue \(1\).
+These fixed points form one real analytic curve over \((1,\infty)\), and \(\alpha\) and \(\delta\) are real analytic functions of the order.
+\end{mainthm}
+
+The count of solutions in the proof is one at every order, so Theorem~\ref{th:curve} also reproves existence.
+
+\begin{mainthm}\label{th:hyper}
+For every real \(d>1\), the normalized derivative at the fixed point of Theorem~\ref{th:curve}, acting on real analytic vector fields near \(I\) modulo the dilation, has exactly one eigenvalue of modulus at least one, the simple eigenvalue \(\delta(d)>2\).
+The rest of its spectrum is a compact subset of the open unit disk.
+\end{mainthm}
+
+Theorem~\ref{th:hyper} is a statement about one operator at one fixed point.
+It does not construct the stable manifold of the fixed point, it says nothing about the renormalization horseshoe or about other combinatorics, and it does not give universality at non-integer order.
+Those statements require a renormalization theory at non-integer order, which the paper does not develop.
+
+The identity that proves Theorem~\ref{th:curve} also controls the other two quantities of the fixed point along the curve.
+
+\begin{mainthm}\label{th:monotone}
+Along the curve of Theorem~\ref{th:curve}:
+\begin{enumerate}
+\item[(a)] \(\lambda'(d)>0\) for every \(d>1\), that is, \(|\alpha|\) is strictly decreasing;
+\item[(b)] \(\delta'(d)>0\) for every \(d>1\).
+\end{enumerate}
+\end{mainthm}
+
+\begin{maincor}\label{co:diffeo}
+The maps \(d\mapsto|\alpha(d)|\) and \(d\mapsto\delta(d)\) are real analytic diffeomorphisms of \((1,\infty)\) onto \((1,\infty)\) and onto \((2,\delta_\infty)\), decreasing and increasing respectively, where \(\delta_\infty\) is the eigenvalue at \(d=\infty\).
+\end{maincor}
+
+\begin{mainthm}\label{th:qmax}
+The function \(q(d)=\lambda(d)^d\) has exactly one critical point \(d_*\) in \((1,\infty)\), and \(d_*\in[1.69150,1.69275]\).
+It is a nondegenerate maximum: \(q'>0\) on \((1,d_*)\), \(q'<0\) on \((d_*,\infty)\) and \(q''(d_*)<0\).
+Moreover \(\lambda(d_*)\in[.3417,.3423]\) and \(q(d_*)\in[.1624,.1636]\).
+\end{mainthm}
+
+Numerically \(d_*=1.692176\) and \(q(d_*)=.162647\).
+Proposition~\ref{pr:qjordan} describes the critical orders of \(q\) in terms of the tangent operator \(T\) of Section~\ref{se:tangents}: \(q'(d)=0\) exactly when the eigenvalue \(1\) of \(T\), on the analytic fields enlarged by the field \(s\log|s|\), has two independent eigenvectors, and otherwise \(T\) has there a Jordan block of size two with off-diagonal entry \(-dq'/q\).
+
+Table~\ref{ta:values} lists the constants at small integer orders.
+
+\begin{table}[ht]
+\caption{Constants at integer orders. The values of \(\alpha\) and of \(\delta\) at even orders are from \cite{Briggs91}; the values of \(\delta\) at \(d=3,5\) are from the computation described after the table.}\label{ta:values}
+\small
+\begin{tabular}{rrrr}
+\toprule
+\(d\) & \(\alpha\) & \(\delta\) & \(q\)\\
+\midrule
+2 & \(-2.5029\) & \(4.6692\) & \(.1596\)\\
+3 & \(-1.9277\) & \(6.0847\) & \(.1396\)\\
+4 & \(-1.6903\) & \(7.2847\) & \(.1225\)\\
+5 & \(-1.5558\) & \(8.3444\) & \(.1097\)\\
+6 & \(-1.4677\) & \(9.2962\) & \(.1000\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table of Briggs \cite[Table~2]{Briggs91} gives \(5.9680\) and \(8.3495\) for \(\delta\) at \(d=3\) and \(d=5\).
+Our fixed-point computation at \(650\) bits (Newton's method on \(360\) Chebyshev coefficients, included with the ancillary files) gives \(\delta(3)=6.0846890742\ldots\) and \(\delta(5)=8.3443847487\ldots\), with \(\alpha(3)=-1.9276909638\ldots\) and \(\alpha(5)=-1.5557712501\ldots\) in agreement with Briggs, and Borzenkov's enclosure gives \(\delta(3)=6.08469\) \cite{Borzenkov}.
+The discrepancy does not affect Theorem~\ref{th:monotone}.
+
+\subsection{Earlier work}\label{su:literature}
+
+The dependence of the constants on the order was first studied in the physics literature.
+Derrida, Gervois and Pomeau \cite{DGP} and Hauser, Tsallis and Curado \cite{HTC} derived approximate models for the constants as functions of the order.
+Hu and Mao \cite{HuMao} gave renormalization-group estimates at \(d=2,4,6,8\), and both they and Hauser, Tsallis and Curado observed, within their approximations, that \(\delta\) increases with the order.
+Van der Weele, Capel and Kluiving studied the scaling factors as functions of the order \cite{WCK86,WCK87} and found the bound \(\delta<|\alpha|^d\) \cite{WCK87}.
+Briggs computed the constants at the integer orders \(2,\ldots,12\) to high precision \cite{Briggs91}, and later plotted the scaling eigenvalues for \(2\le d\le12\) and expressed the belief that they are monotone functions of the order \cite{Briggs94}.
+Borzenkov observed on \(101\) orders of \([2,4]\) that \(\delta\) increases and \(|\alpha|\) decreases \cite{Borzenkov}.
+Theorem~\ref{th:monotone} proves these observations at every order \(d>1\).
+No earlier statement about the critical points of \(q\) is known to us; the bounds \(q<1/3\) \cite{EckmannEpstein} and \(q\delta<1\) \cite{WCK87} were known.
+
+Existence at every real order is due to Epstein \cite{EpsteinII,EpsteinP}, and Martens proved existence of renormalization fixed points for every periodic combinatorics and every real order by real methods \cite{Martens}.
+Uniqueness and analytic dependence were known near particular orders.
+Near order one, Collet, Eckmann and Lanford proved existence and local uniqueness of the fixed point, with a simple eigenvalue tending to \(2\) and the rest of the spectrum, in their space of analytic functions, concentrating at zero \cite[Corollary~4.2]{CEL}.
+Near each even integer, Cruz and Smania proved hyperbolicity, uniqueness and analytic dependence on the order in their class \cite[Theorems~A, B and~3.4]{CS}, and Gorbovickis and Yampolsky proved the hyperbolicity of the renormalization horseshoe for bounded combinatorics on an open interval of orders around each even integer \cite[Theorem~1.7]{GY}; in both cases the width of the neighborhood is not specified.
+Gorbovickis and Yampolsky construct a family of renormalization operators for every real order and note that the theory might be completed in that setting.
+On \([2,4]\), Borzenkov proved by a computer-assisted argument the existence of a locally unique branch of solutions, analytic in the order, whose derivative on his weighted \(\ell^1\) space of functions analytic on a disk has exactly one eigenvalue outside the unit circle \cite[Theorems~A--C]{Borzenkov}.
+The curve of Theorem~\ref{th:curve} agrees with these local branches whenever they lie in the Epstein class; we do not use their results.
+At \(d=2\), Lanford proved hyperbolicity with computer assistance \cite{Lanford}, Eckmann and Wittwer gave a complete proof of the Feigenbaum conjectures \cite{EckmannWittwer87}, Sullivan and McMullen proved uniqueness among real quadratic-like germs \cite{Sullivan92,McMullen96}, and Lyubich proved the hyperbolicity conjecture of Feigenbaum, Coullet and Tresser \cite{Lyubich99}; see also \cite{dFdMP,SmaniaHyp}.
+For every even integer order, Avila and Lyubich proved hyperbolicity of the renormalization horseshoe \cite{AL11}.
+Computer-assisted enclosures at fixed integer orders are due to Burbanks, Osbaldestin and Thurlby at \(d=4\) \cite{BOT} and Breden, Gonzalez and Mireles James for several renormalization periods \cite{BGM}.
+For large order, Eckmann and Wittwer constructed the fixed point at \(d=\infty\) and obtained large finite orders by perturbation \cite{EW}, and Levin and \'Swi\k atek proved convergence of the normalized fixed points as the order tends to infinity \cite{LS}.
+Eckmann and Epstein introduced the cone of positive decreasing functions for the tangent operator, which gives a real simple leading eigenvalue at every finite order \cite{EckmannEpstein}; it does not locate the rest of the spectrum.
+
+The companion paper \cite{Ends} studies the two ends \(d\downarrow1\) and \(d\to\infty\) of the curve.
+We use from it the joint analytic chart near order one, the limit theorem at infinite order and the enclosure of the limiting return.
+Theorems~\ref{th:curve}, \ref{th:monotone}, \ref{th:qmax} and~\ref{th:hyper} and Proposition~\ref{pr:qjordan} are new.
+The eigenvalues \(q^m\) of Proposition~\ref{pr:qm} are due to Borzenkov \cite{BorzenkovClasses}, and at \(d=2\) to Varin \cite{Varin}.
+
+\subsection{Methods}\label{su:methods}
+
+All four theorems rest on one identity.
+The fixed-point equation can be written without the order as \(H\circ G=qH\), where \(H=|E|^d\), \(E\) is the signed root of the return map and \(G(x)=H(qx)\).
+A first-order family of solutions of this system is described by a vector field \(\xi\) and three scalars: \(\kappa=\dot q/q\), the relative variation \(\mu\) of the order, and \(\varpi=\kappa+\mu L\), which gives \(\dot\lambda/\lambda=\nu\varpi\).
+Lemma~\ref{le:tangents} shows that \((1-T)\xi=-\kappa j+\mu(1-T)e\), where \(T=S^*+P^*\) is the sum of the pull-backs by the two branches, \(j\) is the dilation field and \(e=s\log|s|\).
+Each theorem excludes the vanishing of one of the scalars, or the existence of a unimodular eigenvalue, at a solution.
+Theorem~\ref{th:curve} excludes a nonzero tangent with \(\mu=0\); Theorem~\ref{th:monotone}(a) excludes \(\varpi=0\); Theorem~\ref{th:qmax} counts the zeros of \(\kappa\); Theorem~\ref{th:monotone}(b) excludes a stationary eigenvalue, by differentiating the cone eigenvector along the curve; and Theorem~\ref{th:hyper} excludes unimodular eigenvalues other than \(1\).
+In logarithmic time the tangent field satisfies an orbit identity with a drift, and its third derivative obeys an \(L^1\) contraction whose weights are controlled by the Pick representation of the inverse branch.
+The new ideas are the following.
+\begin{enumerate}
+\item \emph{The order-free system.} Dropping the order from the fixed-point equation separates the three rows of a tangent and makes each theorem a statement about one row.
+\item \emph{The drift identity.} The orbit identity for the logarithmic tangent carries a constant drift (Lemma~\ref{le:drift}), which determines the cost of the slope column in the \(L^1\) estimate and allows the two slopes needed for Theorem~\ref{th:monotone} to be handled by one certificate.
+\item \emph{A positive inverse for the differentiated eigenvector.} Normalizing the cone eigenvector at the right endpoint turns the equation of its derivative into one with a positive inverse, so that a stationary eigenvalue forces a sign of the scale variation which the tangent does not allow (Section~\ref{se:delta}).
+\item \emph{A pencil on the whole circle.} On the bounded middle range, one Laurent preconditioner of degree eight shows that an operator pencil has no kernel on the entire unit circle at once, so no eigenvalue is computed (Section~\ref{su:pencil}).
+\item \emph{A dual quadratic form.} At large orders a left eigenfunctional becomes a measure on an interval of logarithmic time, on which a twisted logarithmic kernel vanishes; its Fourier multiplier, a projection onto explicit moment functions and one polynomial inequality of degree nine in the phase exclude all unimodular eigenvalues at once (Section~\ref{su:hyplarge}).
+\end{enumerate}
+
+\subsection{Computer assistance}\label{su:computer}
+
+Every finite computation used in a proof is stated as a computer-assisted proposition with its inequality, its domain and its method.
+The programs and a description of them are in the ancillary files of the paper.
+No step relies on floating-point arithmetic: comparisons are made in exact rational or integer arithmetic or between balls of interval arithmetic.
+Table~\ref{ta:computer} lists them.
+
+\begin{table}[ht]
+\caption{Computer-assisted steps}\label{ta:computer}
+\small
+\begin{tabular}{p{.36\textwidth}p{.56\textwidth}}
+\toprule
+Step & What is checked\\
+\midrule
+No unit tangent, \([2,4]\) (Prop.~\ref{pr:unitcert}) & \(L^1\) cost of the logarithmic tangent at most \(.99988\), box cover of profile data\\
+No unit tangent and scale row, \([4,\infty)\) (Prop.~\ref{pr:unitcert}) & the same for two slopes, \(22\) bands, cost at most \(.99990\)\\
+Bounds up to order two (Prop.~\ref{pr:quadcert}) & rational comparisons\\
+\(\delta'\ne0\) on \((1,3/2]\) (Prop.~\ref{pr:dscert}) & two closed-form bounds on boxes of \((\varepsilon,\lambda)\), intervals\\
+\(\delta'\ne0\) on \([3/2,4]\) (Prop.~\ref{pr:midcert}) & Bernstein coefficients of degree \(64\) in two variables, exact integers\\
+\(q\) convex in \(1/d\), \([27/20,9/4]\) (Prop.~\ref{pr:qcert}) & Newton--Kantorovich Taylor models on nine intervals, balls\\
+Hyperbolicity, \((1,5/4]\) (Prop.~\ref{pr:hypBcert}) & one rational inequality\\
+Hyperbolicity, \([5/4,87/50]\) (Prop.~\ref{pr:hypCD}) & closed-form inequality on boxes of \((d,\lambda)\) and \((d,\lambda,\theta,N(1))\), balls\\
+Hyperbolicity, \([87/50,10]\) (Prop.~\ref{pr:pencilcert}) & pencil test on \(6465\) cells, balls\\
+Profile for \(d\ge10\) (Prop.~\ref{pr:profile}) & graph residuals, inverse bounds and tube separation on nine panels, balls\\
+Hyperbolicity, \(d\ge10\) (Prop.~\ref{pr:hlcert}) & \(90\) polynomial inequalities, balls\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three steps enclose the fixed point itself: the convexity of \(q\) (Proposition~\ref{pr:qcert}), the middle range of hyperbolicity (Proposition~\ref{pr:pencilcert}) and the profile at large orders (Proposition~\ref{pr:profile}).
+The other steps evaluate closed-form inequalities in a few real parameters, valid for all fixed points whose data satisfy proved a priori relations.
+
+\subsection{Organization}\label{su:organization}
+
+Section~\ref{se:problem} sets up the problem, the coordinates and the cone, and Table~\ref{ta:notation} there lists the letters whose meaning changes between sections.
+Section~\ref{se:tangents} proves the tangent identity and the field equation in logarithmic time.
+Section~\ref{se:local} collects the local theory at a finite order, and Section~\ref{se:curve} proves Theorem~\ref{th:curve}.
+Sections~\ref{se:scale} and~\ref{se:delta} prove Theorem~\ref{th:monotone}, Section~\ref{se:qmax} proves Theorem~\ref{th:qmax}, and Section~\ref{se:hyper} proves Theorem~\ref{th:hyper}.
+Section~\ref{se:open} discusses the rest of the spectrum and states an open problem.
+The appendices contain the distortion estimates up to order two, the logarithmic tangent estimate and its certificate, the six ranges of large orders in the proof of Theorem~\ref{th:monotone}(b), and the profile enclosure at large orders.

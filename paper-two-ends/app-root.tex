@@ -13,11 +13,9 @@ Its identification with the limit of Proposition~\ref{pr:limit} is proved at the
 The argument is a polynomial defect estimate in one Banach algebra, followed by the area theorem and a cone estimate.
 The finite inequalities are exact comparisons of integers, with coefficient truncation and rounding accounted for in the analytic error budgets.
 The signs of the two coefficients use these finite data.
-They are verified by the ancillary script \texttt{stokes.py}, which reads the polynomial witnesses \texttt{center.json} and \texttt{inverse-orbit.json} as integer numerators over \(2^{384}\) and checks every inequality stated below with integers.
-Its output is \texttt{stokes.out}.
-The witness \texttt{center.json} was obtained by floating-point Newton iteration from a collocation of the limiting problem, and \texttt{orbit.py} regenerates \texttt{inverse-orbit.json} from it, overwriting that file.
-Only the integer tests on the actual contents of the witnesses are used, so any witnesses passing the same tests would serve.
-The floating-point values that the script prints serve only for orientation.
+The data are polynomial witnesses, a trial center and a trial inverse orbit, with coefficients given as integer numerators over \(2^{384}\), and every inequality stated below is checked on them with integers.
+The witnesses come from a floating-point Newton iteration, but only the integer tests on the witnesses themselves are used, so any witnesses passing the same tests would serve.
+The witnesses and the program that checks them are described in the ancillary files.
 There is no interval arithmetic, no interval Newton step and no assumption on the accuracy of any earlier computation.
 Terminating decimals in inequalities below denote rational numbers.
 
@@ -43,7 +41,7 @@ Let \(\mathcal R_h\) be \(\mathcal R\) with \(\Pi\) replaced by the Lagrange int
 \emph{Arithmetic.}
 Polynomials are lists of integer numerators over \(D_*=2^{384}\).
 The operations are addition, convolution, integer division of coefficients, with error below one unit, and deletion above degree \(84\) in products.
-For each group of products the script bounds the sum of the discarded absolute numerators, using the full integer convolution before truncation.
+For each group of products we bound the sum of the discarded absolute numerators, using the full integer convolution before truncation.
 So the error of one product is at most the discarded bound plus \(100/D_*\).
 The constants use \(2\log q=4\bigl(\operatorname{atanh}((32q-1)/(32q+1))-5\operatorname{atanh}(1/3)\bigr)\) and Machin's formula, with \(160\) terms of the odd series, whose tails are below \(2(1/3)^{321}\).
 Initial exponentials, sines and cosines have arguments of modulus below \(2\) and use \(180\) Taylor terms.
@@ -56,13 +54,13 @@ If \(p\) and \(u\) are in \(\mathcal W\), then
 Indeed \(p-\eul^u\) solves a linear equation of first order along each radius, with multiplier \(\eul^{u(z)-u(tz)}\), whose norm is at most \(\eul^{\|u-u(0)\|}\) since \(|1-t^j|\le1\), and integration costs at most one in the norm.
 
 \emph{The trial point.}
-The trial data \(X_*=(q_*,c_*,\mathsf s_*)\) are the contents of \texttt{center.json}, with \(\mathsf s_*\) a polynomial of degree \(64\).
-The script verifies \(\|\mathsf s_*\|<.644\), \(\|\mathsf s_*'\|<.548\) and \(6.799<-2\log q_*<6.800\).
+The trial data \(X_*=(q_*,c_*,\mathsf s_*)\) are the trial center, with \(\mathsf s_*\) a polynomial of degree \(64\).
+They satisfy \(\|\mathsf s_*\|<.644\), \(\|\mathsf s_*'\|<.548\) and \(6.799<-2\log q_*<6.800\).
 The full differential defects of the polynomial approximations to \(\eul^{2\log q\,\mathsf s}\), \(\eul^{-2\log q\,\mathsf s}\) and the two real components of \(\eul^{-2\pi i\mathsf s}\) are below \(10^{-64}\), \(10^{-55}\) and \(10^{-47}\), so by \eqref{eq:expdefect} their errors are below \(10^{-61}\), \(10^{-52}\) and \(10^{-44}\).
 On arguments of norm at most \(.6\) the first two derivatives of such an error cost at most a factor \(20\).
 The polynomial \(G_*\) has norms below \(3\), \(6\) and \(20\) through two derivatives, and its scalar constraint defects are below \(10^{-90}\).
 Iterate \(\widehat G_*\) from \(qx\) in \(\mathcal W\) for \(512\) steps and from \(0\) as a scalar for \(608\) steps, with arguments \(u_i\) and \(y_i\).
-The script verifies the following bounds on these polynomials.
+These polynomials satisfy the following bounds.
 \begin{center}
 \begin{tabular}{ll}
 quantity & bound\\
@@ -94,7 +92,7 @@ Set \(p=\sum_j\mathsf L_jp_j\) and \(p^{(1)}=\sum_j\mathsf L_j\,\mathsf v_j\), w
 \]
 This is exact differentiation of the interpolant, since the weights are the derivatives of the cardinal polynomials at the nodes, with the diagonal recovered from constants.
 Fix \(\tau\) to be the computed \(\mathsf v_0\) at the trial point.
-The script verifies
+One verifies
 \[
 \begin{gathered}
  .000077<\tau<.000078,\qquad\sum_j\|\mathsf L_j(\mathsf s_*)\|<5,\qquad|\mathsf v_i|<.01,\\
@@ -108,7 +106,7 @@ So the errors in \(p\) and \(p^{(1)}\) are below \(10^{-50}\) and \(10^{-22}\), 
 
 Let \(\mathsf M\) be the matrix of the computed columns of \(\mathcal R_h'(X_*)\) through degree \(64\), including both scalar rows and columns, and let \(\mathsf M_\infty\) contain the parts of the same columns in degrees above \(64\).
 Matrix norms are maximal absolute column sums.
-With \(\mathsf N\) the dyadic matrix supplied by the script, direct integer products give
+With \(\mathsf N\) a dyadic approximate inverse fixed in the data, direct integer products give
 \begin{equation}\label{eq:jacobian}
  \|\mathsf M\|<100,\qquad\|\mathsf M_\infty\|<.004,\qquad\|\mathsf N\|<10,\qquad\|\mathsf M\mathsf N-I\|<10^{-90}.
 \end{equation}
@@ -131,7 +129,7 @@ This is the infinite-dimensional part of the argument: finite inverses alone wou
 
 \emph{The inverse time.}
 On the whole ball write \(t=x-c\) and \(\widehat G^{\circ2}(c+t)-c=t-\beta t^3+t^4\mathcal Q(t)\).
-The script verifies \(1.102<\beta_*<1.103\) and a bound \(.73\) for the part of \(\mathcal Q\) through degree \(36\) at radius \(1/8\).
+One verifies \(1.102<\beta_*<1.103\) and a bound \(.73\) for the part of \(\mathcal Q\) through degree \(36\) at radius \(1/8\).
 The composed polynomial above degree \(36\) costs at most \(2\cdot2^{-37}8^4\), and moving the data within the ball costs less than \(.00001\).
 So \(|\beta-1.1025|<.002\) and \(\|\mathcal Q\|_{1/8}<.75\), where \(\|\cdot\|_r\) is the weighted norm \(\sum|a_j|r^j\).
 On the left arm put \(Y=1/(2\beta t^2)\), \(t=-(2\beta Y)^{-1/2}\).
@@ -141,7 +139,7 @@ Since \(|t|/r<.68\) and \(\sup_jj(.68)^{j-1}<1.4\), \(|\Phi'(Y)-1|\le.5|Y|^{-3/2
 So the products of derivatives along orbits converge locally normally to a function within \(.16\) of one, since \(\sum_{j\ge0}\frac12(80+.875j)^{-3/2}\le\frac12(80^{-3/2}+2/(.875\sqrt{80}))\).
 Its primitive \(\mathcal U\), normalized by \(\mathcal U(Y_n)=n\) at the image \(Y_n\) of \(\widehat G^{\circ2n}(0)\), solves \(\mathcal U\circ\Phi=\mathcal U+1\), is univalent by the segment inequality, and has derivative tending to one.
 It is the relative parabolic clock, since the clock of Lemma~\ref{le:abel} has the same limiting derivative and pullback forces equality of derivatives.
-The script gives \(\Re Y_n>260\), and the whole sample segment lies in \(\Re Y>80\).
+One finds \(\Re Y_n>260\), and the whole sample segment lies in \(\Re Y>80\).
 For the algebra argument at time \(n\), \(|Y-Y_n|<5\) pointwise.
 On the circle \(|Y-Y_n|=140\), \(|\mathcal U(Y)-n|\ge.84\cdot140\).
 Consequently \(\Pi(n+w)=c-(2\beta\,\mathcal U^{-1}(n+w))^{-1/2}\) is holomorphic and bounded by one on \(|w|\le100\), also holomorphically in the data.
@@ -174,7 +172,7 @@ So \(\|\mathcal R'(X_*)-\mathsf D_0\|<.005\) and \(\|\mathcal R'(X_*)^{-1}\|<11\
 On the concentric ball of radius \(10^{-13}/2\), Cauchy's estimate in two variables with radii \(10^{-13}/4\) gives \(\|\mathcal R''\|\le2\cdot10^{32}\).
 On the ball of radius \(10^{-43}\) the Newton map with the fixed inverse has derivative below \(10^{-8}\) and moves the center by less than \(2\cdot10^{-44}\), using \(\|\mathcal R(X_*)\|<10^{-45}+10^{-62}\).
 So it has a unique fixed point, which is real by symmetry, with inverse norm below \(12\).
-The bounds follow from the tests of the script at \(X_*\), since evaluation through three derivatives on the half disk costs at most \(100\) times the norm.
+The bounds follow from the integer tests at \(X_*\), since evaluation through three derivatives on the half disk costs at most \(100\) times the norm.
 The lower bound on \(|\mathsf g'|\) uses \(\mathsf g''<0\) and the left endpoint.
 Then \(G''=(\mathsf g''+\mathsf g'^2)G>0\) and \(\mathsf SG=\mathsf g'''/\mathsf g'-\tfrac32(\mathsf g''/\mathsf g')^2-\tfrac12\mathsf g'^2<0\).
 \end{proof}
@@ -201,7 +199,7 @@ Then \(E(qx)>0\), \(G(x)=E(qx)^d\) with \(d=2L/A\), \(E(G)=-\eul^{-A/2}E\), \(E(
 The Schwarzian chain rule gives \(\mathsf SE<0\), by summing the negative terms \(\mathsf SG(G^{\circ j})((G^{\circ j})')^2\), the terminal term tending to zero.
 The interval \([-1,1]\) maps into itself under \(E(|x|^d)\), its copy \([-\lambda,\lambda]\) maps into \([E(q),1]\), disjoint from it since \(G(1)>q\), and the second image lies in the copy by the signed identity.
 With \(U=E^{-1}\) on \([-\lambda,1]\), \(S_0(u)=-\lambda u\) and \(P_0(u)=U(S_0u)^{1/d}\), one has \(P_0(1)=1\), \(P_0'(1)=q<1\), \(P_0(-\lambda)>0\), and a small enlargement gives strict inclusions under \(P_0\) and \(S_0\).
-Now \(U=q^{-1}U\circ P_0\) and \(\mathsf SU>0\), which is exactly the input of the lens induction in the proof of Theorem~\ref{th:persist}.
+Now \(U=q^{-1}U\circ P_0\) and \(\mathsf SU>0\), which is exactly the input of the lens induction in the proof of the persistence of the Epstein class \cite[Theorem~4.3 and Proposition~4.4]{Curve}.
 So these solutions are doubling Epstein fixed points of order \(d=2L/A\).
 By Proposition~\ref{pr:limit}, as \(A\to0\) they converge to the limit, and so \(X_\infty\) is the limiting data.
 No uniqueness for arbitrary solutions of \eqref{eq:rootsys} is needed.
@@ -226,14 +224,14 @@ Use the inverse of the first row of Lemma~\ref{le:firstrow} on functions vanishi
 It is a left inverse of the combined derivative at \(A=0\), and the relative forcing vanishes at the base.
 The restriction of the solution of \eqref{eq:response} lies in its domain, so uniqueness identifies the two scalar responses.
 
-The proposed solutions of \eqref{eq:response} are the two vectors that the script obtains by multiplying \(\mathsf N\) by the first \(67\) entries of the right side, using the degree-\(84\) exponential test.
+The proposed solutions of \eqref{eq:response} are the two vectors obtained by multiplying \(\mathsf N\) by the first \(67\) entries of the right side, using the degree-\(84\) exponential test.
 They have norms below \(9\).
 Multiplication by \(\mathsf M\) leaves residuals below \(10^{-74}\), multiplication by \(\mathsf M_\infty\) leaves residuals below \(10^{-31}\) against the high part, and the discarded norm per product is below \(10^{-34}\).
 By the column estimates the matrix error on either vector is below \(10^{-13}\), and the forcing error is below \(10^{-12}\), by the bound on \(p^{(1)}\), \(\|\eta_1\|<100\) and the interpolation estimate.
 On the ball the true forcing has norm below \(10^7\), and its motion to the root is below \(10^{-21}\).
 The derivative of \eqref{eq:rootsys} moves by at most \(2\cdot10^{-11}\) between \(X_*\) and \(X_\infty\).
 With the inverse bound \(12\), each proposed solution has error below \(10^{-8}\).
-The script then gives
+This gives
 \begin{equation}\label{eq:rhoq}
  -.087<\Re\rho_q<-.0866,\qquad -.0167<\Im\rho_q<-.0163 .
 \end{equation}
@@ -328,8 +326,8 @@ Use \(x_*=1/2-.99i\) and \(W=\mathsf s(x_*)\).
 Along the vertical segment to \(x_*\), \(\Re\mathsf s>0\), since the constant coefficient of \(\mathsf s\) exceeds \(.17\) and the part from degree two on has norm below \(.08\).
 The linear coefficient exceeds \(.389\) and the derivative tail has norm below \(.16\), so \(\Im W<0\).
 
-The file \texttt{inverse-orbit.json} contains \(203\) complex rationals \(a_j\).
-The script verifies that \(a_0\) is within \(10^{-89}\) of \(q_*x_*\), that \(.03<(-1)^{j+1}\Im a_j<.78\) and \(|a_j-1/2|<.85\), that \(G_*(a_j)\) is within \(10^{-54}\) of \(a_{j-1}\) for \(j\ge1\), and that \(|G_*'(a_j)|>.0099\).
+The trial inverse orbit consists of \(203\) complex rationals \(a_j\).
+One verifies that \(a_0\) is within \(10^{-89}\) of \(q_*x_*\), that \(.03<(-1)^{j+1}\Im a_j<.78\) and \(|a_j-1/2|<.85\), that \(G_*(a_j)\) is within \(10^{-54}\) of \(a_{j-1}\) for \(j\ge1\), and that \(|G_*'(a_j)|>.0099\).
 For the actual map the seed and step errors are below \(10^{-39}\), by Lemma~\ref{le:root}.
 The branch is the right one.
 On the disk of radius \(.85\) the real part of \(\mathsf s'\) is positive, and along the vertical segment from the real axis to each point \(|\Im\mathsf g|\le6.8\cdot.549\cdot.78<\pi\), so \(G\) exchanges the half-planes.
@@ -344,7 +342,7 @@ Hence
  \Psi'(q x_*)=\frac{\Psi'(a_{200})}{\prod_{j=1}^{200}G_*'(a_j)}(1+\vartheta_1),\qquad|\vartheta_1|<10^{-31}.
 \]
 Put \(t_1=a_{202}-a_{200}\), \(t_2=a_{198}-a_{200}\) and \(y=-\Im a_{200}\).
-The script verifies \(y>.068\), \(.005y<|t_1|,|t_2|<.006y\) and \(|t_1-t_2|>.01y\).
+One verifies \(y>.068\), \(.005y<|t_1|,|t_2|<.006y\) and \(|t_1-t_2|>.01y\).
 The two time increments are \(-1\) and \(1\) up to errors below \(10^{-30}|\Psi'(a_{200})|\), by the exact square identity at \(a_{202}\) and \(a_{200}\), with the forward images replaced by their trial values.
 The derivative of the quadratic interpolant through the three times with exact unit increments is
 \[
@@ -353,7 +351,7 @@ The derivative of the quadratic interpolant through the three times with exact u
 Its two Lagrange weights have moduli at most \(120/y\), linear moment one, quadratic moment zero and cubic moment \(-t_1t_2\).
 So the relative error of \(D_*\) as an approximation to \(\Psi'(a_{200})\) is at most \(240\sum_{j\ge3}j(.006)^j+240\cdot10^{-30}/y<.00017\).
 Denote by \(\kappa_*\) and \(\xi_*\) the values obtained by substituting \(D_*\), \(\mathsf s_*'\), \(q_*\) and the polynomial exponential.
-The script verifies
+One verifies
 \[
  .092<|\xi_*|<.094,\qquad|\kappa_*-(1.0365-.0374i)|<.0001,\qquad\Bigl|\frac{\kappa_*-1}{\kappa_*\xi_*}-(.542-.013i)\Bigr|<.001 .
 \]
@@ -379,9 +377,8 @@ This subsection proves the signs of \(B_q(0)\), \(B_{q^{-1}}(0)\) and \(B_\delta
 The residues used the limiting responses and the horn coefficient.
 The values at \(0\) need one more order in \(\nu\): the multiplier jet through order two, the mixed variation of the matching in the order and the clock forcing, and the order derivatives of the horn coefficient and of the eigenvalue response.
 As before, the finite inequalities are exact integer comparisons.
-They are verified by the ancillary scripts \texttt{match.py}, \texttt{horn.py}, \texttt{spectrum.py} and \texttt{controls.py}, which use the arithmetic of \texttt{stokes.py}.
-The trial jets are the contents of \texttt{jets.json}, which \texttt{make\_jets.py} regenerates from \texttt{center.json}.
-Only the integer tests on the actual witnesses are used.
+They are checked with the same integer arithmetic on trial jets computed from the trial center, and only the integer tests on the actual witnesses are used.
+The program is described in the ancillary files.
 
 \emph{Reduction.}
 Fix \(\nu\) and perturb the left clock by \(W_-\mapsto W_-+\epsilon\eta_1(W_-)\), \(\eta_1(W)=\eul^{-2\pi iW}-1\), in the reconstruction of the left wing, as in Section~\ref{su:lateral}, keeping the multiplier constraint at order \(\nu\).
@@ -507,7 +504,7 @@ The trial jets \(X_{0*},X_{u*},X_{v*},X_{uv*}\) have the following coefficients 
 \(c\) & \(1.15416572\) & \(-4.38120849\) & \(-.85143725\) & \(.58524861\) & \(-.62336897\) & \(.33800930\)
 \end{tabular}
 \end{center}
-The script \texttt{match.py} uses spatial cutoff \(132\).
+The matching uses spatial cutoff \(132\).
 It verifies that the computed unscaled defects are below \(10^{-69}\), \(10^{-65}\), \(10^{-40}\) and \(10^{-37}\) in the four slots.
 It also verifies the following bounds: the map tails above degree \(110\) are below \(10^{-55}\), the orbit arguments are within \(.54\) of \(1/2\), the first and mixed argument slots are below \(10^4\) and \(10^7\), the derivatives on the orbit are below \(2.4\), and the products of aligned pairs are below \(.996\).
 So a local error per step propagates with total factor below \(4000\), by pairing.
@@ -556,7 +553,7 @@ Translation of the repelling coordinate through \(J/2\) full steps gives
 \begin{equation}\label{eq:Tprime}
  T'=w_J/b,\qquad\dot T'=(z_J-T'\dot b)/b .
 \end{equation}
-The script \texttt{horn.py} verifies, at the sixteen points and at the control \(n-2.5i\), forward defects of the inverse steps below \(10^{-90}\), \(|x_i-1/2|<1/\sqrt2\), \(|x_i-c_*|<.5\), \((-1)^{i+1}\Im x_i>10^{-4}\), \(|a_i|>1/\sqrt{10}\), prefix products of modulus between \(1/\sqrt{1600000}\) and \(2\), and \(|b|>5\cdot10^{-5}\).
+At the sixteen points and at the control \(n-2.5i\), one has forward defects of the inverse steps below \(10^{-90}\), \(|x_i-1/2|<1/\sqrt2\), \(|x_i-c_*|<.5\), \((-1)^{i+1}\Im x_i>10^{-4}\), \(|a_i|>1/\sqrt{10}\), prefix products of modulus between \(1/\sqrt{1600000}\) and \(2\), and \(|b|>5\cdot10^{-5}\).
 At \(J\) the real part relative to the center is below \(.002\) and \(.037<-\Im x_J<.039\), so the repelling anchor satisfies Lemma~\ref{le:clockjet}.
 Measure the error at step \(i\) after multiplication by the trial prefix product, so that the homogeneous factor is one.
 The initial errors are \(10^{-48},2\cdot10^{-27},10^{-48},10^{-26}\) by Lemma~\ref{le:clockjet}, \eqref{eq:jeterr} and the cardinal bound \(10^6\) on \(|w|\le4.3\).
@@ -579,7 +576,7 @@ Differentiating the inverse identity and Cauchy's estimate give \(|\dot T'|<10^{
 The mean of \((T'-1)\eul^{2\pi iW}/(2\pi i)\) over the sixteen points gives \(\mathsf h\) plus the aliased modes \(1+16l\), \(l\ge1\), and likewise for \(\dot T'\).
 Their total is at most \(10^{39}\eul^{5\pi}\eul^{-48\pi}/(2\pi(1-\eul^{-48\pi}))<10^{-19}\).
 The error \(3\cdot10^{-14}\) costs at most \(1.4\cdot10^{10}\cdot3\cdot10^{-14}<.00042\) after multiplication by \(\eul^{8\pi}/(2\pi)\).
-The script computes the Fourier weights with Machin's formula and \(240\) Taylor terms, and places the averages within \(2\cdot10^{-9}\) of the centers in Proposition~\ref{pr:firstindex}.
+The Fourier weights, computed with Machin's formula and \(240\) Taylor terms, place the averages within \(2\cdot10^{-9}\) of the centers in Proposition~\ref{pr:firstindex}.
 This proves the bounds on \(\mathsf h\) and \(\dot{\mathsf h}\).
 As a control, \(2\pi i\mathsf h\) satisfies both inequalities of Lemma~\ref{le:horn}.
 
@@ -588,7 +585,7 @@ Let \(v(0)=1\), \(\Lambda=\delta\), \(M=1/G'\) and \(Tv=v(qx)/q+Mv(G)\), with \(
 Lift the induced eigenfunction by the series of Theorem~\ref{th:allorders} at the base.
 After a fixed entry \(|G'|^{\pm1}\) are close to one, so any fixed number of spatial and parameter derivatives of a word of length \(j\) is \(O((1+\varepsilon)^j)\) for every \(\varepsilon>0\).
 So the factor \(\Lambda^{-j}\) permits the formal lift through both variations.
-The script \texttt{spectrum.py} forms, for trial polynomials \(v_*\) of degree \(80\) in each slot and trial scalars \(\Lambda_*\), the whole polynomial
+We form, for trial polynomials \(v_*\) of degree \(80\) in each slot and trial scalars \(\Lambda_*\), the whole polynomial
 \[
  \mathcal H=G'\{q\Lambda_*v_*-v_*(qx)\}-qv_*(G)
 \]
@@ -631,7 +628,7 @@ This bounds the actual simple marked eigenvalue, independently of the rest of th
 
 \emph{Signs.}
 Put \(L_1=-q_1/q_\infty\) and \(L_2=-q_2/q_\infty+L_1^2/2\).
-The script \texttt{controls.py} combines \eqref{eq:jeterr}, the bounds on \(\mathsf h,\dot{\mathsf h}\) and the spectral errors in exact rational comparisons.
+Exact rational comparisons combine \eqref{eq:jeterr}, the bounds on \(\mathsf h,\dot{\mathsf h}\) and the spectral errors in exact rational comparisons.
 It gives the bounds on \(L_1\), \(\gamma_2\), \(I_\phi\) and \(N_\phi\) in Proposition~\ref{pr:firstindex}.
 For the marked response, the same comparison gives \(-6.830<I_\delta<-6.829\), which will be used in \eqref{eq:gammaineq}.
 By \eqref{eq:IN}, \(B_q(0)<0\) and \(B_\delta(0)>0\).
@@ -646,9 +643,8 @@ This proves Proposition~\ref{pr:firstindex}.
 \subsection{The marked input and the vertical mode}\label{su:vertinput}
 
 This subsection proves the two facts used in Proposition~\ref{pr:vertical}: the left eigenfunctional detects the neutral mode, and the true limiting forcing excites it.
-The finite inequalities are exact integer comparisons, verified by the ancillary scripts \texttt{strip\_input.py} and \texttt{strip\_mode.py}, which read the witnesses \texttt{vector.json} and \texttt{testpolys.json} and the base data of \texttt{jets.json}.
-The script \texttt{strip\_controls.py} checks the rational margins of \eqref{eq:gammaineq} and of the moment bound below.
-Only the integer tests on the actual witnesses are used.
+The finite inequalities are exact integer comparisons on dyadic witnesses, a trial eigenvector and two test polynomials, with the trial jets above as base data, and the rational margins of \eqref{eq:gammaineq} and of the moment bound below are exact comparisons as well.
+Only the integer tests on the actual witnesses are used, and the program is described in the ancillary files.
 Polynomial norms are sums of absolute coefficients on the unit disk of the independent variable unless qualified, with the arithmetic of Section~\ref{su:root}: integer numerators over \(D_*=2^{384}\), full integer convolutions followed by truncation, and one downward rounding per coefficient.
 The reference solution is that of Lemmas~\ref{le:root} and~\ref{le:identify}, with the base error \(10^{-63}\) of \eqref{eq:jeterr}.
 
@@ -658,7 +654,7 @@ On \(K_1=\{|x-1/2|\le1\}\) put \(x_j=G^{\circ j}(qx)\) and \(p_j=1/(G^{\circ j})
 Then \(w=\mathcal K_{\Lambda_0}w\), with the induced operator \(\mathcal K_\Lambda\) of the proof of Theorem~\ref{th:allorders}, that is, \(q\Lambda\,\mathcal K_\Lambda W=\sum_{j\ge0}\Lambda^{-j}p_jW(x_j)\).
 
 \begin{lemma}\label{le:projection}
-Let \(\Lambda_*\) and \(w_*\) be the dyadic number and polynomial of \texttt{vector.json}.
+Let \(\Lambda_*\) and \(w_*\) be the dyadic number and polynomial of the trial eigenvector.
 Then \(|\Lambda_*-\Lambda_0|<3\cdot10^{-29}\) and \(\sup_{K_1}|w-w_*|<2\cdot10^{-30}\).
 In particular \(29.5763032000988108519<\delta_\infty<29.576303200098810852\).
 Let \(s\) be the time series of Section~\ref{su:root} at \(X_\infty\), so that \(W(qx)=s(x)\), and put \(\mathsf P(x)=q\,\eul^{\ell_0s(x)}/s'(x)\).
@@ -667,7 +663,7 @@ Then the left eigenfunctional of Proposition~\ref{pr:cone} does not annihilate \
 
 \begin{proof}
 The logarithms use the odd series after reduction by \(32\), with ratio at most \(1/9\), so the error through degree \(319\) is below \(10^{-149}\).
-The degree-\(110\) polynomial \(g_*\) checked by \texttt{strip\_input.py} satisfies \(|g_*(-1/2)-1|+\|g_*'-f_*'g_*\|<2\cdot10^{-78}\) with \(f_*=-2L_*s_*\), in translated coordinates.
+A degree-\(110\) polynomial \(g_*\) satisfies \(|g_*(-1/2)-1|+\|g_*'-f_*'g_*\|<2\cdot10^{-78}\) with \(f_*=-2L_*s_*\), in translated coordinates.
 By \eqref{eq:expdefect}, with \(\|\eul^{\pm f_*}\|\le\eul^{4.4}\), its distance to the normalized exponential is below \(10^{-70}\), and since \(s(-1/2)=0\) in translated coordinates the base displacement gives \(\|G-g_*\|<10^{-57}\) and derivative error below \(10^{-55}\) on radius \(.55\).
 The norms of \(g_*\) through two derivatives are below \(3\), \(6\) and \(21\), and \(|1/G'|<10\) on radius \(.55\), since \(\|s_*\|_{.55}<.42\) and \(2s_*'(0)-\|s_*'\|_{.55}>.30\).
 
@@ -677,7 +673,7 @@ Afterwards the even orbit lies in the half-plane \(\Re Y>260\) at entry, which i
 So the words are strictly interior disk maps.
 They contract the disk metric uniformly and preserve the real interval, so every sufficiently long composition maps \(K_1\) into the tube of Theorem~\ref{th:allorders}, and substituting the induced equation that many times extends \(w\) to \(K_1\), by normal convergence and \(\Lambda_0>29\).
 
-For the first \(22\) words the script verifies \(\|p_1\|<.50\), \(\|p_2\|<2.2\), \(\|p_j\|<21\) for \(1\le j\le22\), and
+For the first \(22\) words one has \(\|p_1\|<.50\), \(\|p_2\|<2.2\), \(\|p_j\|<21\) for \(1\le j\le22\), and
 \[
  \Bigl\|\sum_{j<22}\Lambda_*^{-j}p_jw_*(x_j)-q\Lambda_*w_*\Bigr\|<10^{-35} .
 \]
@@ -720,7 +716,7 @@ Put
  p_w(u)=\frac{(1-a_cu)^2w(c+\mu_a(u))}{q\Lambda},\qquad f_w(u)=p_w(u)+\frac{p_w(\tilde g(u))}{\Lambda\,\tilde g'(u)} .
 \]
 The square equation for a vector field in this coordinate has forcing \(f_w\), since the transported unknown is \(v(c+\mu_a(u))/\mu_a'(u)\), and a coboundary is \(V-\Lambda^{-2}V(\widetilde D)/\widetilde D'\).
-Let \(Q_0\) and \(V_*\) be the second and first polynomials of \texttt{testpolys.json}, put
+Let \(Q_0\) and \(V_*\) be the two test polynomials, put
 \[
  U_0=-Z-\varsigma\log Z+Q_0(u),\qquad e_1=\Delta_Z-1+2\varsigma\log(\widetilde D/u)+Q_0(\widetilde D)-Q_0 ,
 \]
@@ -745,12 +741,12 @@ The correction has modulus below \(8\cdot10^{-6}\), since \(\sum_{j\ge1}(4/(4+.9
 So \(U\) is the normalized repelling clock up to a constant, by pulling back the limiting derivative along inverse iterates, and the lower arm is obtained by conjugation.
 
 \emph{The residual.}
-In \(z=u/r_0\) let \(\mathsf W\) be the degree-\(212\) polynomial of \texttt{strip\_mode.py}.
+In \(z=u/r_0\) let \(\mathsf W\) be a dyadic polynomial of degree \(212\).
 It approximates
 \[
  \eul^{-\ell Q_0(u)}U_{0,Z}^2\bigl[f_w-V_*+\Lambda^{-2}V_*(\widetilde D)/\widetilde D'\bigr],\qquad U_{0,Z}=-1-\frac{\varsigma+uQ_0'/2}Z .
 \]
-The script verifies \(3.586<\kappa_1<3.587\), \(36.52<X_1<36.53\), and, with \(\mathsf W_{\ge n}\) and \(\mathsf W_{<n}\) the parts of degree at least \(n\) and below \(n\),
+One verifies \(3.586<\kappa_1<3.587\), \(36.52<X_1<36.53\), and, with \(\mathsf W_{\ge n}\) and \(\mathsf W_{<n}\) the parts of degree at least \(n\) and below \(n\),
 \[
 \begin{gathered}
  \|\mathsf W\|<1.04\cdot10^{-23},\qquad\|\mathsf W_{\ge110}\|<3.7\cdot10^{-26},\qquad\|\mathsf W_{<80}\|<10^{-67},\\
@@ -765,7 +761,7 @@ The known jets of \(\tilde g\) and \(\widetilde D\) are set exactly, with tested
 At radius \(.34\) the norms of \(\mu_a\), \(\tilde g\) and \(\widetilde D\) are below \(.421\), \(.370\) and \(.391\), and at \(.29\) those of \(\tilde g\) and \(\widetilde D\) are below \(.307\) and \(.32\).
 Intermediate Horner norms are below \(2\), reciprocals have product defect below \(10^{-108}\), the tail per product is below \(10^{-65}\) in the clock tests and \(10^{-50}\) elsewhere, and \(\eul^{-\ell Q_0}\) has constant term \(1\) and differential defect below \(2\cdot10^{-50}\).
 The composition \(\tilde g\circ\tilde g\) needs the outer map beyond radius \(.34\).
-The script rescales the retained coefficients of each copy of \(\tilde g\) to radius \(.40\) and verifies the defining identity \((1+a_cy_4)\tilde g_4-y_4=0\) there, with \(\|y_4\|<1.18\), \(\|\tilde g_4\|<.46\) and defect plus largest tail below \(10^{-70}\).
+After the retained coefficients of each copy of \(\tilde g\) are rescaled to radius \(.40\), the defining identity \((1+a_cy_4)\tilde g_4-y_4=0\) holds there up to a defect, with \(\|y_4\|<1.18\), \(\|\tilde g_4\|<.46\) and defect plus largest tail below \(10^{-70}\).
 For the true \(y_4\) the substitution error is below \(10^{-51}\), by \(\|c-1/2+\mu_a\|<.63\) at radius \(.40\) and the bound on \(G-g_*\), and the inverse of \(1+a_cy_4\) has norm below \(3\).
 So each outer polynomial has error below \(10^{-49}\) on radius \(.40\), its derivative on \(.37\) has norm below \(200\), and all errors before the final evaluation of \(V_*(\widetilde D)\) on radius \(.29\) are below \(10^{-40}\).
 Differentiation of retained polynomials costs at most \(212/.29\), an error \(\epsilon\) in \(\widetilde D/u\) changes the logarithm by at most \(2\epsilon\), since \(\|\widetilde D/u-1\|<.2\), and the derivative cost for \(V_*(\widetilde D)\) is at most \(80\cdot1.42/.34\).

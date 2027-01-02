@@ -1,12 +1,12 @@
 # Irrationality, transcendence and arithmetic dynamics
 
-Thirty-three papers. Papers 8 to 33 are the current work, listed first and newest first. Papers 9 to 23 concern
+Thirty-four papers. Papers 8 to 34 are the current work, listed first and newest first. Papers 9 to 23 and 34 concern
 polynomial dynamics and Padé approximation: reciprocal sums along integer quadratic orbits, the Feigenbaum fixed point
 and its renormalization spectrum, postcritically finite parameters, Böttcher coordinates, Poincaré functions and Padé
 approximants. Papers 24, 26, 28, 29, 30, 32 and 33 concern Mahler's method for nonlinear Mahler equations. Papers 25, 27 and
 31 concern ramification and Galois groups in towers of function fields defined by Witt vectors. Paper 8 derives
 irrationality exponents of Gamma values at rational points from OpenAI's December 2026 theorem on curve periods. None
-of papers 8 to 33 has a Lean proof of its own.
+of papers 8 to 34 has a Lean proof of its own.
 The irrationality exponent `μ(ξ)` of a real number `ξ` is the infimum of the `μ` such that `|ξ − p/q| > q^(−μ)` for
 all integers `p` and all sufficiently large integers `q`.
 
@@ -14,7 +14,23 @@ Papers 1 to 7 concern irrationality exponents of explicit constants, with a Lean
 These measures are superseded by OpenAI's theorem, and the papers are kept below as an
 [archive](#archive-irrationality-exponents-papers-1-to-7).
 
-## Papers 8 to 33
+## Papers 8 to 34
+
+### 34. Period doubling at every real critical order
+
+S. Litsey, *Period doubling at every real critical order* (2027), Hexagon preprint
+[`hexagon:2701.01242`](https://hexagonmath.org/2701.01242): LaTeX source and PDF in
+[`paper-doubling-curve/`](paper-doubling-curve/) (`doubling-curve-hexagon.tex` is the single-file version). This paper
+has no Lean proof. It studies the period-doubling renormalization fixed point of even unimodal maps in the Epstein
+class with a critical point of real order `d > 1`. For every `d > 1` there is exactly one such fixed point, and these
+fixed points form one real-analytic curve over `1 < d < ∞`. At every order the fixed point is hyperbolic: the
+normalized derivative of renormalization, acting on real-analytic germs near the fundamental interval modulo the
+dilation, has exactly one eigenvalue outside the open unit disk, the simple eigenvalue `δ(d)`. The same tangent
+identity shows that `|α|` decreases and `δ` increases strictly along the curve, and that `q = |α|^(−d)` has exactly
+one critical point, a nondegenerate maximum at an order `d_* ∈ [1.69150, 1.69275]`. The proofs combine this identity
+with Pick and Herglotz distortion estimates. The scripts in [`paper-doubling-curve/anc/`](paper-doubling-curve/anc/)
+check the computer-assisted steps with exact or interval arithmetic; `anc/README.md` maps each to its statement.
+The curve near the two ends is studied in paper 20.
 
 ### 33. Parameter derivatives and additive extensions of weighted Mahler products
 
@@ -277,22 +293,23 @@ reciprocal grid `x_j = 1/j` without tilt first appeared in version 1 of paper 18
 ### 20. The Feigenbaum fixed point at the ends of its parameters
 
 S. Litsey, *The Feigenbaum fixed point at the ends of its parameters* (2026), Hexagon preprint
-[`hexagon:2612.05228`](https://hexagonmath.org/2612.05228): LaTeX source and PDF in [`paper-two-ends/`](paper-two-ends/)
-(`two-ends-hexagon.tex` is the single-file version). This paper has no Lean proof. It studies the period-doubling fixed point
-as a function of its two parameters, the critical order `d` and the return period `p`. For every real order `d > 1` there
-is exactly one doubling Epstein fixed point; these fixed points form one regular real-analytic curve over `1 < d < ∞`, the
-marked eigenvalue is simple, and `δ` and `α` are real-analytic functions of the order (version 3). The proof excludes a
-unit eigenvalue at every solution and counts solutions once; it does not use Borzenkov's computer-assisted branch on
-`[2, 4]`, which agrees with it. The Feigenbaum constants `δ` and `α` are differentially algebraically independent functions
-of the order, together with non-definability in the real exponential field, along the whole curve. As `d ↓ 1` the scale and the eigenvalue are convergent
-series in a Lambert-`W` variable whose coefficients have exact denominators, and the physical germ has arbitrarily many
-determinations with square-root branch points accumulating at 1. As `d → ∞` it gives Gevrey-one expansions in `1/d`; the
-profile series diverges, and the Borel transforms of `q`, `1/q` and `δ` have a simple pole and a logarithmic branch at
-the explicit first singularity `π²/(−log q_∞)`, so none of these series is Borel summable in the positive direction; the
-paper determines all bank coefficients and the singular set on every sheet, which for `δ` is exactly the lattice
-`t_*ℤ + i t_δℤ`. It also treats long returns, determines the Taylor radii of the marked readouts at periods three and four,
-and bounds the number of algebraic points on the curve. The scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) check
-the computer-assisted steps of the proofs with exact integer or ball arithmetic; `anc/README.md` maps each to its statement.
+[`hexagon:2612.05228`](https://hexagonmath.org/2612.05228) (version 4): LaTeX source and PDF in
+[`paper-two-ends/`](paper-two-ends/) (`two-ends-hexagon.tex` is the single-file version). This paper has no Lean proof.
+It studies the period-doubling fixed point as a function of its two parameters, the critical order `d` and the return
+period `p`, near the two degenerate ends of the curve of doubling fixed points; uniqueness and hyperbolicity along the
+whole curve are proved in paper 34. As `d ↓ 1` the logarithm of the scale and the eigenvalue are convergent series in a
+Lambert-`W` variable with coefficients whose exact denominators are determined. On the slice of order exactly one the
+responses of the constants are governed by the generating function of binary partitions, and `δ` and `α` are
+differentially algebraically independent functions of the order. As `d → ∞` the constants have Gevrey-one expansions in
+`1/d`, and their Borel transforms have a first singularity at `π²/(−log q_∞)`, so the series are not Borel summable in the
+positive direction. The graphs of `δ`, `q`, `1/q` and `|α|` contain few algebraic points of bounded degree. At quadratic
+order the returns of period `p` give convergent series in `4^(−p)` and `p4^(−p)`, with exact Taylor radii for large
+periods and for periods two, three and four; at period two the radius is `|s_f|/16`, set by a conjugate pair of square-root
+singularities (a computer-assisted proof). Continued to complex orders around `d = 1`, the scale and the eigenvalue have
+square-root branch points over resonances of every even degree, and an integer defined from the chord of the fixed point
+organizes the sheets near the tent map. The scripts in [`paper-two-ends/anc/`](paper-two-ends/anc/) check the
+computer-assisted steps with exact integer or ball arithmetic; `anc/README.md` maps each to its statement and lists the
+regeneration commands and hashes for the period-two data.
 
 ### 19. Period doubling over the p-adic numbers
 
